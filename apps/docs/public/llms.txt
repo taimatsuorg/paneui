@@ -237,6 +237,7 @@ Every docs page has a Markdown twin at the same path with `.md` (`/docs/button.m
 - [OTP Input](https://paneui.dev/docs/otp-input.md): Enters a one-time sign-in or verification code. JSON: https://paneui.dev/r/otp-input.json
 - [Overflow Actions](https://paneui.dev/docs/overflow-actions.md): Keeps secondary actions in a menu. JSON: https://paneui.dev/r/overflow-actions.json
 - [Project Folder](https://paneui.dev/docs/project-folder.md): Folder that previews its files and opens into a file view. JSON: https://paneui.dev/r/project-folder.json
+- [Project Sidebar](https://paneui.dev/docs/project-sidebar.md): Collapsible project folders with tree-connected sessions, sub-sessions and time badges. JSON: https://paneui.dev/r/project-sidebar.json
 - [Prompt Bar](https://paneui.dev/docs/prompt-bar.md): Writes and sends prompts to an agent. JSON: https://paneui.dev/r/prompt-bar.json
 - [Recommendation Card](https://paneui.dev/docs/recommendation-card.md): Shows an agent's suggestion for the user to accept or swap. JSON: https://paneui.dev/r/recommendation-card.json
 - [Sign-up Form](https://paneui.dev/docs/signup-form.md): Account sign-up form with inline validation and password strength. JSON: https://paneui.dev/r/signup-form.json
@@ -245,7 +246,7 @@ Every docs page has a Markdown twin at the same path with `.md` (`/docs/button.m
 
 ## Templates
 
-- [Agent Workspace](https://paneui.dev/docs/agent-workspace.md): Chat with coding agents and review their work. JSON: https://paneui.dev/r/agent-workspace.json
+- [Agent Workspace](https://paneui.dev/docs/agent-workspace.md): Chat across hosts, bots, project sub-chats, previews and terminal. JSON: https://paneui.dev/r/agent-workspace.json
 - [Personal Blog](https://paneui.dev/docs/blog.md): Personal blog with posts grouped by year. JSON: https://paneui.dev/r/blog.json
 - [Docs Site](https://paneui.dev/docs/docs.md): Documentation site layout with search, navigation and a page outline. JSON: https://paneui.dev/r/docs.json
 - [SaaS](https://paneui.dev/docs/saas.md): Pages for a product website and dashboard. JSON: https://paneui.dev/r/saas.json

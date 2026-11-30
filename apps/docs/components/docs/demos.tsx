@@ -117,6 +117,7 @@ import MorphingTabsDemo from "@/registry/examples/morphing-tabs-demo"
 import SwipeableListDemo from "@/registry/examples/swipeable-list-demo"
 import ThemeToggleDemo from "@/registry/examples/theme-toggle-demo"
 import ProjectFolderDemo from "@/registry/examples/project-folder-demo"
+import ProjectSidebarDemo from "@/registry/examples/project-sidebar-demo"
 import CardFolderDemo from "@/registry/examples/card-folder-demo"
 import AttachmentUploadDemo from "@/registry/examples/attachment-upload-demo"
 import FileUploadDemo from "@/registry/examples/file-upload-demo"
@@ -355,6 +356,7 @@ export const demos: Record<string, React.ComponentType> = {
   "swipeable-list": SwipeableListDemo,
   "theme-toggle": ThemeToggleDemo,
   "project-folder": ProjectFolderDemo,
+  "project-sidebar": ProjectSidebarDemo,
   "card-folder": CardFolderDemo,
   "attachment-upload": AttachmentUploadDemo,
   "file-upload": FileUploadDemo,

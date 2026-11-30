@@ -35,6 +35,7 @@
     "./blocks/otp-input/otp-input": "./src/blocks/otp-input/otp-input.tsx",
     "./blocks/overflow-actions/overflow-actions": "./src/blocks/overflow-actions/overflow-actions.tsx",
     "./blocks/project-folder/project-folder": "./src/blocks/project-folder/project-folder.tsx",
+    "./blocks/project-sidebar/project-sidebar": "./src/blocks/project-sidebar/project-sidebar.tsx",
     "./blocks/prompt-bar/prompt-bar": "./src/blocks/prompt-bar/prompt-bar.tsx",
     "./blocks/recommendation-card/recommendation-card": "./src/blocks/recommendation-card/recommendation-card.tsx",
     "./blocks/signup-form/signup-form": "./src/blocks/signup-form/signup-form.tsx",

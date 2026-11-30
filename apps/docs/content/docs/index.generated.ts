@@ -108,6 +108,7 @@ import d_popover from "./popover"
 import d_popover_morph from "./popover-morph"
 import d_preview_rail from "./preview-rail"
 import d_progress from "./progress"
+import d_project_sidebar from "./project-sidebar"
 import d_pull_to_refresh from "./pull-to-refresh"
 import d_radio from "./radio"
 import d_range_slider_inline from "./range-slider-inline"
@@ -285,6 +286,7 @@ export const docsContent: Record<string, ComponentDoc> = {
   "popover-morph": d_popover_morph,
   "preview-rail": d_preview_rail,
   "progress": d_progress,
+  "project-sidebar": d_project_sidebar,
   "pull-to-refresh": d_pull_to_refresh,
   "radio": d_radio,
   "range-slider-inline": d_range_slider_inline,
