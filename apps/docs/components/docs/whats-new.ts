@@ -6,30 +6,7 @@
 export const WHATS_NEW = {
   /** Changelog anchor of the release that added them. */
   href: "/docs/changelog#2026-10-16-docs-from-the-library",
-  items: [
-    "outline",
-    "sidebar-nav",
-    "simple-table",
-    "cover-art",
-    "code-block",
-    "theme-accents",
-    "alert-dialog",
-    "button-group",
-    "calendar",
-    "carousel",
-    "command",
-    "date-picker",
-    "hover-card",
-    "input-group",
-    "input-otp",
-    "kbd",
-    "menubar",
-    "native-select",
-    "navigation-menu",
-    "progress",
-    "separator",
-    "skeleton",
-  ],
+  items: [] as readonly string[],
 } as const
 
 const NEW = new Set<string>(WHATS_NEW.items)
