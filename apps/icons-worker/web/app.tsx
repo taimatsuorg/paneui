@@ -10,8 +10,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { ThemeSwitch } from "@paneui/ui/components/theme-toggle";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@paneui/ui/components/tooltip";
 import {
-  ArrowRightIcon,
   CheckIcon,
+  CopyIcon,
   GithubIcon,
   GlobeIcon,
   HistoryIcon,
@@ -19,7 +19,6 @@ import {
   PlugIcon,
   RefreshIcon,
   SearchIcon,
-  SparklesIcon,
   XIcon,
 } from "@paneui/ui/icons";
 
@@ -342,15 +341,8 @@ export function App() {
       {
         value: "copy",
         ariaLabel: t({ en: "Copy prompt for AI agents", zh: "复制 AI Agent 提示词" }),
-        icon: <SparklesIcon data-icon="inline-start" />,
-        label: (
-          <span className="inline-flex items-center gap-1.5">
-            <span>
-              <T en="Copy prompt for AI agents" zh="复制 AI Agent 提示词" />
-            </span>
-            <ArrowRightIcon size={14} className="rtl:-scale-x-100" />
-          </span>
-        ),
+        icon: <CopyIcon data-icon="inline-start" />,
+        label: t({ en: "Copy prompt for AI agents", zh: "复制 AI Agent 提示词" }),
       },
       {
         value: "copied",
