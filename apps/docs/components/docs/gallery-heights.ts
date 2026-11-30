@@ -56,6 +56,7 @@ export const galleryHeights: Record<string, number> = {
   "notification-stack": 384,
   "preview-rail": 262,
   "project-folder": 344,
+  "project-sidebar": 436,
   "pull-to-refresh": 384,
   "scroll-progress": 384,
   "scroll-reveal": 384,

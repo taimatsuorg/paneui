@@ -103,8 +103,8 @@ export const DOC_SUMMARIES: Record<string, Localized> = {
     "zh": "在浏览器中编辑项目并运行命令。"
   },
   "agent-workspace": {
-    "en": "Chat with coding agents and review their work.",
-    "zh": "与编码助手对话并查看工作进度。"
+    "en": "Chat across hosts, bots, project sub-chats, previews and terminal.",
+    "zh": "跨主机在置顶智能体、项目子会话、悬浮预览与终端间协作。"
   },
   "docs": {
     "en": "Documentation site layout with search, navigation and a page outline.",
@@ -545,6 +545,10 @@ export const DOC_SUMMARIES: Record<string, Localized> = {
   "project-folder": {
     "en": "Folder that previews its files and opens into a file view.",
     "zh": "预览并打开文件夹。"
+  },
+  "project-sidebar": {
+    "en": "Collapsible project folders with tree-connected sessions, sub-sessions and time badges.",
+    "zh": "带折线目录树、子会话与时间徽章的可折叠项目侧边栏。"
   },
   "card-folder": {
     "en": "Shows a saved payment card and reveals its details on request.",

@@ -31,7 +31,7 @@ export default function CliPage({ site, data }: { site: SiteProps; data: CliData
   const templates: { name: string; what: { en: string; zh: string }; routes: string[] }[] = [
     { name: "saas", what: { en: "Marketing pages, sign-in and a dashboard", zh: "营销页面、登录页和一个仪表盘" }, routes: ["app/page.tsx", "app/not-found.tsx", "app/pricing", "app/changelog", "app/(auth)", "app/dashboard"] },
     { name: "vscode", what: { en: "A code editor with a shared workspace and terminals", zh: "带共享工作区和终端的代码编辑器" }, routes: ["app/page.tsx"] },
-    { name: "agent-workspace", what: { en: "The agent workspace with its ACP bridge server", zh: "带 ACP 桥接服务器的 agent 工作区" }, routes: ["app/page.tsx", "server/acp-bridge.mjs"] },
+    { name: "agent-workspace", what: { en: "A multi-agent workspace with hosts, bots, projects and dock", zh: "带主机切换、智能体列表、项目子会话与工具停靠栏的多智能体工作区" }, routes: ["app/page.tsx"] },
     { name: "docs", what: { en: "A docs site", zh: "一个文档站点" }, routes: ["app/docs/page.tsx"] },
     { name: "blog", what: { en: "A blog with a post page", zh: "带文章页的博客" }, routes: ["app/blog"] },
     { name: "team-chat", what: { en: "Team chat with channels and threads", zh: "带频道和话题串的团队聊天" }, routes: ["app/page.tsx"] },

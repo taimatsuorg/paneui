@@ -2021,75 +2021,42 @@
       "name": "agent-workspace",
       "type": "registry:block",
       "title": "Agent Workspace",
-      "description": "Chat with coding agents and review their work.",
+      "description": "Chat across hosts, bots, project sub-chats, previews and terminal.",
       "dependencies": [
-        "@agentclientprotocol/sdk",
-        "ws",
-        "motion",
         "@ridemountainpig/svgl-react"
       ],
       "registryDependencies": [
         "https://paneui.dev/r/theme.json",
         "https://paneui.dev/r/typeset.json",
         "https://paneui.dev/r/icons.json",
-        "https://paneui.dev/r/agent-composer.json",
+        "https://paneui.dev/r/action-swap-blur.json",
         "https://paneui.dev/r/agent-code-block.json",
+        "https://paneui.dev/r/agent-composer.json",
+        "https://paneui.dev/r/avatar-generator.json",
         "https://paneui.dev/r/badge.json",
+        "https://paneui.dev/r/bottom-sheet.json",
+        "https://paneui.dev/r/brand-icon.json",
         "https://paneui.dev/r/button.json",
         "https://paneui.dev/r/command-palette.json",
         "https://paneui.dev/r/dialog.json",
+        "https://paneui.dev/r/drawer.json",
         "https://paneui.dev/r/edited-files-card.json",
         "https://paneui.dev/r/file-diff.json",
         "https://paneui.dev/r/file-tree.json",
         "https://paneui.dev/r/input.json",
-        "https://paneui.dev/r/label.json",
         "https://paneui.dev/r/loader.json",
         "https://paneui.dev/r/menu.json",
         "https://paneui.dev/r/message.json",
         "https://paneui.dev/r/message-scroller.json",
         "https://paneui.dev/r/model-picker.json",
+        "https://paneui.dev/r/project-sidebar.json",
         "https://paneui.dev/r/resizable.json",
-        "https://paneui.dev/r/select.json",
+        "https://paneui.dev/r/scroll-area.json",
         "https://paneui.dev/r/streaming-response.json",
         "https://paneui.dev/r/tab-strip.json",
         "https://paneui.dev/r/terminal-view.json",
-        "https://paneui.dev/r/textarea.json",
         "https://paneui.dev/r/theme-toggle.json",
-        "https://paneui.dev/r/thread-list-item.json",
-        "https://paneui.dev/r/todo-list.json",
-        "https://paneui.dev/r/tool-approval.json",
-        "https://paneui.dev/r/tooltip.json",
-        "https://paneui.dev/r/work-summary.json",
-        "https://paneui.dev/r/alert.json",
-        "https://paneui.dev/r/bottom-sheet.json",
-        "https://paneui.dev/r/brand-icon.json",
-        "https://paneui.dev/r/card.json",
-        "https://paneui.dev/r/drawer.json",
-        "https://paneui.dev/r/scroll-area.json",
-        "https://paneui.dev/r/settings-section.json",
-        "https://paneui.dev/r/code-block.json",
-        "https://paneui.dev/r/action-swap-blur.json",
-        "https://paneui.dev/r/animated-sidebar.json",
-        "https://paneui.dev/r/accent-picker.json",
-        "https://paneui.dev/r/breadcrumb.json",
-        "https://paneui.dev/r/chart-utils.json",
-        "https://paneui.dev/r/empty-state.json",
-        "https://paneui.dev/r/heat-calendar.json",
-        "https://paneui.dev/r/icon-chip.json",
-        "https://paneui.dev/r/image-generation.json",
-        "https://paneui.dev/r/input-group.json",
-        "https://paneui.dev/r/kbd.json",
-        "https://paneui.dev/r/cover-art.json",
-        "https://paneui.dev/r/sidebar-nav.json",
-        "https://paneui.dev/r/simple-table.json",
-        "https://paneui.dev/r/skeleton.json",
-        "https://paneui.dev/r/stat-card.json",
-        "https://paneui.dev/r/switch.json",
-        "https://paneui.dev/r/tabs.json",
-        "https://paneui.dev/r/toggle-group.json",
-        "https://paneui.dev/r/usage-meter.json",
-        "https://paneui.dev/r/user-menu.json",
-        "https://paneui.dev/r/avatar-generator.json"
+        "https://paneui.dev/r/tooltip.json"
       ],
       "files": [
         {
@@ -2098,39 +2065,9 @@
           "target": "components/agent-workspace/agent-workspace.tsx"
         },
         {
-          "path": "registry/web/templates/agent-workspace/acp/client.ts",
-          "type": "registry:component",
-          "target": "components/agent-workspace/acp/client.ts"
-        },
-        {
-          "path": "registry/web/templates/agent-workspace/acp/transport.ts",
-          "type": "registry:component",
-          "target": "components/agent-workspace/acp/transport.ts"
-        },
-        {
-          "path": "registry/web/templates/agent-workspace/acp/mock-agent.ts",
-          "type": "registry:component",
-          "target": "components/agent-workspace/acp/mock-agent.ts"
-        },
-        {
-          "path": "registry/web/templates/agent-workspace/acp/demo-data.ts",
-          "type": "registry:component",
-          "target": "components/agent-workspace/acp/demo-data.ts"
-        },
-        {
-          "path": "registry/web/templates/agent-workspace/parts/agents.ts",
-          "type": "registry:component",
-          "target": "components/agent-workspace/parts/agents.ts"
-        },
-        {
-          "path": "registry/web/templates/agent-workspace/parts/chat-pane.tsx",
-          "type": "registry:component",
-          "target": "components/agent-workspace/parts/chat-pane.tsx"
-        },
-        {
-          "path": "registry/web/templates/agent-workspace/parts/dock.tsx",
-          "type": "registry:component",
-          "target": "components/agent-workspace/parts/dock.tsx"
+          "path": "registry/web/templates/agent-workspace/page.tsx",
+          "type": "registry:page",
+          "target": "app/page.tsx"
         },
         {
           "path": "registry/web/templates/agent-workspace/parts/provider-icon.tsx",
@@ -2138,99 +2075,34 @@
           "target": "components/agent-workspace/parts/provider-icon.tsx"
         },
         {
-          "path": "registry/web/templates/agent-workspace/parts/settings-dialog.tsx",
+          "path": "registry/web/templates/agent-workspace/parts/workspace-store.ts",
           "type": "registry:component",
-          "target": "components/agent-workspace/parts/settings-dialog.tsx"
+          "target": "components/agent-workspace/parts/workspace-store.ts"
         },
         {
-          "path": "registry/web/templates/agent-workspace/parts/threads-sidebar.tsx",
+          "path": "registry/web/templates/agent-workspace/parts/workspace-sidebar.tsx",
           "type": "registry:component",
-          "target": "components/agent-workspace/parts/threads-sidebar.tsx"
+          "target": "components/agent-workspace/parts/workspace-sidebar.tsx"
         },
         {
-          "path": "registry/web/templates/agent-workspace/parts/turn-timeline.tsx",
+          "path": "registry/web/templates/agent-workspace/parts/floating-previews.tsx",
           "type": "registry:component",
-          "target": "components/agent-workspace/parts/turn-timeline.tsx"
+          "target": "components/agent-workspace/parts/floating-previews.tsx"
         },
         {
-          "path": "registry/web/templates/agent-workspace/page.tsx",
-          "type": "registry:page",
-          "target": "app/page.tsx"
-        },
-        {
-          "path": "registry/web/templates/agent-workspace/server/acp-bridge.mjs",
-          "type": "registry:file",
-          "target": "server/acp-bridge.mjs"
-        },
-        {
-          "path": "registry/web/templates/agent-workspace/server/README.md",
-          "type": "registry:file",
-          "target": "server/README.md"
-        },
-        {
-          "path": "registry/web/templates/agent-workspace/parts/code.ts",
+          "path": "registry/web/templates/agent-workspace/parts/timeline-view.tsx",
           "type": "registry:component",
-          "target": "components/agent-workspace/parts/code.ts"
+          "target": "components/agent-workspace/parts/timeline-view.tsx"
         },
         {
-          "path": "registry/web/templates/agent-workspace/parts/account-menu.tsx",
+          "path": "registry/web/templates/agent-workspace/parts/workspace-dock.tsx",
           "type": "registry:component",
-          "target": "components/agent-workspace/parts/account-menu.tsx"
+          "target": "components/agent-workspace/parts/workspace-dock.tsx"
         },
         {
-          "path": "registry/web/templates/agent-workspace/parts/art-tile.tsx",
+          "path": "registry/web/templates/agent-workspace/parts/chat-stage.tsx",
           "type": "registry:component",
-          "target": "components/agent-workspace/parts/art-tile.tsx"
-        },
-        {
-          "path": "registry/web/templates/agent-workspace/parts/images-view.tsx",
-          "type": "registry:component",
-          "target": "components/agent-workspace/parts/images-view.tsx"
-        },
-        {
-          "path": "registry/web/templates/agent-workspace/parts/library-view.tsx",
-          "type": "registry:component",
-          "target": "components/agent-workspace/parts/library-view.tsx"
-        },
-        {
-          "path": "registry/web/templates/agent-workspace/parts/new-chat.tsx",
-          "type": "registry:component",
-          "target": "components/agent-workspace/parts/new-chat.tsx"
-        },
-        {
-          "path": "registry/web/templates/agent-workspace/parts/plugins-view.tsx",
-          "type": "registry:component",
-          "target": "components/agent-workspace/parts/plugins-view.tsx"
-        },
-        {
-          "path": "registry/web/templates/agent-workspace/parts/projects-view.tsx",
-          "type": "registry:component",
-          "target": "components/agent-workspace/parts/projects-view.tsx"
-        },
-        {
-          "path": "registry/web/templates/agent-workspace/parts/section-panel.tsx",
-          "type": "registry:component",
-          "target": "components/agent-workspace/parts/section-panel.tsx"
-        },
-        {
-          "path": "registry/web/templates/agent-workspace/parts/settings-view.tsx",
-          "type": "registry:component",
-          "target": "components/agent-workspace/parts/settings-view.tsx"
-        },
-        {
-          "path": "registry/web/templates/agent-workspace/parts/tasks-view.tsx",
-          "type": "registry:component",
-          "target": "components/agent-workspace/parts/tasks-view.tsx"
-        },
-        {
-          "path": "registry/web/templates/agent-workspace/parts/view-icons.tsx",
-          "type": "registry:component",
-          "target": "components/agent-workspace/parts/view-icons.tsx"
-        },
-        {
-          "path": "registry/web/templates/agent-workspace/parts/workspace-data.ts",
-          "type": "registry:component",
-          "target": "components/agent-workspace/parts/workspace-data.ts"
+          "target": "components/agent-workspace/parts/chat-stage.tsx"
         }
       ],
       "meta": {
@@ -5168,6 +5040,27 @@
       "files": [
         {
           "path": "registry/web/blocks/project-folder/project-folder.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "category": "Blocks"
+      }
+    },
+    {
+      "name": "project-sidebar",
+      "type": "registry:block",
+      "title": "Project Sidebar",
+      "description": "Collapsible project folders with tree-connected sessions, sub-sessions and time badges.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://paneui.dev/r/theme.json",
+        "https://paneui.dev/r/icons.json",
+        "https://paneui.dev/r/loader.json"
+      ],
+      "files": [
+        {
+          "path": "registry/web/blocks/project-sidebar/project-sidebar.tsx",
           "type": "registry:component"
         }
       ],

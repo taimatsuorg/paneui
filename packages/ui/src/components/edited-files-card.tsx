@@ -102,12 +102,12 @@ function EditedFilesCard({
     >
       {/* 44px row: the 28px buttons sit 8px in from the top and end edges, so `rounded-inner` follows the card's corner. */}
       <div className="flex h-11 items-center gap-2 ps-3 pe-2">
-        {/* The summary column clips rather than running under the buttons when the card is narrow. */}
-        <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
+        {/* The summary group clips rather than running under the buttons when the card is narrow. */}
+        <div className="flex min-w-0 flex-1 items-center gap-2 overflow-hidden">
           <span className="truncate font-medium">
             {title ?? labels.editedFiles(files.length)}
           </span>
-          <span className="flex gap-1.5 font-mono text-ui-sm whitespace-nowrap tabular-nums">
+          <span className="flex shrink-0 items-center gap-1.5 font-mono text-ui-sm whitespace-nowrap tabular-nums">
             <span className="text-success-text">+{additions}</span>
             <span className="text-destructive-text">−{deletions}</span>
             <span className="sr-only">{labels.diffStats(additions, deletions)}</span>

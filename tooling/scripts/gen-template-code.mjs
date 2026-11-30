@@ -53,10 +53,6 @@ const FILES = {
     doc: "Code sample for the blog post.",
     samples: { nestedSurface: { code: NESTED, lang: "tsx" } },
   },
-  "apps/docs/registry/templates/agent-workspace/parts/code.ts": {
-    doc: "Code sample for the settings dialog.",
-    samples: { bridgeCommand: { code: "node server/acp-bridge.mjs --root .", lang: "bash" } },
-  },
 }
 
 for (const [file, { doc, samples }] of Object.entries(FILES)) {
