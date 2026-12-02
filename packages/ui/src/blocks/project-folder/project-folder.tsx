@@ -7,7 +7,6 @@ import { LayoutGroup, motion, useReducedMotion } from "motion/react"
 
 import { ArrowUpRightIcon, FolderIcon, XIcon } from "@paneui/ui/icons"
 import { cn } from "@paneui/ui/lib/utils"
-import { IconChip } from "@paneui/ui/components/icon-chip"
 
 export type ProjectFolderFile = {
   id: string
@@ -198,9 +197,7 @@ export function ProjectFolder({
                   transition={{ duration: 0.22, delay: 0.05 }}
                   className="flex items-start gap-3 pr-10"
                 >
-                  <IconChip size="lg" tone="solid">
-                    <FolderIcon />
-                  </IconChip>
+                  <FolderIcon className="mt-0.5 size-6 shrink-0 text-foreground" />
                   <div className="flex min-w-0 flex-col">
                     <DialogPrimitive.Title className="truncate text-lg leading-snug font-semibold">
                       {title}

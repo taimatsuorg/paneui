@@ -44,7 +44,7 @@ const LAYERS: {
   },
   {
     variable: "--radius",
-    value: "0.875rem",
+    value: "0.5rem",
     utility: <Code>rounded-sm … rounded-3xl</Code>,
     usedBy: { en: "All corners", zh: "所有圆角" },
   },

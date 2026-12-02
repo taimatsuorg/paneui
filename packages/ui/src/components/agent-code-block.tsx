@@ -132,7 +132,7 @@ function AgentCodeBlock({
     el.scrollTo({ top: el.scrollHeight, behavior: reduce ? "auto" : "smooth" })
   }, [code, streaming, reduce])
 
-  const copyButton = copyable ? <CodeCopyButton value={() => code} /> : null
+  const copyButton = copyable ? <CodeCopyButton className="rounded-inner" value={() => code} /> : null
 
   return (
     <div
@@ -140,7 +140,7 @@ function AgentCodeBlock({
       data-streaming={streaming || undefined}
       aria-busy={streaming || undefined}
       className={cn(
-        "group/code relative overflow-hidden rounded-xl bg-code text-ui text-foreground shadow-raised",
+        "group/code relative frame-xl frame-inset-1.5 overflow-hidden bg-code text-ui text-foreground shadow-raised",
         className
       )}
       {...props}
@@ -166,7 +166,7 @@ function AgentCodeBlock({
         </div>
       )}
       {filename === undefined && copyButton && (
-        <div className="absolute top-2 right-2 z-10 rounded-control bg-code/80 opacity-0 backdrop-blur-sm transition-opacity duration-150 group-hover/code:opacity-100 group-focus-within/code:opacity-100 pointer-coarse:opacity-100">
+        <div className="absolute top-2 right-2 z-10 rounded-inner bg-code/80 opacity-0 backdrop-blur-sm transition-opacity duration-150 group-hover/code:opacity-100 group-focus-within/code:opacity-100 pointer-coarse:opacity-100">
           {copyButton}
         </div>
       )}

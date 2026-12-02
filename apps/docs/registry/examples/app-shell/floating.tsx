@@ -5,7 +5,7 @@ import * as React from "react"
 import { CalendarDaysIcon, HomeIcon, InboxIcon, SettingsIcon } from "@paneui/ui/icons"
 import { AppShell, AppShellHeader, AppShellMain, AppShellSidebar } from "@paneui/ui/components/app-shell"
 import { SidebarContent, SidebarFooter, SidebarGroup, SidebarItem, SidebarMenu } from "@paneui/ui/components/animated-sidebar"
-import { IconChip } from "@paneui/ui/components/icon-chip"
+import { Avatar, AvatarFallback } from "@paneui/ui/components/avatar"
 
 const NAV = [
   { id: "home", label: "Home", icon: HomeIcon },
@@ -18,9 +18,9 @@ export default function AppShellFloatingLayout() {
   return (
     <AppShell variant="window" layout="floating" shortcut={null} className="h-80 w-full max-w-xl">
       <AppShellHeader>
-        <IconChip tone="solid" size="sm">
-          <span className="text-ui-2xs font-semibold">N</span>
-        </IconChip>
+        <Avatar size="sm" shape="rounded">
+          <AvatarFallback>N</AvatarFallback>
+        </Avatar>
         <span className="text-ui font-semibold">Northwind</span>
       </AppShellHeader>
       <AppShellSidebar aria-label="Workspace">

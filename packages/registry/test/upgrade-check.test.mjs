@@ -56,3 +56,12 @@ test("a stack of system faces only gets no fonts note", () => {
   const system = current.replace(/--font-(sans|mono|serif|heading):[^;]*;/g, "--font-$1: system-ui, sans-serif;")
   assert.doesNotMatch(check(system), /font stack/)
 })
+
+test("earlier default radii (0.6875rem and 0.875rem) get an info note pointing to 0.5rem", () => {
+  assert.doesNotMatch(check(current), /earlier default/)
+  for (const oldRadius of ["0.6875rem", "0.875rem"]) {
+    const prev = current.replace("--radius: 0.5rem;", `--radius: ${oldRadius};`)
+    const out = check(prev)
+    assert.match(out, new RegExp(`--radius is ${oldRadius.replace(".", "\\.")}, an earlier default \\(now 0\\.5rem\\)`))
+  }
+})

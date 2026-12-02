@@ -7,7 +7,6 @@ import { CheckIcon, ChevronDownIcon, ShieldIcon, UndoIcon, WarningIcon } from "@
 import { cn } from "@paneui/ui/lib/utils"
 import { ActionSwapRollText } from "@paneui/ui/components/action-swap-roll"
 import { Button } from "@paneui/ui/components/button"
-import { IconChip } from "@paneui/ui/components/icon-chip"
 import { useLocale } from "@paneui/ui/components/locale-provider"
 import { AGENT_EASE, CodeHighlight, ToolStatusIcon, type CodeLanguage } from "@paneui/ui/components/tool-result"
 
@@ -16,10 +15,10 @@ type ToolApprovalRisk = "low" | "medium" | "high"
 /** What happened after an approval: the call is running, finished or failed. */
 type ToolApprovalStatus = "running" | "done" | "failed"
 
-const RISK: Record<ToolApprovalRisk, { label: "riskLow" | "riskMedium" | "riskHigh"; tone: "neutral" | "warning" | "destructive" }> = {
-  low: { label: "riskLow", tone: "neutral" },
-  medium: { label: "riskMedium", tone: "warning" },
-  high: { label: "riskHigh", tone: "destructive" },
+const RISK: Record<ToolApprovalRisk, { label: "riskLow" | "riskMedium" | "riskHigh"; tone: string }> = {
+  low: { label: "riskLow", tone: "text-muted-foreground" },
+  medium: { label: "riskMedium", tone: "text-warning-text" },
+  high: { label: "riskHigh", tone: "text-destructive-text" },
 }
 const HEIGHT_SPRING = { type: "spring", stiffness: 420, damping: 38, mass: 0.6 } as const
 
@@ -281,9 +280,15 @@ function ToolApproval({
                   )}
                 >
                   <div className="flex min-w-0 flex-1 items-center gap-2">
-                    <IconChip tone={riskInfo.tone} className="rounded-inner">
+                    <span
+                      aria-hidden
+                      className={cn(
+                        "inline-flex shrink-0 items-center justify-center [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+                        riskInfo.tone
+                      )}
+                    >
                       {tileIcon}
-                    </IconChip>
+                    </span>
                     <div className="flex min-w-0 flex-1 flex-col">
                       <span
                         data-slot="tool-approval-title"
@@ -322,7 +327,7 @@ function ToolApproval({
                   <div
                     data-slot="tool-approval-actions"
                     className={cn(
-                      "ms-10 flex shrink-0 flex-wrap items-center gap-1.5",
+                      "ms-6 flex shrink-0 flex-wrap items-center gap-1.5",
                       showAlways ? "@lg/tool-approval:ms-0" : "@sm/tool-approval:ms-0"
                     )}
                   >
@@ -364,9 +369,12 @@ function ToolApproval({
                 exit={{ opacity: 0, transition: fadeOut }}
                 className="flex min-h-6 w-full items-center gap-2"
               >
-                <IconChip size="sm" className="rounded-inner">
+                <span
+                  aria-hidden
+                  className="inline-flex shrink-0 items-center justify-center text-muted-foreground [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0"
+                >
                   {tileIcon}
-                </IconChip>
+                </span>
                 <span className="flex min-w-0 flex-1 items-baseline gap-2">
                   <span className="max-w-full shrink-0 truncate font-medium [&_code]:font-mono [&_code]:text-ui-sm">{lineTitle}</span>
                   {lineTitle !== tool ? (

@@ -90,7 +90,7 @@ Express every fix in the project's own system: Tailwind classes and theme tokens
   `icon-swap`, `presence-initial`.
 - **Springs**: `bounce: 0`, or stiffness/damping at 0.6 of critical damping or more
   (`damping ≥ 1.2 × √(stiffness × mass)`). Checks: `spring-bounce`, `spring-damping`.
-- **Press scale**: only where rule 23 allows it, at `0.96` over 150ms, never below `0.95`, never on a
+- **Press scale**: only where rule 22 allows it, at `0.96` over 150ms, never below `0.95`, never on a
   disabled control. Checks: `no-press-scale`, `press-scale-floor`.
 
 ## Performance
@@ -139,13 +139,13 @@ Common polish advice that this library deliberately doesn't follow, and why:
 
 | Advice | Here | Why |
 | --- | --- | --- |
-| Scale every button to 0.96 on press, with an opt-out prop | No press scale on standard controls (rule 23) | Native desktop controls answer a press with a fill; scaling every button makes dense screens feel springy. The 0.96 value and the 0.95 floor are kept where a press scale is allowed. |
+| Scale every button to 0.96 on press, with an opt-out prop | No press scale on standard controls (rule 22) | Native desktop controls answer a press with a fill; scaling every button makes dense screens feel springy. The 0.96 value and the 0.95 floor are kept where a press scale is allowed. |
 | 40px minimum targets in dense desktop UI, 44px on touch | 24px on desktop, 44px under `pointer-coarse:` | Controls are 24–32px tall by design (rule 13); 24px is the accessibility floor, and the touch size still applies on touch. |
 | `cubic-bezier(0.2, 0, 0, 1)` for CSS icon cross-fades | `cubic-bezier(0.22, 1, 0.36, 1)` | One ease-out curve for the whole library. |
 
 Two former differences now follow the advice: icon stroke follows the text weight (as two tiers, not a
 width per glyph) and nav glyphs are outline with a filled active state where the row has no fill (Icons,
-above; rules 41 and 42).
+above; rules 40 and 41).
 
 ## Reviewing a screen
 

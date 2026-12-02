@@ -11,7 +11,6 @@ import {
   InboxFilledIcon,
   InboxIcon,
   RefreshIcon,
-  ServerIcon,
   TerminalIcon,
   TerminalSquareIcon,
   UserIcon,
@@ -23,7 +22,6 @@ import { BrandIcon } from "@paneui/ui/components/brand-icon"
 import { Button } from "@paneui/ui/components/button"
 import { Card, CardDescription, CardHeader, CardTitle } from "@paneui/ui/components/card"
 import { FileTree } from "@paneui/ui/components/file-tree"
-import { IconChip } from "@paneui/ui/components/icon-chip"
 import { Input } from "@paneui/ui/components/input"
 import { Switch } from "@paneui/ui/components/switch"
 
@@ -350,29 +348,6 @@ export const SKILL_EXAMPLES: Record<string, SkillExample> = {
         <NavRow icon={<CalendarIcon />} label="Calendar" />
         <NavRow icon={<TerminalIcon />} label="Terminal" />
       </Panel>
-    ),
-  },
-  "frame-title-icons-keep-nav-icons-bare": {
-    kind: "live",
-    good: (
-      <div className="flex w-60 items-center gap-3 rounded-xl bg-card p-3 shadow-raised">
-        <IconChip>
-          <ServerIcon />
-        </IconChip>
-        <div className="flex min-w-0 flex-col">
-          <span className="text-ui font-medium">Database</span>
-          <span className="text-ui-xs text-muted-foreground">3 replicas</span>
-        </div>
-      </div>
-    ),
-    bad: (
-      <div className="flex w-60 items-center gap-3 rounded-xl bg-card p-3 shadow-raised">
-        <ServerIcon className="size-7 text-primary-text" />
-        <div className="flex min-w-0 flex-col">
-          <span className="text-ui font-medium">Database</span>
-          <span className="text-ui-xs text-muted-foreground">3 replicas</span>
-        </div>
-      </div>
     ),
   },
   "use-real-brand-marks-for-other-products": {

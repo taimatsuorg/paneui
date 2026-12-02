@@ -58,10 +58,6 @@ export const DOC_SUMMARIES: Record<string, Localized> = {
     "en": "Switches the accent colour at runtime with one attribute.",
     "zh": "在运行时切换主题色。"
   },
-  "icon-chip": {
-    "en": "Frames an icon so card and section headers match.",
-    "zh": "为标题图标提供统一的底框。"
-  },
   "brand-icon": {
     "en": "Shows brand logos.",
     "zh": "显示品牌标志。"

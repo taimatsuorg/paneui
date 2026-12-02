@@ -10,7 +10,6 @@
  *
  * Usage system (full version in .agents/skills/paneui-design/references/icons.md):
  * - Nav / sidebar / palette icons: 16px, muted; active = foreground; bare.
- * - Title / header / card icons sit in an IconChip (@paneui/icon-chip).
  * - Inline icons inherit size and colour from their button, badge or text.
  * - <Name>FilledIcon: the filled glyph for the active item of a nav without a row fill (tab bar).
  * - Stroke tier: `weight="bold"` or an ancestor's `icon-bold` class thickens line strokes 1.2x
@@ -704,8 +703,28 @@ export const TagIcon = (p: IconProps) => (
 
 export const PinIcon = (p: IconProps) => (
   <Icon {...p}>
+    <path {...line} d="M 16.6 5.08 A 1.6 1.6 0 0 0 14.16 5.3 L 13.13 6.77 A 3.7 3.7 0 0 1 10.5 8.33 L 7.89 8.62 A 1.6 1.6 0 0 0 6.93 9.08 L 6.72 9.29 A 0.79 0.79 0 0 0 6.72 10.41 L 13.59 17.28 A 0.79 0.79 0 0 0 14.71 17.28 L 14.92 17.07 A 1.6 1.6 0 0 0 15.38 16.11 L 15.67 13.5 A 3.7 3.7 0 0 1 17.23 10.87 L 18.7 9.84 A 1.6 1.6 0 0 0 18.92 7.4 L 16.6 5.08 Z" />
+    <path {...line} d="M 10.16 13.84 L 3.72 20.28" />
+  </Icon>
+);
+
+export const PinFilledIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <path {...fillShape} d="M 16.6 5.08 A 1.6 1.6 0 0 0 14.16 5.3 L 13.13 6.77 A 3.7 3.7 0 0 1 10.5 8.33 L 7.89 8.62 A 1.6 1.6 0 0 0 6.93 9.08 L 6.72 9.29 A 0.79 0.79 0 0 0 6.72 10.41 L 13.59 17.28 A 0.79 0.79 0 0 0 14.71 17.28 L 14.92 17.07 A 1.6 1.6 0 0 0 15.38 16.11 L 15.67 13.5 A 3.7 3.7 0 0 1 17.23 10.87 L 18.7 9.84 A 1.6 1.6 0 0 0 18.92 7.4 L 16.6 5.08 Z" />
+    <path {...line} d="M 10.16 13.84 L 3.72 20.28" />
+  </Icon>
+);
+
+export const MapPinIcon = (p: IconProps) => (
+  <Icon {...p}>
     <path {...line} d="M12 2.5a7.5 7.5 0 0 0-7.5 7.5c0 4.6 4.5 8.8 6.3 10.4.7.6 1.7.6 2.4 0 1.8-1.6 6.3-5.8 6.3-10.4A7.5 7.5 0 0 0 12 2.5z" />
     <circle {...line} cx="12" cy="10" r="2.75" />
+  </Icon>
+);
+
+export const MapPinFilledIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <path {...fillShape} d="M12 2.5a7.5 7.5 0 0 0-7.5 7.5c0 4.6 4.5 8.8 6.3 10.4.7.6 1.7.6 2.4 0 1.8-1.6 6.3-5.8 6.3-10.4A7.5 7.5 0 0 0 12 2.5zM8.25 10a3.75 3.75 0 1 0 7.5 0a3.75 3.75 0 1 0-7.5 0z" />
   </Icon>
 );
 

@@ -44,7 +44,7 @@ export const ITEMS = [
     type: "registry:theme",
     title: "Theme",
     description: "Design tokens every component reads.",
-    cssVars: { light: { primary: "#0090ff", "primary-subtle": "#008ff519", radius: "0.875rem" }, dark: { primary: "#0090ff" } },
+    cssVars: { light: { primary: "#0090ff", "primary-subtle": "#008ff519", radius: "0.5rem" }, dark: { primary: "#0090ff" } },
     meta: { category: "Foundations", version: "2.8" },
   },
   { name: "theme-blue", type: "registry:theme", title: "Theme: Blue", description: "Blue accent.", cssVars: { light: { primary: "#0090ff" } }, registryDependencies: ["@paneui/theme"], meta: { category: "Foundations", hidden: true } },
@@ -89,7 +89,7 @@ export function makeProject({ components = {}, files = {} } = {}) {
   }
   write(dir, "components.json", JSON.stringify(json, null, 2))
   write(dir, "tsconfig.json", `{\n  // comments are allowed\n  "compilerOptions": { "paths": { "@/*": ["./*"] }, },\n}\n`)
-  write(dir, "app/globals.css", ":root {\n  --primary: #0090ff;\n  --primary-subtle: #008ff519;\n  --radius: 0.875rem;\n}\n")
+  write(dir, "app/globals.css", ":root {\n  --primary: #0090ff;\n  --primary-subtle: #008ff519;\n  --radius: 0.5rem;\n}\n")
   for (const [p, content] of Object.entries(files)) write(dir, p, content)
   return dir
 }

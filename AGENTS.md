@@ -1,7 +1,7 @@
 # PaneUI — start here
 <!-- repo-governance: v3 -->
 
-React component registry (`@paneui/*`), Astro documentation site, Native showcase, and `@taimatsu/paneui` CLI in a pnpm workspace. Agents write, review, and verify here; design rules live in [`.agents/skills/paneui-design/SKILL.md`](.agents/skills/paneui-design/SKILL.md) (read before any UI change), and the owner guards the decisions below.
+React component registry (`@paneui/*`), Astro documentation site, and `@taimatsu/paneui` CLI in a pnpm workspace. Agents write, review, and verify here; design rules live in [`.agents/skills/paneui-design/SKILL.md`](.agents/skills/paneui-design/SKILL.md) (read before any UI change), and the owner guards the decisions below.
 
 ## Align before you work
 
@@ -24,11 +24,9 @@ Each module owns its docs and index; this table only points to them (two hops to
 | --- | --- | --- |
 | `apps/docs` | Astro docs site, studio component pages, examples, templates, `/docs/*.md` | [`apps/docs/README.md`](apps/docs/README.md) |
 | `apps/icons-worker` | Standalone public `/icons` Web UI (`icons.paneui.dev`) + Cloudflare Worker & D1 MCP API | [`apps/icons-worker/README.md`](apps/icons-worker/README.md) |
-| `apps/native` | Independent React Native showcase (`/native/`) | [`apps/native/README.md`](apps/native/README.md) |
 | `apps/desktop` | Electron shell wrapping the `vscode` template (separate install) | [`apps/desktop/README.md`](apps/desktop/README.md) |
-| `packages/ui` | Web components, blocks, rounded/emoji icons, utilities | [`packages/ui/README.md`](packages/ui/README.md) |
-| `packages/ui-native` | React Native UI components | [`packages/ui-native/README.md`](packages/ui-native/README.md) |
-| `packages/tokens` | Generated CSS themes (`globals.css`, `theme-accents.css`) and Native colour roles | [`packages/tokens/README.md`](packages/tokens/README.md) |
+| `packages/ui` | Web components, blocks, rounded icons, utilities | [`packages/ui/README.md`](packages/ui/README.md) |
+| `packages/tokens` | Generated CSS themes (`globals.css`, `theme-accents.css`) | [`packages/tokens/README.md`](packages/tokens/README.md) |
 | `packages/core` | Platform-independent types and state (zero DOM/Native imports) | [`packages/core/README.md`](packages/core/README.md) |
 | `packages/registry` | `registry.json` manifest, import rewriting, `@paneui/upgrade-check` | [`packages/registry/README.md`](packages/registry/README.md) |
 | `packages/cli` | `@taimatsu/paneui` npm CLI (`init`, `add`, `update`, `theme`) | [`packages/cli/README.md`](packages/cli/README.md) |
@@ -41,11 +39,11 @@ Each module owns its docs and index; this table only points to them (two hops to
 | --- | --- |
 | Install | `pnpm install` (desktop shell separately: `pnpm --dir apps/desktop install`) |
 | Design check & self-test | `pnpm design:check && pnpm design:test` |
-| Tests & contrast | `pnpm registry:test && pnpm cli:test && pnpm test:locales && pnpm test:labels && pnpm test:pages && pnpm test:highlight && pnpm tokens:contrast` |
+| Tests & contrast | `pnpm registry:test && pnpm cli:test && pnpm test:locales && pnpm test:labels && pnpm test:highlight && pnpm tokens:contrast` |
 | Typecheck | `pnpm typecheck` (`@paneui/docs` has 19 pre-existing `next`/`next/og` template errors; see [`docs/CONTRIBUTING.md`](docs/CONTRIBUTING.md)) |
 | Lint | `pnpm exec eslint <changed-files>` (repo-wide `pnpm lint` fails on pre-existing `.astro/*` and `icons/*`) |
 | Generate | `pnpm tokens:gen`, `pnpm docs:gen`, `pnpm registry:build` |
-| Build & Markdown audit | `pnpm build && pnpm docs:md:audit` (`pnpm build:cloudflare` merges `/native/`) |
+| Build & Markdown audit | `pnpm build && pnpm docs:md:audit` |
 
 ## Documents
 

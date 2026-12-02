@@ -5,7 +5,6 @@ import { useLocale } from "@paneui/ui/components/locale-provider"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 
 import { cn } from "@paneui/ui/lib/utils"
-import { IconChip } from "@paneui/ui/components/icon-chip"
 
 /*
  * A navigation rail of compact ticks. Pointing at the rail grows the ticks
@@ -62,7 +61,12 @@ function DefaultPreview({ item }: { item: PreviewRailItem }) {
   return (
     <div className="flex items-start gap-2.5">
       {item.icon && (
-        <IconChip className="-mt-0.5">{item.icon}</IconChip>
+        <span
+          aria-hidden
+          className="mt-0.5 inline-flex shrink-0 items-center justify-center text-muted-foreground [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0"
+        >
+          {item.icon}
+        </span>
       )}
       <div className="min-w-0">
         <p className="text-ui font-medium text-popover-foreground">{item.label}</p>

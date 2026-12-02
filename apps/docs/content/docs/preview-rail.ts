@@ -71,7 +71,7 @@ export default {
         { name: "id", type: "string", required: true, description: { en: "Unique id.", zh: "唯一 id。" } },
         { name: "label", type: "string", required: true, description: { en: "Accessible name and preview title.", zh: "供无障碍使用的名称和预览标题。" } },
         { name: "description", type: "ReactNode", description: { en: "Preview body text.", zh: "预览正文文本。" } },
-        { name: "icon", type: "ReactNode", description: { en: "Leading icon, shown in an `IconChip` in the default preview.", zh: "前置图标，在默认预览中显示在 `IconChip` 内。" } },
+        { name: "icon", type: "ReactNode", description: { en: "Leading icon shown in the default preview.", zh: "默认预览中显示的前置图标。" } },
         { name: "href", type: "string", description: { en: "Render the tick as a link.", zh: "将刻度渲染为链接。" } },
         { name: "target", type: "HTMLAttributeAnchorTarget", description: { en: "Link target.", zh: "链接目标。" } },
         { name: "rel", type: "string", description: { en: "Link rel. Defaults to `noreferrer noopener` for `_blank`.", zh: "链接 rel。对于 `_blank` 默认是 `noreferrer noopener`。" } },

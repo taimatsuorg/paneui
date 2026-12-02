@@ -90,7 +90,7 @@ export default {
     },
     {
       "name": "AlertDialogMedia",
-      "description": { en: "Slot above the title for an `IconChip`.", zh: "标题上方用于 `IconChip` 的槽位。" },
+      "description": { en: "Slot above the title for an icon or media.", zh: "标题上方用于图标或媒体的槽位。" },
       "extends": "div",
       "props": []
     },

@@ -1,5 +1,4 @@
 import { BellIcon, CalendarDaysIcon, CartIcon, EditIcon, HeartIcon, StarIcon } from "@paneui/ui/icons"
-import { IconChip } from "@paneui/ui/components/icon-chip"
 import { ScrollReveal } from "@paneui/ui/components/scroll-reveal"
 import { SmoothScroll } from "@paneui/ui/components/smooth-scroll"
 
@@ -20,9 +19,7 @@ export default function ScrollRevealDemo() {
         {UPDATES.map(({ icon: Icon, title, body }, i) => (
           <ScrollReveal key={title} once={false} from={i % 2 ? "right" : "left"} amount={0.6}>
             <div className="flex items-center gap-3 rounded-2xl bg-card p-4 shadow-raised">
-              <IconChip tone="primary">
-                <Icon />
-              </IconChip>
+              <Icon className="size-5 shrink-0 text-primary-text" />
               <div>
                 <p className="text-sm font-medium">{title}</p>
                 <p className="text-sm text-muted-foreground">{body}</p>

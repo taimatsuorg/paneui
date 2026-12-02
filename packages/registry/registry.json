@@ -143,10 +143,10 @@
           "font-weight-bold": "700",
           "container-reading": "68ch",
           "container-page": "76rem",
-          "radius": "0.875rem"
+          "radius": "0.5rem"
         },
         "light": {
-          "radius": "0.875rem",
+          "radius": "0.5rem",
           "radius-max": "1rem",
           "background": "oklch(100% 0 0)",
           "card": "oklch(100% 0 0)",
@@ -1257,91 +1257,6 @@
           "path": ".agents/skills/paneui-design/examples/viewport-zoom/good.tsx",
           "type": "registry:file",
           "target": "~/.agents/skills/paneui-design/examples/viewport-zoom/good.tsx"
-        },
-        {
-          "path": ".agents/skills/paneui-design/references/platforms.md",
-          "type": "registry:file",
-          "target": "~/.agents/skills/paneui-design/references/platforms.md"
-        },
-        {
-          "path": ".agents/skills/paneui-design/references/web.md",
-          "type": "registry:file",
-          "target": "~/.agents/skills/paneui-design/references/web.md"
-        },
-        {
-          "path": ".agents/skills/paneui-design/references/native.md",
-          "type": "registry:file",
-          "target": "~/.agents/skills/paneui-design/references/native.md"
-        },
-        {
-          "path": ".agents/skills/paneui-design/scripts/native-checks.mjs",
-          "type": "registry:file",
-          "target": "~/.agents/skills/paneui-design/scripts/native-checks.mjs"
-        },
-        {
-          "path": ".agents/skills/paneui-design/examples/native-colors/good.tsx",
-          "type": "registry:file",
-          "target": "~/.agents/skills/paneui-design/examples/native-colors/good.tsx"
-        },
-        {
-          "path": ".agents/skills/paneui-design/examples/native-colors/bad.tsx",
-          "type": "registry:file",
-          "target": "~/.agents/skills/paneui-design/examples/native-colors/bad.tsx"
-        },
-        {
-          "path": ".agents/skills/paneui-design/examples/native-touch-target/good.tsx",
-          "type": "registry:file",
-          "target": "~/.agents/skills/paneui-design/examples/native-touch-target/good.tsx"
-        },
-        {
-          "path": ".agents/skills/paneui-design/examples/native-touch-target/bad.tsx",
-          "type": "registry:file",
-          "target": "~/.agents/skills/paneui-design/examples/native-touch-target/bad.tsx"
-        },
-        {
-          "path": ".agents/skills/paneui-design/examples/native-font-scaling/good.tsx",
-          "type": "registry:file",
-          "target": "~/.agents/skills/paneui-design/examples/native-font-scaling/good.tsx"
-        },
-        {
-          "path": ".agents/skills/paneui-design/examples/native-font-scaling/bad.tsx",
-          "type": "registry:file",
-          "target": "~/.agents/skills/paneui-design/examples/native-font-scaling/bad.tsx"
-        },
-        {
-          "path": ".agents/skills/paneui-design/examples/native-accessibility/good.tsx",
-          "type": "registry:file",
-          "target": "~/.agents/skills/paneui-design/examples/native-accessibility/good.tsx"
-        },
-        {
-          "path": ".agents/skills/paneui-design/examples/native-accessibility/bad.tsx",
-          "type": "registry:file",
-          "target": "~/.agents/skills/paneui-design/examples/native-accessibility/bad.tsx"
-        },
-        {
-          "path": ".agents/skills/paneui-design/examples/native-radius/good.tsx",
-          "type": "registry:file",
-          "target": "~/.agents/skills/paneui-design/examples/native-radius/good.tsx"
-        },
-        {
-          "path": ".agents/skills/paneui-design/examples/native-radius/bad.tsx",
-          "type": "registry:file",
-          "target": "~/.agents/skills/paneui-design/examples/native-radius/bad.tsx"
-        },
-        {
-          "path": ".agents/skills/paneui-design/examples/platform-boundary/good.tsx",
-          "type": "registry:file",
-          "target": "~/.agents/skills/paneui-design/examples/platform-boundary/good.tsx"
-        },
-        {
-          "path": ".agents/skills/paneui-design/examples/platform-boundary/bad.tsx",
-          "type": "registry:file",
-          "target": "~/.agents/skills/paneui-design/examples/platform-boundary/bad.tsx"
-        },
-        {
-          "path": ".agents/skills/paneui-design/scripts/native-checks.test.mjs",
-          "type": "registry:file",
-          "target": "~/.agents/skills/paneui-design/scripts/native-checks.test.mjs"
         }
       ],
       "meta": {
@@ -1383,28 +1298,6 @@
       "meta": {
         "category": "Foundations",
         "hidden": true
-      }
-    },
-    {
-      "name": "icon-chip",
-      "type": "registry:ui",
-      "title": "Icon Chip",
-      "description": "Frames an icon so card and section headers match.",
-      "dependencies": [
-        "@base-ui/react",
-        "class-variance-authority"
-      ],
-      "registryDependencies": [
-        "@paneui/theme"
-      ],
-      "files": [
-        {
-          "path": "packages/ui/src/components/icon-chip.tsx",
-          "type": "registry:ui"
-        }
-      ],
-      "meta": {
-        "category": "Foundations"
       }
     },
     {
@@ -1651,7 +1544,6 @@
         "@paneui/button-stateful",
         "@paneui/checkbox",
         "@paneui/field",
-        "@paneui/icon-chip",
         "@paneui/input",
         "@paneui/password-input",
         "@paneui/stat-card",
@@ -2034,6 +1926,7 @@
         "@paneui/agent-composer",
         "@paneui/avatar-generator",
         "@paneui/badge",
+        "@paneui/bar-list",
         "@paneui/bottom-sheet",
         "@paneui/brand-icon",
         "@paneui/button",
@@ -2044,6 +1937,7 @@
         "@paneui/file-diff",
         "@paneui/file-tree",
         "@paneui/input",
+        "@paneui/kbd",
         "@paneui/loader",
         "@paneui/menu",
         "@paneui/message",
@@ -2052,11 +1946,18 @@
         "@paneui/project-sidebar",
         "@paneui/resizable",
         "@paneui/scroll-area",
+        "@paneui/segmented-control",
+        "@paneui/select",
+        "@paneui/settings-section",
+        "@paneui/stat-card",
         "@paneui/streaming-response",
+        "@paneui/switch",
         "@paneui/tab-strip",
         "@paneui/terminal-view",
         "@paneui/theme-toggle",
-        "@paneui/tooltip"
+        "@paneui/tooltip",
+        "@paneui/trend-chart",
+        "@paneui/usage-meter"
       ],
       "files": [
         {
@@ -2103,6 +2004,11 @@
           "path": "apps/docs/registry/templates/agent-workspace/parts/chat-stage.tsx",
           "type": "registry:component",
           "target": "components/agent-workspace/parts/chat-stage.tsx"
+        },
+        {
+          "path": "apps/docs/registry/templates/agent-workspace/parts/workspace-settings.tsx",
+          "type": "registry:component",
+          "target": "components/agent-workspace/parts/workspace-settings.tsx"
         }
       ],
       "meta": {
@@ -2128,7 +2034,6 @@
         "@paneui/code-block",
         "@paneui/command-palette",
         "@paneui/drawer",
-        "@paneui/icon-chip",
         "@paneui/icons",
         "@paneui/kbd",
         "@paneui/navigation-menu",
@@ -3699,7 +3604,6 @@
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icon-chip",
         "@paneui/locale-provider"
       ],
       "files": [
@@ -3990,7 +3894,6 @@
         "@paneui/theme",
         "@paneui/icons",
         "@paneui/action-swap-roll",
-        "@paneui/icon-chip",
         "@paneui/locale-provider",
         "@paneui/highlight"
       ],
@@ -4093,7 +3996,6 @@
         "@paneui/icons",
         "@paneui/button",
         "@paneui/tool-result",
-        "@paneui/icon-chip",
         "@paneui/action-swap-roll",
         "@paneui/locale-provider"
       ],
@@ -4719,7 +4621,6 @@
         "@paneui/badge",
         "@paneui/button",
         "@paneui/icons",
-        "@paneui/icon-chip",
         "@paneui/locale-provider"
       ],
       "files": [
@@ -4821,7 +4722,6 @@
         "@paneui/todo-list",
         "@paneui/reasoning-text",
         "@paneui/agent-progress",
-        "@paneui/icon-chip",
         "@paneui/locale-provider"
       ],
       "files": [
@@ -4845,7 +4745,6 @@
       "registryDependencies": [
         "@paneui/theme",
         "@paneui/icons",
-        "@paneui/icon-chip",
         "@paneui/locale-provider"
       ],
       "files": [
@@ -5034,7 +4933,6 @@
       "registryDependencies": [
         "@paneui/theme",
         "@paneui/icons",
-        "@paneui/icon-chip",
         "@paneui/locale-provider"
       ],
       "files": [

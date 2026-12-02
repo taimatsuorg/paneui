@@ -7,7 +7,6 @@ import { Badge } from "@paneui/ui/components/badge"
 import { Button } from "@paneui/ui/components/button"
 import { Card, CardDescription, CardHeader, CardTitle } from "@paneui/ui/components/card"
 import { CodeBlock } from "@paneui/ui/components/code-block"
-import { IconChip } from "@paneui/ui/components/icon-chip"
 import { Outline, OutlinePopover } from "@paneui/ui/components/outline"
 import { Popover, PopoverContent, PopoverTrigger } from "@paneui/ui/components/popover"
 import { Separator } from "@paneui/ui/components/separator"
@@ -215,9 +214,7 @@ export function HomeLayout() {
             {SECTIONS.map((s) => (
               <Card key={s.id} interactive render={<a href="#" />}>
                 <CardHeader>
-                  <IconChip>
-                    <s.icon />
-                  </IconChip>
+                  <s.icon className="size-5 shrink-0 text-muted-foreground" />
                   <CardTitle className="mt-2">{s.title}</CardTitle>
                   <CardDescription>{s.description}</CardDescription>
                 </CardHeader>

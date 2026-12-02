@@ -64,7 +64,7 @@ function AlertDialogHeader({ className, ...props }: React.ComponentProps<"div">)
   )
 }
 
-/** An IconChip or icon above the title. */
+/** An icon or media above the title. */
 function AlertDialogMedia({ className, ...props }: React.ComponentProps<"div">) {
   return <div data-slot="alert-dialog-media" className={cn("mb-2 flex", className)} {...props} />
 }

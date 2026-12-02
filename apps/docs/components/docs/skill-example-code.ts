@@ -13,13 +13,6 @@ export type SkillCodeExample = { lang: string; good: string; bad: string }
  * --self-test keeps them honest).
  */
 export const SKILL_EXAMPLE_FILES: Record<string, string> = {
-  "native-colors": "native-colors",
-  "native-touch-target": "native-touch-target",
-  "native-font-scaling": "native-font-scaling",
-  "native-accessibility": "native-accessibility",
-  "native-radius": "native-radius",
-  "platform-boundary": "platform-boundary",
-
   "give-every-target-24px-to-land-on": "hit-area",
   "trim-the-icon-side-of-a-button": "optical-icon-padding",
   "outline-images-with-a-neutral-hairline": "media-outline",

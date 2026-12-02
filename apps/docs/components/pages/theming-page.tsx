@@ -90,12 +90,12 @@ const TYPE: { cls: string; size: string; use: Prose }[] = [
 ]
 
 const RADII: { cls: string; corner: string; px: string; use: Prose }[] = [
-  { cls: "rounded-xs", corner: "rounded-tl-xs", px: "3.5px", use: { en: "Search highlights, favicons and tiny segments.", zh: "搜索高亮、网站图标和极小的分段。" } },
-  { cls: "rounded-sm", corner: "rounded-tl-sm", px: "7px", use: { en: "Checkboxes, extra-small buttons, keys and small chips.", zh: "复选框、超小按钮、按键和小标签。" } },
-  { cls: "rounded-md", corner: "rounded-tl-md", px: "10.5px", use: { en: "Tab indicators inside a p-0.5 list.", zh: "p-0.5 列表中的标签页指示器。" } },
-  { cls: "rounded-lg", corner: "rounded-tl-lg", px: "14px", use: { en: "Controls and menu rows.", zh: "控件和菜单行。" } },
-  { cls: "rounded-xl", corner: "rounded-tl-xl", px: "16px", use: { en: "Cards, tables and code blocks (capped at --radius-max).", zh: "卡片、表格和代码块（停在 --radius-max 上限）。" } },
-  { cls: "rounded-2xl", corner: "rounded-tl-2xl", px: "16px", use: { en: "Menus and popups, two-layer inset cards (capped at --radius-max).", zh: "菜单和弹出层，以及双层内嵌卡片（停在 --radius-max 上限）。" } },
+  { cls: "rounded-xs", corner: "rounded-tl-xs", px: "2px", use: { en: "Search highlights, favicons and tiny segments.", zh: "搜索高亮、网站图标和极小的分段。" } },
+  { cls: "rounded-sm", corner: "rounded-tl-sm", px: "4px", use: { en: "Checkboxes, extra-small buttons, keys and small chips.", zh: "复选框、超小按钮、按键和小标签。" } },
+  { cls: "rounded-md", corner: "rounded-tl-md", px: "6px", use: { en: "Tab indicators inside a p-0.5 list.", zh: "p-0.5 列表中的标签页指示器。" } },
+  { cls: "rounded-lg", corner: "rounded-tl-lg", px: "8px", use: { en: "Controls and menu rows.", zh: "控件和菜单行。" } },
+  { cls: "rounded-xl", corner: "rounded-tl-xl", px: "10px", use: { en: "Cards, tables and code blocks.", zh: "卡片、表格和代码块。" } },
+  { cls: "rounded-2xl", corner: "rounded-tl-2xl", px: "12px", use: { en: "Menus and popups, two-layer inset cards.", zh: "菜单和弹出层，以及双层内嵌卡片。" } },
   { cls: "rounded-3xl", corner: "rounded-tl-3xl", px: "16px", use: { en: "Dialogs, drawers and big panels.", zh: "对话框、抽屉和大面板。" } },
   { cls: "rounded-4xl", corner: "rounded-tl-4xl", px: "16px", use: { en: "Kept for older code; sits at the 16px cap.", zh: "为旧代码保留；停在 16px 上限。" } },
   { cls: "rounded-5xl", corner: "rounded-tl-5xl", px: "16px", use: { en: "Kept for older code; sits at the 16px cap.", zh: "为旧代码保留；停在 16px 上限。" } },
@@ -418,18 +418,18 @@ export default function ThemingPage({ site, data }: { site: SiteProps; data: The
           <T
             en={
               <>
-                Every step is a multiple of <Code>--radius</Code> (fixed at <Code>0.875rem</Code>, <Code>xl</Code>), and stops
+                Every step is a multiple of <Code>--radius</Code> (fixed at <Code>0.5rem</Code>, <Code>m</Code>), and stops
                 at <Code>--radius-max</Code> (16px): larger corners turn controls into pills and push nested parts apart. Keep nested
                 corners concentric, with the inner radius equal to the outer radius minus the padding between them. That is why{" "}
-                <Code>p-1</Code> menus (<Code>rounded-2xl</Code>, 16px) use <Code>rounded-inner</Code> (12px) on rows. Use <Code>rounded-full</Code>{" "}
+                <Code>p-1</Code> menus (<Code>rounded-2xl</Code>, 12px) use <Code>rounded-inner</Code> (8px) on rows. Use <Code>rounded-full</Code>{" "}
                 only for shapes that are actually round.
               </>
             }
             zh={
               <>
-                每一级都是 <Code>--radius</Code>（固定为 <Code>0.875rem</Code>，即 <Code>xl</Code>）的倍数，并上限于 <Code>--radius-max</Code>（16px）：
+                每一级都是 <Code>--radius</Code>（固定为 <Code>0.5rem</Code>，即 <Code>m</Code>）的倍数，并上限于 <Code>--radius-max</Code>（16px）：
                 更大的圆角会把控件变成胶囊形，并把嵌套的部分推开。嵌套圆角要保持同心，内圆角等于外圆角减去两者之间的内边距。这也是{" "}
-                <Code>p-1</Code> 菜单（<Code>rounded-2xl</Code>，16px）中的行使用 <Code>rounded-inner</Code>（12px）的原因。<Code>rounded-full</Code>{" "}
+                <Code>p-1</Code> 菜单（<Code>rounded-2xl</Code>，12px）中的行使用 <Code>rounded-inner</Code>（8px）的原因。<Code>rounded-full</Code>{" "}
                 只用于真正圆形的形状。
               </>
             }

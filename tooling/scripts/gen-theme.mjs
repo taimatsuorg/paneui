@@ -330,7 +330,7 @@ const SHADOWS = {
 function tokenBlock(sel, values, mode) {
   const lines = [`${sel} {`]
   if (mode === "light") {
-    lines.push("  --radius: 0.875rem;", "  /* The largest radius any token reaches (16px cap). */", "  --radius-max: 1rem;", "")
+    lines.push("  --radius: 0.5rem;", "  /* The largest radius any token reaches (16px cap). */", "  --radius-max: 1rem;", "")
   }
   for (const [comment, keys] of GROUPS) {
     lines.push(`  /* ${comment} */`)

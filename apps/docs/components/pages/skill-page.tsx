@@ -67,7 +67,7 @@ const RULE_ZH: Record<number, { title: string; why: string }> = {
   },
   8: {
     title: "所有圆角都从基础圆角推导",
-    why: "基于 `--radius`（默认固定为 `0.875rem` / `xl`）推导的变量让圆角保持统一，而不是写死的像素圆角。",
+    why: "基于 `--radius`（默认固定为 `0.5rem` / `m`）推导的变量让圆角保持统一，而不是写死的像素圆角。",
   },
   9: {
     title: "使用界面文字层级",
@@ -114,98 +114,94 @@ const RULE_ZH: Record<number, { title: string; why: string }> = {
     why: "一个分组里出现两套字形，看起来像两个不同的产品。",
   },
   20: {
-    title: "标题图标加外框，导航图标保持裸放",
-    why: "外框把图标标为卡片的主题；放在列表里就是干扰。",
-  },
-  21: {
     title: "其他产品使用真实品牌图标",
     why: "重绘或近似的标志在熟悉品牌的人看来就是错的。",
   },
-  22: {
+  21: {
     title: "人和工作区用头像表示",
     why: "头像表达“谁”；那个位置的通用图标什么也没说。",
   },
-  23: {
+  22: {
     title: "按下时用填充回应",
     why: "原生控件按下时不会缩小；让每个按钮都缩放会让界面感觉弹来弹去。",
   },
-  24: {
+  23: {
     title: "过渡明确的属性，时长要短",
     why: "`transition-all` 会动画你没打算动的布局，慢速悬停会显得卡顿。",
   },
-  25: {
+  24: {
     title: "根据减少动态效果限制位移",
     why: "位移、缩放和模糊会让部分读者不适；透明度渐变也能表达同样的变化。",
   },
-  26: {
+  25: {
     title: "键盘聚焦时显示焦点环",
     why: "键盘用户需要看到自己在哪；悬停样式帮不到他们。",
   },
-  27: {
+  26: {
     title: "让预览自己说明",
     why: "实时预览已经展示了外观、布局和状态；重复描述的文案只是噪音。",
   },
-  28: {
+  27: {
     title: "描述只用一句朴素的话",
     why: "组件库描述同时是页面导语、搜索文本和 meta 标签。",
   },
-  29: {
+  28: {
     title: "不要写冒号列表或堆叠形容词",
     why: "“X：a、b、c 和 d”和“强大、无缝”读起来都像填充内容。",
   },
-  30: {
+  29: {
     title: "描述它做什么，而不是它来自哪里",
     why: "“区块编辑器”、“语法高亮器”、“桌面密度”。注释、文案和文档里不写来源说明，也不写模仿某项目风格的措辞；许可声明只放在一个声明文件里。包名只在需要处保留：导入、依赖和安装命令。",
   },
-  31: {
+  30: {
     title: "模板片段不要与组件库条目同名",
     why: "片段文件与条目同名（`parts/avatar.tsx` 紧邻 `avatar` 条目）会在安装和导入时冲突。",
   },
-  32: {
+  31: {
     title: "主题更新后运行升级检查",
     why: "CLI 会新增并更新主题变量，但从不删除，因此移除的变量会残留。",
   },
-  33: {
+  32: {
     title: "每个点击目标都留出 24px",
     why: "16px 的复选框或关闭按钮用触控板都难命中，用手指更难。",
   },
-  34: {
+  33: {
     title: "收窄按钮图标一侧的内边距",
     why: "图标的侧边空白会额外占位，等量的内边距会把内容推离中心。",
   },
-  35: {
+  34: {
     title: "用中性细线给图片描边",
     why: "没有边缘时浅色照片会融进白色卡片；灰色边框会带上表面的色调。",
   },
-  36: {
+  35: {
     title: "图标切换用交叉淡入淡出",
     why: "从复制直接切成对勾的字形很容易被忽略；就地变化才读作新的状态。",
   },
-  37: {
+  36: {
     title: "状态用过渡，一次性动画用关键帧",
     why: "状态中途翻转时过渡会重新定目标；关键帧会重新开始并跳变。",
   },
-  38: {
+  37: {
     title: "离场比入场更安静",
     why: "视线已经移向接下来的内容；过大的退场会把它拉回来。",
   },
-  39: {
+  38: {
     title: "用 CSS 改变图标颜色，保留描边和网格",
     why: "更粗的描边、偏离网格的尺寸或写死的填充，会让一个字形看起来像另一套图标。",
   },
-  40: {
+  39: {
     title: "每个纯图标按钮都要有名称",
     why: "屏幕阅读器对未命名的图标按钮只会读作“按钮”，别的一无所有。",
   },
-  41: {
+  40: {
     title: "图标描边与文字字重匹配",
     why: "半粗文字旁的常规描边会显得发虚，像是图标被禁用了。",
   },
-  42: {
+  41: {
     title: "没有行填充时用实心图标表示选中",
     why: "仅靠颜色很难说明自己在哪，尤其是在阳光下的手机上。",
   },
-  43: {
+  42: {
     title: "文字按阅读方向对齐",
     why: "在阿拉伯语和希伯来语中文字从右侧开始，`text-left` 仍然靠左。",
   },
@@ -221,9 +217,9 @@ const GROUPS: { from: number; id: string; title: { en: string; zh: string } }[] 
   { from: 9, id: "rules-type", title: { en: "Type", zh: "文字" } },
   { from: 13, id: "rules-layout", title: { en: "Density and layout", zh: "密度与布局" } },
   { from: 16, id: "rules-components", title: { en: "Components and icons", zh: "组件与图标" } },
-  { from: 23, id: "rules-motion", title: { en: "Motion and focus", zh: "动效与焦点" } },
-  { from: 27, id: "rules-copy", title: { en: "Copy and upkeep", zh: "文案与维护" } },
-  { from: 33, id: "rules-polish", title: { en: "Polish", zh: "细节打磨" } },
+  { from: 22, id: "rules-motion", title: { en: "Motion and focus", zh: "动效与焦点" } },
+  { from: 26, id: "rules-copy", title: { en: "Copy and upkeep", zh: "文案与维护" } },
+  { from: 32, id: "rules-polish", title: { en: "Polish", zh: "细节打磨" } },
 ]
 
 function groupRules(rules: SkillRule[]) {
@@ -293,7 +289,6 @@ export default function SkillPage({ site, data }: { site: SiteProps; data: Skill
   const toc: TocEntry[] = [
     { id: "installation", title: "Installation" },
     { id: "check", title: { en: "Check", zh: "检查" } },
-    { id: "platforms", title: { en: "Web and Native", zh: "Web 与 Native" } },
     ...groups.flatMap((g) => [
       { id: g.id, title: g.title },
       ...g.rules.map((r) => ({
@@ -335,26 +330,6 @@ export default function SkillPage({ site, data }: { site: SiteProps; data: Skill
             zh={<>对于只有渲染后的页面才能看到的问题，打开对应页面，把 <Code>scripts/radius-probe.js</Code>（嵌套圆角）或 <Code>scripts/polish-probe.js</Code>（点击区域、图片边缘、实时数字）粘贴到浏览器控制台。</>}
           />
         </p>
-      </section>
-
-      <section className="flex flex-col gap-4">
-        <GuideH2 id="platforms">
-          <T en="Web and Native" zh="Web 与 Native" />
-        </GuideH2>
-        <p className="text-pretty text-muted-foreground">
-          <T
-            en={<>Share semantic colours, spacing and wording. Web uses CSS tokens and browser semantics; Native uses touch dimensions, system text scaling and native accessibility. The platform references in the skill explain where their implementations differ.</>}
-            zh={<>共享语义颜色、间距和措辞。Web 使用 CSS 变量和浏览器语义；Native 使用触控尺寸、系统文字缩放和原生无障碍能力。技能中的平台参考文档说明了各自实现的不同之处。</>}
-          />
-        </p>
-        <p className="text-pretty text-muted-foreground">
-          <T
-            en={<>Native checks inspect visible styles and primitive props. Prop spreads, imported styles, effective touch bounds and device announcements still need review. Browser probes apply to Web elements; a browser preview does not replace a device run.</>}
-            zh={<>Native 检查会审视可见样式和基础组件属性。属性展开、导入的样式、实际触控范围和设备播报仍需人工检查。浏览器探针只适用于 Web 元素；浏览器预览不能替代真机运行。</>}
-          />
-        </p>
-        <RuleExamples id="native-touch-target" code={data.code} />
-        <RuleExamples id="native-accessibility" code={data.code} />
       </section>
 
       {/* `#rules` still lands on the first group. */}

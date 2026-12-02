@@ -11,7 +11,6 @@ import { Button } from "@paneui/ui/components/button"
 import { DataTable, DataTableRowActions, type DataTableColumn } from "@paneui/ui/components/data-table"
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@paneui/ui/components/dialog"
 import { Field, FieldControl, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@paneui/ui/components/field"
-import { IconChip } from "@paneui/ui/components/icon-chip"
 import { Input } from "@paneui/ui/components/input"
 import { MenuItem, MenuSeparator } from "@paneui/ui/components/menu"
 import { PasswordInput } from "@paneui/ui/components/password-input"
@@ -402,9 +401,7 @@ export function BillingSettings() {
         <SettingsGroup>
           <SettingsRow>
             <div className="flex items-center gap-3">
-              <IconChip tone="primary">
-                <UsersIcon />
-              </IconChip>
+              <UsersIcon className="size-5 shrink-0 text-primary-text" />
               <SettingsRowText>
                 <SettingsRowTitle className="flex items-center gap-2">
                   {plan.name}
@@ -440,9 +437,7 @@ export function BillingSettings() {
         <SettingsGroup>
           <SettingsRow>
             <div className="flex items-center gap-3">
-              <IconChip>
-                <CreditCardIcon />
-              </IconChip>
+              <CreditCardIcon className="size-5 shrink-0 text-muted-foreground" />
               <SettingsRowText>
                 <SettingsRowTitle>
                   {billing.card.brand} ending in {billing.card.last4}

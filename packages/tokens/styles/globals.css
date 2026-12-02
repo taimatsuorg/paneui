@@ -12,7 +12,7 @@
 /*
  * Visual direction: pure achromatic surfaces (#fff light canvas with #f7f7f7 secondary shell, oklch(14.5% 0 0) dark canvas),
  * high-contrast monochrome ink, translucent black/white hairlines, royal blue & semantic accents read through ten roles,
- * quiet shadow depth and a fixed xl (0.875rem) radius with multiplier steps capped at 1rem (16px).
+ * quiet shadow depth and a fixed m (0.5rem) radius with multiplier steps capped at 1rem (16px).
  * The role of each token is in the comments below.
  */
 @theme inline {
@@ -141,7 +141,7 @@
   --font-heading--font-feature-settings: var(--heading-font-features, normal);
 
   /*
-   * Every radius is a multiple of --radius (0.875rem, xl): xs 3.5, sm 7, md 10.5, lg 14, xl–3xl 16px, and none goes
+   * Every radius is a multiple of --radius (0.5rem, m): xs 2, sm 4, md 6, lg 8, xl 10, 2xl 12, 3xl 16px, and none goes
    * past --radius-max (16px): larger corners read as pills on controls and break nested parts. 4xl and 5xl stay as
    * names for old code and sit at the cap.
    */
@@ -203,7 +203,7 @@
 
 /* gen-theme:tokens:start (tooling/scripts/gen-theme.mjs; do not edit) */
 :root {
-  --radius: 0.875rem;
+  --radius: 0.5rem;
   /* The largest radius any token reaches (16px cap). */
   --radius-max: 1rem;
 

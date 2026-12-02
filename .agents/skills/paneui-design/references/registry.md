@@ -52,7 +52,7 @@ runs it when it is installed.
    variants with `cva`, `className` through `cn`.
 2. One demo per item, written as a consumer (tokens only, layout classes on components).
 3. The `registry.json` entry: `name`, `type`, `title`, a one-sentence `description` (12 words or fewer),
-   `dependencies`, `registryDependencies` (`@paneui/theme`, `@paneui/icons`, `@paneui/icon-chip` …),
+   `dependencies`, `registryDependencies` (`@paneui/theme`, `@paneui/icons`, …),
    `files`, `meta.category`.
 4. Template parts are named for their job and never share a name with a registry item.
 5. Run the linter, the type check, this skill's check, and rebuild the registry. After changing radii or

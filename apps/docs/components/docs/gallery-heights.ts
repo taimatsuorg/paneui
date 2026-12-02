@@ -47,7 +47,6 @@ export const galleryHeights: Record<string, number> = {
   "funnel-chart": 392,
   "heat-calendar": 272,
   "image-generation": 448,
-  "icon-chip": 364,
   "loader": 268,
   "message": 483,
   "message-bubble": 505,

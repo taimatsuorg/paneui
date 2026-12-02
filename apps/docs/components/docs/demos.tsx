@@ -6,7 +6,6 @@ import ButtonDemo from "@/registry/examples/button-demo"
 import CardDemo from "@/registry/examples/card-demo"
 import ChatDemo from "@/registry/examples/chat-demo"
 import DialogDemo from "@/registry/examples/dialog-demo"
-import IconChipDemo from "@/registry/examples/icon-chip-demo"
 import BrandIconDemo from "@/registry/examples/brand-icon-demo"
 import InputDemo from "@/registry/examples/input-demo"
 import LabelDemo from "@/registry/examples/label-demo"
@@ -247,7 +246,6 @@ export const demos: Record<string, React.ComponentType> = {
   "app-shell": AppShellDemo,
   "window-frame": WindowFrameDemo,
   "overflow-hint": OverflowHintDemo,
-  "icon-chip": IconChipDemo,
   "brand-icon": BrandIconDemo,
   button: ButtonDemo,
   badge: BadgeDemo,

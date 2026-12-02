@@ -35,7 +35,7 @@ All uploaded SVGs pass `src/svg-sanitize.ts`, allowing safe 24×24 primitives (`
    pnpm icons:catalog
    ```
 
-2. Apply D1 migrations and seed the cloud catalog (D1 database `paneui-icons`: `e10f6316-80d7-49f1-9973-aaacf9463aa6`):
+2. Apply D1 migrations and seed the cloud catalog (D1 database `paneui-icons`: `e10f6316-80d7-49f1-9973-aaacf9463aa6`). Note that `scripts/seed-d1.mjs` uses `INSERT OR IGNORE`, so running the seed script never overwrites icons created or updated online via MCP:
 
    ```bash
    cd apps/icons-worker
@@ -56,6 +56,17 @@ All uploaded SVGs pass `src/svg-sanitize.ts`, allowing safe 24×24 primitives (`
    ```bash
    CLOUDFLARE_ACCOUNT_ID=74550e1c7a5a36e9cb05c5ad681add98 cf workers secrets update ICON_MCP_WRITE_TOKEN --worker paneui-icons-mcp --type secret_text --text "<TOKEN>"
    ```
+
+### Syncing cloud icons to local
+
+Pull new or updated icons from the live worker catalog (`https://icons.paneui.dev/api/icons`) back into `packages/ui/src/icons/index.tsx` and regenerate `src/catalog.generated.json`:
+
+```bash
+pnpm icons:sync --dry-run
+pnpm icons:sync
+```
+
+Pass `--add-only` to append missing icons without modifying existing MCP entries, `--overwrite` to also overwrite differing local `builtin` icons, or `--no-catalog` to skip regenerating `catalog.generated.json`.
 
 ## MCP Client Configuration
 

@@ -20,7 +20,6 @@ import {
 } from "@paneui/ui/icons"
 import { cn } from "@paneui/ui/lib/utils"
 import { ActionSwapRollText } from "@paneui/ui/components/action-swap-roll"
-import { IconChip } from "@paneui/ui/components/icon-chip"
 import { useLocale, type LocaleLabels } from "@paneui/ui/components/locale-provider"
 
 /* -------------------------------------------------------------------------- */
@@ -326,9 +325,15 @@ function ToolResult({
         data-slot="tool-result-trigger"
         className="group/tool-result flex min-h-11 w-full cursor-pointer items-center gap-2.5 px-3 py-2 text-start outline-none select-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
       >
-        <IconChip size="sm" tone={status === "error" ? "destructive" : "neutral"}>
+        <span
+          aria-hidden
+          className={cn(
+            "inline-flex shrink-0 items-center justify-center [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+            status === "error" ? "text-destructive-text" : "text-muted-foreground"
+          )}
+        >
           {icon ?? <KindIcon />}
-        </IconChip>
+        </span>
         <span className="flex min-w-0 flex-1 items-baseline gap-2">
           <span className="min-w-0 truncate font-medium">{title}</span>
           <span className="hidden min-w-0 shrink truncate font-mono text-ui-xs text-muted-foreground sm:inline">{tool}</span>
@@ -357,7 +362,7 @@ function ToolResult({
         className="h-(--collapsible-panel-height) overflow-hidden transition-[height,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] data-ending-style:h-0 data-ending-style:opacity-0 data-starting-style:h-0 data-starting-style:opacity-0 motion-reduce:transition-none"
       >
         <div className="px-2 pb-2">
-          <div className="overflow-hidden rounded-inner bg-code shadow-well">
+          <div className="overflow-hidden frame-inner frame-inset-1 bg-code shadow-well">
             <div
               ref={viewportRef}
               role="log"
@@ -369,9 +374,9 @@ function ToolResult({
             </div>
             {copyText || onRetry ? (
               <div className="flex items-center gap-0.5 border-t border-border/60 px-1.5 py-1">
-                {copyText ? <AgentCopyButton value={copyText} label={labels.copyOutput} /> : null}
+                {copyText ? <AgentCopyButton value={copyText} label={labels.copyOutput} className="rounded-inner" /> : null}
                 {onRetry ? (
-                  <AgentIconButton label={labels.runAgain} onClick={onRetry} disabled={running}>
+                  <AgentIconButton label={labels.runAgain} onClick={onRetry} disabled={running} className="rounded-inner">
                     <RefreshIcon />
                   </AgentIconButton>
                 ) : null}
