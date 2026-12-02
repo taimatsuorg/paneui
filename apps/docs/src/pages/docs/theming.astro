@@ -4,8 +4,8 @@ import ThemingPage, { type ThemingData } from "@/components/pages/theming-page"
 import { docNav, highlightAll, siteNavGroups } from "@/lib/build"
 
 const CSS_EXAMPLE = `:root {
-  --radius: 0.5rem;
-  --radius-max: 1rem;             /* no token goes past 16px */
+  --radius: 0.625rem;
+  --radius-max: 1.375rem;         /* 22px circular cap; 2.2rem / 35.2px squircle */
   --background: oklch(100% 0 0);
   --foreground: oklch(10% 0 0);
   --muted-foreground: oklch(51% 0 0);
@@ -33,7 +33,7 @@ const CSS_EXAMPLE = `:root {
   --color-background: var(--background);
   --color-primary: var(--primary);
   --color-primary-text: var(--primary-text);
-  --radius-xl: min(calc(var(--radius) * 1.25), var(--radius-max));
+  --radius-xl: min(calc(var(--radius) * 1.4), var(--radius-max));
   --shadow-lg: var(--shadow-lg);
   /* … */
 }`

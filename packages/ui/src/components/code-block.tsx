@@ -66,7 +66,7 @@ function CodeCopyButton({
         copy(typeof value === "function" ? value() : value)
       }}
       className={cn(
-        "relative grid size-7 shrink-0 cursor-pointer place-items-center rounded-control text-muted-foreground transition-[background-color,color,scale] duration-150 ease-out outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring data-copied:text-success-text",
+        "relative grid size-7 shrink-0 cursor-pointer place-items-center rounded-control text-muted-foreground transition-[background-color,color,scale] duration-150 ease-out outline-none hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring data-copied:text-success-text",
         className
       )}
       data-copied={copied || undefined}
@@ -242,7 +242,7 @@ function CodeBlock({
       wrap={wrap}
       maxHeight={maxHeight}
       contentRef={contentRef}
-      className={grouped || header ? "rounded-b-[inherit]" : undefined}
+      className={grouped || header ? "rounded-inner" : "rounded-[inherit]"}
     >
       {children}
     </CodeBlockContent>
@@ -253,32 +253,49 @@ function CodeBlock({
   const shownIcon = icon === false ? null : (icon ?? titleIcon(title, language))
   const copyButton = copyable ? <CodeCopyButton className="rounded-inner" value={() => codeText(contentRef.current)} /> : null
 
+  if (!header) {
+    return (
+      <div
+        data-slot="code-block"
+        className={cn(
+          "group/code relative frame-xl frame-inset-1.5 overflow-hidden bg-code text-ui text-foreground shadow-raised",
+          // Touch screens always show the floating copy button, so the code scrolls in the space
+          // left of it instead of sliding underneath.
+          copyButton && "pointer-coarse:[&>[data-slot=scroll-area]]:me-11",
+          className
+        )}
+        {...props}
+      >
+        {copyButton && (
+          <div className="absolute top-2 right-2 z-10 rounded-inner bg-code/80 opacity-0 backdrop-blur-sm transition-opacity duration-150 group-hover/code:opacity-100 group-focus-within/code:opacity-100 pointer-coarse:opacity-100">
+            {copyButton}
+          </div>
+        )}
+        {content}
+      </div>
+    )
+  }
+
   return (
     <div
       data-slot="code-block"
       className={cn(
-        "group/code relative frame-xl frame-inset-1.5 overflow-hidden bg-code text-ui text-foreground shadow-raised",
-        // Touch screens always show the floating copy button, so the code scrolls in the space
-        // left of it instead of sliding underneath.
-        !header && copyButton && "pointer-coarse:[&>[data-slot=scroll-area]]:me-11",
+        "group/code relative flex flex-col gap-1.5 frame-xl frame-p-1.5 overflow-hidden bg-surface-sunken text-ui text-foreground shadow-border",
         className
       )}
       {...props}
     >
-      {header && (
-        <div data-slot="code-block-header" className="flex h-10 items-center gap-2 border-b border-border pr-1.5 pl-4">
+      <div data-slot="code-block-header" className="flex h-7 items-center justify-between gap-2">
+        <span className="inline-flex h-7 min-w-0 items-center gap-1.5 rounded-inner bg-card px-3 font-mono text-ui-sm font-medium text-foreground shadow-raised">
           {shownIcon}
-          <span className="min-w-0 flex-1 truncate font-mono text-ui-sm text-muted-foreground">{title}</span>
+          <span className="truncate">{title ?? language}</span>
+        </span>
+        <div className="flex shrink-0 items-center gap-1.5">
           {language !== undefined && title !== undefined && <CodeBlockLanguage language={language} />}
           {copyButton}
         </div>
-      )}
-      {!header && copyButton && (
-        <div className="absolute top-2 right-2 z-10 rounded-inner bg-code/80 opacity-0 backdrop-blur-sm transition-opacity duration-150 group-hover/code:opacity-100 group-focus-within/code:opacity-100 pointer-coarse:opacity-100">
-          {copyButton}
-        </div>
-      )}
-      {content}
+      </div>
+      <div className="min-w-0 overflow-hidden rounded-inner bg-card shadow-raised">{content}</div>
     </div>
   )
 }
@@ -377,15 +394,16 @@ function CodeGroup({
     <div
       ref={rootRef}
       data-slot="code-group"
-      className={cn("group/code relative frame-xl frame-inset-1.5 overflow-hidden bg-code text-ui text-foreground shadow-raised", className)}
+      className={cn("group/code relative frame-xl frame-p-1.5 overflow-hidden bg-surface-sunken text-ui text-foreground shadow-border", className)}
       {...props}
     >
-      <Tabs value={active.value} onValueChange={(v) => select(String(v))} className="gap-0">
-        <div
-          data-slot="code-group-header"
-          className="flex h-10 items-center gap-2 border-b border-border/60 px-1.5"
-        >
-          <TabsList variant="ghost" size="sm" className="min-w-0 shrink overflow-x-auto [scrollbar-width:none]">
+      <Tabs value={active.value} onValueChange={(v) => select(String(v))} className="gap-1.5">
+        <div data-slot="code-group-header" className="flex h-7 items-center justify-between gap-2">
+          <TabsList
+            variant="ghost"
+            size="sm"
+            className="-mx-0.5 -my-0.5 min-w-0 shrink px-0.5 py-0.5 [scrollbar-width:none] [&_[data-slot=tabs-indicator]]:bg-card [&_[data-slot=tabs-indicator]]:shadow-raised"
+          >
             {tabs.map((t) => {
               const shownIcon = t.block.props.icon === false ? null : (t.block.props.icon ?? titleIcon(t.block.props.title, t.block.props.language))
               return (
@@ -396,20 +414,17 @@ function CodeGroup({
               )
             })}
           </TabsList>
-          <span className="flex-1" />
           {copyable && (
-            <span className="flex items-center">
-              <CodeCopyButton
-                className="rounded-inner"
-                value={() => codeText(rootRef.current?.querySelector('[data-slot="tabs-panel"]:not([hidden]) [data-slot="code-block-content"]'))}
-              />
-            </span>
+            <CodeCopyButton
+              className="rounded-inner"
+              value={() => codeText(rootRef.current?.querySelector('[data-slot="tabs-panel"]:not([hidden]) [data-slot="code-block-content"]'))}
+            />
           )}
         </div>
         <CodeGroupContext.Provider value>
           {tabs.map((t) => (
             <TabsPanel key={t.value} value={t.value} className="focus-visible:ring-inset">
-              {t.block}
+              <div className="min-w-0 overflow-hidden rounded-inner bg-card shadow-raised">{t.block}</div>
             </TabsPanel>
           ))}
         </CodeGroupContext.Provider>

@@ -36,7 +36,7 @@ function CollapsibleTrigger({
     <CollapsiblePrimitive.Trigger
       data-slot="collapsible-trigger"
       className={cn(
-        "group/collapsible-trigger inline-flex h-8 cursor-pointer items-center gap-2 rounded-lg px-2.5 text-ui font-medium text-foreground transition-[background-color,scale] duration-150 ease-out outline-none select-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring data-disabled:pointer-events-none data-disabled:opacity-50 data-panel-open:bg-muted/60 [&_svg]:size-4 [&_svg]:shrink-0",
+        "group/collapsible-trigger inline-flex h-8 cursor-pointer items-center gap-2 rounded-lg px-3 text-ui font-medium text-foreground transition-[background-color,scale] duration-150 ease-out outline-none select-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring data-disabled:pointer-events-none data-disabled:opacity-50 data-panel-open:bg-muted/60 [&_svg]:size-4 [&_svg]:shrink-0",
         className
       )}
       {...props}
@@ -45,7 +45,7 @@ function CollapsibleTrigger({
       {chevron && (
         <ChevronDownIcon
           data-slot="collapsible-chevron"
-          className="ml-auto text-muted-foreground transition-transform duration-150 ease-out group-data-panel-open/collapsible-trigger:rotate-180 motion-reduce:transition-none"
+          className="ms-auto text-muted-foreground transition-transform duration-150 ease-out group-data-panel-open/collapsible-trigger:rotate-180 motion-reduce:transition-none"
         />
       )}
     </CollapsiblePrimitive.Trigger>

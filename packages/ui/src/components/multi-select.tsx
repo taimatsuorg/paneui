@@ -131,7 +131,8 @@ function MultiSelectTrigger({
       data-slot="multi-select-trigger"
       data-size={size}
       className={cn(
-        "relative flex w-full min-w-56 flex-wrap items-center gap-1 frame-lg rounded-lg bg-background dark:bg-input/32 shadow-well transition-[box-shadow,background-color] focus-within:ring-2 focus-within:ring-ring",
+        "relative flex w-full min-w-56 flex-wrap items-center gap-1 bg-background dark:bg-input/32 shadow-well transition-[box-shadow,background-color] focus-within:ring-2 focus-within:ring-ring",
+        size === "sm" ? "frame-control-md" : "frame-lg",
         c.well,
         className
       )}
@@ -202,6 +203,7 @@ function MultiSelectContent({
   ...props
 }: ComboboxPrimitive.Popup.Props & Pick<ComboboxPrimitive.Positioner.Props, "side" | "sideOffset" | "align">) {
   const anchorRef = React.useContext(MultiSelectAnchorContext)
+  const size = useMultiSelectSize()
   // Portaled popups leave the DOM subtree that sets `dir`; carry the provider direction over.
   const dir = useDirection() === "rtl" ? "rtl" : undefined
   return (
@@ -216,7 +218,8 @@ function MultiSelectContent({
         <ComboboxPrimitive.Popup
           data-slot="multi-select-content"
           className={cn(
-            "relative flex max-h-[min(var(--available-height),22rem)] w-(--anchor-width) min-w-48 origin-(--transform-origin) flex-col overflow-hidden frame-xl frame-inset-1 rounded-xl bg-popover text-popover-foreground shadow-surface transition-[opacity,scale] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] data-ending-style:scale-98 data-ending-style:opacity-0 data-starting-style:scale-98 data-starting-style:opacity-0",
+            "relative flex max-h-[min(var(--available-height),22rem)] w-(--anchor-width) min-w-(--anchor-width) origin-(--transform-origin) flex-col overflow-hidden frame-inset-1 bg-popover text-popover-foreground shadow-surface transition-[opacity,scale] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] data-ending-style:scale-98 data-ending-style:opacity-0 data-starting-style:scale-98 data-starting-style:opacity-0",
+            size === "sm" ? "frame-control-md" : "frame-lg",
             className
           )}
           {...props}
@@ -236,7 +239,7 @@ function MultiSelectItem({ className, children, ...props }: ComboboxPrimitive.It
       data-slot="multi-select-item"
       data-size={size}
       className={cn(
-        "group/item relative flex cursor-default items-center gap-2.5 rounded-inner px-2.5 outline-none select-none data-disabled:pointer-events-none data-disabled:opacity-50 data-highlighted:bg-accent",
+        "group/item relative flex cursor-default items-center gap-2.5 rounded-inner px-2.5 outline-none select-none data-disabled:pointer-events-none data-disabled:opacity-64 data-selected:bg-secondary data-highlighted:bg-accent",
         sizeClass[size].item,
         className
       )}
@@ -244,7 +247,7 @@ function MultiSelectItem({ className, children, ...props }: ComboboxPrimitive.It
     >
       <span
         aria-hidden
-        className="flex size-4 shrink-0 items-center justify-center rounded-sm bg-muted shadow-well transition-[background-color,box-shadow] duration-150 group-data-selected/item:bg-primary group-data-selected/item:shadow-primary"
+        className="flex size-4 shrink-0 items-center justify-center rounded-[min(calc(var(--radius)*0.5),6px)] bg-muted shadow-well transition-[background-color,box-shadow] duration-150 group-data-selected/item:bg-primary group-data-selected/item:shadow-primary"
       >
         <CheckIcon
           size={12}

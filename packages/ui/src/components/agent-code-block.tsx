@@ -140,7 +140,7 @@ function AgentCodeBlock({
       data-streaming={streaming || undefined}
       aria-busy={streaming || undefined}
       className={cn(
-        "group/code relative frame-xl frame-inset-1.5 overflow-hidden bg-code text-ui text-foreground shadow-raised",
+        "group/code relative frame-xl frame-inset-1.5 overflow-hidden bg-code text-ui text-foreground shadow-raised after:pointer-events-none after:absolute after:inset-0 after:z-20 after:rounded-[inherit] after:shadow-border",
         className
       )}
       {...props}
@@ -148,7 +148,7 @@ function AgentCodeBlock({
       {filename !== undefined && (
         <div
           data-slot="agent-code-block-header"
-          className="flex h-10 items-center gap-2 border-b border-border pr-1.5 pl-4"
+          className="flex h-10 items-center gap-2 border-b border-border bg-code pr-1.5 pl-4"
         >
           <span className="min-w-0 flex-1 truncate font-mono text-ui-sm text-muted-foreground">{filename}</span>
           {streaming && (
@@ -181,7 +181,7 @@ function AgentCodeBlock({
             pinned.current = el.scrollHeight - el.scrollTop - el.clientHeight < 24
           },
         }}
-        className={filename !== undefined ? "rounded-b-[inherit]" : "rounded-[inherit]"}
+        className={cn("bg-code", filename !== undefined ? "rounded-b-[inherit]" : "rounded-[inherit]")}
       >
         {/* Wrapping needs a pre as wide as the viewport; w-max would grow it to the longest line. */}
         <pre data-wrap={wrap || undefined} className={cn("m-0 py-3 font-mono leading-[1.65]", wrap ? "w-full" : "w-max min-w-full")}>

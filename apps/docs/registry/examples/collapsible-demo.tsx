@@ -13,7 +13,7 @@ export default function CollapsibleDemo() {
         Advanced settings
       </CollapsibleTrigger>
       <CollapsiblePanel>
-        <div className="flex flex-col gap-3 px-3 pt-2 pb-2.5">
+        <div className="flex flex-col gap-3 ps-9 pe-3 pt-2 pb-2.5">
           <Label className="gap-3">
             <Switch defaultChecked />
             Retry failed tasks automatically

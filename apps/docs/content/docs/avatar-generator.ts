@@ -30,6 +30,11 @@ AvatarGenerator        editor for seed, backdrop, silhouette, expression, tone a
       id: "generator",
       title: { en: "Generator", zh: "生成器" },
     },
+    {
+      id: "ghost",
+      title: { en: "Borderless", zh: "透明无边框" },
+      description: { en: "Use `variant=\"ghost\"` inside a surface or dialog that already supplies a frame.", zh: "放在已有外框或对话框内的容器中使用 `variant=\"ghost\"`。" },
+    },
   ],
   notes: [
     {
@@ -86,6 +91,7 @@ AvatarGenerator        editor for seed, backdrop, silhouette, expression, tone a
         { name: "normalize", type: "boolean", default: "true", description: { en: "Applies Unicode NFC, trim and lowercase normalisation to `seed`.", zh: "对 `seed` 应用 Unicode NFC、去空白与小写规范化。" } },
         { name: "size", type: `"xs" | "sm" | "md" | "lg" | "xl" | number`, default: `"md"`, description: { en: "An Avatar size or a pixel size. Inside an `AvatarGroup` it follows the group.", zh: "Avatar 尺寸或像素尺寸。在 `AvatarGroup` 内跟随组尺寸。" } },
         { name: "shape", type: `"circle" | "rounded"`, default: `"circle"`, description: { en: "Passed to `Avatar`.", zh: "传递给 `Avatar`。" } },
+        { name: "variant", type: `"default" | "ghost"`, default: `"default"`, description: { en: "`ghost` removes the outer avatar fill and hairline ring.", zh: "`ghost` 去除外层背景填充与细线边框。" } },
         { name: "title", type: "string", description: { en: "Accessible name. Without it the avatar is decorative.", zh: "可访问名称。未提供时头像为装饰性元素。" } },
       ],
     },
@@ -116,7 +122,11 @@ AvatarGenerator        editor for seed, backdrop, silhouette, expression, tone a
       props: [
         { name: "defaultSeed", type: "string", default: `"paneui"`, description: { en: "Initial seed.", zh: "初始种子。" } },
         { name: "defaultBackground", type: `"none" | "squircle" | "circle" | "square"`, default: `"none"`, description: { en: "Initial backdrop style.", zh: "初始底板风格。" } },
+        { name: "variant", type: `"default" | "ghost"`, default: `"default"`, description: { en: "`default` wraps controls in a two-layer card; `ghost` renders borderless on a transparent background.", zh: "`default` 使用双层卡片框架；`ghost` 无边框且背景透明。" } },
         { name: "onValueChange", type: "(state: AvatarGeneratorState) => void", description: { en: "Called on every change with `{ seed, silhouette, expression, tone, hue, background }`.", zh: "每次更改时触发，返回 `{ seed, silhouette, expression, tone, hue, background }`。" } },
+      ],
+      dataAttributes: [
+        { name: "data-variant", description: { en: "The resolved variant.", zh: "解析后的样式变体。" } },
       ],
     },
   ],

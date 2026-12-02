@@ -45,7 +45,7 @@ const ENTRIES: Entry[] = [
         <Code>icons-emoji</Code>), full-colour objects with the same names. The puffy and outline styles are removed.
       </>,
       <>
-        Icon Rail moves into <TextLink href="/docs/animated-sidebar">Animated Sidebar</TextLink> as{" "}
+        Icon Rail moves into Animated Sidebar as{" "}
         <Code>SidebarRail</Code>. Pass it to <Code>Sidebar rail</Code> (or <Code>AppShellSidebar rail</Code>) for rail,
         second level and main; collapsing keeps the rail.
       </>,
@@ -148,7 +148,7 @@ const ENTRIES: Entry[] = [
     tag: "Components",
     changes: [
       <>
-        New: <TextLink href="/docs/ios-zoom-lock">iOS Zoom Lock</TextLink>. Mount it once and iOS stops zooming into a
+        New: iOS Zoom Lock. Mount it once and iOS stops zooming into a
         focused field, while pinch zoom keeps working. It&apos;s opt-in; nothing mounts it for you.
       </>,
       <>
@@ -499,7 +499,7 @@ const ENTRIES: Entry[] = [
       <>
         Twenty component pages end their examples with an RTL one in Arabic, among them{" "}
         <TextLink href="/docs/select">Select</TextLink>, <TextLink href="/docs/menu">Menu</TextLink>,{" "}
-        <TextLink href="/docs/tabs">Tabs</TextLink> and <TextLink href="/docs/animated-sidebar">Animated Sidebar</TextLink>.
+        <TextLink href="/docs/tabs">Tabs</TextLink> and Animated Sidebar.
         The toolbar&apos;s RTL toggle and control-size switch are gone.
       </>,
       <>

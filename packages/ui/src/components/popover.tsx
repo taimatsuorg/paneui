@@ -36,7 +36,7 @@ function PopoverContent({
         <PopoverPrimitive.Popup
           data-slot="popover-content"
           className={cn(
-            "relative flex w-64 max-w-[calc(100vw-1rem)] origin-(--transform-origin) flex-col gap-2.5 rounded-xl bg-popover p-3 text-ui text-popover-foreground shadow-surface outline-none",
+            "relative flex w-64 max-w-[calc(100vw-1rem)] origin-(--transform-origin) flex-col gap-2.5 frame-lg frame-inset-2 bg-popover p-3 text-ui text-popover-foreground shadow-surface outline-none",
             "transition-[opacity,scale,translate] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] data-ending-style:duration-150",
             "data-starting-style:scale-98 data-starting-style:opacity-0 data-ending-style:scale-98 data-ending-style:opacity-0",
             "data-[side=bottom]:data-starting-style:-translate-y-1 data-[side=top]:data-starting-style:translate-y-1 data-[side=left]:data-starting-style:translate-x-1 data-[side=right]:data-starting-style:-translate-x-1",
@@ -90,7 +90,7 @@ function PopoverCloseButton({ className, ...props }: PopoverPrimitive.Close.Prop
     <PopoverPrimitive.Close
       data-slot="popover-close-button"
       className={cn(
-        "absolute top-2 end-2 inline-flex size-6 cursor-pointer items-center justify-center rounded-[max(calc(var(--radius-xl)-var(--spacing)*2),var(--radius-sm))] text-muted-foreground transition-colors outline-none hover:bg-secondary hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring",
+        "absolute top-2 end-2 inline-flex size-6 cursor-pointer items-center justify-center rounded-inner-or-xs text-muted-foreground transition-colors outline-none hover:bg-secondary hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring",
         className
       )}
       {...props}

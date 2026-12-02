@@ -12,4 +12,4 @@ Do not edit generated CSS token blocks by hand. Verify every accent preset and m
 
 ## Radius scale
 
-The base `--radius` is fixed at `0.5rem` (`m`), with derived tokens clamped at `--radius-max: 1rem` (`16px`).
+The circular base `--radius` is fixed at `0.625rem` (`10px`) with derived tokens clamped at `--radius-max: 1.375rem` (`22px`). Under `@supports (corner-shape: squircle)`, `--radius` scales to `1rem` (`16px`) and `--radius-max` to `2.2rem` (`35.2px`). Compact control radii clamp via `--radius-control-md` (`0.75rem`) and `--radius-control-sm` (`0.625rem`).

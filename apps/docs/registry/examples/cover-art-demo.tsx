@@ -7,7 +7,7 @@ export default function CoverArtDemo() {
         <CoverArt seed="designing-for-desktop-density" className="aspect-video" />
       </div>
       <div className="overflow-hidden rounded-xl shadow-raised">
-        <CoverArt image="https://paneui.dev/covers/sky.jpg" className="aspect-video" />
+        <CoverArt image="/covers/palette-cool.jpg" className="aspect-video" />
       </div>
       <div className="overflow-hidden rounded-xl shadow-raised">
         <CoverArt shader="grain-gradient" palette={["#ff8a3d", "#ffd36e", "#8fd3ff"]} className="aspect-video" />

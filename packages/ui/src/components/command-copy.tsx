@@ -139,9 +139,8 @@ function readStored(key: string, values: readonly string[]) {
 }
 
 /**
- * Tabs and command in one frame: the tab row is the bar's top line and the command sits under it.
- * Tabs use the ghost variant (soft fill, no underline) and sit 6px in, concentric with the frame,
- * so the two read as one control instead of a separate segmented track above a separate pill.
+ * Tabs and command in a concentric tray: the top row holds the tab chips and copy button,
+ * and the inset raised card underneath holds the command.
  */
 function CommandGroup({
   items,
@@ -153,6 +152,8 @@ function CommandGroup({
   className,
   ...props
 }: CommandGroupProps) {
+  const { labels } = useLocale()
+  const { copied, copy } = useCopied()
   const values = React.useMemo(() => items.map((i) => i.value), [items])
   const valuesKey = values.join("\u0000")
   const [internal, setInternal] = React.useState(defaultValue ?? values[0])
@@ -200,22 +201,53 @@ function CommandGroup({
   return (
     <div
       data-slot="command-group"
-      className={cn("frame-xl frame-inset-1.5 overflow-hidden bg-code text-ui text-card-foreground shadow-raised", className)}
+      className={cn("frame-xl frame-p-1.5 overflow-hidden bg-surface-sunken text-ui text-card-foreground shadow-border", className)}
       {...props}
     >
-      <Tabs value={active.value} onValueChange={(v) => select(String(v))} className="gap-0">
-        <div data-slot="command-group-header" className="flex h-10 items-center gap-2 border-b border-border/60 px-1.5">
-          <TabsList variant="ghost" size="sm" className="min-w-0 shrink overflow-x-auto scrollbar-none">
+      <Tabs value={active.value} onValueChange={(v) => select(String(v))} className="gap-1.5">
+        <div data-slot="command-group-header" className="flex h-7 items-center justify-between gap-2">
+          <TabsList
+            variant="ghost"
+            size="sm"
+            className="-mx-0.5 -my-0.5 min-w-0 shrink px-0.5 py-0.5 scrollbar-none [&_[data-slot=tabs-indicator]]:bg-card [&_[data-slot=tabs-indicator]]:shadow-raised"
+          >
             {items.map((item) => (
               <TabsTab key={item.value} value={item.value} className="font-mono font-normal">
                 {item.label ?? item.value}
               </TabsTab>
             ))}
           </TabsList>
+          <Button
+            data-slot="command-copy-button"
+            variant="ghost"
+            size="icon-sm"
+            aria-label={copied ? labels.copied : labels.copyCommand}
+            onClick={() => copy(active.command)}
+            className="rounded-inner text-muted-foreground hover:bg-accent hover:text-foreground"
+          >
+            <ActionSwapBlurIcon value={copied ? "copied" : "copy"}>
+              {copied ? <CheckIcon size={16} className="opacity-100" /> : <CopyIcon size={16} className="opacity-100" />}
+            </ActionSwapBlurIcon>
+          </Button>
+          <span className="sr-only" aria-live="polite">
+            {copied ? labels.copied : ""}
+          </span>
         </div>
         {items.map((item) => (
           <TabsPanel key={item.value} value={item.value}>
-            <CommandCopy command={item.command} prompt={prompt} variant="plain" className="ps-3 pe-1.5" />
+            <div className="flex min-h-11 items-center rounded-inner bg-card px-3.5 py-2 shadow-raised">
+              <code
+                data-slot="command-copy-command"
+                className="min-w-0 flex-1 overflow-x-auto text-start font-mono whitespace-nowrap scrollbar-none"
+              >
+                {prompt != null ? (
+                  <span aria-hidden className="text-muted-foreground select-none">
+                    {prompt}{" "}
+                  </span>
+                ) : null}
+                {item.command}
+              </code>
+            </div>
           </TabsPanel>
         ))}
       </Tabs>
@@ -236,7 +268,7 @@ type PromptCopyProps = Omit<React.ComponentProps<"div">, "children" | "title"> &
 
 /**
  * Multi-line text to copy, such as a prompt for an agent: a title bar with the copy button and the
- * text under it, wrapped in the reading face. The button sits 6px in, concentric with the frame.
+ * text under it inside an inset raised card.
  */
 function PromptCopy({ text, title, label, onCopy, className, ...props }: PromptCopyProps) {
   const { labels } = useLocale()
@@ -244,13 +276,17 @@ function PromptCopy({ text, title, label, onCopy, className, ...props }: PromptC
   return (
     <div
       data-slot="prompt-copy"
-      className={cn("frame-xl frame-inset-1.5 overflow-hidden bg-code text-ui text-card-foreground shadow-raised", className)}
+      className={cn("flex flex-col gap-1.5 frame-xl frame-p-1.5 overflow-hidden bg-surface-sunken text-ui text-card-foreground shadow-border", className)}
       {...props}
     >
-      <div data-slot="prompt-copy-header" className="flex h-10 items-center gap-2 border-b border-border/60 ps-3 pe-1.5">
-        <div data-slot="prompt-copy-title" className="min-w-0 flex-1 truncate text-ui-sm font-medium text-muted-foreground">
-          {title}
-        </div>
+      <div data-slot="prompt-copy-header" className="flex h-7 items-center justify-between gap-2">
+        {title ? (
+          <div data-slot="prompt-copy-title" className="inline-flex h-7 min-w-0 items-center rounded-inner bg-card px-3 text-ui-sm font-medium text-foreground shadow-raised">
+            <span className="truncate">{title}</span>
+          </div>
+        ) : (
+          <span />
+        )}
         <Button
           data-slot="prompt-copy-button"
           variant="ghost"
@@ -259,7 +295,7 @@ function PromptCopy({ text, title, label, onCopy, className, ...props }: PromptC
           onClick={async () => {
             if (await copy(text)) onCopy?.(text)
           }}
-          className="rounded-inner text-muted-foreground hover:text-foreground"
+          className="rounded-inner text-muted-foreground hover:bg-accent hover:text-foreground"
         >
           <ActionSwapBlurIcon value={copied ? "copied" : "copy"}>
             {copied ? <CheckIcon size={16} className="opacity-100" /> : <CopyIcon size={16} className="opacity-100" />}
@@ -271,7 +307,7 @@ function PromptCopy({ text, title, label, onCopy, className, ...props }: PromptC
       </div>
       <div
         data-slot="prompt-copy-text"
-        className="px-3 py-2.5 text-start leading-relaxed text-pretty break-words whitespace-pre-wrap"
+        className="rounded-inner bg-card px-3.5 py-2.5 text-start leading-relaxed text-pretty break-words whitespace-pre-wrap shadow-raised"
       >
         {text}
       </div>

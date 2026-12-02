@@ -28,7 +28,7 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { Drawer, DrawerContent, DrawerTitle } from "@paneui/ui/components/drawer"
 import { getFileKind } from "@paneui/ui/components/file-tree"
 import { Kbd } from "@paneui/ui/components/kbd"
-import { SidebarRail, SidebarRailGroup, SidebarRailItem, SidebarRailSpacer } from "@paneui/ui/components/animated-sidebar"
+import { AppShellRail, AppShellRailGroup, AppShellRailItem, AppShellRailSpacer } from "@paneui/ui/components/app-shell"
 import { Menu, MenuContent, MenuItem, MenuSeparator, MenuShortcut, MenuTrigger } from "@paneui/ui/components/menu"
 import {
   ResizableHandle,
@@ -469,10 +469,10 @@ function Shell({ ws, docs, host }: { ws: Workspace; docs: Docs; host?: VsCodeHos
   )
 
   const rail = (orientation: "vertical" | "horizontal") => (
-    <SidebarRail aria-label="Views" orientation={orientation}>
-      <SidebarRailGroup>
+    <AppShellRail aria-label="Views" orientation={orientation}>
+      <AppShellRailGroup>
         {VIEWS.map((v) => (
-          <SidebarRailItem
+          <AppShellRailItem
             key={v.id}
             label={v.label}
             shortcut={v.shortcut}
@@ -482,11 +482,11 @@ function Shell({ ws, docs, host }: { ws: Workspace; docs: Docs; host?: VsCodeHos
             onClick={() => (mobile ? setView(v.id) : toggleView(v.id))}
           />
         ))}
-      </SidebarRailGroup>
-      <SidebarRailSpacer />
-      <SidebarRailGroup>
-        {!mobile && <SidebarRailItem label="Toggle panel" shortcut="⌃`" icon={<TerminalSquareIcon />} active={panelOpen} onClick={togglePanel} />}
-        <SidebarRailItem
+      </AppShellRailGroup>
+      <AppShellRailSpacer />
+      <AppShellRailGroup>
+        {!mobile && <AppShellRailItem label="Toggle panel" shortcut="⌃`" icon={<TerminalSquareIcon />} active={panelOpen} onClick={togglePanel} />}
+        <AppShellRailItem
           label="Show all commands"
           shortcut="⇧⌘P"
           icon={<SettingsIcon />}
@@ -495,8 +495,8 @@ function Shell({ ws, docs, host }: { ws: Workspace; docs: Docs; host?: VsCodeHos
             setPalette("commands")
           }}
         />
-      </SidebarRailGroup>
-    </SidebarRail>
+      </AppShellRailGroup>
+    </AppShellRail>
   )
 
   const editorTabs = (

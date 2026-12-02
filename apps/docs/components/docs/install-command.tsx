@@ -86,7 +86,7 @@ export function CommandPill({ command, className }: { command: string; className
     <div
       data-slot="command-pill"
       className={cn(
-        "flex h-10 min-w-0 items-center gap-2 rounded-xl bg-card ps-3 pe-1 font-mono text-ui text-card-foreground shadow-raised",
+        "flex h-10 min-w-0 items-center gap-2 frame-lg frame-inset-1 bg-card ps-3 pe-1 font-mono text-ui text-card-foreground shadow-raised [&>[data-slot=action-swap-button]]:rounded-inner",
         className,
       )}
     >

@@ -3,173 +3,261 @@
 import * as React from "react"
 
 import {
-  BookmarkIcon,
-  BotIcon,
-  ChartIcon,
-  CheckIcon,
-  FolderIcon,
-  LogOutIcon,
-  MoreHorizontalIcon,
+  BlocksIcon,
+  BoltIcon,
+  CloudIcon,
   PlusIcon,
+  RefreshIcon,
+  ServerIcon,
   SettingsIcon,
+  SparklesIcon,
   TerminalSquareIcon,
-  UserIcon,
+  TrashIcon,
 } from "@paneui/ui/icons"
+import { cn } from "@paneui/ui/lib/utils"
 import {
-  SidebarContent,
-  SidebarFooter,
-  SidebarGroup,
-  SidebarGroupLabel,
-  SidebarHeader,
-  SidebarItem,
-  SidebarMenu,
-  SidebarSub,
-  SidebarSubItem,
-} from "@paneui/ui/components/animated-sidebar"
-import { AppShell, AppShellInsetHeader, AppShellMain, AppShellSidebar, AppShellSwitcher } from "@paneui/ui/components/app-shell"
-import { Avatar, AvatarFallback } from "@paneui/ui/components/avatar"
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@paneui/ui/components/breadcrumb"
-import { MenuGroup, MenuItem, MenuLabel, MenuSeparator } from "@paneui/ui/components/menu"
-import { UserMenu } from "@paneui/ui/components/user-menu"
+  AppShell,
+  AppShellHeader,
+  AppShellMain,
+  AppShellSidebar,
+  AppShellSidebarContent,
+  AppShellSidebarFooter,
+  AppShellSidebarGroup,
+  AppShellSidebarGroupLabel,
+  AppShellSidebarHeader,
+  AppShellSidebarItem,
+  AppShellSidebarMenu,
+  AppShellSidebarSearch,
+  AppShellSidebarTile,
+  AppShellSidebarTiles,
+  AppShellTrigger,
+  AppShellWindowControls,
+} from "@paneui/ui/components/app-shell"
 
-const TEAMS = [
-  { id: "northwind", name: "Northwind", plan: "Business" },
-  { id: "halcyon", name: "Halcyon Labs", plan: "Team" },
-  { id: "fernhill", name: "Fernhill", plan: "Free" },
+const TILES = [
+  { id: "northwind", name: "northwind-studio", mark: "N", tone: "bg-tag-gray-bg text-tag-gray-text", icon: null, status: "success" as const },
+  { id: "auth", name: "auth-service", mark: null, tone: "bg-tag-blue-bg text-tag-blue-text", icon: <CloudIcon />, status: "success" as const },
+  { id: "playground", name: "playground", mark: null, tone: "bg-tag-purple-bg text-tag-purple-text", icon: <BoltIcon />, status: undefined },
 ]
 
-const PLATFORM = [
-  { id: "playground", label: "Playground", icon: TerminalSquareIcon, pages: ["History", "Starred", "Settings"] },
-  { id: "agents", label: "Agents", icon: BotIcon, pages: ["Reviewer", "Triage", "Release notes"] },
-  { id: "guides", label: "Guides", icon: BookmarkIcon, pages: ["Introduction", "Get started", "Changelog"] },
-  { id: "settings", label: "Settings", icon: SettingsIcon, pages: ["General", "Team", "Billing"] },
+const SERVICES = [
+  { id: "web", name: "web", command: "pnpm dev" },
+  { id: "emails", name: "emails", command: "pnpm email" },
 ]
 
-const PROJECTS = [
-  { id: "design", label: "Design system", icon: FolderIcon },
-  { id: "growth", label: "Growth", icon: ChartIcon },
+const LOG_LINES = [
+  "10:56:02  web     GET / 200 in 41ms",
+  "10:56:02  web     GET /pricing 200 in 63ms",
+  "10:56:04  emails  Rendered welcome.tsx in 12ms",
+  "10:56:09  web     Compiled /pricing in 312ms",
+  "10:56:10  web     GET /api/plans 200 in 18ms",
+  "10:56:15  emails  Preview ready on :3001",
+  "10:56:31  web     GET /checkout 200 in 522ms",
+  "10:56:44  web     GET /api/session 200 in 9ms",
 ]
+
+const UPTIME_BARS = [24, 30, 36, 44, 52, 68, 88]
+const CPU_BARS = [18, 28, 22, 34, 42, 30, 56]
 
 export default function AppShellDemo() {
-  const [team, setTeam] = React.useState(TEAMS[0])
-  const [page, setPage] = React.useState({ section: "Playground", title: "History" })
+  const [query, setQuery] = React.useState("")
+  const [activeId, setActiveId] = React.useState("northwind")
+  const activeTile = TILES.find((t) => t.id === activeId) ?? TILES[0]
+  const q = query.trim().toLowerCase()
 
   return (
-    <AppShell variant="window" shortcut={null} className="h-120 w-full max-w-3xl">
-      <AppShellSidebar aria-label="Workspace" mobileTitle={team.name}>
-        <SidebarHeader>
-          <AppShellSwitcher
-            name={team.name}
-            description={team.plan}
-            avatar={
-              <Avatar shape="rounded">
-                <AvatarFallback>{team.name[0]}</AvatarFallback>
-              </Avatar>
-            }
-          >
-            <MenuGroup>
-              <MenuLabel>Teams</MenuLabel>
-              {TEAMS.map((t) => (
-                <MenuItem key={t.id} onClick={() => setTeam(t)}>
-                  <span className="min-w-0 flex-1 truncate">{t.name}</span>
-                  {t.id === team.id && <CheckIcon />}
-                </MenuItem>
-              ))}
-            </MenuGroup>
-            <MenuSeparator />
-            <MenuItem>
-              <PlusIcon />
-              New team
-            </MenuItem>
-          </AppShellSwitcher>
-        </SidebarHeader>
-        <SidebarContent>
-          <SidebarGroup>
-            <SidebarGroupLabel>Platform</SidebarGroupLabel>
-            <SidebarMenu>
-              {PLATFORM.map((s) => (
-                <SidebarItem key={s.id} icon={<s.icon />} label={s.label} defaultOpen={s.id === "playground"}>
-                  <SidebarSub>
-                    {s.pages.map((p) => (
-                      <SidebarSubItem
-                        key={p}
-                        isActive={page.section === s.label && page.title === p}
-                        onClick={() => setPage({ section: s.label, title: p })}
-                      >
-                        {p}
-                      </SidebarSubItem>
-                    ))}
-                  </SidebarSub>
-                </SidebarItem>
-              ))}
-            </SidebarMenu>
-          </SidebarGroup>
-          <SidebarGroup>
-            <SidebarGroupLabel>Projects</SidebarGroupLabel>
-            <SidebarMenu>
-              {PROJECTS.map((p) => (
-                <SidebarItem
-                  key={p.id}
-                  icon={<p.icon />}
-                  label={p.label}
-                  isActive={page.section === "Projects" && page.title === p.label}
-                  onClick={() => setPage({ section: "Projects", title: p.label })}
+    <div className="w-full max-w-3xl">
+      <AppShell variant="window" layout="floating" className="h-120 w-full">
+        <AppShellHeader
+          leading={
+            <>
+              <AppShellWindowControls tone="color" />
+              <AppShellTrigger />
+            </>
+          }
+        >
+          <span className="flex min-w-0 items-center gap-2">
+            <span className={cn("grid size-6 shrink-0 place-items-center rounded-md text-ui-xs font-semibold icon-bold [&_svg]:size-3.5", activeTile.tone)}>
+              {activeTile.icon ?? activeTile.mark}
+            </span>
+            <span className="truncate text-ui font-semibold">{activeTile.name}</span>
+          </span>
+        </AppShellHeader>
+
+        <AppShellSidebar collapsible="icon">
+          <AppShellSidebarHeader>
+            <AppShellSidebarSearch value={query} onValueChange={setQuery} shortcut="⌥⌘F" />
+          </AppShellSidebarHeader>
+
+          <AppShellSidebarContent>
+            <AppShellSidebarGroup>
+              <AppShellSidebarMenu>
+                <AppShellSidebarItem
+                  icon={<SparklesIcon />}
+                  label="Agents"
+                  meta="3 live"
+                  statusDot="success"
+                  active={activeId === "agents"}
+                  onClick={() => setActiveId("agents")}
+                />
+                <AppShellSidebarItem
+                  icon={<TrashIcon />}
+                  label="Clean up"
+                  meta="16.6 GB"
+                  active={activeId === "cleanup"}
+                  onClick={() => setActiveId("cleanup")}
+                />
+              </AppShellSidebarMenu>
+            </AppShellSidebarGroup>
+
+            <AppShellSidebarTiles columns={3} aria-label="Pinned workspaces">
+              {TILES.map((tile) => (
+                <AppShellSidebarTile
+                  key={tile.id}
+                  label={tile.name}
+                  icon={
+                    <span className={cn("grid size-5 place-items-center rounded-xs text-ui-2xs font-semibold icon-bold [&_svg]:size-3.5", tile.tone)}>
+                      {tile.icon ?? tile.mark}
+                    </span>
+                  }
+                  status={tile.status}
+                  active={activeId === tile.id}
+                  onClick={() => setActiveId(tile.id)}
                 />
               ))}
-              <SidebarItem icon={<MoreHorizontalIcon />} label="More" />
-            </SidebarMenu>
-          </SidebarGroup>
-        </SidebarContent>
-        <SidebarFooter>
-          <UserMenu name="Dana Chen" email="dana@northwind.dev" side="top">
-            <MenuGroup>
-              <MenuItem>
-                <UserIcon />
-                Profile
-              </MenuItem>
-              <MenuItem>
-                <SettingsIcon />
-                Settings
-              </MenuItem>
-            </MenuGroup>
-            <MenuSeparator />
-            <MenuItem variant="destructive">
-              <LogOutIcon className="rtl:-scale-x-100" />
-              Sign out
-            </MenuItem>
-          </UserMenu>
-        </SidebarFooter>
-      </AppShellSidebar>
-      <AppShellMain>
-        <AppShellInsetHeader>
-          <Breadcrumb>
-            <BreadcrumbList>
-              <BreadcrumbItem className="max-md:hidden">
-                <BreadcrumbLink href="#">{page.section}</BreadcrumbLink>
-              </BreadcrumbItem>
-              <BreadcrumbSeparator className="max-md:hidden" />
-              <BreadcrumbItem>
-                <BreadcrumbPage>{page.title}</BreadcrumbPage>
-              </BreadcrumbItem>
-            </BreadcrumbList>
-          </Breadcrumb>
-        </AppShellInsetHeader>
-        <div className="flex flex-col gap-3 px-3 pb-3">
-          <div className="grid grid-cols-3 gap-3">
-            <div className="aspect-video rounded-xl bg-secondary" />
-            <div className="aspect-video rounded-xl bg-secondary" />
-            <div className="aspect-video rounded-xl bg-secondary" />
+            </AppShellSidebarTiles>
+
+            <AppShellSidebarGroup>
+              <AppShellSidebarGroupLabel
+                action={
+                  <button
+                    type="button"
+                    aria-label="New workspace"
+                    className="relative grid size-6 cursor-pointer place-items-center rounded-sm text-muted-foreground outline-none after:absolute after:-inset-1 hover:bg-fill-hover hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:after:-inset-2.5"
+                  >
+                    <PlusIcon className="size-3.5" />
+                  </button>
+                }
+              >
+                Workspaces
+              </AppShellSidebarGroupLabel>
+              <AppShellSidebarMenu>
+                {[
+                  { id: "northwind", label: "northwind-studio", icon: <span className="text-ui-2xs font-semibold">N</span> },
+                  { id: "auth", label: "auth-service", icon: <CloudIcon className="text-tag-orange-text" /> },
+                ]
+                  .filter((row) => !q || row.label.includes(q))
+                  .map((row) => (
+                    <AppShellSidebarItem
+                      key={row.id}
+                      icon={row.icon}
+                      label={row.label}
+                      active={activeId === row.id}
+                      onClick={() => setActiveId(row.id)}
+                    />
+                  ))}
+              </AppShellSidebarMenu>
+            </AppShellSidebarGroup>
+
+            <AppShellSidebarGroup>
+              <AppShellSidebarGroupLabel>Servers</AppShellSidebarGroupLabel>
+              <AppShellSidebarMenu>
+                {[
+                  { id: "playground", label: "playground", meta: ":5173", icon: <BoltIcon className="text-tag-purple-text" /> },
+                  { id: "ui-kit", label: "ui-kit", meta: ":6006", icon: <BlocksIcon className="text-tag-red-text" /> },
+                ]
+                  .filter((row) => !q || row.label.includes(q))
+                  .map((row) => (
+                    <AppShellSidebarItem
+                      key={row.id}
+                      icon={row.icon}
+                      label={row.label}
+                      meta={row.meta}
+                      active={activeId === row.id}
+                      onClick={() => setActiveId(row.id)}
+                    />
+                  ))}
+              </AppShellSidebarMenu>
+            </AppShellSidebarGroup>
+          </AppShellSidebarContent>
+
+          <AppShellSidebarFooter>
+            <AppShellSidebarMenu>
+              <AppShellSidebarItem icon={<SettingsIcon />} label="Settings" active={activeId === "settings"} onClick={() => setActiveId("settings")} />
+            </AppShellSidebarMenu>
+          </AppShellSidebarFooter>
+        </AppShellSidebar>
+
+        <AppShellMain>
+          <div className="flex min-h-0 flex-1 flex-col gap-2">
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+            <div className="frame-inner frame-p-3 flex flex-col gap-2 bg-card shadow-raised">
+              <div className="flex items-center gap-1.5 text-ui-xs font-medium text-muted-foreground">
+                <RefreshIcon className="size-3.5" />
+                <span>Uptime</span>
+              </div>
+              <p className="font-heading text-xl font-semibold tracking-tight tabular-nums">
+                42 <span className="text-ui-sm font-normal text-muted-foreground">min</span>
+              </p>
+              <div aria-hidden className="flex h-3 items-end gap-1">
+                {UPTIME_BARS.map((h, i) => (
+                  <span
+                    key={i}
+                    style={{ height: `${h}%` }}
+                    className={cn("flex-1 rounded-2xs", i === UPTIME_BARS.length - 1 ? "bg-foreground" : "bg-fill-active")}
+                  />
+                ))}
+              </div>
+              <p className="text-ui-xs text-muted-foreground tabular-nums">Since 10:14</p>
+            </div>
+
+            <div className="frame-inner frame-p-3 flex flex-col gap-2 bg-card shadow-raised">
+              <div className="flex items-center gap-1.5 text-ui-xs font-medium text-muted-foreground">
+                <ServerIcon className="size-3.5" />
+                <span>CPU</span>
+              </div>
+              <p className="font-heading text-xl font-semibold tracking-tight tabular-nums">
+                12<span className="text-ui-sm font-normal text-muted-foreground">%</span>
+              </p>
+              <div aria-hidden className="flex h-3 items-end gap-1">
+                {CPU_BARS.map((h, i) => (
+                  <span key={i} style={{ height: `${h}%` }} className="flex-1 rounded-2xs bg-fill-active" />
+                ))}
+              </div>
+              <p className="text-ui-xs text-muted-foreground tabular-nums">Peak 38% · 5 min</p>
+            </div>
           </div>
-          <div className="h-56 rounded-xl bg-secondary" />
-        </div>
-      </AppShellMain>
-    </AppShell>
+
+          <div className="frame-inner frame-p-3 flex flex-col gap-2 bg-card shadow-raised">
+            <div className="flex items-center justify-between text-ui-xs">
+              <span className="font-medium text-muted-foreground">Services</span>
+              <span className="text-muted-foreground tabular-nums">2 running</span>
+            </div>
+            <div className="flex flex-col gap-1">
+              {SERVICES.map((svc) => (
+                <div key={svc.id} className="flex items-center gap-2.5 rounded-inner bg-secondary/60 px-2.5 py-2">
+                  <span aria-hidden className="size-2 shrink-0 rounded-full bg-success" />
+                  <div className="min-w-0 flex-1 leading-tight">
+                    <div className="text-ui font-medium">{svc.name}</div>
+                    <div className="font-mono text-ui-xs text-muted-foreground">{svc.command}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="frame-inner frame-p-3 flex min-h-0 flex-1 flex-col gap-2 bg-card shadow-raised">
+            <div className="flex items-center gap-1.5 text-ui-xs font-medium text-muted-foreground">
+              <TerminalSquareIcon className="size-3.5" />
+              <span>Logs</span>
+            </div>
+            <pre className="scrollbar-hover min-h-0 flex-1 overflow-y-auto rounded-inner bg-surface-sunken p-2.5 font-mono text-ui-xs leading-relaxed text-muted-foreground tabular-nums">
+              {LOG_LINES.join("\n")}
+            </pre>
+          </div>
+          </div>
+        </AppShellMain>
+      </AppShell>
+    </div>
   )
 }

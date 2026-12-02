@@ -26,7 +26,7 @@ export default {
     },
     {
       title: "Text size on phones",
-      body: { en: "Text matches Input on every screen. iOS Safari zooms into a focused field whose text is under 16px; mount [iOS Zoom Lock](/docs/ios-zoom-lock) to stop it, or add `max-md:text-base` for 16px text on phones.", zh: "Text 在所有屏幕上与 Input 匹配。iOS Safari 会放大文本小于 16px 的聚焦字段；挂载 [iOS Zoom Lock](/docs/ios-zoom-lock) 来阻止它，或添加 `max-md:text-base` 使手机上文本为 16px。" },
+      body: { en: "Text matches Input on every screen. The theme stylesheet globally raises text fields to 16px on iOS touch devices (`@supports (-webkit-touch-callout: none)`) so Safari never auto-zooms on focus.", zh: "Text 在所有屏幕上与 Input 保持一致。主题样式表会通过 `@supports (-webkit-touch-callout: none)` 在 iOS 触屏设备上将文本输入框字号全局提升至 16px，避免聚焦时自动放大。" },
     },
   ],
   api: [

@@ -32,7 +32,7 @@ export function AgentSkill({ name, skill, html }: { name: string; skill: string;
     <div className="flex flex-col gap-4">
       <CommandPill command={install} />
       <Collapsible>
-        <div className="frame-xl frame-p-1 flex items-center gap-1 bg-card shadow-raised">
+        <div className="frame-lg frame-p-1 flex items-center gap-1 bg-card shadow-raised [&>[data-slot=collapsible-trigger]]:rounded-inner [&>[data-slot=button]]:rounded-inner">
           <CollapsibleTrigger className="min-w-0 flex-1">
             <FileIcon className="text-muted-foreground" />
             <span className="truncate font-mono">SKILL.md</span>

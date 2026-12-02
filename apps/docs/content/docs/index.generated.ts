@@ -10,11 +10,9 @@ import d_agent_code_block from "./agent-code-block"
 import d_agent_composer from "./agent-composer"
 import d_agent_progress from "./agent-progress"
 import d_agent_workspace from "./agent-workspace"
-import d_ai_sidebar from "./ai-sidebar"
 import d_alert from "./alert"
 import d_alert_dialog from "./alert-dialog"
 import d_animated_number from "./animated-number"
-import d_animated_sidebar from "./animated-sidebar"
 import d_app_shell from "./app-shell"
 import d_aspect_ratio from "./aspect-ratio"
 import d_avatar from "./avatar"
@@ -74,7 +72,6 @@ import d_image_zoom from "./image-zoom"
 import d_input from "./input"
 import d_input_group from "./input-group"
 import d_input_otp from "./input-otp"
-import d_ios_zoom_lock from "./ios-zoom-lock"
 import d_kbd from "./kbd"
 import d_label from "./label"
 import d_loader from "./loader"
@@ -172,7 +169,6 @@ import d_usage_meter from "./usage-meter"
 import d_user_menu from "./user-menu"
 import d_version_switcher from "./version-switcher"
 import d_vscode from "./vscode"
-import d_wheel_picker from "./wheel-picker"
 import d_window_frame from "./window-frame"
 import d_work_summary from "./work-summary"
 import d_workspace_switcher from "./workspace-switcher"
@@ -187,11 +183,9 @@ export const docsContent: Record<string, ComponentDoc> = {
   "agent-composer": d_agent_composer,
   "agent-progress": d_agent_progress,
   "agent-workspace": d_agent_workspace,
-  "ai-sidebar": d_ai_sidebar,
   "alert": d_alert,
   "alert-dialog": d_alert_dialog,
   "animated-number": d_animated_number,
-  "animated-sidebar": d_animated_sidebar,
   "app-shell": d_app_shell,
   "aspect-ratio": d_aspect_ratio,
   "avatar": d_avatar,
@@ -251,7 +245,6 @@ export const docsContent: Record<string, ComponentDoc> = {
   "input": d_input,
   "input-group": d_input_group,
   "input-otp": d_input_otp,
-  "ios-zoom-lock": d_ios_zoom_lock,
   "kbd": d_kbd,
   "label": d_label,
   "loader": d_loader,
@@ -349,7 +342,6 @@ export const docsContent: Record<string, ComponentDoc> = {
   "user-menu": d_user_menu,
   "version-switcher": d_version_switcher,
   "vscode": d_vscode,
-  "wheel-picker": d_wheel_picker,
   "window-frame": d_window_frame,
   "work-summary": d_work_summary,
   "workspace-switcher": d_workspace_switcher,

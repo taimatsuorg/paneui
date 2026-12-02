@@ -272,8 +272,8 @@ const designSystemRules = [
 // Only unprefixed literal classes are read (cn("…") / template strings included,
 // conditional branches too); anything computed is left to the runtime audit.
 // ───────────────────────────────────────────────────────────────────────────
-// Default-theme px (--radius 0.5rem); keep in step with .agents/skills/paneui-design/scripts/check.mjs.
-const RADIUS_PX = { none: 0, xs: 2, "2xs": 2, sm: 4, md: 6, lg: 8, xl: 10, "2xl": 12, "3xl": 16, "4xl": 16, "5xl": 16, shell: 12 };
+// Default-theme circular px (--radius 0.625rem); keep in step with .agents/skills/paneui-design/scripts/check.mjs.
+const RADIUS_PX = { none: 0, xs: 2.5, "2xs": 2.5, sm: 6, md: 8, lg: 10, xl: 14, "2xl": 18, "3xl": 22, "4xl": 22, "5xl": 22, shell: 18 };
 const SPACING_PX = (n) => (/^\d+(\.\d+)?$/.test(n) ? parseFloat(n) * 4 : null);
 
 function classTokens(attr) {

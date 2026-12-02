@@ -56,7 +56,7 @@ export default {
     },
     {
       title: "Related",
-      body: { en: "See also [Wheel Picker](/docs/wheel-picker) and [Date Range Picker](/docs/date-range-picker).", zh: "另见 [Wheel Picker](/docs/wheel-picker) 和 [Date Range Picker](/docs/date-range-picker)。" },
+      body: { en: "See also [Date Range Picker](/docs/date-range-picker).", zh: "另见 [Date Range Picker](/docs/date-range-picker)。" },
     },
   ],
   api: [

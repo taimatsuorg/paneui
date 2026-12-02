@@ -29,12 +29,12 @@ const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? ""
 /** One example the stage can show: an `<item>/<id>` example, with its optional "when to use" sentence. */
 export type StudioExample = { id: string; title: Localized; html: string; description?: React.ReactNode }
 
-/** One row of the Code view: a title, its body, and the text its copy button writes (none: no button). */
+/** One row of the Usage view: a title, its body, and the text its copy button writes (none: no button). */
 export type StudioCodeRow = { id: string; title: Localized; body: React.ReactNode; copy?: string | (() => string) }
 
 /**
  * One registry item the page documents: the host, or a variant merged into it. Each brings its own
- * demo, examples, install command and Code rows (`lead` before the selected example's source, `tail` after).
+ * demo, examples, install command and Usage rows (`lead` before the selected example's source, `tail` after).
  */
 export type StudioGroup = {
   item: string
@@ -90,7 +90,7 @@ function CopyButton({ text, label }: { text: string | (() => string); label: str
 
 /**
  * Whether a closed row's body should be in the page yet. Bodies arrive one at a time in idle
- * time after the Code view shows (`order` staggers them), so switching views stays quick and a
+ * time after the Usage view shows (`order` staggers them), so switching views stays quick and a
  * later click only animates a body that is already laid out.
  */
 function useWarmBody(open: boolean, order: number) {
@@ -161,8 +161,8 @@ function rowForHash(hash: string) {
 }
 
 /**
- * A component page is these two panels and nothing else. The stage shows the Preview / Code and
- * viewport switches plus page actions above the selected example (Preview) or docs rows (Code:
+ * A component page is these two panels and nothing else. The stage shows the Preview / Usage and
+ * viewport switches plus page actions above the selected example (Preview) or docs rows (Usage:
  * install, usage, the example's source, composition, API and notes). The side panel holds the
  * title, the one-line summary, the example list (grouped by variant on merged pages), and the
  * share and install actions. From `lg` both panels fill the viewport; the side panel stays put and
@@ -203,7 +203,7 @@ export function ComponentStudio({
   const label = (text: string) => t(siteCopy(text))
   const toast = useToast()
   const pm = usePackageManager()
-  const [mode, setMode] = React.useState<"preview" | "code">("preview")
+  const [mode, setMode] = React.useState<"preview" | "usage">("preview")
   const [sel, setSel] = React.useState<{ g: number; id: string }>({ g: 0, id: "demo" })
   const [viewport, setViewport] = React.useState<Viewport>("fit")
   const [open, setOpen] = React.useState<Set<string>>(() => new Set(["install"]))
@@ -234,8 +234,8 @@ export function ComponentStudio({
 
   const select = (g: number, id: string) => {
     setSel({ g, id })
-    // In the Code view a new example means its source: open that row.
-    if (mode === "code") toggleRow("code", true)
+    // In the Usage view a new example means its source: open that row.
+    if (mode === "usage") toggleRow("code", true)
   }
 
   // Old links: a variant's URL redirects to `#variant-<name>`, examples were `#example-<id>`, docs sections had their own anchors.
@@ -250,7 +250,7 @@ export function ComponentStudio({
     }
     const row = rowForHash(hash)
     if (row) {
-      setMode("code")
+      setMode("usage")
       setOpen(new Set([row]))
     }
   }, [groups])
@@ -301,19 +301,19 @@ export function ComponentStudio({
       <div className="grid grid-cols-1 gap-3 md:grid-cols-[minmax(0,1fr)_18rem] xl:grid-cols-[minmax(0,1fr)_20rem]">
         {/* Stage panel */}
         <section
-          aria-label={label(mode === "preview" ? "Preview" : "Code")}
+          aria-label={label(mode === "preview" ? "Preview" : "Usage")}
           className="tile frame-p-2 flex min-h-96 min-w-0 flex-col gap-2 md:min-h-136 lg:min-h-(--studio-h)"
         >
           <div className="flex flex-wrap items-center justify-between gap-2 p-1">
             <div className="flex flex-wrap items-center gap-2">
-              <SegmentedControl value={mode} onValueChange={(v) => setMode(v === "code" ? "code" : "preview")} aria-label={label("View")}>
+              <SegmentedControl value={mode} onValueChange={(v) => setMode(v === "usage" ? "usage" : "preview")} aria-label={label("View")}>
                 <SegmentedControlItem value="preview" data-mode="preview">
                   <EyeIcon />
                   <span className="max-sm:sr-only">{label("Preview")}</span>
                 </SegmentedControlItem>
-                <SegmentedControlItem value="code" data-mode="code">
+                <SegmentedControlItem value="usage" data-mode="usage">
                   <CodeIcon />
-                  <span className="max-sm:sr-only">{label("Code")}</span>
+                  <span className="max-sm:sr-only">{label("Usage")}</span>
                 </SegmentedControlItem>
               </SegmentedControl>
               {/* Device widths need room to compare against; phones keep the inline preview. */}

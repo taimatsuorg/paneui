@@ -252,7 +252,7 @@ function ToolApproval({
       data-decision={decision ?? "pending"}
       data-status={pending ? undefined : (status ?? undefined)}
       className={cn(
-        "@container/tool-approval frame-3xl frame-inset-2 w-full overflow-hidden bg-card text-ui text-foreground ring-1 ring-border ring-inset",
+        "@container/tool-approval frame-xl frame-inset-2 w-full overflow-hidden bg-card text-ui text-foreground ring-1 ring-border ring-inset",
         className
       )}
       {...props}
@@ -331,15 +331,15 @@ function ToolApproval({
                       showAlways ? "@lg/tool-approval:ms-0" : "@sm/tool-approval:ms-0"
                     )}
                   >
-                    <Button size="sm" variant="outline" onClick={() => decide("deny")}>
+                    <Button size="sm" variant="outline" className="rounded-inner" onClick={() => decide("deny")}>
                       {labels.deny}
                     </Button>
                     {showAlways ? (
-                      <Button size="sm" variant="secondary" onClick={() => decide("always")}>
+                      <Button size="sm" variant="secondary" className="rounded-inner" onClick={() => decide("always")}>
                         {labels.alwaysAllow}
                       </Button>
                     ) : null}
-                    <Button size="sm" onClick={() => decide("once")}>
+                    <Button size="sm" className="rounded-inner" onClick={() => decide("once")}>
                       {labels.approve}
                     </Button>
                   </div>

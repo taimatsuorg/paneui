@@ -44,7 +44,7 @@ export default {
   notes: [
     {
       title: "When to use",
-      body: { en: "For long page trees in docs, settings and admin sidebars. For an app rail with icons that folds to a strip, use [Animated Sidebar](/docs/animated-sidebar).", zh: "适用于文档、设置和管理界面的页面导航。需要折叠为图标栏时，使用[动态侧栏](/docs/animated-sidebar)。" },
+      body: { en: "For long page trees in docs, settings and admin sidebars. For a collapsible app rail with workspaces and panels, use [App Shell](/docs/app-shell).", zh: "适用于文档、设置和管理界面的页面导航。需要带可折叠图标栏的工作区外壳时，使用[App Shell](/docs/app-shell)。" },
     },
     {
       title: "Icon alignment",

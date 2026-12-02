@@ -180,7 +180,7 @@ function ExpandableChip({
         }
       }}
       className={cn(
-        "inline-flex h-8 items-center rounded-control text-ui-sm font-medium transition-shadow duration-150 data-disabled:pointer-events-none data-disabled:opacity-50",
+        "frame-control frame-inset-1 inline-flex h-8 items-center text-ui-sm font-medium transition-shadow duration-150 data-disabled:pointer-events-none data-disabled:opacity-50",
         SURFACE,
         className
       )}
@@ -216,10 +216,10 @@ function ExpandableChip({
                   }
                 }}
                 className={cn(
-                  "grid size-6 cursor-pointer place-items-center rounded-control outline-none focus-visible:ring-2 focus-visible:ring-ring [&_svg]:size-3.5",
+                  "grid size-6 cursor-pointer place-items-center rounded-inner bg-transparent transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-ring [&_svg]:size-3.5",
                   actionTone === "destructive"
-                    ? "bg-destructive/12 text-destructive-text hover:bg-destructive hover:text-destructive-foreground"
-                    : "bg-muted text-muted-foreground shadow-well hover:text-foreground"
+                    ? "text-destructive-text hover:bg-destructive/12"
+                    : "text-muted-foreground hover:text-foreground"
                 )}
               >
                 {actionIcon}

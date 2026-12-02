@@ -139,7 +139,7 @@ export default {
           name: "icon",
           type: "ReactNode",
           description:
-            { en: "Leading icon. In `default` it sits in a round chip that turns primary when open; in `ghost` it is bare at 16px and muted until open. The panel text lines up with the label.", zh: "前置图标。在 `default` 中，它位于圆形底片中，展开时变为主题色；在 `ghost` 中，它是裸露的 16px 图标，展开前呈弱化色。面板文字与标签对齐。" },
+            { en: "Leading 16px icon, muted until open. The panel text lines up with the label.", zh: "前置 16px 图标，展开前呈弱化色，面板文字与标签自动对齐。" },
         },
       ],
     },

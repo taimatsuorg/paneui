@@ -19,7 +19,6 @@ import SwitchDemo from "@/registry/examples/switch-demo"
 import TabsDemo from "@/registry/examples/tabs-demo"
 import TaskRowDemo from "@/registry/examples/task-row-demo"
 import TextareaDemo from "@/registry/examples/textarea-demo"
-import IosZoomLockDemo from "@/registry/examples/ios-zoom-lock-demo"
 import ThemeDemo from "@/registry/examples/theme-demo"
 import AppShellDemo from "@/registry/examples/app-shell-demo"
 import OverflowHintDemo from "@/registry/examples/overflow-hint-demo"
@@ -65,7 +64,6 @@ import PopoverMorphDemo from "@/registry/examples/popover-morph-demo"
 import MorphingModalDemo from "@/registry/examples/morphing-modal-demo"
 import SharedLayoutBgDemo from "@/registry/examples/shared-layout-bg-demo"
 import AspectRatioDemo from "@/registry/examples/aspect-ratio-demo"
-import WheelPickerDemo from "@/registry/examples/wheel-picker-demo"
 import ColorPickerDemo from "@/registry/examples/color-picker-demo"
 import DateRangePickerDemo from "@/registry/examples/date-range-picker-demo"
 import SortableStackDemo from "@/registry/examples/sortable-stack-demo"
@@ -76,7 +74,6 @@ import ScrollProgressDemo from "@/registry/examples/scroll-progress-demo"
 import ScrollToDemo from "@/registry/examples/scroll-to-demo"
 import ScrollRevealDemo from "@/registry/examples/scroll-reveal-demo"
 import ShaderBackgroundDemo from "@/registry/examples/shader-background-demo"
-import AnimatedSidebarDemo from "@/registry/examples/animated-sidebar-demo"
 import FileTreeDemo from "@/registry/examples/file-tree-demo"
 import PreviewRailDemo from "@/registry/examples/preview-rail-demo"
 import TableDemo from "@/registry/examples/table-demo"
@@ -96,7 +93,6 @@ import AgentActivityDemo from "@/registry/examples/agent-activity-demo"
 import ReasoningTextDemo from "@/registry/examples/reasoning-text-demo"
 import AgentProgressDemo from "@/registry/examples/agent-progress-demo"
 import TodoListDemo from "@/registry/examples/todo-list-demo"
-import AiSidebarDemo from "@/registry/examples/ai-sidebar-demo"
 import ChatAppDemo from "@/registry/examples/chat-app-demo"
 import TreemapDemo from "@/registry/examples/treemap-demo"
 import CandlestickChartDemo from "@/registry/examples/candlestick-chart-demo"
@@ -252,7 +248,6 @@ export const demos: Record<string, React.ComponentType> = {
   card: CardDemo,
   input: InputDemo,
   textarea: TextareaDemo,
-  "ios-zoom-lock": IosZoomLockDemo,
   label: LabelDemo,
   switch: SwitchDemo,
   tabs: TabsDemo,
@@ -301,7 +296,6 @@ export const demos: Record<string, React.ComponentType> = {
   "morphing-modal": MorphingModalDemo,
   "shared-layout-bg": SharedLayoutBgDemo,
   "aspect-ratio": AspectRatioDemo,
-  "wheel-picker": WheelPickerDemo,
   "color-picker": ColorPickerDemo,
   "date-range-picker": DateRangePickerDemo,
   "sortable-stack": SortableStackDemo,
@@ -312,7 +306,6 @@ export const demos: Record<string, React.ComponentType> = {
   "scroll-to": ScrollToDemo,
   "scroll-reveal": ScrollRevealDemo,
   "shader-background": ShaderBackgroundDemo,
-  "animated-sidebar": AnimatedSidebarDemo,
   "file-tree": FileTreeDemo,
   "preview-rail": PreviewRailDemo,
   "table": TableDemo,
@@ -334,7 +327,6 @@ export const demos: Record<string, React.ComponentType> = {
   "reasoning-text": ReasoningTextDemo,
   "agent-progress": AgentProgressDemo,
   "todo-list": TodoListDemo,
-  "ai-sidebar": AiSidebarDemo,
   "chat-app": ChatAppDemo,
   "treemap": TreemapDemo,
   "candlestick-chart": CandlestickChartDemo,

@@ -458,13 +458,15 @@ function FileDiff<A = undefined>({
       aria-busy={streaming || undefined}
       className={cn(
         "overflow-hidden text-ui",
-        variant === "card" ? "rounded-2xl bg-code shadow-raised" : "bg-transparent",
+        variant === "card"
+          ? "relative rounded-2xl bg-code shadow-raised after:pointer-events-none after:absolute after:inset-0 after:z-20 after:rounded-[inherit] after:shadow-border"
+          : "bg-transparent",
         className
       )}
       style={style}
       {...props}
     >
-      <div className={cn("flex items-center gap-1 px-1.5", variant === "card" ? "h-10" : "h-9")}>
+      <div className={cn("flex items-center gap-1 px-1.5", variant === "card" ? "h-10 bg-code" : "h-9")}>
         <CollapsiblePrimitive.Trigger
           data-slot="file-diff-trigger"
           className="group/trigger flex h-7 min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-lg px-2 text-start outline-none select-none hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring"

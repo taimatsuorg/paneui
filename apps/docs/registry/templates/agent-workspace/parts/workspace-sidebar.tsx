@@ -22,6 +22,15 @@ import {
   ProjectSidebarGroup,
   ProjectSidebarItem,
 } from "@paneui/ui/blocks/project-sidebar/project-sidebar"
+import {
+  AppShellSidebarContent,
+  AppShellSidebarFooter,
+  AppShellSidebarGroup,
+  AppShellSidebarGroupLabel,
+  AppShellSidebarHeader,
+  AppShellSidebarTile,
+  AppShellSidebarTiles,
+} from "@paneui/ui/components/app-shell"
 import { Button } from "@paneui/ui/components/button"
 import { GeneratedAvatar } from "@paneui/ui/components/generated-avatar"
 import { Loader } from "@paneui/ui/components/loader"
@@ -39,30 +48,6 @@ import { ScrollArea } from "@paneui/ui/components/scroll-area"
 import { Tooltip, TooltipContent, TooltipKbd, TooltipTrigger } from "@paneui/ui/components/tooltip"
 
 import type { CustomBot, HostProfile, WorkspaceProject, WorkspaceThread } from "./workspace-store"
-
-/** Raised icon tile inside the pinned custom bots grid. */
-function PinnedBotButton({
-  active,
-  botId,
-  className,
-  ...props
-}: React.ComponentProps<"button"> & { active: boolean; botId: string }) {
-  return (
-    <button
-      type="button"
-      data-slot="pinned-bot"
-      data-bot-id={botId}
-      className={cn(
-        "flex h-11 cursor-pointer items-center justify-center rounded-xl transition-[background-color,box-shadow] duration-150 outline-none focus-visible:ring-2 focus-visible:ring-ring",
-        active
-          ? "bg-card shadow-raised ring-2 ring-primary/35"
-          : "bg-card/85 shadow-raised hover:bg-card hover:shadow-raised-hover active:bg-fill-active",
-        className,
-      )}
-      {...props}
-    />
-  )
-}
 
 const HOVER_GROUPS = {
   projects: "opacity-0 group-hover/projects:opacity-100 group-focus-within/projects:opacity-100",
@@ -347,125 +332,119 @@ export function WorkspaceSidebar({
   return (
     <div className="flex h-full min-h-0 flex-col bg-shell select-none">
       {/* Top host bar */}
-      <div
-        data-slot="sidebar-top-bar"
-        className="flex h-11 shrink-0 items-center justify-between gap-2 border-b border-transparent px-3"
-      >
-        <Menu>
-          <MenuTrigger
-            render={
-              <Button
-                variant="ghost"
-                size="sm"
-                className="-ms-1.5 min-w-0"
-                aria-label={`Host ${activeHost.name}`}
-              />
-            }
-          >
-            <span className="inline-flex min-w-0 items-center gap-2">
-              <GeneratedAvatar seed={activeHost.id} size="xs" />
-              <span className="truncate font-heading text-ui-lg leading-none font-semibold text-foreground">
-                {activeHost.name}
-              </span>
-              <ChevronDownIcon className="size-3.5 shrink-0 text-muted-foreground" />
-            </span>
-          </MenuTrigger>
-          <MenuContent className="w-60" align="start">
-            <MenuGroup>
-              <MenuLabel>Hosts</MenuLabel>
-              {hosts.map((host) => (
-                <MenuItem key={host.id} onClick={() => onSelectHost(host.id)}>
-                  <GeneratedAvatar seed={host.id} size="xs" />
-                  <div className="min-w-0 flex-1">
-                    <div className="truncate font-medium">{host.name}</div>
-                    <div className="truncate text-ui-xs text-muted-foreground">{host.role}</div>
-                  </div>
-                  {host.id === activeHost.id && <CheckIcon className="text-foreground" />}
-                </MenuItem>
-              ))}
-            </MenuGroup>
-            <MenuSeparator />
-            <MenuGroup>
-              <MenuLabel>Preferences</MenuLabel>
-              <MenuItem onClick={onOpenPalette}>
-                <SearchIcon />
-                Command palette
-                <MenuShortcut>⌘K</MenuShortcut>
-              </MenuItem>
-              <MenuItem onClick={onToggleTheme}>
-                <MoonIcon />
-                Toggle dark mode
-              </MenuItem>
-            </MenuGroup>
-          </MenuContent>
-        </Menu>
-
-        {onHideSidebar && (
-          <Tooltip>
-            <TooltipTrigger
+      <AppShellSidebarHeader data-slot="sidebar-top-bar">
+        <div className="flex flex-col">
+        <div className="flex h-11 shrink-0 items-center justify-between gap-2 border-b border-transparent px-3">
+          <Menu>
+            <MenuTrigger
               render={
                 <Button
                   variant="ghost"
-                  size="icon-sm"
-                  aria-label="Hide sidebar"
-                  onClick={onHideSidebar}
-                  className="text-muted-foreground"
+                  size="sm"
+                  className="-ms-1.5 min-w-0"
+                  aria-label={`Host ${activeHost.name}`}
                 />
               }
             >
-              <SidebarIcon />
-            </TooltipTrigger>
-            <TooltipContent side="bottom">
-              Hide sidebar
-              <TooltipKbd>⌘B</TooltipKbd>
-            </TooltipContent>
-          </Tooltip>
-        )}
-      </div>
+              <span className="inline-flex min-w-0 items-center gap-2">
+                <GeneratedAvatar seed={activeHost.id} size="xs" />
+                <span className="truncate font-heading text-ui-lg leading-none font-semibold text-foreground">
+                  {activeHost.name}
+                </span>
+                <ChevronDownIcon className="size-3.5 shrink-0 text-muted-foreground" />
+              </span>
+            </MenuTrigger>
+            <MenuContent className="w-60" align="start">
+              <MenuGroup>
+                <MenuLabel>Hosts</MenuLabel>
+                {hosts.map((host) => (
+                  <MenuItem key={host.id} onClick={() => onSelectHost(host.id)}>
+                    <GeneratedAvatar seed={host.id} size="xs" />
+                    <div className="min-w-0 flex-1">
+                      <div className="truncate font-medium">{host.name}</div>
+                      <div className="truncate text-ui-xs text-muted-foreground">{host.role}</div>
+                    </div>
+                    {host.id === activeHost.id && <CheckIcon className="text-foreground" />}
+                  </MenuItem>
+                ))}
+              </MenuGroup>
+              <MenuSeparator />
+              <MenuGroup>
+                <MenuLabel>Preferences</MenuLabel>
+                <MenuItem onClick={onOpenPalette}>
+                  <SearchIcon />
+                  Command palette
+                  <MenuShortcut>⌘K</MenuShortcut>
+                </MenuItem>
+                <MenuItem onClick={onToggleTheme}>
+                  <MoonIcon />
+                  Toggle dark mode
+                </MenuItem>
+              </MenuGroup>
+            </MenuContent>
+          </Menu>
 
-      {/* Pinned custom bots 3x2 grid */}
-      <div className="grid grid-cols-3 gap-2 px-3 pt-1 pb-3" aria-label="Pinned bots" role="group">
-        {pinnedBots.map((bot) => {
-          const active = bot.id === activeBotId
-          return (
-            <Tooltip key={bot.id}>
+          {onHideSidebar && (
+            <Tooltip>
               <TooltipTrigger
                 render={
-                  <PinnedBotButton
-                    active={active}
-                    botId={bot.id}
-                    aria-label={`${bot.name} — ${bot.role}`}
-                    aria-pressed={active}
-                    onClick={() => onSelectBot(bot.id)}
+                  <Button
+                    variant="ghost"
+                    size="icon-sm"
+                    aria-label="Hide sidebar"
+                    onClick={onHideSidebar}
+                    className="text-muted-foreground"
                   />
                 }
               >
-                <GeneratedAvatar seed={bot.avatarSeed} size="sm" />
+                <SidebarIcon />
               </TooltipTrigger>
               <TooltipContent side="bottom">
-                <span className="font-medium">{bot.name}</span>
-                <span className="text-muted-foreground"> · {bot.role}</span>
+                Hide sidebar
+                <TooltipKbd>⌘B</TooltipKbd>
               </TooltipContent>
             </Tooltip>
-          )
-        })}
-      </div>
+          )}
+        </div>
+
+        {/* Pinned custom bots 3x2 grid using AppShellSidebarTiles */}
+        <div className="px-3 pt-1 pb-3">
+          <AppShellSidebarTiles columns={3} aria-label="Pinned bots">
+            {pinnedBots.map((bot) => (
+              <AppShellSidebarTile
+                key={bot.id}
+                data-bot-id={bot.id}
+                label={bot.name}
+                description={bot.role}
+                icon={<GeneratedAvatar seed={bot.avatarSeed} size="sm" />}
+                active={bot.id === activeBotId}
+                onClick={() => onSelectBot(bot.id)}
+              />
+            ))}
+          </AppShellSidebarTiles>
+        </div>
+        </div>
+      </AppShellSidebarHeader>
 
       {/* Scrollable nav sections: Bots, Projects, Chats */}
       <ScrollArea className="min-h-0 flex-1" viewportClassName="px-3 pb-4">
-        <div className="flex flex-col gap-4">
+        <AppShellSidebarContent scrollable={false}>
+          <div className="flex flex-col gap-4">
           {/* Bots list */}
-          <section aria-label="Bots" className="flex flex-col gap-0.5">
-            <div className="flex h-7 items-center justify-between px-2">
-              <span className="text-ui-xs font-medium text-muted-foreground">Bots</span>
-              <button
-                type="button"
-                onClick={() => setShowAllBots((v) => !v)}
-                className="cursor-pointer rounded-md px-1 py-0.5 text-ui-xs text-muted-foreground transition-colors duration-150 outline-none hover:bg-fill-hover hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
-              >
-                {showAllBots ? "Less" : "All"}
-              </button>
-            </div>
+          <AppShellSidebarGroup aria-label="Bots">
+            <AppShellSidebarGroupLabel
+              action={
+                <button
+                  type="button"
+                  onClick={() => setShowAllBots((v) => !v)}
+                  className="cursor-pointer rounded-md px-1 py-0.5 text-ui-xs text-muted-foreground transition-colors duration-150 outline-none hover:bg-fill-hover hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  {showAllBots ? "Less" : "All"}
+                </button>
+              }
+            >
+              Bots
+            </AppShellSidebarGroupLabel>
             {listedBots.map((bot) => {
               const active = bot.id === activeBotId
               return (
@@ -500,10 +479,10 @@ export function WorkspaceSidebar({
                 </div>
               )
             })}
-          </section>
+          </AppShellSidebarGroup>
 
           {/* Projects with folder states + hover-only header actions */}
-          <section aria-label="Projects" className="flex flex-col gap-0.5">
+          <AppShellSidebarGroup aria-label="Projects">
             <div
               data-slot="projects-header"
               className="group/projects flex h-7 items-center justify-between gap-1 rounded-lg px-2"
@@ -638,10 +617,10 @@ export function WorkspaceSidebar({
                 })}
               </ProjectSidebar>
             )}
-          </section>
+          </AppShellSidebarGroup>
 
           {/* Standalone Chats outside any project */}
-          <section aria-label="Chats" className="flex flex-col gap-0.5">
+          <AppShellSidebarGroup aria-label="Chats">
             <div
               data-slot="chats-header"
               className="group/chats flex h-7 items-center justify-between gap-1 rounded-lg px-2"
@@ -688,12 +667,14 @@ export function WorkspaceSidebar({
                 )}
               </div>
             )}
-          </section>
-        </div>
+          </AppShellSidebarGroup>
+          </div>
+        </AppShellSidebarContent>
       </ScrollArea>
 
       {/* Pinned bottom-left settings button */}
-      <div className="flex h-11 shrink-0 items-center justify-start border-t border-border/60 px-3">
+      <AppShellSidebarFooter>
+        <div className="flex h-9 items-center px-3">
         <Tooltip>
           <TooltipTrigger
             render={
@@ -703,7 +684,7 @@ export function WorkspaceSidebar({
                 data-slot="sidebar-settings-btn"
                 aria-label="Open settings"
                 onClick={onOpenSettings}
-                className="-ms-1.5 text-muted-foreground"
+                className="-ms-1.5 self-start text-muted-foreground"
               />
             }
           >
@@ -715,7 +696,8 @@ export function WorkspaceSidebar({
             <TooltipKbd>⌘,</TooltipKbd>
           </TooltipContent>
         </Tooltip>
-      </div>
+        </div>
+      </AppShellSidebarFooter>
     </div>
   )
 }

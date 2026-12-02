@@ -10,7 +10,9 @@ export default {
     imports: `import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "@/components/ui/collapsible"`,
     code: `<Collapsible>
   <CollapsibleTrigger>Advanced settings</CollapsibleTrigger>
-  <CollapsiblePanel>Retry failed tasks automatically.</CollapsiblePanel>
+  <CollapsiblePanel>
+    <p className="px-3 pt-2">Retry failed tasks automatically.</p>
+  </CollapsiblePanel>
 </Collapsible>`,
   },
   composition: `Collapsible
@@ -54,7 +56,7 @@ export default {
     },
     {
       name: "CollapsibleTrigger",
-      description: { en: "A 36px row that tints while open.", zh: "36px 高的行，打开时着色。" },
+      description: { en: "A 32px row that tints while open.", zh: "32px 高的行，打开时着色。" },
       extends: "Collapsible.Trigger",
       extendsHref: "https://base-ui.com/react/components/collapsible#trigger",
       props: [

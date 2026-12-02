@@ -52,7 +52,7 @@ const RULES = {
   "no-palette-colors": ["error", "Colours come from theme tokens, never the Tailwind palette."],
   "no-hex-colors": ["error", "No hex or rgb literals in classes or component CSS; add a token."],
   "on-solid-text": ["error", "Text on a solid uses its *-foreground token, never text-white."],
-  "radius-cap": ["error", "Nothing is rounder than 16px: no rounded-4xl/5xl, no arbitrary radius above 1rem."],
+  "radius-cap": ["error", "Nothing is rounder than 22px: no rounded-4xl/5xl, no arbitrary radius above 1.375rem."],
   "radius-literal": ["warn", "Radii derive from --radius: use a token or calc(var(--radius)*k)."],
   "concentric-radius": ["warn", "A child inside a padded rounded container is concentric: inner = outer − padding."],
   "type-scale": ["error", "Font sizes come from the scale (text-ui-2xs…text-ui-lg, text-sm…); no text-[Npx]."],
@@ -92,7 +92,7 @@ const RULES = {
   "icon-button-label": ["error", "An icon-only button has an accessible name (aria-label or sr-only text)."],
   "will-change": ["error", "will-change only names compositor properties (transform, opacity, filter), never all."],
   "motion-restraint": ["warn", "High-frequency interactions (hover) get a quick fill or opacity change, not a long or keyframed animation."],
-  "viewport-zoom": ["error", "Never turn off zoom for the whole page; lock it only while a field has focus (IosZoomLock)."],
+  "viewport-zoom": ["error", "Never turn off zoom for the whole page; rely on the theme stylesheet's iOS rule so pinch zoom stays enabled."],
 }
 
 if (flag("--list")) {
@@ -265,10 +265,10 @@ function checkClasses(s, file, line) {
   const tokens = s.split(/\s+/)
   if (tokens.includes("bg-primary") && tokens.includes("text-white")) report("on-solid-text", file, line, "bg-primary with text-white: use text-primary-foreground.")
   const rt = s.match(RADIUS_TOKEN)
-  if (rt) report("radius-cap", file, line, `rounded-${rt[1]} is only an alias at the 16px cap; use rounded-3xl (or rounded-full).`)
+  if (rt) report("radius-cap", file, line, `rounded-${rt[1]} is only an alias at the cap; use rounded-3xl (or rounded-full).`)
   for (const m of s.matchAll(RADIUS_ARB)) {
     const px = parseFloat(m[1]) * (m[2] === "rem" ? 16 : 1)
-    if (px > 16) report("radius-cap", file, line, `rounded-[${m[1]}${m[2]}] is above the 16px cap.`)
+    if (px > 22) report("radius-cap", file, line, `rounded-[${m[1]}${m[2]}] is above the 22px (1.375rem) cap.`)
     else if (px > 2) report("radius-literal", file, line, `rounded-[${m[1]}${m[2]}] ignores --radius; use a token or rounded-[calc(var(--radius)*k)].`)
   }
   const ta = s.match(TEXT_ARB)
@@ -380,7 +380,7 @@ function checkCopy(text, file, line, kind) {
 
 /* ────────────────────────────── source files ────────────────────────────── */
 
-const RADIUS_PX = { none: 0, xs: 2, "2xs": 2, sm: 4, md: 6, lg: 8, xl: 10, "2xl": 12, "3xl": 16, "4xl": 16, "5xl": 16, shell: 12 }
+const RADIUS_PX = { none: 0, xs: 2.5, "2xs": 2.5, sm: 6, md: 8, lg: 10, xl: 14, "2xl": 18, "3xl": 22, "4xl": 22, "5xl": 22, shell: 18 }
 const LABEL_GROUP = /^(Menu|ContextMenu|DropdownMenu|Menubar|Select|MorphSelect|Combobox)(Group)?Label$/
 
 function boxOf(classes) {
@@ -710,7 +710,7 @@ function checkSourceText(file, text) {
       (/\bname\s*[=:]\s*["'`{]*viewport\b/.test(l) || /\bviewport\b.*\bcontent\s*[=:]/.test(l)
         ? l.match(/maximum-scale\s*=\s*1(?:\.0*)?(?![\d.])|user-scalable\s*=\s*(?:no|0)\b/)
         : null)
-    if (vz) report("viewport-zoom", file, i + 1, `${vz[0]} turns off zoom for the whole page; drop it and mount IosZoomLock, which locks only while a field has focus.`)
+    if (vz) report("viewport-zoom", file, i + 1, `${vz[0]} turns off zoom for the whole page; drop it so pinch zoom stays enabled (the theme prevents iOS focus zoom).`)
     const wc = l.match(/willChange\s*:\s*["'`]([^"'`]+)["'`]/)
     if (wc) {
       const props = wc[1].split(",").map((x) => x.trim())
@@ -820,7 +820,7 @@ function checkUpgrade() {
   const text = fs.readFileSync(css, "utf8")
   if (!/--radius:/.test(text)) return // not a PaneUI theme
   if (/--(?:color-)?accent-(?:50|[1-9]00|950):/.test(text)) report("upgrade", css, 1, "The removed accent ramp (--accent-50…950) is still in the stylesheet; install the upgrade-check item and run it with --fix.")
-  if (!/--radius-max:/.test(text)) report("upgrade", css, 1, "No --radius-max: the theme predates the 16px cap; reinstall the theme.")
+  if (!/--radius-max:/.test(text)) report("upgrade", css, 1, "No --radius-max: the theme predates the radius cap; reinstall the theme.")
   const r = text.match(/--radius:\s*([\d.]+)rem/)
   if (r && parseFloat(r[1]) > 1) report("upgrade", css, 1, `--radius ${r[1]}rem is above the supported 1rem.`)
 }

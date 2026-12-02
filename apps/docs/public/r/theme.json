@@ -99,17 +99,18 @@
       "font-heading--font-feature-settings": "var(--heading-font-features, normal)",
       "radius-2xs": "min(calc(var(--radius) * 0.25), var(--radius-max))",
       "radius-xs": "min(calc(var(--radius) * 0.25), var(--radius-max))",
-      "radius-sm": "min(calc(var(--radius) * 0.5), var(--radius-max))",
-      "radius-md": "min(calc(var(--radius) * 0.75), var(--radius-max))",
+      "radius-sm": "min(calc(var(--radius) * 0.6), var(--radius-max))",
+      "radius-md": "min(calc(var(--radius) * 0.8), var(--radius-max))",
       "radius-lg": "min(var(--radius), var(--radius-max))",
-      "radius-xl": "min(calc(var(--radius) * 1.25), var(--radius-max))",
-      "radius-2xl": "min(calc(var(--radius) * 1.5), var(--radius-max))",
-      "radius-3xl": "min(calc(var(--radius) * 2), var(--radius-max))",
-      "radius-4xl": "min(calc(var(--radius) * 2.5), var(--radius-max))",
+      "radius-xl": "min(calc(var(--radius) * 1.4), var(--radius-max))",
+      "radius-2xl": "min(calc(var(--radius) * 1.8), var(--radius-max))",
+      "radius-3xl": "min(calc(var(--radius) * 2.2), var(--radius-max))",
+      "radius-4xl": "min(calc(var(--radius) * 2.6), var(--radius-max))",
       "radius-5xl": "min(calc(var(--radius) * 3), var(--radius-max))",
-      "radius-shell": "min(calc(var(--radius) * 1.5), var(--radius-max))",
+      "radius-shell": "min(calc(var(--radius) * 1.8), var(--radius-max))",
       "radius-control": "var(--control-radius, min(var(--radius), var(--radius-max)))",
-      "radius-control-sm": "var(--control-radius-sm, min(calc(var(--radius) * 0.5), var(--radius-max)))",
+      "radius-control-md": "var(--control-radius-md, min(calc(var(--radius) * 0.8), 0.75rem))",
+      "radius-control-sm": "var(--control-radius-sm, min(calc(var(--radius) * 0.8), 0.625rem))",
       "shadow-xs": "var(--shadow-border)",
       "shadow-sm": "var(--shadow-default)",
       "shadow-md": "var(--shadow-lg)",
@@ -141,11 +142,11 @@
       "font-weight-bold": "700",
       "container-reading": "68ch",
       "container-page": "76rem",
-      "radius": "0.5rem"
+      "radius": "0.625rem"
     },
     "light": {
-      "radius": "0.5rem",
-      "radius-max": "1rem",
+      "radius": "0.625rem",
+      "radius-max": "1.375rem",
       "background": "oklch(100% 0 0)",
       "card": "oklch(100% 0 0)",
       "popover": "oklch(100% 0 0)",
@@ -578,6 +579,20 @@
       "--frame-r": "var(--frame-inner-1, var(--radius-lg))",
       "border-radius": "var(--frame-inner-1, var(--radius-lg))",
       "--frame-inner-2": "max(calc(var(--frame-r) - var(--frame-p) - var(--frame-b)), 0px)"
+    },
+    "@supports (corner-shape: squircle)": {
+      ":root": {
+        "--radius": "1rem",
+        "--radius-max": "2.2rem"
+      },
+      ":is([class*=\"rounded\"], [class*=\"frame-\"], .shell-inset, .shell-cap):not(.rounded-full):not(.rounded-l-full):not(.rounded-r-full):not(.rounded-none)": {
+        "corner-shape": "squircle"
+      }
+    },
+    "@supports (-webkit-touch-callout: none)": {
+      "input:not([type=\"checkbox\"], [type=\"radio\"], [type=\"range\"], [type=\"file\"], [type=\"button\"], [type=\"submit\"], [type=\"reset\"], [type=\"color\"], [type=\"hidden\"], [type=\"image\"]), textarea, select": {
+        "font-size": "max(1rem, 1em)"
+      }
     }
   },
   "meta": {

@@ -29,7 +29,7 @@ const segmentedControlVariants = cva("relative inline-flex w-fit items-center ga
   variants: {
     size: {
       xs: "frame-control-sm frame-p-0.5",
-      sm: "frame-control frame-p-1",
+      sm: "frame-control-md frame-p-1",
       default: "frame-control frame-p-1",
       lg: "frame-control frame-p-1",
     },

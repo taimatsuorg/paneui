@@ -4,12 +4,32 @@ import * as React from "react"
 import { useLocale, localeLabels, type LocaleLabels } from "@paneui/ui/components/locale-provider"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 
-import { BotIcon, PlusIcon, SparklesIcon } from "@paneui/ui/icons"
+import {
+  BookmarkIcon,
+  BotIcon,
+  FileIcon,
+  FolderIcon,
+  GridIcon,
+  PlusIcon,
+  SparklesIcon,
+} from "@paneui/ui/icons"
 import { cn } from "@paneui/ui/lib/utils"
 import { ChatBubble, ChatThread } from "@paneui/ui/blocks/chat/chat"
 import { PromptBar } from "@paneui/ui/blocks/prompt-bar/prompt-bar"
 import { AgentProgress, formatElapsed } from "@paneui/ui/components/agent-progress"
-import { AISidebar, type SidebarResource } from "@paneui/ui/components/ai-sidebar"
+import {
+  AppShell,
+  AppShellMain,
+  AppShellSidebar,
+  AppShellSidebarContent,
+  AppShellSidebarGroup,
+  AppShellSidebarGroupLabel,
+  AppShellSidebarHeader,
+  AppShellSidebarItem,
+  AppShellSidebarMenu,
+  AppShellSidebarSearch,
+  AppShellTrigger,
+} from "@paneui/ui/components/app-shell"
 import { Button } from "@paneui/ui/components/button"
 import { ReasoningText } from "@paneui/ui/components/reasoning-text"
 import { TodoList, type TodoItem } from "@paneui/ui/components/todo-list"
@@ -93,6 +113,42 @@ function defaultRespond(prompt: string, labels: LocaleLabels = localeLabels.en):
   const index = SAMPLE_SCRIPTS.findIndex((s) => s.match.test(prompt))
   const kind = index === 0 ? "travel" : index === 1 ? "code" : "general"
   return { ...(SAMPLE_SCRIPTS[index]?.script ?? FALLBACK_SCRIPT), thinking: labels.chatThinking(kind), verb: labels.chatVerb(kind) }
+}
+
+/* ──────────────────────────── Sidebar model ──────────────────────────── */
+
+type SidebarResourceKind = "folder" | "project" | "file" | "bookmark"
+
+type SidebarResource = {
+  id: string
+  label: string
+  kind: SidebarResourceKind
+  children?: SidebarResource[]
+  meta?: React.ReactNode
+  disabled?: boolean
+}
+
+function ResourceGlyph({ kind }: { kind: SidebarResourceKind }) {
+  const Icon = kind === "folder" ? FolderIcon : kind === "project" ? GridIcon : kind === "bookmark" ? BookmarkIcon : FileIcon
+  return (
+    <Icon
+      className={cn(
+        kind === "project" && "text-primary-text",
+        kind === "bookmark" && "text-warning-text"
+      )}
+    />
+  )
+}
+
+function filterResources(items: SidebarResource[], q: string): SidebarResource[] {
+  if (!q) return items
+  return items.flatMap((item) => {
+    const match = item.label.toLowerCase().includes(q)
+    const kids = item.children ? filterResources(item.children, q) : undefined
+    if (match) return [item]
+    if (kids?.length) return [{ ...item, children: kids }]
+    return []
+  })
 }
 
 /* ──────────────────────────── Sample sidebar ──────────────────────────── */
@@ -273,6 +329,8 @@ function ChatApp({
   const [activeId, setActiveId] = React.useState<string | null>(null)
   const [chatTitle, setChatTitle] = React.useState<string | null>(null)
   const [sidebarOpen, setSidebarOpen] = React.useState(true)
+  const [query, setQuery] = React.useState("")
+  const searchInputRef = React.useRef<HTMLInputElement>(null)
   const abortRef = React.useRef<AbortController | null>(null)
   const rootRef = React.useRef<HTMLDivElement>(null)
   const scrollRef = React.useRef<HTMLDivElement>(null)
@@ -363,6 +421,22 @@ function ChatApp({
 
   React.useEffect(() => () => abortRef.current?.abort(), [])
 
+  React.useEffect(() => {
+    if (!searchHotkey) return
+    const key = searchHotkey.toLowerCase()
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (!(e.metaKey || e.ctrlKey) || e.altKey || e.defaultPrevented) return
+      if (e.key.toLowerCase() !== key) return
+      const root = rootRef.current
+      if (!root) return
+      e.preventDefault()
+      setSidebarOpen(true)
+      requestAnimationFrame(() => searchInputRef.current?.focus())
+    }
+    window.addEventListener("keydown", onKeyDown)
+    return () => window.removeEventListener("keydown", onKeyDown)
+  }, [searchHotkey])
+
   // Demo autoplay, once.
   const autoplayed = React.useRef(false)
   React.useEffect(() => {
@@ -405,94 +479,141 @@ function ChatApp({
     setActiveId(null)
   }
 
+  const normalizedQuery = query.trim().toLowerCase()
+  const filteredBookmarks = React.useMemo(() => filterResources(bookmarks, normalizedQuery), [bookmarks, normalizedQuery])
+  const filteredItems = React.useMemo(() => filterResources(items, normalizedQuery), [items, normalizedQuery])
+  const modHint = searchHotkey ? `⌘${searchHotkey.toUpperCase()}` : undefined
+
+  const renderNode = (node: SidebarResource): React.ReactNode => {
+    const hasKids = !!(node.children && node.children.length > 0)
+    return (
+      <AppShellSidebarItem
+        key={node.id}
+        icon={<ResourceGlyph kind={node.kind} />}
+        label={node.label}
+        meta={node.meta}
+        active={activeId === node.id}
+        disabled={node.disabled}
+        defaultOpen={node.id === "p-travel"}
+        onClick={
+          hasKids
+            ? undefined
+            : () => {
+                setActiveId(node.id)
+                setChatTitle(node.label)
+              }
+        }
+      >
+        {hasKids ? node.children!.map(renderNode) : undefined}
+      </AppShellSidebarItem>
+    )
+  }
+
   return (
-    <div
-      ref={rootRef}
-      data-slot="chat-app"
-      className={cn("flex h-full min-h-0 w-full overflow-hidden rounded-2xl bg-background shadow-raised", className)}
-    >
-      <AISidebar
-        items={items}
-        bookmarks={bookmarks}
-        activeId={activeId}
-        onActiveChange={(id, item) => {
-          setActiveId(id)
-          setChatTitle(item.label)
-        }}
-        defaultExpandedIds={["p-travel"]}
+    <div ref={rootRef} data-slot="chat-app" className={cn("h-full min-h-0 w-full", className)}>
+      <AppShell
+        variant="window"
+        layout="split"
         open={sidebarOpen}
         onOpenChange={setSidebarOpen}
-        title={l10n.agent}
-        searchHotkey={searchHotkey}
-        renamable
-        actions={(open) =>
-          open ? (
-            <Button variant="secondary" size="sm" className="w-full justify-start" onClick={newChat}>
-              <PlusIcon data-icon="inline-start" />
-              {l10n.newChat}
-            </Button>
-          ) : (
-            <Button variant="secondary" size="icon-sm" aria-label={l10n.newChat} onClick={newChat}>
-              <PlusIcon />
-            </Button>
-          )
-        }
-      />
+        shortcut={null}
+        className="h-full min-h-0 w-full"
+      >
+        <AppShellSidebar collapsible="icon" aria-label={l10n.agent}>
+          <AppShellSidebarHeader>
+            <div className={cn("flex h-8 items-center", sidebarOpen ? "justify-between ps-2" : "justify-center")}>
+              {sidebarOpen && <span className="truncate text-ui font-semibold">{l10n.agent}</span>}
+              <AppShellTrigger />
+            </div>
+            <AppShellSidebarItem
+              icon={<PlusIcon />}
+              label={l10n.newChat}
+              onClick={newChat}
+              variant="outline"
+            />
+            <AppShellSidebarSearch
+              value={query}
+              onValueChange={setQuery}
+              shortcut={modHint}
+              inputRef={searchInputRef}
+              onSearchClick={() => {
+                setSidebarOpen(true)
+                requestAnimationFrame(() => searchInputRef.current?.focus())
+              }}
+            />
+          </AppShellSidebarHeader>
 
-      <section aria-label={l10n.conversation} className="flex min-w-0 flex-1 flex-col">
-        <header className="flex h-12 shrink-0 items-center gap-3 border-b border-border/60 px-4">
-          <h2 className="min-w-0 flex-1 truncate text-ui font-semibold">{chatTitle ?? l10n.newChat}</h2>
-          <AnimatePresence initial={false}>
-            {busy && (
-              <motion.span
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.9 }}
-                className="rounded-full bg-primary/10 px-2.5 py-0.5 text-ui-sm font-medium text-primary-text"
-              >
-                {l10n.toolRunning}
-              </motion.span>
+          <AppShellSidebarContent>
+            {filteredBookmarks.length > 0 && (
+              <AppShellSidebarGroup>
+                <AppShellSidebarGroupLabel>Bookmarks</AppShellSidebarGroupLabel>
+                <AppShellSidebarMenu>{filteredBookmarks.map(renderNode)}</AppShellSidebarMenu>
+              </AppShellSidebarGroup>
             )}
-          </AnimatePresence>
-        </header>
+            <AppShellSidebarGroup>
+              <AppShellSidebarGroupLabel>Workspace</AppShellSidebarGroupLabel>
+              <AppShellSidebarMenu>{filteredItems.map(renderNode)}</AppShellSidebarMenu>
+            </AppShellSidebarGroup>
+          </AppShellSidebarContent>
+        </AppShellSidebar>
 
-        <div
-          ref={scrollRef}
-          onScroll={(e) => {
-            const el = e.currentTarget
-            stickRef.current = el.scrollHeight - el.scrollTop - el.clientHeight < 48
-          }}
-          className="flex min-h-0 flex-1 flex-col overflow-y-auto px-4 py-5"
-        >
-          {turns.length === 0 ? (
-            <EmptyState onPick={(s) => void send(s)} />
-          ) : (
-            <ChatThread className="mx-auto w-full max-w-2xl gap-4" aria-busy={busy}>
-              {turns.map((t) =>
-                t.role === "user" ? (
-                  <ChatBubble key={t.id} from="user">
-                    {t.text}
-                  </ChatBubble>
-                ) : (
-                  <AssistantTurn key={t.id} turn={t} />
-                )
+        <AppShellMain className="overflow-hidden">
+          <section aria-label={l10n.conversation} className="flex min-h-0 flex-1 flex-col">
+            <header className="flex h-12 shrink-0 items-center gap-3 border-b border-border/60 px-4">
+              <h2 className="min-w-0 flex-1 truncate text-ui font-semibold text-balance">{chatTitle ?? l10n.newChat}</h2>
+              <AnimatePresence initial={false}>
+                {busy && (
+                  <motion.span
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.9 }}
+                    className="rounded-full bg-primary/10 px-2.5 py-0.5 text-ui-sm font-medium text-primary-text"
+                  >
+                    {l10n.toolRunning}
+                  </motion.span>
+                )}
+              </AnimatePresence>
+            </header>
+
+            <div
+              ref={scrollRef}
+              onScroll={(e) => {
+                const el = e.currentTarget
+                stickRef.current = el.scrollHeight - el.scrollTop - el.clientHeight < 48
+              }}
+              className="flex min-h-0 flex-1 flex-col overflow-y-auto px-4 py-5"
+            >
+              {turns.length === 0 ? (
+                <EmptyState onPick={(s) => void send(s)} />
+              ) : (
+                <ChatThread className="mx-auto w-full max-w-2xl gap-4" aria-busy={busy}>
+                  {turns.map((t) =>
+                    t.role === "user" ? (
+                      <ChatBubble key={t.id} from="user">
+                        {t.text}
+                      </ChatBubble>
+                    ) : (
+                      <AssistantTurn key={t.id} turn={t} />
+                    )
+                  )}
+                </ChatThread>
               )}
-            </ChatThread>
-          )}
-        </div>
+            </div>
 
-        <div className="shrink-0 px-4 pb-4">
-          <PromptBar
-            className="mx-auto max-w-2xl"
-            placeholder={l10n.messageTheAgent}
-            busy={busy}
-            onSubmit={(v) => void send(v)}
-            onStop={stop}
-          />
-        </div>
-      </section>
+            <div className="shrink-0 px-4 pb-4">
+              <PromptBar
+                className="mx-auto max-w-2xl"
+                placeholder={l10n.messageTheAgent}
+                busy={busy}
+                onSubmit={(v) => void send(v)}
+                onStop={stop}
+              />
+            </div>
+          </section>
+        </AppShellMain>
+      </AppShell>
     </div>
   )
 }
 
-export { ChatApp, defaultRespond, type ChatAppProps, type AgentScript }
+export { ChatApp, defaultRespond, type ChatAppProps, type AgentScript, type SidebarResource }

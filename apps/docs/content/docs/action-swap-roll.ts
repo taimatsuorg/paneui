@@ -37,7 +37,7 @@ export default {
     },
     {
       title: "Related",
-      body: { en: "[Action Swap Blur](/docs/action-swap-blur) has the same API with a blur and holds the shared engine.", zh: "[Action Swap Blur](/docs/action-swap-blur) 提供相同 API，使用模糊效果，并承载共享引擎。" },
+      body: { en: "See [Button](/docs/button) and its Blur swap variant (which holds the shared engine) on the same page.", zh: "另请参阅同页的 [Button](/docs/button) 及承载共享引擎的模糊切换变体。" },
     },
   ],
   api: [

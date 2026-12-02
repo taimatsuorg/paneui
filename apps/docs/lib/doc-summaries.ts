@@ -134,10 +134,6 @@ export const DOC_SUMMARIES: Record<string, Localized> = {
     "en": "A text field that grows with your writing.",
     "zh": "输入多行文本并随内容增高。"
   },
-  "ios-zoom-lock": {
-    "en": "Stops iOS from zooming into small text fields on focus.",
-    "zh": "防止聚焦小字号输入框时自动放大。"
-  },
   "label": {
     "en": "Names a form control.",
     "zh": "为表单控件命名。"
@@ -274,10 +270,6 @@ export const DOC_SUMMARIES: Record<string, Localized> = {
     "en": "Keeps content at a set ratio and animates ratio changes.",
     "zh": "保持内容的宽高比。"
   },
-  "wheel-picker": {
-    "en": "Picks values with a scrolling wheel.",
-    "zh": "通过滚轮选择数值。"
-  },
   "color-picker": {
     "en": "Picks a colour by dragging, entering hex or choosing a preset.",
     "zh": "选择或输入颜色。"
@@ -325,10 +317,6 @@ export const DOC_SUMMARIES: Record<string, Localized> = {
   "chart-utils": {
     "en": "Shared helpers for building and styling your own charts.",
     "zh": "为图表提供通用工具。"
-  },
-  "animated-sidebar": {
-    "en": "App navigation sidebar that folds into an icon rail.",
-    "zh": "可收起为图标栏的侧边导航。"
   },
   "file-tree": {
     "en": "Browses files and folders in a keyboard-navigable tree.",
@@ -409,10 +397,6 @@ export const DOC_SUMMARIES: Record<string, Localized> = {
   "todo-list": {
     "en": "Shows an agent's step-by-step plan and its progress.",
     "zh": "展示助手的计划与进度。"
-  },
-  "ai-sidebar": {
-    "en": "Navigates folders, projects and files in an AI workspace.",
-    "zh": "浏览工作区的项目与文件。"
   },
   "treemap": {
     "en": "Compares parts of a total as sized tiles.",
@@ -676,8 +660,8 @@ export const DOC_SUMMARIES: Record<string, Localized> = {
     "zh": "显示被截断的完整文本。"
   },
   "app-shell": {
-    "en": "App frame with a collapsible sidebar and an inset content panel.",
-    "zh": "组织应用导航与主内容。"
+    "en": "Application shell with floating, inset, and split collapsible sidebars.",
+    "zh": "支持浮动、内嵌与双栏可折叠侧栏的应用框架。"
   },
   "tab-strip": {
     "en": "Switches, closes and reorders document tabs.",

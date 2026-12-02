@@ -101,17 +101,18 @@
           "font-heading--font-feature-settings": "var(--heading-font-features, normal)",
           "radius-2xs": "min(calc(var(--radius) * 0.25), var(--radius-max))",
           "radius-xs": "min(calc(var(--radius) * 0.25), var(--radius-max))",
-          "radius-sm": "min(calc(var(--radius) * 0.5), var(--radius-max))",
-          "radius-md": "min(calc(var(--radius) * 0.75), var(--radius-max))",
+          "radius-sm": "min(calc(var(--radius) * 0.6), var(--radius-max))",
+          "radius-md": "min(calc(var(--radius) * 0.8), var(--radius-max))",
           "radius-lg": "min(var(--radius), var(--radius-max))",
-          "radius-xl": "min(calc(var(--radius) * 1.25), var(--radius-max))",
-          "radius-2xl": "min(calc(var(--radius) * 1.5), var(--radius-max))",
-          "radius-3xl": "min(calc(var(--radius) * 2), var(--radius-max))",
-          "radius-4xl": "min(calc(var(--radius) * 2.5), var(--radius-max))",
+          "radius-xl": "min(calc(var(--radius) * 1.4), var(--radius-max))",
+          "radius-2xl": "min(calc(var(--radius) * 1.8), var(--radius-max))",
+          "radius-3xl": "min(calc(var(--radius) * 2.2), var(--radius-max))",
+          "radius-4xl": "min(calc(var(--radius) * 2.6), var(--radius-max))",
           "radius-5xl": "min(calc(var(--radius) * 3), var(--radius-max))",
-          "radius-shell": "min(calc(var(--radius) * 1.5), var(--radius-max))",
+          "radius-shell": "min(calc(var(--radius) * 1.8), var(--radius-max))",
           "radius-control": "var(--control-radius, min(var(--radius), var(--radius-max)))",
-          "radius-control-sm": "var(--control-radius-sm, min(calc(var(--radius) * 0.5), var(--radius-max)))",
+          "radius-control-md": "var(--control-radius-md, min(calc(var(--radius) * 0.8), 0.75rem))",
+          "radius-control-sm": "var(--control-radius-sm, min(calc(var(--radius) * 0.8), 0.625rem))",
           "shadow-xs": "var(--shadow-border)",
           "shadow-sm": "var(--shadow-default)",
           "shadow-md": "var(--shadow-lg)",
@@ -143,11 +144,11 @@
           "font-weight-bold": "700",
           "container-reading": "68ch",
           "container-page": "76rem",
-          "radius": "0.5rem"
+          "radius": "0.625rem"
         },
         "light": {
-          "radius": "0.5rem",
-          "radius-max": "1rem",
+          "radius": "0.625rem",
+          "radius-max": "1.375rem",
           "background": "oklch(100% 0 0)",
           "card": "oklch(100% 0 0)",
           "popover": "oklch(100% 0 0)",
@@ -580,6 +581,20 @@
           "--frame-r": "var(--frame-inner-1, var(--radius-lg))",
           "border-radius": "var(--frame-inner-1, var(--radius-lg))",
           "--frame-inner-2": "max(calc(var(--frame-r) - var(--frame-p) - var(--frame-b)), 0px)"
+        },
+        "@supports (corner-shape: squircle)": {
+          ":root": {
+            "--radius": "1rem",
+            "--radius-max": "2.2rem"
+          },
+          ":is([class*=\"rounded\"], [class*=\"frame-\"], .shell-inset, .shell-cap):not(.rounded-full):not(.rounded-l-full):not(.rounded-r-full):not(.rounded-none)": {
+            "corner-shape": "squircle"
+          }
+        },
+        "@supports (-webkit-touch-callout: none)": {
+          "input:not([type=\"checkbox\"], [type=\"radio\"], [type=\"range\"], [type=\"file\"], [type=\"button\"], [type=\"submit\"], [type=\"reset\"], [type=\"color\"], [type=\"hidden\"], [type=\"image\"]), textarea, select": {
+            "font-size": "max(1rem, 1em)"
+          }
         }
       },
       "meta": {
@@ -1576,7 +1591,6 @@
         "https://paneui.dev/r/donut-chart.json",
         "https://paneui.dev/r/empty-state.json",
         "https://paneui.dev/r/command-palette.json",
-        "https://paneui.dev/r/animated-sidebar.json",
         "https://paneui.dev/r/breadcrumb.json",
         "https://paneui.dev/r/user-menu.json",
         "https://paneui.dev/r/alert.json",
@@ -1816,7 +1830,7 @@
         "https://paneui.dev/r/badge.json",
         "https://paneui.dev/r/brand-icon.json",
         "https://paneui.dev/r/action-swap-blur.json",
-        "https://paneui.dev/r/animated-sidebar.json"
+        "https://paneui.dev/r/app-shell.json"
       ],
       "files": [
         {
@@ -1921,6 +1935,7 @@
         "https://paneui.dev/r/theme.json",
         "https://paneui.dev/r/typeset.json",
         "https://paneui.dev/r/icons.json",
+        "https://paneui.dev/r/app-shell.json",
         "https://paneui.dev/r/action-swap-blur.json",
         "https://paneui.dev/r/agent-code-block.json",
         "https://paneui.dev/r/agent-composer.json",
@@ -2170,7 +2185,7 @@
         "https://paneui.dev/r/button.json",
         "https://paneui.dev/r/message.json",
         "https://paneui.dev/r/message-scroller.json",
-        "https://paneui.dev/r/animated-sidebar.json",
+        "https://paneui.dev/r/app-shell.json",
         "https://paneui.dev/r/tooltip.json",
         "https://paneui.dev/r/avatar-generator.json",
         "https://paneui.dev/r/input-group.json"
@@ -2206,8 +2221,7 @@
         "class-variance-authority"
       ],
       "registryDependencies": [
-        "https://paneui.dev/r/theme.json",
-        "https://paneui.dev/r/icons.json"
+        "https://paneui.dev/r/theme.json"
       ],
       "files": [
         {
@@ -2274,7 +2288,8 @@
       ],
       "registryDependencies": [
         "https://paneui.dev/r/theme.json",
-        "https://paneui.dev/r/control-size.json"
+        "https://paneui.dev/r/control-size.json",
+        "https://paneui.dev/r/icons.json"
       ],
       "files": [
         {
@@ -2293,7 +2308,8 @@
       "description": "A text field that grows with your writing.",
       "registryDependencies": [
         "https://paneui.dev/r/theme.json",
-        "https://paneui.dev/r/control-size.json"
+        "https://paneui.dev/r/control-size.json",
+        "https://paneui.dev/r/icons.json"
       ],
       "files": [
         {
@@ -2307,24 +2323,6 @@
       "dependencies": [
         "class-variance-authority"
       ]
-    },
-    {
-      "name": "ios-zoom-lock",
-      "type": "registry:ui",
-      "title": "iOS Zoom Lock",
-      "description": "Stops iOS from zooming into small text fields on focus.",
-      "registryDependencies": [
-        "https://paneui.dev/r/theme.json"
-      ],
-      "files": [
-        {
-          "path": "registry/web/ui/ios-zoom-lock.tsx",
-          "type": "registry:ui"
-        }
-      ],
-      "meta": {
-        "category": "Forms"
-      }
     },
     {
       "name": "label",
@@ -2352,7 +2350,8 @@
       ],
       "registryDependencies": [
         "https://paneui.dev/r/theme.json",
-        "https://paneui.dev/r/control-size.json"
+        "https://paneui.dev/r/control-size.json",
+        "https://paneui.dev/r/icons.json"
       ],
       "files": [
         {
@@ -2376,7 +2375,8 @@
       ],
       "registryDependencies": [
         "https://paneui.dev/r/theme.json",
-        "https://paneui.dev/r/control-size.json"
+        "https://paneui.dev/r/control-size.json",
+        "https://paneui.dev/r/icons.json"
       ],
       "files": [
         {
@@ -2422,7 +2422,8 @@
       ],
       "registryDependencies": [
         "https://paneui.dev/r/theme.json",
-        "https://paneui.dev/r/control-size.json"
+        "https://paneui.dev/r/control-size.json",
+        "https://paneui.dev/r/icons.json"
       ],
       "files": [
         {
@@ -3016,7 +3017,7 @@
         }
       ],
       "meta": {
-        "category": "Text"
+        "category": "Forms"
       }
     },
     {
@@ -3038,7 +3039,7 @@
         }
       ],
       "meta": {
-        "category": "Text"
+        "category": "Forms"
       }
     },
     {
@@ -3244,27 +3245,6 @@
       ],
       "meta": {
         "category": "Display"
-      }
-    },
-    {
-      "name": "wheel-picker",
-      "type": "registry:ui",
-      "title": "Wheel Picker",
-      "description": "Picks values with a scrolling wheel.",
-      "dependencies": [
-        "motion"
-      ],
-      "registryDependencies": [
-        "https://paneui.dev/r/theme.json"
-      ],
-      "files": [
-        {
-          "path": "registry/web/ui/wheel-picker.tsx",
-          "type": "registry:ui"
-        }
-      ],
-      "meta": {
-        "category": "Forms"
       }
     },
     {
@@ -3543,31 +3523,6 @@
       ],
       "meta": {
         "category": "Charts"
-      }
-    },
-    {
-      "name": "animated-sidebar",
-      "type": "registry:ui",
-      "title": "Animated Sidebar",
-      "description": "App navigation sidebar that folds into an icon rail.",
-      "dependencies": [
-        "@base-ui/react",
-        "motion"
-      ],
-      "registryDependencies": [
-        "https://paneui.dev/r/theme.json",
-        "https://paneui.dev/r/icons.json",
-        "https://paneui.dev/r/tooltip.json",
-        "https://paneui.dev/r/locale-provider.json"
-      ],
-      "files": [
-        {
-          "path": "registry/web/ui/animated-sidebar.tsx",
-          "type": "registry:ui"
-        }
-      ],
-      "meta": {
-        "category": "Navigation"
       }
     },
     {
@@ -4101,31 +4056,6 @@
       "files": [
         {
           "path": "registry/web/ui/todo-list.tsx",
-          "type": "registry:ui"
-        }
-      ],
-      "meta": {
-        "category": "Agents"
-      }
-    },
-    {
-      "name": "ai-sidebar",
-      "type": "registry:ui",
-      "title": "AI Sidebar",
-      "description": "Navigates folders, projects and files in an AI workspace.",
-      "dependencies": [
-        "@base-ui/react",
-        "motion"
-      ],
-      "registryDependencies": [
-        "https://paneui.dev/r/theme.json",
-        "https://paneui.dev/r/icons.json",
-        "https://paneui.dev/r/tooltip.json",
-        "https://paneui.dev/r/locale-provider.json"
-      ],
-      "files": [
-        {
-          "path": "registry/web/ui/ai-sidebar.tsx",
           "type": "registry:ui"
         }
       ],
@@ -4718,7 +4648,7 @@
         "https://paneui.dev/r/button.json",
         "https://paneui.dev/r/chat.json",
         "https://paneui.dev/r/prompt-bar.json",
-        "https://paneui.dev/r/ai-sidebar.json",
+        "https://paneui.dev/r/app-shell.json",
         "https://paneui.dev/r/todo-list.json",
         "https://paneui.dev/r/reasoning-text.json",
         "https://paneui.dev/r/agent-progress.json",
@@ -5353,7 +5283,8 @@
       ],
       "registryDependencies": [
         "https://paneui.dev/r/theme.json",
-        "https://paneui.dev/r/control-size.json"
+        "https://paneui.dev/r/control-size.json",
+        "https://paneui.dev/r/icons.json"
       ],
       "files": [
         {
@@ -5402,7 +5333,8 @@
       ],
       "registryDependencies": [
         "https://paneui.dev/r/theme.json",
-        "https://paneui.dev/r/control-size.json"
+        "https://paneui.dev/r/control-size.json",
+        "https://paneui.dev/r/icons.json"
       ],
       "files": [
         {
@@ -5821,7 +5753,7 @@
       "name": "app-shell",
       "type": "registry:ui",
       "title": "App Shell",
-      "description": "App frame with a collapsible sidebar and an inset content panel.",
+      "description": "App frame with floating, inset, or split collapsible sidebars.",
       "dependencies": [
         "@base-ui/react",
         "motion"
@@ -5829,9 +5761,10 @@
       "registryDependencies": [
         "https://paneui.dev/r/theme.json",
         "https://paneui.dev/r/icons.json",
-        "https://paneui.dev/r/animated-sidebar.json",
         "https://paneui.dev/r/drawer.json",
         "https://paneui.dev/r/menu.json",
+        "https://paneui.dev/r/tooltip.json",
+        "https://paneui.dev/r/kbd.json",
         "https://paneui.dev/r/separator.json",
         "https://paneui.dev/r/locale-provider.json"
       ],

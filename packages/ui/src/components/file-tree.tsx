@@ -5,31 +5,19 @@ import { cva } from "class-variance-authority"
 import { useLocale } from "@paneui/ui/components/locale-provider"
 
 import {
-  AlignLeftIcon,
-  BoltIcon,
-  BracesIcon,
   ChevronDownIcon,
-  CodeIcon,
   FileIcon,
   FolderIcon,
   FolderOpenIcon,
-  ImageIcon,
-  InfoIcon,
-  LockIcon,
-  PaletteIcon,
-  SettingsIcon,
-  TerminalIcon,
-  TypeIcon,
 } from "@paneui/ui/icons"
 import { cn } from "@paneui/ui/lib/utils"
 
 /*
  * File / folder primitives, laid out like a file explorer. <FileTreeFolder> and <FileTreeFile> are
  * declarative: <FileTree> reads them into one flattened, keyboard-navigable collection (WAI-ARIA
- * tree pattern, roving tabindex, typeahead). Geometry: rounded 32px rows 2px apart (`size="sm"`:
- * 24px rows that touch), 20px indent per level. A folder row is chevron + folder icon (open or
- * closed) + name; a file row skips the chevron's column, so its type icon lines up under the
- * folder icons at the same level. Nothing animates: rows appear and the chevron turns on the click.
+ * tree pattern, roving tabindex, typeahead). Rows draw continuous trunk guides and curved branch
+ * elbows under open folders; a file skips the chevron's column so its document icon lines up under
+ * folder icons at the same level.
  */
 
 type FileTreeNode = {
@@ -65,7 +53,7 @@ function FileTreeFile(props: FileTreeFileProps) {
   return null
 }
 
-type Row = { node: FileTreeNode; depth: number; parent: string | null; pos: number; size: number }
+type Row = { node: FileTreeNode; depth: number; parent: string | null; pos: number; size: number; isLast: boolean; guides: boolean[] }
 
 function readNodes(children: React.ReactNode): FileTreeItem[] {
   const out: FileTreeItem[] = []
@@ -107,11 +95,12 @@ function resolveNodes(items: FileTreeItem[], parent: string | null = null, seen 
   })
 }
 
-function flatten(nodes: FileTreeNode[], open: ReadonlySet<string>, depth = 0, parent: string | null = null): Row[] {
+function flatten(nodes: FileTreeNode[], open: ReadonlySet<string>, depth = 0, parent: string | null = null, guides: boolean[] = []): Row[] {
   return nodes.flatMap((node, i) => {
-    const row: Row = { node, depth, parent, pos: i + 1, size: nodes.length }
+    const isLast = i === nodes.length - 1
+    const row: Row = { node, depth, parent, pos: i + 1, size: nodes.length, isLast, guides }
     if (node.type !== "folder" || !open.has(node.value) || !node.children?.length) return [row]
-    return [row, ...flatten(node.children, open, depth + 1, node.value)]
+    return [row, ...flatten(node.children, open, depth + 1, node.value, [...guides, !isLast])]
   })
 }
 
@@ -129,20 +118,20 @@ function siblingsOf(nodes: FileTreeNode[], value: string): FileTreeNode[] | null
 type FileKind = { icon: React.ReactNode; className: string }
 
 const KINDS: Record<string, FileKind> = {
-  ts: { icon: <CodeIcon />, className: "text-chart-7" },
-  js: { icon: <CodeIcon />, className: "text-chart-6" },
-  code: { icon: <CodeIcon />, className: "text-chart-3" },
-  markup: { icon: <CodeIcon />, className: "text-chart-2" },
-  style: { icon: <PaletteIcon />, className: "text-chart-5" },
-  data: { icon: <BracesIcon />, className: "text-chart-6" },
-  text: { icon: <TypeIcon />, className: "text-chart-1" },
-  image: { icon: <ImageIcon />, className: "text-chart-4" },
-  shell: { icon: <TerminalIcon />, className: "text-chart-4" },
-  config: { icon: <SettingsIcon />, className: "text-muted-foreground" },
-  readme: { icon: <InfoIcon />, className: "text-chart-1" },
-  log: { icon: <AlignLeftIcon />, className: "text-muted-foreground" },
-  tool: { icon: <BoltIcon />, className: "text-chart-6" },
-  lock: { icon: <LockIcon />, className: "text-muted-foreground" },
+  ts: { icon: <FileIcon />, className: "text-tag-blue-text" },
+  js: { icon: <FileIcon />, className: "text-tag-yellow-text" },
+  code: { icon: <FileIcon />, className: "text-tag-blue-text" },
+  markup: { icon: <FileIcon />, className: "text-tag-orange-text" },
+  style: { icon: <FileIcon />, className: "text-tag-purple-text" },
+  data: { icon: <FileIcon />, className: "text-muted-foreground" },
+  text: { icon: <FileIcon />, className: "text-tag-green-text" },
+  image: { icon: <FileIcon />, className: "text-tag-orange-text" },
+  shell: { icon: <FileIcon />, className: "text-tag-green-text" },
+  config: { icon: <FileIcon />, className: "text-muted-foreground" },
+  readme: { icon: <FileIcon />, className: "text-tag-green-text" },
+  log: { icon: <FileIcon />, className: "text-muted-foreground" },
+  tool: { icon: <FileIcon />, className: "text-muted-foreground" },
+  lock: { icon: <FileIcon />, className: "text-muted-foreground" },
   file: { icon: <FileIcon />, className: "text-muted-foreground" },
 }
 
@@ -189,7 +178,7 @@ const fileTreeVariants = cva("group/file-tree relative flex min-w-0 flex-col tex
     variant: {
       default: "",
       ghost: "",
-      card: "frame-xl frame-p-2 bg-card shadow-raised",
+      card: "frame-2xl frame-p-2.5 bg-card shadow-raised",
     },
     size: {
       default: "gap-0.5 text-ui-lg",
@@ -360,6 +349,13 @@ function FileTree({
         const isFolder = node.type === "folder"
         const isOpen = isFolder && open.has(node.value)
         const isSelected = selected === node.value
+        const lineX = (d: number) => PAD[size] + d * indent + 7
+        const gapBleed = size === "default" ? 2 : 0
+        const parentX = row.depth > 0 ? lineX(row.depth - 1) : 0
+        const targetX = PAD[size] + row.depth * indent + (isFolder ? -2 : CHEVRON - 4)
+        const elbowW = Math.max(targetX - parentX, 6)
+        const elbowR = Math.min(size === "sm" ? 4 : 6, Math.max(elbowW - 1, 2))
+        const rowPadStart = PAD[size] + row.depth * indent + (isFolder ? 0 : CHEVRON)
         return (
           <div
             key={node.value}
@@ -384,25 +380,72 @@ function FileTree({
               setFocused(node.value)
               activate(row)
             }}
-            style={{ paddingLeft: PAD[size] + row.depth * indent + (isFolder ? 0 : CHEVRON) }}
+            style={{ paddingInlineStart: rowPadStart }}
             className={cn(
-              "relative flex shrink-0 cursor-pointer items-center gap-2 pr-2 outline-none select-none",
-              size === "sm" ? "h-6" : "h-8 rounded-md",
+              "relative flex shrink-0 cursor-pointer items-center gap-2 pe-2.5 outline-none select-none",
+              size === "sm" ? "h-6" : "h-8 rounded-lg",
               "group-data-[variant=card]/file-tree:rounded-inner-or-sm",
-              // Hover and selection fills are the theme's own tokens, so the tree reads on any surface.
-              "hover:bg-accent",
+              "hover:bg-secondary",
               "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
-              isSelected && "bg-accent text-accent-foreground",
+              isSelected && "bg-secondary text-foreground",
               node.disabled && "cursor-not-allowed opacity-45 hover:bg-transparent",
               node.className
             )}
           >
+            {row.depth > 0 && (
+              <>
+                {row.guides.slice(0, -1).map((active, d) =>
+                  active ? (
+                    <span
+                      key={d}
+                      aria-hidden
+                      data-slot="file-tree-guide"
+                      style={{ insetInlineStart: lineX(d), top: -gapBleed }}
+                      className="pointer-events-none absolute bottom-0 w-px bg-border"
+                    />
+                  ) : null
+                )}
+                <span
+                  aria-hidden
+                  data-slot="file-tree-guide"
+                  style={{
+                    insetInlineStart: parentX,
+                    top: -gapBleed,
+                    height: row.isLast ? `calc(50% + ${gapBleed}px - ${elbowR}px)` : `calc(100% + ${gapBleed}px)`,
+                  }}
+                  className="pointer-events-none absolute w-px bg-border"
+                />
+                <svg
+                  aria-hidden
+                  data-slot="file-tree-elbow"
+                  width={elbowW}
+                  height={elbowR + 1}
+                  viewBox={`0 0 ${elbowW} ${elbowR + 1}`}
+                  fill="none"
+                  style={{ insetInlineStart: parentX, top: `calc(50% - ${elbowR}px)` }}
+                  className="pointer-events-none absolute text-border rtl:-scale-x-100"
+                >
+                  <path
+                    d={`M0.5 0 A${elbowR} ${elbowR} 0 0 0 ${0.5 + elbowR} ${elbowR} H${elbowW}`}
+                    stroke="currentColor"
+                  />
+                </svg>
+              </>
+            )}
+            {isFolder && isOpen && node.children?.length ? (
+              <span
+                aria-hidden
+                data-slot="file-tree-guide"
+                style={{ insetInlineStart: lineX(row.depth), top: "calc(50% + 7px)" }}
+                className="pointer-events-none absolute bottom-0 w-px bg-border"
+              />
+            ) : null}
             {isFolder && (
               <span
                 aria-hidden
                 data-slot="file-tree-chevron"
                 className={cn(
-                  "-me-1 grid size-4 shrink-0 place-items-center text-muted-foreground [&_svg]:size-4",
+                  "-me-1 grid size-4 shrink-0 place-items-center text-muted-foreground transition-transform duration-150 [&_svg]:size-3.5",
                   !isOpen && "-rotate-90 rtl:rotate-90"
                 )}
               >
@@ -414,7 +457,7 @@ function FileTree({
               data-slot="file-tree-icon"
               className={cn(
                 "grid size-4 shrink-0 place-items-center [&_svg]:size-4",
-                !node.icon && (isFolder ? "text-chart-6" : getFileKind(node.name).className)
+                !node.icon && (isFolder ? "text-muted-foreground" : getFileKind(node.name).className)
               )}
             >
               {node.icon ?? (isFolder ? isOpen ? <FolderOpenIcon /> : <FolderIcon /> : getFileKind(node.name).icon)}
