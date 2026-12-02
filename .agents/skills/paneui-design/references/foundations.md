@@ -68,31 +68,30 @@ utility (0.5px hairline, `rounded-shell`, 3px gap).
 
 ## Radius
 
-`--radius` is `0.5rem` (`m`). Tokens are multiples of it, clamped at `--radius-max` (1rem, 16px):
+`--radius` is `0.625rem` (`10px`) in circular arc mode, capped at `--radius-max` (`1.375rem`, `22px`).
+Where the browser supports `corner-shape: squircle`, `@supports (corner-shape: squircle)` sets `--radius: 1rem` (`16px`) and `--radius-max: 2.2rem` (`35.2px`) so continuous superellipse corners keep the same visual proportion:
 
-| Token | × | Size | Use |
-| --- | --- | --- | --- |
-| `rounded-xs` (`2xs`) | 0.25 | 2px | carets, tiny marks |
-| `rounded-sm` | 0.5 | 4px | xs buttons, checkboxes |
-| `rounded-md` | 0.75 | 6px | tab indicators in a `p-0.5` list |
-| `rounded-lg` | 1 | 8px | buttons, inputs, triggers, tab lists, menu and select rows |
-| `rounded-xl` | 1.25 | 10px | cards, tables, code blocks |
-| `rounded-2xl` | 1.5 | 12px | menus and popups (`p-1`, rows 12 − 4 = 8px via `rounded-inner`), two-layer inset cards |
-| `rounded-3xl` | 2 | 16px | containers holding controls 8px in (prompt bars, composers, rails), dialogs |
-| `rounded-shell` | 1.5 | 12px | the rail's inset panel |
-| `rounded-4xl`, `rounded-5xl` | | 16px | old names at the cap; don't use |
+| Token | × | Circular | Squircle | Use |
+| --- | --- | --- | --- | --- |
+| `rounded-xs` (`2xs`) | 0.25 | 2.5px | 4px | carets, tiny marks, xs key caps |
+| `rounded-sm` | 0.6 | 6px | 9.6px | small chips, key caps |
+| `rounded-md` | 0.8 | 8px | 12.8px | compact rows, tooltips |
+| `rounded-lg` | 1 | 10px | 16px | buttons, inputs, triggers, tab lists, popup menus (`p-1`, items via `rounded-inner`) |
+| `rounded-xl` | 1.4 | 14px | 22.4px | cards, tables, code blocks |
+| `rounded-2xl` | 1.8 | 18px | 28.8px | icon tiles, two-layer inset cards |
+| `rounded-3xl` | 2.2 | 22px | 35.2px | containers holding controls 8px in (prompt bars, composers, rails), dialogs |
+| `rounded-shell` | 1.8 | 18px | 28.8px | the rail's inset panel |
+| `rounded-4xl`, `rounded-5xl` | | 22px | 35.2px | old names at the cap; don't use |
 
-Buttons, toggles, tab lists and segmented wells read `rounded-control` (`rounded-control-sm` at xs, and
-`frame-control` / `frame-control-sm` on wells), equal to `rounded-lg` / `rounded-sm`. New controls use
-these tokens, never a literal radius.
+Buttons, toggles, tab lists and segmented wells read `rounded-control` (`lg`), while compact controls clamp to avoid pill distortion under squircle scaling: `rounded-control-md` (0.8× capped at `12px`) for `sm` and `rounded-control-sm` (0.8× capped at `10px`) for `xs` and badges (`frame-control`, `frame-control-md`, `frame-control-sm` on wells). New controls use these tokens, never a literal radius.
 
 ### Concentric nesting
 
 Declare the container with `frame-*` and the child follows it:
 
 ```tsx
-<div className="frame-2xl frame-p-1 bg-popover shadow-surface">   {/* 12px, 4px in */}
-  <div className="rounded-inner px-2 hover:bg-secondary">…</div>  {/* 12 − 4 = 8px */}
+<div className="frame-lg frame-p-1 bg-popover shadow-surface">   {/* 10px circular (16px squircle), 4px in */}
+  <div className="rounded-inner px-2 hover:bg-secondary">…</div>  {/* 10 − 4 = 6px (16 − 4 = 12px) */}
 </div>
 ```
 

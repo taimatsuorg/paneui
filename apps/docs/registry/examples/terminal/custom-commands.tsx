@@ -28,7 +28,7 @@ export default function TerminalCustomCommands() {
     createLocalShell({ fs: createMemoryFs({ "app/index.html": "<h1>Hi</h1>\n" }), user: "you", host: "app", commands: { deploy, fortune } })
   )
   return (
-    <div className="h-64 w-full max-w-xl overflow-hidden rounded-xl shadow-raised">
+    <div className="h-64 w-full max-w-xl overflow-hidden rounded-xl bg-background shadow-raised">
       <Terminal transport={shell} className="h-full" />
     </div>
   )

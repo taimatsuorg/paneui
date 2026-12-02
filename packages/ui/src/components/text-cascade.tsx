@@ -23,9 +23,12 @@ function useContentWidth<T extends HTMLElement>() {
   useIsoLayoutEffect(() => {
     const el = ref.current
     if (!el) return
-    const measure = () => setWidth(el.getBoundingClientRect().width)
+    const measure = (entries?: ResizeObserverEntry[]) => {
+      const inline = entries?.[0]?.borderBoxSize?.[0]?.inlineSize
+      setWidth(inline && inline > 0 ? inline : el.offsetWidth)
+    }
     measure()
-    const observer = new ResizeObserver(measure)
+    const observer = new ResizeObserver((entries) => measure(entries))
     observer.observe(el)
     return () => observer.disconnect()
   }, [])

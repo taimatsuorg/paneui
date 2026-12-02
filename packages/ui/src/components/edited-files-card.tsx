@@ -97,11 +97,14 @@ function EditedFilesCard({
     <div
       data-slot="edited-files-card"
       data-open={open || undefined}
-      className={cn("@container/edited-files frame-3xl frame-inset-2 overflow-hidden bg-card text-ui shadow-raised", className)}
+      className={cn(
+        "@container/edited-files relative frame-3xl frame-inset-2 overflow-hidden bg-card text-ui shadow-raised after:pointer-events-none after:absolute after:inset-0 after:z-20 after:rounded-[inherit] after:shadow-border",
+        className
+      )}
       {...props}
     >
       {/* 44px row: the 28px buttons sit 8px in from the top and end edges, so `rounded-inner` follows the card's corner. */}
-      <div className="flex h-11 items-center gap-2 ps-3 pe-2">
+      <div className="flex h-11 items-center gap-2 bg-card ps-3 pe-2">
         {/* The summary group clips rather than running under the buttons when the card is narrow. */}
         <div className="flex min-w-0 flex-1 items-center gap-2 overflow-hidden">
           <span className="truncate font-medium">

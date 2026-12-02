@@ -9,7 +9,8 @@
   ],
   "registryDependencies": [
     "https://paneui.dev/r/theme.json",
-    "https://paneui.dev/r/control-size.json"
+    "https://paneui.dev/r/control-size.json",
+    "https://paneui.dev/r/icons.json"
   ],
   "files": [
     {

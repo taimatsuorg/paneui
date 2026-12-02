@@ -29,6 +29,8 @@ Every docs page has a Markdown twin at the same path with `.md` (`/docs/button.m
 ## Forms
 
 - [Accent Picker](https://paneui.dev/docs/accent-picker.md): Chooses and remembers an accent colour. JSON: https://paneui.dev/r/accent-picker.json
+- [Action Swap Blur](https://paneui.dev/docs/action-swap-blur.md): Blurs between button states. JSON: https://paneui.dev/r/action-swap-blur.json
+- [Action Swap Roll](https://paneui.dev/docs/action-swap-roll.md): Rolls between button states. JSON: https://paneui.dev/r/action-swap-roll.json
 - [Button](https://paneui.dev/docs/button.md): Triggers an action or submits a form. JSON: https://paneui.dev/r/button.json
 - [Button Group](https://paneui.dev/docs/button-group.md): Joins related buttons into one control. JSON: https://paneui.dev/r/button-group.json
 - [Button Stateful](https://paneui.dev/docs/button-stateful.md): Shows an action’s progress and result. JSON: https://paneui.dev/r/button-stateful.json
@@ -43,7 +45,6 @@ Every docs page has a Markdown twin at the same path with `.md` (`/docs/button.m
 - [Input](https://paneui.dev/docs/input.md): Single-line text field. JSON: https://paneui.dev/r/input.json
 - [Input Group](https://paneui.dev/docs/input-group.md): Groups related controls inside an input. JSON: https://paneui.dev/r/input-group.json
 - [Input OTP](https://paneui.dev/docs/input-otp.md): Enters a one-time code, one character per slot. JSON: https://paneui.dev/r/input-otp.json
-- [iOS Zoom Lock](https://paneui.dev/docs/ios-zoom-lock.md): Stops iOS from zooming into small text fields on focus. JSON: https://paneui.dev/r/ios-zoom-lock.json
 - [Label](https://paneui.dev/docs/label.md): Names a form control. JSON: https://paneui.dev/r/label.json
 - [Multi Select](https://paneui.dev/docs/multi-select.md): Searchable picker for choosing several options at once. JSON: https://paneui.dev/r/multi-select.json
 - [Native Select](https://paneui.dev/docs/native-select.md): The browser's own select, styled as a field. JSON: https://paneui.dev/r/native-select.json
@@ -59,7 +60,6 @@ Every docs page has a Markdown twin at the same path with `.md` (`/docs/button.m
 - [Switch](https://paneui.dev/docs/switch.md): Toggles a setting with drag, press stretch, and async saving. JSON: https://paneui.dev/r/switch.json
 - [Textarea](https://paneui.dev/docs/textarea.md): A text field that grows with your writing. JSON: https://paneui.dev/r/textarea.json
 - [Toggle Group](https://paneui.dev/docs/toggle-group.md): Turns formatting or view options on and off. JSON: https://paneui.dev/r/toggle-group.json
-- [Wheel Picker](https://paneui.dev/docs/wheel-picker.md): Picks values with a scrolling wheel. JSON: https://paneui.dev/r/wheel-picker.json
 
 ## Overlays
 
@@ -118,8 +118,7 @@ Every docs page has a Markdown twin at the same path with `.md` (`/docs/button.m
 
 ## Navigation
 
-- [Animated Sidebar](https://paneui.dev/docs/animated-sidebar.md): App navigation sidebar that folds into an icon rail. JSON: https://paneui.dev/r/animated-sidebar.json
-- [App Shell](https://paneui.dev/docs/app-shell.md): App frame with a collapsible sidebar and an inset content panel. JSON: https://paneui.dev/r/app-shell.json
+- [App Shell](https://paneui.dev/docs/app-shell.md): App frame with floating, inset, or split collapsible sidebars. JSON: https://paneui.dev/r/app-shell.json
 - [Breadcrumb](https://paneui.dev/docs/breadcrumb.md): Shows where the current page sits in the site hierarchy. JSON: https://paneui.dev/r/breadcrumb.json
 - [File Tree](https://paneui.dev/docs/file-tree.md): Browses files and folders in a keyboard-navigable tree. JSON: https://paneui.dev/r/file-tree.json
 - [Locale Switcher](https://paneui.dev/docs/locale-switcher.md): Lets readers switch the site's language from the header. JSON: https://paneui.dev/r/locale-switcher.json
@@ -141,8 +140,6 @@ Every docs page has a Markdown twin at the same path with `.md` (`/docs/button.m
 
 ## Text
 
-- [Action Swap Blur](https://paneui.dev/docs/action-swap-blur.md): Blurs between button states. JSON: https://paneui.dev/r/action-swap-blur.json
-- [Action Swap Roll](https://paneui.dev/docs/action-swap-roll.md): Rolls between button states. JSON: https://paneui.dev/r/action-swap-roll.json
 - [Animated Number](https://paneui.dev/docs/animated-number.md): Counts up to a number when it scrolls into view. JSON: https://paneui.dev/r/animated-number.json
 - [Code Block](https://paneui.dev/docs/code-block.md): Shows code highlighted at build time, alone or in tabs. JSON: https://paneui.dev/r/code-block.json
 - [Command Copy](https://paneui.dev/docs/command-copy.md): Shows a command or prompt with a button that copies it. JSON: https://paneui.dev/r/command-copy.json
@@ -180,7 +177,6 @@ Every docs page has a Markdown twin at the same path with `.md` (`/docs/button.m
 - [Agent Activity](https://paneui.dev/docs/agent-activity.md): Summarises an agent’s work. JSON: https://paneui.dev/r/agent-activity.json
 - [Agent Code Block](https://paneui.dev/docs/agent-code-block.md): Displays code from an agent, including code still streaming in. JSON: https://paneui.dev/r/agent-code-block.json
 - [Agent Progress](https://paneui.dev/docs/agent-progress.md): Shows how long an agent has been working. JSON: https://paneui.dev/r/agent-progress.json
-- [AI Sidebar](https://paneui.dev/docs/ai-sidebar.md): Navigates folders, projects and files in an AI workspace. JSON: https://paneui.dev/r/ai-sidebar.json
 - [Chat App](https://paneui.dev/docs/chat-app.md): Agent workspace with a sidebar, conversation and prompt bar. JSON: https://paneui.dev/r/chat-app.json
 - [Citations](https://paneui.dev/docs/citations.md): Links an answer's claims to the sources behind them. JSON: https://paneui.dev/r/citations.json
 - [Edited Files Card](https://paneui.dev/docs/edited-files-card.md): Reviews and undoes an agent’s file changes. JSON: https://paneui.dev/r/edited-files-card.json

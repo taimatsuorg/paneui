@@ -37,22 +37,22 @@ import {
 } from "@paneui/ui/components/message"
 import { MessageScroller } from "@paneui/ui/components/message-scroller"
 import {
-  Sidebar,
-  SidebarContent,
-  SidebarGroup,
-  SidebarGroupLabel,
-  SidebarHeader,
-  SidebarInset,
-  SidebarItem,
-  SidebarMenu,
-  SidebarProvider,
-  SidebarRail,
-  SidebarRailAvatar,
-  SidebarRailGroup,
-  SidebarRailItem,
-  SidebarRailSpacer,
-  SidebarTrigger,
-} from "@paneui/ui/components/animated-sidebar"
+  AppShell,
+  AppShellMain,
+  AppShellRail,
+  AppShellRailAvatar,
+  AppShellRailGroup,
+  AppShellRailItem,
+  AppShellRailSpacer,
+  AppShellSidebar,
+  AppShellSidebarContent,
+  AppShellSidebarGroup,
+  AppShellSidebarGroupLabel,
+  AppShellSidebarHeader,
+  AppShellSidebarItem,
+  AppShellSidebarMenu,
+  AppShellTrigger,
+} from "@paneui/ui/components/app-shell"
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@paneui/ui/components/tooltip"
 
 import {
@@ -511,164 +511,166 @@ export function TeamChatApp({ initial = CONVERSATIONS }: { initial?: Conversatio
   return (
     <TooltipProvider>
       <TapContext.Provider value={tap}>
-        <div className="flex h-dvh w-full overflow-hidden bg-shell text-foreground">
-          <SidebarProvider open={sidebarOpen} onOpenChange={setSidebarOpen} className="h-full">
-            <Sidebar
-              aria-label={WORKSPACE.name}
-              variant="sidebar"
-              panelClassName="border-e-0"
-              rail={
-                <SidebarRail aria-label="Sections">
-                  <SidebarRailGroup>
-                    <span
-                      aria-hidden
-                      className="mb-1 grid size-8 place-items-center rounded-lg bg-primary text-ui-xs font-semibold text-primary-foreground shadow-primary"
-                    >
-                      {WORKSPACE.initials}
-                    </span>
-                    <SidebarRailItem label="Home" icon={<ChatIcon />} shortcut="⌘1" active badge={unread || undefined} />
-                    <SidebarRailItem label="Direct messages" icon={<UsersIcon />} shortcut="⌘2" />
-                    <SidebarRailItem label="Activity" icon={<BellIcon />} shortcut="⌘3" />
-                    <SidebarRailItem label="Later" icon={<InboxIcon />} shortcut="⌘4" />
-                  </SidebarRailGroup>
-                  <SidebarRailSpacer />
-                  <SidebarRailGroup>
-                    <SidebarRailItem label="Settings" icon={<SettingsIcon />} shortcut="⌘," />
-                    <SidebarRailAvatar label={me.name} status="online" hint="Active">
-                      <Avatar person={me} />
-                    </SidebarRailAvatar>
-                  </SidebarRailGroup>
-                </SidebarRail>
-              }
-            >
-              <SidebarHeader className="gap-2 px-2 pt-0 pb-1">
-                <div className="flex h-12 items-center justify-between ps-1">
-                  <span className="truncate text-ui-lg font-semibold">{WORKSPACE.name}</span>
-                  <IconAction label="New message">
-                    <EditIcon />
-                  </IconAction>
-                </div>
-                <InputGroup size="sm">
-                  <InputGroupAddon>
-                    <SearchIcon />
+        <AppShell
+          variant="page"
+          layout="inset"
+          open={sidebarOpen}
+          onOpenChange={setSidebarOpen}
+          className="h-dvh min-h-0 overflow-hidden"
+        >
+          <AppShellSidebar
+            aria-label={WORKSPACE.name}
+            mobileTitle={WORKSPACE.name}
+            panelClassName="p-0"
+            rail={
+              <AppShellRail aria-label="Sections">
+                <AppShellRailGroup>
+                  <span
+                    aria-hidden
+                    className="mb-1 grid size-8 place-items-center rounded-lg bg-primary text-ui-xs font-semibold text-primary-foreground shadow-primary"
+                  >
+                    {WORKSPACE.initials}
+                  </span>
+                  <AppShellRailItem label="Home" icon={<ChatIcon />} shortcut="⌘1" active badge={unread || undefined} />
+                  <AppShellRailItem label="Direct messages" icon={<UsersIcon />} shortcut="⌘2" />
+                  <AppShellRailItem label="Activity" icon={<BellIcon />} shortcut="⌘3" />
+                  <AppShellRailItem label="Later" icon={<InboxIcon />} shortcut="⌘4" />
+                </AppShellRailGroup>
+                <AppShellRailSpacer />
+                <AppShellRailGroup>
+                  <AppShellRailItem label="Settings" icon={<SettingsIcon />} shortcut="⌘," />
+                  <AppShellRailAvatar label={me.name} status="online" hint="Active">
+                    <Avatar person={me} />
+                  </AppShellRailAvatar>
+                </AppShellRailGroup>
+              </AppShellRail>
+            }
+          >
+            <AppShellSidebarHeader className="gap-2 px-2 pt-0 pb-1">
+              <div className="flex h-12 items-center justify-between ps-1">
+                <span className="truncate text-ui-lg font-semibold">{WORKSPACE.name}</span>
+                <IconAction label="New message">
+                  <EditIcon />
+                </IconAction>
+              </div>
+              <InputGroup size="sm">
+                <InputGroupAddon>
+                  <SearchIcon />
+                </InputGroupAddon>
+                <InputGroupInput
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  onKeyDown={(e) => e.key === "Escape" && setQuery("")}
+                  placeholder="Find a conversation"
+                  aria-label="Find a conversation"
+                />
+                {query && (
+                  <InputGroupAddon align="inline-end">
+                    <InputGroupButton size="icon-xs" aria-label="Clear" onClick={() => setQuery("")}>
+                      <XIcon />
+                    </InputGroupButton>
                   </InputGroupAddon>
-                  <InputGroupInput
-                    value={query}
-                    onChange={(e) => setQuery(e.target.value)}
-                    onKeyDown={(e) => e.key === "Escape" && setQuery("")}
-                    placeholder="Find a conversation"
-                    aria-label="Find a conversation"
-                  />
-                  {query && (
-                    <InputGroupAddon align="inline-end">
-                      <InputGroupButton size="icon-xs" aria-label="Clear" onClick={() => setQuery("")}>
-                        <XIcon />
-                      </InputGroupButton>
-                    </InputGroupAddon>
-                  )}
-                </InputGroup>
-              </SidebarHeader>
-              <SidebarContent>
-                {channels.length === 0 && dms.length === 0 && (
-                  <p className="px-3 py-2 text-ui text-muted-foreground">No conversations match “{query.trim()}”.</p>
                 )}
-                {channels.length > 0 && (
-                  <SidebarGroup>
-                    <SidebarGroupLabel>Channels</SidebarGroupLabel>
-                    <SidebarMenu>
-                      {channels.map((c) => (
-                        <SidebarItem
+              </InputGroup>
+            </AppShellSidebarHeader>
+            <AppShellSidebarContent className="px-2 pb-2">
+              {channels.length === 0 && dms.length === 0 && (
+                <p className="px-3 py-2 text-ui text-muted-foreground">No conversations match “{query.trim()}”.</p>
+              )}
+              {channels.length > 0 && (
+                <AppShellSidebarGroup>
+                  <AppShellSidebarGroupLabel>Channels</AppShellSidebarGroupLabel>
+                  <AppShellSidebarMenu>
+                    {channels.map((c) => (
+                      <AppShellSidebarItem
+                        key={c.id}
+                        icon={<Hash />}
+                        label={<span className={cn(c.unread && "font-semibold text-foreground")}>{c.name}</span>}
+                        tooltip={c.name}
+                        badge={c.unread || undefined}
+                        active={c.id === activeId}
+                        onClick={() => open(c.id)}
+                      />
+                    ))}
+                  </AppShellSidebarMenu>
+                </AppShellSidebarGroup>
+              )}
+              {dms.length > 0 && (
+                <AppShellSidebarGroup>
+                  <AppShellSidebarGroupLabel>Direct messages</AppShellSidebarGroupLabel>
+                  <AppShellSidebarMenu>
+                    {dms.map((c) => {
+                      const other = PEOPLE[c.members.find((m) => m !== ME) ?? ME]!
+                      return (
+                        <AppShellSidebarItem
                           key={c.id}
-                          icon={<Hash />}
-                          label={<span className={cn(c.unread && "font-semibold text-foreground")}>{c.name}</span>}
-                          tooltip={c.name}
+                          icon={<DmIcon person={other} />}
+                          label={<span className={cn(c.unread && "font-semibold text-foreground")}>{other.name}</span>}
+                          tooltip={other.name}
                           badge={c.unread || undefined}
-                          isActive={c.id === activeId}
+                          active={c.id === activeId}
                           onClick={() => open(c.id)}
                         />
-                      ))}
-                    </SidebarMenu>
-                  </SidebarGroup>
-                )}
-                {dms.length > 0 && (
-                  <SidebarGroup>
-                    <SidebarGroupLabel>Direct messages</SidebarGroupLabel>
-                    <SidebarMenu>
-                      {dms.map((c) => {
-                        const other = PEOPLE[c.members.find((m) => m !== ME) ?? ME]!
-                        return (
-                          <SidebarItem
-                            key={c.id}
-                            icon={<DmIcon person={other} />}
-                            label={<span className={cn(c.unread && "font-semibold text-foreground")}>{other.name}</span>}
-                            tooltip={other.name}
-                            badge={c.unread || undefined}
-                            isActive={c.id === activeId}
-                            onClick={() => open(c.id)}
-                          />
-                        )
-                      })}
-                    </SidebarMenu>
-                  </SidebarGroup>
-                )}
-              </SidebarContent>
-            </Sidebar>
+                      )
+                    })}
+                  </AppShellSidebarMenu>
+                </AppShellSidebarGroup>
+              )}
+            </AppShellSidebarContent>
+          </AppShellSidebar>
 
-            <SidebarInset className="min-h-0">
-              <div className="relative shell-inset mt-0.75 flex min-h-0 min-w-0 flex-1 overflow-hidden">
-                <section aria-label={titleOf(active)} className="flex min-h-0 min-w-0 flex-1 flex-col">
-                  <header className="flex h-14 shrink-0 items-center gap-2 border-b border-border px-3">
-                    <SidebarTrigger />
-                    <div className="flex min-w-0 flex-col">
-                      <h1 className="truncate text-ui-lg font-semibold">{titleOf(active)}</h1>
-                      <p className="truncate text-ui-sm text-muted-foreground">
-                        {active.kind === "channel" ? active.topic : (PEOPLE[active.members.find((m) => m !== ME) ?? ME]?.title ?? "")}
-                      </p>
-                    </div>
-                    <div className="ms-auto flex shrink-0 items-center gap-1">
-                      <Tooltip>
-                        <TooltipTrigger
-                          render={
-                            <Button variant="ghost" size="sm" aria-label={`${members.length} members`} className="text-muted-foreground">
-                              <span className="flex -space-x-1.5">
-                                {members.slice(0, 3).map((p) => (
-                                  <span key={p.id} className="size-5 overflow-hidden rounded-sm bg-card ring-2 ring-background">
-                                    <Avatar person={p} />
-                                  </span>
-                                ))}
+          <AppShellMain className="min-h-0 flex-row overflow-hidden">
+            <section aria-label={titleOf(active)} className="flex min-h-0 min-w-0 flex-1 flex-col">
+              <header className="flex h-14 shrink-0 items-center gap-2 border-b border-border px-3">
+                <AppShellTrigger />
+                <div className="flex min-w-0 flex-col">
+                  <h1 className="truncate text-ui-lg font-semibold">{titleOf(active)}</h1>
+                  <p className="truncate text-ui-sm text-muted-foreground">
+                    {active.kind === "channel" ? active.topic : (PEOPLE[active.members.find((m) => m !== ME) ?? ME]?.title ?? "")}
+                  </p>
+                </div>
+                <div className="ms-auto flex shrink-0 items-center gap-1">
+                  <Tooltip>
+                    <TooltipTrigger
+                      render={
+                        <Button variant="ghost" size="sm" aria-label={`${members.length} members`} className="text-muted-foreground">
+                          <span className="flex -space-x-1.5">
+                            {members.slice(0, 3).map((p) => (
+                              <span key={p.id} className="size-5 overflow-hidden rounded-sm bg-card ring-2 ring-background">
+                                <Avatar person={p} />
                               </span>
-                              <span className="tabular-nums">{members.length}</span>
-                            </Button>
-                          }
-                        />
-                        <TooltipContent>{members.map((p) => p.name.split(" ")[0]).join(", ")}</TooltipContent>
-                      </Tooltip>
-                      <IconAction label="Search">
-                        <SearchIcon />
-                      </IconAction>
-                    </div>
-                  </header>
+                            ))}
+                          </span>
+                          <span className="tabular-nums">{members.length}</span>
+                        </Button>
+                      }
+                    />
+                    <TooltipContent>{members.map((p) => p.name.split(" ")[0]).join(", ")}</TooltipContent>
+                  </Tooltip>
+                  <IconAction label="Search">
+                    <SearchIcon />
+                  </IconAction>
+                </div>
+              </header>
 
-                  <MessageScroller key={active.id} className="min-h-0 flex-1" contentClassName="mx-auto w-full max-w-3xl px-2 pb-4">
-                    <ChannelIntro conversation={active} />
-                    <MessageList variant="flat">
-                      <MessageMarker>Today</MessageMarker>
-                      <Rows messages={active.messages} newFrom={newFrom} handlers={{ onReact: react, onOpenThread: setThreadId }} />
-                    </MessageList>
-                  </MessageScroller>
+              <MessageScroller key={active.id} className="min-h-0 flex-1" contentClassName="mx-auto w-full max-w-3xl px-2 pb-4">
+                <ChannelIntro conversation={active} />
+                <MessageList variant="flat">
+                  <MessageMarker>Today</MessageMarker>
+                  <Rows messages={active.messages} newFrom={newFrom} handlers={{ onReact: react, onOpenThread: setThreadId }} />
+                </MessageList>
+              </MessageScroller>
 
-                  <div className="mx-auto w-full max-w-3xl shrink-0 px-3 pb-3">
-                    <Composer key={active.id} placeholder={`Message ${titleOf(active)}`} onSend={send} />
-                  </div>
-                </section>
-
-                {parent && (
-                  <ThreadPane conversation={active} parent={parent} onClose={() => setThreadId(null)} onReact={react} onSend={reply} />
-                )}
+              <div className="mx-auto w-full max-w-3xl shrink-0 px-3 pb-3">
+                <Composer key={active.id} placeholder={`Message ${titleOf(active)}`} onSend={send} />
               </div>
-            </SidebarInset>
-          </SidebarProvider>
-        </div>
+            </section>
+
+            {parent && (
+              <ThreadPane conversation={active} parent={parent} onClose={() => setThreadId(null)} onReact={react} onSend={reply} />
+            )}
+          </AppShellMain>
+        </AppShell>
       </TapContext.Provider>
     </TooltipProvider>
   )

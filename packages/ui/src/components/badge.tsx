@@ -19,8 +19,8 @@ const badgeVariants = cva(
         outline: "text-muted-foreground shadow-[inset_0_0_0_1px_var(--input)] [a]:hover:bg-muted",
       },
       size: {
-        default: "h-6 px-2 text-ui-sm has-data-[slot=badge-avatar]:pl-1",
-        sm: "h-5 px-1.5 text-ui-xs [&>svg]:size-3",
+        default: "h-6 px-2 text-ui-sm has-data-[slot=badge-avatar]:ps-1 has-data-[slot=avatar]:ps-1 [&>[data-slot=avatar]]:size-4",
+        sm: "h-5 px-1.5 text-ui-xs has-data-[slot=badge-avatar]:ps-0.75 has-data-[slot=avatar]:ps-0.75 [&>[data-slot=avatar]]:size-3.5 [&>svg]:size-3",
       },
     },
     defaultVariants: {
@@ -51,7 +51,7 @@ function BadgeAvatar({ className, ...props }: React.ComponentProps<"span">) {
     <span
       data-slot="badge-avatar"
       className={cn(
-        "inline-flex size-5 items-center justify-center rounded-full bg-foreground text-ui-2xs font-semibold text-background",
+        "inline-flex size-4 items-center justify-center rounded-full bg-foreground text-ui-2xs leading-none font-semibold text-background group-data-[size=sm]/badge:size-3.5",
         className
       )}
       {...props}

@@ -143,10 +143,10 @@ function Endpoint({ method, path, server, copyValue, deprecated, copyable = true
     <div
       data-slot="endpoint"
       data-deprecated={deprecated || undefined}
-      className={cn("@container/endpoint frame-xl frame-p-1.5 flex min-w-0 items-center gap-2.5 bg-card text-card-foreground shadow-raised", className)}
+      className={cn("@container/endpoint frame-lg frame-p-1.5 flex min-w-0 items-center gap-2.5 bg-card text-card-foreground shadow-raised", className)}
       {...props}
     >
-      <MethodBadge method={method} />
+      <MethodBadge method={method} className="rounded-inner" />
       <code
         dir="ltr"
         title={url}
@@ -161,7 +161,7 @@ function Endpoint({ method, path, server, copyValue, deprecated, copyable = true
         <EndpointPath path={path} className={cn("min-w-0 truncate", deprecated && "line-through decoration-muted-foreground")} />
       </code>
       {deprecated && (
-        <Badge size="sm" variant="warning">
+        <Badge size="sm" variant="warning" className="rounded-inner">
           {labels.deprecated}
         </Badge>
       )}

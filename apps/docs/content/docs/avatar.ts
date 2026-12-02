@@ -37,6 +37,11 @@ export default {
       id: "group",
       title: { en: "Group", zh: "分组" },
     },
+    {
+      id: "ghost",
+      title: { en: "Ghost", zh: "透明无边框" },
+      description: { en: "Transparent and borderless, for transparent marks or standalone portraits.", zh: "无边框透明背景，适合透明图标或无框头像。" },
+    },
   ],
   notes: [
     {
@@ -62,8 +67,15 @@ export default {
           default: `"circle"`,
           description: { en: "Round, or a squircle whose radius scales with the size (6–14px).", zh: "圆形，或半径随尺寸缩放的圆角方形（6–14px）。" },
         },
+        {
+          name: "variant",
+          type: `"default" | "ghost"`,
+          default: `"default"`,
+          description: { en: "`ghost` removes the card fill and 1px hairline ring for a transparent, borderless avatar.", zh: "`ghost` 移除背景填充与 1px 描边环，用于透明无边框头像。" },
+        },
       ],
       dataAttributes: [
+        { name: "data-variant", description: { en: "The resolved variant.", zh: "解析后的样式变体。" } },
         { name: "data-size", description: { en: "The resolved size.", zh: "解析后的尺寸。" } },
         { name: "data-shape", description: { en: "The resolved shape.", zh: "解析后的形状。" } },
       ],
@@ -104,6 +116,7 @@ export default {
       props: [
         { name: "size", type: `"xs" | "sm" | "md" | "default" | "lg" | "xl"`, default: `"md"`, description: { en: "Default size for every avatar inside, and the overlap.", zh: "内部每个头像的默认尺寸，以及重叠量。" } },
         { name: "shape", type: `"circle" | "rounded"`, default: `"circle"`, description: { en: "Default shape for every avatar inside.", zh: "内部每个头像的默认形状。" } },
+        { name: "variant", type: `"default" | "ghost"`, default: `"default"`, description: { en: "Default variant for every avatar inside.", zh: "内部每个头像的默认变体。" } },
       ],
     },
     {

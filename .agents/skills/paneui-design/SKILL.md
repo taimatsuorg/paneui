@@ -5,7 +5,7 @@ description: Build and review PaneUI Web interfaces using semantic tokens, conce
 
 # PaneUI design
 
-PaneUI uses semantic CSS tokens, a 4px spacing grid, an 8px (`m`) base radius capped at 16px,
+PaneUI uses semantic CSS tokens, a 4px spacing grid, a `10px` (`0.625rem`) circular base radius capped at `22px` (`1rem` / `35.2px` squircle where supported),
 and desktop density across components, blocks, and templates. Keep one source of design values in
 the theme stylesheet and verify changes with the static checker and browser probes below.
 
@@ -89,20 +89,21 @@ Inner radius = outer radius − padding. Put `frame-{token} frame-p-{n}` on the 
 `rounded-inner` on the child; a padded child that holds more rows takes `frame-inner`, never
 `frame-inner` and `rounded-inner` together. Insets of 8px or less are always concentric.
 
-### 7. Stay at or under 16px
+### 7. Stay at or under 22px
 
-Past 16px containers turn into blobs and nested parts can't stay concentric.
+Past the radius cap containers turn into blobs and nested parts can't stay concentric.
 
-Use `rounded-sm` … `rounded-3xl`; the default `--radius` is `0.5rem` (`m`), and every token clamps
-at `--radius-max` (`1rem`, 16px). Never `rounded-4xl`/`5xl` in new
-code or an arbitrary radius above 1rem. `rounded-full` only for round things: avatars, dots, switches,
-slider thumbs, badges and tags, icon-only circular buttons, progress bars.
+Use `rounded-sm` … `rounded-3xl`; the circular `--radius` is `0.625rem` (`10px`) capped at
+`--radius-max` (`1.375rem`, `22px`), scaling to `1rem` (`16px`) capped at `2.2rem` (`35.2px`) under
+`@supports (corner-shape: squircle)`. Never `rounded-4xl`/`5xl` in new code or an arbitrary radius
+above `1.375rem` (`22px`). `rounded-full` only for round things: avatars, dots, switches, slider
+thumbs, badges and tags, icon-only circular buttons, progress bars.
 
 ### 8. Derive every radius from the base radius
 
 Tokens built on `--radius` keep one cohesive scale, never literal pixel radii.
 
-Use a token, or `rounded-[calc(var(--radius)*k)]` (clamped with `min(…, var(--radius-max))` above 2×).
+Use a token, or `rounded-[calc(var(--radius)*k)]` (clamped with `min(…, var(--radius-max))` above 2.2×).
 Only 1–2px caret radii, `rounded-full` and `rounded-[inherit]` stay literal.
 
 ### 9. Use the UI type scale
@@ -139,9 +140,9 @@ Desktop screens hold more per view; touch-sized controls waste it.
 
 Buttons and inputs `h-8` (sm `h-7`, xs `h-6`, lg `h-9`), menu rows 26px, sidebar rows `h-8` (sub rows
 `h-7`), checkbox 16px, switch 32×20, disabled `opacity-64`. Use component sizes, not heights. Field text stays
-at the control size on phones too; where iOS focus zoom gets in the way, mount the opt-in `IosZoomLock` once
-(recommended) or give that field `max-md:text-base`; never turn zoom off for the whole page (check:
-`viewport-zoom`).
+at the control size on desktop and Android (`13px` default), while the theme stylesheet globally raises text-field
+font size to `16px` under `@supports (-webkit-touch-callout: none)` so iOS never auto-zooms on focus; never turn
+zoom off for the whole page (check: `viewport-zoom`).
 
 ### 14. Space related things closer
 

@@ -29,7 +29,7 @@ function TooltipContent({
         <TooltipPrimitive.Popup
           data-slot="tooltip-content"
           className={cn(
-            "flex origin-(--transform-origin) items-center gap-1.5 rounded-lg bg-popover px-2 py-1 text-ui-sm text-popover-foreground shadow-surface transition-[opacity,scale,translate] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] data-ending-style:scale-98 data-ending-style:opacity-0 data-instant:duration-0 data-starting-style:scale-98 data-starting-style:opacity-0 data-[side=bottom]:data-starting-style:-translate-y-1 data-[side=top]:data-starting-style:translate-y-1",
+            "flex origin-(--transform-origin) items-center gap-1.5 frame-md frame-inset-1 bg-popover px-2 py-1 text-ui-sm text-popover-foreground shadow-surface transition-[opacity,scale,translate] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] data-ending-style:scale-98 data-ending-style:opacity-0 data-instant:duration-0 data-starting-style:scale-98 data-starting-style:opacity-0 data-[side=bottom]:data-starting-style:-translate-y-1 data-[side=top]:data-starting-style:translate-y-1",
             className
           )}
           {...props}
@@ -43,7 +43,7 @@ function TooltipContent({
 
 /** A key inside a tooltip: a `Kbd` on the tooltip's own fill. */
 function TooltipKbd({ className, ...props }: React.ComponentProps<typeof Kbd>) {
-  return <Kbd data-slot="tooltip-kbd" size="sm" className={cn("-me-1 rounded-sm bg-muted px-1.5 font-mono", className)} {...props} />
+  return <Kbd data-slot="tooltip-kbd" size="sm" className={cn("-me-1 rounded-inner-or-xs bg-muted px-1.5 font-mono", className)} {...props} />
 }
 
 export { TooltipProvider, Tooltip, TooltipTrigger, TooltipContent, TooltipKbd }

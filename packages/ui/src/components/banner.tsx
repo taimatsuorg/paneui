@@ -35,7 +35,7 @@ const bannerVariants = cva(
 )
 
 const dismissVariants = cva(
-  "absolute end-2 top-1/2 inline-flex size-6 -translate-y-1/2 cursor-pointer items-center justify-center rounded-control-sm transition-colors duration-150 outline-none after:absolute after:-inset-1 focus-visible:ring-2 pointer-coarse:after:-inset-2.5",
+  "absolute end-2 top-1/2 inline-flex size-6 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full transition-colors duration-150 outline-none after:absolute after:-inset-1 focus-visible:ring-2 pointer-coarse:after:-inset-2.5",
   {
     variants: {
       tone: {

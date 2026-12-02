@@ -23,13 +23,16 @@ import {
 } from "@paneui/ui/icons"
 import { CommandPalette, type CommandPaletteItem } from "@paneui/ui/blocks/command-palette/command-palette"
 import {
-  SidebarContent,
-  SidebarGroup,
-  SidebarGroupLabel,
-  SidebarItem,
-  SidebarMenu,
-} from "@paneui/ui/components/animated-sidebar"
-import { AppShell as Frame, AppShellHeader, AppShellMain, AppShellSidebar } from "@paneui/ui/components/app-shell"
+  AppShell as Frame,
+  AppShellHeader,
+  AppShellMain,
+  AppShellSidebar,
+  AppShellSidebarContent,
+  AppShellSidebarGroup,
+  AppShellSidebarGroupLabel,
+  AppShellSidebarItem,
+  AppShellSidebarMenu,
+} from "@paneui/ui/components/app-shell"
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -88,7 +91,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
   return (
     <SaasProviders>
       <AuthGate>
-        <Frame>
+        <Frame layout="inset" variant="page">
           <TopBar />
           <AppShellSidebar aria-label="App" mobileTitle={<BrandMark href={routes.dashboard} />}>
             <AppNav />
@@ -122,24 +125,22 @@ function AppNav() {
   const inSettings = route.startsWith(routes.settings)
 
   return (
-    <>
-      <SidebarContent className="scrollbar-hover">
-        <SidebarGroup>
-          <SidebarMenu>
-            <SidebarItem icon={<HomeIcon />} label="Overview" isActive={route === routes.dashboard} render={link(routes.dashboard)} />
-            <SidebarItem icon={<ChartIcon />} label="Analytics" isActive={route === routes.analytics} render={link(routes.analytics)} />
-            <SidebarItem icon={<UsersIcon />} label="Customers" badge={64} isActive={route === routes.customers} render={link(routes.customers)} />
-          </SidebarMenu>
-        </SidebarGroup>
-        <SidebarGroup>
-          <SidebarGroupLabel>Manage</SidebarGroupLabel>
-          <SidebarMenu>
-            <SidebarItem icon={<SettingsIcon />} label="Settings" isActive={inSettings} render={link(routes.settings)} />
-            <SidebarItem icon={<BookmarkIcon />} label="Pricing page" render={link(routes.pricing)} />
-          </SidebarMenu>
-        </SidebarGroup>
-      </SidebarContent>
-    </>
+    <AppShellSidebarContent>
+      <AppShellSidebarGroup>
+        <AppShellSidebarMenu>
+          <AppShellSidebarItem icon={<HomeIcon />} label="Overview" active={route === routes.dashboard} render={link(routes.dashboard)} />
+          <AppShellSidebarItem icon={<ChartIcon />} label="Analytics" active={route === routes.analytics} render={link(routes.analytics)} />
+          <AppShellSidebarItem icon={<UsersIcon />} label="Customers" badge={64} active={route === routes.customers} render={link(routes.customers)} />
+        </AppShellSidebarMenu>
+      </AppShellSidebarGroup>
+      <AppShellSidebarGroup>
+        <AppShellSidebarGroupLabel>Manage</AppShellSidebarGroupLabel>
+        <AppShellSidebarMenu>
+          <AppShellSidebarItem icon={<SettingsIcon />} label="Settings" active={inSettings} render={link(routes.settings)} />
+          <AppShellSidebarItem icon={<BookmarkIcon />} label="Pricing page" render={link(routes.pricing)} />
+        </AppShellSidebarMenu>
+      </AppShellSidebarGroup>
+    </AppShellSidebarContent>
   )
 }
 

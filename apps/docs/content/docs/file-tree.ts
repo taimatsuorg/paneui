@@ -82,7 +82,7 @@ export default {
       props: [
         { name: "value", type: "string", default: "path (`parent/name`)", description: { en: "Unique id. Defaults to the path from the root.", zh: "唯一 id。默认使用从根开始的路径。" } },
         { name: "name", type: "string", required: true, description: { en: "Label; also used for typeahead.", zh: "标签；也用于 typeahead。" } },
-        { name: "icon", type: "ReactNode", description: { en: "Replaces the chevron. Folders have no folder icon; the chevron is their only leading mark.", zh: "替换折叠箭头。文件夹没有文件夹图标；折叠箭头是它们唯一的前导标记。" } },
+        { name: "icon", type: "ReactNode", description: { en: "Replaces the folder icon next to the chevron.", zh: "替换折叠箭头旁的文件夹图标。" } },
         { name: "meta", type: "ReactNode", description: { en: "Trailing content (status dot, size, badge).", zh: "尾部内容（状态点、大小、徽标）。" } },
         { name: "disabled", type: "boolean", description: { en: "Dim it and ignore activation.", zh: "使其变暗并忽略激活。" } },
         { name: "className", type: "string", description: { en: "Class for the row.", zh: "行的 class。" } },

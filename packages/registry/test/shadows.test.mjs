@@ -10,12 +10,29 @@ const SHADOW_TOKENS = ["shadow-border", "shadow-default", "shadow-lg", "shadow-x
 function parseBlocks(css) {
   const clean = css.replace(/\/\*[\s\S]*?\*\//g, "")
   const blocks = []
-  for (const [, selector, body] of clean.matchAll(/([^{}]+)\{([^{}]+)\}/g)) {
-    const vars = {}
-    for (const [, name, value] of body.matchAll(/--([\w-]+):\s*([^;]+);/g)) {
-      vars[name] = value.replace(/\s+/g, " ").trim()
+  let depth = 0
+  let start = 0
+  let selector = ""
+  for (let i = 0; i < clean.length; i++) {
+    if (clean[i] === "{") {
+      if (depth === 0) {
+        selector = clean.slice(start, i).trim()
+        start = i + 1
+      }
+      depth++
+    } else if (clean[i] === "}") {
+      depth--
+      if (depth === 0) {
+        if (!selector.startsWith("@")) {
+          const vars = {}
+          for (const [, name, value] of clean.slice(start, i).matchAll(/--([\w-]+):\s*([^;]+);/g)) {
+            vars[name] = value.replace(/\s+/g, " ").trim()
+          }
+          blocks.push({ selector, vars })
+        }
+        start = i + 1
+      }
     }
-    blocks.push({ selector: selector.trim(), vars })
   }
   return blocks
 }
@@ -69,19 +86,24 @@ test("shadow hairline rings use inset in the default theme so overflow container
   assertInsetRings("registry theme (dark)", theme.cssVars.dark)
 })
 
-test("default theme fixes m radius at 0.5rem with a 1rem cap and removes Paper, Studio, radius presets, and IconChip", () => {
+test("default theme uses 0.625rem circular base (1.375rem cap) with @supports corner-shape: squircle scaling and clamped control radii", () => {
   const globalsSrc = fs.readFileSync(path.join(root, "packages/tokens/styles/globals.css"), "utf8")
   const globalsBlocks = parseBlocks(globalsSrc)
   const light = mergeVars(globalsBlocks, (s) => s === ":root")
-  assert.equal(light.radius, "0.5rem")
-  assert.equal(light["radius-max"], "1rem")
+  assert.equal(light.radius, "0.625rem")
+  assert.equal(light["radius-max"], "1.375rem")
+  assert.match(globalsSrc, /@supports \(corner-shape: squircle\)[\s\S]*?--radius:\s*1rem;/)
+  assert.match(globalsSrc, /@supports \(corner-shape: squircle\)[\s\S]*?--radius-max:\s*2\.2rem;/)
+  assert.match(globalsSrc, /corner-shape:\s*squircle;/)
   assert.doesNotMatch(globalsSrc, /html\[data-radius/)
   assert.doesNotMatch(globalsSrc, /theme-(paper|studio)\.css/)
 
   const manifest = JSON.parse(fs.readFileSync(path.join(root, "packages/registry/registry.json"), "utf8"))
   const theme = manifest.items.find((item) => item.name === "theme")
-  assert.equal(theme.cssVars.theme.radius, "0.5rem")
-  assert.equal(theme.cssVars.light.radius, "0.5rem")
+  assert.equal(theme.cssVars.theme.radius, "0.625rem")
+  assert.equal(theme.cssVars.light.radius, "0.625rem")
+  assert.equal(theme.cssVars.light["radius-max"], "1.375rem")
+  assert.ok(theme.css["@supports (corner-shape: squircle)"], "theme css must export @supports (corner-shape: squircle)")
   for (const removed of ["theme-paper", "theme-radii", "icon-chip"]) {
     assert.equal(manifest.items.some((i) => i.name === removed), false, `${removed} must be removed`)
   }
@@ -92,6 +114,19 @@ test("default theme fixes m radius at 0.5rem with a 1rem cap and removes Paper, 
     "no item may depend on @paneui/icon-chip",
   )
   assert.equal(fs.existsSync(path.join(root, "apps/docs/public/r/icon-chip.json")), false, "public/r/icon-chip.json must be removed")
+
+  const button = fs.readFileSync(path.join(root, "packages/ui/src/components/button.tsx"), "utf8")
+  assert.match(button, /\brounded-control-md\b/)
+  for (const name of ["menu.tsx", "select.tsx", "combobox.tsx"]) {
+    const src = fs.readFileSync(path.join(root, "packages/ui/src/components", name), "utf8")
+    assert.match(src, /\bframe-lg\b/, `${name} must use frame-lg`)
+    assert.match(src, /\brounded-inner\b/, `${name} must use rounded-inner`)
+  }
+  const contextMenu = fs.readFileSync(path.join(root, "packages/ui/src/components/context-menu.tsx"), "utf8")
+  assert.match(contextMenu, /\bframe-lg\b/)
+  assert.match(contextMenu, /\bframe-p-1\b/)
+  const checkbox = fs.readFileSync(path.join(root, "packages/ui/src/components/checkbox.tsx"), "utf8")
+  assert.match(checkbox, /min\(calc\(var\(--radius\)\*0\.5\),6px\)/)
 })
 
 test("default theme uses pure achromatic surfaces, monochrome neutral ink, and royal blue preset", () => {
@@ -170,24 +205,17 @@ test("tables use clean horizontal row hairlines, opaque sticky/pinned tokens, an
   assert.doesNotMatch(settings, /\bring-1\s+ring-destructive/)
 })
 
-test("carousel reserves cross-axis shadow bleed and moves slide gap to leading item padding", () => {
+test("carousel keeps flush GPU-composited rounded viewport and steps by scroll position", () => {
   const carousel = fs.readFileSync(path.join(root, "packages/ui/src/components/carousel.tsx"), "utf8")
-  assert.match(carousel, /-my-1 w-full/)
-  assert.match(carousel, /\bpy-1\b/)
-  assert.match(carousel, /-mx-1 h-full w-\[calc\(100%\+var\(--spacing\)\*2\)\]/)
-  assert.match(carousel, /\bpx-1\b/)
+  assert.match(carousel, /overflow-hidden rounded-xl/)
+  assert.doesNotMatch(carousel, /-my-1 w-full/)
   assert.match(carousel, /\[--carousel-gap:calc\(var\(--spacing\)\*3\)\]/)
-  assert.match(carousel, /-ms-\(--carousel-gap\)/)
-  assert.match(carousel, /ps-\(--carousel-gap\)/)
-  assert.match(carousel, /-scroll-ms-\(--carousel-gap\)/)
-  assert.match(carousel, /-mt-\(--carousel-gap\)/)
-  assert.match(carousel, /pt-\(--carousel-gap\)/)
-  assert.match(carousel, /-scroll-mt-\(--carousel-gap\)/)
+  assert.match(carousel, /deltaOf/)
   assert.doesNotMatch(carousel, /"flex gap-3"/)
 
   const published = JSON.parse(fs.readFileSync(path.join(root, "apps/docs/public/r/carousel.json"), "utf8"))
   const publishedContent = published.files[0].content
-  assert.match(publishedContent, /\bpy-1\b/)
+  assert.match(publishedContent, /overflow-hidden rounded-xl/)
   assert.match(publishedContent, /--carousel-gap/)
 })
 
@@ -232,4 +260,89 @@ test("code blocks and tool results frame nested copy/action buttons concentrical
   const toolResult = fs.readFileSync(path.join(root, "packages/ui/src/components/tool-result.tsx"), "utf8")
   assert.match(toolResult, /frame-inner frame-inset-1/)
   assert.doesNotMatch(toolResult, /frame-inner[^\n"]*rounded-inner|rounded-inner[^\n"]*frame-inner/)
+})
+
+test("global iOS input font-size rule replaces ios-zoom-lock and removed exports stay absent", () => {
+  const globals = fs.readFileSync(path.join(root, "packages/tokens/styles/globals.css"), "utf8")
+  assert.match(globals, /@supports \(-webkit-touch-callout: none\)/)
+  assert.match(globals, /font-size: max\(1rem, 1em\)/)
+
+  const manifest = JSON.parse(fs.readFileSync(path.join(root, "packages/registry/registry.json"), "utf8"))
+  const names = new Set(manifest.items.map((item) => item.name))
+  assert.equal(names.has("wheel-picker"), false)
+  assert.equal(names.has("ios-zoom-lock"), false)
+  assert.equal(names.has("animated-sidebar"), false)
+  assert.equal(names.has("ai-sidebar"), false)
+  assert.equal(names.has("app-shell"), true)
+
+  const button = fs.readFileSync(path.join(root, "packages/ui/src/components/button.tsx"), "utf8")
+  assert.doesNotMatch(button, /\bButtonArrow\b/)
+  assert.doesNotMatch(button, /\bpill\b/)
+
+  const accordion = fs.readFileSync(path.join(root, "packages/ui/src/components/accordion.tsx"), "utf8")
+  assert.match(accordion, /\bps-9\.5\b/)
+  assert.doesNotMatch(accordion, /size-7[^"\n]*shadow-raised/)
+
+  const endpoint = fs.readFileSync(path.join(root, "packages/ui/src/components/endpoint.tsx"), "utf8")
+  assert.match(endpoint, /frame-lg frame-p-1\.5/)
+  assert.match(endpoint, /rounded-inner/)
+
+  const fileTree = fs.readFileSync(path.join(root, "packages/ui/src/components/file-tree.tsx"), "utf8")
+  assert.match(fileTree, /data-slot="file-tree-elbow"/)
+
+  const coverArt = fs.readFileSync(path.join(root, "packages/ui/src/components/cover-art.tsx"), "utf8")
+  assert.match(coverArt, /"ascii"/)
+})
+
+test("app-shell consolidates sidebar and rail primitives after animated-sidebar and ai-sidebar removal", () => {
+  const appShell = fs.readFileSync(path.join(root, "packages/ui/src/components/app-shell.tsx"), "utf8")
+  assert.doesNotMatch(appShell, /animated-sidebar/)
+  assert.match(appShell, /AppShellSidebarTiles/)
+  assert.match(appShell, /AppShellSidebarQuickTabs/)
+  assert.match(appShell, /AppShellRail/)
+
+  for (const relPath of [
+    "packages/ui/src/blocks/chat-app/chat-app.tsx",
+    "apps/docs/registry/templates/saas/components/app/dashboard-shell.tsx",
+    "apps/docs/registry/templates/vscode/vscode.tsx",
+    "apps/docs/registry/templates/team-chat/team-chat.tsx",
+    "apps/docs/registry/templates/agent-workspace/parts/workspace-sidebar.tsx",
+  ]) {
+    const src = fs.readFileSync(path.join(root, relPath), "utf8")
+    assert.match(src, /@paneui\/ui\/components\/app-shell/)
+    assert.doesNotMatch(src, /animated-sidebar|ai-sidebar/)
+  }
+
+  const manifest = JSON.parse(fs.readFileSync(path.join(root, "packages/registry/registry.json"), "utf8"))
+  for (const itemName of ["chat-app", "vscode", "team-chat", "agent-workspace"]) {
+    const item = manifest.items.find((x) => x.name === itemName)
+    assert.ok(item && item.registryDependencies.includes("@paneui/app-shell"), `${itemName} must depend on @paneui/app-shell`)
+  }
+})
+
+test("scaled text-cascade measurement, inset frame hairline overlays, and button action-swap doc merges hold", () => {
+  const cascade = fs.readFileSync(path.join(root, "packages/ui/src/components/text-cascade.tsx"), "utf8")
+  assert.match(cascade, /borderBoxSize/)
+  assert.match(cascade, /el\.offsetWidth/)
+  assert.doesNotMatch(cascade, /getBoundingClientRect\(\)\.width/)
+
+  for (const relPath of [
+    "packages/ui/src/components/file-diff.tsx",
+    "packages/ui/src/components/edited-files-card.tsx",
+    "packages/ui/src/components/agent-code-block.tsx",
+  ]) {
+    const src = fs.readFileSync(path.join(root, relPath), "utf8")
+    assert.match(src, /\bafter:shadow-border\b/, `${relPath} must keep top-layer inset border`)
+  }
+
+  const terminal = fs.readFileSync(path.join(root, "packages/ui/src/components/terminal.tsx"), "utf8")
+  assert.match(terminal, /for\s*\(\s*let n: HTMLElement \| null = root/)
+  assert.doesNotMatch(terminal, /overflow-hidden bg-background py-2/)
+
+  const terminalView = fs.readFileSync(path.join(root, "packages/ui/src/components/terminal-view.tsx"), "utf8")
+  assert.doesNotMatch(terminalView, /variant === "default" \? "bg-background/)
+
+  const merges = fs.readFileSync(path.join(root, "apps/docs/lib/doc-merges.ts"), "utf8")
+  assert.match(merges, /"action-swap-blur":\s*\{\s*host:\s*"button"/)
+  assert.match(merges, /"action-swap-roll":\s*\{\s*host:\s*"button"/)
 })

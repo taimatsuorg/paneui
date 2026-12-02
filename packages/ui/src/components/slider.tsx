@@ -157,13 +157,15 @@ function Slider<Value extends number | readonly number[]>({
           {tickValues.map((tick) => {
             const pct = ((tick - min) / span) * 100
             const active = tick >= low - 1e-9 && tick <= high + 1e-9
+            const dotHalf = contained ? "3px" : "2px"
+            const dotSize = contained ? "6px" : "4px"
             return (
               <span
                 key={tick}
                 aria-hidden
                 data-slot="slider-tick"
                 data-active={active || undefined}
-                style={{ [vertical ? "bottom" : "insetInlineStart"]: `calc(${thumbInset} + (100% - 2 * ${thumbInset}) * ${pct / 100})` }}
+                style={{ [vertical ? "bottom" : "insetInlineStart"]: `calc(${dotHalf} + (100% - ${dotSize}) * ${pct / 100})` }}
                 className={cn(
                   "pointer-events-none absolute rounded-full transition-colors duration-150",
                   contained ? "size-1.5 bg-foreground/25 data-active:bg-primary-foreground/45" : "size-1 bg-foreground/20 data-active:bg-primary-foreground/70",

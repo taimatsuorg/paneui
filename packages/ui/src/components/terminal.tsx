@@ -129,7 +129,15 @@ function readTheme(root: HTMLElement): ITheme {
   }
   const cs = getComputedStyle(root)
   const transparent = (c: string) => c === "transparent" || /rgba\(.*,\s*0\)$/.test(c)
-  const background = resolve(transparent(cs.backgroundColor) ? "var(--background)" : cs.backgroundColor)
+  let hostBg = "transparent"
+  for (let n: HTMLElement | null = root; n; n = n.parentElement) {
+    const c = getComputedStyle(n).backgroundColor
+    if (!transparent(c)) {
+      hostBg = c
+      break
+    }
+  }
+  const background = resolve(transparent(hostBg) ? "var(--background)" : hostBg)
   // Light surfaces get the chart colours pulled toward the foreground so they stay legible.
   const m = background.match(/\d+/g)?.map(Number) ?? [0, 0, 0]
   const light = (0.2126 * m[0] + 0.7152 * m[1] + 0.0722 * m[2]) / 255 > 0.5
@@ -298,7 +306,7 @@ export function Terminal({ transport, className, fontSize = 12, autoFocus, onTit
           termRef.current?.focus()
         }
       }}
-      className={cn("flex min-h-0 min-w-0 flex-col overflow-hidden bg-background py-2 pr-1 pl-3 font-mono text-foreground", className)}
+      className={cn("flex min-h-0 min-w-0 flex-col overflow-hidden py-2 pr-1 pl-3 font-mono text-foreground", className)}
     >
       <div ref={hostRef} data-slot="terminal-viewport" className="min-h-0 min-w-0 flex-1" />
     </div>

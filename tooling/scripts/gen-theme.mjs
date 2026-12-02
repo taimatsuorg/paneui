@@ -330,7 +330,12 @@ const SHADOWS = {
 function tokenBlock(sel, values, mode) {
   const lines = [`${sel} {`]
   if (mode === "light") {
-    lines.push("  --radius: 0.5rem;", "  /* The largest radius any token reaches (16px cap). */", "  --radius-max: 1rem;", "")
+    lines.push(
+      "  --radius: 0.625rem;",
+      "  /* The largest radius any token reaches (22px circular; 35.2px squircle under @supports). */",
+      "  --radius-max: 1.375rem;",
+      "",
+    )
   }
   for (const [comment, keys] of GROUPS) {
     lines.push(`  /* ${comment} */`)
@@ -518,6 +523,20 @@ function main() {
   delete theme.css["@supports (color: color-mix(in oklab, red, red))"]
   theme.css["@layer base"] ??= {}
   theme.css["@layer base"]["::selection"] = { "background-color": "var(--selection)" }
+  theme.css["@supports (corner-shape: squircle)"] = {
+    ":root": {
+      "--radius": "1rem",
+      "--radius-max": "2.2rem",
+    },
+    ':is([class*="rounded"], [class*="frame-"], .shell-inset, .shell-cap):not(.rounded-full):not(.rounded-l-full):not(.rounded-r-full):not(.rounded-none)': {
+      "corner-shape": "squircle",
+    },
+  }
+  theme.css["@supports (-webkit-touch-callout: none)"] = {
+    'input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="button"], [type="submit"], [type="reset"], [type="color"], [type="hidden"], [type="image"]), textarea, select': {
+      "font-size": "max(1rem, 1em)",
+    },
+  }
   theme.meta ??= {}
   theme.meta.version = THEME_VERSION
   for (const n of PRESET_ORDER) {

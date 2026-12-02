@@ -18,7 +18,7 @@ export default function AccordionRtl() {
           {faqs.map((faq) => (
             <AccordionItem key={faq.value} value={faq.value}>
               <AccordionTrigger icon={faq.icon}>{faq.title}</AccordionTrigger>
-              <AccordionPanel className="ps-13">{faq.body}</AccordionPanel>
+              <AccordionPanel>{faq.body}</AccordionPanel>
             </AccordionItem>
           ))}
         </Accordion>

@@ -22,6 +22,7 @@ type Orientation = "horizontal" | "vertical"
 
 type CarouselContextValue = {
   orientation: Orientation
+  loop: boolean
   viewportRef: React.RefObject<HTMLDivElement | null>
   index: number
   count: number
@@ -128,14 +129,45 @@ function Carousel({ orientation = "horizontal", loop = false, onIndexChange, cla
     [orientation, slides]
   )
 
-  const scrollPrev = React.useCallback(() => {
-    if (!state.canPrev && loop) return scrollTo(state.count - 1)
-    scrollTo(state.index - 1)
-  }, [loop, scrollTo, state])
-  const scrollNext = React.useCallback(() => {
-    if (!state.canNext && loop) return scrollTo(0)
-    scrollTo(state.index + 1)
-  }, [loop, scrollTo, state])
+  const stepBy = React.useCallback(
+    (dir: -1 | 1) => {
+      const vp = viewportRef.current
+      const items = slides()
+      if (!vp || !items.length) return
+      const horizontal = orientation === "horizontal"
+      const rtl = horizontal && getComputedStyle(vp).direction === "rtl"
+      const v = vp.getBoundingClientRect()
+      const start = horizontal ? (rtl ? v.right : v.left) : v.top
+      const deltaOf = (el: HTMLElement) => {
+        const r = el.getBoundingClientRect()
+        const inset = itemLeadInset(el, horizontal, rtl)
+        const edge = horizontal ? (rtl ? r.right - inset : r.left + inset) : r.top + inset
+        return horizontal && rtl ? start - edge : edge - start
+      }
+      if (dir < 0) {
+        let target = -1
+        for (let i = 0; i < items.length; i++) {
+          if (deltaOf(items[i]) < -2) target = i
+        }
+        if (target >= 0) scrollTo(target)
+        else if (loop) scrollTo(items.length - 1)
+      } else {
+        const pos = horizontal ? Math.abs(vp.scrollLeft) : vp.scrollTop
+        const max = horizontal ? vp.scrollWidth - vp.clientWidth : vp.scrollHeight - vp.clientHeight
+        if (pos >= max - 2) {
+          if (loop) scrollTo(0)
+          return
+        }
+        const target = items.findIndex((el) => deltaOf(el) > 2)
+        if (target >= 0) scrollTo(target)
+        else if (loop) scrollTo(0)
+      }
+    },
+    [loop, orientation, scrollTo, slides]
+  )
+
+  const scrollPrev = React.useCallback(() => stepBy(-1), [stepBy])
+  const scrollNext = React.useCallback(() => stepBy(1), [stepBy])
 
   React.useEffect(() => {
     const vp = viewportRef.current
@@ -154,8 +186,8 @@ function Carousel({ orientation = "horizontal", loop = false, onIndexChange, cla
   }, [update])
 
   const ctx = React.useMemo(
-    () => ({ orientation, viewportRef, ...state, scrollTo, scrollPrev, scrollNext, update }),
-    [orientation, state, scrollTo, scrollPrev, scrollNext, update]
+    () => ({ orientation, loop, viewportRef, ...state, scrollTo, scrollPrev, scrollNext, update }),
+    [orientation, loop, state, scrollTo, scrollPrev, scrollNext, update]
   )
 
   return (
@@ -194,8 +226,8 @@ function CarouselContent({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="carousel-viewport"
       className={cn(
-        "isolate min-w-0 overflow-clip rounded-xl",
-        orientation === "horizontal" ? "-my-1 w-full" : "-mx-1 h-full w-[calc(100%+var(--spacing)*2)]"
+        "isolate min-w-0 transform-gpu overflow-hidden rounded-xl",
+        orientation === "horizontal" ? "w-full" : "h-full w-full"
       )}
     >
       <div
@@ -205,8 +237,8 @@ function CarouselContent({ className, ...props }: React.ComponentProps<"div">) {
         className={cn(
           "scrollbar-none w-full min-w-0 rounded-xl overscroll-contain outline-none",
           orientation === "horizontal"
-            ? "snap-x snap-mandatory overflow-x-auto py-1"
-            : "h-full snap-y snap-mandatory overflow-y-auto px-1"
+            ? "snap-x snap-mandatory overflow-x-auto"
+            : "h-full snap-y snap-mandatory overflow-y-auto"
         )}
       >
         <div
@@ -246,13 +278,13 @@ function CarouselItem({ className, ...props }: React.ComponentProps<"div">) {
 
 function CarouselPrevious({ className, variant = "secondary", size = "icon-sm", ...props }: React.ComponentProps<typeof Button>) {
   const { labels } = useLocale()
-  const { canPrev, scrollPrev, orientation } = useCarousel()
+  const { canPrev, loop, scrollPrev, orientation } = useCarousel()
   return (
     <Button
       data-slot="carousel-previous"
       variant={variant}
       size={size}
-      disabled={!canPrev}
+      disabled={!canPrev && !loop}
       onClick={scrollPrev}
       className={cn("rounded-control", orientation === "vertical" && "rotate-90", className)}
       {...props}
@@ -265,13 +297,13 @@ function CarouselPrevious({ className, variant = "secondary", size = "icon-sm", 
 
 function CarouselNext({ className, variant = "secondary", size = "icon-sm", ...props }: React.ComponentProps<typeof Button>) {
   const { labels } = useLocale()
-  const { canNext, scrollNext, orientation } = useCarousel()
+  const { canNext, loop, scrollNext, orientation } = useCarousel()
   return (
     <Button
       data-slot="carousel-next"
       variant={variant}
       size={size}
-      disabled={!canNext}
+      disabled={!canNext && !loop}
       onClick={scrollNext}
       className={cn("rounded-control", orientation === "vertical" && "rotate-90", className)}
       {...props}

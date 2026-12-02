@@ -33,7 +33,7 @@ export default {
   notes: [
     {
       title: "Text size on phones",
-      body: { en: "Field text matches the control size on every screen (13px at the default size), the same as the button beside it. iOS Safari zooms into a focused field whose text is under 16px. To stop that, mount [iOS Zoom Lock](/docs/ios-zoom-lock) once (recommended, opt-in); or add `max-md:text-base` to a field to give it 16px text on phones.", zh: "字段文本在每个屏幕上与控制尺寸匹配（默认尺寸下为 13px），与其旁边的按钮相同。iOS Safari 会放大聚焦的字段，如果其文本小于 16px。要阻止这一点，请挂载一次 [iOS Zoom Lock](/docs/ios-zoom-lock)（推荐，需选择启用）；或给字段添加 `max-md:text-base` 以在手机上使用 16px 文本。" },
+      body: { en: "Field text matches the control size on desktop and Android (13px at the default size), the same as the button beside it. The theme stylesheet globally raises text fields to 16px on iOS touch devices (`@supports (-webkit-touch-callout: none)`) so Safari never auto-zooms on focus, while keeping pinch zoom enabled.", zh: "字段文本在桌面与 Android 上保持控制尺寸（默认尺寸下为 13px），与其旁边的按钮一致。主题样式表会通过 `@supports (-webkit-touch-callout: none)` 在 iOS 触屏设备上将文本输入框字号全局提升至 16px，避免聚焦时自动放大并保持双指缩放可用。" },
     },
   ],
   api: [

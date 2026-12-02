@@ -32,7 +32,8 @@ const tabsListVariants = cva(
     },
     compoundVariants: [
       { variant: "default", size: "xs", className: "frame-control-sm frame-p-0.5" },
-      { variant: "default", size: ["sm", "default", "lg"], className: "frame-control frame-p-1" },
+      { variant: "default", size: "sm", className: "frame-control-md frame-p-1" },
+      { variant: "default", size: ["default", "lg"], className: "frame-control frame-p-1" },
     ],
     defaultVariants: { variant: "default", size: "default" },
   }

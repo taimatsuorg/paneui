@@ -16,7 +16,7 @@ const START = `${E}2m$ pnpm vitest run${E}0m
 export default function TerminalViewDemo() {
   const [text, setText] = React.useState(START)
   return (
-    <div className="h-80 w-full max-w-xl overflow-hidden rounded-xl shadow-raised">
+    <div className="h-80 w-full max-w-xl overflow-hidden rounded-xl bg-background shadow-raised">
       <Terminal className="h-full">
         <TerminalOutput text={text} />
         <TerminalInput

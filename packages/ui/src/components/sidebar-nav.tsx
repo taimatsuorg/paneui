@@ -45,10 +45,10 @@ import { useLocale } from "@paneui/ui/components/locale-provider"
 const iconInsetScope =
   "[&:has(>[data-slot=sidebar-nav-list]>[data-slot=sidebar-nav-item]>*>[data-slot=sidebar-nav-link-icon])]:[--sidebar-nav-inset:1.5rem] [&:has(>[data-slot=sidebar-nav-section]>[data-slot=sidebar-nav-section-label]_[data-slot=sidebar-nav-section-icon])]:[--sidebar-nav-inset:1.5rem]"
 const insetStart = "ps-[calc(0.5rem+var(--sidebar-nav-inset,0px))] pe-2"
-// A trailing badge sits 6px inside its row: concentric with it at large radii, its own token below that.
+// A trailing badge sits 4px inside its row: concentric with it at large radii, its own token below that.
 // A style that sets --control-radius-sm (pill badges) keeps its value.
 const badgeRadius =
-  "[&>[data-slot=badge]]:rounded-[var(--control-radius-sm,min(var(--radius-control-sm),max(calc(var(--radius-md)-0.375rem),0.25rem)))]"
+  "[&>[data-slot=badge]]:rounded-[var(--control-radius-sm,min(var(--radius-control-sm),max(calc(var(--radius-md)-0.25rem),0.25rem)))]"
 
 /** A trailing badge pushed to the row's end edge. */
 function trailingBadge(badge: React.ReactNode) {

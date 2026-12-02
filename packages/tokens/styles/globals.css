@@ -12,7 +12,7 @@
 /*
  * Visual direction: pure achromatic surfaces (#fff light canvas with #f7f7f7 secondary shell, oklch(14.5% 0 0) dark canvas),
  * high-contrast monochrome ink, translucent black/white hairlines, royal blue & semantic accents read through ten roles,
- * quiet shadow depth and a fixed m (0.5rem) radius with multiplier steps capped at 1rem (16px).
+ * quiet shadow depth and a 0.625rem (10px) circular base radius capped at 1.375rem (22px), scaling to 1rem / 2.2rem under corner-shape: squircle.
  * The role of each token is in the comments below.
  */
 @theme inline {
@@ -141,27 +141,29 @@
   --font-heading--font-feature-settings: var(--heading-font-features, normal);
 
   /*
-   * Every radius is a multiple of --radius (0.5rem, m): xs 2, sm 4, md 6, lg 8, xl 10, 2xl 12, 3xl 16px, and none goes
-   * past --radius-max (16px): larger corners read as pills on controls and break nested parts. 4xl and 5xl stay as
-   * names for old code and sit at the cap.
+   * Every radius is a multiple of --radius (0.625rem circular / 1rem squircle):
+   * xs 2.5 (4), sm 6 (9.6), md 8 (12.8), lg 10 (16), xl 14 (22.4), 2xl 18 (28.8), 3xl 22px (35.2px),
+   * clamped at --radius-max (22px circular; 35.2px squircle). 4xl and 5xl stay as names for old code at the cap.
    */
   --radius-2xs: min(calc(var(--radius) * 0.25), var(--radius-max));
   --radius-xs: min(calc(var(--radius) * 0.25), var(--radius-max));
-  --radius-sm: min(calc(var(--radius) * 0.5), var(--radius-max));
-  --radius-md: min(calc(var(--radius) * 0.75), var(--radius-max));
+  --radius-sm: min(calc(var(--radius) * 0.6), var(--radius-max));
+  --radius-md: min(calc(var(--radius) * 0.8), var(--radius-max));
   --radius-lg: min(var(--radius), var(--radius-max));
-  --radius-xl: min(calc(var(--radius) * 1.25), var(--radius-max));
-  --radius-2xl: min(calc(var(--radius) * 1.5), var(--radius-max));
-  --radius-3xl: min(calc(var(--radius) * 2), var(--radius-max));
-  --radius-4xl: min(calc(var(--radius) * 2.5), var(--radius-max));
+  --radius-xl: min(calc(var(--radius) * 1.4), var(--radius-max));
+  --radius-2xl: min(calc(var(--radius) * 1.8), var(--radius-max));
+  --radius-3xl: min(calc(var(--radius) * 2.2), var(--radius-max));
+  --radius-4xl: min(calc(var(--radius) * 2.6), var(--radius-max));
   --radius-5xl: min(calc(var(--radius) * 3), var(--radius-max));
-  --radius-shell: min(calc(var(--radius) * 1.5), var(--radius-max));
+  --radius-shell: min(calc(var(--radius) * 1.8), var(--radius-max));
   /*
-   * Controls (buttons, toggles, tabs, switches, badges and segmented wells): rounded-lg by default (rounded-sm at
-   * xs), following --radius under the cap.
+   * Controls (buttons, toggles, tabs, badges and segmented wells): rounded-lg at default/lg,
+   * clamped at 12px for sm (rounded-control-md) and 10px for xs/badges (rounded-control-sm)
+   * so compact controls never turn into pills under squircle scaling.
    */
   --radius-control: var(--control-radius, min(var(--radius), var(--radius-max)));
-  --radius-control-sm: var(--control-radius-sm, min(calc(var(--radius) * 0.5), var(--radius-max)));
+  --radius-control-md: var(--control-radius-md, min(calc(var(--radius) * 0.8), 0.75rem));
+  --radius-control-sm: var(--control-radius-sm, min(calc(var(--radius) * 0.8), 0.625rem));
 
   /* Shadow scale: xs a 1px ring, sm resting controls, md/lg floating menus, xl dialogs. */
   --shadow-xs: var(--shadow-border);
@@ -203,9 +205,9 @@
 
 /* gen-theme:tokens:start (tooling/scripts/gen-theme.mjs; do not edit) */
 :root {
-  --radius: 0.5rem;
-  /* The largest radius any token reaches (16px cap). */
-  --radius-max: 1rem;
+  --radius: 0.625rem;
+  /* The largest radius any token reaches (22px circular; 35.2px squircle under @supports). */
+  --radius-max: 1.375rem;
 
   /* Surfaces: pure white light canvas and deep achromatic dark canvas, elevated container (card) and modal (popover), opaque. */
   --background: oklch(100% 0 0);
@@ -666,6 +668,26 @@ html[data-accent="violet"].dark {
   }
 }
 
+/* Continuous superellipse corners where supported. A squircle reads tighter than a circular arc of the same radius, so base and cap scale up together. */
+@supports (corner-shape: squircle) {
+  :root {
+    --radius: 1rem;
+    --radius-max: 2.2rem;
+  }
+  :is([class*="rounded"], [class*="frame-"], .shell-inset, .shell-cap):not(.rounded-full):not(.rounded-l-full):not(.rounded-r-full):not(.rounded-none) {
+    corner-shape: squircle;
+  }
+}
+
+/* Prevent iOS Safari input focus auto-zoom globally without disabling pinch zoom. */
+@supports (-webkit-touch-callout: none) {
+  input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="button"], [type="submit"], [type="reset"], [type="color"], [type="hidden"], [type="image"]),
+  textarea,
+  select {
+    font-size: max(1rem, 1em);
+  }
+}
+
 /* Slimmer bars for inner panels (code blocks, lists). */
 @utility scrollbar-thin {
   scrollbar-width: thin;
@@ -815,8 +837,8 @@ html[data-accent="violet"].dark {
  * the inset, or the corners visibly drift apart: outer radius = inner radius + padding (+ border).
  * Instead of computing that by hand in every component:
  *
- *   <div class="frame-2xl frame-p-1">         radius 2xl (12px), padding 4px
- *     <button class="rounded-inner">…</button>   → 12 − 4 = 8px
+ *   <div class="frame-lg frame-p-1">          radius lg (10px circular / 16px squircle), padding 4px
+ *     <button class="rounded-inner">…</button>   → 10 − 4 = 6px circular (16 − 4 = 12px squircle)
  *   </div>
  *
  *   frame-{sm…5xl|shell|[len]}  the container: sets its border-radius and publishes the radius

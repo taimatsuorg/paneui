@@ -19,6 +19,7 @@ import { cn } from "@paneui/ui/lib/utils"
 
 type AvatarSize = "xs" | "sm" | "md" | "lg" | "xl"
 type AvatarShape = "circle" | "rounded"
+type AvatarVariant = "default" | "ghost"
 /** `default` is an alias of `md` (32px), matching the other components' size names. */
 type AvatarSizeProp = AvatarSize | "default"
 
@@ -26,12 +27,17 @@ function toAvatarSize(size: AvatarSizeProp): AvatarSize {
   return size === "default" ? "md" : size
 }
 
-const AvatarGroupContext = React.createContext<{ size?: AvatarSize; shape?: AvatarShape } | null>(null)
+const AvatarGroupContext = React.createContext<{ size?: AvatarSize; shape?: AvatarShape; variant?: AvatarVariant } | null>(null)
 
 const avatarVariants = cva(
-  "group/avatar relative inline-flex shrink-0 items-center justify-center bg-card align-middle select-none after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:ring-1 after:ring-foreground/8 after:ring-inset",
+  "group/avatar relative inline-flex shrink-0 items-center justify-center align-middle select-none",
   {
     variants: {
+      variant: {
+        default:
+          "bg-card after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:ring-1 after:ring-foreground/8 after:ring-inset",
+        ghost: "bg-transparent",
+      },
       size: {
         xs: "size-5 text-ui-2xs",
         sm: "size-6 text-ui-2xs",
@@ -52,22 +58,24 @@ const avatarVariants = cva(
       { shape: "rounded", size: "lg", className: "rounded-lg" },
       { shape: "rounded", size: "xl", className: "rounded-xl" },
     ],
-    defaultVariants: { size: "md", shape: "circle" },
+    defaultVariants: { variant: "default", size: "md", shape: "circle" },
   }
 )
 
 type AvatarProps = AvatarPrimitive.Root.Props & Omit<VariantProps<typeof avatarVariants>, "size"> & { size?: AvatarSizeProp | null }
 
-function Avatar({ className, size, shape, ...props }: AvatarProps) {
+function Avatar({ className, size, shape, variant, ...props }: AvatarProps) {
   const group = React.useContext(AvatarGroupContext)
   const resolvedSize = toAvatarSize(size ?? group?.size ?? "md")
   const resolvedShape = shape ?? group?.shape ?? "circle"
+  const resolvedVariant = variant ?? group?.variant ?? "default"
   return (
     <AvatarPrimitive.Root
       data-slot="avatar"
+      data-variant={resolvedVariant}
       data-size={resolvedSize}
       data-shape={resolvedShape}
-      className={cn(avatarVariants({ size: resolvedSize, shape: resolvedShape }), className)}
+      className={cn(avatarVariants({ variant: resolvedVariant, size: resolvedSize, shape: resolvedShape }), className)}
       {...props}
     />
   )
@@ -89,7 +97,7 @@ function AvatarFallback({ className, ...props }: AvatarPrimitive.Fallback.Props)
     <AvatarPrimitive.Fallback
       data-slot="avatar-fallback"
       className={cn(
-        "flex size-full items-center justify-center rounded-[inherit] bg-secondary font-medium text-muted-foreground uppercase [&_svg:not([data-slot=generated-avatar])]:size-[55%]",
+        "flex size-full items-center justify-center rounded-[inherit] bg-secondary font-medium text-muted-foreground uppercase group-data-[variant=ghost]/avatar:bg-transparent [&_svg:not([data-slot=generated-avatar])]:size-[55%]",
         className
       )}
       {...props}
@@ -133,11 +141,11 @@ function AvatarStatus({
 }
 
 const avatarGroupVariants = cva(
-  "flex items-center *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:ring-background",
+  "flex items-center *:data-[slot=avatar]:data-[variant=default]:ring-2 *:data-[slot=avatar]:data-[variant=default]:ring-background",
   {
     variants: {
       size: {
-        xs: "-space-x-1 *:data-[slot=avatar]:ring-[1.5px]",
+        xs: "-space-x-1 *:data-[slot=avatar]:data-[variant=default]:ring-[1.5px]",
         sm: "-space-x-1.5",
         md: "-space-x-2",
         lg: "-space-x-2.5",
@@ -148,20 +156,22 @@ const avatarGroupVariants = cva(
   }
 )
 
-/** Overlapping stack. Its `size` and `shape` become the default for every `Avatar` inside. */
+/** Overlapping stack. Its `size`, `shape` and `variant` become the default for every `Avatar` inside. */
 function AvatarGroup({
   className,
   size: sizeProp = "md",
   shape = "circle",
+  variant = "default",
   ...props
-}: React.ComponentProps<"div"> & { size?: AvatarSizeProp; shape?: AvatarShape }) {
+}: React.ComponentProps<"div"> & { size?: AvatarSizeProp; shape?: AvatarShape; variant?: AvatarVariant }) {
   const size = toAvatarSize(sizeProp)
-  const value = React.useMemo(() => ({ size, shape }), [size, shape])
+  const value = React.useMemo(() => ({ size, shape, variant }), [size, shape, variant])
   return (
     <AvatarGroupContext.Provider value={value}>
       <div
         data-slot="avatar-group"
         data-size={size}
+        data-variant={variant}
         className={cn(avatarGroupVariants({ size }), className)}
         {...props}
       />
@@ -194,4 +204,5 @@ export {
   type AvatarSize,
   type AvatarSizeProp,
   type AvatarShape,
+  type AvatarVariant,
 }

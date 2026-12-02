@@ -203,7 +203,7 @@ describe("commands", () => {
         "components/icons.tsx": "export const A = 1\nexport const B = 2\n// outline\n// thin strokes\n",
       },
     })
-    write(cwd, "app/globals.css", ":root {\n  --primary: #6e56cf;\n  --primary-subtle: #008ff519;\n  --radius: 0.5rem;\n}\n")
+    write(cwd, "app/globals.css", ":root {\n  --primary: #6e56cf;\n  --primary-subtle: #008ff519;\n  --radius: 0.625rem;\n}\n")
     const r = await run(["update", "--dry-run", "-r", registry.base], { cwd })
     assert.equal(r.code, 0, r.stderr)
     assert.equal(r.calls.length, 0, "dry run must not call shadcn")

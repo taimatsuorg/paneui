@@ -13,7 +13,7 @@ export default function TextCascadeDemo() {
     return () => window.clearInterval(id)
   }, [])
   return (
-    <div className="rounded-2xl bg-card px-4 py-3 text-sm text-muted-foreground shadow-raised">
+    <div className="whitespace-nowrap rounded-2xl bg-card px-4 py-3 text-sm text-muted-foreground shadow-raised">
       {/* Inline + align-middle centres the dot on the text's x-height, not on the line box. */}
       <span aria-hidden className="mr-3 inline-block size-2 rounded-full bg-primary align-middle ring-3 ring-primary/20" />
       production · <TextCascade text={STEPS[i]} className="font-medium text-foreground" />

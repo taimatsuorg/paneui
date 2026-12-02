@@ -40,7 +40,7 @@ export default {
           name: "size",
           type: `"default" | "sm"`,
           default: `"default"`,
-          description: { en: "Height, padding and text size. `default` is 28px tall and `sm` 20px; icons are 14px, or 12px at `sm`.", zh: "高度、内边距和文本尺寸。`default` 高 28px，`sm` 高 20px；图标为 14px，`sm` 下为 12px。" },
+          description: { en: "Height, padding and text size. `default` is 24px tall and `sm` 20px; icons are 14px, or 12px at `sm`.", zh: "高度、内边距和文本尺寸。`default` 高 24px，`sm` 高 20px；图标为 14px，`sm` 下为 12px。" },
         },
         {
           name: "render",

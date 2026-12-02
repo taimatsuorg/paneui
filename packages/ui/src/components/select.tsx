@@ -16,8 +16,8 @@ const selectTriggerVariants = cva(
   {
     variants: {
       size: {
-        xs: "[--select-value-inset:--spacing(2)] h-6 gap-1.5 rounded-sm pe-1.5 ps-2 text-ui-xs [&_svg]:size-3",
-        sm: "[--select-value-inset:--spacing(2.5)] h-7 rounded-lg pe-2 ps-2.5 text-ui-sm [&_svg]:size-3.5",
+        xs: "[--select-value-inset:--spacing(2)] h-6 gap-1.5 rounded-control-sm pe-1.5 ps-2 text-ui-xs [&_svg]:size-3",
+        sm: "[--select-value-inset:--spacing(2.5)] h-7 rounded-control-md pe-2 ps-2.5 text-ui-sm [&_svg]:size-3.5",
         default: "[--select-value-inset:--spacing(2.5)] h-8 rounded-lg pe-2 ps-2.5 text-ui [&_svg]:size-3.5",
         lg: "[--select-value-inset:--spacing(3)] h-9 rounded-lg pe-2.5 ps-3 text-ui-lg [&_svg]:size-4",
       },
@@ -27,7 +27,7 @@ const selectTriggerVariants = cva(
 )
 
 const selectItemVariants = cva(
-  "relative flex cursor-default items-center gap-2 rounded-lg py-px outline-none select-none data-disabled:pointer-events-none data-disabled:opacity-64 data-highlighted:bg-secondary [&_svg]:shrink-0",
+  "relative flex cursor-default items-center gap-2 rounded-inner py-px outline-none select-none data-disabled:pointer-events-none data-disabled:opacity-64 data-selected:bg-secondary data-highlighted:bg-accent [&_svg]:shrink-0",
   {
     variants: {
       size: {
@@ -97,6 +97,7 @@ function SelectContent({
   ...props
 }: SelectPrimitive.Popup.Props &
   Pick<SelectPrimitive.Positioner.Props, "side" | "sideOffset" | "align" | "alignItemWithTrigger">) {
+  const size = useControlSize()
   // Portaled popups leave the DOM subtree that sets `dir`; carry the provider direction over.
   const dir = useDirection() === "rtl" ? "rtl" : undefined
   return (
@@ -111,16 +112,17 @@ function SelectContent({
         <SelectPrimitive.Popup
           data-slot="select-content"
           className={cn(
-            "relative max-h-(--available-height) w-(--anchor-width) min-w-(--anchor-width) origin-(--transform-origin) overflow-hidden rounded-2xl bg-popover text-popover-foreground shadow-[var(--shadow-default),var(--shadow-lg)] transition-[opacity,scale] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] data-ending-style:scale-98 data-ending-style:opacity-0 data-[side=none]:data-ending-style:scale-100 data-starting-style:scale-98 data-starting-style:opacity-0 data-[side=none]:data-starting-style:scale-100",
+            "relative max-h-(--available-height) w-(--anchor-width) min-w-(--anchor-width) origin-(--transform-origin) overflow-hidden frame-inset-1 bg-popover text-popover-foreground shadow-[var(--shadow-default),var(--shadow-lg)] transition-[opacity,scale] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] data-ending-style:scale-98 data-ending-style:opacity-0 data-[side=none]:data-ending-style:scale-100 data-starting-style:scale-98 data-starting-style:opacity-0 data-[side=none]:data-starting-style:scale-100",
+            size === "xs" ? "frame-control-sm" : size === "sm" ? "frame-control-md" : "frame-lg",
             className
           )}
           {...props}
         >
-          <SelectPrimitive.ScrollUpArrow className="top-0 z-10 flex h-6 w-full cursor-default items-center justify-center rounded-t-xl bg-popover text-muted-foreground">
+          <SelectPrimitive.ScrollUpArrow className="top-0 z-10 flex h-6 w-full cursor-default items-center justify-center rounded-t-[inherit] bg-popover text-muted-foreground">
             <ChevronUpIcon size={14} />
           </SelectPrimitive.ScrollUpArrow>
           <SelectPrimitive.List className="scroll-fade-y max-h-(--available-height) scroll-py-6 overflow-y-auto overscroll-contain p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">{children}</SelectPrimitive.List>
-          <SelectPrimitive.ScrollDownArrow className="bottom-0 z-10 flex h-6 w-full cursor-default items-center justify-center rounded-b-xl bg-popover text-muted-foreground">
+          <SelectPrimitive.ScrollDownArrow className="bottom-0 z-10 flex h-6 w-full cursor-default items-center justify-center rounded-b-[inherit] bg-popover text-muted-foreground">
             <ChevronDownIcon size={14} />
           </SelectPrimitive.ScrollDownArrow>
         </SelectPrimitive.Popup>

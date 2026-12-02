@@ -332,7 +332,7 @@ const AgentComposer = React.forwardRef<HTMLTextAreaElement, AgentComposerProps>(
           <Tooltip>
             <TooltipTrigger
               render={
-                <Button type="button" variant="ghost" size="icon-sm" aria-label={t.attach} onClick={onAttach} className="text-muted-foreground">
+                <Button type="button" variant="ghost" size="icon-sm" aria-label={t.attach} onClick={onAttach} className="rounded-full text-muted-foreground">
                   <PlusIcon />
                 </Button>
               }
@@ -344,7 +344,7 @@ const AgentComposer = React.forwardRef<HTMLTextAreaElement, AgentComposerProps>(
         <div className="flex-1" />
         <div className="flex min-w-0 shrink items-center justify-end gap-1">{toolbarEnd}</div>
         {onVoice && (
-          <Button type="button" variant="ghost" size="icon-sm" aria-label={t.dictate} onClick={onVoice} className="text-muted-foreground">
+          <Button type="button" variant="ghost" size="icon-sm" aria-label={t.dictate} onClick={onVoice} className="rounded-full text-muted-foreground">
             <MicIcon />
           </Button>
         )}
@@ -352,11 +352,11 @@ const AgentComposer = React.forwardRef<HTMLTextAreaElement, AgentComposerProps>(
           <TooltipTrigger
             render={
               busy ? (
-                <Button type="button" size="icon-sm" aria-label={t.stop} onClick={onStop}>
+                <Button type="button" size="icon-sm" className="rounded-full" aria-label={t.stop} onClick={onStop}>
                   <StopIcon />
                 </Button>
               ) : (
-                <Button type="submit" size="icon-sm" aria-label={t.send} disabled={!canSend}>
+                <Button type="submit" size="icon-sm" className="rounded-full" aria-label={t.send} disabled={!canSend}>
                   <ArrowUpIcon />
                 </Button>
               )

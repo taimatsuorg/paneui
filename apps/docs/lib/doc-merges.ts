@@ -7,7 +7,8 @@ import type { Localized } from "./site-locale"
  */
 export const MERGES: Record<string, { host: string; label: Localized }> = {
   "button-stateful": { host: "button", label: { en: "Stateful", zh: "状态按钮" } },
-  "action-swap-roll": { host: "action-swap-blur", label: { en: "Roll", zh: "滚动切换" } },
+  "action-swap-blur": { host: "button", label: { en: "Action Swap · Blur", zh: "动作切换 · 模糊" } },
+  "action-swap-roll": { host: "button", label: { en: "Action Swap · Roll", zh: "动作切换 · 滚动" } },
   "native-select": { host: "select", label: { en: "Native", zh: "原生" } },
   "select-morph": { host: "select", label: { en: "Morph", zh: "形变" } },
   "popover-morph": { host: "popover", label: { en: "Morph", zh: "形变" } },
@@ -20,9 +21,7 @@ export const MERGES: Record<string, { host: string; label: Localized }> = {
 }
 
 /** Page titles for hosts whose registry title names only one of their variants. */
-export const HOST_TITLES: Record<string, string> = {
-  "action-swap-blur": "Action Swap",
-}
+export const HOST_TITLES: Record<string, string> = {}
 
 /** The variants shown on a host page, in MERGES order. */
 export function variantsOf(host: string) {

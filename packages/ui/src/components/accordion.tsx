@@ -60,7 +60,7 @@ function AccordionItem({ className, ...props }: AccordionPrimitive.Item.Props) {
   )
 }
 
-/** Trigger row with an optional leading icon chip and a springy chevron. */
+/** Trigger row with an optional leading icon and a springy chevron. */
 function AccordionTrigger({
   className,
   children,
@@ -74,29 +74,19 @@ function AccordionTrigger({
       <AccordionPrimitive.Trigger
         data-slot="accordion-trigger"
         className={cn(
-          "group/accordion-trigger flex flex-1 cursor-pointer items-center text-start text-ui font-medium text-foreground transition-[background-color] duration-150 outline-none select-none focus-visible:ring-2 focus-visible:ring-ring data-disabled:pointer-events-none",
+          "group/accordion-trigger flex flex-1 cursor-pointer items-center gap-2.5 rounded-inner ps-3 pe-2.5 text-start text-ui font-medium text-foreground transition-[background-color] duration-150 outline-none select-none focus-visible:ring-2 focus-visible:ring-ring data-disabled:pointer-events-none",
           ghost
-            ? "min-h-9 gap-2.5 rounded-inner ps-3 pe-2.5 py-1.5 hover:not-data-panel-open:bg-secondary data-disabled:opacity-64"
-            : // The trigger publishes its 8px inset so the icon chip follows the row's corner.
-              "frame-inner frame-inset-2 min-h-11 gap-3 ps-3 pe-2.5 py-2 hover:not-data-panel-open:bg-card/50 data-disabled:opacity-50",
+            ? "min-h-9 py-1.5 hover:not-data-panel-open:bg-secondary data-disabled:opacity-64"
+            : "min-h-11 py-2 hover:not-data-panel-open:bg-card/50 data-disabled:opacity-50",
           className
         )}
         {...props}
       >
-        {icon && ghost && (
+        {icon && (
           <span
             data-slot="accordion-icon"
             aria-hidden
             className="flex shrink-0 text-muted-foreground transition-colors duration-200 group-data-panel-open/accordion-trigger:text-foreground [&_svg]:size-4"
-          >
-            {icon}
-          </span>
-        )}
-        {icon && !ghost && (
-          <span
-            data-slot="accordion-icon"
-            aria-hidden
-            className="flex size-7 shrink-0 items-center justify-center rounded-inner bg-card text-muted-foreground shadow-raised transition-colors duration-200 group-data-panel-open/accordion-trigger:text-primary-text [&_svg]:size-4"
           >
             {icon}
           </span>
@@ -121,7 +111,6 @@ type AccordionPanelProps = AccordionPrimitive.Panel.Props & {
 }
 
 function AccordionPanel({ className, children, typeset, ...props }: AccordionPanelProps) {
-  const variant = React.useContext(AccordionVariantContext)
   return (
     <AccordionPrimitive.Panel
       data-slot="accordion-panel"
@@ -135,11 +124,11 @@ function AccordionPanel({ className, children, typeset, ...props }: AccordionPan
         data-slot="accordion-content"
         data-typeset={typeset === true ? "" : typeset || undefined}
         className={cn(
-          // Ghost rows with a leading icon indent the content to the label (px-3 + 16px icon + gap-2.5).
+          // Rows with a leading icon indent the content to the label (px-3 + 16px icon + gap-2.5).
           // Prose content (typeset) keeps the surrounding text size and colour.
           !typeset && "text-ui-sm leading-5 text-muted-foreground",
           "px-3 pb-3 transition-[opacity,translate] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-ending-style/accordion-panel:-translate-y-1.5 group-data-ending-style/accordion-panel:opacity-0 group-data-starting-style/accordion-panel:-translate-y-1.5 group-data-starting-style/accordion-panel:opacity-0 motion-reduce:transition-none",
-          variant === "ghost" && "group-has-data-[slot=accordion-icon]/accordion-item:ps-9.5",
+          "group-has-data-[slot=accordion-icon]/accordion-item:ps-9.5",
           className
         )}
       >

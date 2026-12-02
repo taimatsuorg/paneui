@@ -21,9 +21,9 @@ type StepperProps = NumberFieldPrimitive.Root.Props & {
 }
 
 /**
- * Numeric stepper: − value +. Digits roll up or down as the value changes and
- * the buttons switch off at min / max. Typing, arrow keys and wheel scrub come
- * from the NumberField primitive.
+ * Numeric stepper: left-aligned value with − and + buttons grouped on the right. Digits roll
+ * up or down as the value changes and the buttons switch off at min / max. Typing, arrow keys
+ * and wheel scrub come from the NumberField primitive.
  */
 function Stepper({
   className,
@@ -77,23 +77,19 @@ function Stepper({
       <NumberFieldPrimitive.Group
         data-slot="stepper-group"
         className={cn(
-          "group/stepper inline-flex items-center gap-1 rounded-lg bg-muted p-1 shadow-well data-disabled:opacity-50",
-          sm ? "h-8" : "h-10"
+          "group/stepper inline-flex w-full items-center gap-1 frame-control frame-p-1 bg-muted shadow-well transition-[box-shadow,background-color] focus-within:ring-2 focus-within:ring-ring data-disabled:opacity-50",
+          sm ? "h-8 min-w-36" : "h-10 min-w-44"
         )}
       >
-        <NumberFieldPrimitive.Decrement data-slot="stepper-decrement" className={stepButton(sm)} aria-label={decrementLabel}>
-          <MinusIcon />
-        </NumberFieldPrimitive.Decrement>
-
-        <div className={cn("relative grid h-full place-items-center", sm ? "min-w-9" : "min-w-12")}>
+        <div className={cn("relative flex h-full min-w-0 flex-1 items-center", sm ? "ps-2 pe-0.5" : "ps-2.5 pe-1")}>
           <NumberFieldPrimitive.Input
             data-slot="stepper-input"
             aria-label={ariaLabel}
             onFocus={() => setEditing(true)}
             onBlur={() => setEditing(false)}
             className={cn(
-              "absolute inset-0 w-full bg-transparent text-center font-medium tabular-nums outline-none selection:bg-primary/25",
-              sm ? "text-ui" : "text-base",
+              "absolute inset-0 w-full bg-transparent text-start font-medium tabular-nums outline-none selection:bg-primary/25",
+              sm ? "ps-2 pe-0.5 text-ui" : "ps-2.5 pe-1 text-base",
               editing ? "text-foreground" : "text-transparent caret-transparent"
             )}
           />
@@ -101,7 +97,7 @@ function Stepper({
           <span
             aria-hidden
             className={cn(
-              "pointer-events-none flex items-center justify-center overflow-hidden px-1 font-medium tabular-nums text-foreground transition-opacity duration-150",
+              "pointer-events-none flex items-center justify-start overflow-hidden font-medium tabular-nums text-foreground transition-opacity duration-150",
               sm ? "h-6 text-ui" : "h-7 text-base",
               editing && "opacity-0"
             )}
@@ -135,9 +131,14 @@ function Stepper({
           </span>
         </div>
 
-        <NumberFieldPrimitive.Increment data-slot="stepper-increment" className={stepButton(sm)} aria-label={incrementLabel}>
-          <PlusIcon />
-        </NumberFieldPrimitive.Increment>
+        <div className="flex shrink-0 items-center gap-0.5">
+          <NumberFieldPrimitive.Decrement data-slot="stepper-decrement" className={stepButton(sm)} aria-label={decrementLabel}>
+            <MinusIcon />
+          </NumberFieldPrimitive.Decrement>
+          <NumberFieldPrimitive.Increment data-slot="stepper-increment" className={stepButton(sm)} aria-label={incrementLabel}>
+            <PlusIcon />
+          </NumberFieldPrimitive.Increment>
+        </div>
       </NumberFieldPrimitive.Group>
     </NumberFieldPrimitive.Root>
   )
@@ -145,10 +146,10 @@ function Stepper({
 
 function stepButton(sm: boolean) {
   return cn(
-    "inline-flex shrink-0 cursor-pointer items-center justify-center rounded-md bg-card text-foreground shadow-raised outline-none select-none",
-    "transition-[scale,box-shadow,background-color,opacity,color] duration-150 ease-out hover:bg-accent hover:shadow-raised-hover",
+    "inline-flex shrink-0 cursor-pointer items-center justify-center rounded-inner bg-transparent text-muted-foreground outline-none select-none",
+    "transition-[background-color,color,opacity] duration-150 ease-out hover:bg-accent hover:text-foreground active:bg-fill-strong",
     "focus-visible:ring-2 focus-visible:ring-ring",
-    "data-disabled:pointer-events-none data-disabled:bg-transparent data-disabled:bg-none data-disabled:text-muted-foreground/60 data-disabled:shadow-none",
+    "data-disabled:pointer-events-none data-disabled:opacity-40 data-disabled:hover:bg-transparent",
     sm ? "size-6 [&_svg]:size-3.5" : "size-8 [&_svg]:size-4"
   )
 }

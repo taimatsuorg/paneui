@@ -12,7 +12,7 @@ import { LazyDemo } from "@/components/docs/lazy-demo"
 import { SiteRoot, type SiteProps } from "@/components/site/site-root"
 import { Button } from "@paneui/ui/components/button"
 
-const wide = new Set(["file-diff", "heat-calendar", "saas", "vscode", "team-chat", "agent-workspace", "docs", "blog", "chat", "prompt-bar", "recommendation-card", "task-row", "chat-app", "table", "table-editable", "table-async", "animated-sidebar", "candlestick-chart"])
+const wide = new Set(["file-diff", "heat-calendar", "saas", "vscode", "team-chat", "agent-workspace", "docs", "blog", "chat", "prompt-bar", "recommendation-card", "task-row", "chat-app", "table", "table-editable", "table-async", "app-shell", "candlestick-chart"])
 
 const CATEGORY_ZH: Record<string, string> = {
   Foundations: "基础",
@@ -89,7 +89,6 @@ export default function ComponentsGalleryPage({ site, data }: { site: SiteProps;
                 <Button
                   key={g.category}
                   size="sm"
-                  shape="pill"
                   variant={on ? "secondary" : "ghost"}
                   className={on ? undefined : "text-muted-foreground"}
                   aria-current={on ? "location" : undefined}

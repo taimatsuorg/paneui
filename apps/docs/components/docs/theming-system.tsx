@@ -44,9 +44,9 @@ const LAYERS: {
   },
   {
     variable: "--radius",
-    value: "0.5rem",
+    value: "0.625rem / 1rem",
     utility: <Code>rounded-sm … rounded-3xl</Code>,
-    usedBy: { en: "All corners", zh: "所有圆角" },
+    usedBy: { en: "All corners (circular / squircle)", zh: "所有圆角（圆弧 / squircle）" },
   },
   {
     variable: "--shadow-default",

@@ -54,7 +54,7 @@ export default {
     },
     {
       title: "Related",
-      body: { en: "See also [Wheel Picker](/docs/wheel-picker) and [Color Picker](/docs/color-picker).", zh: "另见 [Wheel Picker](/docs/wheel-picker) 和 [Color Picker](/docs/color-picker)。" },
+      body: { en: "See also [Color Picker](/docs/color-picker).", zh: "另见 [Color Picker](/docs/color-picker)。" },
     },
   ],
   api: [

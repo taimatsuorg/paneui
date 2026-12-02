@@ -41,13 +41,13 @@ export default {
           "name": "delay",
           "type": "number",
           "description": { en: "ms before opening.", zh: "打开前的毫秒数。" },
-          "default": "500"
+          "default": "200"
         },
         {
           "name": "closeDelay",
           "type": "number",
           "description": { en: "ms before closing.", zh: "关闭前的毫秒数。" },
-          "default": "200"
+          "default": "150"
         },
         {
           "name": "variant",

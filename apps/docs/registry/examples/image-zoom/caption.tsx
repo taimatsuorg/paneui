@@ -3,11 +3,11 @@ import { ImageZoom } from "@paneui/ui/components/image-zoom"
 export default function ImageZoomCaption() {
   return (
     <ImageZoom
-      src="https://paneui.dev/covers/night.jpg"
-      alt="Paper hills under a night sky"
+      src="/covers/palette-warm.jpg"
+      alt="Warm grain gradient cover palette"
       width={1200}
       height={630}
-      caption="The night cover, shown on dark themes."
+      caption="Warm amber and sky palette gradient."
       className="w-80"
     />
   )

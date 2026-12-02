@@ -178,7 +178,7 @@ function Terminal({ variant = "default", className, ...props }: React.ComponentP
       data-variant={variant}
       className={cn(
         "group/terminal flex min-h-0 flex-col font-mono leading-normal text-foreground",
-        variant === "default" ? "bg-background text-ui-sm" : "overflow-hidden rounded-lg bg-code text-ui-xs shadow-well",
+        variant === "default" ? "text-ui-sm" : "overflow-hidden rounded-lg bg-code text-ui-xs shadow-well",
         className
       )}
       {...props}

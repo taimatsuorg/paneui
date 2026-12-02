@@ -45,7 +45,7 @@ export default {
     },
     {
       title: "Related",
-      body: { en: "[Action Swap Roll](/docs/action-swap-roll) has the same API with a rolling animation.", zh: "[Action Swap Roll](/docs/action-swap-roll) 提供相同 API，但使用滚动动画。" },
+      body: { en: "See [Button](/docs/button) and its Roll swap variant on the same page.", zh: "另请参阅同页的 [Button](/docs/button) 及滚动切换变体。" },
     },
   ],
   api: [

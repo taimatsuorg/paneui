@@ -135,7 +135,7 @@ export const SKILL_EXAMPLES: Record<string, SkillExample> = {
   "keep-nested-radii-concentric": {
     kind: "live",
     good: (
-      <div className="flex w-48 flex-col bg-popover shadow-surface frame-2xl frame-p-1">
+      <div className="flex w-48 flex-col bg-popover shadow-surface frame-lg frame-p-1">
         {["Rename", "Duplicate", "Archive"].map((r, i) => (
           <div key={r} data-active={i === 0 || undefined} className="flex h-7 items-center rounded-inner px-2 text-ui data-active:bg-secondary">
             {r}
@@ -144,7 +144,7 @@ export const SKILL_EXAMPLES: Record<string, SkillExample> = {
       </div>
     ),
     bad: (
-      <div data-slot="skill-avoid" className="flex w-48 flex-col rounded-2xl bg-popover p-1 shadow-surface">
+      <div data-slot="skill-avoid" className="flex w-48 flex-col rounded-lg bg-popover p-1 shadow-surface">
         {["Rename", "Duplicate", "Archive"].map((r, i) => (
           <div
             key={r}
@@ -158,7 +158,7 @@ export const SKILL_EXAMPLES: Record<string, SkillExample> = {
       </div>
     ),
   },
-  "stay-at-or-under-16px": {
+  "stay-at-or-under-22px": {
     kind: "live",
     good: (
       <div className="flex w-60 flex-col gap-3 rounded-3xl bg-popover p-4 shadow-xl">
@@ -167,7 +167,7 @@ export const SKILL_EXAMPLES: Record<string, SkillExample> = {
       </div>
     ),
     bad: (
-      <div className="flex w-60 flex-col gap-3 bg-popover p-4 shadow-xl" style={{ borderRadius: 32 }}>
+      <div className="flex w-60 flex-col gap-3 bg-popover p-4 shadow-xl" style={{ borderRadius: 44 }}>
         <span className="text-ui-lg font-semibold">Invite people</span>
         <input placeholder="name@company.com" aria-label="Email" className="h-8 bg-card px-3 text-ui shadow-well outline-none" style={{ borderRadius: 999 }} />
       </div>
@@ -475,7 +475,7 @@ function FloatingPanel({ surface }: { surface: string }) {
         <span>Uploading assets to the edge</span>
         <span>Warming caches in 12 regions</span>
       </div>
-      <div className={`absolute top-6 left-10 flex w-40 flex-col shadow-surface frame-2xl frame-p-1 ${surface}`}>
+      <div className={`absolute top-6 left-10 flex w-40 flex-col shadow-surface frame-lg frame-p-1 ${surface}`}>
         {["Copy link", "Download", "Delete"].map((r, i) => (
           <div key={r} data-active={i === 0 || undefined} className="flex h-6.5 items-center rounded-inner px-2 text-ui data-active:bg-secondary">
             {r}
@@ -529,8 +529,8 @@ function Prices({ tabular }: { tabular?: boolean }) {
 
 function PreviewCard({ name, text }: { name: string; text?: string }) {
   return (
-    <div className="flex w-56 flex-col gap-2 rounded-xl bg-card p-3 shadow-raised">
-      <div className="grid h-16 place-items-center rounded-lg bg-secondary">
+    <div className="flex w-56 flex-col gap-2 frame-xl frame-p-3 bg-card shadow-raised">
+      <div className="grid h-16 place-items-center rounded-inner bg-secondary">
         <Switch defaultChecked aria-label={name} />
       </div>
       <span className="text-ui font-medium">{name}</span>

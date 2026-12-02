@@ -30,7 +30,7 @@ export default function AccordionDemo() {
       {faqs.map((faq) => (
         <AccordionItem key={faq.value} value={faq.value}>
           <AccordionTrigger icon={faq.icon}>{faq.title}</AccordionTrigger>
-          <AccordionPanel className="pl-13">{faq.body}</AccordionPanel>
+          <AccordionPanel>{faq.body}</AccordionPanel>
         </AccordionItem>
       ))}
     </Accordion>

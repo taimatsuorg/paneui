@@ -69,6 +69,8 @@ function labelFor<T extends string>(items: { value: T; label: string }[], value:
 type AvatarGeneratorProps = Omit<React.ComponentProps<"div">, "onChange"> & {
   defaultSeed?: string
   defaultBackground?: AvatarBackdrop
+  /** `default`: two-layer card frame; `ghost`: transparent and borderless. */
+  variant?: "default" | "ghost"
   /** Called with the seed and overrides whenever they change; store this to redraw the same avatar. */
   onValueChange?: (state: AvatarGeneratorState) => void
 }
@@ -77,9 +79,11 @@ function AvatarGenerator({
   className,
   defaultSeed = "paneui",
   defaultBackground = "none",
+  variant = "default",
   onValueChange,
   ...props
 }: AvatarGeneratorProps) {
+  const ghost = variant === "ghost"
   const l10n: LocaleLabels = useLocale().labels ?? localeLabels.en
   const backdrops = getAvatarBackdrops(l10n)
   const silhouettes = getAvatarSilhouettes(l10n)
@@ -142,14 +146,27 @@ function AvatarGenerator({
   return (
     <div
       data-slot="avatar-generator"
-      className={cn("@container/avatar-generator frame-2xl frame-p-1 w-full max-w-2xl bg-muted shadow-raised dark:bg-background", className)}
+      data-variant={variant}
+      className={cn(
+        "@container/avatar-generator w-full max-w-2xl",
+        ghost ? "bg-transparent" : "frame-2xl frame-p-1 bg-muted shadow-raised dark:bg-background",
+        className
+      )}
       {...props}
     >
-      <div className="grid gap-5 rounded-inner bg-card p-4 shadow-raised @xl/avatar-generator:grid-cols-[minmax(0,13rem)_minmax(0,1fr)] @2xl/avatar-generator:grid-cols-[minmax(0,15rem)_minmax(0,1fr)]">
+      <div
+        className={cn(
+          "grid gap-5 @xl/avatar-generator:grid-cols-[minmax(0,13rem)_minmax(0,1fr)] @2xl/avatar-generator:grid-cols-[minmax(0,15rem)_minmax(0,1fr)]",
+          ghost ? "bg-transparent" : "rounded-inner bg-card p-4 shadow-raised"
+        )}
+      >
         <div className="flex flex-col gap-3">
           <div
             data-slot="avatar-generator-preview"
-            className="flex h-44 items-center justify-center rounded-xl bg-secondary @xl/avatar-generator:aspect-square @xl/avatar-generator:h-auto"
+            className={cn(
+              "flex h-44 items-center justify-center rounded-xl @xl/avatar-generator:aspect-square @xl/avatar-generator:h-auto",
+              ghost ? "bg-transparent" : "bg-secondary"
+            )}
           >
             <GeneratedAvatarImage {...avatarOptions} title={l10n.avatarFor(state.seed)} className="size-38" />
           </div>
@@ -168,7 +185,13 @@ function AvatarGenerator({
                   onClick={() => update({ seed, silhouette: undefined, tone: undefined, hue: undefined })}
                   className="cursor-pointer rounded-full outline-none transition-opacity duration-150 hover:opacity-80 focus-visible:ring-2 focus-visible:ring-ring"
                 >
-                  <GeneratedAvatar seed={seed} expression={state.expression} background={state.background} size="md" />
+                  <GeneratedAvatar
+                    seed={seed}
+                    expression={state.expression}
+                    background={state.background}
+                    size="md"
+                    variant={ghost || state.background === "none" ? "ghost" : "default"}
+                  />
                 </button>
               )
             })}
@@ -220,11 +243,12 @@ function AvatarGenerator({
             <div className="grid min-w-0 grid-cols-[4rem_minmax(0,1fr)] items-center gap-2 @2xs/avatar-generator-controls:flex @2xs/avatar-generator-controls:flex-col @2xs/avatar-generator-controls:items-stretch @2xs/avatar-generator-controls:gap-1.5">
               <span className="text-ui-sm text-muted-foreground">{l10n.silhouette}</span>
               <Select
+                size="sm"
                 items={silhouetteItems}
                 value={state.silhouette ?? FROM_SEED}
                 onValueChange={(value) => update({ silhouette: value === FROM_SEED ? undefined : (value as AvatarSilhouette) })}
               >
-                <SelectTrigger size="sm" aria-label={l10n.silhouette} className="min-w-0">
+                <SelectTrigger aria-label={l10n.silhouette} className="min-w-0">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -240,11 +264,12 @@ function AvatarGenerator({
             <div className="grid min-w-0 grid-cols-[4rem_minmax(0,1fr)] items-center gap-2 @2xs/avatar-generator-controls:flex @2xs/avatar-generator-controls:flex-col @2xs/avatar-generator-controls:items-stretch @2xs/avatar-generator-controls:gap-1.5">
               <span className="text-ui-sm text-muted-foreground">{l10n.expression}</span>
               <Select
+                size="sm"
                 items={expressions}
                 value={state.expression}
                 onValueChange={(value) => update({ expression: value as AvatarExpression })}
               >
-                <SelectTrigger size="sm" aria-label={l10n.expression} className="min-w-0">
+                <SelectTrigger aria-label={l10n.expression} className="min-w-0">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -260,11 +285,12 @@ function AvatarGenerator({
             <div className="grid min-w-0 grid-cols-[4rem_minmax(0,1fr)] items-center gap-2 @2xs/avatar-generator-controls:flex @2xs/avatar-generator-controls:flex-col @2xs/avatar-generator-controls:items-stretch @2xs/avatar-generator-controls:gap-1.5">
               <span className="text-ui-sm text-muted-foreground">{l10n.tone}</span>
               <Select
+                size="sm"
                 items={toneItems}
                 value={state.tone ?? FROM_SEED}
                 onValueChange={(value) => update({ tone: value === FROM_SEED ? undefined : (value as AvatarTone) })}
               >
-                <SelectTrigger size="sm" aria-label={l10n.tone} className="min-w-0">
+                <SelectTrigger aria-label={l10n.tone} className="min-w-0">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>

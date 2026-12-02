@@ -85,8 +85,8 @@ export function DeviceFrame({ src, width, title }: { src: string; width: number;
 }
 
 /**
- * Preview / Code tabs with a viewport switch: fit, or a device width in an iframe so media and
- * container queries react. The switch is the same tab list as Preview / Code, icon-only.
+ * Preview / Usage tabs with a viewport switch: fit, or a device width in an iframe so media and
+ * container queries react. The switch is the same tab list as Preview / Usage, icon-only.
  * `name` is a gallery demo key; `example` ("<name>/<id>") picks a docs example instead.
  */
 export function PreviewTabs({
@@ -118,7 +118,7 @@ export function PreviewTabs({
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
         <TabsList>
           <TabsTab value="preview">{label("Preview")}</TabsTab>
-          <TabsTab value="code">{label("Code")}</TabsTab>
+          <TabsTab value="usage">{label("Usage")}</TabsTab>
         </TabsList>
         {tab === "preview" && !templatePath && (
           <div data-slot="preview-toolbar" className="ms-auto flex flex-wrap items-center gap-2">
@@ -173,7 +173,7 @@ export function PreviewTabs({
           </div>
         )}
       </TabsPanel>
-      <TabsPanel value="code">{code}</TabsPanel>
+      <TabsPanel value="usage">{code}</TabsPanel>
     </Tabs>
   )
 }

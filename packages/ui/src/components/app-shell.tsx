@@ -1,56 +1,35 @@
 "use client"
 
 import * as React from "react"
-import { useLocale } from "@paneui/ui/components/locale-provider"
+import { Collapsible as CollapsiblePrimitive } from "@base-ui/react/collapsible"
+import { mergeProps } from "@base-ui/react/merge-props"
+import { useRender } from "@base-ui/react/use-render"
+import { motion, useReducedMotion } from "motion/react"
 
-import { ChevronsUpDownIcon, MenuIcon, SidebarIcon } from "@paneui/ui/icons"
+import {
+  ChevronDownIcon,
+  ChevronRightIcon,
+  ChevronsUpDownIcon,
+  MenuIcon,
+  SearchIcon,
+  SidebarIcon,
+  XIcon,
+} from "@paneui/ui/icons"
 import { cn } from "@paneui/ui/lib/utils"
-import { Sidebar, SidebarProvider, useSidebar, type SidebarProps } from "@paneui/ui/components/animated-sidebar"
 import { Drawer, DrawerContent, DrawerTitle } from "@paneui/ui/components/drawer"
+import { Kbd } from "@paneui/ui/components/kbd"
+import { useLocale } from "@paneui/ui/components/locale-provider"
 import { Menu, MenuContent, MenuTrigger } from "@paneui/ui/components/menu"
 import { Separator } from "@paneui/ui/components/separator"
+import { Tooltip, TooltipContent, TooltipKbd, TooltipTrigger } from "@paneui/ui/components/tooltip"
 
 /*
- * App chrome on one grid: a shell-coloured band holds the rail sidebar (and an optional
- * header row), and the content is an inset panel beside them.
- *
- * Sidebar first: the sidebar runs the full height, the panel carries its own header.
- *
- *   <AppShell>
- *     <AppShellSidebar>                       ← rail on desktop, drawer below lg
- *       <SidebarHeader><AppShellSwitcher …/></SidebarHeader>
- *       <SidebarContent>…</SidebarContent>
- *       <SidebarFooter><UserMenu …/></SidebarFooter>
- *     </AppShellSidebar>
- *     <AppShellMain>                          ← inset panel
- *       <AppShellInsetHeader>breadcrumb</AppShellInsetHeader>   ← trigger + divider first
- *       …
- *     </AppShellMain>
- *   </AppShell>
- *
- * Header first: a direct <AppShellHeader> child spans the top and the sidebar starts below it.
- *
- *   <AppShell>
- *     <AppShellHeader>                 ← leading slot holds <AppShellTrigger /> by default
- *       brand, nav, actions            ← start on the sidebar's label column
- *     </AppShellHeader>
- *     <AppShellSidebar>…</AppShellSidebar>
- *     <AppShellMain>…</AppShellMain>
- *   </AppShell>
- *
- * Shared geometry, all derived from the sidebar's own variables:
- *   --sidebar-width-icon        rail width; the header's leading column is exactly this wide,
- *                               so the trigger centres on the rail icons in both states.
- *   --app-shell-label-inset     where header content starts: half the rail plus half an icon
- *                               plus the icon-label gap, i.e. the sidebar's label column.
- *   --app-shell-header-height   the header row; sticky offsets read it.
- *   --app-shell-top             the header row when there is one, else 0.
- *   --app-shell-gap             the band above the panel when there is no header row (3px), else 0.
+ * Desktop-grade application shell combining three shell layouts (`floating`, `inset`, `split`),
+ * two framing variants (`window`, `page`), an animated collapsible sidebar with adaptive icon-rail
+ * cards, quick tabs, search, a narrow activity rail, and mobile drawer handoff below lg.
  */
 
-/** The band between the panels and the window edge (`*-0.75`). */
-const GUTTER = "0.1875rem"
-
+const WIDTH_SPRING = { type: "spring", stiffness: 400, damping: 38, mass: 0.7 } as const
 const MOBILE_QUERY = "(width < 64rem)"
 
 function subscribeMobile(onChange: () => void) {
@@ -59,7 +38,7 @@ function subscribeMobile(onChange: () => void) {
   return () => mql.removeEventListener("change", onChange)
 }
 
-/** True below the lg breakpoint, where the sidebar becomes a drawer. False on the server. */
+/** True below the lg breakpoint, where a page shell's sidebar becomes a drawer. False on the server. */
 function useIsMobileShell() {
   return React.useSyncExternalStore(
     subscribeMobile,
@@ -68,114 +47,217 @@ function useIsMobileShell() {
   )
 }
 
-type AppShellLayout = "inset" | "sidebar" | "floating"
+/* ───────────────────────── Shortcut registry ───────────────────────── */
+
+type HotkeyEntry = { key: string; run: () => void }
+const hotkeyStack: HotkeyEntry[] = []
+
+function onShellHotkey(e: KeyboardEvent) {
+  if (!(e.metaKey || e.ctrlKey) || e.altKey || e.defaultPrevented) return
+  const key = e.key.toLowerCase()
+  for (let i = hotkeyStack.length - 1; i >= 0; i--) {
+    if (hotkeyStack[i].key !== key) continue
+    e.preventDefault()
+    hotkeyStack[i].run()
+    return
+  }
+}
+
+function useShellHotkey(key: string | null | undefined, run: () => void) {
+  const runRef = React.useRef(run)
+  React.useLayoutEffect(() => {
+    runRef.current = run
+  })
+  const entryRef = React.useRef<HotkeyEntry | null>(null)
+
+  React.useEffect(() => {
+    if (!key) return
+    const entry: HotkeyEntry = { key: key.toLowerCase(), run: () => runRef.current() }
+    entryRef.current = entry
+    hotkeyStack.push(entry)
+    if (hotkeyStack.length === 1) window.addEventListener("keydown", onShellHotkey)
+    return () => {
+      const at = hotkeyStack.indexOf(entry)
+      if (at >= 0) hotkeyStack.splice(at, 1)
+      if (hotkeyStack.length === 0) window.removeEventListener("keydown", onShellHotkey)
+      if (entryRef.current === entry) entryRef.current = null
+    }
+  }, [key])
+
+  return React.useCallback(() => {
+    const entry = entryRef.current
+    const at = entry ? hotkeyStack.indexOf(entry) : -1
+    if (entry && at >= 0 && at !== hotkeyStack.length - 1) {
+      hotkeyStack.splice(at, 1)
+      hotkeyStack.push(entry)
+    }
+  }, [])
+}
+
+/* ───────────────────────── Contexts ───────────────────────── */
+
+type AppShellLayout = "floating" | "inset" | "split"
+type AppShellVariant = "window" | "page"
+type AppShellCollapsible = "icon" | "offcanvas" | "none"
+type StatusTone = "success" | "warning" | "destructive" | "info" | "primary"
+
+const STATUS_DOT_CLASSES: Record<StatusTone, string> = {
+  success: "bg-success",
+  warning: "bg-warning",
+  destructive: "bg-destructive",
+  info: "bg-info",
+  primary: "bg-primary",
+}
 
 type AppShellContextValue = {
-  variant: "page" | "window"
+  open: boolean
+  setOpen: (open: boolean) => void
+  toggle: () => void
+  state: "expanded" | "collapsed"
   layout: AppShellLayout
+  variant: AppShellVariant
   isMobile: boolean
   mobileOpen: boolean
   setMobileOpen: (open: boolean) => void
+  reduce: boolean
 }
 
 const AppShellContext = React.createContext<AppShellContextValue | null>(null)
 
-function useAppShellContext() {
+/** Access the surrounding AppShell state, layout, variant, and mobile drawer controls. */
+function useAppShell() {
   const ctx = React.useContext(AppShellContext)
   if (!ctx) throw new Error("AppShell parts must be used inside <AppShell>")
   return ctx
 }
 
-/** Shell state plus the sidebar's own (`open`, `toggle`, …). */
-function useAppShell() {
-  const shell = useAppShellContext()
-  const sidebar = useSidebar()
-  return { ...sidebar, variant: shell.variant, layout: shell.layout, isMobile: shell.isMobile, mobileOpen: shell.mobileOpen, setMobileOpen: shell.setMobileOpen }
+type SidebarPanelContextValue = {
+  collapsed: boolean
+  collapsible: AppShellCollapsible
+  side: "left" | "right"
+  surface: "card" | "shell"
 }
+
+const SidebarPanelContext = React.createContext<SidebarPanelContextValue>({
+  collapsed: false,
+  collapsible: "icon",
+  side: "left",
+  surface: "shell",
+})
+
+function useSidebarPanel() {
+  return React.useContext(SidebarPanelContext)
+}
+
+/* ───────────────────────── Shell Root ───────────────────────── */
 
 type AppShellProps = React.ComponentProps<"div"> & {
   /**
-   * `page`: fills the viewport; header and rail stick while the page scrolls.
-   * `window`: a bounded, rounded frame whose panel scrolls on its own (give it a height).
-   */
-  variant?: "page" | "window"
-  /**
-   * `inset`: the page sits in a rounded panel on the band.
-   * `sidebar`: flush; a hairline under the header and beside the rail.
-   * `floating`: the rail is a rounded panel of its own beside the page.
-   * Leave out `AppShellSidebar` for a header-only shell.
+   * `floating`: sidebar sits inside a raised floating rounded card over the shell surface.
+   * `inset`: sidebar sits on the shell surface; main content sits inside an elevated inset panel.
+   * `split`: flush two-column split separated by a hairline rule.
    */
   layout?: AppShellLayout
+  /**
+   * `page`: fills the viewport cleanly; header and sidebar stick while the page scrolls.
+   * `window`: bounded, rounded desktop application frame with internal scroll areas.
+   */
+  variant?: AppShellVariant
   open?: boolean
   defaultOpen?: boolean
   onOpenChange?: (open: boolean) => void
-  /** ⌘/Ctrl key that toggles the rail. `null` turns it off. */
+  /** ⌘/Ctrl key that toggles the sidebar. Pass `null` to disable the shortcut. */
   shortcut?: string | null
 }
 
+/**
+ * Top-level layout frame for desktop-class workspaces, SaaS consoles, mail apps, and AI interfaces.
+ */
 function AppShell({
+  layout = "floating",
   variant = "page",
-  layout = "inset",
-  open,
+  open: openProp,
   defaultOpen = true,
   onOpenChange,
   shortcut = "b",
   className,
   style,
+  onFocusCapture,
+  onPointerDownCapture,
   ...props
 }: AppShellProps) {
-  const isMobile = useIsMobileShell()
+  const [internalOpen, setInternalOpen] = React.useState(defaultOpen)
   const [mobileOpen, setMobileOpen] = React.useState(false)
+  const isMobile = useIsMobileShell()
+  const reduce = useReducedMotion() ?? false
 
-  // A drawer left open while the window grows past the breakpoint would reappear later.
+  const open = openProp ?? internalOpen
+  const setOpen = React.useCallback(
+    (next: boolean) => {
+      if (openProp === undefined) setInternalOpen(next)
+      onOpenChange?.(next)
+    },
+    [onOpenChange, openProp]
+  )
+  const toggle = React.useCallback(() => setOpen(!open), [open, setOpen])
+  const claimShortcut = useShellHotkey(shortcut, toggle)
+
   React.useEffect(() => {
     if (!isMobile) setMobileOpen(false)
   }, [isMobile])
 
-  const ctx = React.useMemo(
-    () => ({ variant, layout, isMobile, mobileOpen, setMobileOpen }),
-    [variant, layout, isMobile, mobileOpen]
+  const state: "expanded" | "collapsed" = open ? "expanded" : "collapsed"
+
+  const ctx = React.useMemo<AppShellContextValue>(
+    () => ({ open, setOpen, toggle, state, layout, variant, isMobile, mobileOpen, setMobileOpen, reduce }),
+    [open, setOpen, toggle, state, layout, variant, isMobile, mobileOpen, reduce]
   )
 
   return (
     <AppShellContext.Provider value={ctx}>
-      <SidebarProvider
-        open={open}
-        defaultOpen={defaultOpen}
-        onOpenChange={onOpenChange}
-        shortcut={shortcut}
+      <div
         data-slot="app-shell"
-        data-variant={variant}
+        data-state={state}
         data-layout={layout}
+        data-variant={variant}
+        onFocusCapture={(e) => {
+          claimShortcut()
+          onFocusCapture?.(e)
+        }}
+        onPointerDownCapture={(e) => {
+          claimShortcut()
+          onPointerDownCapture?.(e)
+        }}
         style={
           {
-            "--app-shell-header-height": "3rem",
-            // floating: the rail panel sits one gutter in, so the header's columns move with it
-            "--app-shell-shift": layout === "floating" ? GUTTER : "0px",
-            "--app-shell-label-inset": "calc(var(--sidebar-width-icon) / 2 + 1.0625rem + var(--app-shell-shift))",
-            // the rail widths as set here, for the floating rail to add its gutter to
-            "--app-shell-rail": "var(--sidebar-width-icon)",
-            "--app-shell-rail-full": "var(--sidebar-width)",
+            "--app-shell-header-height": variant === "window" ? "2.75rem" : "3rem",
+            "--app-shell-sidebar-width": "15.5rem",
+            "--app-shell-sidebar-icon-width": "3.375rem",
+            "--app-shell-rail-width": "3rem",
             ...style,
           } as React.CSSProperties
         }
         className={cn(
-          "grid grid-cols-[auto_minmax(0,1fr)] bg-shell text-foreground",
-          // No header row: the sidebar runs the full height and the panel sits one gutter below the top.
-          layout === "sidebar" ? "[--app-shell-gap:0px]" : "[--app-shell-gap:0.1875rem]",
-          "[--app-shell-top:0px]",
-          // With a header row (a direct child): the sidebar and the panel start below it, and the header
-          // closes the gap. These selectors outrank the defaults above and the parts' own placement.
-          "[&:has(>[data-slot=app-shell-header])]:[--app-shell-top:var(--app-shell-header-height)] [&:has(>[data-slot=app-shell-header])]:[--app-shell-gap:0px]",
+          "group/app-shell grid grid-cols-[auto_minmax(0,1fr)] bg-shell text-foreground",
+          "[--app-shell-top:0px] [--app-shell-band-top:0.5rem]",
+          layout === "inset" && variant === "page" && "[--app-shell-gap:0.1875rem]",
+          layout !== "inset" && "[--app-shell-gap:0px]",
+          // When a direct header spans row 1, sidebar & main shift to row 2 and drop top outer gap.
+          "[&:has(>[data-slot=app-shell-header])]:[--app-shell-top:var(--app-shell-header-height)]",
+          "[&:has(>[data-slot=app-shell-header])]:[--app-shell-band-top:0px]",
+          "[&:has(>[data-slot=app-shell-header])]:[--app-shell-gap:0px]",
           "[&:has(>[data-slot=app-shell-header])>[data-slot=sidebar]]:row-span-1 [&:has(>[data-slot=app-shell-header])>[data-slot=sidebar]]:row-start-2",
           "[&:has(>[data-slot=app-shell-header])>[data-slot=app-shell-main]]:row-span-1 [&:has(>[data-slot=app-shell-header])>[data-slot=app-shell-main]]:row-start-2",
-          // Header-only shell: with no rail the panel takes the band's left gutter too.
-          "[&:not(:has(>[data-slot=sidebar]))>[data-slot=app-shell-main]]:ms-0.75",
+          // Without a sidebar, give the inset/floating panel symmetric leading gutter.
+          layout !== "split" && "[&:not(:has(>[data-slot=sidebar]))>[data-slot=app-shell-main]]:ms-2",
           variant === "page"
             ? "min-h-svh grid-rows-[auto_1fr]"
-            : // window corners: the panel sits 3px in from the bottom-right edge, so it follows the frame
-              // sidebar rows sit 8px in from the window's left corners
-              "frame-3xl frame-inset-0.75 grid-rows-[auto_minmax(0,1fr)] overflow-hidden shadow-raised [--sidebar-item-radius:calc(var(--radius-3xl)-var(--spacing)*2)]",
+            : cn(
+                "grid-rows-[auto_minmax(0,1fr)] overflow-hidden shadow-raised",
+                layout === "split"
+                  ? "frame-xl frame-inset-2 bg-background"
+                  : "frame-2xl frame-inset-2 bg-shell"
+              ),
           className
         )}
         {...props}
@@ -184,78 +266,131 @@ function AppShell({
   )
 }
 
+/* ───────────────────────── Header & Window Controls ───────────────────────── */
+
+type AppShellWindowControlsProps = React.ComponentProps<"span"> & {
+  /** `neutral` uses subtle foreground dots; `color` uses semantic red/amber/green tones. */
+  tone?: "neutral" | "color"
+}
+
+/** Decorative three-dot window controls for desktop preview frames. */
+function AppShellWindowControls({ tone = "neutral", className, ...props }: AppShellWindowControlsProps) {
+  return (
+    <span
+      data-slot="app-shell-window-controls"
+      aria-hidden="true"
+      className={cn("inline-flex shrink-0 items-center gap-1.5", className)}
+      {...props}
+    >
+      <span className={cn("size-2.5 rounded-full", tone === "color" ? "bg-destructive/85" : "bg-foreground/15")} />
+      <span className={cn("size-2.5 rounded-full", tone === "color" ? "bg-warning/85" : "bg-foreground/15")} />
+      <span className={cn("size-2.5 rounded-full", tone === "color" ? "bg-success/85" : "bg-foreground/15")} />
+    </span>
+  )
+}
+
 type AppShellHeaderProps = React.ComponentProps<"header"> & {
-  /** Content of the rail-wide leading column. Defaults to `<AppShellTrigger />`; `null` leaves it empty. */
+  /** Content in the leading cluster (defaults to `<AppShellTrigger />`; pass `null` to omit). */
   leading?: React.ReactNode
 }
 
+/**
+ * Full-width top bar spanning above both sidebar and main panels.
+ */
 function AppShellHeader({ leading = <AppShellTrigger />, className, children, ...props }: AppShellHeaderProps) {
-  const { variant, layout } = useAppShellContext()
+  const { variant, layout } = useAppShell()
   return (
     <header
       data-slot="app-shell-header"
       className={cn(
-        "col-span-full flex h-(--app-shell-header-height) min-w-0 items-center bg-shell pe-3",
+        "col-span-full row-start-1 flex h-(--app-shell-header-height) min-w-0 items-center gap-2 bg-shell pe-3",
         variant === "page" && "sticky top-0 z-40",
-        layout === "sidebar" && "border-b border-border",
+        layout === "split" && "border-b border-border",
         className
       )}
       {...props}
     >
-      {/* The slot ends on the label column; the trigger is centred in a rail-wide box inside it. */}
-      <div data-slot="app-shell-header-leading" className="relative h-full w-(--app-shell-label-inset) shrink-0">
-        <div className="absolute inset-y-0 start-(--app-shell-shift) grid w-(--sidebar-width-icon) place-items-center">{leading}</div>
-      </div>
-      <div data-slot="app-shell-header-content" className="flex h-full min-w-0 flex-1 items-center gap-1.5">
+      {leading !== null && leading !== false && (
+        <div
+          data-slot="app-shell-header-leading"
+          className={cn(
+            "flex h-full shrink-0 items-center gap-2",
+            variant === "page" ? "min-w-(--app-shell-sidebar-icon-width) justify-center px-2" : "ps-3.5"
+          )}
+        >
+          {leading}
+        </div>
+      )}
+      <div
+        data-slot="app-shell-header-content"
+        className={cn("flex h-full min-w-0 flex-1 items-center gap-2", (leading === null || leading === false) && "ps-3")}
+      >
         {children}
       </div>
     </header>
   )
 }
 
-/** Toggles the rail on desktop and opens the drawer below lg. */
+/** Toggles the sidebar on desktop, or opens the mobile navigation drawer on narrow viewports. */
 function AppShellTrigger({ className, onClick, ...props }: React.ComponentProps<"button">) {
   const l10n = useLocale().labels
+  const { open, toggle, variant, isMobile, mobileOpen, setMobileOpen } = useAppShell()
+  const usesDrawer = variant === "page" && isMobile
+  const label = usesDrawer ? l10n.openNavigation : open ? l10n.collapseSidebar : l10n.expandSidebar
 
-  const { open, toggle, isMobile, mobileOpen, setMobileOpen } = useAppShell()
-  const label = isMobile ? l10n.openNavigation : open ? l10n.collapseSidebar : l10n.expandSidebar
   return (
     <button
       type="button"
       data-slot="app-shell-trigger"
       data-state={open ? "expanded" : "collapsed"}
-      aria-expanded={isMobile ? mobileOpen : open}
+      aria-expanded={usesDrawer ? mobileOpen : open}
       onClick={(e) => {
         onClick?.(e)
         if (e.defaultPrevented) return
-        // read the query at click time, so the first tap is right even before the store syncs
-        if (window.matchMedia(MOBILE_QUERY).matches) setMobileOpen(true)
+        if (variant === "page" && window.matchMedia(MOBILE_QUERY).matches) setMobileOpen(true)
         else toggle()
       }}
       className={cn(
-        "inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-lg text-muted-foreground outline-none",
-        "hover:bg-secondary hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring [&_svg]:size-4",
+        "inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-control-sm text-muted-foreground transition-colors duration-150 outline-none",
+        "hover:bg-fill-hover hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring [&_svg]:size-4",
         className
       )}
       {...props}
       aria-label={props["aria-label"] ?? label}
     >
-      <SidebarIcon className="max-lg:hidden" />
-      <MenuIcon className="lg:hidden" />
+      <SidebarIcon className={cn(variant === "page" && "max-lg:hidden")} />
+      {variant === "page" && <MenuIcon className="lg:hidden" />}
     </button>
   )
 }
 
-type AppShellSidebarProps = Omit<SidebarProps, "variant"> & {
-  /** Title of the drawer the sidebar becomes below lg. Lead it with an 18px mark to land on the icon column. */
+/* ───────────────────────── Sidebar Container ───────────────────────── */
+
+type AppShellSidebarProps = Omit<React.ComponentProps<typeof motion.aside>, "children"> & {
+  side?: "left" | "right"
+  /** `icon` collapses down to a compact icon rail; `offcanvas` collapses to zero; `none` stays expanded. */
+  collapsible?: AppShellCollapsible
+  /** Heading for the `<Drawer>` shown below `lg` on `variant="page"` shells. */
   mobileTitle?: React.ReactNode
+  /** Whether viewports below `lg` hand off to a slide-over drawer. Defaults to `variant === "page"`. */
+  mobileDrawer?: boolean
+  /** Optional narrow fixed `<AppShellRail>` column beside the collapsible sidebar body. */
+  rail?: React.ReactNode
+  panelClassName?: string
+  children?: React.ReactNode
 }
 
+/**
+ * Collapsible workspace sidebar. Adapts automatically to `floating`, `inset`, or `split` shell layouts.
+ */
 function AppShellSidebar({
+  side = "left",
+  collapsible = "icon",
   mobileTitle,
-  className,
-  panelClassName,
+  mobileDrawer,
   rail,
+  panelClassName,
+  className,
   children,
   "aria-label": ariaLabel,
   ...props
@@ -263,75 +398,130 @@ function AppShellSidebar({
   const l10n = useLocale().labels
   if (ariaLabel === undefined) ariaLabel = l10n.sidebar
 
-  const { variant, layout, isMobile, mobileOpen, setMobileOpen } = useAppShellContext()
+  const { open, layout, variant, isMobile, mobileOpen, setMobileOpen, reduce } = useAppShell()
+  const hasRail = rail != null
+  const collapsed = collapsible !== "none" && !open
+  const drawerEnabled = mobileDrawer ?? variant === "page"
+  const floating = layout === "floating"
+
+  const desktopWidth = hasRail
+    ? collapsed
+      ? "var(--app-shell-rail-width)"
+      : "calc(var(--app-shell-rail-width) + var(--app-shell-sidebar-width))"
+    : collapsed
+      ? collapsible === "offcanvas"
+        ? "0px"
+        : floating
+          ? "calc(var(--app-shell-sidebar-icon-width) + 0.5rem)"
+          : "var(--app-shell-sidebar-icon-width)"
+      : floating
+        ? "calc(var(--app-shell-sidebar-width) + 0.5rem)"
+        : "var(--app-shell-sidebar-width)"
+
+  const panelSurface: "card" | "shell" = floating ? "card" : "shell"
+
   return (
     <>
-      <Sidebar
-        variant="sidebar"
+      <motion.aside
+        data-slot="sidebar"
+        data-state={collapsed ? "collapsed" : "expanded"}
+        data-collapsible={collapsed ? collapsible : undefined}
+        data-layout={layout}
+        data-side={side}
+        data-rail={hasRail || undefined}
         aria-label={ariaLabel}
-        panelClassName={cn(
-          // inset: on the band with no seam, the page panel's hairline draws the edge. Logical
-          // `border-e-0` so it replaces the flush panel's `border-e` (a physical `border-x-0` doesn't).
-          layout === "inset" && "border-e-0",
-          // floating: a panel shaped like the page panel; rows sit 8px in, so they follow its corner
-          layout === "floating" &&
-            cn(
-              "border-e-0 bg-background inset-ring-[0.5px] inset-ring-shell-border",
-              variant === "page"
-                ? "rounded-shell [--frame-inner-1:max(calc(var(--radius-shell)-var(--spacing)*2),2px)]"
-                : // the window's inner radius, written out: the panel re-publishes --frame-inner-1 for its rows
-                  "rounded-[calc(var(--radius-3xl)-var(--spacing)*0.75)] [--frame-inner-1:max(calc(var(--radius-3xl)-var(--spacing)*2.75),2px)]"
-            ),
-          panelClassName
-        )}
+        initial={false}
+        animate={{ width: desktopWidth }}
+        transition={reduce ? { duration: 0 } : WIDTH_SPRING}
         className={cn(
-          // full height unless the shell has a header row (AppShell moves it below the header)
-          "col-start-1 row-span-2 row-start-1 max-lg:hidden",
-          // floating: the rail grows by the gutter it sits in, so its panel keeps the full rail width
-          // and the icons stay on the header trigger's column
-          layout === "floating" &&
-            // eslint-disable-next-line shadcn/no-arbitrary-values -- rail widths plus the 3px gutter
-            "ps-0.75 pt-(--app-shell-gap) pb-0.75 [--sidebar-width-icon:calc(var(--app-shell-rail)+0.1875rem)] [--sidebar-width:calc(var(--app-shell-rail-full)+0.1875rem)]",
+          "group/sidebar peer relative row-span-2 row-start-1 shrink-0 self-stretch",
+          side === "right" ? "col-start-3 order-last" : "col-start-1",
+          drawerEnabled && "max-lg:hidden",
+          floating &&
+            (collapsed && collapsible === "offcanvas"
+              ? "overflow-hidden p-0"
+              : "pt-(--app-shell-band-top) pb-2 ps-2"),
+          layout !== "floating" && collapsed && collapsible === "offcanvas" && "overflow-hidden",
           variant === "page" &&
-            // eslint-disable-next-line shadcn/no-arbitrary-values -- the viewport below the header row
+            // eslint-disable-next-line shadcn/no-arbitrary-values -- sticks inside page shells below optional header
             "sticky top-(--app-shell-top) h-[calc(100svh-var(--app-shell-top))] self-start",
           className
         )}
-        rail={rail}
         {...props}
       >
-        {children}
-      </Sidebar>
-      {isMobile && (
-        <Drawer side="left" open={mobileOpen} onOpenChange={setMobileOpen}>
-          {/* eslint-disable-next-line shadcn/no-arbitrary-values -- 20rem drawer that never exceeds the viewport minus a 1rem gutter */}
+        <div
+          data-slot="app-shell-sidebar-panel"
+          inert={collapsed && collapsible === "offcanvas" ? true : undefined}
+          className={cn(
+            "flex h-full w-full overflow-hidden text-foreground",
+            hasRail ? (side === "right" ? "flex-row-reverse" : "flex-row") : "flex-col",
+            floating
+              ? cn(
+                  "frame-p-2 gap-1.5 bg-card shadow-raised",
+                  variant === "window" ? "frame-inner" : "frame-xl"
+                )
+              : cn(
+                  "bg-shell p-2 gap-1.5",
+                  layout === "split" && (side === "left" ? "border-e border-border" : "border-s border-border")
+                ),
+            panelClassName
+          )}
+        >
+          {hasRail ? (
+            <>
+              <div data-slot="app-shell-rail-column" className="flex h-full w-(--app-shell-rail-width) shrink-0 flex-col">
+                {rail}
+              </div>
+              <div
+                data-slot="app-shell-sidebar-secondary"
+                inert={collapsed || undefined}
+                className={cn(
+                  "flex min-w-0 flex-1 flex-col transition-opacity duration-200",
+                  side === "left" ? "border-s border-border/70 ps-1.5" : "border-e border-border/70 pe-1.5",
+                  collapsed && "opacity-0"
+                )}
+              >
+                <SidebarPanelContext.Provider value={{ collapsed: false, collapsible, side, surface: panelSurface }}>
+                  {children}
+                </SidebarPanelContext.Provider>
+              </div>
+            </>
+          ) : (
+            <SidebarPanelContext.Provider value={{ collapsed, collapsible, side, surface: panelSurface }}>
+              {children}
+            </SidebarPanelContext.Provider>
+          )}
+        </div>
+      </motion.aside>
+
+      {drawerEnabled && isMobile && (
+        <Drawer side={side} open={mobileOpen} onOpenChange={setMobileOpen}>
+          {/* eslint-disable-next-line shadcn/no-arbitrary-values -- drawer bounded inside narrow viewports */}
           <DrawerContent className="w-[min(20rem,calc(100vw-1rem))]">
-            {/* The drawer is portalled out of the shell, so it opens its own provider for the sidebar variables. */}
-            <SidebarProvider
-              shortcut={null}
-              className="min-h-0 flex-1 flex-col"
-              style={{ "--sidebar-width": rail ? "calc(100% - var(--sidebar-rail-width))" : "100%" } as React.CSSProperties}
-              // a link inside the drawer navigates, so the drawer has done its job
+            <div
+              className="flex min-h-0 flex-1 flex-col"
               onClickCapture={(e) => {
                 if ((e.target as HTMLElement).closest("a[href]")) setMobileOpen(false)
               }}
             >
-              {/* Same height as the close button's band; an 18px mark leading the title centres on the icon column. */}
-              {/* eslint-disable-next-line shadcn/no-arbitrary-values -- half the rail minus half the 18px mark */}
-              <div className="flex h-16 shrink-0 items-center ps-[calc(var(--sidebar-width-icon)/2_-_0.5625rem)] pe-14">
-                <DrawerTitle className="flex min-w-0 items-center gap-2 text-ui-lg font-semibold icon-bold">{mobileTitle ?? l10n.navigation}</DrawerTitle>
+              <div className="flex h-14 shrink-0 items-center px-4 pe-12">
+                <DrawerTitle className="flex min-w-0 items-center gap-2 text-ui-lg font-semibold icon-bold">
+                  {mobileTitle ?? l10n.navigation}
+                </DrawerTitle>
               </div>
-              <Sidebar
-                variant="sidebar"
-                collapsible="none"
-                aria-label={ariaLabel}
-                className="min-h-0 flex-1"
-                panelClassName="border-x-0 bg-transparent"
-                rail={rail}
-              >
-                {children}
-              </Sidebar>
-            </SidebarProvider>
+              <div className="flex min-h-0 flex-1 overflow-hidden">
+                {hasRail && (
+                  <div className="flex h-full w-12 shrink-0 flex-col border-e border-border/70">
+                    {rail}
+                  </div>
+                )}
+                <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-1.5 px-2.5 pb-3">
+                  <SidebarPanelContext.Provider value={{ collapsed: false, collapsible: "none", side, surface: "shell" }}>
+                    {children}
+                  </SidebarPanelContext.Provider>
+                </div>
+              </div>
+            </div>
           </DrawerContent>
         </Drawer>
       )}
@@ -339,39 +529,55 @@ function AppShellSidebar({
   )
 }
 
+/* ───────────────────────── Main Surface & Headers ───────────────────────── */
+
 /**
- * The inset panel. In `page` shells it scrolls with the page and a sticky cap redraws its
- * rounded top under the header; keep at least 1rem of top padding in your content.
+ * Primary workspace surface beside the sidebar.
  */
 function AppShellMain({ className, children, ...props }: React.ComponentProps<"main">) {
-  const { variant, layout } = useAppShellContext()
-  const panel = layout !== "sidebar"
+  const { variant, layout } = useAppShell()
+
+  if (variant === "window") {
+    return (
+      <main
+        data-slot="app-shell-main"
+        className={cn(
+          "relative col-start-2 row-span-2 row-start-1 flex min-h-0 min-w-0 flex-col overflow-y-auto overscroll-contain",
+          layout === "floating" && "pt-(--app-shell-band-top) pe-2 pb-2 ps-2",
+          layout === "inset" &&
+            // eslint-disable-next-line shadcn/no-arbitrary-values -- 0.5px crisp edge matching outer shell border
+            "frame-inner mt-(--app-shell-band-top) me-2 mb-2 bg-background inset-ring-[0.5px] inset-ring-shell-border",
+          layout === "split" && "bg-background",
+          className
+        )}
+        {...props}
+      >
+        {children}
+      </main>
+    )
+  }
+
+  const insetPage = layout === "inset"
   return (
     <main
       data-slot="app-shell-main"
       className={cn(
-        // The hairline is an inset ring, not a border: a 0.5px border is snapped to a whole pixel
-        // in some browsers, which would shift the cap below off the panel's edge.
-        // eslint-disable-next-line shadcn/no-arbitrary-values -- 0.5px hairline: one device pixel on high-density screens
-        "relative col-start-2 row-span-2 row-start-1 min-w-0 bg-background",
-        panel && "mt-(--app-shell-gap) me-0.75 mb-0.75 inset-ring-[0.5px] inset-ring-shell-border max-lg:ms-0.75",
-        layout === "floating" && "lg:ms-0.75",
-        variant === "window" && "overflow-y-auto overscroll-contain",
-        // a sidebar-first panel's own header redraws the rounded top, so the cap steps aside
+        "relative col-start-2 row-span-2 row-start-1 flex min-w-0 flex-col bg-background",
+        insetPage &&
+          // eslint-disable-next-line shadcn/no-arbitrary-values -- 0.5px crisp inset hairline matching shell chrome
+          "mt-(--app-shell-gap) me-1.5 mb-1.5 rounded-shell inset-ring-[0.5px] inset-ring-shell-border max-lg:ms-1.5",
+        layout === "floating" && "min-w-0 bg-shell p-2",
         "[&:has(>[data-slot=app-shell-inset-header])>[data-slot=app-shell-cap]]:hidden",
-        panel && (variant === "page" ? "rounded-shell" : "rounded-inner"),
         className
       )}
       {...props}
     >
-      {variant === "page" && panel && (
-        // eslint-disable-next-line shadcn/no-arbitrary-values -- the panel's top edge: below the header row, or below the band's gap
+      {insetPage && (
+        // eslint-disable-next-line shadcn/no-arbitrary-values -- redraws the rounded top edge under sticky page headers
         <div aria-hidden data-slot="app-shell-cap" className="pointer-events-none sticky top-[calc(var(--app-shell-top)+var(--app-shell-gap))] z-30 h-0">
-          {/* The band colour fills the square corners (and, with no header row, the gap above the panel);
-              the taller rounded face is clipped to the cap so its ring has no bottom edge. */}
-          {/* eslint-disable-next-line shadcn/no-arbitrary-values -- the corner band plus the gap above it */}
+          {/* eslint-disable-next-line shadcn/no-arbitrary-values -- band corner fill above rounded panel */}
           <div className="absolute inset-x-0 -top-(--app-shell-gap) h-[calc(1rem+var(--app-shell-gap))] overflow-hidden bg-shell">
-            {/* eslint-disable-next-line shadcn/no-arbitrary-values -- the same 0.5px hairline as the panel */}
+            {/* eslint-disable-next-line shadcn/no-arbitrary-values -- matches inset panel ring */}
             <div className="mt-(--app-shell-gap) h-8 rounded-t-shell bg-background inset-ring-[0.5px] inset-ring-shell-border" />
           </div>
         </div>
@@ -381,111 +587,939 @@ function AppShellMain({ className, children, ...props }: React.ComponentProps<"m
   )
 }
 
-type AppShellInsetHeaderProps = React.ComponentProps<"header"> & {
-  /** Lead with `<AppShellTrigger />` and a divider. Default true; turn off in a header-first shell. */
+type AppShellMainHeaderProps = React.ComponentProps<"header"> & {
+  /** Include a leading `<AppShellTrigger />` and divider. Default false for explicit chrome; pass true for sidebar-first panels. */
   trigger?: boolean
 }
 
 /**
- * The panel's own header for a sidebar-first shell: the trigger, a short divider, then your
- * breadcrumb or title. Sticks to the top of the panel and redraws the panel's rounded top and
- * hairline over the content scrolling under it.
+ * Header anchored to the top of `AppShellMain` (for mail toolbars, view titles, or sidebar-first triggers).
  */
-function AppShellInsetHeader({ trigger = true, className, children, ...props }: AppShellInsetHeaderProps) {
-  const { variant, layout } = useAppShellContext()
-  const panel = layout !== "sidebar"
-  const row = (
-    <div className={cn("flex h-12 min-w-0 items-center gap-2 px-3", className)}>
+function AppShellMainHeader({ trigger = false, className, children, ...props }: AppShellMainHeaderProps) {
+  const { variant, layout } = useAppShell()
+  const insetPage = variant === "page" && layout === "inset"
+
+  const inner = (
+    <div className={cn("flex min-w-0 items-center gap-2", variant === "window" ? "h-11 px-3" : "h-12 px-3", className)}>
       {trigger && (
         <>
           <AppShellTrigger />
-          {/* the separator's own vertical rule is self-stretch; these override it by the same variant */}
           <Separator orientation="vertical" className="me-1 data-[orientation=vertical]:h-4 data-[orientation=vertical]:self-center" />
         </>
       )}
       {children}
     </div>
   )
+
+  if (insetPage) {
+    return (
+      <header
+        data-slot="app-shell-inset-header"
+        // eslint-disable-next-line shadcn/no-arbitrary-values -- pins header to inset panel top
+        className="sticky top-[calc(var(--app-shell-top)+var(--app-shell-gap))] z-30 shrink-0 bg-shell"
+        {...props}
+      >
+        <div aria-hidden className="absolute inset-x-0 bottom-full h-(--app-shell-gap) bg-shell" />
+        <div className="h-12 overflow-hidden">
+          {/* eslint-disable-next-line shadcn/no-arbitrary-values -- matches inset panel hairline */}
+          <div className="h-16 rounded-t-shell bg-background inset-ring-[0.5px] inset-ring-shell-border">{inner}</div>
+        </div>
+      </header>
+    )
+  }
+
   return (
-    <header
-      data-slot="app-shell-inset-header"
-      className={cn(
-        "z-30 shrink-0",
-        // eslint-disable-next-line shadcn/no-arbitrary-values -- the panel's top edge: below the header row, or below the band's gap
-        variant === "page" ? "sticky top-[calc(var(--app-shell-top)+var(--app-shell-gap))]" : "sticky top-0",
-        // page shells: the band colour fills the square corners around the rounded face
-        variant === "page" && panel && "bg-shell",
-        !panel && "border-b border-border bg-background"
-      )}
-      {...props}
-    >
-      {panel ? (
-        <>
-          {/* the band's gap above the panel, so scrolled content never shows through it */}
-          {variant === "page" && <div aria-hidden className="absolute inset-x-0 bottom-full h-(--app-shell-gap) bg-shell" />}
-          {/* The face is taller than its clip, so its hairline draws the top and sides but no bottom edge. */}
-          <div className="h-12 overflow-hidden">
-            <div
-              className={cn(
-                // eslint-disable-next-line shadcn/no-arbitrary-values -- the same 0.5px hairline as the panel
-                "h-16 bg-background inset-ring-[0.5px] inset-ring-shell-border",
-                variant === "page" ? "rounded-t-shell" : "rounded-t-inner"
-              )}
-            >
-              {row}
-            </div>
-          </div>
-        </>
-      ) : (
-        row
-      )}
+    <header data-slot="app-shell-inset-header" className="sticky top-0 z-30 shrink-0 border-b border-border/70 bg-background/95 backdrop-blur-sm" {...props}>
+      {inner}
     </header>
   )
 }
 
-type AppShellSwitcherProps = Omit<React.ComponentProps<"button">, "children"> & {
-  /** The current team or workspace. */
-  name: React.ReactNode
-  /** Second line: plan, role or URL. */
-  description?: React.ReactNode
-  /** A 32px `<Avatar shape="rounded">` (or mark); it sits on the rail's icon column. */
-  avatar: React.ReactNode
-  side?: "top" | "bottom" | "left" | "right"
-  align?: "start" | "center" | "end"
-  /** Menu contents: the other teams, "New team". */
-  children?: React.ReactNode
+const AppShellInsetHeader = AppShellMainHeader
+
+/* ───────────────────────── Sidebar Building Blocks ───────────────────────── */
+
+function AppShellSidebarHeader({ className, ...props }: React.ComponentProps<"div">) {
+  return <div data-slot="app-shell-sidebar-header" className={cn("flex shrink-0 flex-col gap-1.5", className)} {...props} />
+}
+
+type AppShellSidebarContentProps = React.ComponentProps<"div"> & {
+  /** Set `false` when nesting inside an outer `ScrollArea`. */
+  scrollable?: boolean
+}
+
+function AppShellSidebarContent({ scrollable = true, className, ...props }: AppShellSidebarContentProps) {
+  return (
+    <div
+      data-slot="app-shell-sidebar-content"
+      className={cn(
+        "flex flex-col gap-3",
+        scrollable && "scrollbar-hover min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+function AppShellSidebarFooter({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="app-shell-sidebar-footer"
+      className={cn("mt-auto flex shrink-0 flex-col gap-1 border-t border-border/60 pt-1.5", className)}
+      {...props}
+    />
+  )
+}
+
+type AppShellSidebarSearchProps = Omit<React.ComponentProps<"button">, "onChange"> & {
+  placeholder?: string
+  shortcut?: string
+  value?: string
+  onValueChange?: (value: string) => void
+  inputRef?: React.Ref<HTMLInputElement>
+  /** Action invoked when the search button (or collapsed search icon) is clicked. */
+  onSearchClick?: () => void
 }
 
 /**
- * The team or workspace at the top of the sidebar: its avatar, name and a second line, opening a
- * menu. In the icon rail only the avatar shows, centred on the icon column.
+ * Adaptive search control inside `AppShellSidebar`: renders an inline input or palette trigger when expanded,
+ * and folds cleanly into a centered icon tile when collapsed.
  */
-function AppShellSwitcher({ name, description, avatar, side = "bottom", align = "start", children, className, ...props }: AppShellSwitcherProps) {
-  return (
-    <Menu>
-      <MenuTrigger
-        data-slot="app-shell-switcher"
+function AppShellSidebarSearch({
+  placeholder,
+  shortcut,
+  value,
+  onValueChange,
+  inputRef,
+  onSearchClick,
+  onClick,
+  className,
+  ...props
+}: AppShellSidebarSearchProps) {
+  const { labels } = useLocale()
+  const { collapsed, side } = useSidebarPanel()
+  const text = placeholder ?? labels.searchPlaceholder
+
+  if (collapsed) {
+    const tooltipSide = side === "left" ? "right" : "left"
+    return (
+      <Tooltip>
+        <TooltipTrigger
+          render={
+            <button
+              type="button"
+              data-slot="app-shell-sidebar-search"
+              aria-label={text}
+              onClick={(e) => {
+                onClick?.(e)
+                onSearchClick?.()
+              }}
+              className={cn(
+                "mx-auto flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-inner-or-sm bg-secondary/80 text-muted-foreground shadow-[inset_0_0_0_1px_var(--border)] transition-colors duration-150 outline-none",
+                "hover:bg-fill-active hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring [&_svg]:size-4",
+                className
+              )}
+              {...props}
+            />
+          }
+        >
+          <SearchIcon />
+        </TooltipTrigger>
+        <TooltipContent side={tooltipSide} sideOffset={8}>
+          {text}
+          {shortcut && <TooltipKbd>{shortcut}</TooltipKbd>}
+        </TooltipContent>
+      </Tooltip>
+    )
+  }
+
+  if (onValueChange !== undefined || value !== undefined) {
+    return (
+      <div
+        data-slot="app-shell-sidebar-search"
         className={cn(
-          // 6px in from the row: a 32px avatar centres on the rail's 18px icon column
-          "flex h-12 w-full min-w-0 cursor-pointer items-center gap-2 rounded-inner px-1.5 text-start text-ui outline-none",
-          "hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring data-popup-open:bg-secondary",
+          "flex h-8 w-full items-center gap-2 rounded-inner-or-sm bg-secondary/75 px-2.5 text-ui shadow-[inset_0_0_0_1px_var(--border)] transition-shadow duration-150 focus-within:ring-2 focus-within:ring-ring",
           className
         )}
-        {...props}
       >
-        <span className="flex shrink-0 items-center">{avatar}</span>
-        <span className="flex min-w-0 flex-1 flex-col leading-tight whitespace-nowrap transition-opacity duration-200 group-data-[state=collapsed]/sidebar:opacity-0">
-          <span className="truncate font-semibold icon-bold">{name}</span>
-          {description && <span className="truncate text-ui-xs text-muted-foreground">{description}</span>}
+        <SearchIcon className="size-3.5 shrink-0 text-muted-foreground" />
+        <input
+          ref={inputRef}
+          type="text"
+          value={value ?? ""}
+          onChange={(e) => onValueChange?.(e.target.value)}
+          onKeyDown={(e) => e.key === "Escape" && value && onValueChange?.("")}
+          placeholder={text}
+          aria-label={text}
+          className="h-full min-w-0 flex-1 bg-transparent text-ui text-foreground outline-none placeholder:text-muted-foreground"
+        />
+        {value ? (
+          <button
+            type="button"
+            aria-label={labels.clearSearch}
+            onClick={() => onValueChange?.("")}
+            className="relative grid size-6 shrink-0 cursor-pointer place-items-center rounded-sm text-muted-foreground outline-none after:absolute after:-inset-1 hover:bg-fill-hover hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:after:-inset-2.5"
+          >
+            <XIcon className="size-3" />
+          </button>
+        ) : shortcut ? (
+          <Kbd className="ms-auto shrink-0">{shortcut}</Kbd>
+        ) : null}
+      </div>
+    )
+  }
+
+  return (
+    <button
+      type="button"
+      data-slot="app-shell-sidebar-search"
+      onClick={(e) => {
+        onClick?.(e)
+        onSearchClick?.()
+      }}
+      className={cn(
+        "flex h-8 w-full cursor-pointer items-center gap-2 rounded-inner-or-sm bg-secondary/75 px-2.5 text-start text-ui text-muted-foreground shadow-[inset_0_0_0_1px_var(--border)] transition-colors duration-150 outline-none",
+        "hover:bg-fill-hover hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring",
+        className
+      )}
+      {...props}
+    >
+      <SearchIcon className="size-3.5 shrink-0" />
+      <span className="min-w-0 flex-1 truncate">{text}</span>
+      {shortcut && <Kbd className="ms-auto shrink-0">{shortcut}</Kbd>}
+    </button>
+  )
+}
+
+function AppShellSidebarSeparator({ className, ...props }: React.ComponentProps<"div">) {
+  return <div data-slot="app-shell-sidebar-separator" role="separator" className={cn("mx-1 h-px bg-border/60", className)} {...props} />
+}
+
+function AppShellSidebarGroup({ className, ...props }: React.ComponentProps<"section">) {
+  return <section data-slot="app-shell-sidebar-group" className={cn("flex min-w-0 flex-col gap-0.5", className)} {...props} />
+}
+
+type AppShellSidebarGroupLabelProps = React.ComponentProps<"div"> & {
+  /** Optional trailing button (e.g. a `+` add action). Hidden when collapsed. */
+  action?: React.ReactNode
+  collapsible?: boolean
+  open?: boolean
+  onToggle?: () => void
+}
+
+/** Section caption; collapses down to a quiet horizontal rule in icon-rail mode. */
+function AppShellSidebarGroupLabel({
+  action,
+  collapsible = false,
+  open = true,
+  onToggle,
+  className,
+  children,
+  ...props
+}: AppShellSidebarGroupLabelProps) {
+  const { collapsed } = useSidebarPanel()
+  if (collapsed) {
+    return <div data-slot="app-shell-sidebar-group-divider" aria-hidden className="mx-1.5 my-1 h-px bg-border/60" />
+  }
+
+  return (
+    <div
+      data-slot="app-shell-sidebar-group-label"
+      className={cn("group/label flex h-7 items-center justify-between gap-1 px-2 text-ui-xs font-medium text-muted-foreground", className)}
+      {...props}
+    >
+      {collapsible ? (
+        <button
+          type="button"
+          aria-expanded={open}
+          onClick={onToggle}
+          className="flex min-w-0 cursor-pointer items-center gap-1 rounded-sm py-0.5 text-start outline-none transition-colors duration-150 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          <span className="truncate">{children}</span>
+          <ChevronDownIcon
+            className={cn(
+              "size-3 shrink-0 transition-transform duration-150",
+              !open && "-rotate-90 rtl:rotate-90"
+            )}
+          />
+        </button>
+      ) : (
+        <span className="min-w-0 truncate">{children}</span>
+      )}
+      {action && <div className="flex shrink-0 items-center gap-0.5">{action}</div>}
+    </div>
+  )
+}
+
+function AppShellSidebarMenu({ className, ...props }: React.ComponentProps<"div">) {
+  return <div data-slot="app-shell-sidebar-menu" role="list" className={cn("flex min-w-0 flex-col gap-0.5", className)} {...props} />
+}
+
+function AppShellSidebarSub({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="app-shell-sidebar-sub"
+      className={cn("ms-3.5 mt-0.5 flex flex-col gap-0.5 border-s border-border/70 ps-2", className)}
+      {...props}
+    />
+  )
+}
+
+type AppShellSidebarItemProps = Omit<React.ComponentProps<"button">, "children"> & {
+  icon?: React.ReactNode
+  label: React.ReactNode
+  tooltip?: React.ReactNode
+  shortcut?: string
+  /** Muted trailing metadata (e.g. `16.6 GB`, `:5173`, timestamps). */
+  meta?: React.ReactNode
+  badge?: number | React.ReactNode
+  /** Small semantic status dot rendered inside `meta` when expanded and on the icon corner when collapsed. */
+  statusDot?: StatusTone
+  variant?: "default" | "outline"
+  active?: boolean
+  /** Hover/focus actions placed beside the row button (without nesting buttons). */
+  actions?: React.ReactNode
+  /** Render another element (e.g. a router link) while inheriting all sidebar row styling. */
+  render?: React.ReactElement<Record<string, unknown>>
+  /** Nested sub-items rendered inside a disclosure panel when expanded. */
+  children?: React.ReactNode
+  defaultOpen?: boolean
+  itemOpen?: boolean
+  onItemOpenChange?: (open: boolean) => void
+}
+
+function AppShellRenderedTrigger({
+  render,
+  triggerProps,
+}: {
+  render: React.ReactElement<Record<string, unknown>>
+  triggerProps: Record<string, unknown>
+}) {
+  return useRender({
+    render,
+    props: mergeProps<"a">(render.props as React.ComponentProps<"a">, triggerProps as React.ComponentProps<"a">),
+  })
+}
+
+/**
+ * Interactive navigation or resource item. Renders full label + metadata when expanded, or a centered
+ * icon button with optional status dot + tooltip in collapsed icon-rail mode.
+ */
+function AppShellSidebarItem({
+  icon,
+  label,
+  tooltip,
+  shortcut,
+  meta,
+  badge,
+  statusDot,
+  variant = "default",
+  active = false,
+  actions,
+  render,
+  children,
+  defaultOpen = false,
+  itemOpen: itemOpenProp,
+  onItemOpenChange,
+  className,
+  ...props
+}: AppShellSidebarItemProps) {
+  const { collapsed, side, surface } = useSidebarPanel()
+  const hasChildren = children !== undefined && children !== null && React.Children.count(children) > 0
+  const [internalSubOpen, setInternalSubOpen] = React.useState(defaultOpen)
+  const subOpen = itemOpenProp ?? internalSubOpen
+  const toggleSub = (next: boolean) => {
+    if (itemOpenProp === undefined) setInternalSubOpen(next)
+    onItemOpenChange?.(next)
+  }
+
+  const tooltipSide = side === "left" ? "right" : "left"
+
+  const activeFill =
+    variant === "outline"
+      ? "bg-fill-active font-medium text-foreground shadow-[inset_0_0_0_1px_var(--border-strong)]"
+      : surface === "card"
+        ? "bg-fill-active font-medium text-foreground"
+        : "bg-card font-medium text-foreground shadow-raised"
+  const inactiveFill =
+    variant === "outline"
+      ? "bg-secondary/80 font-medium text-foreground shadow-[inset_0_0_0_1px_var(--border)] hover:bg-fill-hover"
+      : "text-foreground/85 hover:bg-fill-hover hover:text-foreground"
+  const rowClasses = cn(
+    "relative flex cursor-pointer items-center text-ui transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-ring [&_svg]:size-4 [&_svg]:shrink-0",
+    collapsed
+      ? "mx-auto size-9 justify-center rounded-inner-or-sm px-0"
+      : "h-8 min-w-0 flex-1 gap-2.5 rounded-inner-or-sm px-2 text-start",
+    active ? activeFill : inactiveFill,
+    className
+  )
+
+  const iconSlot = icon ? (
+    <span className="relative grid size-4 shrink-0 place-items-center text-muted-foreground group-data-[active=true]/row:text-foreground">
+      {icon}
+      {collapsed && statusDot && (
+        <span
+          aria-hidden
+          className={cn("absolute -top-1 -end-1.5 size-1.5 rounded-full ring-2", surface === "card" ? "ring-card" : "ring-shell", STATUS_DOT_CLASSES[statusDot])}
+        />
+      )}
+    </span>
+  ) : null
+
+  const trailingMeta = !collapsed && (
+    <>
+      {(statusDot || meta !== undefined || badge !== undefined) && (
+        <span className="ms-auto flex shrink-0 items-center gap-1.5">
+          {badge !== undefined && badge !== false && (
+            <span className="text-ui-xs font-medium text-muted-foreground tabular-nums">{badge}</span>
+          )}
+          {meta !== undefined && (
+            <span
+              className={cn(
+                "text-ui-xs tabular-nums",
+                statusDot === "success" ? "font-medium text-success-text" : "text-muted-foreground"
+              )}
+            >
+              {meta}
+            </span>
+          )}
+          {statusDot && meta === undefined && badge === undefined && (
+            <span aria-hidden className={cn("size-1.5 rounded-full", STATUS_DOT_CLASSES[statusDot])} />
+          )}
         </span>
-        <ChevronsUpDownIcon aria-hidden className="size-3.5 shrink-0 text-muted-foreground transition-opacity duration-200 group-data-[state=collapsed]/sidebar:opacity-0" />
-      </MenuTrigger>
-      <MenuContent side={side} align={align} className="w-60">
+      )}
+      {hasChildren && (
+        <ChevronRightIcon
+          className={cn(
+            "ms-auto size-3.5 shrink-0 text-muted-foreground transition-transform duration-150 rtl:-scale-x-100",
+            subOpen && "rotate-90 rtl:-rotate-90"
+          )}
+        />
+      )}
+    </>
+  )
+
+  const buttonContent = (
+    <>
+      {iconSlot}
+      {!collapsed && <span className="min-w-0 flex-1 truncate">{label}</span>}
+      {trailingMeta}
+    </>
+  )
+
+  const triggerEl = render ? (
+    <AppShellRenderedTrigger
+      render={render}
+      triggerProps={{
+        "data-slot": "app-shell-sidebar-item",
+        "data-active": active || undefined,
+        "aria-current": active ? "page" : undefined,
+        className: rowClasses,
+        children: buttonContent,
+      }}
+    />
+  ) : hasChildren && !collapsed ? (
+          <CollapsiblePrimitive.Trigger
+            render={
+              <button
+                type="button"
+                data-slot="app-shell-sidebar-item"
+                data-active={active || undefined}
+                className={rowClasses}
+                {...props}
+              />
+            }
+          >
+            {buttonContent}
+          </CollapsiblePrimitive.Trigger>
+        )
+      : (
+          <button
+            type="button"
+            data-slot="app-shell-sidebar-item"
+            data-active={active || undefined}
+            aria-current={active ? "page" : undefined}
+            aria-label={collapsed && typeof label === "string" ? label : props["aria-label"]}
+            className={rowClasses}
+            {...props}
+          >
+          {buttonContent}
+        </button>
+      )
+
+  const wrappedTrigger = collapsed ? (
+    <Tooltip>
+      <TooltipTrigger render={triggerEl as React.ReactElement<Record<string, unknown>>} />
+      <TooltipContent side={tooltipSide} sideOffset={8}>
+        <span>{tooltip ?? label}</span>
+        {meta !== undefined && <span className="ms-1.5 text-muted-foreground tabular-nums">{meta}</span>}
+        {shortcut && <TooltipKbd>{shortcut}</TooltipKbd>}
+      </TooltipContent>
+    </Tooltip>
+  ) : (
+    triggerEl
+  )
+
+  const row = (
+    <div
+      role="listitem"
+      data-slot="app-shell-sidebar-row"
+      data-active={active || undefined}
+      className={cn("group/row flex min-w-0 items-center gap-0.5", collapsed && "justify-center")}
+    >
+      {wrappedTrigger}
+      {!collapsed && actions && (
+        <div className="flex shrink-0 items-center gap-0.5 opacity-0 transition-opacity duration-150 group-hover/row:opacity-100 group-focus-within/row:opacity-100">
+          {actions}
+        </div>
+      )}
+    </div>
+  )
+
+  if (hasChildren && !collapsed) {
+    return (
+      <CollapsiblePrimitive.Root open={subOpen} onOpenChange={toggleSub}>
+        {row}
+        <CollapsiblePrimitive.Panel className="overflow-hidden transition-[height,opacity] duration-150 ease-out data-ending-style:h-0 data-ending-style:opacity-0 data-starting-style:h-0 data-starting-style:opacity-0">
+          <AppShellSidebarSub>{children}</AppShellSidebarSub>
+        </CollapsiblePrimitive.Panel>
+      </CollapsiblePrimitive.Root>
+    )
+  }
+
+  return row
+}
+
+/* ───────────────────────── Pinned Shortcut Tiles ───────────────────────── */
+
+type AppShellSidebarTilesProps = React.ComponentProps<"div"> & {
+  /** Column count when expanded (defaults to 3). Automatically collapses to 1 column in icon-rail mode. */
+  columns?: 2 | 3
+}
+
+/** Grid of pinned quick-access tiles that flows seamlessly between a multi-column card row and a vertical icon column. */
+function AppShellSidebarTiles({ columns = 3, className, ...props }: AppShellSidebarTilesProps) {
+  const { collapsed } = useSidebarPanel()
+  return (
+    <div
+      role="group"
+      data-slot="app-shell-sidebar-tiles"
+      data-columns={collapsed ? 1 : columns}
+      className={cn(
+        "grid gap-1.5",
+        collapsed ? "grid-cols-1 justify-items-center" : columns === 2 ? "grid-cols-2" : "grid-cols-3",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+type AppShellSidebarTileProps = Omit<React.ComponentProps<"button">, "children"> & {
+  label: string
+  description?: string
+  icon: React.ReactNode
+  active?: boolean
+  status?: StatusTone
+}
+
+/** Pinned workspace/bot shortcut tile with optional live status dot and tooltip. */
+function AppShellSidebarTile({ label, description, icon, active = false, status, className, ...props }: AppShellSidebarTileProps) {
+  const { collapsed, side, surface } = useSidebarPanel()
+  const tooltipSide = collapsed ? (side === "left" ? "right" : "left") : "bottom"
+
+  return (
+    <Tooltip>
+      <TooltipTrigger
+        render={
+          <button
+            type="button"
+            data-slot="app-shell-sidebar-tile"
+            data-active={active || undefined}
+            aria-label={description ? `${label} — ${description}` : label}
+            aria-pressed={active}
+            className={cn(
+              "relative flex shrink-0 cursor-pointer items-center justify-center rounded-inner-or-sm transition-[background-color,box-shadow] duration-150 outline-none focus-visible:ring-2 focus-visible:ring-ring",
+              collapsed ? "size-9" : "h-10 w-full",
+              surface === "card"
+                ? active
+                  ? "bg-fill-active shadow-[inset_0_0_0_1px_var(--border-strong)]"
+                  : "bg-secondary/75 shadow-[inset_0_0_0_1px_var(--border)] hover:bg-fill-active"
+                : active
+                  ? "bg-card shadow-raised ring-2 ring-primary/30"
+                  : "bg-card/85 shadow-raised hover:bg-card hover:shadow-raised-hover",
+              className
+            )}
+            {...props}
+          />
+        }
+      >
+        <span className="grid size-6 place-items-center [&_svg]:size-4">{icon}</span>
+        {status && (
+          <span
+            aria-hidden
+            className={cn(
+              "absolute top-1.5 end-1.5 size-1.5 rounded-full ring-2",
+              surface === "card" ? "ring-card" : "ring-background",
+              STATUS_DOT_CLASSES[status]
+            )}
+          />
+        )}
+      </TooltipTrigger>
+      <TooltipContent side={tooltipSide} sideOffset={8}>
+        <span className="font-medium">{label}</span>
+        {description && <span className="ms-1 text-muted-foreground">· {description}</span>}
+      </TooltipContent>
+    </Tooltip>
+  )
+}
+
+/* ───────────────────────── Inline Quick Tabs ───────────────────────── */
+
+/** Horizontal compact icon bar where the active tab expands to show its label beside the glyph. */
+function AppShellSidebarQuickTabs({ className, ...props }: React.ComponentProps<"div">) {
+  const { collapsed } = useSidebarPanel()
+  return (
+    <div
+      role="tablist"
+      data-slot="app-shell-sidebar-quick-tabs"
+      className={cn("flex items-center gap-1", collapsed && "flex-col", className)}
+      {...props}
+    />
+  )
+}
+
+type AppShellSidebarQuickTabProps = Omit<React.ComponentProps<"button">, "children"> & {
+  icon: React.ReactNode
+  label: string
+  active?: boolean
+}
+
+function AppShellSidebarQuickTab({ icon, label, active = false, className, ...props }: AppShellSidebarQuickTabProps) {
+  const { collapsed, side, surface } = useSidebarPanel()
+  const showLabel = active && !collapsed
+  const activeBg = surface === "card" ? "bg-fill-active text-foreground" : "bg-card text-foreground shadow-raised"
+
+  const buttonEl = (
+    <button
+      type="button"
+      role="tab"
+      aria-selected={active}
+      aria-label={label}
+      data-slot="app-shell-sidebar-quick-tab"
+      data-active={active || undefined}
+      className={cn(
+        "flex shrink-0 cursor-pointer items-center justify-center rounded-inner-or-sm text-ui font-medium transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-ring [&_svg]:size-4 [&_svg]:shrink-0",
+        showLabel ? "h-8 gap-1.5 px-2.5" : collapsed ? "size-9" : "size-8",
+        active ? activeBg : "text-muted-foreground hover:bg-fill-hover hover:text-foreground",
+        className
+      )}
+      {...props}
+    >
+      {icon}
+      {showLabel && <span className="truncate">{label}</span>}
+    </button>
+  )
+
+  if (showLabel) return buttonEl
+
+  return (
+    <Tooltip>
+      <TooltipTrigger render={buttonEl} />
+      <TooltipContent side={collapsed ? (side === "left" ? "right" : "left") : "bottom"} sideOffset={6}>
+        {label}
+      </TooltipContent>
+    </Tooltip>
+  )
+}
+
+/* ───────────────────────── Workspace Switcher ───────────────────────── */
+
+type AppShellSwitcherProps = Omit<React.ComponentProps<"button">, "children"> & {
+  name: React.ReactNode
+  description?: React.ReactNode
+  avatar: React.ReactNode
+  side?: "top" | "bottom" | "left" | "right"
+  align?: "start" | "center" | "end"
+  children?: React.ReactNode
+}
+
+/** Workspace/account switcher menu trigger pinned to the sidebar header. */
+function AppShellSwitcher({
+  name,
+  description,
+  avatar,
+  side: menuSide = "bottom",
+  align = "start",
+  children,
+  className,
+  ...props
+}: AppShellSwitcherProps) {
+  const { collapsed, side } = useSidebarPanel()
+  const trigger = (
+    <MenuTrigger
+      data-slot="app-shell-switcher"
+      aria-label={collapsed && typeof name === "string" ? name : props["aria-label"]}
+      className={cn(
+        "flex cursor-pointer items-center rounded-inner-or-sm text-start text-ui transition-colors duration-150 outline-none",
+        collapsed ? "mx-auto size-9 justify-center px-0" : "h-9 w-full min-w-0 gap-2 px-1.5",
+        "hover:bg-fill-hover focus-visible:ring-2 focus-visible:ring-ring data-popup-open:bg-fill-hover",
+        className
+      )}
+      {...props}
+    >
+      <span className="flex shrink-0 items-center [&>[data-slot=avatar][data-shape=rounded]]:rounded-lg">{avatar}</span>
+      {!collapsed && (
+        <>
+          <span className="flex min-w-0 flex-1 flex-col leading-tight">
+            <span className="truncate font-semibold icon-bold">{name}</span>
+            {description && <span className="truncate text-ui-xs text-muted-foreground">{description}</span>}
+          </span>
+          <ChevronsUpDownIcon aria-hidden className="size-3.5 shrink-0 text-muted-foreground" />
+        </>
+      )}
+    </MenuTrigger>
+  )
+
+  return (
+    <Menu>
+      {collapsed ? (
+        <Tooltip>
+          <TooltipTrigger render={trigger} />
+          <TooltipContent side={side === "left" ? "right" : "left"} sideOffset={8}>
+            {name}
+          </TooltipContent>
+        </Tooltip>
+      ) : (
+        trigger
+      )}
+      <MenuContent side={menuSide} align={align} className="w-60">
         {children}
       </MenuContent>
     </Menu>
   )
 }
 
-export { AppShell, AppShellHeader, AppShellTrigger, AppShellSidebar, AppShellMain, AppShellInsetHeader, AppShellSwitcher, useAppShell }
-export type { AppShellProps, AppShellLayout, AppShellHeaderProps, AppShellSidebarProps, AppShellInsetHeaderProps, AppShellSwitcherProps }
+/* ───────────────────────── Narrow Activity Rail ───────────────────────── */
+
+type RailOrientation = "vertical" | "horizontal"
+type RailSide = "right" | "left" | "top" | "bottom"
+
+type AppShellRailProps = React.ComponentProps<"nav"> & {
+  orientation?: RailOrientation
+  tooltipSide?: RailSide
+}
+
+const RailContext = React.createContext<{ side: RailSide; orientation: RailOrientation }>({
+  side: "right",
+  orientation: "vertical",
+})
+
+/**
+ * Narrow fixed icon strip (for multi-pane workspaces and editors).
+ */
+function AppShellRail({ orientation = "vertical", tooltipSide, className, ...props }: AppShellRailProps) {
+  const side = tooltipSide ?? (orientation === "horizontal" ? "top" : "right")
+  const ctx = React.useMemo(() => ({ side, orientation }), [side, orientation])
+  return (
+    <RailContext.Provider value={ctx}>
+      <nav
+        data-slot="app-shell-rail"
+        data-orientation={orientation}
+        className={cn(
+          "flex shrink-0 items-center gap-1",
+          orientation === "horizontal"
+            ? "h-12 w-full min-w-0 flex-row overflow-x-auto overscroll-x-contain px-2 scrollbar-none"
+            : "h-full w-12 flex-col py-2",
+          className
+        )}
+        {...props}
+      />
+    </RailContext.Provider>
+  )
+}
+
+type AppShellRailItemProps = Omit<React.ComponentProps<"button">, "children"> & {
+  label: string
+  icon: React.ReactNode
+  shortcut?: string
+  active?: boolean
+  badge?: number | boolean
+  render?: React.ReactElement<Record<string, unknown>>
+}
+
+function AppShellRailItem({ label, icon, shortcut, active = false, badge, render, className, ...props }: AppShellRailItemProps) {
+  const { labels } = useLocale()
+  const { side } = React.useContext(RailContext)
+  const classes = cn(
+    "relative flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-inner-or-sm text-muted-foreground outline-none hover:bg-fill-hover hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring data-active:bg-foreground/6 data-active:text-foreground [&_svg]:size-4.5 [&_svg]:shrink-0",
+    className
+  )
+  const content = (
+    <>
+      {icon}
+      {badge !== undefined && badge !== false && (
+        <span
+          data-slot="app-shell-rail-badge"
+          className={cn(
+            "absolute top-0.5 end-0.5 flex items-center justify-center rounded-full bg-primary text-primary-foreground ring-2 ring-shell",
+            badge === true ? "size-2" : "h-3.5 min-w-3.5 px-1 text-ui-2xs font-semibold tabular-nums"
+          )}
+        >
+          {badge === true ? <span className="sr-only">{labels.newActivity}</span> : badge > 99 ? "99+" : badge}
+        </span>
+      )}
+    </>
+  )
+  const element = render ? (
+    React.cloneElement(render, {
+      "data-slot": "app-shell-rail-item",
+      "data-active": active || undefined,
+      "aria-current": active ? "page" : undefined,
+      "aria-label": label,
+      className: cn(classes, render.props.className as string | undefined),
+      children: content,
+    })
+  ) : (
+    <button
+      type="button"
+      data-slot="app-shell-rail-item"
+      data-active={active || undefined}
+      aria-current={active ? "page" : undefined}
+      className={classes}
+      {...props}
+      aria-label={props["aria-label"] ?? label}
+    >
+      {content}
+    </button>
+  )
+  return (
+    <Tooltip>
+      <TooltipTrigger render={element} />
+      <TooltipContent side={side} sideOffset={6}>
+        {label}
+        {shortcut && <TooltipKbd>{shortcut}</TooltipKbd>}
+      </TooltipContent>
+    </Tooltip>
+  )
+}
+
+type AppShellRailAvatarProps = Omit<React.ComponentProps<"button">, "children"> & {
+  label: string
+  children: React.ReactNode
+  status?: "online" | "busy" | "error" | "offline"
+  hint?: string
+}
+
+function AppShellRailAvatar({ label, status = "offline", hint, className, children, ...props }: AppShellRailAvatarProps) {
+  const { side } = React.useContext(RailContext)
+  return (
+    <Tooltip>
+      <TooltipTrigger
+        render={
+          <button
+            type="button"
+            data-slot="app-shell-rail-avatar"
+            data-status={status}
+            className={cn(
+              "flex size-7 shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-full bg-card shadow-raised transition-shadow duration-150 outline-none focus-visible:ring-2 focus-visible:ring-ring data-[status=busy]:ring-2 data-[status=busy]:ring-warning/70 data-[status=error]:ring-2 data-[status=error]:ring-destructive/60 data-[status=online]:ring-2 data-[status=online]:ring-success/70 [&_svg]:size-3.5",
+              className
+            )}
+            {...props}
+            aria-label={props["aria-label"] ?? (hint ? `${label}, ${hint}` : label)}
+          >
+            {children}
+          </button>
+        }
+      />
+      <TooltipContent side={side} sideOffset={6}>
+        {label}
+        {hint && <span className="ms-1 text-muted-foreground">{hint}</span>}
+      </TooltipContent>
+    </Tooltip>
+  )
+}
+
+function AppShellRailGroup({ className, ...props }: React.ComponentProps<"div">) {
+  const { orientation } = React.useContext(RailContext)
+  return (
+    <div
+      data-slot="app-shell-rail-group"
+      role="group"
+      className={cn("flex shrink-0 items-center gap-1", orientation === "horizontal" ? "flex-row" : "flex-col", className)}
+      {...props}
+    />
+  )
+}
+
+function AppShellRailSeparator({ className, ...props }: React.ComponentProps<"div">) {
+  const { orientation } = React.useContext(RailContext)
+  return (
+    <div
+      data-slot="app-shell-rail-separator"
+      role="separator"
+      aria-orientation={orientation === "horizontal" ? "vertical" : "horizontal"}
+      className={cn("shrink-0 bg-border", orientation === "horizontal" ? "mx-1 h-5 w-px" : "my-1 h-px w-5", className)}
+      {...props}
+    />
+  )
+}
+
+function AppShellRailSpacer({ className, ...props }: React.ComponentProps<"div">) {
+  return <div data-slot="app-shell-rail-spacer" aria-hidden className={cn("min-w-2 flex-1", className)} {...props} />
+}
+
+export {
+  AppShell,
+  AppShellHeader,
+  AppShellInsetHeader,
+  AppShellMain,
+  AppShellMainHeader,
+  AppShellRail,
+  AppShellRailAvatar,
+  AppShellRailGroup,
+  AppShellRailItem,
+  AppShellRailSeparator,
+  AppShellRailSpacer,
+  AppShellSidebar,
+  AppShellSidebarContent,
+  AppShellSidebarFooter,
+  AppShellSidebarGroup,
+  AppShellSidebarGroupLabel,
+  AppShellSidebarHeader,
+  AppShellSidebarItem,
+  AppShellSidebarMenu,
+  AppShellSidebarQuickTab,
+  AppShellSidebarQuickTabs,
+  AppShellSidebarSearch,
+  AppShellSidebarSeparator,
+  AppShellSidebarSub,
+  AppShellSidebarTile,
+  AppShellSidebarTiles,
+  AppShellSwitcher,
+  AppShellTrigger,
+  AppShellWindowControls,
+  useAppShell,
+}
+
+export type {
+  AppShellCollapsible,
+  AppShellHeaderProps,
+  AppShellLayout,
+  AppShellMainHeaderProps,
+  AppShellProps,
+  AppShellRailAvatarProps,
+  AppShellRailItemProps,
+  AppShellRailProps,
+  AppShellSidebarGroupLabelProps,
+  AppShellSidebarItemProps,
+  AppShellSidebarProps,
+  AppShellSidebarQuickTabProps,
+  AppShellSidebarSearchProps,
+  AppShellSidebarTileProps,
+  AppShellSidebarTilesProps,
+  AppShellSwitcherProps,
+  AppShellVariant,
+  AppShellWindowControlsProps,
+}
