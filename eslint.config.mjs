@@ -241,13 +241,13 @@ const designSystemRules = [
             },
             // Loader draws in currentColor: a token text colour is its tint.
             { pattern: "^Loader$", allow: ["layout", "text-color"] },
-            // Icons from components/icons.tsx (IconChip is a component, not an icon).
+            // Icons from components/icons.tsx.
             {
-              pattern: "^(?!IconChip$).+Icon$",
+              pattern: "^.+Icon$",
               allow: ["layout", "size-*", "text-color", "opacity", "motion"],
               message:
                 '"{{className}}": icons take size, layout, and a token text color only (16px text-muted-foreground in nav, text-foreground when active). ' +
-                "Title/card icons go inside <IconChip>. See .agents/skills/paneui-design/references/icons.md.",
+                "See .agents/skills/paneui-design/references/icons.md.",
             },
             { pattern: re(TEXT_COMPONENTS), allow: ["layout", "typography", "text-color"] },
             {
@@ -354,8 +354,6 @@ const eslintConfig = [
       "**/next-env.d.ts",
       // The desktop example: its own install and toolchain.
       "apps/desktop/**",
-      "apps/native/dist/**",
-      "apps/native/.expo/**",
       // Build output of the workspace packages.
       "packages/*/dist/**",
       // Agent skills (default + vendored) and their good/bad snippets, excluded from app lint.
@@ -373,11 +371,6 @@ const eslintConfig = [
     plugins: { shadcn: shadcnPlugin, paneui: paneuiPlugin },
   },
   ...designSystemRules,
-  {
-    files: ["apps/native/**/*.{ts,tsx}", "packages/ui-native/**/*.{ts,tsx}"],
-    // Native browser links load a separate application, outside the docs router.
-    rules: { "@next/next/no-html-link-for-pages": "off" },
-  },
   {
     files: [...LIBRARY_FILES, ...CONSUMER_FILES],
     rules: { "paneui/concentric-radius": "warn" },

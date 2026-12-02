@@ -6,7 +6,6 @@ import { AnimatePresence, motion, useReducedMotion, type Transition } from "moti
 
 import { ArrowUpRightIcon, BellIcon, ChevronDownIcon, XIcon } from "@paneui/ui/icons"
 import { cn } from "@paneui/ui/lib/utils"
-import { IconChip } from "@paneui/ui/components/icon-chip"
 
 export type NotificationTone = "default" | "primary" | "success" | "warning" | "destructive"
 
@@ -43,12 +42,12 @@ const GAP = 8
 const STACK_DEPTH = 3
 const FALLBACK_HEIGHT = 68
 
-const chipTone = {
-  default: "neutral",
-  primary: "primary",
-  success: "success",
-  warning: "warning",
-  destructive: "destructive",
+const iconTone = {
+  default: "text-muted-foreground",
+  primary: "text-primary-text",
+  success: "text-success-text",
+  warning: "text-warning-text",
+  destructive: "text-destructive-text",
 } as const satisfies Record<NotificationTone, string>
 
 /** Measures each card's natural content height so the stack can spring between layouts. */
@@ -262,7 +261,15 @@ export function NotificationStack({
                     className="flex items-start gap-3 p-3.5"
                   >
                     {item.icon && (
-                      <IconChip tone={chipTone[item.tone ?? "default"]}>{item.icon}</IconChip>
+                      <span
+                        aria-hidden
+                        className={cn(
+                          "mt-0.5 inline-flex shrink-0 items-center justify-center [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+                          iconTone[item.tone ?? "default"]
+                        )}
+                      >
+                        {item.icon}
+                      </span>
                     )}
                     <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                       <span className="flex items-baseline justify-between gap-3">

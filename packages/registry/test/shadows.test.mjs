@@ -69,23 +69,29 @@ test("shadow hairline rings use inset in the default theme so overflow container
   assertInsetRings("registry theme (dark)", theme.cssVars.dark)
 })
 
-test("default theme fixes xl radius at 0.875rem with a 1rem cap and removes Paper, Studio, and radius presets", () => {
+test("default theme fixes m radius at 0.5rem with a 1rem cap and removes Paper, Studio, radius presets, and IconChip", () => {
   const globalsSrc = fs.readFileSync(path.join(root, "packages/tokens/styles/globals.css"), "utf8")
   const globalsBlocks = parseBlocks(globalsSrc)
   const light = mergeVars(globalsBlocks, (s) => s === ":root")
-  assert.equal(light.radius, "0.875rem")
+  assert.equal(light.radius, "0.5rem")
   assert.equal(light["radius-max"], "1rem")
   assert.doesNotMatch(globalsSrc, /html\[data-radius/)
   assert.doesNotMatch(globalsSrc, /theme-(paper|studio)\.css/)
 
   const manifest = JSON.parse(fs.readFileSync(path.join(root, "packages/registry/registry.json"), "utf8"))
   const theme = manifest.items.find((item) => item.name === "theme")
-  assert.equal(theme.cssVars.theme.radius, "0.875rem")
-  assert.equal(theme.cssVars.light.radius, "0.875rem")
-  for (const removed of ["theme-paper", "theme-radii"]) {
+  assert.equal(theme.cssVars.theme.radius, "0.5rem")
+  assert.equal(theme.cssVars.light.radius, "0.5rem")
+  for (const removed of ["theme-paper", "theme-radii", "icon-chip"]) {
     assert.equal(manifest.items.some((i) => i.name === removed), false, `${removed} must be removed`)
   }
   assert.equal(manifest.items.some((i) => i.name.startsWith("theme-radius-")), false, "theme-radius-* items must be removed")
+  assert.equal(
+    manifest.items.some((i) => (i.registryDependencies ?? []).some((d) => d.includes("icon-chip"))),
+    false,
+    "no item may depend on @paneui/icon-chip",
+  )
+  assert.equal(fs.existsSync(path.join(root, "apps/docs/public/r/icon-chip.json")), false, "public/r/icon-chip.json must be removed")
 })
 
 test("default theme uses pure achromatic surfaces, monochrome neutral ink, and royal blue preset", () => {
@@ -212,4 +218,18 @@ test("badge tinted variants use solid same-color fills without contrasting borde
   const publishedContent = published.files[0].content
   assert.match(publishedContent, /bg-primary text-primary-foreground/)
   assert.doesNotMatch(publishedContent, /\binset-ring-/)
+})
+
+test("code blocks and tool results frame nested copy/action buttons concentrically", () => {
+  const codeBlock = fs.readFileSync(path.join(root, "packages/ui/src/components/code-block.tsx"), "utf8")
+  assert.match(codeBlock, /frame-xl frame-inset-1\.5/)
+  assert.match(codeBlock, /CodeCopyButton className="rounded-inner"/)
+
+  const agentCodeBlock = fs.readFileSync(path.join(root, "packages/ui/src/components/agent-code-block.tsx"), "utf8")
+  assert.match(agentCodeBlock, /frame-xl frame-inset-1\.5/)
+  assert.match(agentCodeBlock, /CodeCopyButton className="rounded-inner"/)
+
+  const toolResult = fs.readFileSync(path.join(root, "packages/ui/src/components/tool-result.tsx"), "utf8")
+  assert.match(toolResult, /frame-inner frame-inset-1/)
+  assert.doesNotMatch(toolResult, /frame-inner[^\n"]*rounded-inner|rounded-inner[^\n"]*frame-inner/)
 })

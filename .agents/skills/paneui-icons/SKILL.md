@@ -66,9 +66,7 @@ export const InfoIcon = (p: IconProps) => (
 - **Nav, sidebar, palette**: 16px, `text-muted-foreground`, active or selected `text-foreground`, no
   frame.
 - **Inline** (buttons, badges, meta rows): no size of its own; the button or text sets it.
-- **Title, header, card, alert icons** sit in an `IconChip` (`npx shadcn@latest add
-  https://paneui.dev/r/icon-chip.json`): sizes `sm` 24, `default` 32, `lg` 40, `xl` 48;
-  tones `neutral`, `primary`, `success`, `warning`, `destructive`, `solid`. One size per list.
+- **Title, header, card, alert icons**: bare on the 16–24px grid using semantic text colours (`text-muted-foreground`, `text-primary-text`, `text-destructive-text`).
 - On an icon, `className` sets size, layout, a token text colour, opacity and motion only.
 - Import every icon from `@/components/icons`. Don't mix in another icon library or ad-hoc SVG next
   to these; draw the missing glyph instead.

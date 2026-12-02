@@ -99,7 +99,6 @@
     "./components/generated-avatar": "./src/components/generated-avatar.tsx",
     "./components/heat-calendar": "./src/components/heat-calendar.tsx",
     "./components/hover-card": "./src/components/hover-card.tsx",
-    "./components/icon-chip": "./src/components/icon-chip.tsx",
     "./components/image-generation": "./src/components/image-generation.tsx",
     "./components/image-zoom": "./src/components/image-zoom.tsx",
     "./components/input-group": "./src/components/input-group.tsx",

@@ -33,15 +33,15 @@ One branch, one kind. Do not commit or push directly to `main`; merge only from 
 ## Develop
 
 1. Reproduce the failure or add a targeted test (`packages/*/test/*.test.mjs`, `tooling/scripts/*.test.*`).
-2. Make the smallest complete change and check sibling callers/platforms (Web, Native, registry, docs).
+2. Make the smallest complete change and check sibling callers (docs, templates, registry).
 3. Regenerate derived files whenever you change their inputs:
    - `pnpm tokens:gen && pnpm tokens:contrast` after theme generator changes.
    - `pnpm docs:gen` after adding, renaming, or editing docs pages or examples.
    - `pnpm templates:code` after editing template code samples.
    - `pnpm registry:build && pnpm registry:test` after changing registry items, components, or icons.
 4. Run verification from the repository root:
-   - Passing suite: `pnpm design:check`, `pnpm design:test`, `pnpm registry:test`, `pnpm cli:test`, `pnpm test:locales`, `pnpm test:labels`, `pnpm test:pages`, `pnpm test:highlight`, `pnpm tokens:contrast`.
-   - Workspace packages typecheck: `pnpm --filter @paneui/core typecheck`, `pnpm --filter @paneui/tokens typecheck`, `pnpm --filter @paneui/ui typecheck`, `pnpm --filter @paneui/ui-native typecheck`, `pnpm --filter @paneui/native-showcase typecheck`, `pnpm cli:build`.
+   - Passing suite: `pnpm design:check`, `pnpm design:test`, `pnpm registry:test`, `pnpm cli:test`, `pnpm test:locales`, `pnpm test:labels`, `pnpm test:highlight`, `pnpm tokens:contrast`.
+   - Workspace packages typecheck: `pnpm --filter @paneui/core typecheck`, `pnpm --filter @paneui/ui typecheck`, `pnpm cli:build`.
    - Full site build & audit: `pnpm build && pnpm docs:md:audit` (and `pnpm audit:radius` when changing nested radii or padding).
    - Known baseline reds (pre-existing on `dev`):
      - `pnpm lint` fails on untouched `apps/docs/.astro/*` and `packages/ui/src/icons/*`; run `pnpm exec eslint <changed-files>` and expect 0 errors on touched files.
@@ -64,7 +64,7 @@ Body: what changed and why; exact commands run (and their head/scope); anything 
 ## Pull request
 
 - Title matches Conventional Commits (`<type>(<scope>): <subject>`); one change kind per PR into `dev`.
-- Commit regenerated artifacts (`apps/docs/content/docs/index.generated.ts`, `apps/docs/components/docs/examples.generated.tsx`, `apps/docs/public/r/`, `packages/tokens/src/colors.generated.ts`) in the same PR.
+- Commit regenerated artifacts (`apps/docs/content/docs/index.generated.ts`, `apps/docs/components/docs/examples.generated.tsx`, `apps/docs/public/r/`) in the same PR.
 - Include light/dark before/after captures or probe output for visual changes.
 
 ## Release

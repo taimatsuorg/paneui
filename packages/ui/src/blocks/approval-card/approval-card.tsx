@@ -9,7 +9,6 @@ import { cn } from "@paneui/ui/lib/utils"
 import { Badge } from "@paneui/ui/components/badge"
 import { Button } from "@paneui/ui/components/button"
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@paneui/ui/components/card"
-import { IconChip } from "@paneui/ui/components/icon-chip"
 
 type Status = "pending" | "approved" | "declined"
 
@@ -38,9 +37,7 @@ export function ApprovalCard({
     <Card className={cn("w-full max-w-sm", className)}>
       <CardHeader>
         <div className="flex items-center gap-2 text-ui text-muted-foreground">
-          <IconChip size="sm" tone="primary">
-            <ShieldIcon />
-          </IconChip>
+          <ShieldIcon className="size-4 shrink-0 text-primary-text" />
           {l10n.needsYourApproval}
         </div>
         <CardTitle className="text-lg">{title}</CardTitle>

@@ -192,7 +192,7 @@
         control:
           /^(BUTTON|INPUT|SELECT|TEXTAREA|KBD)$/.test(el.tagName) ||
           /^(button|checkbox|switch|radio|tab)$/.test(el.getAttribute("role") || "") ||
-          /^(icon-chip|alert-icon|badge|kbd)$/.test(el.getAttribute("data-slot") || ""),
+          /^(alert-icon|badge|kbd)$/.test(el.getAttribute("data-slot") || ""),
         minInset: Math.min(...bad.map((b) => Math.max(0, Math.min(b.dx, b.dy)))),
         scrolling,
         roundAncestor: isRound(arr),

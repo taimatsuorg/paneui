@@ -69,7 +69,6 @@ import d_file_tree from "./file-tree"
 import d_funnel_chart from "./funnel-chart"
 import d_heat_calendar from "./heat-calendar"
 import d_hover_card from "./hover-card"
-import d_icon_chip from "./icon-chip"
 import d_image_generation from "./image-generation"
 import d_image_zoom from "./image-zoom"
 import d_input from "./input"
@@ -247,7 +246,6 @@ export const docsContent: Record<string, ComponentDoc> = {
   "funnel-chart": d_funnel_chart,
   "heat-calendar": d_heat_calendar,
   "hover-card": d_hover_card,
-  "icon-chip": d_icon_chip,
   "image-generation": d_image_generation,
   "image-zoom": d_image_zoom,
   "input": d_input,

@@ -14,7 +14,6 @@ import { Button } from "@paneui/ui/components/button"
 import { StatefulButton, type ButtonState } from "@paneui/ui/components/button-stateful"
 import { Checkbox } from "@paneui/ui/components/checkbox"
 import { Field, FieldError, FieldGroup, FieldLabel, FieldLabelRow } from "@paneui/ui/components/field"
-import { IconChip } from "@paneui/ui/components/icon-chip"
 import { Input } from "@paneui/ui/components/input"
 import { PasswordInput } from "@paneui/ui/components/password-input"
 import { StatCardDelta } from "@paneui/ui/components/stat-card"
@@ -311,9 +310,7 @@ export function ForgotPasswordPage() {
   if (sent) {
     return (
       <div className="flex flex-col items-start gap-5">
-        <IconChip size="lg" tone="success">
-          <CheckCircleIcon />
-        </IconChip>
+        <CheckCircleIcon className="size-6 shrink-0 text-success-text" />
         <AuthHeading title="Check your inbox" description={<>If an account exists for {email}, a reset link is on its way. It expires in 30 minutes.</>} />
         <div className="flex w-full flex-col gap-2">
           <Button size="lg" className="w-full" nativeButton={false} render={<AppLink href={routes.verify} />}>
@@ -398,9 +395,7 @@ export function VerifyPage() {
 
   return (
     <div className="flex flex-col items-start gap-6">
-      <IconChip size="lg" tone="primary">
-        <InboxIcon />
-      </IconChip>
+      <InboxIcon className="size-6 shrink-0 text-primary-text" />
       <AuthHeading title="Verify your email" description={<>We sent a six-digit code to {email}. Demo: any code but 000000 works.</>} />
       <OTPInput
         label="Verification code"

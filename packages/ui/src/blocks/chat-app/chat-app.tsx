@@ -11,7 +11,6 @@ import { PromptBar } from "@paneui/ui/blocks/prompt-bar/prompt-bar"
 import { AgentProgress, formatElapsed } from "@paneui/ui/components/agent-progress"
 import { AISidebar, type SidebarResource } from "@paneui/ui/components/ai-sidebar"
 import { Button } from "@paneui/ui/components/button"
-import { IconChip } from "@paneui/ui/components/icon-chip"
 import { ReasoningText } from "@paneui/ui/components/reasoning-text"
 import { TodoList, type TodoItem } from "@paneui/ui/components/todo-list"
 
@@ -220,9 +219,7 @@ function EmptyState({ onPick }: { onPick: (s: string) => void }) {
 
   return (
     <div className="flex flex-1 flex-col items-center justify-center gap-4 px-6 text-center">
-      <IconChip size="xl" className="text-primary-text">
-        <BotIcon />
-      </IconChip>
+      <BotIcon className="size-6 shrink-0 text-primary-text" />
       <div className="flex flex-col gap-1">
         <p className="text-lg font-semibold">{l10n.whatShouldWeWorkOn}</p>
         <p className="text-ui text-muted-foreground">{l10n.askAnythingOrStartFromOneOfThese}</p>

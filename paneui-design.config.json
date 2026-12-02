@@ -102,14 +102,5 @@
       "reason": "placeholder illustration standing in for a generated image, not an icon"
     }
   ],
-  "theme": "packages/tokens/styles/globals.css",
-  "platforms": {
-    "native": [
-      "packages/ui-native/src/**",
-      "apps/native/**"
-    ],
-    "shared": [
-      "packages/core/src/**"
-    ]
-  }
+  "theme": "packages/tokens/styles/globals.css"
 }

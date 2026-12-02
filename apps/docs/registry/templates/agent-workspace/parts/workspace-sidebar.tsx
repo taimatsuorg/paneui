@@ -8,9 +8,11 @@ import {
   EditIcon,
   MoonIcon,
   MoreHorizontalIcon,
+  PinFilledIcon,
   PinIcon,
   PlusIcon,
   SearchIcon,
+  SettingsIcon,
   SidebarIcon,
   SlidersIcon,
 } from "@paneui/ui/icons"
@@ -185,6 +187,7 @@ export function WorkspaceSidebar({
   activeThreadId,
   onSelectThread,
   onNewChat,
+  onOpenSettings,
   onHideSidebar,
   onOpenPalette,
   onToggleTheme,
@@ -207,6 +210,7 @@ export function WorkspaceSidebar({
   activeThreadId: string | null
   onSelectThread: (threadId: string) => void
   onNewChat: (projectId: string | null) => void
+  onOpenSettings: () => void
   onHideSidebar?: () => void
   onOpenPalette: () => void
   onToggleTheme: () => void
@@ -343,7 +347,10 @@ export function WorkspaceSidebar({
   return (
     <div className="flex h-full min-h-0 flex-col bg-shell select-none">
       {/* Top host bar */}
-      <div className="flex h-11 shrink-0 items-center justify-between gap-2 px-3 pt-1">
+      <div
+        data-slot="sidebar-top-bar"
+        className="flex h-11 shrink-0 items-center justify-between gap-2 border-b border-transparent px-3"
+      >
         <Menu>
           <MenuTrigger
             render={
@@ -355,9 +362,11 @@ export function WorkspaceSidebar({
               />
             }
           >
-            <span className="flex min-w-0 items-center gap-2">
+            <span className="inline-flex min-w-0 items-center gap-2">
               <GeneratedAvatar seed={activeHost.id} size="xs" />
-              <span className="truncate font-heading text-ui-lg font-semibold text-foreground">{activeHost.name}</span>
+              <span className="truncate font-heading text-ui-lg leading-none font-semibold text-foreground">
+                {activeHost.name}
+              </span>
               <ChevronDownIcon className="size-3.5 shrink-0 text-muted-foreground" />
             </span>
           </MenuTrigger>
@@ -486,7 +495,7 @@ export function WorkspaceSidebar({
                         : "opacity-0 group-hover/bot:opacity-100 group-focus-within/bot:opacity-100",
                     )}
                   >
-                    <PinIcon className="size-3" />
+                    {bot.pinned ? <PinFilledIcon className="size-3" /> : <PinIcon className="size-3" />}
                   </HeaderHoverAction>
                 </div>
               )
@@ -682,6 +691,31 @@ export function WorkspaceSidebar({
           </section>
         </div>
       </ScrollArea>
+
+      {/* Pinned bottom-left settings button */}
+      <div className="flex h-11 shrink-0 items-center justify-start border-t border-border/60 px-3">
+        <Tooltip>
+          <TooltipTrigger
+            render={
+              <Button
+                variant="ghost"
+                size="sm"
+                data-slot="sidebar-settings-btn"
+                aria-label="Open settings"
+                onClick={onOpenSettings}
+                className="-ms-1.5 text-muted-foreground"
+              />
+            }
+          >
+            <SettingsIcon data-icon="inline-start" />
+            <span className="leading-none">Settings</span>
+          </TooltipTrigger>
+          <TooltipContent side="top" align="start">
+            Settings
+            <TooltipKbd>⌘,</TooltipKbd>
+          </TooltipContent>
+        </Tooltip>
+      </div>
     </div>
   )
 }

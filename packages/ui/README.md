@@ -12,4 +12,4 @@ Components never import application code.
 - **Icons (`src/icons/index.tsx`)**: single rounded 24×24 outline icon set with shared `IconProps`. Check any new icon at 14px alongside existing glyphs with `tooling/scripts/icon-sheet.tsx`.
 - **Brand logos (`src/components/brand-icon.tsx`)**: wrap named exports (or `{ light, dark }` pairs) imported directly from `@ridemountainpig/svgl-react`; never use namespace imports (`import *`).
 
-Theme styles belong to `@paneui/tokens`; platform-independent state belongs to `@paneui/core`; Native components live in `@paneui/ui-native`; registry manifests live in `packages/registry/registry.json` ([Registry docs](../registry/README.md)).
+Theme styles belong to `@paneui/tokens`; platform-independent state belongs to `@paneui/core`; registry manifests live in `packages/registry/registry.json` ([Registry docs](../registry/README.md)).

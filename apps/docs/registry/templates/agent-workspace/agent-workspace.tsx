@@ -8,6 +8,7 @@ import {
   MoonIcon,
   PanelRightIcon,
   PlusIcon,
+  SettingsIcon,
   TerminalSquareIcon,
 } from "@paneui/ui/icons"
 import { cn } from "@paneui/ui/lib/utils"
@@ -28,6 +29,7 @@ import { TooltipProvider } from "@paneui/ui/components/tooltip"
 import { ChatStage } from "./parts/chat-stage"
 import { PreviewExpandedDialog } from "./parts/floating-previews"
 import { WorkspaceDock, type DockTab } from "./parts/workspace-dock"
+import { SettingsSidebar, SettingsStage, type SettingsSectionId } from "./parts/workspace-settings"
 import { WorkspaceSidebar } from "./parts/workspace-sidebar"
 import {
   DEMO_FILES,
@@ -84,7 +86,7 @@ function useIsMobile() {
  * preview cards, and a resizable Terminal / Files / Browser dock.
  */
 export function AgentWorkspace() {
-  const { toggle: toggleTheme } = useThemeToggle()
+  const { theme, setTheme, toggle: toggleTheme } = useThemeToggle()
   const mobile = useIsMobile()
 
   const [hostId, setHostId] = React.useState(HOSTS[0].id)
@@ -120,6 +122,8 @@ export function AgentWorkspace() {
   const [effort, setEffort] = React.useState("high")
 
   const [paletteOpen, setPaletteOpen] = React.useState(false)
+  const [settingsOpen, setSettingsOpen] = React.useState(false)
+  const [settingsSection, setSettingsSection] = React.useState<SettingsSectionId>("plugins")
   const [navDrawerOpen, setNavDrawerOpen] = React.useState(false)
   const [dockSheetOpen, setDockSheetOpen] = React.useState(false)
   const [reviewFiles, setReviewFiles] = React.useState<EditedFile[] | null>(null)
@@ -470,16 +474,38 @@ export function AgentWorkspace() {
     [activeBotId, activeThread, draftProjectId, selectThread],
   )
 
-  // Keyboard shortcuts: Cmd+K palette, Cmd+N new chat in active scope, Cmd+B toggle sidebar, Cmd+J toggle dock
+  const openSettings = React.useCallback(
+    (section?: SettingsSectionId) => {
+      if (section) setSettingsSection(section)
+      setSettingsOpen(true)
+      setNavDrawerOpen(false)
+      if (!mobile) {
+        outerGroupRef.current?.expand("sidebar")
+      }
+    },
+    [mobile],
+  )
+
+  // Keyboard shortcuts: Cmd+K palette, Cmd+, settings, Cmd+N new chat, Cmd+B sidebar, Cmd+J dock, Esc exits settings
   React.useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && settingsOpen && !paletteOpen && !expandedTab && reviewFiles === null) {
+        e.preventDefault()
+        setSettingsOpen(false)
+        return
+      }
       if (!(e.metaKey || e.ctrlKey) || e.altKey) return
       const key = e.key.toLowerCase()
       if (key === "k") {
         e.preventDefault()
         setPaletteOpen((v) => !v)
+      } else if (key === ",") {
+        e.preventDefault()
+        if (settingsOpen) setSettingsOpen(false)
+        else openSettings()
       } else if (key === "n") {
         e.preventDefault()
+        setSettingsOpen(false)
         startNewChat(activeProjectId)
       } else if (key === "b") {
         e.preventDefault()
@@ -495,7 +521,20 @@ export function AgentWorkspace() {
     }
     window.addEventListener("keydown", onKeyDown)
     return () => window.removeEventListener("keydown", onKeyDown)
-  }, [mobile, sidebarOpen, dockOpen, dockTab, activeProjectId, startNewChat, handleOpenDock])
+  }, [
+    mobile,
+    sidebarOpen,
+    dockOpen,
+    dockTab,
+    activeProjectId,
+    settingsOpen,
+    paletteOpen,
+    expandedTab,
+    reviewFiles,
+    openSettings,
+    startNewChat,
+    handleOpenDock,
+  ])
 
   const paletteItems = React.useMemo<CommandPaletteItem[]>(
     () => [
@@ -505,14 +544,31 @@ export function AgentWorkspace() {
         group: "Actions",
         shortcut: ["⌘", "N"],
         icon: PlusIcon,
-        onSelect: () => startNewChat(activeProjectId ?? projects[0]?.id ?? null),
+        onSelect: () => {
+          setSettingsOpen(false)
+          startNewChat(activeProjectId ?? projects[0]?.id ?? null)
+        },
       },
       {
         id: "new-standalone-chat",
         label: "New Standalone Chat",
         group: "Actions",
         icon: BotIcon,
-        onSelect: () => startNewChat(null),
+        onSelect: () => {
+          setSettingsOpen(false)
+          startNewChat(null)
+        },
+      },
+      {
+        id: "open-settings",
+        label: settingsOpen ? "Back to workspace" : "Open Settings",
+        group: "Panels",
+        shortcut: ["⌘", ","],
+        icon: SettingsIcon,
+        onSelect: () => {
+          if (settingsOpen) setSettingsOpen(false)
+          else openSettings()
+        },
       },
       {
         id: "toggle-previews",
@@ -527,14 +583,20 @@ export function AgentWorkspace() {
         group: "Panels",
         shortcut: ["⌘", "J"],
         icon: TerminalSquareIcon,
-        onSelect: () => handleOpenDock("terminal"),
+        onSelect: () => {
+          setSettingsOpen(false)
+          handleOpenDock("terminal")
+        },
       },
       {
         id: "open-files",
         label: "Open Workspace Files",
         group: "Panels",
         icon: FolderIcon,
-        onSelect: () => handleOpenDock("explorer"),
+        onSelect: () => {
+          setSettingsOpen(false)
+          handleOpenDock("explorer")
+        },
       },
       {
         id: "toggle-theme",
@@ -548,7 +610,10 @@ export function AgentWorkspace() {
         label: t.title,
         group: t.projectId ? "Projects" : "Chats",
         icon: BotIcon,
-        onSelect: () => selectThread(t.id),
+        onSelect: () => {
+          setSettingsOpen(false)
+          selectThread(t.id)
+        },
       })),
     ],
     [
@@ -556,6 +621,8 @@ export function AgentWorkspace() {
       projects,
       activeProjectId,
       summaryOpen,
+      settingsOpen,
+      openSettings,
       startNewChat,
       handleToggleSummary,
       handleOpenDock,
@@ -564,7 +631,17 @@ export function AgentWorkspace() {
     ],
   )
 
-  const sidebarNode = (
+  const sidebarNode = settingsOpen ? (
+    <SettingsSidebar
+      activeSection={settingsSection}
+      onSelectSection={(sec) => {
+        setSettingsSection(sec)
+        if (mobile) setNavDrawerOpen(false)
+      }}
+      onBack={() => setSettingsOpen(false)}
+      onHideSidebar={mobile ? undefined : () => outerGroupRef.current?.collapse("sidebar")}
+    />
+  ) : (
     <WorkspaceSidebar
       hosts={HOSTS}
       activeHost={activeHost}
@@ -584,6 +661,7 @@ export function AgentWorkspace() {
       activeThreadId={activeThreadId}
       onSelectThread={(id) => selectThread(id)}
       onNewChat={startNewChat}
+      onOpenSettings={() => openSettings()}
       onHideSidebar={mobile ? undefined : () => outerGroupRef.current?.collapse("sidebar")}
       onOpenPalette={() => setPaletteOpen(true)}
       onToggleTheme={() => toggleTheme()}
@@ -698,15 +776,43 @@ export function AgentWorkspace() {
     />
   )
 
+  const settingsStageNode = (
+    <SettingsStage
+      section={settingsSection}
+      onSelectSection={setSettingsSection}
+      onBack={() => setSettingsOpen(false)}
+      sidebarOpen={sidebarOpen}
+      onShowSidebar={() => outerGroupRef.current?.expand("sidebar")}
+      onOpenMobileNav={mobile ? () => setNavDrawerOpen(true) : undefined}
+      hosts={HOSTS}
+      activeHost={activeHost}
+      onSelectHost={setHostId}
+      bots={bots}
+      onTogglePinBot={handleTogglePinBot}
+      projects={projects}
+      onAddProject={handleAddProject}
+      runtime={runtime}
+      onRuntimeChange={setRuntime}
+      accessMode={accessMode}
+      onAccessModeChange={setAccessMode}
+      model={model}
+      onModelChange={setModel}
+      effort={effort}
+      onEffortChange={setEffort}
+      theme={theme ?? "light"}
+      onSelectTheme={(next) => setTheme(next)}
+    />
+  )
+
   return (
     <TooltipProvider>
-      <h1 className="sr-only">{activeThread?.title ?? "Agent Workspace"}</h1>
+      <h1 className="sr-only">{settingsOpen ? "Workspace Settings" : activeThread?.title ?? "Agent Workspace"}</h1>
       {mobile ? (
         <div className="flex h-dvh w-full flex-col overflow-hidden bg-shell text-foreground">
-          <div className="min-h-0 flex-1 overflow-hidden">{stageNode}</div>
+          <div className="min-h-0 flex-1 overflow-hidden">{settingsOpen ? settingsStageNode : stageNode}</div>
           <Drawer side="left" open={navDrawerOpen} onOpenChange={setNavDrawerOpen}>
             <DrawerContent showClose={false} className="w-76 p-0">
-              <DrawerTitle className="sr-only">Workspace navigation</DrawerTitle>
+              <DrawerTitle className="sr-only">{settingsOpen ? "Settings navigation" : "Workspace navigation"}</DrawerTitle>
               {sidebarNode}
             </DrawerContent>
           </Drawer>
@@ -738,29 +844,33 @@ export function AgentWorkspace() {
             <ResizableHandle variant="hidden" />
             <ResizablePanel id="stage-shell" minSize={50}>
               <div className={cn("flex h-full min-h-0 overflow-hidden bg-background", sidebarOpen && "border-s border-border")}>
-                <ResizablePanelGroup
-                  direction="horizontal"
-                  autoSaveId="agent-workspace-v3-content"
-                  handleRef={innerGroupRef}
-                >
-                  <ResizablePanel id="chat-stage" minSize="380px">
-                    {stageNode}
-                  </ResizablePanel>
-                  {dockOpen && <ResizableHandle />}
-                  {dockOpen && (
-                    <ResizablePanel
-                      id="dock"
-                      defaultSize={40}
-                      minSize="300px"
-                      collapsible
-                      onCollapsedChange={(c) => {
-                        if (c) setDockOpen(false)
-                      }}
-                    >
-                      {dockNode(false)}
+                {settingsOpen ? (
+                  settingsStageNode
+                ) : (
+                  <ResizablePanelGroup
+                    direction="horizontal"
+                    autoSaveId="agent-workspace-v3-content"
+                    handleRef={innerGroupRef}
+                  >
+                    <ResizablePanel id="chat-stage" minSize="380px">
+                      {stageNode}
                     </ResizablePanel>
-                  )}
-                </ResizablePanelGroup>
+                    {dockOpen && <ResizableHandle />}
+                    {dockOpen && (
+                      <ResizablePanel
+                        id="dock"
+                        defaultSize={40}
+                        minSize="300px"
+                        collapsible
+                        onCollapsedChange={(c) => {
+                          if (c) setDockOpen(false)
+                        }}
+                      >
+                        {dockNode(false)}
+                      </ResizablePanel>
+                    )}
+                  </ResizablePanelGroup>
+                )}
               </div>
             </ResizablePanel>
           </ResizablePanelGroup>

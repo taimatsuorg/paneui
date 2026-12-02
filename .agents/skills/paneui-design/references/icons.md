@@ -31,12 +31,10 @@ section labels), regular beside regular and medium text. Never set `strokeWidth`
 | --- | --- | --- | --- |
 | Nav item, rail, command palette | 16px | `text-muted-foreground`, active `text-foreground` | bare |
 | Inline in a button, badge or meta row | the control sets it | inherits | bare |
-| Card, header, notification or alert icon | the chip sets it | chip tone | `IconChip` |
+| Card, header, notification or alert icon | 16–24px | `text-muted-foreground` or semantic `-text` role | bare |
 | Brand mark in a header | 22px | `text-foreground` | bare |
 
-`IconChip` sizes `sm` 24 / `default` 32 / `lg` 40 / `xl` 48; tones neutral, primary, success, warning,
-destructive, solid. One size per list. Chips are squircles, never circles (circles are avatars and status
-dots). On an icon, `className` takes size, layout, a token colour, opacity and motion only, never a
+On an icon, `className` takes size, layout, a token colour, opacity and motion only, never a
 stroke width or an off-grid pixel size. Inline icons align with the first line of text. Icons beside a
 Button label take `data-icon="inline-start"` / `"inline-end"`; glyphs that point along the reading
 direction take `rtl:-scale-x-100` (`polish.md` › Icons).

@@ -3,7 +3,7 @@
 import * as React from "react"
 
 import { AppShell, AppShellHeader, AppShellMain } from "@paneui/ui/components/app-shell"
-import { IconChip } from "@paneui/ui/components/icon-chip"
+import { Avatar, AvatarFallback } from "@paneui/ui/components/avatar"
 import {
   NavigationMenu,
   NavigationMenuItem,
@@ -19,9 +19,9 @@ export default function AppShellTopNav() {
     <AppShell variant="window" shortcut={null} className="h-80 w-full max-w-xl">
       <AppShellHeader
         leading={
-          <IconChip tone="solid" size="sm">
-            <span className="text-ui-2xs font-semibold">N</span>
-          </IconChip>
+          <Avatar size="sm" shape="rounded">
+            <AvatarFallback>N</AvatarFallback>
+          </Avatar>
         }
       >
         <span className="text-ui font-semibold">Northwind</span>

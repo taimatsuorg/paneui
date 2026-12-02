@@ -81,7 +81,7 @@ const CATEGORIES = {
     "Rows2Icon",
     "SearchIcon",
     "GlobeIcon",
-    "PinIcon",
+    "MapPinIcon",
     "MoreHorizontalIcon",
     "MoreVerticalIcon",
     "GripVerticalIcon",
@@ -104,6 +104,7 @@ const CATEGORIES = {
     "MaximizeIcon",
     "EyeIcon",
     "EyeOffIcon",
+    "PinIcon",
   ]),
   Files: new Set([
     "FileIcon",
@@ -209,6 +210,12 @@ function categoryOf(componentName) {
   for (const [category, members] of Object.entries(CATEGORIES)) {
     if (members.has(componentName)) return category
   }
+  if (componentName.endsWith("FilledIcon")) {
+    const baseName = componentName.replace(/FilledIcon$/, "Icon")
+    for (const [category, members] of Object.entries(CATEGORIES)) {
+      if (members.has(baseName)) return category
+    }
+  }
   return "UI"
 }
 
@@ -249,7 +256,8 @@ const SYNONYMS = {
   filter: ["funnel", "sort"],
   refresh: ["reload", "sync", "retry"],
   globe: ["world", "web", "language", "internet"],
-  pin: ["location", "map", "marker"],
+  pin: ["pushpin", "thumbtack", "sticky", "fix", "top", "attach"],
+  map: ["location", "marker", "place", "gps"],
   star: ["favorite", "rating", "bookmark"],
   heart: ["like", "love", "favorite"],
   bolt: ["lightning", "fast", "zap", "flash", "energy"],

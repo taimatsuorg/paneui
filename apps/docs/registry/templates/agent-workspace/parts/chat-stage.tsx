@@ -206,7 +206,10 @@ export function ChatStage({
   return (
     <div className="flex h-full min-h-0 min-w-0 flex-col bg-background">
       {/* Top chrome bar */}
-      <header className="flex h-11 shrink-0 items-center gap-1 border-b border-border px-2.5">
+      <header
+        data-slot="stage-top-bar"
+        className="flex h-11 shrink-0 items-center gap-1 border-b border-border px-2.5"
+      >
         {onOpenMobileNav ? (
           <ChromeIconButton label="Open sidebar" shortcut="⌘B" onClick={onOpenMobileNav}>
             <SidebarIcon />
@@ -222,21 +225,27 @@ export function ChatStage({
           {activeProject ? (
             <>
               <FolderIcon className="hidden size-3.5 shrink-0 text-muted-foreground sm:block" />
-              <span className="hidden shrink-0 text-ui text-muted-foreground sm:inline">{activeProject.name}</span>
-              <span className="hidden text-muted-foreground sm:inline">/</span>
+              <span className="hidden shrink-0 items-center text-ui leading-none text-muted-foreground sm:inline-flex">
+                {activeProject.name}
+              </span>
+              <span className="hidden shrink-0 items-center text-ui leading-none text-muted-foreground sm:inline-flex">
+                /
+              </span>
             </>
           ) : null}
           <GeneratedAvatar seed={activeBot.avatarSeed} size="xs" />
           {parentThread && (
-            <span className="hidden max-w-40 shrink-0 truncate text-ui text-muted-foreground md:inline">
+            <span className="hidden max-w-40 shrink-0 items-center truncate text-ui leading-none text-muted-foreground md:inline-flex">
               {parentThread.title} /
             </span>
           )}
-          <span className="truncate text-ui font-medium text-foreground">
+          <span className="truncate text-ui leading-none font-medium text-foreground">
             {thread ? thread.title : "New Chat"}
           </span>
           {!activeProject && (
-            <span className="hidden shrink-0 text-ui text-muted-foreground md:inline">· Chats</span>
+            <span className="hidden shrink-0 items-center text-ui leading-none text-muted-foreground md:inline-flex">
+              · Chats
+            </span>
           )}
         </div>
 
@@ -255,7 +264,7 @@ export function ChatStage({
               }
             >
               <UploadIcon data-icon="inline-start" />
-              <span>{shareCopied ? "Copied" : "Share"}</span>
+              <span className="leading-none">{shareCopied ? "Copied" : "Share"}</span>
             </MenuTrigger>
             <MenuContent align="end" className="w-56">
               <MenuGroup>

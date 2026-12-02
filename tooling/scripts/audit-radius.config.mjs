@@ -12,11 +12,11 @@
  * allow: intentional findings to drop from the report. Every field is optional and all given
  *   fields must match: { page, scope (example id | "main-demo" | "site" | "portal" | "gallery"),
  *   slot, ancestorSlot, selector (substring of the reported selector), control (true for buttons,
- *   inputs, tabs, icon chips, badges, kbd), minInset (every flagged corner is inset ≥ this many px),
+ *   inputs, tabs, badges, kbd), minInset (every flagged corner is inset ≥ this many px),
  *   level ("must" | "should"), reason }.
  *   Always give a reason inline; see tooling/README.md and .agents/skills/paneui-design/references/foundations.md.
  */
-const MAIN = "main [role='tabpanel']"
+const MAIN = "main #preview section > div:nth-child(2)"
 
 export default {
   actions: [
@@ -53,7 +53,7 @@ export default {
       minInset: 9,
       level: "should",
       reason:
-        "Self-contained controls (buttons, icon chips, inputs) placed 9–15px in keep their own token radius; " +
+        "Self-contained controls (buttons, inputs) placed 9–15px in keep their own token radius; " +
         "concentric is enforced for surfaces (rows, panels, media) and for any inset ≤ 8px.",
     },
     {

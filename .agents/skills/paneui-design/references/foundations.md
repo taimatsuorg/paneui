@@ -68,18 +68,18 @@ utility (0.5px hairline, `rounded-shell`, 3px gap).
 
 ## Radius
 
-`--radius` is `0.875rem` (`xl`). Tokens are multiples of it, clamped at `--radius-max` (1rem, 16px):
+`--radius` is `0.5rem` (`m`). Tokens are multiples of it, clamped at `--radius-max` (1rem, 16px):
 
 | Token | × | Size | Use |
 | --- | --- | --- | --- |
-| `rounded-xs` (`2xs`) | 0.25 | 3.5px | carets, tiny marks |
-| `rounded-sm` | 0.5 | 7px | xs buttons, checkboxes |
-| `rounded-md` | 0.75 | 10.5px | tab indicators in a `p-0.5` list |
-| `rounded-lg` | 1 | 14px | buttons, inputs, triggers, tab lists, menu and select rows |
-| `rounded-xl` | 1.25 | 16px | cards, tables, code blocks (capped at `--radius-max`) |
-| `rounded-2xl` | 1.5 | 16px | menus and popups (`p-1`, rows 16 − 4 = 12px via `rounded-inner`), two-layer inset cards |
+| `rounded-xs` (`2xs`) | 0.25 | 2px | carets, tiny marks |
+| `rounded-sm` | 0.5 | 4px | xs buttons, checkboxes |
+| `rounded-md` | 0.75 | 6px | tab indicators in a `p-0.5` list |
+| `rounded-lg` | 1 | 8px | buttons, inputs, triggers, tab lists, menu and select rows |
+| `rounded-xl` | 1.25 | 10px | cards, tables, code blocks |
+| `rounded-2xl` | 1.5 | 12px | menus and popups (`p-1`, rows 12 − 4 = 8px via `rounded-inner`), two-layer inset cards |
 | `rounded-3xl` | 2 | 16px | containers holding controls 8px in (prompt bars, composers, rails), dialogs |
-| `rounded-shell` | 1.5 | 16px | the rail's inset panel |
+| `rounded-shell` | 1.5 | 12px | the rail's inset panel |
 | `rounded-4xl`, `rounded-5xl` | | 16px | old names at the cap; don't use |
 
 Buttons, toggles, tab lists and segmented wells read `rounded-control` (`rounded-control-sm` at xs, and

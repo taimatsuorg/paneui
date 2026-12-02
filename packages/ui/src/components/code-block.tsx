@@ -251,13 +251,13 @@ function CodeBlock({
   if (grouped) return content
 
   const shownIcon = icon === false ? null : (icon ?? titleIcon(title, language))
-  const copyButton = copyable ? <CodeCopyButton value={() => codeText(contentRef.current)} /> : null
+  const copyButton = copyable ? <CodeCopyButton className="rounded-inner" value={() => codeText(contentRef.current)} /> : null
 
   return (
     <div
       data-slot="code-block"
       className={cn(
-        "group/code relative overflow-hidden rounded-xl bg-code text-ui text-foreground shadow-raised",
+        "group/code relative frame-xl frame-inset-1.5 overflow-hidden bg-code text-ui text-foreground shadow-raised",
         // Touch screens always show the floating copy button, so the code scrolls in the space
         // left of it instead of sliding underneath.
         !header && copyButton && "pointer-coarse:[&>[data-slot=scroll-area]]:me-11",
@@ -274,7 +274,7 @@ function CodeBlock({
         </div>
       )}
       {!header && copyButton && (
-        <div className="absolute top-2 right-2 z-10 rounded-control bg-code/80 opacity-0 backdrop-blur-sm transition-opacity duration-150 group-hover/code:opacity-100 group-focus-within/code:opacity-100 pointer-coarse:opacity-100">
+        <div className="absolute top-2 right-2 z-10 rounded-inner bg-code/80 opacity-0 backdrop-blur-sm transition-opacity duration-150 group-hover/code:opacity-100 group-focus-within/code:opacity-100 pointer-coarse:opacity-100">
           {copyButton}
         </div>
       )}

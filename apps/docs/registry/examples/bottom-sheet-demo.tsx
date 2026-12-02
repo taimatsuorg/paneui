@@ -1,6 +1,6 @@
 "use client"
 
-import { CalendarIcon, ClockIcon, PinIcon } from "@paneui/ui/icons"
+import { CalendarIcon, ClockIcon, MapPinIcon } from "@paneui/ui/icons"
 import {
   BottomSheet,
   BottomSheetBody,
@@ -16,9 +16,9 @@ import { Button } from "@paneui/ui/components/button"
 
 const stops = [
   { icon: ClockIcon, title: "08:10 · Leave home", detail: "Taxi booked, 25 min to the airport" },
-  { icon: PinIcon, title: "09:05 · HKG Terminal 1", detail: "Check-in row H, bag drop opens 08:40" },
+  { icon: MapPinIcon, title: "09:05 · HKG Terminal 1", detail: "Check-in row H, bag drop opens 08:40" },
   { icon: CalendarIcon, title: "10:45 · CX 520 to Tokyo", detail: "Seat 32A, gate shown 90 min before" },
-  { icon: PinIcon, title: "15:50 · Arrive HND", detail: "Keikyu line to Shinagawa, 15 min" },
+  { icon: MapPinIcon, title: "15:50 · Arrive HND", detail: "Keikyu line to Shinagawa, 15 min" },
   { icon: ClockIcon, title: "17:30 · Hotel check-in", detail: "Confirmation sent to your inbox" },
 ]
 

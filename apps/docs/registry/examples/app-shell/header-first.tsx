@@ -12,8 +12,8 @@ import {
   SidebarItem,
   SidebarMenu,
 } from "@paneui/ui/components/animated-sidebar"
+import { Avatar, AvatarFallback } from "@paneui/ui/components/avatar"
 import { Button } from "@paneui/ui/components/button"
-import { IconChip } from "@paneui/ui/components/icon-chip"
 
 type NavItem = { id: string; label: string; icon: React.ComponentType; badge?: number }
 
@@ -44,9 +44,9 @@ export default function AppShellHeaderFirst() {
   return (
     <AppShell variant="window" shortcut={null} className="h-104 w-full max-w-3xl">
       <AppShellHeader>
-        <IconChip tone="solid" size="sm">
-          <span className="text-ui-2xs font-semibold">N</span>
-        </IconChip>
+        <Avatar size="sm" shape="rounded">
+          <AvatarFallback>N</AvatarFallback>
+        </Avatar>
         <span className="text-ui font-semibold">Northwind</span>
         <Button variant="ghost" size="icon-sm" aria-label="Search" className="ml-auto">
           <SearchIcon />
