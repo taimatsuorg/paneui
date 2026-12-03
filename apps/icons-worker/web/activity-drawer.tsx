@@ -2,6 +2,7 @@ import * as React from "react";
 
 import { Button } from "@paneui/ui/components/button";
 import { Drawer, DrawerBody, DrawerContent, DrawerHeader, DrawerTitle } from "@paneui/ui/components/drawer";
+import { EmptyState, EmptyStateIcon, EmptyStateTitle } from "@paneui/ui/components/empty-state";
 import {
   HeatCalendar,
   HeatCalendarGrid,
@@ -10,6 +11,7 @@ import {
   type HeatCalendarDatum,
   type HeatCalendarSelection,
 } from "@paneui/ui/components/heat-calendar";
+import { StatCard, StatCardLabel, StatCardValue } from "@paneui/ui/components/stat-card";
 import { PlugIcon, RefreshIcon, ShapesIcon } from "@paneui/ui/icons";
 
 import {
@@ -62,22 +64,22 @@ export function ActivityDrawer({
         <DrawerBody className="flex flex-col gap-5">
           {/* Summary metrics */}
           <div className="grid grid-cols-2 gap-2">
-            <div className="rounded-xl bg-shell p-3">
-              <div className="text-ui-xs text-muted-foreground">
+            <StatCard className="gap-1 p-3.5">
+              <StatCardLabel className="text-ui-xs">
                 <T en="Total icons" zh="图标总数" />
-              </div>
-              <div className="mt-1 font-mono text-lg font-semibold text-foreground tabular-nums">
+              </StatCardLabel>
+              <StatCardValue className="font-mono text-xl">
                 {stats.total || icons.length}
-              </div>
-            </div>
-            <div className="rounded-xl bg-shell p-3">
-              <div className="text-ui-xs text-muted-foreground">
+              </StatCardValue>
+            </StatCard>
+            <StatCard className="gap-1 p-3.5">
+              <StatCardLabel className="text-ui-xs">
                 <T en="Added via MCP" zh="MCP 云端新增" />
-              </div>
-              <div className="mt-1 font-mono text-lg font-semibold text-foreground tabular-nums">
+              </StatCardLabel>
+              <StatCardValue className="font-mono text-xl">
                 {stats.mcpAdded}
-              </div>
-            </div>
+              </StatCardValue>
+            </StatCard>
           </div>
 
           <div className="flex items-center gap-2">
@@ -183,7 +185,7 @@ export function ActivityDrawer({
                   );
                 })}
               </ul>
-            ) : (
+            ) : icons.length > 0 ? (
               <ul className="flex flex-col gap-1">
                 {icons.slice(0, 8).map((item) => (
                   <li key={item.name}>
@@ -202,6 +204,15 @@ export function ActivityDrawer({
                   </li>
                 ))}
               </ul>
+            ) : (
+              <EmptyState variant="outline" size="sm">
+                <EmptyStateIcon>
+                  <ShapesIcon />
+                </EmptyStateIcon>
+                <EmptyStateTitle className="text-ui">
+                  <T en="No recent updates" zh="暂无更新记录" />
+                </EmptyStateTitle>
+              </EmptyState>
             )}
           </div>
         </DrawerBody>
