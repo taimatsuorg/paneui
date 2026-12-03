@@ -39,6 +39,7 @@ export default {
         { name: "commands", type: "{ name, description?, hint? }[]", description: { en: "Offered after a leading `/`.", zh: "在以 `/` 开头时提供。" } },
         { name: "toolbarStart / toolbarEnd", type: "ReactNode", description: { en: "Controls such as mode, model and effort pickers.", zh: "模式、模型和 effort 选择器等控件。" } },
         { name: "header", type: "ReactNode", description: { en: "Stacked above the input: banners, approvals, queued messages.", zh: "堆叠在输入框上方：横幅、审批、排队消息。" } },
+        { name: "footer", type: "ReactNode", description: { en: "Attached bottom tray below the main card for workspace or branch metadata.", zh: "主输入框下方的底部托盘，用于展示项目、分支或集成状态。" } },
         { name: "value / defaultValue / onValueChange", type: "string / string / (value: string) => void", description: { en: "Controlled or uncontrolled text.", zh: "受控或非受控文本。" } },
       ],
       dataAttributes: [{ name: "data-busy", description: { en: "Present while busy.", zh: "忙碌时显示。" } }],

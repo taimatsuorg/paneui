@@ -1949,8 +1949,10 @@
         "@paneui/dialog",
         "@paneui/drawer",
         "@paneui/edited-files-card",
+        "@paneui/empty-state",
         "@paneui/file-diff",
         "@paneui/file-tree",
+        "@paneui/hover-card",
         "@paneui/input",
         "@paneui/kbd",
         "@paneui/loader",
@@ -1994,6 +1996,11 @@
           "path": "apps/docs/registry/templates/agent-workspace/parts/workspace-store.ts",
           "type": "registry:component",
           "target": "components/agent-workspace/parts/workspace-store.ts"
+        },
+        {
+          "path": "apps/docs/registry/templates/agent-workspace/parts/entity-menu.tsx",
+          "type": "registry:component",
+          "target": "components/agent-workspace/parts/entity-menu.tsx"
         },
         {
           "path": "apps/docs/registry/templates/agent-workspace/parts/workspace-sidebar.tsx",
@@ -4884,6 +4891,7 @@
       "registryDependencies": [
         "@paneui/theme",
         "@paneui/icons",
+        "@paneui/hover-card",
         "@paneui/loader"
       ],
       "files": [

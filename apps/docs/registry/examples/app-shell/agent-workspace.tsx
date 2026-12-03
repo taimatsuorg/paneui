@@ -89,7 +89,7 @@ export default function AppShellAgentWorkspaceDemo() {
                   key={bot.id}
                   label={bot.name}
                   description={bot.role}
-                  icon={<GeneratedAvatar seed={bot.seed} size="sm" />}
+                  icon={<GeneratedAvatar seed={bot.seed} variant="ghost" size="sm" />}
                   active={activeBotId === bot.id}
                   onClick={() => setActiveBotId(bot.id)}
                 />

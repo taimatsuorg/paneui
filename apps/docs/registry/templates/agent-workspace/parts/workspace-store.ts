@@ -25,6 +25,8 @@ export type WorkspaceProject = {
   id: string
   name: string
   path: string
+  branch: string
+  branches: string[]
   defaultExpanded: boolean
 }
 
@@ -83,6 +85,9 @@ export type WorkspaceThread = {
   parentId?: string
   title: string
   updatedLabel?: string
+  updatedAtLabel?: string
+  pinned?: boolean
+  archived?: boolean
   running?: boolean
   unread?: boolean
   previewTabIds?: string[]
@@ -105,21 +110,21 @@ export const HOSTS: HostProfile[] = [
 ]
 
 export const INITIAL_BOTS: CustomBot[] = [
-  { id: "architect", name: "Architect", role: "Specs & orchestration", avatarSeed: "bot-architect-01", provider: "claude", defaultModel: "claude-opus-4", pinned: true },
-  { id: "builder", name: "Code Builder", role: "Edits & diffs", avatarSeed: "bot-builder-02", provider: "codex", defaultModel: "gpt-5.4", pinned: true },
-  { id: "researcher", name: "Web Auditor", role: "Parallel web audit", avatarSeed: "bot-auditor-03", provider: "gemini", defaultModel: "gemini-2.5", pinned: true },
-  { id: "reviewer", name: "Reviewer", role: "Security & guardrails", avatarSeed: "bot-reviewer-04", provider: "custom", glyph: "shield", defaultModel: "claude-sonnet-4", pinned: true },
-  { id: "craft", name: "UI Craft", role: "Tokens & layout", avatarSeed: "bot-craft-05", provider: "custom", glyph: "palette", defaultModel: "gpt-5.4", pinned: true },
-  { id: "runner", name: "Test Runner", role: "Tests & shell tasks", avatarSeed: "bot-runner-06", provider: "custom", glyph: "terminal", defaultModel: "claude-sonnet-4", pinned: true },
+  { id: "architect", name: "Architect", role: "Specs & orchestration", avatarSeed: "bot-architect-01", provider: "claude", defaultModel: "claude-opus-4", pinned: false },
+  { id: "builder", name: "Code Builder", role: "Edits & diffs", avatarSeed: "bot-builder-02", provider: "codex", defaultModel: "gpt-5.4", pinned: false },
+  { id: "researcher", name: "Web Auditor", role: "Parallel web audit", avatarSeed: "bot-auditor-03", provider: "gemini", defaultModel: "gemini-2.5", pinned: false },
+  { id: "reviewer", name: "Reviewer", role: "Security & guardrails", avatarSeed: "bot-reviewer-04", provider: "custom", glyph: "shield", defaultModel: "claude-sonnet-4", pinned: false },
+  { id: "craft", name: "UI Craft", role: "Tokens & layout", avatarSeed: "bot-craft-05", provider: "custom", glyph: "palette", defaultModel: "gpt-5.4", pinned: false },
+  { id: "runner", name: "Test Runner", role: "Tests & shell tasks", avatarSeed: "bot-runner-06", provider: "custom", glyph: "terminal", defaultModel: "claude-sonnet-4", pinned: false },
   { id: "docs-writer", name: "Docs Writer", role: "Release guides & API notes", avatarSeed: "bot-docs-07", provider: "claude", defaultModel: "claude-sonnet-4", pinned: false },
   { id: "schema-tuner", name: "Schema Tuner", role: "Registry & migrations", avatarSeed: "bot-schema-08", provider: "custom", glyph: "bot", defaultModel: "gpt-5.4", pinned: false },
   { id: "browser-probe", name: "Browser Probe", role: "Contrast & RTL checks", avatarSeed: "bot-probe-09", provider: "gemini", defaultModel: "gemini-2.5", pinned: false },
 ]
 
 export const INITIAL_PROJECTS: WorkspaceProject[] = [
-  { id: "proj-web", name: "paneui-web", path: "~/dev/paneui-web", defaultExpanded: true },
-  { id: "proj-cli", name: "tokens-cli", path: "~/dev/tokens-cli", defaultExpanded: true },
-  { id: "proj-docs", name: "docs-edge", path: "~/dev/docs-edge", defaultExpanded: false },
+  { id: "proj-web", name: "paneui-web", path: "~/dev/paneui-web", branch: "dev", branches: ["dev", "main", "feat/app-shell"], defaultExpanded: true },
+  { id: "proj-cli", name: "tokens-cli", path: "~/dev/tokens-cli", branch: "main", branches: ["main", "feat/init-css", "release/v1.4"], defaultExpanded: true },
+  { id: "proj-docs", name: "docs-edge", path: "~/dev/docs-edge", branch: "dev", branches: ["dev", "main", "docs/tokens"], defaultExpanded: false },
 ]
 
 export const MODELS = [
@@ -224,6 +229,7 @@ export const INITIAL_THREADS: WorkspaceThread[] = [
     projectId: "proj-web",
     title: "Audit staging routes and patch tokens",
     updatedLabel: "12m",
+    updatedAtLabel: "Updated Dec 2, 16:04",
     previewTabIds: ["tab-billing", "tab-directory", "tab-portal"],
     outputs: [],
     sources: [
@@ -335,6 +341,7 @@ export const INITIAL_THREADS: WorkspaceThread[] = [
     parentId: "thread-contrast-audit",
     title: "Verify dark billing contrast",
     updatedLabel: "8m",
+    updatedAtLabel: "Updated Dec 2, 16:08",
     previewTabIds: ["tab-billing"],
     sources: [
       {
@@ -371,6 +378,7 @@ export const INITIAL_THREADS: WorkspaceThread[] = [
     parentId: "thread-contrast-audit",
     title: "Patch preview card shadows",
     updatedLabel: "now",
+    updatedAtLabel: "Updated just now",
     running: true,
     entries: [
       {
@@ -392,6 +400,7 @@ export const INITIAL_THREADS: WorkspaceThread[] = [
     projectId: "proj-web",
     title: "Refactor split pane keyboard navigation",
     updatedLabel: "26m",
+    updatedAtLabel: "Updated Dec 2, 15:50",
     running: true,
     sources: [
       {
@@ -427,6 +436,7 @@ export const INITIAL_THREADS: WorkspaceThread[] = [
     projectId: "proj-cli",
     title: "Prepare design token migration notes",
     updatedLabel: "1h",
+    updatedAtLabel: "Updated Dec 2, 14:20",
     unread: true,
     sources: [
       {
@@ -462,6 +472,7 @@ export const INITIAL_THREADS: WorkspaceThread[] = [
     projectId: "proj-docs",
     title: "Add RTL logical padding audit",
     updatedLabel: "2d",
+    updatedAtLabel: "Updated Nov 30, 18:10",
     sources: [
       {
         id: "src-rtl-sidebar",
@@ -489,6 +500,8 @@ export const INITIAL_THREADS: WorkspaceThread[] = [
     botId: "docs-writer",
     projectId: null,
     title: "Compare streaming markdown parsers",
+    updatedLabel: "40m",
+    updatedAtLabel: "Updated Dec 2, 15:35",
     sources: [
       {
         id: "src-md-web",
@@ -516,6 +529,8 @@ export const INITIAL_THREADS: WorkspaceThread[] = [
     botId: "craft",
     projectId: null,
     title: "Draft release changelog copy",
+    updatedLabel: "1h",
+    updatedAtLabel: "Updated Dec 2, 14:40",
     unread: true,
     sources: [
       {

@@ -7,26 +7,32 @@ import {
   ChevronDownIcon,
   CopyIcon,
   FolderIcon,
+  GitBranchIcon,
   LinkIcon,
   ListIcon,
   MonitorIcon,
+  MoreHorizontalIcon,
   PanelRightIcon,
+  PlugIcon,
   ShieldIcon,
   SidebarIcon,
   UploadIcon,
 } from "@paneui/ui/icons"
 import { cn } from "@paneui/ui/lib/utils"
 import { AgentComposer } from "@paneui/ui/blocks/agent-composer/agent-composer"
+import { BrandIcon, type BrandIconSource } from "@paneui/ui/components/brand-icon"
 import { Button } from "@paneui/ui/components/button"
 import { GeneratedAvatar } from "@paneui/ui/components/generated-avatar"
-import { Menu, MenuContent, MenuGroup, MenuItem, MenuLabel, MenuTrigger } from "@paneui/ui/components/menu"
+import { Menu, MenuContent, MenuGroup, MenuItem, MenuLabel, MenuSeparator, MenuTrigger } from "@paneui/ui/components/menu"
 import { MessageScroller } from "@paneui/ui/components/message-scroller"
 import { ModePicker, ThinkingModelPicker } from "@paneui/ui/components/model-picker"
 import { Tooltip, TooltipContent, TooltipKbd, TooltipTrigger } from "@paneui/ui/components/tooltip"
 
 import { FloatingPreviews, WorkspaceSummaryCard } from "./floating-previews"
+import { WorkspaceEntityMenu } from "./entity-menu"
 import { ProviderIcon } from "./provider-icon"
 import { TimelineView } from "./timeline-view"
+import type { McpEntry, SkillEntry } from "./workspace-settings"
 import {
   ACCESS_MODES,
   DEMO_FILES,
@@ -46,6 +52,91 @@ import {
   type WorkspaceSource,
   type WorkspaceThread,
 } from "./workspace-store"
+
+function TitleRenameTrigger({
+  activeTitle,
+  ...props
+}: React.ComponentProps<"button"> & { activeTitle: string }) {
+  return (
+    <button
+      type="button"
+      data-slot="stage-title-trigger"
+      className="min-w-0 cursor-pointer truncate rounded-lg px-2 py-1 text-start text-ui font-medium text-foreground transition-colors duration-150 outline-none hover:bg-fill-hover focus-visible:bg-fill-hover focus-visible:ring-2 focus-visible:ring-ring"
+      {...props}
+    >
+      {activeTitle}
+    </button>
+  )
+}
+
+function PluginMenuGlyph({
+  title,
+  brandIcon,
+}: {
+  title: string
+  brandIcon?: BrandIconSource
+}) {
+  if (brandIcon) return <BrandIcon icon={brandIcon} size={14} title={title} />
+  return <PlugIcon />
+}
+
+function PluginsFooterButton({
+  brandItems,
+  totalConnected,
+  overflowCount,
+  ...props
+}: React.ComponentProps<"button"> & {
+  brandItems: { id: string; title: string; brandIcon: BrandIconSource }[]
+  totalConnected: number
+  overflowCount: number
+}) {
+  return (
+    <button
+      type="button"
+      data-slot="composer-plugins-trigger"
+      aria-label={`Connected Plugins and MCPs (${totalConnected})`}
+      className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-2 py-0.5 text-ui-xs text-muted-foreground transition-colors duration-150 outline-none hover:bg-fill-hover hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring data-[popup-open]:bg-fill-active data-[popup-open]:text-foreground"
+      {...props}
+    >
+      <span className="hidden sm:inline">Plugins &amp; MCPs</span>
+      {totalConnected === 0 ? (
+        <PlugIcon className="size-3.5 shrink-0" />
+      ) : (
+        <span className="inline-flex items-center gap-1">
+          {brandItems.map((item) => (
+            <span key={item.id} className="inline-flex shrink-0 items-center justify-center">
+              <BrandIcon icon={item.brandIcon} size={14} title={item.title} />
+            </span>
+          ))}
+          {overflowCount > 0 && (
+            <span className="font-mono text-ui-2xs text-muted-foreground/80 tabular-nums">
+              +{overflowCount}
+            </span>
+          )}
+        </span>
+      )}
+    </button>
+  )
+}
+
+function BranchPickerButton({
+  branch,
+  ...props
+}: React.ComponentProps<"button"> & { branch: string }) {
+  return (
+    <button
+      type="button"
+      data-slot="composer-branch-trigger"
+      aria-label={`Git branch ${branch}`}
+      className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-full px-2 py-0.5 text-ui-xs text-muted-foreground transition-colors duration-150 outline-none hover:bg-fill-hover hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring data-[popup-open]:bg-fill-active data-[popup-open]:text-foreground"
+      {...props}
+    >
+      <GitBranchIcon className="size-3.5 shrink-0" />
+      <span className="font-mono">{branch}</span>
+      <ChevronDownIcon className="size-3 shrink-0 opacity-70" />
+    </button>
+  )
+}
 
 function ChromeIconButton({
   dataSlot,
@@ -94,10 +185,29 @@ export function ChatStage({
   sidebarOpen,
   onShowSidebar,
   onOpenMobileNav,
+  viewMode,
   activeBot,
   activeProject,
   parentThread,
   thread,
+  draftTitle,
+  editingTitle,
+  onEditingTitleChange,
+  onRenameBot,
+  onRenameThread,
+  onRenameDraft,
+  onTogglePinBot,
+  onTogglePinThread,
+  onArchiveThread,
+  onChangeProjectBranch,
+  onSplitRight,
+  onSplitDown,
+  onReplaceWithNew,
+  skills,
+  mcps,
+  onToggleSkill,
+  onToggleMcp,
+  onOpenPluginsSettings,
   agentTabs,
   focusedTabId,
   outputs,
@@ -137,10 +247,29 @@ export function ChatStage({
   sidebarOpen: boolean
   onShowSidebar: () => void
   onOpenMobileNav?: () => void
+  viewMode: "bot" | "thread"
   activeBot: CustomBot
   activeProject: WorkspaceProject | null
   parentThread: WorkspaceThread | null
   thread: WorkspaceThread | null
+  draftTitle: string
+  editingTitle: boolean
+  onEditingTitleChange: (editing: boolean) => void
+  onRenameBot: (botId: string, name: string) => void
+  onRenameThread: (threadId: string, title: string) => void
+  onRenameDraft: (title: string) => void
+  onTogglePinBot: (botId: string) => void
+  onTogglePinThread: (threadId: string) => void
+  onArchiveThread: (threadId: string) => void
+  onChangeProjectBranch: (projectId: string, branch: string) => void
+  onSplitRight: () => void
+  onSplitDown: () => void
+  onReplaceWithNew: () => void
+  skills: SkillEntry[]
+  mcps: McpEntry[]
+  onToggleSkill: (id: string, checked: boolean) => void
+  onToggleMcp: (id: string, checked: boolean) => void
+  onOpenPluginsSettings: () => void
   agentTabs: AgentPreviewTab[]
   focusedTabId: string | null
   outputs: WorkspaceOutput[]
@@ -178,9 +307,47 @@ export function ChatStage({
   composerRef: React.RefObject<HTMLTextAreaElement | null>
 }) {
   const [draft, setDraft] = React.useState("")
+  const [titleDraft, setTitleDraft] = React.useState("")
   const [shareCopied, setShareCopied] = React.useState(false)
   const shareTimerRef = React.useRef<number | undefined>(undefined)
+  const titleInputRef = React.useRef<HTMLInputElement>(null)
   React.useEffect(() => () => window.clearTimeout(shareTimerRef.current), [])
+
+  const isBotView = viewMode === "bot"
+  const activeTitle = isBotView ? activeBot.name : (thread ? thread.title : draftTitle)
+
+  React.useEffect(() => {
+    if (editingTitle) {
+      setTitleDraft(activeTitle)
+      requestAnimationFrame(() => {
+        titleInputRef.current?.focus()
+        titleInputRef.current?.select()
+      })
+    }
+  }, [editingTitle, activeTitle])
+
+  const commitTitleRename = React.useCallback(() => {
+    const trimmed = titleDraft.trim()
+    if (trimmed) {
+      if (isBotView) {
+        onRenameBot(activeBot.id, trimmed)
+      } else if (thread) {
+        onRenameThread(thread.id, trimmed)
+      } else {
+        onRenameDraft(trimmed)
+      }
+    }
+    onEditingTitleChange(false)
+  }, [
+    titleDraft,
+    isBotView,
+    activeBot.id,
+    thread,
+    onRenameBot,
+    onRenameThread,
+    onRenameDraft,
+    onEditingTitleChange,
+  ])
 
   const copyShareText = React.useCallback((text: string) => {
     void navigator.clipboard?.writeText(text)?.catch(() => {})
@@ -189,8 +356,132 @@ export function ChatStage({
     shareTimerRef.current = window.setTimeout(() => setShareCopied(false), 1600)
   }, [])
 
+  const shareSummaryText = React.useMemo(() => {
+    const lines = [
+      `# ${activeTitle}`,
+      "",
+      `- Outputs: ${outputs.length > 0 ? outputs.map((o) => o.title).join(", ") : "None"}`,
+      `- Subagents: ${subagents.length}`,
+      `- Sources: ${sources.length > 0 ? sources.map((s) => s.label).join(", ") : "None"}`,
+    ]
+    return lines.join("\n")
+  }, [activeTitle, outputs, subagents.length, sources])
+
+  const shareUrl =
+    typeof window !== "undefined"
+      ? isBotView
+        ? `${window.location.origin}/templates/agent-workspace/?bot=${encodeURIComponent(activeBot.id)}`
+        : `${window.location.origin}/templates/agent-workspace/?thread=${encodeURIComponent(thread?.id ?? "new")}`
+      : ""
+
   const runtimeLabel = RUNTIMES.find((r) => r.id === runtime)?.label ?? "Local"
   const summaryToggleActive = onOpenMobileNav ? summaryOpen : summaryRailVisible
+  const renameTooltip = isBotView ? "Edit bot name" : "Edit conversation title"
+
+  const enabledMcps = React.useMemo(() => mcps.filter((m) => m.enabled), [mcps])
+  const enabledSkills = React.useMemo(() => skills.filter((s) => s.enabled), [skills])
+  const totalConnected = enabledMcps.length + enabledSkills.length
+  const connectedBrandItems = React.useMemo(() => {
+    const out: { id: string; title: string; brandIcon: BrandIconSource }[] = []
+    for (const m of enabledMcps) {
+      if (m.brandIcon) out.push({ id: m.id, title: m.title, brandIcon: m.brandIcon })
+    }
+    for (const s of enabledSkills) {
+      if (s.brandIcon) out.push({ id: s.id, title: s.title, brandIcon: s.brandIcon })
+    }
+    return out
+  }, [enabledMcps, enabledSkills])
+  const shownBrandItems = connectedBrandItems.slice(0, 4)
+  const overflowCount = Math.max(0, totalConnected - shownBrandItems.length)
+  const pluginQuickList = React.useMemo(
+    () => skills.filter((s) => s.brandIcon).slice(0, 6),
+    [skills],
+  )
+
+  const composerFooter =
+    !isBotView && activeProject ? (
+      <>
+        <div className="flex min-w-0 items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => onOpenDock("explorer")}
+            title={activeProject.path}
+            data-slot="composer-project-badge"
+            className="inline-flex min-w-0 cursor-pointer items-center gap-1.5 rounded-full px-2 py-0.5 text-ui-xs font-medium text-foreground/85 transition-colors duration-150 outline-none hover:bg-fill-hover hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            <FolderIcon className="size-3.5 shrink-0 text-info-text" />
+            <span className="truncate">{activeProject.name}</span>
+          </button>
+
+          <Menu>
+            <MenuTrigger
+              render={<BranchPickerButton branch={activeProject.branch} />}
+            />
+            <MenuContent side="top" align="start" className="w-48">
+              <MenuGroup>
+                <MenuLabel>Switch branch</MenuLabel>
+                {activeProject.branches.map((branchName) => (
+                  <MenuItem
+                    key={branchName}
+                    onClick={() => onChangeProjectBranch(activeProject.id, branchName)}
+                  >
+                    <GitBranchIcon />
+                    <span className="min-w-0 flex-1 truncate font-mono">{branchName}</span>
+                    {branchName === activeProject.branch && <CheckIcon className="text-foreground" />}
+                  </MenuItem>
+                ))}
+              </MenuGroup>
+            </MenuContent>
+          </Menu>
+        </div>
+
+        <Menu>
+          <MenuTrigger
+            render={
+              <PluginsFooterButton
+                brandItems={shownBrandItems}
+                totalConnected={totalConnected}
+                overflowCount={overflowCount}
+              />
+            }
+          />
+          <MenuContent side="top" align="end" className="w-64">
+            <MenuGroup>
+              <MenuLabel>MCPs</MenuLabel>
+              {mcps.map((server) => (
+                <MenuItem
+                  key={server.id}
+                  onClick={() => onToggleMcp(server.id, !server.enabled)}
+                >
+                  <PluginMenuGlyph title={server.title} brandIcon={server.brandIcon} />
+                  <span className="min-w-0 flex-1 truncate">{server.title}</span>
+                  {server.enabled && <CheckIcon className="text-foreground" />}
+                </MenuItem>
+              ))}
+            </MenuGroup>
+            <MenuSeparator />
+            <MenuGroup>
+              <MenuLabel>Plugins</MenuLabel>
+              {pluginQuickList.map((plugin) => (
+                <MenuItem
+                  key={plugin.id}
+                  onClick={() => onToggleSkill(plugin.id, !plugin.enabled)}
+                >
+                  <PluginMenuGlyph title={plugin.title} brandIcon={plugin.brandIcon} />
+                  <span className="min-w-0 flex-1 truncate">{plugin.title}</span>
+                  {plugin.enabled && <CheckIcon className="text-foreground" />}
+                </MenuItem>
+              ))}
+            </MenuGroup>
+            <MenuSeparator />
+            <MenuItem onClick={onOpenPluginsSettings}>
+              <PlugIcon />
+              <span>Manage Plugins &amp; MCPs</span>
+            </MenuItem>
+          </MenuContent>
+        </Menu>
+      </>
+    ) : undefined
 
   const modelOptions = React.useMemo(
     () =>
@@ -220,33 +511,95 @@ export function ChatStage({
           </ChromeIconButton>
         ) : null}
 
-        {/* Center breadcrumb */}
-        <div className="flex min-w-0 flex-1 items-center gap-2 px-2">
-          {activeProject ? (
+        {/* Center breadcrumb: bot avatar + name in Bot mode, project / title in Project mode, pure title in Chat mode */}
+        <div className="flex min-w-0 flex-1 items-center gap-1.5 px-2">
+          {isBotView ? (
+            <GeneratedAvatar seed={activeBot.avatarSeed} variant="ghost" size="xs" />
+          ) : activeProject ? (
             <>
-              <FolderIcon className="hidden size-3.5 shrink-0 text-muted-foreground sm:block" />
-              <span className="hidden shrink-0 items-center text-ui leading-none text-muted-foreground sm:inline-flex">
+              <span
+                title={activeProject.path}
+                className="hidden shrink-0 items-center text-ui text-muted-foreground sm:inline-flex"
+              >
                 {activeProject.name}
               </span>
-              <span className="hidden shrink-0 items-center text-ui leading-none text-muted-foreground sm:inline-flex">
+              <span className="hidden shrink-0 items-center text-ui text-muted-foreground sm:inline-flex">
                 /
               </span>
+              {parentThread && (
+                <span className="hidden max-w-40 shrink-0 items-center truncate text-ui text-muted-foreground md:inline-flex">
+                  {parentThread.title} /
+                </span>
+              )}
             </>
           ) : null}
-          <GeneratedAvatar seed={activeBot.avatarSeed} size="xs" />
-          {parentThread && (
-            <span className="hidden max-w-40 shrink-0 items-center truncate text-ui leading-none text-muted-foreground md:inline-flex">
-              {parentThread.title} /
-            </span>
-          )}
-          <span className="truncate text-ui leading-none font-medium text-foreground">
-            {thread ? thread.title : "New Chat"}
-          </span>
-          {!activeProject && (
-            <span className="hidden shrink-0 items-center text-ui leading-none text-muted-foreground md:inline-flex">
-              · Chats
-            </span>
-          )}
+
+          <div
+            data-slot="stage-title-cluster"
+            className="group/title flex min-w-0 items-center gap-1"
+          >
+            {editingTitle ? (
+              <input
+                ref={titleInputRef}
+                type="text"
+                data-slot="stage-title-input"
+                aria-label={renameTooltip}
+                value={titleDraft}
+                onChange={(e) => setTitleDraft(e.target.value)}
+                onBlur={commitTitleRename}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") {
+                    e.preventDefault()
+                    commitTitleRename()
+                  } else if (e.key === "Escape") {
+                    e.preventDefault()
+                    onEditingTitleChange(false)
+                  }
+                }}
+                className="min-w-40 rounded-lg bg-fill-hover px-2 py-1 text-ui font-medium text-foreground ring-2 ring-ring outline-none"
+              />
+            ) : (
+              <Tooltip>
+                <TooltipTrigger
+                  render={
+                    <TitleRenameTrigger
+                      activeTitle={activeTitle}
+                      onClick={() => onEditingTitleChange(true)}
+                    />
+                  }
+                />
+                <TooltipContent side="bottom">{renameTooltip}</TooltipContent>
+              </Tooltip>
+            )}
+
+            <WorkspaceEntityMenu
+              kind={isBotView ? "bot" : "thread"}
+              pinned={isBotView ? activeBot.pinned : !!thread?.pinned}
+              align="start"
+              onRename={() => onEditingTitleChange(true)}
+              onTogglePin={() => {
+                if (isBotView) onTogglePinBot(activeBot.id)
+                else if (thread) onTogglePinThread(thread.id)
+              }}
+              onArchive={!isBotView && thread ? () => onArchiveThread(thread.id) : undefined}
+              onSplitRight={onSplitRight}
+              onSplitDown={onSplitDown}
+              onReplaceWithNew={onReplaceWithNew}
+              onCopyTitle={() => copyShareText(activeTitle)}
+              onCopyLink={() => copyShareText(shareUrl)}
+              onCopySummary={!isBotView ? () => copyShareText(shareSummaryText) : undefined}
+              trigger={
+                <button
+                  type="button"
+                  data-slot="stage-title-menu-btn"
+                  aria-label={isBotView ? "Bot actions" : "Conversation actions"}
+                  className="relative grid size-6 shrink-0 cursor-pointer place-items-center rounded-md text-muted-foreground opacity-0 transition-[opacity,background-color,color] duration-150 outline-none after:absolute after:-inset-1 group-hover/title:opacity-100 group-focus-within/title:opacity-100 hover:bg-fill-hover hover:text-foreground focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-ring data-[popup-open]:bg-fill-active data-[popup-open]:text-foreground data-[popup-open]:opacity-100 pointer-coarse:after:-inset-2.5"
+                >
+                  <MoreHorizontalIcon className="size-4" />
+                </button>
+              }
+            />
+          </div>
         </div>
 
         {/* Share, Summary toggle, and right-drawer toggle */}
@@ -360,19 +713,19 @@ export function ChatStage({
               onReviewEdits={onReviewEdits}
               onRevealFile={onRevealFile}
               onForkThread={onForkThread}
-              onTogglePreviews={onToggleSummary}
-              onOpenTerminal={() => onOpenDock("terminal")}
             />
           ) : (
             <div className="flex flex-1 flex-col items-center justify-center gap-3 py-12 text-center">
-              <GeneratedAvatar seed={activeBot.avatarSeed} size="lg" />
+              <GeneratedAvatar seed={activeBot.avatarSeed} variant="ghost" size="lg" />
               <h2 className="font-heading text-2xl font-semibold tracking-tight text-balance text-foreground">
                 What should {activeBot.name} work on?
               </h2>
               <p className="max-w-md text-ui text-pretty text-muted-foreground">
-                {activeProject
+                {!isBotView && activeProject
                   ? `Working in ${activeProject.name} (${activeProject.path}). Mention files with @ or run /audit and /diff.`
-                  : "Standalone chat outside any project. Mention files with @ or run /audit, /preview, and /test."}
+                  : isBotView
+                    ? `${activeBot.role}. Mention files with @ or run /audit, /preview, and /test.`
+                    : "Standalone chat outside any project. Mention files with @ or run /audit, /preview, and /test."}
               </p>
             </div>
           )}
@@ -406,6 +759,7 @@ export function ChatStage({
                 onSubmitPrompt(text)
               }}
               onStop={onStop}
+              footer={composerFooter}
               toolbarStart={
                 <div className="flex items-center gap-0.5">
                   <Menu>

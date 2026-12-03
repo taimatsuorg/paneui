@@ -32,7 +32,7 @@ export default {
       extends: "div",
       props: [
         { name: "variant", type: `"default" | "outline" | "muted"`, default: `"default"`, description: { en: "Surface.", zh: "表面。" } },
-        { name: "size", type: `"sm" | "default" | "lg"`, default: `"default"`, description: { en: "Vertical padding.", zh: "垂直内边距。" } },
+        { name: "size", type: `"xs" | "sm" | "default" | "lg"`, default: `"default"`, description: { en: "Vertical padding.", zh: "垂直内边距。" } },
       ],
     },
     { name: "EmptyStateIcon", extends: "div", description: { en: "40px raised chip with a 20px muted glyph.", zh: "40px 高的凸起 chip，带 20px 的柔和字形。" }, props: [] },

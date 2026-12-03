@@ -346,3 +346,40 @@ test("scaled text-cascade measurement, inset frame hairline overlays, and button
   assert.match(merges, /"action-swap-blur":\s*\{\s*host:\s*"button"/)
   assert.match(merges, /"action-swap-roll":\s*\{\s*host:\s*"button"/)
 })
+
+test("agent-workspace supports unpinned empty slot, ghost bot avatars, project composer footer, and hover menus", () => {
+  const emptyState = fs.readFileSync(path.join(root, "packages/ui/src/components/empty-state.tsx"), "utf8")
+  assert.match(emptyState, /xs:\s*"min-h-14/)
+  assert.match(emptyState, /border-dashed/)
+
+  const projectSidebar = fs.readFileSync(path.join(root, "packages/ui/src/blocks/project-sidebar/project-sidebar.tsx"), "utf8")
+  assert.match(projectSidebar, /\bactions\?:/)
+  assert.match(projectSidebar, /\bpreview\?:/)
+  assert.match(projectSidebar, /\bpinned\?:/)
+  assert.match(projectSidebar, /data-slot="sidebar-chat-actions"/)
+
+  const composer = fs.readFileSync(path.join(root, "packages/ui/src/blocks/agent-composer/agent-composer.tsx"), "utf8")
+  assert.match(composer, /\bfooter\?:/)
+  assert.match(composer, /data-slot="agent-composer-card"/)
+  assert.match(composer, /data-slot="agent-composer-footer"/)
+
+  const store = fs.readFileSync(path.join(root, "apps/docs/registry/templates/agent-workspace/parts/workspace-store.ts"), "utf8")
+  assert.doesNotMatch(store, /avatarSeed: "bot-[^"]+",[^\n]+pinned: true/)
+  assert.match(store, /\bbranch: "dev"/)
+  assert.match(store, /\bbranches: \["dev"/)
+
+  const entityMenu = fs.readFileSync(path.join(root, "apps/docs/registry/templates/agent-workspace/parts/entity-menu.tsx"), "utf8")
+  assert.match(entityMenu, /Split Right/)
+  assert.match(entityMenu, /Split Down/)
+  assert.match(entityMenu, /Replace with New/)
+
+  const timeline = fs.readFileSync(path.join(root, "apps/docs/registry/templates/agent-workspace/parts/timeline-view.tsx"), "utf8")
+  assert.doesNotMatch(timeline, /<h2>\{thread\.title\}<\/h2>/)
+
+  const settings = fs.readFileSync(path.join(root, "apps/docs/registry/templates/agent-workspace/parts/workspace-settings.tsx"), "utf8")
+  assert.doesNotMatch(settings, /truncate leading-none/)
+
+  const chatStage = fs.readFileSync(path.join(root, "apps/docs/registry/templates/agent-workspace/parts/chat-stage.tsx"), "utf8")
+  assert.match(chatStage, /data-slot="composer-plugins-trigger"/)
+  assert.match(chatStage, /Manage Plugins &amp; MCPs/)
+})

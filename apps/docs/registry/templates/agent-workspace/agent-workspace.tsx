@@ -10,13 +10,16 @@ import {
   PlusIcon,
   SettingsIcon,
   TerminalSquareIcon,
+  XIcon,
 } from "@paneui/ui/icons"
 import { cn } from "@paneui/ui/lib/utils"
 import { CommandPalette, type CommandPaletteItem } from "@paneui/ui/blocks/command-palette/command-palette"
 import { BottomSheet, BottomSheetContent, BottomSheetTitle } from "@paneui/ui/components/bottom-sheet"
+import { Button } from "@paneui/ui/components/button"
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@paneui/ui/components/dialog"
 import { Drawer, DrawerContent, DrawerTitle } from "@paneui/ui/components/drawer"
 import { FileDiff } from "@paneui/ui/components/file-diff"
+import { GeneratedAvatar } from "@paneui/ui/components/generated-avatar"
 import {
   ResizableHandle,
   ResizablePanel,
@@ -29,7 +32,15 @@ import { TooltipProvider } from "@paneui/ui/components/tooltip"
 import { ChatStage } from "./parts/chat-stage"
 import { PreviewExpandedDialog } from "./parts/floating-previews"
 import { WorkspaceDock, type DockTab } from "./parts/workspace-dock"
-import { SettingsSidebar, SettingsStage, type SettingsSectionId } from "./parts/workspace-settings"
+import {
+  INITIAL_MCPS,
+  INITIAL_SKILLS,
+  SettingsSidebar,
+  SettingsStage,
+  type McpEntry,
+  type SettingsSectionId,
+  type SkillEntry,
+} from "./parts/workspace-settings"
 import { WorkspaceSidebar } from "./parts/workspace-sidebar"
 import {
   DEMO_FILES,
@@ -91,14 +102,26 @@ export function AgentWorkspace() {
 
   const [hostId, setHostId] = React.useState(HOSTS[0].id)
   const [bots, setBots] = React.useState<CustomBot[]>(INITIAL_BOTS)
+  const [skills, setSkills] = React.useState<SkillEntry[]>(INITIAL_SKILLS)
+  const [mcps, setMcps] = React.useState<McpEntry[]>(INITIAL_MCPS)
   const [activeBotId, setActiveBotId] = React.useState(INITIAL_BOTS[0].id)
   const [projects, setProjects] = React.useState<WorkspaceProject[]>(INITIAL_PROJECTS)
   const [expandedProjects, setExpandedProjects] = React.useState<Record<string, boolean>>(() =>
     Object.fromEntries(INITIAL_PROJECTS.map((p) => [p.id, p.defaultExpanded])),
   )
   const [threads, setThreads] = React.useState<WorkspaceThread[]>(INITIAL_THREADS)
+  const [viewMode, setViewMode] = React.useState<"bot" | "thread">("thread")
   const [activeThreadId, setActiveThreadId] = React.useState<string | null>(INITIAL_THREADS[0].id)
   const [draftProjectId, setDraftProjectId] = React.useState<string | null>(INITIAL_PROJECTS[0].id)
+  const [draftTitle, setDraftTitle] = React.useState("New Chat")
+  const [editingTitle, setEditingTitle] = React.useState(false)
+  const [showArchived, setShowArchived] = React.useState(false)
+  const [splitPane, setSplitPane] = React.useState<{
+    direction: "horizontal" | "vertical"
+    kind: "bot" | "thread"
+    id: string | null
+    botId: string
+  } | null>(null)
 
   const [agentTabs, setAgentTabs] = React.useState<AgentPreviewTab[]>(INITIAL_AGENT_TABS)
   const [focusedTabId, setFocusedTabId] = React.useState<string | null>(INITIAL_AGENT_TABS[0].id)
@@ -138,8 +161,9 @@ export function AgentWorkspace() {
   const activeHost = HOSTS.find((h) => h.id === hostId) ?? HOSTS[0]
   const activeBot = bots.find((b) => b.id === activeBotId) ?? bots[0]
   const activeThread = threads.find((t) => t.id === activeThreadId) ?? null
-  const activeProjectId = activeThread ? activeThread.projectId : draftProjectId
+  const activeProjectId = viewMode === "bot" ? null : activeThread ? activeThread.projectId : draftProjectId
   const activeProject = projects.find((p) => p.id === activeProjectId) ?? null
+  const archivedCount = React.useMemo(() => threads.filter((t) => t.archived).length, [threads])
   const parentThread = activeThread?.parentId
     ? (threads.find((t) => t.id === activeThread.parentId) ?? null)
     : null
@@ -169,11 +193,15 @@ export function AgentWorkspace() {
   const activeSources = activeThread?.sources ?? []
 
   const selectThread = React.useCallback((threadId: string) => {
+    setViewMode("thread")
     setActiveThreadId(threadId)
+    setEditingTitle(false)
     setRailPreference("auto")
     setThreads((prev) =>
       prev.map((t) => {
         if (t.id !== threadId) return t
+        setActiveBotId(t.botId)
+        setDraftProjectId(t.projectId)
         if (t.projectId) {
           setExpandedProjects((exp) => (exp[t.projectId!] ? exp : { ...exp, [t.projectId!]: true }))
         }
@@ -185,17 +213,24 @@ export function AgentWorkspace() {
 
   const handleSelectBot = React.useCallback(
     (botId: string) => {
+      setViewMode("bot")
       setActiveBotId(botId)
+      setSettingsOpen(false)
+      setEditingTitle(false)
+      setNavDrawerOpen(false)
       const bot = bots.find((b) => b.id === botId)
       if (bot) setModel(bot.defaultModel)
-      const match = threads.find((t) => t.botId === botId)
-      if (match) selectThread(match.id)
-      else {
+      const match = threads.find((t) => !t.archived && t.botId === botId && t.projectId === null)
+      if (match) {
+        setActiveThreadId(match.id)
+      } else {
         setActiveThreadId(null)
-        setRailPreference("auto")
+        setDraftProjectId(null)
+        setDraftTitle("New Chat")
       }
+      setRailPreference("auto")
     },
-    [bots, threads, selectThread],
+    [bots, threads],
   )
 
   const handleTogglePinBot = React.useCallback((botId: string) => {
@@ -208,8 +243,84 @@ export function AgentWorkspace() {
     )
   }, [])
 
+  const handleRenameBot = React.useCallback((botId: string, name: string) => {
+    setBots((prev) => prev.map((b) => (b.id === botId ? { ...b, name } : b)))
+  }, [])
+
+  const handleRenameThread = React.useCallback((threadId: string, title: string) => {
+    setThreads((prev) => prev.map((t) => (t.id === threadId ? { ...t, title } : t)))
+  }, [])
+
+  const handleTogglePinThread = React.useCallback((threadId: string) => {
+    setThreads((prev) => prev.map((t) => (t.id === threadId ? { ...t, pinned: !t.pinned } : t)))
+  }, [])
+
+  const handleArchiveThread = React.useCallback(
+    (threadId: string) => {
+      const target = threads.find((t) => t.id === threadId)
+      const nextArchived = !target?.archived
+      setThreads((prev) =>
+        prev.map((t) => (t.id === threadId ? { ...t, archived: nextArchived } : t)),
+      )
+      if (threadId === activeThreadId && nextArchived) {
+        const fallback = threads.find((t) => t.id !== threadId && !t.archived) ?? null
+        setActiveThreadId(fallback?.id ?? null)
+        setDraftProjectId(fallback?.projectId ?? null)
+        setEditingTitle(false)
+      }
+      if (nextArchived) {
+        setSplitPane((curr) => (curr?.kind === "thread" && curr.id === threadId ? null : curr))
+      }
+    },
+    [threads, activeThreadId],
+  )
+
+  const handleChangeProjectBranch = React.useCallback((projectId: string, branch: string) => {
+    setProjects((prev) => prev.map((p) => (p.id === projectId ? { ...p, branch } : p)))
+  }, [])
+
+  const handleToggleSkill = React.useCallback((id: string, checked: boolean) => {
+    setSkills((prev) => prev.map((s) => (s.id === id ? { ...s, enabled: checked } : s)))
+  }, [])
+
+  const handleToggleMcp = React.useCallback((id: string, checked: boolean) => {
+    setMcps((prev) => prev.map((m) => (m.id === id ? { ...m, enabled: checked } : m)))
+  }, [])
+
+  const handleImportSkill = React.useCallback(() => {
+    setSkills((prev) => [
+      {
+        id: `skill-custom-${prev.length + 1}`,
+        title: `Workspace Lint Probe ${prev.length - INITIAL_SKILLS.length + 1}`,
+        description: "Validate semantic token usage and contrast ratios across workspace diffs.",
+        enabled: true,
+        chipTone: "primary",
+        chipIcon: "code",
+      },
+      ...prev,
+    ])
+  }, [])
+
+  const handleImportMcp = React.useCallback(() => {
+    setMcps((prev) => [
+      {
+        id: `mcp-custom-${prev.length + 1}`,
+        title: `Docs Registry MCP ${prev.length - INITIAL_MCPS.length + 1}`,
+        endpoint: "http://127.0.0.1:4120/mcp",
+        description: "Expose live component APIs and registry metadata over local HTTP.",
+        enabled: true,
+        chipTone: "neutral",
+        chipIcon: "plug",
+      },
+      ...prev,
+    ])
+  }, [])
+
   const startNewChat = React.useCallback((projectId: string | null = null) => {
+    setViewMode("thread")
     setDraftProjectId(projectId)
+    setDraftTitle("New Chat")
+    setEditingTitle(false)
     if (projectId) {
       setExpandedProjects((prev) => ({ ...prev, [projectId]: true }))
     }
@@ -218,6 +329,76 @@ export function AgentWorkspace() {
     setNavDrawerOpen(false)
     requestAnimationFrame(() => composerRef.current?.focus())
   }, [])
+
+  const handleSplit = React.useCallback(
+    (direction: "horizontal" | "vertical", target?: { kind: "bot" | "thread"; id: string }) => {
+      const targetKind = target ? target.kind : viewMode
+      const targetId = target ? target.id : targetKind === "bot" ? activeBotId : activeThreadId
+      const targetThread = targetKind === "thread" ? threads.find((t) => t.id === targetId) : null
+      setSplitPane({
+        direction,
+        kind: targetKind,
+        id: targetId,
+        botId: targetKind === "bot" ? (targetId ?? activeBotId) : (targetThread?.botId ?? activeBotId),
+      })
+    },
+    [viewMode, activeBotId, activeThreadId, threads],
+  )
+
+  const handleReplaceWithNew = React.useCallback(
+    (target?: { kind: "bot" | "thread"; id: string }) => {
+      if (target?.kind === "bot") {
+        setViewMode("bot")
+        setActiveBotId(target.id)
+        setActiveThreadId(null)
+        setDraftProjectId(null)
+        setDraftTitle("New Chat")
+        setEditingTitle(false)
+        requestAnimationFrame(() => composerRef.current?.focus())
+        return
+      }
+      if (target?.kind === "thread") {
+        const match = threads.find((t) => t.id === target.id)
+        startNewChat(match?.projectId ?? null)
+        return
+      }
+      if (viewMode === "bot") {
+        setActiveThreadId(null)
+        setDraftProjectId(null)
+        setDraftTitle("New Chat")
+        setEditingTitle(false)
+        requestAnimationFrame(() => composerRef.current?.focus())
+        return
+      }
+      startNewChat(activeProjectId)
+    },
+    [viewMode, activeProjectId, threads, startNewChat],
+  )
+
+  const handleCopyEntity = React.useCallback(
+    (target: { kind: "bot" | "thread"; id: string }, mode: "title" | "link" | "summary") => {
+      if (typeof window === "undefined") return
+      if (target.kind === "bot") {
+        const bot = bots.find((b) => b.id === target.id)
+        const text =
+          mode === "link"
+            ? `${window.location.origin}/templates/agent-workspace/?bot=${encodeURIComponent(target.id)}`
+            : (bot?.name ?? "")
+        void navigator.clipboard?.writeText(text)?.catch(() => {})
+        return
+      }
+      const thread = threads.find((t) => t.id === target.id)
+      if (!thread) return
+      const text =
+        mode === "link"
+          ? `${window.location.origin}/templates/agent-workspace/?thread=${encodeURIComponent(thread.id)}`
+          : mode === "summary"
+            ? `# ${thread.title}\n\n- Entries: ${thread.entries.length}\n- Sources: ${thread.sources?.length ?? 0}`
+            : thread.title
+      void navigator.clipboard?.writeText(text)?.catch(() => {})
+    },
+    [bots, threads],
+  )
 
   const handleToggleProject = React.useCallback((projectId: string) => {
     setExpandedProjects((prev) => ({ ...prev, [projectId]: !prev[projectId] }))
@@ -236,6 +417,8 @@ export function AgentWorkspace() {
       id: `proj-custom-${Date.now().toString(36)}`,
       name: `workspace-${idx}`,
       path: `~/dev/workspace-${idx}`,
+      branch: "main",
+      branches: ["main", "dev"],
       defaultExpanded: true,
     }
     setProjects((prev) => [...prev, created])
@@ -374,14 +557,20 @@ export function AgentWorkspace() {
         const created: WorkspaceThread = {
           id: targetId,
           botId: activeBotId,
-          projectId: draftProjectId,
-          title: text.slice(0, 48),
+          projectId: viewMode === "bot" ? null : draftProjectId,
+          title: draftTitle !== "New Chat" ? draftTitle : text.slice(0, 48),
+          updatedLabel: "now",
+          updatedAtLabel: "Updated just now",
           running: true,
           ...(liveTabId ? { previewTabIds: [liveTabId] } : {}),
           entries: [{ id: userEntryId, kind: "user", text }],
         }
         setThreads((prev) => [created, ...prev])
-        selectThread(targetId)
+        if (viewMode === "bot") {
+          setActiveThreadId(targetId)
+        } else {
+          selectThread(targetId)
+        }
       } else {
         setThreads((prev) =>
           prev.map((t) =>
@@ -424,7 +613,18 @@ export function AgentWorkspace() {
         )
       }, 900)
     },
-    [activeThreadId, activeBot.provider, activeBotId, draftProjectId, model, effort, runtime, selectThread],
+    [
+      activeThreadId,
+      activeBot.provider,
+      activeBotId,
+      viewMode,
+      draftProjectId,
+      draftTitle,
+      model,
+      effort,
+      runtime,
+      selectThread,
+    ],
   )
 
   const handleStopStream = React.useCallback(() => {
@@ -517,6 +717,9 @@ export function AgentWorkspace() {
         if (mobile) setDockSheetOpen((v) => !v)
         else if (dockOpen) setDockOpen(false)
         else handleOpenDock(dockTab)
+      } else if (e.ctrlKey && !e.metaKey && key === "d") {
+        e.preventDefault()
+        handleSplit(e.shiftKey ? "vertical" : "horizontal")
       }
     }
     window.addEventListener("keydown", onKeyDown)
@@ -534,6 +737,7 @@ export function AgentWorkspace() {
     openSettings,
     startNewChat,
     handleOpenDock,
+    handleSplit,
   ])
 
   const paletteItems = React.useMemo<CommandPaletteItem[]>(
@@ -605,7 +809,9 @@ export function AgentWorkspace() {
         icon: MoonIcon,
         onSelect: () => toggleTheme(),
       },
-      ...threads.map((t) => ({
+      ...threads
+        .filter((t) => !t.archived)
+        .map((t) => ({
         id: `thread:${t.id}`,
         label: t.title,
         group: t.projectId ? "Projects" : "Chats",
@@ -648,8 +854,13 @@ export function AgentWorkspace() {
       onSelectHost={setHostId}
       bots={bots}
       activeBotId={activeBotId}
+      viewMode={viewMode}
       onSelectBot={handleSelectBot}
       onTogglePinBot={handleTogglePinBot}
+      onRenameBot={(botId) => {
+        handleSelectBot(botId)
+        setEditingTitle(true)
+      }}
       projects={projects}
       expandedProjects={expandedProjects}
       activeProjectId={activeProjectId}
@@ -659,7 +870,20 @@ export function AgentWorkspace() {
       onOpenProjectFiles={() => handleOpenDock("explorer")}
       threads={threads}
       activeThreadId={activeThreadId}
+      showArchived={showArchived}
+      archivedCount={archivedCount}
+      onToggleShowArchived={() => setShowArchived((v) => !v)}
       onSelectThread={(id) => selectThread(id)}
+      onRenameThread={(threadId) => {
+        selectThread(threadId)
+        setEditingTitle(true)
+      }}
+      onTogglePinThread={handleTogglePinThread}
+      onArchiveThread={handleArchiveThread}
+      onSplitRight={(target) => handleSplit("horizontal", target)}
+      onSplitDown={(target) => handleSplit("vertical", target)}
+      onReplaceWithNew={(target) => handleReplaceWithNew(target)}
+      onCopyEntity={handleCopyEntity}
       onNewChat={startNewChat}
       onOpenSettings={() => openSettings()}
       onHideSidebar={mobile ? undefined : () => outerGroupRef.current?.collapse("sidebar")}
@@ -721,10 +945,29 @@ export function AgentWorkspace() {
       sidebarOpen={sidebarOpen}
       onShowSidebar={() => outerGroupRef.current?.expand("sidebar")}
       onOpenMobileNav={mobile ? () => setNavDrawerOpen(true) : undefined}
+      viewMode={viewMode}
       activeBot={activeBot}
       activeProject={activeProject}
       parentThread={parentThread}
       thread={activeThread}
+      draftTitle={draftTitle}
+      editingTitle={editingTitle}
+      onEditingTitleChange={setEditingTitle}
+      onRenameBot={handleRenameBot}
+      onRenameThread={handleRenameThread}
+      onRenameDraft={setDraftTitle}
+      onTogglePinBot={handleTogglePinBot}
+      onTogglePinThread={handleTogglePinThread}
+      onArchiveThread={handleArchiveThread}
+      onChangeProjectBranch={handleChangeProjectBranch}
+      onSplitRight={() => handleSplit("horizontal")}
+      onSplitDown={() => handleSplit("vertical")}
+      onReplaceWithNew={() => handleReplaceWithNew()}
+      skills={skills}
+      mcps={mcps}
+      onToggleSkill={handleToggleSkill}
+      onToggleMcp={handleToggleMcp}
+      onOpenPluginsSettings={() => openSettings("plugins")}
       agentTabs={threadPreviewTabs}
       focusedTabId={focusedTabId}
       outputs={activeOutputs}
@@ -791,6 +1034,12 @@ export function AgentWorkspace() {
       onTogglePinBot={handleTogglePinBot}
       projects={projects}
       onAddProject={handleAddProject}
+      skills={skills}
+      mcps={mcps}
+      onToggleSkill={handleToggleSkill}
+      onToggleMcp={handleToggleMcp}
+      onImportSkill={handleImportSkill}
+      onImportMcp={handleImportMcp}
       runtime={runtime}
       onRuntimeChange={setRuntime}
       accessMode={accessMode}
@@ -803,6 +1052,84 @@ export function AgentWorkspace() {
       onSelectTheme={(next) => setTheme(next)}
     />
   )
+
+  const splitThread =
+    splitPane?.kind === "thread" ? (threads.find((t) => t.id === splitPane.id) ?? null) : null
+  const splitBot = bots.find((b) => b.id === (splitPane?.botId ?? activeBotId)) ?? activeBot
+  const splitProject =
+    splitPane?.kind === "thread" && splitThread?.projectId
+      ? (projects.find((p) => p.id === splitThread.projectId) ?? null)
+      : null
+
+  const splitPaneNode = splitPane ? (
+    <div
+      data-slot="split-pane"
+      data-split-direction={splitPane.direction}
+      className="flex h-full min-h-0 flex-col bg-background"
+    >
+      <header className="flex h-11 shrink-0 items-center justify-between gap-2 border-b border-border px-3">
+        <div className="flex min-w-0 items-center gap-1.5">
+          {splitPane.kind === "bot" ? (
+            <>
+              <GeneratedAvatar seed={splitBot.avatarSeed} variant="ghost" size="xs" />
+              <span className="truncate text-ui font-medium text-foreground">{splitBot.name}</span>
+            </>
+          ) : splitProject ? (
+            <>
+              <span className="hidden shrink-0 text-ui text-muted-foreground sm:inline">{splitProject.name} /</span>
+              <span className="truncate text-ui font-medium text-foreground">
+                {splitThread?.title ?? "New Chat"}
+              </span>
+            </>
+          ) : (
+            <span className="truncate text-ui font-medium text-foreground">
+              {splitThread?.title ?? "New Chat"}
+            </span>
+          )}
+        </div>
+        <Button
+          variant="ghost"
+          size="icon-sm"
+          aria-label="Close split pane"
+          data-slot="close-split-pane-btn"
+          onClick={() => setSplitPane(null)}
+          className="text-muted-foreground"
+        >
+          <XIcon />
+        </Button>
+      </header>
+      <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto p-5">
+        {splitThread ? (
+          <>
+            <p className="text-ui-xs text-muted-foreground">
+              Split preview · {splitThread.entries.length} entries
+            </p>
+            {splitThread.entries.map((entry) =>
+              entry.kind === "user" || entry.kind === "assistant" ? (
+                <div
+                  key={entry.id}
+                  className={cn(
+                    "rounded-xl px-3.5 py-2.5 text-ui",
+                    entry.kind === "user"
+                      ? "self-end bg-fill-hover text-foreground"
+                      : "bg-card text-foreground shadow-border",
+                  )}
+                >
+                  {entry.text}
+                </div>
+              ) : null,
+            )}
+          </>
+        ) : (
+          <div className="flex flex-1 flex-col items-center justify-center gap-2 text-center">
+            <GeneratedAvatar seed={splitBot.avatarSeed} variant="ghost" size="md" />
+            <p className="text-ui font-medium text-foreground">{splitBot.name}</p>
+            <p className="text-ui-xs text-muted-foreground">{splitBot.role}</p>
+          </div>
+        )}
+      </div>
+    </div>
+  ) : null
 
   return (
     <TooltipProvider>
@@ -853,7 +1180,19 @@ export function AgentWorkspace() {
                     handleRef={innerGroupRef}
                   >
                     <ResizablePanel id="chat-stage" minSize="380px">
-                      {stageNode}
+                      {splitPane && splitPaneNode ? (
+                        <ResizablePanelGroup direction={splitPane.direction} className="min-h-0 flex-1">
+                          <ResizablePanel id="primary-stage" minSize={30}>
+                            {stageNode}
+                          </ResizablePanel>
+                          <ResizableHandle />
+                          <ResizablePanel id="split-stage" defaultSize={45} minSize={25}>
+                            {splitPaneNode}
+                          </ResizablePanel>
+                        </ResizablePanelGroup>
+                      ) : (
+                        stageNode
+                      )}
                     </ResizablePanel>
                     {dockOpen && <ResizableHandle />}
                     {dockOpen && (

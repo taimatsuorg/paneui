@@ -7,21 +7,17 @@ import {
   CheckIcon,
   ChevronDownIcon,
   CopyIcon,
-  EditIcon,
   FlagIcon,
   GitBranchIcon,
   KeyIcon,
-  MoreHorizontalIcon,
   PanelRightIcon,
   TerminalSquareIcon,
 } from "@paneui/ui/icons"
 import { cn } from "@paneui/ui/lib/utils"
 import { ActionSwapBlurIcon } from "@paneui/ui/components/action-swap-blur"
 import { Badge } from "@paneui/ui/components/badge"
-import { Button } from "@paneui/ui/components/button"
 import { EditedFilesCard } from "@paneui/ui/components/edited-files-card"
 import { Loader } from "@paneui/ui/components/loader"
-import { Menu, MenuContent, MenuGroup, MenuItem, MenuLabel, MenuTrigger } from "@paneui/ui/components/menu"
 import { MessageAction, MessageActions } from "@paneui/ui/components/message"
 import { ResponseMarkdown } from "@paneui/ui/components/streaming-response"
 
@@ -149,8 +145,6 @@ export function TimelineView({
   onReviewEdits,
   onRevealFile,
   onForkThread,
-  onTogglePreviews,
-  onOpenTerminal,
 }: {
   thread: WorkspaceThread
   focusedTabId: string | null
@@ -160,43 +154,9 @@ export function TimelineView({
   onReviewEdits: (files: EditedFile[]) => void
   onRevealFile: (path: string) => void
   onForkThread: (summaryText: string) => void
-  onTogglePreviews: () => void
-  onOpenTerminal: () => void
 }) {
   return (
     <div className="flex flex-col gap-3.5">
-      {/* Thread title row */}
-      <div className="flex items-center gap-2 pb-1">
-        <EditIcon className="size-4 shrink-0 text-muted-foreground" />
-        <h2 className="min-w-0 truncate font-heading text-ui-lg font-semibold icon-bold text-foreground">{thread.title}</h2>
-        <Menu>
-          <MenuTrigger
-            render={
-              <Button variant="ghost" size="icon-xs" aria-label="Thread options" className="text-muted-foreground" />
-            }
-          >
-            <MoreHorizontalIcon />
-          </MenuTrigger>
-          <MenuContent align="start" className="w-48">
-            <MenuGroup>
-              <MenuLabel>Thread</MenuLabel>
-              <MenuItem onClick={onTogglePreviews}>
-                <PanelRightIcon />
-                Toggle summary & previews
-              </MenuItem>
-              <MenuItem onClick={onOpenTerminal}>
-                <TerminalSquareIcon />
-                Open Terminal
-              </MenuItem>
-              <MenuItem onClick={() => onForkThread(thread.title)}>
-                <GitBranchIcon />
-                Duplicate thread
-              </MenuItem>
-            </MenuGroup>
-          </MenuContent>
-        </Menu>
-      </div>
-
       {/* Entries */}
       <div className="flex flex-col gap-3">
         {thread.entries.map((entry) => {

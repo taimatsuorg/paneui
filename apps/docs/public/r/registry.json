@@ -1949,8 +1949,10 @@
         "https://paneui.dev/r/dialog.json",
         "https://paneui.dev/r/drawer.json",
         "https://paneui.dev/r/edited-files-card.json",
+        "https://paneui.dev/r/empty-state.json",
         "https://paneui.dev/r/file-diff.json",
         "https://paneui.dev/r/file-tree.json",
+        "https://paneui.dev/r/hover-card.json",
         "https://paneui.dev/r/input.json",
         "https://paneui.dev/r/kbd.json",
         "https://paneui.dev/r/loader.json",
@@ -1994,6 +1996,11 @@
           "path": "registry/web/templates/agent-workspace/parts/workspace-store.ts",
           "type": "registry:component",
           "target": "components/agent-workspace/parts/workspace-store.ts"
+        },
+        {
+          "path": "registry/web/templates/agent-workspace/parts/entity-menu.tsx",
+          "type": "registry:component",
+          "target": "components/agent-workspace/parts/entity-menu.tsx"
         },
         {
           "path": "registry/web/templates/agent-workspace/parts/workspace-sidebar.tsx",
@@ -4884,6 +4891,7 @@
       "registryDependencies": [
         "https://paneui.dev/r/theme.json",
         "https://paneui.dev/r/icons.json",
+        "https://paneui.dev/r/hover-card.json",
         "https://paneui.dev/r/loader.json"
       ],
       "files": [
