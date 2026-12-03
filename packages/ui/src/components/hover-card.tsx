@@ -40,14 +40,15 @@ function HoverCardContent({
   sideOffset = 8,
   align = "center",
   alignOffset = 0,
+  anchor,
   ...props
 }: PreviewCardPrimitive.Popup.Props &
-  Pick<PreviewCardPrimitive.Positioner.Props, "side" | "sideOffset" | "align" | "alignOffset">) {
+  Pick<PreviewCardPrimitive.Positioner.Props, "side" | "sideOffset" | "align" | "alignOffset" | "anchor">) {
   // Portaled popups leave the DOM subtree that sets `dir`; carry the provider direction over.
   const dir = useDirection() === "rtl" ? "rtl" : undefined
   return (
     <PreviewCardPrimitive.Portal dir={dir}>
-      <PreviewCardPrimitive.Positioner className="z-50 outline-none" side={side} sideOffset={sideOffset} align={align} alignOffset={alignOffset} collisionPadding={8}>
+      <PreviewCardPrimitive.Positioner className="z-50 outline-none" side={side} sideOffset={sideOffset} align={align} alignOffset={alignOffset} anchor={anchor} collisionPadding={8}>
         <PreviewCardPrimitive.Popup
           data-slot="hover-card-content"
           className={cn(

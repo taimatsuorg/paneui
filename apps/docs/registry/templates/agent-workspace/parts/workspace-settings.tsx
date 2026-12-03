@@ -367,9 +367,9 @@ const USAGE_DATA: Record<
 
 type SelectOption = { value: string; label: string }
 
-type SkillGlyphKey = "file" | "scroll" | "users" | "chart" | "table" | "code" | "plug"
+export type SkillGlyphKey = "file" | "scroll" | "users" | "chart" | "table" | "code" | "plug"
 
-type SkillEntry = {
+export type SkillEntry = {
   id: string
   title: string
   description: string
@@ -379,7 +379,7 @@ type SkillEntry = {
   chipIcon?: SkillGlyphKey
 }
 
-type McpEntry = {
+export type McpEntry = {
   id: string
   title: string
   endpoint: string
@@ -579,7 +579,7 @@ const INITIAL_PROVIDERS: ModelProviderEntry[] = [
   },
 ]
 
-const INITIAL_SKILLS: SkillEntry[] = [
+export const INITIAL_SKILLS: SkillEntry[] = [
   {
     id: "skill-chrome",
     title: "Chrome",
@@ -679,7 +679,7 @@ const INITIAL_SKILLS: SkillEntry[] = [
   },
 ]
 
-const INITIAL_MCPS: McpEntry[] = [
+export const INITIAL_MCPS: McpEntry[] = [
   {
     id: "mcp-github",
     title: "GitHub MCP",
@@ -1063,7 +1063,7 @@ export function SettingsSidebar({
             placeholder="Search..."
             aria-label="Search settings"
             data-slot="settings-search-input"
-            className="w-full min-w-0 bg-transparent text-ui leading-none text-foreground outline-none placeholder:text-muted-foreground"
+            className="w-full min-w-0 bg-transparent text-ui text-foreground outline-none placeholder:text-muted-foreground"
           />
         </div>
       </div>
@@ -1098,7 +1098,7 @@ export function SettingsSidebar({
                       )}
                     >
                       <Icon className={cn("size-4 shrink-0", active ? "text-foreground" : "text-muted-foreground")} />
-                      <span className="min-w-0 flex-1 truncate leading-none">{item.label}</span>
+                      <span className="min-w-0 flex-1 truncate">{item.label}</span>
                     </button>
                   )
                 })}
@@ -1118,7 +1118,7 @@ export function SettingsSidebar({
               className="flex h-8 w-full cursor-pointer items-center gap-2.5 rounded-lg px-2 text-start text-ui text-foreground/80 transition-colors duration-150 outline-none hover:bg-fill-hover hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
             >
               <MessageSquareIcon className="size-4 shrink-0 text-muted-foreground" />
-              <span className="min-w-0 flex-1 truncate leading-none">
+              <span className="min-w-0 flex-1 truncate">
                 {feedbackSent ? "Feedback noted" : "Send feedback"}
               </span>
             </button>
@@ -1143,6 +1143,12 @@ export function SettingsStage({
   onTogglePinBot,
   projects,
   onAddProject,
+  skills: skillsProp,
+  mcps: mcpsProp,
+  onToggleSkill: onToggleSkillProp,
+  onToggleMcp: onToggleMcpProp,
+  onImportSkill: onImportSkillProp,
+  onImportMcp: onImportMcpProp,
   runtime,
   onRuntimeChange,
   accessMode,
@@ -1167,6 +1173,12 @@ export function SettingsStage({
   onTogglePinBot: (botId: string) => void
   projects: WorkspaceProject[]
   onAddProject: () => void
+  skills?: SkillEntry[]
+  mcps?: McpEntry[]
+  onToggleSkill?: (id: string, checked: boolean) => void
+  onToggleMcp?: (id: string, checked: boolean) => void
+  onImportSkill?: () => void
+  onImportMcp?: () => void
   runtime: RuntimeMode
   onRuntimeChange: (mode: RuntimeMode) => void
   accessMode: AccessMode
@@ -1179,8 +1191,10 @@ export function SettingsStage({
   onSelectTheme: (theme: "light" | "dark") => void
 }) {
   const [pluginTab, setPluginTab] = React.useState<"skills" | "mcps">("skills")
-  const [skills, setSkills] = React.useState<SkillEntry[]>(INITIAL_SKILLS)
-  const [mcps, setMcps] = React.useState<McpEntry[]>(INITIAL_MCPS)
+  const [localSkills, setLocalSkills] = React.useState<SkillEntry[]>(INITIAL_SKILLS)
+  const [localMcps, setLocalMcps] = React.useState<McpEntry[]>(INITIAL_MCPS)
+  const skills = skillsProp ?? localSkills
+  const mcps = mcpsProp ?? localMcps
 
   // General state
   const [autoPreviewCapture, setAutoPreviewCapture] = React.useState(true)
@@ -1297,16 +1311,28 @@ export function SettingsStage({
   }
 
   const handleToggleSkill = (id: string, checked: boolean) => {
-    setSkills((prev) => prev.map((s) => (s.id === id ? { ...s, enabled: checked } : s)))
+    if (onToggleSkillProp) {
+      onToggleSkillProp(id, checked)
+      return
+    }
+    setLocalSkills((prev) => prev.map((s) => (s.id === id ? { ...s, enabled: checked } : s)))
   }
 
   const handleToggleMcp = (id: string, checked: boolean) => {
-    setMcps((prev) => prev.map((m) => (m.id === id ? { ...m, enabled: checked } : m)))
+    if (onToggleMcpProp) {
+      onToggleMcpProp(id, checked)
+      return
+    }
+    setLocalMcps((prev) => prev.map((m) => (m.id === id ? { ...m, enabled: checked } : m)))
   }
 
   const handleImportSkill = () => {
     setPluginTab("skills")
-    setSkills((prev) => [
+    if (onImportSkillProp) {
+      onImportSkillProp()
+      return
+    }
+    setLocalSkills((prev) => [
       {
         id: `skill-custom-${prev.length + 1}`,
         title: `Workspace Lint Probe ${prev.length - INITIAL_SKILLS.length + 1}`,
@@ -1321,7 +1347,11 @@ export function SettingsStage({
 
   const handleImportMcp = () => {
     setPluginTab("mcps")
-    setMcps((prev) => [
+    if (onImportMcpProp) {
+      onImportMcpProp()
+      return
+    }
+    setLocalMcps((prev) => [
       {
         id: `mcp-custom-${prev.length + 1}`,
         title: `Docs Registry MCP ${prev.length - INITIAL_MCPS.length + 1}`,
@@ -1368,7 +1398,7 @@ export function SettingsStage({
             >
               <SidebarIcon />
             </Button>
-            <span className="truncate text-ui leading-none font-medium text-foreground">
+            <span className="truncate text-ui font-medium text-foreground">
               {currentMeta.label}
             </span>
           </div>
@@ -2129,7 +2159,7 @@ export function SettingsStage({
                   {bots.map((bot) => (
                     <SettingsRow key={bot.id}>
                       <div className="flex min-w-0 flex-1 items-center gap-3">
-                        <GeneratedAvatar seed={bot.avatarSeed} size="sm" />
+                        <GeneratedAvatar seed={bot.avatarSeed} variant="ghost" size="sm" />
                         <SettingsRowText>
                           <SettingsRowTitle>{bot.name}</SettingsRowTitle>
                           <SettingsRowDescription>{bot.role}</SettingsRowDescription>

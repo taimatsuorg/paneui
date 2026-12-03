@@ -21,11 +21,12 @@ const emptyStateVariants = cva("flex w-full flex-col items-center justify-center
       /** Bare: sits inside a card or table that already has a surface. */
       default: "",
       /** Dashed outline: a drop zone or a page-level placeholder. */
-      outline: "rounded-xl border border-dashed border-border",
+      outline: "rounded-xl border border-dashed border-border-strong",
       /** Quiet translucent fill. */
       muted: "rounded-xl bg-muted",
     },
     size: {
+      xs: "min-h-14 gap-1 px-3 py-3 text-ui-xs text-muted-foreground",
       sm: "px-4 py-6",
       default: "px-6 py-10",
       lg: "px-6 py-16",

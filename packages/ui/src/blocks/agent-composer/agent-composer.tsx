@@ -98,6 +98,8 @@ type AgentComposerProps = Omit<React.ComponentProps<"form">, "onSubmit" | "child
   toolbarEnd?: React.ReactNode
   /** Stacked above the input inside the same frame: banners, a pending approval, queued messages. */
   header?: React.ReactNode
+  /** Attached bottom tray below the main card for workspace/branch metadata or integrations. */
+  footer?: React.ReactNode
   disabled?: boolean
   autoFocus?: boolean
 }
@@ -126,6 +128,7 @@ const AgentComposer = React.forwardRef<HTMLTextAreaElement, AgentComposerProps>(
     toolbarStart,
     toolbarEnd,
     header,
+    footer,
     disabled = false,
     autoFocus,
     className,
@@ -214,20 +217,8 @@ const AgentComposer = React.forwardRef<HTMLTextAreaElement, AgentComposerProps>(
     setTrigger(null)
   }
 
-  return (
-    <form
-      data-slot="agent-composer"
-      data-busy={busy || undefined}
-      onSubmit={(e) => {
-        e.preventDefault()
-        submit()
-      }}
-      className={cn(
-        "relative flex w-full min-w-0 flex-col rounded-3xl bg-card shadow-raised transition-shadow duration-150 focus-within:shadow-raised-hover",
-        className
-      )}
-      {...props}
-    >
+  const cardBody = (
+    <>
       <AnimatePresence initial={false}>
         {menuOpen && (
           <motion.div
@@ -368,6 +359,44 @@ const AgentComposer = React.forwardRef<HTMLTextAreaElement, AgentComposerProps>(
           </TooltipContent>
         </Tooltip>
       </div>
+    </>
+  )
+
+  return (
+    <form
+      data-slot="agent-composer"
+      data-busy={busy || undefined}
+      onSubmit={(e) => {
+        e.preventDefault()
+        submit()
+      }}
+      className={cn(
+        "relative flex w-full min-w-0 flex-col rounded-3xl",
+        footer
+          ? "bg-surface-sunken shadow-border"
+          : "bg-card shadow-raised transition-shadow duration-150 focus-within:shadow-raised-hover",
+        className
+      )}
+      {...props}
+    >
+      {footer ? (
+        <>
+          <div
+            data-slot="agent-composer-card"
+            className="relative flex w-full min-w-0 flex-col rounded-3xl bg-card shadow-raised transition-shadow duration-150 focus-within:shadow-raised-hover"
+          >
+            {cardBody}
+          </div>
+          <div
+            data-slot="agent-composer-footer"
+            className="flex min-w-0 items-center justify-between gap-2 px-4 py-2 text-ui-xs text-muted-foreground"
+          >
+            {footer}
+          </div>
+        </>
+      ) : (
+        cardBody
+      )}
     </form>
   )
 })

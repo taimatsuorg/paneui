@@ -2,8 +2,9 @@
 
 import * as React from "react"
 
-import { ChevronDownIcon, FolderIcon, FolderOpenIcon } from "@paneui/ui/icons"
+import { ChevronDownIcon, FolderIcon, FolderOpenIcon, PinFilledIcon } from "@paneui/ui/icons"
 import { cn } from "@paneui/ui/lib/utils"
+import { HoverCard, HoverCardContent, HoverCardTrigger } from "@paneui/ui/components/hover-card"
 import { Loader } from "@paneui/ui/components/loader"
 
 const RAIL_CORNER = 6
@@ -349,9 +350,12 @@ type ProjectSidebarItemProps = Omit<React.ComponentProps<"div">, "title"> & {
   title: React.ReactNode
   timestamp?: string
   active?: boolean
+  pinned?: boolean
   running?: boolean
   unread?: boolean
   leading?: React.ReactNode
+  actions?: React.ReactNode
+  preview?: React.ReactNode
   isLast?: boolean
   isSubItem?: boolean
   subCount?: number
@@ -367,9 +371,12 @@ function ProjectSidebarItem({
   title,
   timestamp,
   active = false,
+  pinned = false,
   running = false,
   unread = false,
   leading,
+  actions,
+  preview,
   isLast = false,
   isSubItem = false,
   subCount,
@@ -410,6 +417,54 @@ function ProjectSidebarItem({
   const count = subCount ?? React.Children.count(children)
   const hasChildren = count > 0 && React.Children.count(children) > 0
 
+  const rowButton = (
+    <button
+      type="button"
+      aria-current={active ? "page" : undefined}
+      onClick={onSelect}
+      className={cn(
+        "flex min-h-8 min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-lg px-2 text-start text-ui outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        active ? "font-medium text-foreground" : "text-foreground/85 group-hover/thread:text-foreground",
+      )}
+    >
+      {running ? (
+        <Loader variant="ring" size="sm" label="Running" className="size-3.5 shrink-0 text-success-text" />
+      ) : leading ? (
+        <span className="flex shrink-0 items-center">{leading}</span>
+      ) : null}
+      <span className="min-w-0 flex-1 truncate">{title}</span>
+      {pinned && !running && (
+        <PinFilledIcon
+          aria-label="Pinned"
+          className={cn(
+            "size-3 shrink-0 text-primary-text",
+            actions && "group-hover/thread:hidden group-focus-within/thread:hidden group-has-[[data-popup-open]]/thread:hidden",
+          )}
+        />
+      )}
+      {unread && !running && (
+        <span
+          aria-label="Unread"
+          className={cn(
+            "size-2 shrink-0 rounded-full bg-info",
+            actions && "group-hover/thread:hidden group-focus-within/thread:hidden group-has-[[data-popup-open]]/thread:hidden",
+          )}
+        />
+      )}
+      {timestamp && (
+        <span
+          className={cn(
+            "shrink-0 rounded-md px-1.5 py-0.5 font-mono text-ui-2xs leading-none tabular-nums",
+            active ? "bg-secondary text-foreground/80" : "bg-muted text-muted-foreground",
+            actions && "group-hover/thread:hidden group-focus-within/thread:hidden group-has-[[data-popup-open]]/thread:hidden",
+          )}
+        >
+          {timestamp}
+        </span>
+      )}
+    </button>
+  )
+
   return (
     <div ref={itemRef} className={cn("relative ps-4.5", className)} {...props}>
       <span
@@ -441,39 +496,28 @@ function ProjectSidebarItem({
           data-thread-id={itemId}
           data-active={active || undefined}
           className={cn(
-            "group/thread flex min-h-8 w-full items-center rounded-lg transition-[background-color,box-shadow,color] duration-150",
-            active ? "bg-card shadow-raised" : "hover:bg-fill-hover",
+            "group/thread relative flex min-h-8 w-full items-center rounded-lg transition-[background-color,box-shadow,color] duration-150",
+            active ? "bg-card shadow-raised" : "hover:bg-fill-hover has-[[data-popup-open]]:bg-fill-hover",
           )}
         >
-          <button
-            type="button"
-            aria-current={active ? "page" : undefined}
-            onClick={onSelect}
-            className={cn(
-              "flex min-h-8 min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-lg px-2 text-start text-ui outline-none focus-visible:ring-2 focus-visible:ring-ring",
-              active ? "font-medium text-foreground" : "text-foreground/85 group-hover/thread:text-foreground",
-            )}
-          >
-            {running ? (
-              <Loader variant="ring" size="sm" label="Running" className="size-3.5 shrink-0 text-success-text" />
-            ) : leading ? (
-              <span className="flex shrink-0 items-center">{leading}</span>
-            ) : null}
-            <span className="min-w-0 flex-1 truncate">{title}</span>
-            {unread && !running && (
-              <span aria-label="Unread" className="size-2 shrink-0 rounded-full bg-info" />
-            )}
-            {timestamp && (
-              <span
-                className={cn(
-                  "shrink-0 rounded-md px-1.5 py-0.5 font-mono text-ui-2xs leading-none tabular-nums",
-                  active ? "bg-secondary text-foreground/80" : "bg-muted text-muted-foreground",
-                )}
-              >
-                {timestamp}
-              </span>
-            )}
-          </button>
+          {preview ? (
+            <HoverCard>
+              <HoverCardTrigger variant="plain" delay={320} closeDelay={80} render={rowButton} />
+              <HoverCardContent side="right" sideOffset={14} align="start" anchor={rowRef} className="w-60 pointer-events-none">
+                {preview}
+              </HoverCardContent>
+            </HoverCard>
+          ) : (
+            rowButton
+          )}
+          {actions && (
+            <div
+              data-slot="sidebar-chat-actions"
+              className="hidden shrink-0 items-center gap-0.5 pe-1 group-hover/thread:flex group-focus-within/thread:flex group-has-[[data-popup-open]]/thread:flex"
+            >
+              {actions}
+            </div>
+          )}
         </div>
       </div>
 
