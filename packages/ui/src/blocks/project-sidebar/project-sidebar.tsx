@@ -465,14 +465,13 @@ function ProjectSidebarItem({
     </button>
   )
 
+  const elbowMaskId = `${branchId}-elbow`
+
   return (
     <div ref={itemRef} className={cn("relative ps-4.5", className)} {...props}>
       <span
         aria-hidden="true"
-        className={cn(
-          "pointer-events-none absolute start-0 top-0 w-px bg-border",
-          isLast ? "h-3" : "bottom-0",
-        )}
+        className="pointer-events-none absolute start-0 top-0 h-3 w-px bg-border"
       />
       <svg
         aria-hidden="true"
@@ -482,8 +481,37 @@ function ProjectSidebarItem({
         fill="none"
         className="pointer-events-none absolute start-0 top-3 text-border rtl:-scale-x-100"
       >
-        <path d={RAIL_ELBOW_PATH} stroke="currentColor" />
+        {isLast ? (
+          <path d={RAIL_ELBOW_PATH} stroke="currentColor" />
+        ) : (
+          <>
+            <defs>
+              {/* Combine trunk and elbow in a single alpha mask so translucent borders do not double-darken at the tangent. */}
+              <mask
+                id={elbowMaskId}
+                maskUnits="userSpaceOnUse"
+                x="0"
+                y="0"
+                width="14"
+                height="7"
+                className="text-foreground"
+                style={{ maskType: "alpha" }}
+              >
+                <line x1="0.5" y1="0" x2="0.5" y2="7" stroke="currentColor" strokeWidth="1" />
+                <path d={RAIL_ELBOW_PATH} stroke="currentColor" strokeWidth="1" fill="none" />
+              </mask>
+            </defs>
+            <rect width="14" height="7" fill="currentColor" mask={`url(#${elbowMaskId})`} />
+          </>
+        )}
       </svg>
+      {!isLast && (
+        <span
+          aria-hidden="true"
+          style={{ top: 19 }}
+          className="pointer-events-none absolute start-0 bottom-0 w-px bg-border"
+        />
+      )}
 
       <div
         ref={rowRef}

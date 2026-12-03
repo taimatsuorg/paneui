@@ -27,16 +27,14 @@ import { TabStrip, TabStripItem } from "@paneui/ui/components/tab-strip"
 import { Terminal, TerminalInput, TerminalOutput, TerminalStatusLine } from "@paneui/ui/components/terminal-view"
 import { Tooltip, TooltipContent, TooltipKbd, TooltipTrigger } from "@paneui/ui/components/tooltip"
 
-import { PreviewCardArtwork } from "./floating-previews"
-import { DEMO_STATUS, type AgentPreviewTab, type DemoTerminalTab } from "./workspace-store"
+import { DEMO_STATUS, type DemoTerminalTab } from "./workspace-store"
 
-export type DockTab = "terminal" | "explorer" | "browser" | "previews"
+export type DockTab = "terminal" | "explorer" | "browser"
 
 const TAB_META: Record<DockTab, { label: string; icon: React.ReactNode }> = {
   terminal: { label: "Terminal", icon: <TerminalSquareIcon /> },
   explorer: { label: "Files", icon: <FolderIcon /> },
   browser: { label: "Browser", icon: <GlobeIcon /> },
-  previews: { label: "Previews", icon: <PanelRightIcon /> },
 }
 
 function DockIconButton({
@@ -357,8 +355,6 @@ export function WorkspaceDock({
   selectedFile,
   onSelectFile,
   browserUrl,
-  agentTabs,
-  onExpandAgentTab,
   compact = false,
 }: {
   tab: DockTab
@@ -376,11 +372,9 @@ export function WorkspaceDock({
   selectedFile: string | null
   onSelectFile: (path: string) => void
   browserUrl: string
-  agentTabs: AgentPreviewTab[]
-  onExpandAgentTab: (tab: AgentPreviewTab) => void
   compact?: boolean
 }) {
-  const availableTabs: DockTab[] = ["terminal", "explorer", "browser", "previews"]
+  const availableTabs: DockTab[] = ["terminal", "explorer", "browser"]
   const missing = availableTabs.filter((t) => !tabs.includes(t))
 
   return (
@@ -438,27 +432,6 @@ export function WorkspaceDock({
           <FilesDock files={files} fileContents={fileContents} selectedFile={selectedFile} onSelectFile={onSelectFile} />
         )}
         {tab === "browser" && <BrowserDock initialUrl={browserUrl} />}
-        {tab === "previews" && (
-          <ScrollArea className="h-full" viewportClassName="p-3">
-            <div className="flex flex-col gap-3">
-              {agentTabs.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => onExpandAgentTab(item)}
-                  className="overflow-hidden rounded-2xl bg-card text-start shadow-raised outline-none hover:shadow-raised-hover focus-visible:ring-2 focus-visible:ring-ring"
-                >
-                  <div className="flex h-8 items-center gap-2 border-b border-border bg-muted/45 px-2.5 text-ui-xs font-medium">
-                    <span className="truncate">{item.title}</span>
-                  </div>
-                  <div className="h-32 overflow-hidden">
-                    <PreviewCardArtwork kind={item.kind} title={item.title} url={item.url} />
-                  </div>
-                </button>
-              ))}
-            </div>
-          </ScrollArea>
-        )}
       </div>
     </div>
   )

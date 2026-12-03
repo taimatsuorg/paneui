@@ -161,9 +161,22 @@ function ResizablePanelGroup({
   sizesRef.current = sizes
   const collapsedRef = React.useRef(collapsed)
   collapsedRef.current = collapsed
+  const notifiedCollapsedRef = React.useRef<Record<string, boolean>>({})
   // Size each collapsible panel had before it collapsed, to restore on expand.
   const restoreRef = React.useRef<Record<string, number>>({})
   const storageKey = autoSaveId ? `resizable:${autoSaveId}` : null
+
+  const commitCollapsed = React.useCallback((nextCollapsed: Record<string, boolean>) => {
+    collapsedRef.current = nextCollapsed
+    setCollapsed(nextCollapsed)
+    for (const p of panelsRef.current) {
+      const nextVal = !!nextCollapsed[p.id]
+      if (!!notifiedCollapsedRef.current[p.id] !== nextVal) {
+        notifiedCollapsedRef.current[p.id] = nextVal
+        p.onCollapsedChange?.(nextVal)
+      }
+    }
+  }, [])
 
   const persist = React.useCallback(
     (next: number[], nextCollapsed: Record<string, boolean>) => {
@@ -203,13 +216,9 @@ function ResizablePanelGroup({
         /* ignore malformed storage */
       }
     }
+    sizesRef.current = clean(next)
     setSizesState(next)
-    setCollapsed(nextCollapsed)
-    // A restored layout can start with panels collapsed: tell their owners, so toggles that
-    // only show while a panel is hidden (an "expand" button) appear after a reload too.
-    for (const p of panelsRef.current) {
-      if (p.id && nextCollapsed[p.id]) p.onCollapsedChange?.(true)
-    }
+    commitCollapsed(nextCollapsed)
     // eslint-disable-next-line react-hooks/exhaustive-deps -- re-run only when the set of panels changes
   }, [signature, storageKey])
 
@@ -222,9 +231,8 @@ function ResizablePanelGroup({
     [groupPx]
   )
 
-  const setCollapsedFor = React.useCallback((id: string, value: boolean, base: Record<string, boolean>) => {
+  const withCollapsed = React.useCallback((id: string, value: boolean, base: Record<string, boolean>) => {
     if (!!base[id] === value) return base
-    panelsRef.current.find((p) => p.id === id)?.onCollapsedChange?.(value)
     return { ...base, [id]: value }
   }, [])
 
@@ -240,19 +248,21 @@ function ResizablePanelGroup({
       let nextCollapsed = startCollapsed
       // Collapse a collapsible panel when it is dragged well past its minimum.
       if (pa.collapsible && nextA < a.min / 2) {
+        if (start[i] >= a.min) restoreRef.current[pa.id] = start[i]
         nextA = a.collapsed
-        nextCollapsed = setCollapsedFor(pa.id, true, nextCollapsed)
+        nextCollapsed = withCollapsed(pa.id, true, nextCollapsed)
       } else {
-        nextCollapsed = setCollapsedFor(pa.id, false, nextCollapsed)
+        nextCollapsed = withCollapsed(pa.id, false, nextCollapsed)
         nextA = clamp(nextA, a.min, a.max)
       }
       let nextB = pair - nextA
       if (pb.collapsible && nextB < b.min / 2) {
+        if (start[i + 1] >= b.min) restoreRef.current[pb.id] = start[i + 1]
         nextB = b.collapsed
         nextA = pair - nextB
-        nextCollapsed = setCollapsedFor(pb.id, true, nextCollapsed)
+        nextCollapsed = withCollapsed(pb.id, true, nextCollapsed)
       } else {
-        nextCollapsed = setCollapsedFor(pb.id, false, nextCollapsed)
+        nextCollapsed = withCollapsed(pb.id, false, nextCollapsed)
         if (nextB < b.min || nextB > b.max) {
           nextB = clamp(nextB, b.min, b.max)
           nextA = pair - nextB
@@ -263,7 +273,7 @@ function ResizablePanelGroup({
       next[i + 1] = nextB
       return { next, nextCollapsed }
     },
-    [limits, setCollapsedFor]
+    [limits, withCollapsed]
   )
 
   const startDrag = React.useCallback(
@@ -274,15 +284,15 @@ function ResizablePanelGroup({
       target.setPointerCapture(event.pointerId)
       const origin = direction === "horizontal" ? event.clientX : event.clientY
       const start = [...sizesRef.current]
-      const startCollapsed = collapsedRef.current
       const px = groupPx() || 1
-      let latest = { next: start, nextCollapsed: startCollapsed }
+      let latest = { next: start, nextCollapsed: collapsedRef.current }
       setDragging(handleIndex)
       const move = (e: PointerEvent) => {
         const pos = direction === "horizontal" ? e.clientX : e.clientY
-        latest = resizePair(start, handleIndex, ((pos - origin) / px) * 100, startCollapsed)
+        latest = resizePair(start, handleIndex, ((pos - origin) / px) * 100, latest.nextCollapsed)
+        sizesRef.current = clean(latest.next)
         setSizesState(latest.next)
-        setCollapsed(latest.nextCollapsed)
+        commitCollapsed(latest.nextCollapsed)
       }
       const up = () => {
         target.removeEventListener("pointermove", move)
@@ -295,17 +305,18 @@ function ResizablePanelGroup({
       target.addEventListener("pointerup", up)
       target.addEventListener("pointercancel", up)
     },
-    [direction, groupPx, resizePair, persist, setSizesState]
+    [direction, groupPx, resizePair, persist, setSizesState, commitCollapsed]
   )
 
   const nudge = React.useCallback(
     (handleIndex: number, delta: number) => {
       const { next, nextCollapsed } = resizePair(sizesRef.current, handleIndex, delta, collapsedRef.current)
+      sizesRef.current = clean(next)
       setSizesState(next)
-      setCollapsed(nextCollapsed)
+      commitCollapsed(nextCollapsed)
       persist(next, nextCollapsed)
     },
-    [resizePair, persist, setSizesState]
+    [resizePair, persist, setSizesState, commitCollapsed]
   )
 
   const collapseAt = React.useCallback(
@@ -330,12 +341,13 @@ function ResizablePanelGroup({
       const nTarget = clamp(cur[n] - delta, nLim.min, nLim.max)
       cur[i] += cur[n] - nTarget
       cur[n] = nTarget
-      const nextCollapsed = setCollapsedFor(p.id, value, collapsedRef.current)
+      const nextCollapsed = withCollapsed(p.id, value, collapsedRef.current)
+      sizesRef.current = clean(cur)
       setSizesState(cur)
-      setCollapsed(nextCollapsed)
+      commitCollapsed(nextCollapsed)
       persist(cur, nextCollapsed)
     },
-    [limits, groupPx, setCollapsedFor, persist, setSizesState]
+    [limits, groupPx, withCollapsed, commitCollapsed, persist, setSizesState]
   )
 
   const indexOf = (id: string) => panelsRef.current.findIndex((p) => p.id === id)
@@ -353,10 +365,11 @@ function ResizablePanelGroup({
 
   const reset = React.useCallback(() => {
     const next = defaultSizes(panelsRef.current, groupPx())
+    sizesRef.current = clean(next)
     setSizesState(next)
-    setCollapsed({})
+    commitCollapsed({})
     persist(next, {})
-  }, [groupPx, persist])
+  }, [groupPx, persist, setSizesState, commitCollapsed])
 
   React.useImperativeHandle(
     handleRef,
@@ -372,7 +385,7 @@ function ResizablePanelGroup({
       isCollapsed: (id) => !!collapsedRef.current[id],
       reset,
     }),
-    [collapseAt, reset, persist]
+    [collapseAt, reset, persist, setSizesState]
   )
 
   const ctx = React.useMemo<GroupContextValue>(

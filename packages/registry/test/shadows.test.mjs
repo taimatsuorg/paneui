@@ -401,3 +401,35 @@ test("agent-workspace supports unpinned empty slot, ghost bot avatars, project c
   assert.match(previews, /\bbg-shell\b/)
   assert.match(previews, /ring-2 ring-primary\/50/)
 })
+
+test("resizable collapse sync, seam-free file/project trees, and updated agent-workspace chrome hold", () => {
+  const resizable = fs.readFileSync(path.join(root, "packages/ui/src/components/resizable.tsx"), "utf8")
+  assert.match(resizable, /\bcommitCollapsed\b/)
+  assert.match(resizable, /\bnotifiedCollapsedRef\b/)
+  assert.match(resizable, /resizePair\(start,\s*handleIndex,[^\n]+latest\.nextCollapsed\)/)
+
+  const fileTree = fs.readFileSync(path.join(root, "packages/ui/src/components/file-tree.tsx"), "utf8")
+  assert.match(fileTree, /depth === 0 \? guides : \[\.\.\.guides, !isLast\]/)
+  assert.doesNotMatch(fileTree, /row\.guides\.slice\(0,\s*-1\)/)
+  assert.match(fileTree, /<mask\s+id=\{elbowMaskId\}/)
+
+  const projectSidebar = fs.readFileSync(path.join(root, "packages/ui/src/blocks/project-sidebar/project-sidebar.tsx"), "utf8")
+  assert.match(projectSidebar, /<mask\s+id=\{elbowMaskId\}/)
+  assert.match(projectSidebar, /style=\{\{ top: 19 \}\}/)
+
+  const sidebar = fs.readFileSync(path.join(root, "apps/docs/registry/templates/agent-workspace/parts/workspace-sidebar.tsx"), "utf8")
+  assert.doesNotMatch(sidebar, /aria-label="Chats"/)
+  assert.match(sidebar, /data-slot="sidebar-brand"/)
+  assert.match(sidebar, /data-slot="sidebar-hosts-btn"/)
+  assert.doesNotMatch(sidebar, /hosts\.map[\s\S]{0,180}GeneratedAvatar/)
+  assert.match(sidebar, /data-slot="sidebar-help-btn"/)
+  assert.match(sidebar, /bg-info-subtle text-info-text/)
+  assert.match(sidebar, /data-slot="sidebar-settings-btn"/)
+
+  const settings = fs.readFileSync(path.join(root, "apps/docs/registry/templates/agent-workspace/parts/workspace-settings.tsx"), "utf8")
+  assert.doesNotMatch(settings, /SettingsSidebar\([\s\S]{0,180}onHideSidebar/)
+  assert.match(settings, /data-slot="settings-back-btn"[\s\S]{0,160}w-full/)
+
+  const dock = fs.readFileSync(path.join(root, "apps/docs/registry/templates/agent-workspace/parts/workspace-dock.tsx"), "utf8")
+  assert.doesNotMatch(dock, /\bpreviews\b/)
+})

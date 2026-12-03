@@ -129,9 +129,10 @@ export function AgentWorkspace() {
   const [railPreference, setRailPreference] = React.useState<"auto" | "open" | "closed">("auto")
 
   const [sidebarOpen, setSidebarOpen] = React.useState(true)
+  const [updateAvailable, setUpdateAvailable] = React.useState(false)
   const [dockOpen, setDockOpen] = React.useState(false)
   const [dockTab, setDockTab] = React.useState<DockTab>("terminal")
-  const [dockTabs, setDockTabs] = React.useState<DockTab[]>(["terminal", "explorer", "browser", "previews"])
+  const [dockTabs, setDockTabs] = React.useState<DockTab[]>(["terminal", "explorer", "browser"])
   const [selectedFile, setSelectedFile] = React.useState<string | null>(DEMO_FILES[0])
   const [browserUrl, setBrowserUrl] = React.useState(INITIAL_AGENT_TABS[0].url)
 
@@ -718,6 +719,7 @@ export function AgentWorkspace() {
       } else if (key === "b") {
         e.preventDefault()
         if (mobile) setNavDrawerOpen((v) => !v)
+        else if (settingsOpen) return
         else if (sidebarOpen) outerGroupRef.current?.collapse("sidebar")
         else outerGroupRef.current?.expand("sidebar")
       } else if (key === "j") {
@@ -759,16 +761,6 @@ export function AgentWorkspace() {
         onSelect: () => {
           setSettingsOpen(false)
           startNewChat(activeProjectId ?? projects[0]?.id ?? null)
-        },
-      },
-      {
-        id: "new-standalone-chat",
-        label: "New Standalone Chat",
-        group: "Actions",
-        icon: BotIcon,
-        onSelect: () => {
-          setSettingsOpen(false)
-          startNewChat(null)
         },
       },
       {
@@ -822,7 +814,7 @@ export function AgentWorkspace() {
         .map((t) => ({
         id: `thread:${t.id}`,
         label: t.title,
-        group: t.projectId ? "Projects" : "Chats",
+        group: t.projectId ? "Projects" : "Bots",
         icon: BotIcon,
         onSelect: () => {
           setSettingsOpen(false)
@@ -853,10 +845,10 @@ export function AgentWorkspace() {
         if (mobile) setNavDrawerOpen(false)
       }}
       onBack={() => setSettingsOpen(false)}
-      onHideSidebar={mobile ? undefined : () => outerGroupRef.current?.collapse("sidebar")}
     />
   ) : (
     <WorkspaceSidebar
+      sidebarOpen={sidebarOpen}
       hosts={HOSTS}
       activeHost={activeHost}
       onSelectHost={setHostId}
@@ -893,6 +885,8 @@ export function AgentWorkspace() {
       onReplaceWithNew={(target) => handleReplaceWithNew(target)}
       onCopyEntity={handleCopyEntity}
       onNewChat={startNewChat}
+      updateAvailable={updateAvailable}
+      onToggleUpdateAvailable={() => setUpdateAvailable((v) => !v)}
       onOpenSettings={() => openSettings()}
       onHideSidebar={mobile ? undefined : () => outerGroupRef.current?.collapse("sidebar")}
       onOpenPalette={() => setPaletteOpen(true)}
@@ -942,8 +936,6 @@ export function AgentWorkspace() {
       selectedFile={selectedFile}
       onSelectFile={setSelectedFile}
       browserUrl={browserUrl}
-      agentTabs={agentTabs}
-      onExpandAgentTab={setExpandedTab}
       compact={compact}
     />
   )
@@ -1031,8 +1023,6 @@ export function AgentWorkspace() {
       section={settingsSection}
       onSelectSection={setSettingsSection}
       onBack={() => setSettingsOpen(false)}
-      sidebarOpen={sidebarOpen}
-      onShowSidebar={() => outerGroupRef.current?.expand("sidebar")}
       onOpenMobileNav={mobile ? () => setNavDrawerOpen(true) : undefined}
       hosts={HOSTS}
       activeHost={activeHost}
@@ -1170,7 +1160,7 @@ export function AgentWorkspace() {
               defaultSize="252px"
               minSize="220px"
               maxSize="340px"
-              collapsible
+              collapsible={!settingsOpen}
               onCollapsedChange={(c) => setSidebarOpen(!c)}
             >
               {sidebarNode}

@@ -718,7 +718,7 @@ export function ChatStage({
                   ? `Working in ${activeProject.name} (${activeProject.path}). Mention files with @ or run /audit and /diff.`
                   : isBotView
                     ? `${activeBot.role}. Mention files with @ or run /audit, /preview, and /test.`
-                    : "Standalone chat outside any project. Mention files with @ or run /audit, /preview, and /test."}
+                    : "Ask a question or switch to a project to work on repository files."}
               </p>
             </div>
           )}
