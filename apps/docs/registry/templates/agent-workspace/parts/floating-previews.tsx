@@ -170,7 +170,7 @@ export function TimelineSnapshotCard({
       </div>
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-inset ring-foreground/12"
+        className="pointer-events-none absolute inset-0 z-10 rounded-2xl shadow-border"
       />
     </button>
   )
@@ -381,7 +381,7 @@ export function WorkspaceSummaryCard({
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-inset ring-foreground/12"
+        className="pointer-events-none absolute inset-0 z-10 rounded-2xl shadow-border"
       />
     </div>
   )
@@ -442,50 +442,52 @@ export function FloatingPreviews({
             data-slot="floating-preview-card"
             data-tab-id={tab.id}
             data-focused={focused || undefined}
-            className="pointer-events-auto relative flex shrink-0 flex-col overflow-hidden rounded-2xl bg-card shadow-raised transition-[box-shadow,opacity] duration-150 hover:shadow-raised-hover"
+            className={cn(
+              "pointer-events-auto relative flex shrink-0 flex-col rounded-2xl bg-card shadow-raised transition-[box-shadow,opacity] duration-150 hover:shadow-raised-hover",
+              focused && "ring-2 ring-primary/50",
+            )}
           >
-            <div className="flex h-8 shrink-0 items-center gap-1.5 border-b border-border bg-muted/45 px-2.5">
-              <ProviderIcon provider={tab.provider} className="size-3.5 shrink-0" />
+            <div className="flex flex-col overflow-hidden rounded-2xl">
+              <div className="flex h-8 shrink-0 items-center gap-1.5 border-b border-border bg-shell px-2.5">
+                <ProviderIcon provider={tab.provider} className="size-3.5 shrink-0" />
+                <button
+                  type="button"
+                  onClick={() => onFocusTab(tab.id)}
+                  className="min-w-0 flex-1 cursor-pointer truncate text-start text-ui-xs font-medium text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  {tab.title}
+                </button>
+                <button
+                  type="button"
+                  aria-label={`Expand ${tab.title}`}
+                  onClick={() => onExpandTab(tab)}
+                  className="relative inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors duration-150 outline-none hover:bg-fill-hover hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <MaximizeIcon className="size-3" />
+                </button>
+                <button
+                  type="button"
+                  aria-label={`Close ${tab.title}`}
+                  onClick={() => onCloseTab(tab.id)}
+                  className="relative inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors duration-150 outline-none hover:bg-fill-hover hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <XIcon className="size-3" />
+                </button>
+              </div>
+
               <button
                 type="button"
-                onClick={() => onFocusTab(tab.id)}
-                className="min-w-0 flex-1 cursor-pointer truncate text-start text-ui-xs font-medium text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              >
-                {tab.title}
-              </button>
-              <button
-                type="button"
-                aria-label={`Expand ${tab.title}`}
                 onClick={() => onExpandTab(tab)}
-                className="relative inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors duration-150 outline-none hover:bg-fill-hover hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+                aria-label={`Preview ${tab.title}`}
+                className="h-36 w-full cursor-pointer overflow-hidden text-start outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
               >
-                <MaximizeIcon className="size-3" />
-              </button>
-              <button
-                type="button"
-                aria-label={`Close ${tab.title}`}
-                onClick={() => onCloseTab(tab.id)}
-                className="relative inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors duration-150 outline-none hover:bg-fill-hover hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
-              >
-                <XIcon className="size-3" />
+                <PreviewCardArtwork kind={tab.kind} title={tab.title} url={tab.url} />
               </button>
             </div>
 
-            <button
-              type="button"
-              onClick={() => onExpandTab(tab)}
-              aria-label={`Preview ${tab.title}`}
-              className="h-36 w-full cursor-pointer overflow-hidden text-start outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
-            >
-              <PreviewCardArtwork kind={tab.kind} title={tab.title} url={tab.url} />
-            </button>
-
             <div
               aria-hidden="true"
-              className={cn(
-                "pointer-events-none absolute inset-0 rounded-2xl",
-                focused ? "ring-2 ring-inset ring-primary/40" : "ring-1 ring-inset ring-foreground/12",
-              )}
+              className="pointer-events-none absolute inset-0 z-10 rounded-2xl shadow-border"
             />
           </div>
         )

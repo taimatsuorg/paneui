@@ -164,9 +164,6 @@ export function AgentWorkspace() {
   const activeProjectId = viewMode === "bot" ? null : activeThread ? activeThread.projectId : draftProjectId
   const activeProject = projects.find((p) => p.id === activeProjectId) ?? null
   const archivedCount = React.useMemo(() => threads.filter((t) => t.archived).length, [threads])
-  const parentThread = activeThread?.parentId
-    ? (threads.find((t) => t.id === activeThread.parentId) ?? null)
-    : null
 
   const threadPreviewTabs = React.useMemo(() => {
     if (!activeThread?.previewTabIds?.length) return []
@@ -651,27 +648,38 @@ export function AgentWorkspace() {
   )
 
   const handleForkThread = React.useCallback(
-    (summary: string) => {
+    (entryId: string, summary: string) => {
       const id = `thread-fork-${Date.now().toString(36)}`
+      const cleanSummary = summary.replace(/[*`_#]+/g, "").trim()
+      const sourceEntries = activeThread?.entries ?? []
+      const cutIdx = sourceEntries.findIndex((e) => e.id === entryId)
+      const slice = cutIdx >= 0 ? sourceEntries.slice(0, cutIdx + 1) : sourceEntries
+      const clonedEntries = slice.map((entry, idx) => {
+        if (entry.kind === "subagents") {
+          return { ...entry, id: `${id}-e-${idx}`, tasks: entry.tasks.map((task) => ({ ...task })) }
+        }
+        if (entry.kind === "edits") {
+          return { ...entry, id: `${id}-e-${idx}`, files: entry.files.map((file) => ({ ...file })) }
+        }
+        return { ...entry, id: `${id}-e-${idx}` }
+      })
       const forked: WorkspaceThread = {
         id,
         botId: activeBotId,
-        projectId: activeThread?.projectId ?? draftProjectId,
+        projectId: viewMode === "bot" ? null : (activeThread?.projectId ?? draftProjectId),
         parentId: activeThread ? (activeThread.parentId ?? activeThread.id) : undefined,
-        title: `Follow-up: ${summary.slice(0, 32)}`,
-        entries: [
-          {
-            id: `asst-fork-${Date.now().toString(36)}`,
-            kind: "assistant",
-            at: Date.now(),
-            text: `Branched from: ${summary.slice(0, 140)}`,
-          },
-        ],
+        title: `Follow-up: ${cleanSummary.slice(0, 32)}`,
+        updatedLabel: "now",
+        updatedAtLabel: "Updated just now",
+        ...(activeThread?.previewTabIds ? { previewTabIds: [...activeThread.previewTabIds] } : {}),
+        ...(activeThread?.outputs ? { outputs: activeThread.outputs.map((o) => ({ ...o })) } : {}),
+        ...(activeThread?.sources ? { sources: activeThread.sources.map((s) => ({ ...s })) } : {}),
+        entries: clonedEntries,
       }
       setThreads((prev) => [forked, ...prev])
       selectThread(id)
     },
-    [activeBotId, activeThread, draftProjectId, selectThread],
+    [activeBotId, activeThread, draftProjectId, selectThread, viewMode],
   )
 
   const openSettings = React.useCallback(
@@ -948,7 +956,6 @@ export function AgentWorkspace() {
       viewMode={viewMode}
       activeBot={activeBot}
       activeProject={activeProject}
-      parentThread={parentThread}
       thread={activeThread}
       draftTitle={draftTitle}
       editingTitle={editingTitle}

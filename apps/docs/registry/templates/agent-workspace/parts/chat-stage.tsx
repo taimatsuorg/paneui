@@ -188,7 +188,6 @@ export function ChatStage({
   viewMode,
   activeBot,
   activeProject,
-  parentThread,
   thread,
   draftTitle,
   editingTitle,
@@ -250,7 +249,6 @@ export function ChatStage({
   viewMode: "bot" | "thread"
   activeBot: CustomBot
   activeProject: WorkspaceProject | null
-  parentThread: WorkspaceThread | null
   thread: WorkspaceThread | null
   draftTitle: string
   editingTitle: boolean
@@ -293,7 +291,7 @@ export function ChatStage({
   onUndoEdits: (entryId: string) => void
   onReviewEdits: (files: EditedFile[]) => void
   onRevealFile: (path: string) => void
-  onForkThread: (summary: string) => void
+  onForkThread: (entryId: string, summary: string) => void
   runtime: RuntimeMode
   onRuntimeChange: (mode: RuntimeMode) => void
   accessMode: AccessMode
@@ -526,11 +524,6 @@ export function ChatStage({
               <span className="hidden shrink-0 items-center text-ui text-muted-foreground sm:inline-flex">
                 /
               </span>
-              {parentThread && (
-                <span className="hidden max-w-40 shrink-0 items-center truncate text-ui text-muted-foreground md:inline-flex">
-                  {parentThread.title} /
-                </span>
-              )}
             </>
           ) : null}
 

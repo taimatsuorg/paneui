@@ -528,7 +528,7 @@ function main() {
       "--radius": "1rem",
       "--radius-max": "2.2rem",
     },
-    ':is([class*="rounded"], [class*="frame-"], .shell-inset, .shell-cap):not(.rounded-full):not(.rounded-l-full):not(.rounded-r-full):not(.rounded-none)': {
+    ':is([class*="rounded"], [class*="frame-"], .shell-inset, .shell-cap):not(.rounded-full):not(.rounded-l-full):not(.rounded-r-full):not(.rounded-none), :is([class*="before:rounded"], [class*="before:frame-"]):not([class*="before:rounded-full"]):not([class*="before:rounded-none"])::before, :is([class*="after:rounded"], [class*="after:frame-"]):not([class*="after:rounded-full"]):not([class*="after:rounded-none"])::after': {
       "corner-shape": "squircle",
     },
   }
