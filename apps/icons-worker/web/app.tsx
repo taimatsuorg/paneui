@@ -3,22 +3,33 @@ import * as React from "react";
 import { cn } from "@paneui/ui/lib/utils";
 import { ActionSwapBlurButton, type ActionSwapItem } from "@paneui/ui/components/action-swap-blur";
 import { Button } from "@paneui/ui/components/button";
+import {
+  EmptyState,
+  EmptyStateActions,
+  EmptyStateDescription,
+  EmptyStateIcon,
+  EmptyStateTitle,
+} from "@paneui/ui/components/empty-state";
+import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@paneui/ui/components/input-group";
 import { Kbd } from "@paneui/ui/components/kbd";
 import { LocaleProvider } from "@paneui/ui/components/locale-provider";
+import { LocaleSwitcher } from "@paneui/ui/components/locale-switcher";
 import { SegmentedControl, SegmentedControlItem } from "@paneui/ui/components/segmented-control";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@paneui/ui/components/select";
+import { Skeleton } from "@paneui/ui/components/skeleton";
 import { ThemeSwitch } from "@paneui/ui/components/theme-toggle";
+import { ToastProvider, useToast } from "@paneui/ui/components/toast";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@paneui/ui/components/tooltip";
 import {
   CheckIcon,
   CopyIcon,
   GithubIcon,
-  GlobeIcon,
   HistoryIcon,
   PaneuiLogoIcon,
   PlugIcon,
   RefreshIcon,
   SearchIcon,
+  WarningIcon,
   XIcon,
 } from "@paneui/ui/icons";
 
@@ -47,20 +58,35 @@ import {
   type CustomizeState,
   type IconCatalogItem,
   type IconEvent,
+  type SiteLocale,
   type VariantFilter,
 } from "./types";
 
 const SAMPLE_SEARCH_TERMS = ["sparkles", "arrow", "bell", "terminal"] as const;
 
 export function App() {
-  const t = useT();
   const locale = useSiteLocale();
-  const { copiedKey, copy } = useClipboard();
-  const todayIso = React.useMemo(() => new Date().toISOString().slice(0, 10), []);
 
   React.useEffect(() => {
     document.documentElement.lang = locale === "zh" ? "zh-CN" : "en";
   }, [locale]);
+
+  return (
+    <LocaleProvider locale={locale === "zh" ? "zh-CN" : "en"}>
+      <ToastProvider timeout={2200}>
+        <TooltipProvider delay={250}>
+          <IconsGallery locale={locale} />
+        </TooltipProvider>
+      </ToastProvider>
+    </LocaleProvider>
+  );
+}
+
+function IconsGallery({ locale }: { locale: SiteLocale }) {
+  const t = useT();
+  const toast = useToast();
+  const { copiedKey, copy } = useClipboard();
+  const todayIso = React.useMemo(() => new Date().toISOString().slice(0, 10), []);
 
   const [icons, setIcons] = React.useState<IconCatalogItem[]>([]);
   const [stats, setStats] = React.useState<CatalogStats>({ total: 0, mcpAdded: 0, outline: 0, filled: 0, eventCount: 0 });
@@ -77,19 +103,17 @@ export function App() {
   const [selectedName, setSelectedName] = React.useState<string | null>(null);
   const [agentOpen, setAgentOpen] = React.useState(false);
   const [activityOpen, setActivityOpen] = React.useState(false);
-  const [toastMsg, setToastMsg] = React.useState<string | null>(null);
   const [custom, setCustom] = React.useState<CustomizeState>(DEFAULT_CUSTOMIZE);
   const [nowMs, setNowMs] = React.useState(() => Date.now());
 
   const searchRef = React.useRef<HTMLInputElement>(null);
-  const toastTimerRef = React.useRef<number | undefined>(undefined);
-  React.useEffect(() => () => window.clearTimeout(toastTimerRef.current), []);
 
-  const showToast = React.useCallback((msg: string) => {
-    setToastMsg(msg);
-    window.clearTimeout(toastTimerRef.current);
-    toastTimerRef.current = window.setTimeout(() => setToastMsg(null), 1800);
-  }, []);
+  const showToast = React.useCallback(
+    (msg: string, type: "success" | "error" = "success") => {
+      toast.add({ title: msg, type });
+    },
+    [toast],
+  );
 
   React.useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -355,378 +379,381 @@ export function App() {
   );
 
   return (
-    <LocaleProvider locale={locale === "zh" ? "zh-CN" : "en"}>
-      <TooltipProvider delay={250}>
-        <div className="flex min-h-svh flex-col bg-background text-foreground">
-          {/* Top navbar */}
-          <header className="sticky top-0 z-30 h-14 bg-background/90 backdrop-blur-md">
-            <div className="mx-auto flex h-full w-full max-w-[1440px] items-center justify-between gap-4 px-4 md:px-6">
-              <div className="flex min-w-0 items-center gap-2.5">
-                <a
-                  href={SITE_URL}
-                  className="inline-flex shrink-0 items-center gap-2 rounded-control text-ui-lg font-semibold icon-bold text-foreground outline-none hover:opacity-80 focus-visible:ring-2 focus-visible:ring-ring"
-                >
-                  <PaneuiLogoIcon size={18} />
-                  <span>PaneUI</span>
-                </a>
-                <span aria-hidden className="text-muted-foreground">
-                  /
-                </span>
-                <a
-                  href="/"
-                  className="rounded-control text-ui-lg font-medium text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
-                >
-                  <T en="Icons" zh="图标库" />
-                </a>
-              </div>
+    <div className="flex min-h-svh flex-col bg-background text-foreground">
+      {/* Top navbar */}
+      <header className="sticky top-0 z-30 h-14 bg-background/90 backdrop-blur-md">
+        <div className="mx-auto flex h-full w-full max-w-[1440px] items-center justify-between gap-4 px-4 md:px-6">
+          <div className="flex min-w-0 items-center gap-2.5">
+            <a
+              href={SITE_URL}
+              className="inline-flex shrink-0 items-center gap-2 rounded-control text-ui-lg font-semibold icon-bold text-foreground outline-none hover:opacity-80 focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <PaneuiLogoIcon size={18} />
+              <span>PaneUI</span>
+            </a>
+            <span aria-hidden className="text-muted-foreground">
+              /
+            </span>
+            <a
+              href="/"
+              className="rounded-control text-ui-lg font-medium text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <T en="Icons" zh="图标库" />
+            </a>
+          </div>
 
-              <nav aria-label={t({ en: "Primary navigation", zh: "主导航" })} className="flex shrink-0 items-center gap-1">
-                <a
-                  href={`${SITE_URL}/docs`}
-                  className="hidden h-8 items-center rounded-control px-2.5 text-ui font-medium text-muted-foreground transition-colors duration-150 outline-none hover:bg-secondary hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring md:inline-flex"
-                >
-                  <T en="Docs" zh="文档" />
-                </a>
-                <Button variant="ghost" size="sm" className="hidden md:inline-flex" onClick={() => setAgentOpen(true)}>
-                  <PlugIcon data-icon="inline-start" />
-                  <span>MCP</span>
-                </Button>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="sm:hidden"
-                  aria-label={t({ en: "Cloud activity", zh: "云端动态" })}
-                  onClick={() => setActivityOpen(true)}
-                >
-                  <HistoryIcon />
-                </Button>
-                <Button variant="ghost" size="sm" className="hidden sm:inline-flex" onClick={() => setActivityOpen(true)}>
-                  <HistoryIcon data-icon="inline-start" />
-                  <span>
-                    <T en="Activity" zh="动态" />
-                  </span>
-                </Button>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="hidden sm:inline-flex"
-                  aria-label={t({ en: "Focus icon search", zh: "聚焦图标搜索" })}
-                  onClick={focusSearchBar}
-                >
-                  <SearchIcon />
-                </Button>
-                <button
-                  type="button"
-                  onClick={() => setSiteLocale(locale === "en" ? "zh" : "en")}
-                  aria-label={t({ en: "Switch language", zh: "切换语言" })}
-                  className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-control px-2 text-ui font-medium text-muted-foreground transition-colors duration-150 outline-none hover:bg-secondary hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
-                >
-                  <GlobeIcon size={16} />
-                  <span>{locale === "en" ? "中文" : "EN"}</span>
-                </button>
-                <ThemeSwitch storageKey={THEME_KEY} />
-                <a
-                  href={GITHUB_URL}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label="GitHub"
-                  className="hidden size-8 items-center justify-center rounded-control text-muted-foreground transition-colors duration-150 outline-none hover:bg-secondary hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring sm:inline-flex"
-                >
-                  <GithubIcon size={16} />
-                </a>
-              </nav>
-            </div>
-          </header>
+          <nav aria-label={t({ en: "Primary navigation", zh: "主导航" })} className="flex shrink-0 items-center gap-1">
+            <Button
+              variant="ghost"
+              size="sm"
+              nativeButton={false}
+              render={<a href={`${SITE_URL}/docs`} />}
+              className="hidden text-muted-foreground hover:text-foreground md:inline-flex"
+            >
+              <T en="Docs" zh="文档" />
+            </Button>
+            <Button variant="ghost" size="sm" className="hidden md:inline-flex" onClick={() => setAgentOpen(true)}>
+              <PlugIcon data-icon="inline-start" />
+              <span>MCP</span>
+            </Button>
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              className="sm:hidden"
+              aria-label={t({ en: "Cloud activity", zh: "云端动态" })}
+              onClick={() => setActivityOpen(true)}
+            >
+              <HistoryIcon />
+            </Button>
+            <Button variant="ghost" size="sm" className="hidden sm:inline-flex" onClick={() => setActivityOpen(true)}>
+              <HistoryIcon data-icon="inline-start" />
+              <span>
+                <T en="Activity" zh="动态" />
+              </span>
+            </Button>
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              className="hidden sm:inline-flex"
+              aria-label={t({ en: "Focus icon search", zh: "聚焦图标搜索" })}
+              onClick={focusSearchBar}
+            >
+              <SearchIcon />
+            </Button>
+            <LocaleSwitcher
+              value={locale}
+              size="responsive"
+              locales={[
+                { code: "en", label: "English", href: "#en", lang: "en" },
+                { code: "zh", label: "中文", href: "#zh", lang: "zh-CN" },
+              ]}
+              onSelect={(opt, e) => {
+                e.preventDefault();
+                setSiteLocale(opt.code as SiteLocale);
+              }}
+            />
+            <ThemeSwitch storageKey={THEME_KEY} />
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              nativeButton={false}
+              render={<a href={GITHUB_URL} target="_blank" rel="noreferrer" />}
+              aria-label="GitHub"
+              className="hidden text-muted-foreground hover:text-foreground sm:inline-flex"
+            >
+              <GithubIcon />
+            </Button>
+          </nav>
+        </div>
+      </header>
 
-          {/* Editorial Hero */}
-          <section className="mx-auto w-full max-w-[1440px] px-4 pt-5 pb-5 md:px-6 md:pt-7 md:pb-6">
-            <div className="grid gap-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:gap-10">
-              <div className="min-w-0">
-                <h1 className="font-heading text-3xl font-semibold tracking-tight text-balance text-foreground sm:text-4xl">
-                  <T en="Icons shaped for interfaces." zh="为界面而生的图标。" />
-                </h1>
-                <div className="mt-4 flex flex-wrap items-center gap-2.5">
-                  <ActionSwapBlurButton
-                    items={promptBtnItems}
-                    value={copiedKey === "hero-prompt" ? "copied" : "copy"}
-                    cycle={false}
-                    variant="inverse"
-                    size="lg"
-                    onClick={async () => {
-                      const ok = await copy("hero-prompt", buildAgentPrompt(mcpUrl, totalCount, locale));
-                      if (ok) {
-                        showToast(t({ en: "Copied AI agent prompt", zh: "已复制 AI Agent 提示词" }));
-                      }
-                    }}
-                  />
-                  <Button variant="outline" size="lg" onClick={() => setAgentOpen(true)}>
-                    <PlugIcon data-icon="inline-start" />
-                    <T en="Connect MCP" zh="连接 MCP" />
-                  </Button>
-                </div>
-              </div>
-
-              {activeAgentWork && (
-                <div className="justify-self-start md:justify-self-end">
-                  <AgentWorkingCard
-                    event={activeAgentWork.event}
-                    icon={activeAgentWork.icon}
-                    onSelectIcon={selectIconByName}
-                  />
-                </div>
-              )}
-            </div>
-          </section>
-
-          {/* Sticky Search & Filter Toolbar */}
-          <div className="sticky top-14 z-20 border-b border-border/70 bg-background/95 py-3 backdrop-blur-md">
-            <div className="mx-auto flex w-full max-w-[1440px] flex-wrap items-center gap-2 px-4 sm:flex-nowrap md:px-6">
-              <div className="flex h-9 min-w-0 flex-1 items-center gap-2 rounded-lg bg-card px-3 shadow-raised transition-shadow duration-150 focus-within:ring-2 focus-within:ring-ring">
-                <SearchIcon size={16} className="shrink-0 text-muted-foreground" />
-                <input
-                  ref={searchRef}
-                  type="search"
-                  value={query}
-                  onFocus={() => setSearchFocused(true)}
-                  onBlur={() => setSearchFocused(false)}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder={searchPlaceholder}
-                  aria-label={t({ en: "Search icons", zh: "搜索图标" })}
-                  className="min-w-0 flex-1 bg-transparent text-ui-lg text-foreground outline-none placeholder:text-fg-tertiary"
-                />
-                {query ? (
-                  <button
-                    type="button"
-                    aria-label={t({ en: "Clear search", zh: "清空搜索" })}
-                    onClick={() => {
-                      setQuery("");
-                      searchRef.current?.focus();
-                    }}
-                    className="relative inline-flex size-6 cursor-pointer items-center justify-center rounded-control-sm text-muted-foreground transition-colors duration-150 outline-none after:absolute after:-inset-1 hover:bg-fill-hover hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
-                  >
-                    <XIcon size={14} />
-                  </button>
-                ) : (
-                  <Kbd size="sm" className="hidden sm:inline-flex">
-                    /
-                  </Kbd>
-                )}
-              </div>
-
-              <SegmentedControl
+      {/* Editorial Hero */}
+      <section className="mx-auto w-full max-w-[1440px] px-4 pt-5 pb-5 md:px-6 md:pt-7 md:pb-6">
+        <div className="grid gap-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:gap-10">
+          <div className="min-w-0">
+            <h1 className="font-heading text-3xl font-semibold tracking-tight text-balance text-foreground sm:text-4xl">
+              <T en="Icons shaped for interfaces." zh="为界面而生的图标。" />
+            </h1>
+            <div className="mt-4 flex flex-wrap items-center gap-2.5">
+              <ActionSwapBlurButton
+                items={promptBtnItems}
+                value={copiedKey === "hero-prompt" ? "copied" : "copy"}
+                cycle={false}
+                variant="inverse"
                 size="lg"
-                value={variant}
-                onValueChange={(v) => handleVariantChange(v as VariantFilter)}
-                aria-label={t({ en: "Icon style", zh: "图标风格" })}
-                className="shrink-0"
-              >
-                <SegmentedControlItem value="outline">
-                  <span aria-hidden className="size-2.5 rounded-xs border-[1.5px] border-current" />
-                  <T en="Outline" zh="线性" />
-                </SegmentedControlItem>
-                <SegmentedControlItem value="filled">
-                  <span aria-hidden className="size-2.5 rounded-xs bg-current" />
-                  <T en="Filled" zh="填充" />
-                </SegmentedControlItem>
-              </SegmentedControl>
-
-              <Select
-                size="lg"
-                items={categoryItems}
-                value={category}
-                onValueChange={(val) => {
-                  if (val) setCategory(val);
+                onClick={async () => {
+                  const ok = await copy("hero-prompt", buildAgentPrompt(mcpUrl, totalCount, locale));
+                  if (ok) {
+                    showToast(t({ en: "Copied AI agent prompt", zh: "已复制 AI Agent 提示词" }));
+                  }
                 }}
-              >
-                <SelectTrigger className="w-full shrink-0 sm:w-48" aria-label={t({ en: "Category filter", zh: "分类筛选" })}>
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent align="end">
-                  <SelectItem value="All">
-                    <T en={`All (${variantIcons.length})`} zh={`全部 (${variantIcons.length})`} />
-                  </SelectItem>
-                  {categories.map((cat) => (
-                    <SelectItem key={cat.name} value={cat.name}>
-                      {cat.name} ({cat.count})
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+              />
+              <Button variant="outline" size="lg" onClick={() => setAgentOpen(true)}>
+                <PlugIcon data-icon="inline-start" />
+                <T en="Connect MCP" zh="连接 MCP" />
+              </Button>
             </div>
           </div>
 
-          {/* Active Filter Status Strip */}
-          {hasFilters && (
-            <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between gap-2 px-4 pt-3 text-ui-sm text-muted-foreground md:px-6">
-              <span className="font-mono tabular-nums">
-                <T en={`${filtered.length} matching icons`} zh={`匹配 ${filtered.length} 个图标`} />
-              </span>
+          {activeAgentWork && (
+            <div className="justify-self-start md:justify-self-end">
+              <AgentWorkingCard
+                event={activeAgentWork.event}
+                icon={activeAgentWork.icon}
+                onSelectIcon={selectIconByName}
+              />
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* Sticky Search & Filter Toolbar */}
+      <div className="sticky top-14 z-20 border-b border-border/70 bg-background/95 py-3 backdrop-blur-md">
+        <div className="mx-auto flex w-full max-w-[1440px] flex-wrap items-center gap-2 px-4 sm:flex-nowrap md:px-6">
+          <InputGroup size="lg" className="min-w-0 flex-1 bg-card shadow-raised">
+            <InputGroupAddon>
+              <SearchIcon />
+            </InputGroupAddon>
+            <InputGroupInput
+              ref={searchRef}
+              type="search"
+              value={query}
+              onFocus={() => setSearchFocused(true)}
+              onBlur={() => setSearchFocused(false)}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder={searchPlaceholder}
+              aria-label={t({ en: "Search icons", zh: "搜索图标" })}
+            />
+            <InputGroupAddon align="inline-end">
+              {query ? (
+                <InputGroupButton
+                  size="icon-xs"
+                  aria-label={t({ en: "Clear search", zh: "清空搜索" })}
+                  onClick={() => {
+                    setQuery("");
+                    searchRef.current?.focus();
+                  }}
+                >
+                  <XIcon />
+                </InputGroupButton>
+              ) : (
+                <Kbd size="sm" className="hidden sm:inline-flex">
+                  /
+                </Kbd>
+              )}
+            </InputGroupAddon>
+          </InputGroup>
+
+          <SegmentedControl
+            size="lg"
+            value={variant}
+            onValueChange={(v) => handleVariantChange(v as VariantFilter)}
+            aria-label={t({ en: "Icon style", zh: "图标风格" })}
+            className="shrink-0"
+          >
+            <SegmentedControlItem value="outline">
+              <span aria-hidden className="size-2.5 rounded-xs border-[1.5px] border-current" />
+              <T en="Outline" zh="线性" />
+            </SegmentedControlItem>
+            <SegmentedControlItem value="filled">
+              <span aria-hidden className="size-2.5 rounded-xs bg-current" />
+              <T en="Filled" zh="填充" />
+            </SegmentedControlItem>
+          </SegmentedControl>
+
+          <Select
+            size="lg"
+            items={categoryItems}
+            value={category}
+            onValueChange={(val) => {
+              if (val) setCategory(val);
+            }}
+          >
+            <SelectTrigger className="w-full shrink-0 sm:w-48" aria-label={t({ en: "Category filter", zh: "分类筛选" })}>
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent align="end">
+              <SelectItem value="All">
+                <T en={`All (${variantIcons.length})`} zh={`全部 (${variantIcons.length})`} />
+              </SelectItem>
+              {categories.map((cat) => (
+                <SelectItem key={cat.name} value={cat.name}>
+                  {cat.name} ({cat.count})
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+      </div>
+
+      {/* Active Filter Status Strip */}
+      {hasFilters && (
+        <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between gap-2 px-4 pt-3 text-ui-sm text-muted-foreground md:px-6">
+          <span className="font-mono tabular-nums">
+            <T en={`${filtered.length} matching icons`} zh={`匹配 ${filtered.length} 个图标`} />
+          </span>
+          <Button
+            variant="ghost"
+            size="xs"
+            onClick={() => {
+              setQuery("");
+              setCategory("All");
+            }}
+          >
+            <XIcon data-icon="inline-start" />
+            <T en="Clear filters" zh="重置筛选" />
+          </Button>
+        </div>
+      )}
+
+      {/* Main Full-Width Icon Wall */}
+      <main
+        className={cn(
+          "mx-auto w-full max-w-[1440px] flex-1 px-4 pt-4 md:px-6",
+          selectedIcon ? "pb-80" : "pb-16",
+        )}
+      >
+        {loading && icons.length === 0 ? (
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(56px,1fr))] gap-1 sm:grid-cols-[repeat(auto-fill,minmax(60px,1fr))]">
+            {Array.from({ length: 60 }, (_, i) => (
+              <Skeleton key={i} shape="card" className="aspect-square" />
+            ))}
+          </div>
+        ) : errorMsg ? (
+          <EmptyState variant="outline" size="lg">
+            <EmptyStateIcon>
+              <WarningIcon />
+            </EmptyStateIcon>
+            <EmptyStateTitle>
+              <T en="Failed to load icons from D1." zh="加载云端 D1 图标库失败。" />
+            </EmptyStateTitle>
+            <EmptyStateDescription>{errorMsg}</EmptyStateDescription>
+            <EmptyStateActions>
+              <Button variant="default" size="sm" onClick={() => fetchCloudCatalog(false)}>
+                <RefreshIcon data-icon="inline-start" />
+                <T en="Retry" zh="重试" />
+              </Button>
+            </EmptyStateActions>
+          </EmptyState>
+        ) : filtered.length === 0 ? (
+          <EmptyState variant="outline" size="lg">
+            <EmptyStateIcon>
+              <SearchIcon />
+            </EmptyStateIcon>
+            <EmptyStateTitle>
+              <T en="No icons match your filters." zh="没有找到匹配的图标。" />
+            </EmptyStateTitle>
+            <EmptyStateDescription>
+              <T en="Try a broader keyword or switch categories." zh="尝试更换关键词或切换图标分类。" />
+            </EmptyStateDescription>
+            <EmptyStateActions>
               <Button
-                variant="ghost"
-                size="xs"
+                variant="secondary"
+                size="sm"
                 onClick={() => {
                   setQuery("");
                   setCategory("All");
                 }}
               >
-                <XIcon data-icon="inline-start" />
-                <T en="Clear filters" zh="重置筛选" />
+                <T en="Clear filters" zh="清空筛选" />
               </Button>
-            </div>
-          )}
-
-          {/* Main Full-Width Icon Wall */}
-          <main
-            className={cn(
-              "mx-auto w-full max-w-[1440px] flex-1 px-4 pt-4 md:px-6",
-              selectedIcon ? "pb-80" : "pb-16",
-            )}
+            </EmptyStateActions>
+          </EmptyState>
+        ) : (
+          <div
+            data-icon-grid
+            className="grid grid-cols-[repeat(auto-fill,minmax(56px,1fr))] gap-1 sm:grid-cols-[repeat(auto-fill,minmax(60px,1fr))]"
           >
-            {loading && icons.length === 0 ? (
-              <div className="grid grid-cols-[repeat(auto-fill,minmax(56px,1fr))] gap-1 sm:grid-cols-[repeat(auto-fill,minmax(60px,1fr))]">
-                {Array.from({ length: 60 }, (_, i) => (
-                  <div key={i} className="aspect-square animate-pulse rounded-xl bg-fill-hover" />
-                ))}
-              </div>
-            ) : errorMsg ? (
-              <div className="flex flex-col items-center justify-center gap-3 rounded-2xl bg-card px-6 py-16 text-center shadow-raised">
-                <p className="text-ui-lg font-medium text-foreground">
-                  <T en="Failed to load icons from D1." zh="加载云端 D1 图标库失败。" />
-                </p>
-                <p className="text-ui text-pretty text-muted-foreground">{errorMsg}</p>
-                <Button variant="default" size="sm" onClick={() => fetchCloudCatalog(false)}>
-                  <RefreshIcon data-icon="inline-start" />
-                  <T en="Retry" zh="重试" />
-                </Button>
-              </div>
-            ) : filtered.length === 0 ? (
-              <div className="flex flex-col items-center justify-center gap-3 rounded-2xl bg-card px-6 py-16 text-center shadow-raised">
-                <SearchIcon size={24} className="text-muted-foreground" />
-                <p className="text-ui-lg font-medium text-foreground">
-                  <T en="No icons match your filters." zh="没有找到匹配的图标。" />
-                </p>
-                <Button
-                  variant="secondary"
-                  size="sm"
-                  onClick={() => {
-                    setQuery("");
-                    setCategory("All");
-                  }}
-                >
-                  <T en="Clear filters" zh="清空筛选" />
-                </Button>
-              </div>
-            ) : (
-              <div
-                data-icon-grid
-                className="grid grid-cols-[repeat(auto-fill,minmax(56px,1fr))] gap-1 sm:grid-cols-[repeat(auto-fill,minmax(60px,1fr))]"
-              >
-                {filtered.map((icon) => {
-                  const isSelected = selectedName === icon.name;
-                  return (
-                    <Tooltip key={icon.name}>
-                      <TooltipTrigger
-                        render={
-                          <button
-                            type="button"
-                            data-icon-cell={icon.name}
-                            aria-label={icon.name}
-                            aria-pressed={isSelected}
-                            onClick={(e) => handleGlyphClick(e, icon)}
-                            className={cn(
-                              "group relative flex aspect-square cursor-pointer items-center justify-center rounded-xl transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                              isSelected
-                                ? "bg-primary-subtle text-primary-text ring-1 ring-primary-border"
-                                : "text-foreground hover:bg-fill-hover active:bg-fill-active",
-                            )}
-                          />
-                        }
-                      >
-                        <GlyphSvg
-                          body={icon.body}
-                          size={gridGlyphSize}
-                          strokeWidth={gridStrokeWidth}
-                          color={colorCss}
-                        />
-                        {icon.source === "mcp" && (
-                          <span aria-hidden className="absolute top-1.5 end-1.5 size-1.5 rounded-full bg-primary" />
+            {filtered.map((icon) => {
+              const isSelected = selectedName === icon.name;
+              return (
+                <Tooltip key={icon.name}>
+                  <TooltipTrigger
+                    render={
+                      <button
+                        type="button"
+                        data-icon-cell={icon.name}
+                        aria-label={icon.name}
+                        aria-pressed={isSelected}
+                        onClick={(e) => handleGlyphClick(e, icon)}
+                        className={cn(
+                          "group relative flex aspect-square cursor-pointer items-center justify-center rounded-xl transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                          isSelected
+                            ? "bg-primary-subtle text-primary-text ring-1 ring-primary-border"
+                            : "text-foreground hover:bg-fill-hover active:bg-fill-active",
                         )}
-                      </TooltipTrigger>
-                      <TooltipContent side="bottom">{icon.name}</TooltipContent>
-                    </Tooltip>
-                  );
-                })}
-              </div>
-            )}
-          </main>
+                      />
+                    }
+                  >
+                    <GlyphSvg
+                      body={icon.body}
+                      size={gridGlyphSize}
+                      strokeWidth={gridStrokeWidth}
+                      color={colorCss}
+                    />
+                    {icon.source === "mcp" && (
+                      <span aria-hidden className="absolute top-1.5 end-1.5 size-1.5 rounded-full bg-primary" />
+                    )}
+                  </TooltipTrigger>
+                  <TooltipContent side="bottom">{icon.name}</TooltipContent>
+                </Tooltip>
+              );
+            })}
+          </div>
+        )}
+      </main>
 
-          {/* Minimal footer */}
-          <footer className="border-t border-border/60 py-5 text-ui-xs text-muted-foreground">
-            <div className="mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 md:px-6">
-              <span className="tabular-nums">
-                <T
-                  en={`Shift+Click any icon to copy SVG · ${totalCount} cloud icons`}
-                  zh={`按住 Shift 点击图标可直接复制 SVG · 共 ${totalCount} 枚云端图标`}
-                />
-              </span>
-              <div className="flex items-center gap-4">
-                <a href={`${SITE_URL}/docs`} className="transition-colors duration-150 hover:text-foreground">
-                  <T en="PaneUI Docs" zh="PaneUI 文档" />
-                </a>
-                <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="transition-colors duration-150 hover:text-foreground">
-                  GitHub
-                </a>
-              </div>
-            </div>
-          </footer>
-
-          {/* Toast feedback */}
-          {toastMsg && (
-            <div
-              role="status"
-              aria-live="polite"
-              className={cn(
-                "pointer-events-none fixed left-1/2 z-50 -translate-x-1/2 rounded-full bg-surface-standout px-3.5 py-1.5 text-ui-xs font-medium text-standout-foreground shadow-xl transition-[bottom] duration-200",
-                selectedIcon ? "bottom-72 md:bottom-76" : "bottom-6",
-              )}
-            >
-              {toastMsg}
-            </div>
-          )}
-
-          {/* Fixed Bottom Inspector Sheet */}
-          <InspectorSheet
-            icon={selectedIcon}
-            open={!!selectedIcon}
-            currentIndex={selectedIndex}
-            totalCount={filtered.length}
-            custom={custom}
-            onChangeCustom={setCustom}
-            onResetCustom={() => setCustom(DEFAULT_CUSTOMIZE)}
-            onPrev={() => stepSelection(-1)}
-            onNext={() => stepSelection(1)}
-            onClose={() => setSelectedName(null)}
-            onFilterCategory={(cat) => setCategory(cat)}
-            onFilterTag={(tag) => setQuery(tag)}
-            onToast={showToast}
-          />
-
-          <AgentDialog open={agentOpen} onOpenChange={setAgentOpen} totalCount={totalCount} />
-
-          <ActivityDrawer
-            open={activityOpen}
-            onOpenChange={setActivityOpen}
-            icons={icons}
-            stats={stats}
-            activity={activity}
-            events={recentEvents}
-            todayIso={todayIso}
-            onSelectIcon={selectIconByName}
-            onOpenAgent={() => setAgentOpen(true)}
-            onSync={() => fetchCloudCatalog(false)}
-          />
+      {/* Minimal footer */}
+      <footer className="border-t border-border/60 py-5 text-ui-xs text-muted-foreground">
+        <div className="mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 md:px-6">
+          <span className="tabular-nums">
+            <T
+              en={`Shift+Click any icon to copy SVG · ${totalCount} cloud icons`}
+              zh={`按住 Shift 点击图标可直接复制 SVG · 共 ${totalCount} 枚云端图标`}
+            />
+          </span>
+          <div className="flex items-center gap-4">
+            <a href={`${SITE_URL}/docs`} className="transition-colors duration-150 hover:text-foreground">
+              <T en="PaneUI Docs" zh="PaneUI 文档" />
+            </a>
+            <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="transition-colors duration-150 hover:text-foreground">
+              GitHub
+            </a>
+          </div>
         </div>
-      </TooltipProvider>
-    </LocaleProvider>
+      </footer>
+
+      {/* Fixed Bottom Inspector Sheet */}
+      <InspectorSheet
+        icon={selectedIcon}
+        open={!!selectedIcon}
+        currentIndex={selectedIndex}
+        totalCount={filtered.length}
+        custom={custom}
+        onChangeCustom={setCustom}
+        onResetCustom={() => setCustom(DEFAULT_CUSTOMIZE)}
+        onPrev={() => stepSelection(-1)}
+        onNext={() => stepSelection(1)}
+        onClose={() => setSelectedName(null)}
+        onFilterCategory={(cat) => setCategory(cat)}
+        onFilterTag={(tag) => setQuery(tag)}
+        onToast={showToast}
+      />
+
+      <AgentDialog open={agentOpen} onOpenChange={setAgentOpen} totalCount={totalCount} />
+
+      <ActivityDrawer
+        open={activityOpen}
+        onOpenChange={setActivityOpen}
+        icons={icons}
+        stats={stats}
+        activity={activity}
+        events={recentEvents}
+        todayIso={todayIso}
+        onSelectIcon={selectIconByName}
+        onOpenAgent={() => setAgentOpen(true)}
+        onSync={() => fetchCloudCatalog(false)}
+      />
+    </div>
   );
 }

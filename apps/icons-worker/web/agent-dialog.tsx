@@ -1,12 +1,10 @@
 import * as React from "react";
 
-import { ActionSwapBlurButton, type ActionSwapItem } from "@paneui/ui/components/action-swap-blur";
 import { Badge } from "@paneui/ui/components/badge";
+import { CodeBlock, CodeGroup } from "@paneui/ui/components/code-block";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@paneui/ui/components/dialog";
-import { Tabs, TabsList, TabsPanel, TabsTab } from "@paneui/ui/components/tabs";
-import { CheckIcon, CopyIcon } from "@paneui/ui/icons";
 
-import { T, buildAgentPrompt, useClipboard, useSiteLocale, useT } from "./types";
+import { T, buildAgentPrompt, useSiteLocale, useT } from "./types";
 
 const MCP_TOOLS = ["search_icons", "get_icon", "list_categories", "add_icon", "update_icon", "delete_icon"] as const;
 
@@ -21,7 +19,6 @@ export function AgentDialog({
 }) {
   const t = useT();
   const locale = useSiteLocale();
-  const { copiedKey, copy } = useClipboard();
   const origin = typeof window !== "undefined" ? window.location.origin : "https://icons.paneui.dev";
   const mcpUrl = `${origin}/mcp`;
 
@@ -71,30 +68,9 @@ export function AgentDialog({
     [mcpUrl, totalCount, locale],
   );
 
-  const [tab, setTab] = React.useState<keyof typeof snippets>("claude");
-  const activeSnippet = snippets[tab];
-
-  const copyItems = React.useMemo<ActionSwapItem[]>(
-    () => [
-      {
-        value: "copy",
-        label: t({ en: "Copy", zh: "复制" }),
-        icon: <CopyIcon />,
-        ariaLabel: t({ en: "Copy configuration", zh: "复制配置" }),
-      },
-      {
-        value: "copied",
-        label: t({ en: "Copied", zh: "已复制" }),
-        icon: <CheckIcon className="text-success-text" />,
-        ariaLabel: t({ en: "Copied configuration", zh: "已复制配置" }),
-      },
-    ],
-    [t],
-  );
-
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-lg">
+      <DialogContent className="max-w-xl">
         <DialogHeader>
           <DialogTitle>
             <T en="Use PaneUI Icons in your agent" zh="在编程 Agent 中连接云端图标库" />
@@ -107,37 +83,38 @@ export function AgentDialog({
           </DialogDescription>
         </DialogHeader>
 
-        <Tabs value={tab} onValueChange={(v) => setTab(v as keyof typeof snippets)} className="gap-2.5">
-          <TabsList size="sm" variant="default" className="w-full overflow-x-auto">
-            <TabsTab value="claude">Claude Code</TabsTab>
-            <TabsTab value="cursor">Cursor</TabsTab>
-            <TabsTab value="codex">Codex</TabsTab>
-            <TabsTab value="vscode">VS Code</TabsTab>
-            <TabsTab value="write">
-              <T en="Write Token" zh="写入令牌" />
-            </TabsTab>
-            <TabsTab value="prompt">
-              <T en="AI Prompt" zh="提示词" />
-            </TabsTab>
-          </TabsList>
-
-          <TabsPanel value={tab}>
-            <div className="flex items-start gap-2 rounded-xl bg-shell p-3 font-mono text-ui-sm text-foreground">
-              <pre className="min-w-0 flex-1 overflow-x-auto leading-relaxed whitespace-pre-wrap break-all">
-                <code>{activeSnippet}</code>
-              </pre>
-              <ActionSwapBlurButton
-                items={copyItems}
-                value={copiedKey === `agent-${tab}` ? "copied" : "copy"}
-                cycle={false}
-                iconOnly
-                variant="ghost"
-                size="icon-xs"
-                onClick={() => copy(`agent-${tab}`, activeSnippet)}
-              />
-            </div>
-          </TabsPanel>
-        </Tabs>
+        <CodeGroup defaultValue="Claude Code" className="[&_code]:break-all">
+          <CodeBlock title="Claude Code" icon={false} wrap maxHeight={220}>
+            <pre>
+              <code>{snippets.claude}</code>
+            </pre>
+          </CodeBlock>
+          <CodeBlock title="Cursor" icon={false} wrap maxHeight={220}>
+            <pre>
+              <code>{snippets.cursor}</code>
+            </pre>
+          </CodeBlock>
+          <CodeBlock title="Codex" icon={false} wrap maxHeight={220}>
+            <pre>
+              <code>{snippets.codex}</code>
+            </pre>
+          </CodeBlock>
+          <CodeBlock title="VS Code" icon={false} wrap maxHeight={220}>
+            <pre>
+              <code>{snippets.vscode}</code>
+            </pre>
+          </CodeBlock>
+          <CodeBlock title={t({ en: "Write Token", zh: "写入令牌" })} icon={false} wrap maxHeight={220}>
+            <pre>
+              <code>{snippets.write}</code>
+            </pre>
+          </CodeBlock>
+          <CodeBlock title={t({ en: "AI Prompt", zh: "提示词" })} icon={false} wrap maxHeight={220}>
+            <pre>
+              <code>{snippets.prompt}</code>
+            </pre>
+          </CodeBlock>
+        </CodeGroup>
 
         <div className="flex flex-wrap items-center gap-1.5 pt-1">
           <span className="text-ui-xs text-muted-foreground">

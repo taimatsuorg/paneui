@@ -25,9 +25,9 @@ export function AgentWorkingCard({
         en: `Inspect ${icon.name}, active agent work`,
         zh: `查看 Agent 正在处理的图标 ${icon.name}`,
       })}
-      className="group flex max-w-full cursor-pointer items-center gap-3 rounded-2xl bg-card px-4 py-3 text-start shadow-raised transition-[box-shadow,background-color] duration-150 outline-none hover:bg-fill-hover/40 hover:shadow-raised-hover focus-visible:ring-2 focus-visible:ring-ring"
+      className="frame-2xl frame-p-3 group flex max-w-full cursor-pointer items-center gap-3 bg-card pe-4 text-start shadow-raised transition-[box-shadow,background-color] duration-150 outline-none hover:bg-fill-hover/40 hover:shadow-raised-hover focus-visible:ring-2 focus-visible:ring-ring"
     >
-      <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-shell text-foreground">
+      <div className="flex size-12 shrink-0 items-center justify-center rounded-inner bg-shell text-foreground">
         <GlyphSvg body={icon.body} size={28} strokeWidth={1.75} />
       </div>
       <div className="min-w-0">

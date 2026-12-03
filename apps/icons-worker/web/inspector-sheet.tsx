@@ -5,8 +5,10 @@ import { ActionSwapBlurButton, type ActionSwapItem } from "@paneui/ui/components
 import { Badge } from "@paneui/ui/components/badge";
 import { Button } from "@paneui/ui/components/button";
 import { Checkbox } from "@paneui/ui/components/checkbox";
+import { CodeBlock, CodeGroup } from "@paneui/ui/components/code-block";
 import { Menu, MenuContent, MenuGroup, MenuItem, MenuLabel, MenuTrigger } from "@paneui/ui/components/menu";
 import { Slider } from "@paneui/ui/components/slider";
+import { SwatchPicker, type Swatch } from "@paneui/ui/components/swatch-picker";
 import {
   CheckIcon,
   ChevronDownIcon,
@@ -40,7 +42,7 @@ import {
   type IconCatalogItem,
 } from "./types";
 
-type SnippetTab = "react" | "jsx" | "svg" | "cli" | "mcp";
+type SnippetTab = "React" | "JSX" | "SVG" | "CLI" | "MCP";
 
 export function InspectorSheet({
   icon,
@@ -69,38 +71,52 @@ export function InspectorSheet({
   onClose: () => void;
   onFilterCategory: (category: string) => void;
   onFilterTag: (tag: string) => void;
-  onToast: (msg: string) => void;
+  onToast: (msg: string, type?: "success" | "error") => void;
 }) {
   const t = useT();
   const { copiedKey, copy } = useClipboard();
-  const [snippetTab, setSnippetTab] = React.useState<SnippetTab>("react");
+  const [snippetTab, setSnippetTab] = React.useState<SnippetTab>("React");
   const [customizeOpen, setCustomizeOpen] = React.useState(true);
+  const sheetRef = React.useRef<HTMLElement>(null);
+
+  React.useEffect(() => {
+    const root = document.documentElement;
+    const el = sheetRef.current;
+    if (!open || !icon || !el) {
+      root.style.setProperty("--bottom-overlay-offset", "0px");
+      return;
+    }
+    const sync = () => root.style.setProperty("--bottom-overlay-offset", `${el.offsetHeight}px`);
+    sync();
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(sync) : null;
+    ro?.observe(el);
+    return () => {
+      ro?.disconnect();
+      root.style.setProperty("--bottom-overlay-offset", "0px");
+    };
+  }, [open, icon]);
 
   const activeSwatch = COLOR_SWATCHES[custom.colorIndex] ?? COLOR_SWATCHES[0];
   const colorCss = activeSwatch.css;
   const displaySwatchColor = activeSwatch.previewCss;
   const customSvg = icon ? formatCustomSvg(icon, custom) : "";
+  const reactSnippet = icon ? formatReactSnippet(icon, custom) : "";
+  const jsxSnippet = icon ? formatJsxUsage(icon, custom) : "";
   const isDefault =
     custom.size === DEFAULT_CUSTOMIZE.size &&
     custom.colorIndex === DEFAULT_CUSTOMIZE.colorIndex &&
     custom.stroke === DEFAULT_CUSTOMIZE.stroke &&
     custom.strokeScaling === DEFAULT_CUSTOMIZE.strokeScaling;
 
-  const snippetText = React.useMemo(() => {
-    if (!icon) return "";
-    switch (snippetTab) {
-      case "react":
-        return formatReactSnippet(icon, custom);
-      case "jsx":
-        return formatJsxUsage(icon, custom);
-      case "svg":
-        return customSvg;
-      case "cli":
-        return "npx shadcn@latest add @paneui/icons";
-      case "mcp":
-        return `get_icon({ name: "${icon.name}" })`;
-    }
-  }, [icon, custom, customSvg, snippetTab]);
+  const colorSwatches = React.useMemo<Swatch[]>(
+    () =>
+      COLOR_SWATCHES.map((swatch) => ({
+        value: swatch.id,
+        label: t(swatch.label),
+        color: swatch.previewCss,
+      })),
+    [t],
+  );
 
   const copyNameItems = React.useMemo<ActionSwapItem[]>(
     () => [
@@ -133,24 +149,6 @@ export function InspectorSheet({
         label: t({ en: "Copied component name", zh: "已复制组件名" }),
         icon: <CheckIcon className="text-success-text" />,
         ariaLabel: t({ en: "Copied component name", zh: "已复制组件名" }),
-      },
-    ],
-    [t],
-  );
-
-  const copySnippetItems = React.useMemo<ActionSwapItem[]>(
-    () => [
-      {
-        value: "copy",
-        label: t({ en: "Copy", zh: "复制" }),
-        icon: <CopyIcon data-icon="inline-start" />,
-        ariaLabel: t({ en: "Copy snippet", zh: "复制代码片段" }),
-      },
-      {
-        value: "copied",
-        label: t({ en: "Copied", zh: "已复制" }),
-        icon: <CheckIcon data-icon="inline-start" className="text-success-text" />,
-        ariaLabel: t({ en: "Copied snippet", zh: "已复制代码片段" }),
       },
     ],
     [t],
@@ -196,7 +194,7 @@ export function InspectorSheet({
         onToast(t({ en: "Downloaded PNG image", zh: "已下载 PNG 图片" }));
       }
     } catch {
-      onToast(t({ en: "PNG export failed", zh: "PNG 导出失败" }));
+      onToast(t({ en: "PNG export failed", zh: "PNG 导出失败" }), "error");
     }
   }, [icon, custom, onToast, t]);
 
@@ -213,7 +211,7 @@ export function InspectorSheet({
         const blob = await rasterizeSvgToPngBlob(icon, custom, px);
         downloadBlob(blob, `${icon.name}-${scale}x.png`);
       } catch {
-        onToast(t({ en: "PNG download failed", zh: "PNG 下载失败" }));
+        onToast(t({ en: "PNG download failed", zh: "PNG 下载失败" }), "error");
       }
     },
     [icon, custom, onToast, t],
@@ -221,6 +219,7 @@ export function InspectorSheet({
 
   return (
     <aside
+      ref={sheetRef}
       data-slot="icon-inspector"
       data-open={open && icon ? "" : undefined}
       inert={!open || !icon ? true : undefined}
@@ -328,70 +327,51 @@ export function InspectorSheet({
           <div className="grid min-h-0 flex-1 overflow-y-auto border-t border-border md:grid-cols-[minmax(0,1fr)_19.5rem] md:overflow-hidden lg:grid-cols-[minmax(0,1fr)_19.5rem_19rem]">
             {/* Col 1: Snippet format tabs, code block, category & tags */}
             <div className="flex min-w-0 flex-col gap-3 p-4 md:overflow-y-auto md:px-6">
-              <div role="tablist" aria-label={t({ en: "Code target", zh: "代码目标" })} className="flex flex-wrap items-center gap-1">
-                {(
-                  [
-                    { id: "react", en: "React", zh: "React" },
-                    { id: "jsx", en: "JSX", zh: "JSX" },
-                    { id: "svg", en: "SVG", zh: "SVG" },
-                    { id: "cli", en: "CLI", zh: "CLI" },
-                    { id: "mcp", en: "MCP", zh: "MCP" },
-                  ] as const
-                ).map((item) => {
-                  const selected = snippetTab === item.id;
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={selected}
-                      onClick={() => setSnippetTab(item.id)}
-                      className={cn(
-                        "inline-flex h-7 cursor-pointer items-center rounded-control px-2.5 text-ui-sm font-medium transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                        selected
-                          ? "bg-primary text-primary-foreground"
-                          : "text-muted-foreground hover:bg-secondary hover:text-foreground",
-                      )}
-                    >
-                      <T en={item.en} zh={item.zh} />
-                    </button>
-                  );
-                })}
-              </div>
-
-              <div className="relative rounded-xl bg-shell p-3 pe-22 font-mono text-ui-sm leading-relaxed text-foreground">
-                <pre className="max-h-24 overflow-auto whitespace-pre-wrap break-all">
-                  <code>{snippetText}</code>
-                </pre>
-                <ActionSwapBlurButton
-                  items={copySnippetItems}
-                  value={copiedKey === `snippet-${snippetTab}` ? "copied" : "copy"}
-                  cycle={false}
-                  variant="outline"
-                  size="xs"
-                  className="absolute top-2.5 end-2.5 bg-popover"
-                  onClick={() =>
-                    handleCopyText(
-                      `snippet-${snippetTab}`,
-                      snippetText,
-                      t({ en: "Copied snippet", zh: "已复制代码片段" }),
-                    )
-                  }
-                />
-              </div>
+              <CodeGroup
+                value={snippetTab}
+                onValueChange={(v) => setSnippetTab(v as SnippetTab)}
+                className="[&_code]:break-all"
+              >
+                <CodeBlock title="React" icon={false} wrap maxHeight={108}>
+                  <pre>
+                    <code>{reactSnippet}</code>
+                  </pre>
+                </CodeBlock>
+                <CodeBlock title="JSX" icon={false} wrap maxHeight={108}>
+                  <pre>
+                    <code>{jsxSnippet}</code>
+                  </pre>
+                </CodeBlock>
+                <CodeBlock title="SVG" icon={false} wrap maxHeight={108}>
+                  <pre>
+                    <code>{customSvg}</code>
+                  </pre>
+                </CodeBlock>
+                <CodeBlock title="CLI" icon={false} wrap maxHeight={108}>
+                  <pre>
+                    <code>npx shadcn@latest add @paneui/icons</code>
+                  </pre>
+                </CodeBlock>
+                <CodeBlock title="MCP" icon={false} wrap maxHeight={108}>
+                  <pre>
+                    <code>{`get_icon({ name: "${icon.name}" })`}</code>
+                  </pre>
+                </CodeBlock>
+              </CodeGroup>
 
               <div className="flex flex-col gap-2 text-ui-xs">
                 <div className="flex flex-wrap items-center gap-1.5">
                   <span className="text-muted-foreground">
                     <T en="Category" zh="分类" />
                   </span>
-                  <button
-                    type="button"
-                    onClick={() => onFilterCategory(icon.category)}
-                    className="inline-flex h-6 cursor-pointer items-center rounded-full bg-secondary px-2.5 text-ui-xs font-medium text-foreground transition-colors duration-150 outline-none hover:bg-fill-active focus-visible:ring-2 focus-visible:ring-ring"
+                  <Badge
+                    variant="chip"
+                    size="default"
+                    render={<button type="button" onClick={() => onFilterCategory(icon.category)} />}
+                    className="cursor-pointer outline-none hover:bg-fill-active"
                   >
                     {icon.category}
-                  </button>
+                  </Badge>
                 </div>
 
                 {icon.tags.length > 0 && (
@@ -400,14 +380,15 @@ export function InspectorSheet({
                       <T en="Tags" zh="标签" />
                     </span>
                     {icon.tags.map((tag) => (
-                      <button
+                      <Badge
                         key={tag}
-                        type="button"
-                        onClick={() => onFilterTag(tag)}
-                        className="inline-flex h-6 cursor-pointer items-center rounded-full bg-secondary px-2.5 text-ui-xs text-muted-foreground transition-colors duration-150 outline-none hover:bg-fill-active hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+                        variant="outline"
+                        size="default"
+                        render={<button type="button" onClick={() => onFilterTag(tag)} />}
+                        className="cursor-pointer font-normal outline-none hover:bg-muted hover:text-foreground"
                       >
                         {tag}
-                      </button>
+                      </Badge>
                     ))}
                   </div>
                 )}
@@ -501,7 +482,7 @@ export function InspectorSheet({
                 </Menu>
               </div>
 
-              <div className="flex flex-1 items-end justify-between gap-1 rounded-xl bg-shell px-2 py-3">
+              <div className="frame-xl frame-p-1.5 flex flex-1 items-end justify-between gap-1 bg-surface-sunken shadow-border">
                 {SIZE_STRIP.map((px) => {
                   const active = custom.size === px;
                   const sw = effectiveStrokeWidth(custom.stroke, px, custom.strokeScaling);
@@ -513,9 +494,9 @@ export function InspectorSheet({
                       aria-pressed={active}
                       onClick={() => onChangeCustom((prev) => ({ ...prev, size: px }))}
                       className={cn(
-                        "flex min-w-0 flex-1 cursor-pointer flex-col items-center justify-end gap-1.5 rounded-lg px-1 py-1.5 transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                        "flex min-w-0 flex-1 cursor-pointer flex-col items-center justify-end gap-1.5 rounded-inner px-1 py-2 transition-[background-color,box-shadow,color] duration-150 outline-none focus-visible:ring-2 focus-visible:ring-ring",
                         active
-                          ? "bg-fill-active text-foreground"
+                          ? "bg-card text-foreground shadow-raised"
                           : "text-foreground/85 hover:bg-fill-hover hover:text-foreground",
                       )}
                     >
@@ -600,25 +581,15 @@ export function InspectorSheet({
                       </span>
                       <span className="font-mono text-ui-xs text-foreground">{colorCss}</span>
                     </div>
-                    <div className="flex items-center gap-2.5">
-                      {COLOR_SWATCHES.map((swatch, idx) => {
-                        const active = custom.colorIndex === idx;
-                        return (
-                          <button
-                            key={swatch.id}
-                            type="button"
-                            aria-label={t(swatch.label)}
-                            aria-pressed={active}
-                            onClick={() => onChangeCustom((prev) => ({ ...prev, colorIndex: idx }))}
-                            className={cn(
-                              "relative size-5 cursor-pointer rounded-full transition-shadow duration-150 outline-none after:absolute after:-inset-1 focus-visible:ring-2 focus-visible:ring-ring",
-                              active && "ring-2 ring-ring ring-offset-2 ring-offset-popover",
-                            )}
-                            style={{ backgroundColor: swatch.previewCss }}
-                          />
-                        );
-                      })}
-                    </div>
+                    <SwatchPicker
+                      swatches={colorSwatches}
+                      value={activeSwatch.id}
+                      aria-label={t({ en: "Icon color", zh: "图标颜色" })}
+                      onValueChange={(val) => {
+                        const idx = COLOR_SWATCHES.findIndex((s) => s.id === val);
+                        if (idx >= 0) onChangeCustom((prev) => ({ ...prev, colorIndex: idx }));
+                      }}
+                    />
                   </div>
 
                   <label className="inline-flex cursor-pointer items-center gap-2 text-ui-sm text-muted-foreground select-none">
