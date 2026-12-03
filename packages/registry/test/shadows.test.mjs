@@ -382,4 +382,22 @@ test("agent-workspace supports unpinned empty slot, ghost bot avatars, project c
   const chatStage = fs.readFileSync(path.join(root, "apps/docs/registry/templates/agent-workspace/parts/chat-stage.tsx"), "utf8")
   assert.match(chatStage, /data-slot="composer-plugins-trigger"/)
   assert.match(chatStage, /Manage Plugins &amp; MCPs/)
+  assert.doesNotMatch(chatStage, /\bparentThread\b/)
+
+  const globals = fs.readFileSync(path.join(root, "packages/tokens/styles/globals.css"), "utf8")
+  assert.match(globals, /after:rounded[^\n]+::after[\s\S]{0,80}corner-shape:\s*squircle;/)
+
+  const genTheme = fs.readFileSync(path.join(root, "tooling/scripts/gen-theme.mjs"), "utf8")
+  assert.match(genTheme, /after:rounded[^\n]+::after[\s\S]{0,80}"corner-shape":\s*"squircle"/)
+
+  const editedFilesCard = fs.readFileSync(path.join(root, "packages/ui/src/components/edited-files-card.tsx"), "utf8")
+  assert.match(editedFilesCard, /frame-xl frame-inset-2/)
+  assert.doesNotMatch(editedFilesCard, /frame-3xl frame-inset-2/)
+
+  const workspace = fs.readFileSync(path.join(root, "apps/docs/registry/templates/agent-workspace/agent-workspace.tsx"), "utf8")
+  assert.match(workspace, /sourceEntries\.slice\(0, cutIdx \+ 1\)/)
+
+  const previews = fs.readFileSync(path.join(root, "apps/docs/registry/templates/agent-workspace/parts/floating-previews.tsx"), "utf8")
+  assert.match(previews, /\bbg-shell\b/)
+  assert.match(previews, /ring-2 ring-primary\/50/)
 })

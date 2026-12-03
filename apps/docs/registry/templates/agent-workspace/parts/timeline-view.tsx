@@ -153,7 +153,7 @@ export function TimelineView({
   onUndoEdits: (entryId: string) => void
   onReviewEdits: (files: EditedFile[]) => void
   onRevealFile: (path: string) => void
-  onForkThread: (summaryText: string) => void
+  onForkThread: (entryId: string, summaryText: string) => void
 }) {
   return (
     <div className="flex flex-col gap-3.5">
@@ -193,7 +193,7 @@ export function TimelineView({
               )
             case "assistant":
               return (
-                <AssistantBlock key={entry.id} entry={entry} onFork={() => onForkThread(entry.text)} />
+                <AssistantBlock key={entry.id} entry={entry} onFork={() => onForkThread(entry.id, entry.text)} />
               )
             case "subagents":
               return (

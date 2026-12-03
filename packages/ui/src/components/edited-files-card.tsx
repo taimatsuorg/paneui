@@ -98,7 +98,7 @@ function EditedFilesCard({
       data-slot="edited-files-card"
       data-open={open || undefined}
       className={cn(
-        "@container/edited-files relative frame-3xl frame-inset-2 overflow-hidden bg-card text-ui shadow-raised after:pointer-events-none after:absolute after:inset-0 after:z-20 after:rounded-[inherit] after:shadow-border",
+        "@container/edited-files relative frame-xl frame-inset-2 overflow-hidden bg-card text-ui shadow-raised after:pointer-events-none after:absolute after:inset-0 after:z-20 after:rounded-[inherit] after:shadow-border",
         className
       )}
       {...props}
