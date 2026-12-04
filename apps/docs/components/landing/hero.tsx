@@ -13,27 +13,46 @@ import { FRAME } from "./landing-chrome"
 const COMMAND = `npx ${CLI_PACKAGE}@latest init`
 
 /**
- * The first screen is centred type on the clean canvas: headline, actions, and the install command.
+ * The first screen is centred type on the clean canvas: eyebrow badge, headline, one-line subtitle, actions, and the install command.
  */
-export function Hero() {
+export function Hero({ total }: { total: number }) {
   const t = useT()
   return (
-    <section aria-labelledby="hero-title" className={`${FRAME} pt-16 pb-12 sm:pt-24 sm:pb-16 lg:pb-20`}>
+    <section aria-labelledby="hero-title" className={`${FRAME} pt-14 pb-10 sm:pt-20 sm:pb-12`}>
       {/* Painted on the first frame: nothing on the first screen waits for the island to hydrate or animate in. */}
-      <div className="mx-auto flex max-w-3xl flex-col items-center gap-6 text-center">
+      <div className="mx-auto flex max-w-3xl flex-col items-center gap-5 text-center">
+        <Link
+          href="/docs/skill"
+          className="inline-flex items-center gap-2 rounded-full bg-shell px-3 py-1 text-ui-xs font-medium text-muted-foreground shadow-border transition-colors duration-150 outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          <span aria-hidden className="signal-lamp" />
+          <span>{t({ en: "Design skill · 29 rules + CLI", zh: "设计技能 · 29 条规则与 CLI" })}</span>
+          <ArrowRightIcon size={13} className="rtl:-scale-x-100" />
+        </Link>
+
         <h1 id="hero-title" className="font-heading text-4xl font-semibold tracking-[-0.03em] text-balance sm:text-6xl">
           {t({ en: "React components for app interfaces", zh: "为应用界面而做的 React 组件" })}
         </h1>
-        <div className="flex flex-wrap items-center justify-center gap-2">
+
+        <p className="max-w-xl text-base text-pretty text-muted-foreground sm:text-lg">
+          {t({
+            en: "Source-owned desktop UI, agent blocks, and a verifiable design skill.",
+            zh: "源码交付的桌面级组件、智能体交互块与可校验的设计规范。",
+          })}
+        </p>
+
+        <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
           <Button size="lg" nativeButton={false} render={<Link href="/docs" />}>
             {t({ en: "Get started", zh: "开始使用" })}
             <ArrowRightIcon data-icon="inline-end" className="rtl:-scale-x-100" />
           </Button>
-          <Button size="lg" variant="secondary" nativeButton={false} render={<a href="#components" />}>
-            {t({ en: "Browse components", zh: "浏览组件" })}
+          <Button size="lg" variant="secondary" nativeButton={false} render={<Link href="/docs/components" />}>
+            <span>{t({ en: "Browse all", zh: "浏览全部" })}</span>
+            <span className="text-muted-foreground tabular-nums">{total}</span>
           </Button>
         </div>
-        <CommandCopy command={COMMAND} className="w-full max-w-md" />
+
+        <CommandCopy command={COMMAND} className="w-full max-w-md pt-1" />
       </div>
     </section>
   )

@@ -6,6 +6,7 @@ import { siteCopy } from "@/lib/site-copy"
 import * as React from "react"
 import Link from "next/link"
 
+import { ClockIcon, FileIcon, GridIcon, MonitorIcon } from "@paneui/ui/icons"
 import { Badge } from "@paneui/ui/components/badge"
 import {
   SidebarNav,
@@ -83,6 +84,7 @@ export function DocsNav({
   onSearch,
   searchShortcut,
   showSearch = false,
+  variant = "fill",
   className,
 }: {
   groups: NavGroup[]
@@ -91,6 +93,7 @@ export function DocsNav({
   searchShortcut: string
   /** The drawer has no header search, so it shows the field. */
   showSearch?: boolean
+  variant?: "default" | "fill"
   className?: string
 }) {
   const t = useT()
@@ -120,27 +123,35 @@ export function DocsNav({
         {label("New")}
       </Badge>
     ) : undefined
-  const link = (href: string, title: string, badge?: React.ReactNode) => (
-    <SidebarNavLink key={href} active={pathname === href} badge={badge} render={<Link href={href} />}>
+  const link = (href: string, title: string, badge?: React.ReactNode, icon?: React.ReactNode) => (
+    <SidebarNavLink key={href} active={pathname === href} badge={badge} icon={icon} render={<Link href={href} />}>
       {label(title)}
     </SidebarNavLink>
   )
 
   return (
-    <SidebarNav className={className}>
+    <SidebarNav variant={variant} indicator="fill" className={className}>
       {showSearch && (
         <SidebarNavSearch shortcut={searchShortcut} onClick={onSearch} aria-label={label("Search docs")}>
           {label("Search docs…")}
         </SidebarNavSearch>
       )}
       <SidebarNavContent aria-label={label("Docs")} className={showSearch ? undefined : "pt-3"}>
-        <SidebarNavSection label={label("Getting started")} open={!collapsed.has("docs")} onOpenChange={(open) => setOpen("docs", open)}>
+        <SidebarNavSection
+          label={label("Getting started")}
+          icon={<FileIcon />}
+          open={!collapsed.has("docs")}
+          onOpenChange={(open) => setOpen("docs", open)}
+        >
           <SidebarNavList>{guideLinks.map((p) => link(p.href, p.title))}</SidebarNavList>
         </SidebarNavSection>
+
+        <div role="separator" className="my-0.5 border-t border-border/60" />
 
         <SidebarNavSection
           label={label(COMPONENTS_TITLE)}
           count={componentCount}
+          icon={<GridIcon />}
           labelRender={<Link href={COMPONENTS_HREF} />}
           active={pathname === COMPONENTS_HREF}
           open={!collapsed.has("components")}
@@ -164,6 +175,7 @@ export function DocsNav({
           <SidebarNavSection
             label={label("Templates")}
             count={templates.length}
+            icon={<MonitorIcon />}
             labelRender={<Link href={TEMPLATES_HREF} />}
             active={pathname === TEMPLATES_HREF}
             open={!collapsed.has("templates")}
@@ -176,7 +188,7 @@ export function DocsNav({
 
       {changelog && (
         <SidebarNavFooter>
-          <SidebarNavList>{link(changelog.href, changelog.title)}</SidebarNavList>
+          <SidebarNavList>{link(changelog.href, changelog.title, undefined, <ClockIcon />)}</SidebarNavList>
         </SidebarNavFooter>
       )}
     </SidebarNav>

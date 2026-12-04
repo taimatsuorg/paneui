@@ -8,6 +8,7 @@ import Link from "next/link"
 import { Collapsible as CollapsiblePrimitive } from "@base-ui/react/collapsible"
 
 import { ArrowLeftIcon, ArrowRightIcon, CheckIcon, ChevronRightIcon, CodeIcon, CopyIcon, EyeIcon, LinkIcon, XIcon } from "@paneui/ui/icons"
+import { ActionSwapBlurIcon } from "@paneui/ui/components/action-swap-blur"
 import { cn } from "@paneui/ui/lib/utils"
 import { Button } from "@paneui/ui/components/button"
 import { isPanelCollapsed } from "@paneui/ui/components/collapsible"
@@ -81,7 +82,9 @@ function CopyButton({ text, label }: { text: string | (() => string); label: str
           />
         }
       >
-        {done ? <CheckIcon className="text-success-text" /> : <CopyIcon />}
+        <ActionSwapBlurIcon value={done ? "copied" : "copy"}>
+          {done ? <CheckIcon className="text-success-text" /> : <CopyIcon />}
+        </ActionSwapBlurIcon>
       </TooltipTrigger>
       <TooltipContent>{label}</TooltipContent>
     </Tooltip>
@@ -160,6 +163,20 @@ function rowForHash(hash: string) {
   return undefined
 }
 
+function syncStudioUrl(groups: StudioGroup[], nextSel: { g: number; id: string }, nextMode: "preview" | "usage") {
+  if (typeof window === "undefined") return
+  const url = new URL(window.location.href)
+  const group = groups[nextSel.g]
+  if (nextSel.g > 0 && group) url.searchParams.set("variant", group.item)
+  else url.searchParams.delete("variant")
+  if (nextSel.id !== "demo") url.searchParams.set("example", nextSel.id)
+  else url.searchParams.delete("example")
+  if (nextMode === "usage") url.searchParams.set("view", "usage")
+  else url.searchParams.delete("view")
+  url.hash = ""
+  window.history.replaceState(null, "", url.toString())
+}
+
 /**
  * A component page is these two panels and nothing else. The stage shows the Preview / Usage and
  * viewport switches plus page actions above the selected example (Preview) or docs rows (Usage:
@@ -232,14 +249,49 @@ export function ComponentStudio({
       return nextOpen
     })
 
+  const updateMode = (next: "preview" | "usage") => {
+    setMode(next)
+    syncStudioUrl(groups, sel, next)
+  }
+
   const select = (g: number, id: string) => {
-    setSel({ g, id })
+    const nextSel = { g, id }
+    setSel(nextSel)
+    syncStudioUrl(groups, nextSel, mode)
     // In the Usage view a new example means its source: open that row.
     if (mode === "usage") toggleRow("code", true)
   }
 
-  // Old links: a variant's URL redirects to `#variant-<name>`, examples were `#example-<id>`, docs sections had their own anchors.
+  // Restore ?variant= / ?example= / ?view= query state or legacy hash anchors (#variant-*, #example-*, #api-*, #note-*).
   React.useEffect(() => {
+    const params = new URLSearchParams(window.location.search)
+    const variantParam = params.get("variant")
+    const exampleParam = params.get("example")
+    const viewParam = params.get("view")
+    if (variantParam || exampleParam || viewParam) {
+      let gi = variantParam ? groups.findIndex((x) => x.item === variantParam) : 0
+      if (gi < 0) gi = 0
+      let id = "demo"
+      if (exampleParam) {
+        if (groups[gi]?.examples.some((e) => e.id === exampleParam)) {
+          id = exampleParam
+        } else {
+          const foundGroup = groups.findIndex((x) => x.examples.some((e) => e.id === exampleParam))
+          if (foundGroup >= 0) {
+            gi = foundGroup
+            id = exampleParam
+          }
+        }
+      }
+      setSel({ g: gi, id })
+      if (viewParam === "usage") {
+        setMode("usage")
+        if (id !== "demo") {
+          setOpen((prevOpen) => new Set(prevOpen).add("code"))
+        }
+      }
+      return
+    }
     const hash = decodeURIComponent(window.location.hash.slice(1))
     if (!hash) return
     const g = groups.findIndex((x) => hash === `variant-${x.item}`)
@@ -306,7 +358,7 @@ export function ComponentStudio({
         >
           <div className="flex flex-wrap items-center justify-between gap-2 p-1">
             <div className="flex flex-wrap items-center gap-2">
-              <SegmentedControl value={mode} onValueChange={(v) => setMode(v === "usage" ? "usage" : "preview")} aria-label={label("View")}>
+              <SegmentedControl value={mode} onValueChange={(v) => updateMode(v === "usage" ? "usage" : "preview")} aria-label={label("View")}>
                 <SegmentedControlItem value="preview" data-mode="preview">
                   <EyeIcon />
                   <span className="max-sm:sr-only">{label("Preview")}</span>
@@ -439,7 +491,7 @@ export function ComponentStudio({
               variant="outline"
               size="lg"
               className="w-full"
-              onClick={() => copy(new URL(`${BASE_PATH}${pagePath}`, window.location.origin).toString(), "Link copied", "Couldn't copy the link")}
+              onClick={() => copy(window.location.href || new URL(`${BASE_PATH}${pagePath}`, window.location.origin).toString(), "Link copied", "Couldn't copy the link")}
             >
               <LinkIcon data-icon="inline-start" />
               {label("Share")}

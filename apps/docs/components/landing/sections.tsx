@@ -23,6 +23,13 @@ const FAQ: { q: Localized; a: Localized }[] = [
     a: { en: "Roles, states, labels and keyboard support come with every interactive component.", zh: "每个交互组件都带有角色、状态、标签和键盘支持。" },
   },
   {
+    q: { en: "Does it work with coding agents?", zh: "支持编码智能体吗？" },
+    a: {
+      en: "Yes. Every component exposes a clean Markdown file under /docs/*.md alongside /llms.txt, an installable design skill, and a public Icons MCP server.",
+      zh: "支持。每个组件在 /docs/*.md 与 /llms.txt 均提供纯净 Markdown 文档，并附带可安装的 design skill 与公共 Icons MCP 服务。",
+    },
+  },
+  {
     q: { en: "What does it cost?", zh: "需要付费吗？" },
     a: { en: "Nothing. It is MIT licensed.", zh: "免费，MIT 许可。" },
   },

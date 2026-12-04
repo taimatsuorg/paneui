@@ -296,29 +296,29 @@ if (JSON.stringify(groupKeys) !== JSON.stringify(lightKeys)) {
 
 const SHADOWS = {
   light: `
-  /* Shadow scale: inset hairline ring plus subtle bottom drop depth. */
+  /* Shadow scale: uniform inset hairline ring plus balanced elevation depth. */
   --shadow-border: inset 0 0 0 1px oklch(0% 0 0 / 0.07);
-  --shadow-default: inset 0 0 0 1px oklch(0% 0 0 / 0.07), 0 1px 0 oklch(0% 0 0 / 0.03), 0 1px 2px oklch(0% 0 0 / 0.04);
-  --shadow-lg: inset 0 0 0 1px oklch(0% 0 0 / 0.07), 0 1px 0 oklch(0% 0 0 / 0.03), 0 10px 15px -3px oklch(0% 0 0 / 0.05), 0 4px 6px -4px oklch(0% 0 0 / 0.04);
-  --shadow-xl: inset 0 0 0 1px oklch(0% 0 0 / 0.07), 0 1px 0 oklch(0% 0 0 / 0.03), 0 20px 25px -5px oklch(0% 0 0 / 0.07), 0 8px 10px -6px oklch(0% 0 0 / 0.05);
+  --shadow-default: inset 0 0 0 1px oklch(0% 0 0 / 0.07), 0 0 3px oklch(0% 0 0 / 0.03);
+  --shadow-lg: inset 0 0 0 1px oklch(0% 0 0 / 0.07), 0 10px 15px -3px oklch(0% 0 0 / 0.05), 0 4px 6px -4px oklch(0% 0 0 / 0.04);
+  --shadow-xl: inset 0 0 0 1px oklch(0% 0 0 / 0.07), 0 20px 25px -5px oklch(0% 0 0 / 0.07), 0 8px 10px -6px oklch(0% 0 0 / 0.05);
   /* Named elevation (components use these), restated in .dark so they resolve per mode. */
   --skeuo-raised: var(--shadow-default);
-  --skeuo-raised-hover: inset 0 0 0 1px oklch(0% 0 0 / 0.13), 0 1px 0 oklch(0% 0 0 / 0.04), 0 2px 4px oklch(0% 0 0 / 0.05);
+  --skeuo-raised-hover: inset 0 0 0 1px oklch(0% 0 0 / 0.13), 0 0 6px oklch(0% 0 0 / 0.05);
   --skeuo-pressed: inset 0 1px 2px oklch(0% 0 0 / 0.09), inset 0 0 0 1px oklch(0% 0 0 / 0.11);
-  --skeuo-primary: 0 1px 0 oklch(0% 0 0 / 0.08), 0 1px 2px oklch(0% 0 0 / 0.08);
+  --skeuo-primary: 0 0 0 0 transparent;
   --skeuo-well: inset 0 0 0 1px var(--input);
   --skeuo-surface: var(--shadow-lg);
   --skeuo-chip: var(--shadow-border);
 `,
   dark: `
-  /* Shadow scale: inset hairline ring plus subtle bottom drop depth and crisp top highlight. */
+  /* Shadow scale: uniform inset hairline ring plus balanced elevation depth. */
   --shadow-border: inset 0 0 0 1px oklch(100% 0 0 / 0.09);
-  --shadow-default: inset 0 0.5px 0 oklch(100% 0 0 / 0.08), inset 0 0 0 1px oklch(100% 0 0 / 0.08), 0 1px 2px oklch(0% 0 0 / 0.36);
-  --shadow-lg: inset 0 0.5px 0 oklch(100% 0 0 / 0.09), inset 0 0 0 1px oklch(100% 0 0 / 0.1), 0 10px 15px -3px oklch(0% 0 0 / 0.5), 0 4px 6px -4px oklch(0% 0 0 / 0.38);
-  --shadow-xl: inset 0 0.5px 0 oklch(100% 0 0 / 0.09), inset 0 0 0 1px oklch(100% 0 0 / 0.1), 0 20px 25px -5px oklch(0% 0 0 / 0.6), 0 8px 10px -6px oklch(0% 0 0 / 0.45);
+  --shadow-default: inset 0 0 0 1px oklch(100% 0 0 / 0.09), 0 0 3px oklch(0% 0 0 / 0.25);
+  --shadow-lg: inset 0 0 0 1px oklch(100% 0 0 / 0.1), 0 10px 15px -3px oklch(0% 0 0 / 0.5), 0 4px 6px -4px oklch(0% 0 0 / 0.38);
+  --shadow-xl: inset 0 0 0 1px oklch(100% 0 0 / 0.1), 0 20px 25px -5px oklch(0% 0 0 / 0.6), 0 8px 10px -6px oklch(0% 0 0 / 0.45);
   /* Named elevation (components use these), restated in .dark so they resolve per mode. */
   --skeuo-raised: var(--shadow-default);
-  --skeuo-raised-hover: inset 0 0.5px 0 oklch(100% 0 0 / 0.12), inset 0 0 0 1px oklch(100% 0 0 / 0.14), 0 1px 3px oklch(0% 0 0 / 0.42);
+  --skeuo-raised-hover: inset 0 0 0 1px oklch(100% 0 0 / 0.15), 0 0 6px oklch(0% 0 0 / 0.36);
   --skeuo-pressed: inset 0 1px 2px oklch(0% 0 0 / 0.5), inset 0 0 0 1px oklch(100% 0 0 / 0.1);
   --skeuo-primary: 0 0 0 0 transparent;
   --skeuo-well: inset 0 0 0 1px var(--input);

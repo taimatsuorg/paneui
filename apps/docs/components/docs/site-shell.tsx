@@ -6,21 +6,20 @@ import { LocaleProvider } from "@paneui/ui/components/locale-provider"
 
 import * as React from "react"
 import Link from "next/link"
-import { usePathname, useRouter } from "next/navigation"
+import { usePathname } from "next/navigation"
 
 import { GithubIcon, MenuIcon, PaneuiLogoIcon, SearchIcon } from "@paneui/ui/icons"
-import { CommandPalette, type CommandPaletteItem } from "@paneui/ui/blocks/command-palette/command-palette"
+import { CommandPalette } from "@paneui/ui/blocks/command-palette/command-palette"
 import { Button } from "@paneui/ui/components/button"
 import { Drawer, DrawerContent, DrawerTitle } from "@paneui/ui/components/drawer"
 import { Kbd } from "@paneui/ui/components/kbd"
 import { ThemeSwitch } from "@paneui/ui/components/theme-toggle"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@paneui/ui/components/tooltip"
 
-
-import { categoryIcons, ComponentsIcon, guideIcons } from "./category-icons"
-import { DocsNav, normalizePath, sectionOf, type DocsSection, type NavGroup } from "./docs-nav"
-import { COMPONENTS_HREF, TEMPLATES_HREF, ICONS_HREF, GUIDE_PAGES } from "./docs-pages"
+import { DocsNav, normalizePath, sectionOf, type NavGroup } from "./docs-nav"
+import { COMPONENTS_HREF } from "./docs-pages"
 import { LanguageToggle } from "./language-toggle"
+import { HEADER_LINKS, useIsMac, useSiteSearchItems } from "./site-search"
 import { AccentControl } from "./theme-controls"
 import { THEME_KEY } from "./theme-script"
 import { ThemeSync } from "./theme-sync"
@@ -29,12 +28,6 @@ const GITHUB_URL = "https://github.com/taimatsuorg/paneui"
 
 const headerLink =
   "rounded-md px-2 py-1 text-ui font-medium text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring aria-[current=page]:text-foreground"
-
-function useIsMac() {
-  const [mac, setMac] = React.useState(true)
-  React.useEffect(() => setMac(/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)), [])
-  return mac
-}
 
 /** Mark plus wordmark; the mark is the favicon and the registry logo. */
 function Brand() {
@@ -63,59 +56,14 @@ export function SiteShell({ groups, children }: { groups: NavGroup[]; children: 
   }, [locale])
   const label = React.useCallback((text: string) => t(siteCopy(text)), [t])
   const pathname = normalizePath(usePathname())
-  const router = useRouter()
   const mac = useIsMac()
   const [searchOpen, setSearchOpen] = React.useState(false)
   const [drawerOpen, setDrawerOpen] = React.useState(false)
 
-  const items = React.useMemo<CommandPaletteItem[]>(() => {
-    const go = (href: string) => () => router.push(href)
-    return [
-      ...GUIDE_PAGES.map((p) => ({
-        id: p.href,
-        label: label(p.title),
-        group: label("Getting started"),
-        icon: guideIcons[p.href],
-        keywords: [...p.keywords, t(p.description)],
-        onSelect: go(p.href),
-      })),
-      {
-        id: COMPONENTS_HREF,
-        label: label("Components overview"),
-        group: label("Getting started"),
-        icon: ComponentsIcon,
-        keywords: ["components", "all", "gallery", "previews", "home"],
-        onSelect: go(COMPONENTS_HREF),
-      },
-      {
-        id: ICONS_HREF,
-        label: label("Icons"),
-        group: label("Getting started"),
-        icon: guideIcons[ICONS_HREF],
-        keywords: ["icons", "svg", "glyphs", "mcp", "copy", "search", "library"],
-        onSelect: go(ICONS_HREF),
-      },
-      ...groups.flatMap((g) =>
-        g.items.map((i) => ({
-          id: i.name,
-          label: i.title,
-          group: label(g.category),
-          icon: categoryIcons[g.category],
-          keywords: [i.name, t(i.description)],
-          onSelect: go(`/docs/${i.name}`),
-        }))
-      ),
-    ]
-  }, [groups, router, t, label])
+  const items = useSiteSearchItems(groups)
 
   const shortcut = mac ? "⌘K" : "Ctrl K"
   const section = sectionOf(pathname, groups)
-  const headerLinks: { id: DocsSection; label: string; href: string }[] = [
-    { id: "docs", label: "Docs", href: "/docs" },
-    { id: "components", label: "Components", href: COMPONENTS_HREF },
-    { id: "icons", label: "Icons", href: ICONS_HREF },
-    { id: "templates", label: "Templates", href: TEMPLATES_HREF },
-  ]
   // The gallery is a full-width grid with its own category row, so it drops the sidebar.
   const gallery = pathname === COMPONENTS_HREF
   const openSearch = React.useCallback(() => {
@@ -134,7 +82,7 @@ export function SiteShell({ groups, children }: { groups: NavGroup[]; children: 
           </Button>
           <Brand />
           <nav aria-label={label("Main")} className="ms-4 flex items-center gap-0.5 max-md:hidden">
-            {headerLinks.map((l) => (
+            {HEADER_LINKS.map((l) => (
               <Link key={l.id} href={l.href} aria-current={section === l.id ? "page" : undefined} className={headerLink}>
                 {label(l.label)}
               </Link>
@@ -184,7 +132,7 @@ export function SiteShell({ groups, children }: { groups: NavGroup[]; children: 
           <aside
             // Fills the viewport under the header and sticks while the page scrolls.
             style={{ "--docs-aside-h": "calc(100svh - 3rem)" } as React.CSSProperties}
-            className="sticky top-12 hidden h-(--docs-aside-h) w-64 shrink-0 flex-col border-e border-border bg-background lg:flex"
+            className="sticky top-12 hidden h-(--docs-aside-h) w-64 shrink-0 flex-col border-e border-border/70 bg-shell lg:flex"
           >
             <DocsNav groups={groups} pathname={pathname} onSearch={openSearch} searchShortcut={shortcut} />
           </aside>
@@ -212,13 +160,13 @@ export function SiteShell({ groups, children }: { groups: NavGroup[]; children: 
               </DrawerTitle>
             </div>
             <nav aria-label={label("Main")} className="flex gap-1 px-3 pb-1">
-              {headerLinks.map((l) => (
+              {HEADER_LINKS.map((l) => (
                 <Link key={l.id} href={l.href} aria-current={section === l.id ? "page" : undefined} className={headerLink}>
                   {label(l.label)}
                 </Link>
               ))}
             </nav>
-            <DocsNav groups={groups} pathname={pathname} onSearch={openSearch} searchShortcut={shortcut} showSearch />
+            <DocsNav groups={groups} pathname={pathname} onSearch={openSearch} searchShortcut={shortcut} showSearch variant="default" />
           </DrawerContent>
         </Drawer>
 

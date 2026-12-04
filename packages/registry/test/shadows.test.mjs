@@ -465,3 +465,65 @@ test("cards use uniform shadow-border across all edges instead of bottom-weighte
   assert.match(card, /data-slot="card-panel"[\s\S]{0,160}\bshadow-border\b/)
   assert.doesNotMatch(card, /\bshadow-raised(?!-hover)\b/)
 })
+
+test("global elevation tokens keep uniform edge symmetry without asymmetrical bottom strokes or 0.5px bevels", () => {
+  const tokens = ["shadow-border", "shadow-default", "shadow-lg", "shadow-xl", "skeuo-raised-hover", "skeuo-primary"]
+  const badLayer = /\b(?:0\s+1px\s+0|0\s+1px\s+2px|0\s+1px\s+3px|0\s+2px\s+4px|inset\s+0\s+0\.5px\s+0)\b/
+
+  const globalsBlocks = parseBlocks(fs.readFileSync(path.join(root, "packages/tokens/styles/globals.css"), "utf8"))
+  const manifest = JSON.parse(fs.readFileSync(path.join(root, "packages/registry/registry.json"), "utf8"))
+  const theme = manifest.items.find((item) => item.name === "theme")
+
+  for (const [label, vars] of [
+    ["globals.css (:root light)", mergeVars(globalsBlocks, (s) => s === ":root")],
+    ["globals.css (.dark)", mergeVars(globalsBlocks, (s) => s === ".dark")],
+    ["registry theme (light)", theme.cssVars.light],
+    ["registry theme (dark)", theme.cssVars.dark],
+  ]) {
+    for (const token of tokens) {
+      assert.doesNotMatch(vars[token], badLayer, `${label}: --${token} still has asymmetrical edge layer (${vars[token]})`)
+    }
+  }
+})
+
+test("refactored showcase unifies header navigation and global search, provides interactive homepage bands, filters the gallery, and syncs ComponentStudio URL state", () => {
+  const siteSearch = fs.readFileSync(path.join(root, "apps/docs/components/docs/site-search.ts"), "utf8")
+  for (const label of ["Docs", "Components", "Icons", "Templates"]) {
+    assert.match(siteSearch, new RegExp(`label:\\s*"${label}"`))
+  }
+
+  const landingChrome = fs.readFileSync(path.join(root, "apps/docs/components/landing/landing-chrome.tsx"), "utf8")
+  assert.match(landingChrome, /\bHEADER_LINKS\b/)
+  assert.match(landingChrome, /\bCommandPalette\b/)
+
+  const landingPage = fs.readFileSync(path.join(root, "apps/docs/components/landing/landing-page.tsx"), "utf8")
+  for (const band of ["WorkspaceStage", "Wall", "AgentBand", "TemplatesBand"]) {
+    assert.match(landingPage, new RegExp(`<${band}\\b`))
+  }
+
+  const gallery = fs.readFileSync(path.join(root, "apps/docs/components/pages/components-gallery-page.tsx"), "utf8")
+  assert.match(gallery, /\bGalleryCard\b/)
+  assert.match(gallery, /\baddCommand\b/)
+  assert.match(gallery, /\bEmptyState\b/)
+  assert.match(gallery, /Filter components/)
+
+  const studio = fs.readFileSync(path.join(root, "apps/docs/components/docs/component-studio.tsx"), "utf8")
+  assert.match(studio, /\bActionSwapBlurIcon\b/)
+  assert.match(studio, /\bsyncStudioUrl\b/)
+  assert.match(studio, /Copy install/)
+  assert.match(studio, /Share/)
+})
+
+test("docs tile utilities apply uniform squircle shape and docs SidebarNav uses clean fill alignment without tree guides", () => {
+  const docsCss = fs.readFileSync(path.join(root, "apps/docs/styles/globals.css"), "utf8")
+  assert.match(docsCss, /@supports \(corner-shape: squircle\)[\s\S]*?\.tile[\s\S]*?corner-shape:\s*squircle;/)
+
+  const docsNav = fs.readFileSync(path.join(root, "apps/docs/components/docs/docs-nav.tsx"), "utf8")
+  assert.match(docsNav, /indicator="fill"/)
+  for (const icon of ["FileIcon", "GridIcon", "MonitorIcon", "ClockIcon"]) {
+    assert.match(docsNav, new RegExp(`\\b${icon}\\b`))
+  }
+
+  const sidebarNav = fs.readFileSync(path.join(root, "packages/ui/src/components/sidebar-nav.tsx"), "utf8")
+  assert.match(sidebarNav, /!fill && isGroup[\s\S]{0,160}data-slot="sidebar-nav-guide"/)
+})
