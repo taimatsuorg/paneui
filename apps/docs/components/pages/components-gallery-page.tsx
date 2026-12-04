@@ -61,52 +61,61 @@ function useActiveCategory(slugs: string[]) {
   return active
 }
 
-export default function ComponentsGalleryPage({ site, data }: { site: SiteProps; data: ComponentsGalleryData }) {
+/** Reusable sticky category bar + live component preview grids shared between /docs/components and the homepage. */
+export function ComponentsGallery({
+  data,
+  variant = "docs",
+}: {
+  data: ComponentsGalleryData
+  variant?: "docs" | "landing"
+}) {
   // Templates have their own section in the header and sidebar.
-  const groups = data.groups.filter((g) => g.category !== "Templates")
-  const total = data.total - (data.groups.find((g) => g.category === "Templates")?.items.length ?? 0)
+  const groups = React.useMemo(
+    () => data.groups.filter((g) => g.category !== "Templates"),
+    [data.groups],
+  )
   const slugs = React.useMemo(() => groups.map((g) => categorySlug(g.category)), [groups])
   const active = useActiveCategory(slugs)
   const t = useT()
+
+  const stickyBleed =
+    variant === "landing"
+      ? "-mx-4 bg-background px-4 py-2.5 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8"
+      : "-mx-5 bg-background px-5 py-2.5 sm:-mx-8 sm:px-8 lg:-mx-10 lg:px-10"
+  const gridCols =
+    variant === "landing"
+      ? "grid grid-flow-row-dense grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+      : "grid grid-flow-row-dense grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5"
+
   return (
-    <SiteRoot {...site}>
-    {/* One column so the chip row can stick for the whole page (a sticky element only sticks inside its parent). */}
     <div className="flex flex-col">
-        <h1 className="font-heading flex items-baseline gap-3 pb-3 text-3xl font-semibold tracking-tight">
-          <T en="Components" zh="组件" />
-          <span className="text-lg font-normal tabular-nums text-muted-foreground">{total}</span>
-        </h1>
-        {/* Category chips stand in for the sidebar: sticky under the header, bleeding into the shell's gutters. */}
-        <nav
-          aria-label={t(siteCopy("Categories"))}
-          className="sticky top-12 z-30 -mx-5 bg-background px-5 py-2.5 sm:-mx-8 sm:px-8 lg:-mx-10 lg:px-10"
-        >
-          <div className="-mx-1 flex gap-1 overflow-x-auto px-1 scrollbar-none">
-            {groups.map((g) => {
-              const slug = categorySlug(g.category)
-              const on = slug === active
-              return (
-                <Button
-                  key={g.category}
-                  size="sm"
-                  variant={on ? "secondary" : "ghost"}
-                  className={on ? undefined : "text-muted-foreground"}
-                  aria-current={on ? "location" : undefined}
-                  nativeButton={false}
-                  render={<a href={`#${slug}`} />}
-                >
-                  <T en={g.category} zh={CATEGORY_ZH[g.category] ?? g.category} />
-                  <span className="tabular-nums text-muted-foreground">{g.items.length}</span>
-                </Button>
-              )
-            })}
-          </div>
-        </nav>
+      {/* Category chips stand in for the sidebar: sticky under the header, bleeding into the container's gutters. */}
+      <nav aria-label={t(siteCopy("Categories"))} className={`sticky top-12 z-30 ${stickyBleed}`}>
+        <div className="-mx-1 flex gap-1 overflow-x-auto px-1 scrollbar-none">
+          {groups.map((g) => {
+            const slug = categorySlug(g.category)
+            const on = slug === active
+            return (
+              <Button
+                key={g.category}
+                size="sm"
+                variant={on ? "secondary" : "ghost"}
+                className={on ? undefined : "text-muted-foreground"}
+                aria-current={on ? "location" : undefined}
+                nativeButton={false}
+                render={<a href={`#${slug}`} />}
+              >
+                <T en={g.category} zh={CATEGORY_ZH[g.category] ?? g.category} />
+                <span className="tabular-nums text-muted-foreground">{g.items.length}</span>
+              </Button>
+            )
+          })}
+        </div>
+      </nav>
       <div className="flex flex-col gap-10 pt-6">
-      {groups.map((g, gi) => {
-        return (
+        {groups.map((g, gi) => (
           <section key={g.category} id={categorySlug(g.category)} aria-labelledby={`${categorySlug(g.category)}-title`} className="flex scroll-mt-28 flex-col gap-4">
-            <h2 id={`${categorySlug(g.category)}-title`} className="font-heading text-lg font-semibold tracking-tight text-balance">
+            <h2 id={`${categorySlug(g.category)}-title`} className="font-heading text-lg font-semibold text-balance">
               <T en={g.category} zh={CATEGORY_ZH[g.category] ?? g.category} />
             </h2>
             {/*
@@ -114,7 +123,7 @@ export default function ComponentsGalleryPage({ site, data }: { site: SiteProps;
               tile framing the live preview, scaled to fit, over a footer with the name and an open button.
               Wide demos take two columns; dense flow fills the bays they leave.
             */}
-            <div className="grid grid-flow-row-dense grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
+            <div className={gridCols}>
               {g.items.map((item, index) => {
                 const span = wide.has(item.name)
                 return (
@@ -135,10 +144,24 @@ export default function ComponentsGalleryPage({ site, data }: { site: SiteProps;
               })}
             </div>
           </section>
-        )
-      })}
+        ))}
       </div>
     </div>
+  )
+}
+
+export default function ComponentsGalleryPage({ site, data }: { site: SiteProps; data: ComponentsGalleryData }) {
+  const total = data.total - (data.groups.find((g) => g.category === "Templates")?.items.length ?? 0)
+  return (
+    <SiteRoot {...site}>
+      {/* One column so the chip row can stick for the whole page (a sticky element only sticks inside its parent). */}
+      <div className="flex flex-col">
+        <h1 className="font-heading flex items-baseline gap-3 pb-3 text-3xl font-semibold tracking-tight text-balance">
+          <T en="Components" zh="组件" />
+          <span className="text-lg font-normal tabular-nums text-muted-foreground">{total}</span>
+        </h1>
+        <ComponentsGallery data={data} variant="docs" />
+      </div>
     </SiteRoot>
   )
 }

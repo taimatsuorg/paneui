@@ -6,8 +6,9 @@
 import { highlight as highlightCode } from "@paneui/ui/lib/highlight"
 
 import type { NavGroup } from "@/components/docs/docs-nav"
+import type { ComponentsGalleryData, GalleryGroup } from "@/components/pages/components-gallery-page"
 import type { DocNav } from "@/lib/doc-types"
-import { getNavGroups, getPrevNext, lastUpdated } from "@/lib/docs"
+import { getGroups, getNavGroups, getPageItems, getPrevNext, lastUpdated } from "@/lib/docs"
 
 const EXT: Record<string, string> = { mjs: "javascript", cjs: "javascript", md: "markdown", sh: "bash", yml: "yaml" }
 
@@ -50,6 +51,21 @@ export function siteNavGroups(): NavGroup[] {
     items: g.items.map(({ name, title, summary }) => ({ name, title, description: summary })),
   }))
   return navGroups
+}
+
+let galleryCache: ComponentsGalleryData | undefined
+/** Component preview groups and total item count shared by /docs/components and the homepage. */
+export function componentsGalleryData(): ComponentsGalleryData {
+  if (!galleryCache) {
+    const groups: GalleryGroup[] = getGroups()
+      .map((g) => ({
+        category: g.category,
+        items: g.items.map(({ name, title }) => ({ name, title })),
+      }))
+      .filter((g) => g.items.length > 0)
+    galleryCache = { groups, total: getPageItems().length }
+  }
+  return galleryCache
 }
 
 /** Previous / next and last-updated date for a docs page; `sources` are repo-relative paths whose git date counts. */

@@ -7,6 +7,7 @@ import { Button } from "@paneui/ui/components/button"
 import { ThemeSwitch } from "@paneui/ui/components/theme-toggle"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@paneui/ui/components/tooltip"
 import { LanguageToggle } from "@/components/docs/language-toggle"
+import { ICONS_HREF, TEMPLATES_HREF } from "@/components/docs/docs-pages"
 import { AccentControl } from "@/components/docs/theme-controls"
 import { THEME_KEY } from "@/components/docs/theme-script"
 import { useT, type Localized } from "@/lib/site-locale"
@@ -38,10 +39,10 @@ export function LandingHeader() {
           <Link href="/docs" className={navLink}>
             {t({ en: "Docs", zh: "文档" })}
           </Link>
-          <Link href="/docs/components" className={navLink}>
-            {t({ en: "Components", zh: "组件" })}
+          <Link href={ICONS_HREF} className={navLink}>
+            {t({ en: "Icons", zh: "图标" })}
           </Link>
-          <Link href="/docs/templates" className={navLink}>
+          <Link href={TEMPLATES_HREF} className={navLink}>
             {t({ en: "Templates", zh: "模板" })}
           </Link>
         </nav>
@@ -76,8 +77,8 @@ export function LandingHeader() {
 
 const LINKS: { label: Localized; href: string; external?: boolean }[] = [
   { label: { en: "Docs", zh: "文档" }, href: "/docs" },
-  { label: { en: "Components", zh: "组件" }, href: "/docs/components" },
-  { label: { en: "Templates", zh: "模板" }, href: "/docs/templates" },
+  { label: { en: "Icons", zh: "图标" }, href: ICONS_HREF },
+  { label: { en: "Templates", zh: "模板" }, href: TEMPLATES_HREF },
   { label: "GitHub", href: GITHUB_URL, external: true },
 ]
 
