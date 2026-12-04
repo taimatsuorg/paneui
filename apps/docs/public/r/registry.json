@@ -587,8 +587,11 @@
             "--radius": "1rem",
             "--radius-max": "2.2rem"
           },
-          ":is([class*=\"rounded\"], [class*=\"frame-\"], .shell-inset, .shell-cap):not(.rounded-full):not(.rounded-l-full):not(.rounded-r-full):not(.rounded-none), :is([class*=\"before:rounded\"], [class*=\"before:frame-\"]):not([class*=\"before:rounded-full\"]):not([class*=\"before:rounded-none\"])::before, :is([class*=\"after:rounded\"], [class*=\"after:frame-\"]):not([class*=\"after:rounded-full\"]):not([class*=\"after:rounded-none\"])::after": {
+          ":is([class*=\"rounded\"], [class*=\"frame-\"], .shell-inset, .shell-cap):not(.rounded-full):not(.rounded-l-full):not(.rounded-r-full):not(.rounded-s-full):not(.rounded-e-full):not(.rounded-none):not(.rounded-\\[inherit\\]):not(.rounded-t-\\[inherit\\]):not(.rounded-b-\\[inherit\\]):not(.rounded-l-\\[inherit\\]):not(.rounded-r-\\[inherit\\]):not(.rounded-s-\\[inherit\\]):not(.rounded-e-\\[inherit\\]), :is([class*=\"before:rounded\"], [class*=\"before:frame-\"]):not([class*=\"before:rounded-full\"]):not([class*=\"before:rounded-none\"]):not([class*=\"before:rounded-[inherit]\"])::before, :is([class*=\"after:rounded\"], [class*=\"after:frame-\"]):not([class*=\"after:rounded-full\"]):not([class*=\"after:rounded-none\"]):not([class*=\"after:rounded-[inherit]\"])::after": {
             "corner-shape": "squircle"
+          },
+          ":is(.rounded-\\[inherit\\], .rounded-t-\\[inherit\\], .rounded-b-\\[inherit\\], .rounded-l-\\[inherit\\], .rounded-r-\\[inherit\\], .rounded-s-\\[inherit\\], .rounded-e-\\[inherit\\]), [class*=\"before:rounded-[inherit]\"]::before, [class*=\"after:rounded-[inherit]\"]::after": {
+            "corner-shape": "inherit"
           }
         },
         "@supports (-webkit-touch-callout: none)": {

@@ -21,10 +21,10 @@ const cardVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-card shadow-raised",
+        default: "bg-card shadow-border",
         outline: "bg-transparent shadow-[inset_0_0_0_1px_var(--border)]",
         ghost: "bg-transparent",
-        inset: "frame-2xl frame-inset-1 gap-0 rounded-2xl bg-muted p-1 shadow-raised dark:bg-background",
+        inset: "frame-2xl frame-inset-1 gap-0 rounded-2xl bg-muted p-1 shadow-border dark:bg-background",
       },
       size: {
         sm: "[--card-spacing:--spacing(3)]",
@@ -64,7 +64,7 @@ function CardPanel({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="card-panel"
       className={cn(
-        "flex flex-col gap-(--card-spacing) overflow-hidden rounded-inner bg-card py-(--card-spacing) shadow-raised",
+        "flex flex-col gap-(--card-spacing) overflow-hidden rounded-inner bg-card py-(--card-spacing) shadow-border",
         className
       )}
       {...props}

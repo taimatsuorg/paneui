@@ -3,6 +3,7 @@
 import * as React from "react"
 
 import {
+  ChatIcon,
   CheckCircleIcon,
   FolderIcon,
   PlusIcon,
@@ -148,6 +149,7 @@ export default function AppShellAgentWorkspaceDemo() {
                 {SESSIONS.map((session) => (
                   <AppShellSidebarItem
                     key={session.id}
+                    icon={<ChatIcon />}
                     label={session.title}
                     meta={session.meta}
                     statusDot={session.unread ? "info" : undefined}

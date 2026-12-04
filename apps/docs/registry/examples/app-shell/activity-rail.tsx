@@ -50,7 +50,6 @@ export default function AppShellActivityRailDemo() {
     <div className="w-full max-w-3xl">
       <AppShell variant="window" layout="inset" shortcut={null} className="h-120 w-full">
         <AppShellSidebar
-          panelClassName="p-0"
           rail={
             <AppShellRail aria-label="Workspace sections">
               <AppShellRailGroup>

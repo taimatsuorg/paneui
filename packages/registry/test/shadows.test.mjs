@@ -433,3 +433,35 @@ test("resizable collapse sync, seam-free file/project trees, and updated agent-w
   const dock = fs.readFileSync(path.join(root, "apps/docs/registry/templates/agent-workspace/parts/workspace-dock.tsx"), "utf8")
   assert.doesNotMatch(dock, /\bpreviews\b/)
 })
+
+test("rounded-[inherit] preserves parent corner-shape for circular avatars and collapsed AppShell rails stay scrollbar-free and aligned", () => {
+  const globals = fs.readFileSync(path.join(root, "packages/tokens/styles/globals.css"), "utf8")
+  assert.match(globals, /:not\(\.rounded-\\\[inherit\\\]\)/)
+  assert.match(globals, /:not\(\[class\*="after:rounded-\[inherit\]"\]\)::after/)
+  assert.match(globals, /\[class\*="after:rounded-\[inherit\]"\]::after[\s\S]{0,40}corner-shape:\s*inherit;/)
+
+  const genTheme = fs.readFileSync(path.join(root, "tooling/scripts/gen-theme.mjs"), "utf8")
+  assert.match(genTheme, /:not\(\.rounded-\\\\\[inherit\\\\\]\)/)
+  assert.match(genTheme, /:not\(\[class\*="after:rounded-\[inherit\]"\]\)::after/)
+  assert.match(genTheme, /\[class\*="after:rounded-\[inherit\]"\]::after[\s\S]{0,60}"corner-shape":\s*"inherit"/)
+
+  const appShell = fs.readFileSync(path.join(root, "packages/ui/src/components/app-shell.tsx"), "utf8")
+  assert.match(appShell, /"--app-shell-sidebar-icon-width":\s*"3\.25rem"/)
+  assert.match(appShell, /data-slot="app-shell-sidebar-content"[\s\S]{0,220}\bscrollbar-none\b/)
+  assert.doesNotMatch(appShell, /data-slot="app-shell-sidebar-content"[\s\S]{0,220}\bscrollbar-hover\b/)
+  assert.match(appShell, /data-slot="app-shell-sidebar-search"[\s\S]{0,260}size-8 shrink-0[\s\S]{0,260}\[&_svg\]:size-4/)
+  assert.doesNotMatch(appShell, /data-slot="app-shell-sidebar-search"[\s\S]{0,260}bg-secondary\/80/)
+  assert.match(appShell, /"mx-auto size-8 shrink-0 justify-center rounded-inner-or-sm px-0"/)
+  assert.match(appShell, /collapsed \? "size-8" : "h-10 w-full"/)
+  assert.match(appShell, /showLabel \? "h-8 gap-1\.5 px-2\.5" : "size-8"/)
+  assert.match(appShell, /collapsed \? "mx-auto size-8 shrink-0 justify-center px-0" : "h-9 w-full min-w-0 gap-2 px-1\.5"/)
+  assert.doesNotMatch(appShell, /\bring-2 ring-primary\/30\b/)
+})
+
+test("cards use uniform shadow-border across all edges instead of bottom-weighted resting shadow-raised", () => {
+  const card = fs.readFileSync(path.join(root, "packages/ui/src/components/card.tsx"), "utf8")
+  assert.match(card, /default:\s*"bg-card shadow-border"/)
+  assert.match(card, /inset:\s*"[^"\n]*\bshadow-border\b/)
+  assert.match(card, /data-slot="card-panel"[\s\S]{0,160}\bshadow-border\b/)
+  assert.doesNotMatch(card, /\bshadow-raised(?!-hover)\b/)
+})
