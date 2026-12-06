@@ -1,4 +1,4 @@
-import { CheckIcon } from "@paneui/ui/icons"
+import { CheckIcon } from "kubai-icons-react/line"
 import { Button } from "@paneui/ui/components/button"
 import { Menu, MenuContent, MenuGroup, MenuItem, MenuLabel, MenuSeparator, MenuTrigger } from "@paneui/ui/components/menu"
 

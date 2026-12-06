@@ -1,6 +1,6 @@
 "use client"
 
-import { DownloadIcon, UndoIcon, UploadIcon } from "@paneui/ui/icons"
+import { DownloadIcon, UndoIcon, UploadIcon } from "kubai-icons-react/line"
 import { Toolbar, ToolbarButton, ToolbarGroup, ToolbarSeparator } from "@paneui/ui/components/toolbar"
 
 export default function ToolbarDocumentBar() {

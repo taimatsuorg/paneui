@@ -9,7 +9,7 @@ import {
   FileIcon,
   FolderIcon,
   FolderOpenIcon,
-} from "@paneui/ui/icons"
+} from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
 
 /*

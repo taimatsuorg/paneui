@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { PlusIcon } from "@paneui/ui/icons"
+import { PlusIcon } from "kubai-icons-react/line"
 import { Avatar, AvatarFallback, AvatarGroup } from "@paneui/ui/components/avatar"
 import { Badge } from "@paneui/ui/components/badge"
 import { Button } from "@paneui/ui/components/button"

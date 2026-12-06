@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { Heading1Icon, ImageIcon, ListTodoIcon, QuoteIcon, TableIcon, TypeIcon } from "@paneui/ui/icons"
+import { Heading1Icon, ImageIcon, ListTodoIcon, QuoteIcon, TableIcon, TypeIcon } from "kubai-icons-react/line"
 import { Input } from "@paneui/ui/components/input"
 import {
   MenuList,

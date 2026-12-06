@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { BellIcon, CheckIcon, PauseIcon, PlayIcon, PlusIcon } from "@paneui/ui/icons"
+import { BellIcon, CheckIcon, PauseIcon, PlayIcon, PlusIcon } from "kubai-icons-react/line"
 import { ActionSwapRollButton } from "@paneui/ui/components/action-swap-roll"
 
 export default function ActionSwapRollDemo() {

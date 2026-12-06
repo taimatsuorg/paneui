@@ -4,9 +4,9 @@ import * as React from "react"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 
 import {
-  BoltIcon,
+  ZapIcon,
   ChevronRightIcon,
-  EditIcon,
+  SquarePenIcon,
   FileIcon,
   GlobeIcon,
   LightbulbIcon,
@@ -14,7 +14,7 @@ import {
   TerminalIcon,
   TrashIcon,
   XIcon,
-} from "@paneui/ui/icons"
+} from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
 import { Loader } from "@paneui/ui/components/loader"
 import { useLocale } from "@paneui/ui/components/locale-provider"
@@ -28,15 +28,15 @@ type WorkStepStatus = "pending" | "in_progress" | "completed" | "failed"
 
 const KIND_ICON: Record<WorkStepKind, React.ComponentType<{ className?: string }>> = {
   read: FileIcon,
-  edit: EditIcon,
+  edit: SquarePenIcon,
   delete: TrashIcon,
   move: FileIcon,
   search: SearchIcon,
   execute: TerminalIcon,
   think: LightbulbIcon,
   fetch: GlobeIcon,
-  switch_mode: BoltIcon,
-  other: BoltIcon,
+  switch_mode: ZapIcon,
+  other: ZapIcon,
 }
 
 /** "25s", "6m 34s", "1h 2m". */
@@ -188,7 +188,7 @@ function WorkSummaryStep({
   const { labels } = useLocale()
   const [open, setOpen] = useOpenState(openProp, defaultOpen, onOpenChange)
   const panelId = React.useId()
-  const Icon = KIND_ICON[kind] ?? BoltIcon
+  const Icon = KIND_ICON[kind] ?? ZapIcon
   const hasChildren = children != null && children !== false
   const toggles = collapsible && hasChildren
   const row = (

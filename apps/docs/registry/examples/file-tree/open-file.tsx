@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { LockIcon } from "@paneui/ui/icons"
+import { LockIcon } from "kubai-icons-react/line"
 import { FileTree, FileTreeFile, FileTreeFolder } from "@paneui/ui/components/file-tree"
 
 export default function FileTreeOpenFile() {

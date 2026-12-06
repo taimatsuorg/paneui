@@ -5,12 +5,12 @@
   "description": "Toggles a single option on or off.",
   "dependencies": [
     "@base-ui/react",
-    "class-variance-authority"
+    "class-variance-authority",
+    "kubai-icons-react"
   ],
   "registryDependencies": [
     "https://paneui.dev/r/theme.json",
-    "https://paneui.dev/r/control-size.json",
-    "https://paneui.dev/r/icons.json"
+    "https://paneui.dev/r/control-size.json"
   ],
   "files": [
     {

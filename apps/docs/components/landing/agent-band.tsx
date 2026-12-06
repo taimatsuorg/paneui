@@ -7,13 +7,13 @@ import {
   ArrowRightIcon,
   ArrowUpRightIcon,
   BellIcon,
-  BoltIcon,
+  ZapIcon,
   BookmarkIcon,
   BotIcon,
   CalendarIcon,
-  ChartIcon,
-  ChatIcon,
-  CheckCircleIcon,
+  ChartBarIcon,
+  MessageCircleIcon,
+  CircleCheckIcon,
   ClockIcon,
   CodeIcon,
   CopyIcon,
@@ -27,9 +27,9 @@ import {
   ShapesIcon,
   SparklesIcon,
   StarIcon,
-  TerminalSquareIcon,
-  XCircleIcon,
-} from "@paneui/ui/icons"
+  SquareTerminalIcon,
+  CircleXIcon,
+} from "kubai-icons-react/line"
 import { Badge } from "@paneui/ui/components/badge"
 import { Button } from "@paneui/ui/components/button"
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@paneui/ui/components/input-group"
@@ -78,11 +78,11 @@ const SAMPLE_ICONS = [
   { name: "home", Icon: HomeIcon },
   { name: "search", Icon: SearchIcon },
   { name: "settings", Icon: SettingsIcon },
-  { name: "terminal", Icon: TerminalSquareIcon },
+  { name: "terminal", Icon: SquareTerminalIcon },
   { name: "folder", Icon: FolderIcon },
-  { name: "chat", Icon: ChatIcon },
+  { name: "chat", Icon: MessageCircleIcon },
   { name: "sparkles", Icon: SparklesIcon },
-  { name: "chart", Icon: ChartIcon },
+  { name: "chart", Icon: ChartBarIcon },
   { name: "bell", Icon: BellIcon },
   { name: "inbox", Icon: InboxIcon },
   { name: "calendar", Icon: CalendarIcon },
@@ -92,7 +92,7 @@ const SAMPLE_ICONS = [
   { name: "code", Icon: CodeIcon },
   { name: "copy", Icon: CopyIcon },
   { name: "bookmark", Icon: BookmarkIcon },
-  { name: "bolt", Icon: BoltIcon },
+  { name: "bolt", Icon: ZapIcon },
   { name: "star", Icon: StarIcon },
   { name: "shapes", Icon: ShapesIcon },
 ] as const
@@ -209,7 +209,7 @@ export function AgentBand() {
                     <div className="frame-lg frame-p-3 flex flex-col gap-3 bg-background shadow-border">
                       <div className="flex items-center justify-between gap-2">
                         <span className="flex items-center gap-1.5 text-ui-sm font-medium text-success-text">
-                          <CheckCircleIcon size={15} />
+                          <CircleCheckIcon size={15} />
                           {t({ en: "Recommended", zh: "推荐" })}
                         </span>
                         <span className="rounded-full bg-success-subtle px-2 py-0.5 text-ui-2xs font-medium text-success-text">
@@ -226,7 +226,7 @@ export function AgentBand() {
                     <div className="frame-lg frame-p-3 flex flex-col gap-3 bg-background shadow-border">
                       <div className="flex items-center justify-between gap-2">
                         <span className="flex items-center gap-1.5 text-ui-sm font-medium text-destructive-text">
-                          <XCircleIcon size={15} />
+                          <CircleXIcon size={15} />
                           {t({ en: "Avoid", zh: "避免" })}
                         </span>
                         <span className="rounded-full bg-destructive-subtle px-2 py-0.5 text-ui-2xs font-medium text-destructive-text">
@@ -298,23 +298,23 @@ export function AgentBand() {
             <div className="flex flex-col justify-between gap-4 rounded-inner bg-background p-5 shadow-border lg:col-span-5">
               <div className="flex flex-col gap-2">
                 <Badge variant="chip" size="sm" className="w-fit tabular-nums">
-                  {t({ en: "309 rounded icons · D1 MCP", zh: "309 个圆角图标 · D1 MCP" })}
+                  {t({ en: "3,100+ icons · MIT", zh: "3,100+ 图标 · MIT" })}
                 </Badge>
                 <h3 className="font-heading text-lg font-semibold text-balance">
-                  {t({ en: "Live icon search for agents", zh: "面向智能体的实时图标目录" })}
+                  {t({ en: "Kubai Icons line set", zh: "Kubai Icons 线性图标集" })}
                 </h3>
                 <p className="text-ui text-pretty text-muted-foreground">
                   {t({
-                    en: "Agents query search_icons and get_icon over MCP directly, using one 24px rounded family matched to UI strokes.",
-                    zh: "智能体可通过 MCP 直接检索并获取 24px 圆角图标源码，保持全站描边权重一致。",
+                    en: "All PaneUI components and templates import icons from kubai-icons-react/line for uniform stroke weight and hover motion.",
+                    zh: "所有 PaneUI 组件与模板统一从 kubai-icons-react/line 引入线性图标，保持一致的描边粗细与悬停微动效。",
                   })}
                 </p>
               </div>
               <div className="flex flex-col gap-2.5">
-                <CommandPill command="https://icons.paneui.dev/mcp" />
+                <CommandPill command="pnpm add kubai-icons-react" />
                 <div>
                   <Button variant="outline" size="sm" nativeButton={false} render={<a href={ICONS_HREF} target="_blank" rel="noreferrer" />}>
-                    {t({ en: "Open icon catalog", zh: "打开图标库" })}
+                    {t({ en: "Open Kubai Icons", zh: "打开 Kubai Icons" })}
                     <ArrowUpRightIcon data-icon="inline-end" className="rtl:-scale-x-100" />
                   </Button>
                 </div>

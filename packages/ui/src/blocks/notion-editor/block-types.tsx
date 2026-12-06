@@ -3,7 +3,7 @@ import * as React from "react"
 import type { Editor } from "@tiptap/core"
 
 import {
-  CalloutIcon,
+  MessageSquareQuoteIcon,
   Heading1Icon,
   Heading2Icon,
   Heading3Icon,
@@ -13,7 +13,7 @@ import {
   QuoteIcon,
   SquareCodeIcon,
   TypeIcon,
-} from "@paneui/ui/icons"
+} from "kubai-icons-react/line"
 import type { Swatch } from "@paneui/ui/components/swatch-picker"
 
 /** "Turn into" targets shared by the bubble menu and the block handle menu. */
@@ -37,7 +37,7 @@ export function getBlockTypes(l10n: LocaleLabels = localeLabels.en): BlockType[]
   { id: "numbered-list", label: l10n.numberedList, icon: ListOrderedIcon, isActive: (e) => e.isActive("orderedList"), apply: (e) => clear(e).toggleOrderedList().run() },
   { id: "todo-list", label: l10n.todoList, icon: ListTodoIcon, isActive: (e) => e.isActive("taskList"), apply: (e) => clear(e).toggleTaskList().run() },
   { id: "quote", label: l10n.quote, icon: QuoteIcon, isActive: (e) => e.isActive("blockquote"), apply: (e) => clear(e).toggleBlockquote().run() },
-  { id: "callout", label: l10n.callout, icon: CalloutIcon, isActive: (e) => e.isActive("callout"), apply: (e) => clear(e).setCallout({ type: "info", icon: "💡" }).run() },
+  { id: "callout", label: l10n.callout, icon: MessageSquareQuoteIcon, isActive: (e) => e.isActive("callout"), apply: (e) => clear(e).setCallout({ type: "info", icon: "💡" }).run() },
   { id: "code", label: l10n.codeBlock, icon: SquareCodeIcon, isActive: (e) => e.isActive("codeBlock"), apply: (e) => clear(e).toggleCodeBlock().run() },
 ])
 }

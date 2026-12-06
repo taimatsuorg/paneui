@@ -3,16 +3,13 @@
 import * as React from "react"
 
 import {
-  ChartIcon,
-  HomeFilledIcon,
+  ChartBarIcon,
   HomeIcon,
   SendIcon,
   ServerIcon,
-  SettingsFilledIcon,
   SettingsIcon,
-  UserFilledIcon,
   UserIcon,
-} from "@paneui/ui/icons"
+} from "kubai-icons-react/line"
 import { Badge } from "@paneui/ui/components/badge"
 import { Button } from "@paneui/ui/components/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@paneui/ui/components/card"
@@ -204,7 +201,7 @@ export function Usage() {
     <div className="flex flex-col gap-4 p-4 sm:p-6">
       <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
         <div className="flex items-center gap-2">
-          <ChartIcon size={16} className="text-muted-foreground" />
+          <ChartBarIcon size={16} className="text-muted-foreground" />
           <span className="text-ui-lg font-semibold">{t({ en: "Usage", zh: "用量" })}</span>
         </div>
         <SegmentedControl size="sm" value={range} onValueChange={(v) => setRange(String(v))} aria-label={t({ en: "Range", zh: "范围" })}>
@@ -273,11 +270,11 @@ export function Phone({ className }: { className?: string }) {
             </div>
           </div>
           <TabBar>
-            <TabBarItem icon={<HomeIcon />} activeIcon={<HomeFilledIcon />} label={t({ en: "Home", zh: "首页" })} active={tab === "home"} onClick={() => setTab("home")} />
-            <TabBarItem icon={<UserIcon />} activeIcon={<UserFilledIcon />} label={t({ en: "Profile", zh: "我的" })} active={tab === "profile"} onClick={() => setTab("profile")} />
+            <TabBarItem icon={<HomeIcon />} activeIcon={<HomeIcon variant="fill" />} label={t({ en: "Home", zh: "首页" })} active={tab === "home"} onClick={() => setTab("home")} />
+            <TabBarItem icon={<UserIcon />} activeIcon={<UserIcon variant="fill" />} label={t({ en: "Profile", zh: "我的" })} active={tab === "profile"} onClick={() => setTab("profile")} />
             <TabBarItem
               icon={<SettingsIcon />}
-              activeIcon={<SettingsFilledIcon />}
+              activeIcon={<SettingsIcon variant="fill" />}
               label={t({ en: "Settings", zh: "设置" })}
               active={tab === "settings"}
               onClick={() => setTab("settings")}

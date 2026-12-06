@@ -1,4 +1,4 @@
-import { ArrowDownIcon } from "@paneui/ui/icons"
+import { ArrowDownIcon } from "kubai-icons-react/line"
 import { ScrollTo } from "@paneui/ui/components/scroll-to"
 import { SmoothScroll } from "@paneui/ui/components/smooth-scroll"
 

@@ -4,12 +4,12 @@
   "title": "Slider",
   "description": "Picks a value or range by dragging.",
   "dependencies": [
-    "@base-ui/react"
+    "@base-ui/react",
+    "kubai-icons-react"
   ],
   "registryDependencies": [
     "https://paneui.dev/r/theme.json",
-    "https://paneui.dev/r/control-size.json",
-    "https://paneui.dev/r/icons.json"
+    "https://paneui.dev/r/control-size.json"
   ],
   "files": [
     {

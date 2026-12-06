@@ -3,7 +3,7 @@
 import * as React from "react"
 import { cva } from "class-variance-authority"
 
-import { SearchIcon } from "@paneui/ui/icons"
+import { SearchIcon } from "kubai-icons-react/line"
 import { Kbd } from "@paneui/ui/components/kbd"
 import { useLocale } from "@paneui/ui/components/locale-provider"
 import { cn } from "@paneui/ui/lib/utils"

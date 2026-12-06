@@ -4,19 +4,19 @@ import * as React from "react"
 
 import {
   BotIcon,
-  ChatIcon,
+  MessageCircleIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
   ClipboardListIcon,
   ClockIcon,
-  EditIcon,
+  SquarePenIcon,
   HomeIcon,
   InboxIcon,
   LightbulbIcon,
   ServerIcon,
   SparklesIcon,
-  WarningIcon,
-} from "@paneui/ui/icons"
+  TriangleAlertIcon,
+} from "kubai-icons-react/line"
 import {
   AppShell,
   AppShellMain,
@@ -39,7 +39,7 @@ import { Button } from "@paneui/ui/components/button"
 const FAVORITES = [
   { id: "prep", label: "Preparedness reviews", icon: <ClipboardListIcon /> },
   { id: "compute", label: "Compute and capacity plan", icon: <ServerIcon /> },
-  { id: "safety", label: "Safety review queue", icon: <WarningIcon /> },
+  { id: "safety", label: "Safety review queue", icon: <TriangleAlertIcon /> },
   { id: "launch", label: "Model launch tracker", icon: <SparklesIcon /> },
 ]
 
@@ -52,7 +52,7 @@ const AGENTS = [
 const QUICK_TABS = [
   { id: "home", label: "Home", icon: <HomeIcon /> },
   { id: "recent", label: "History", icon: <ClockIcon /> },
-  { id: "chat", label: "Threads", icon: <ChatIcon /> },
+  { id: "chat", label: "Threads", icon: <MessageCircleIcon /> },
   { id: "launches", label: "Launches", icon: <SparklesIcon /> },
 ]
 
@@ -82,7 +82,7 @@ export default function AppShellAiWorkspaceDemo() {
                   <InboxIcon />
                 </Button>
                 <Button variant="ghost" size="icon-sm" aria-label="New thread" className="text-muted-foreground">
-                  <EditIcon />
+                  <SquarePenIcon />
                 </Button>
               </div>
             </div>

@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { BoldIcon, ChevronDownIcon, CodeIcon, ItalicIcon, LinkIcon, StrikethroughIcon, UnderlineIcon } from "@paneui/ui/icons"
+import { BoldIcon, ChevronDownIcon, CodeIcon, ItalicIcon, LinkIcon, StrikethroughIcon, UnderlineIcon } from "kubai-icons-react/line"
 import { Menu, MenuContent, MenuItem, MenuTrigger } from "@paneui/ui/components/menu"
 import { Toolbar, ToolbarButton, ToolbarSeparator, ToolbarToggle } from "@paneui/ui/components/toolbar"
 

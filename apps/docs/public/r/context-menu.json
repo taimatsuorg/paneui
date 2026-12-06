@@ -4,11 +4,11 @@
   "title": "Context Menu",
   "description": "Opens actions for an item on right-click or long-press.",
   "dependencies": [
-    "@base-ui/react"
+    "@base-ui/react",
+    "kubai-icons-react"
   ],
   "registryDependencies": [
     "https://paneui.dev/r/theme.json",
-    "https://paneui.dev/r/icons.json",
     "https://paneui.dev/r/menu.json"
   ],
   "files": [

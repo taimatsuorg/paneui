@@ -3,7 +3,7 @@
 import * as React from "react"
 import { GitHubDark, GitHubLight } from "@ridemountainpig/svgl-react"
 
-import { MenuIcon, SearchIcon } from "@paneui/ui/icons"
+import { MenuIcon, SearchIcon } from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
 import { Badge } from "@paneui/ui/components/badge"
 import { BrandIcon } from "@paneui/ui/components/brand-icon"

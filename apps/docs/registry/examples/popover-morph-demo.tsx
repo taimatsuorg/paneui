@@ -1,4 +1,4 @@
-import { BellIcon } from "@paneui/ui/icons"
+import { BellIcon } from "kubai-icons-react/line"
 import { Button } from "@paneui/ui/components/button"
 import {
   MorphPopover,

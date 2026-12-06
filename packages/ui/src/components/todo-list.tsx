@@ -4,7 +4,7 @@ import * as React from "react"
 import { Collapsible as CollapsiblePrimitive } from "@base-ui/react/collapsible"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 
-import { ChevronDownIcon, ListIcon } from "@paneui/ui/icons"
+import { ChevronDownIcon, ListIcon } from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
 import { DigitSwap } from "@paneui/ui/components/digit-swap"
 import { useLocale, localeLabels, type LocaleLabels } from "@paneui/ui/components/locale-provider"
@@ -29,7 +29,6 @@ function getStatusLabels(l10n: LocaleLabels = localeLabels.en): Record<TodoStatu
   failed: l10n.toolFailed,
 })
 }
-
 
 const EASE_OUT = [0.22, 1, 0.36, 1] as const
 const SPRING = { type: "spring", stiffness: 460, damping: 32, mass: 0.6 } as const

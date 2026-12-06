@@ -1,5 +1,5 @@
 import { DirectionProvider } from "@base-ui/react/direction-provider"
-import { ArrowUpIcon, SearchIcon } from "@paneui/ui/icons"
+import { ArrowUpIcon, SearchIcon } from "kubai-icons-react/line"
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@paneui/ui/components/input-group"
 import { Kbd } from "@paneui/ui/components/kbd"
 

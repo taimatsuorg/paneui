@@ -4,7 +4,7 @@ import { T, useT } from "@/lib/site-locale"
 
 import * as React from "react"
 
-import { CheckIcon, CopyIcon, DownloadIcon, FileIcon } from "@paneui/ui/icons"
+import { CheckIcon, CopyIcon, DownloadIcon, FileIcon } from "kubai-icons-react/line"
 import { CommandPill } from "@/components/docs/install-command"
 import { ActionSwapBlurIcon } from "@paneui/ui/components/action-swap-blur"
 import { Button } from "@paneui/ui/components/button"

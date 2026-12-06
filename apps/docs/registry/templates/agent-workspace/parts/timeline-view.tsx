@@ -11,8 +11,8 @@ import {
   GitBranchIcon,
   KeyIcon,
   PanelRightIcon,
-  TerminalSquareIcon,
-} from "@paneui/ui/icons"
+  SquareTerminalIcon,
+} from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
 import { ActionSwapBlurIcon } from "@paneui/ui/components/action-swap-blur"
 import { Badge } from "@paneui/ui/components/badge"
@@ -38,7 +38,7 @@ function StepIcon({ kind }: { kind: "key" | "flag" | "panel" | "terminal" }) {
   if (kind === "key") return <KeyIcon className="size-3.5 shrink-0 text-muted-foreground" />
   if (kind === "flag") return <FlagIcon className="size-3.5 shrink-0 text-muted-foreground" />
   if (kind === "panel") return <PanelRightIcon className="size-3.5 shrink-0 text-muted-foreground" />
-  return <TerminalSquareIcon className="size-3.5 shrink-0 text-muted-foreground" />
+  return <SquareTerminalIcon className="size-3.5 shrink-0 text-muted-foreground" />
 }
 
 function SubagentGroup({

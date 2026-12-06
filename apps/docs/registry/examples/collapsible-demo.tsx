@@ -1,6 +1,6 @@
 "use client"
 
-import { ClockIcon, SettingsIcon } from "@paneui/ui/icons"
+import { ClockIcon, SettingsIcon } from "kubai-icons-react/line"
 import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "@paneui/ui/components/collapsible"
 import { Switch } from "@paneui/ui/components/switch"
 import { Label } from "@paneui/ui/components/label"

@@ -1,4 +1,4 @@
-import { HeartIcon, SettingsIcon, StarIcon } from "@paneui/ui/icons"
+import { HeartIcon, SettingsIcon, StarIcon } from "kubai-icons-react/line"
 import { Magnetic } from "@paneui/ui/components/magnetic"
 
 const items = [

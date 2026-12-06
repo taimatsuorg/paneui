@@ -1,16 +1,16 @@
 "use client"
 
-import { BellFilledIcon, BellIcon, HomeFilledIcon, HomeIcon, InboxFilledIcon, InboxIcon, UserFilledIcon, UserIcon } from "@paneui/ui/icons"
+import { BellIcon, HomeIcon, InboxIcon, UserIcon } from "kubai-icons-react/line"
 import { TabBar, TabBarItem } from "@paneui/ui/components/tab-bar"
 
 export default function TabBarLinks() {
   return (
     <div className="w-80 overflow-hidden rounded-3xl shadow-raised">
       <TabBar>
-        <TabBarItem icon={<HomeIcon />} activeIcon={<HomeFilledIcon />} label="Home" active render={<a href="#home" />} />
-        <TabBarItem icon={<InboxIcon />} activeIcon={<InboxFilledIcon />} label="Inbox" badge render={<a href="#inbox" />} />
-        <TabBarItem icon={<BellIcon />} activeIcon={<BellFilledIcon />} label="Alerts" badge={128} render={<a href="#alerts" />} />
-        <TabBarItem icon={<UserIcon />} activeIcon={<UserFilledIcon />} label="Profile" render={<a href="#profile" />} />
+        <TabBarItem icon={<HomeIcon />} activeIcon={<HomeIcon variant="fill" />} label="Home" active render={<a href="#home" />} />
+        <TabBarItem icon={<InboxIcon />} activeIcon={<InboxIcon variant="fill" />} label="Inbox" badge render={<a href="#inbox" />} />
+        <TabBarItem icon={<BellIcon />} activeIcon={<BellIcon variant="fill" />} label="Alerts" badge={128} render={<a href="#alerts" />} />
+        <TabBarItem icon={<UserIcon />} activeIcon={<UserIcon variant="fill" />} label="Profile" render={<a href="#profile" />} />
       </TabBar>
     </div>
   )

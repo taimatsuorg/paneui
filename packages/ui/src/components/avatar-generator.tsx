@@ -22,7 +22,7 @@ import { localeLabels, useLocale, type LocaleLabels } from "@paneui/ui/component
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@paneui/ui/components/select"
 import { Slider } from "@paneui/ui/components/slider"
 import { Tabs, TabsList, TabsTab } from "@paneui/ui/components/tabs"
-import { CheckIcon, CopyIcon, DownloadIcon, RefreshIcon } from "@paneui/ui/icons"
+import { CheckIcon, CopyIcon, DownloadIcon, RotateCwIcon } from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
 
 /*
@@ -217,7 +217,7 @@ function AvatarGenerator({
                 onClick={() => update({ seed: randomSeed(), silhouette: undefined, tone: undefined, hue: undefined })}
                 aria-label={l10n.shuffleSeed}
               >
-                <RefreshIcon data-icon="inline-start" />
+                <RotateCwIcon data-icon="inline-start" />
                 {l10n.shuffle}
               </Button>
             </div>
@@ -325,7 +325,7 @@ function AvatarGenerator({
                   onClick={() => update({ hue: undefined })}
                   aria-label={l10n.reset}
                 >
-                  <RefreshIcon />
+                  <RotateCwIcon />
                 </Button>
               </div>
             </div>

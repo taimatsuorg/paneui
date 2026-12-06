@@ -4,7 +4,7 @@ import * as React from "react"
 
 import {
   CalendarIcon,
-  ChatIcon,
+  MessageCircleIcon,
   CreditCardIcon,
   HomeIcon,
   MailIcon,
@@ -15,7 +15,7 @@ import {
   SparklesIcon,
   TrashIcon,
   UserIcon,
-} from "@paneui/ui/icons"
+} from "kubai-icons-react/line"
 import { CommandPalette, type CommandPaletteItem } from "@paneui/ui/blocks/command-palette/command-palette"
 import { Button } from "@paneui/ui/components/button"
 
@@ -30,7 +30,7 @@ export default function CommandPaletteDemo() {
     { id: "theme", label: "Toggle dark mode", group: "Actions", icon: MoonIcon, keywords: ["theme", "light"], shortcut: ["⌘", "J"] },
     { id: "home", label: "Home", group: "Go to", icon: HomeIcon, shortcut: ["G", "H"] },
     { id: "calendar", label: "Calendar", group: "Go to", icon: CalendarIcon, description: "3 events today", shortcut: ["G", "C"] },
-    { id: "chats", label: "Recent chats", group: "Go to", icon: ChatIcon },
+    { id: "chats", label: "Recent chats", group: "Go to", icon: MessageCircleIcon },
     { id: "profile", label: "Profile", group: "Settings", icon: UserIcon },
     { id: "billing", label: "Billing and cards", group: "Settings", icon: CreditCardIcon, keywords: ["payment", "plan"] },
     { id: "prefs", label: "Preferences", group: "Settings", icon: SettingsIcon, shortcut: ["⌘", ","] },

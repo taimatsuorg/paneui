@@ -3,7 +3,7 @@
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 
-import { ArrowRightIcon, XIcon } from "@paneui/ui/icons"
+import { ArrowRightIcon, XIcon } from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
 import { useLocale } from "@paneui/ui/components/locale-provider"
 

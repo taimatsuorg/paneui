@@ -11,12 +11,12 @@ import {
   GlobeIcon,
   PanelRightIcon,
   PlusIcon,
-  RefreshIcon,
-  Rows2Icon,
-  TerminalSquareIcon,
+  RotateCwIcon,
+  RowsIcon,
+  SquareTerminalIcon,
   TrashIcon,
   XIcon,
-} from "@paneui/ui/icons"
+} from "kubai-icons-react/line"
 import { AgentCodeBlock } from "@paneui/ui/components/agent-code-block"
 import { Button } from "@paneui/ui/components/button"
 import { FileTree, type FileTreeNode } from "@paneui/ui/components/file-tree"
@@ -32,7 +32,7 @@ import { DEMO_STATUS, type DemoTerminalTab } from "./workspace-store"
 export type DockTab = "terminal" | "explorer" | "browser"
 
 const TAB_META: Record<DockTab, { label: string; icon: React.ReactNode }> = {
-  terminal: { label: "Terminal", icon: <TerminalSquareIcon /> },
+  terminal: { label: "Terminal", icon: <SquareTerminalIcon /> },
   explorer: { label: "Files", icon: <FolderIcon /> },
   browser: { label: "Browser", icon: <GlobeIcon /> },
 }
@@ -134,7 +134,7 @@ function TerminalDock({
           }
         >
           {terminals.map((term) => (
-            <TabStripItem key={term.id} value={term.id} icon={<TerminalSquareIcon />} closable={terminals.length > 1}>
+            <TabStripItem key={term.id} value={term.id} icon={<SquareTerminalIcon />} closable={terminals.length > 1}>
               {term.title}
             </TabStripItem>
           ))}
@@ -153,7 +153,7 @@ function TerminalDock({
               pressed={split === "vertical"}
               onClick={() => setSplit((s) => (s === "vertical" ? "none" : "vertical"))}
             >
-              <Rows2Icon />
+              <RowsIcon />
             </DockIconButton>
           </>
         )}
@@ -303,7 +303,7 @@ function BrowserDock({ initialUrl }: { initialUrl: string }) {
           onClick={() => setUrl((u) => (u ? `${u.split("#")[0]}#${Date.now()}` : u))}
           className="text-muted-foreground"
         >
-          <RefreshIcon />
+          <RotateCwIcon />
         </Button>
         <Input value={draft} onChange={(e) => setDraft(e.target.value)} aria-label="Address" className="h-7 flex-1" />
         {url && (

@@ -228,7 +228,7 @@ test("switch supports track icons, pointer drag, and optimistic pending state wi
   assert.match(sw, /\brounded-full\b/)
 
   const published = JSON.parse(fs.readFileSync(path.join(root, "apps/docs/public/r/switch.json"), "utf8"))
-  assert.ok(published.registryDependencies.some((d) => /icons(\.json)?$/.test(d)))
+  assert.ok((published.dependencies ?? []).includes("kubai-icons-react"))
 })
 
 test("badge tinted variants use solid same-color fills without contrasting border rings", () => {

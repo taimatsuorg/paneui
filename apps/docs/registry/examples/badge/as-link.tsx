@@ -1,4 +1,4 @@
-import { TagIcon } from "@paneui/ui/icons"
+import { TagIcon } from "kubai-icons-react/line"
 import { Badge } from "@paneui/ui/components/badge"
 
 const tags = ["design", "accessibility", "motion"]

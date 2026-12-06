@@ -4,11 +4,11 @@
   "title": "Swipeable List",
   "description": "List rows with actions revealed by swiping, for touch screens.",
   "dependencies": [
-    "motion"
+    "motion",
+    "kubai-icons-react"
   ],
   "registryDependencies": [
     "https://paneui.dev/r/theme.json",
-    "https://paneui.dev/r/icons.json",
     "https://paneui.dev/r/locale-provider.json"
   ],
   "files": [

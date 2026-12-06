@@ -3,7 +3,7 @@
 import { useLocale } from "@paneui/ui/components/locale-provider"
 import * as React from "react"
 
-import { ChevronsUpDownIcon } from "@paneui/ui/icons"
+import { ChevronsUpDownIcon } from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
 import { Avatar, AvatarFallback, AvatarImage } from "@paneui/ui/components/avatar"
 import { Menu, MenuContent, MenuGroup, MenuLabel, MenuTrigger } from "@paneui/ui/components/menu"

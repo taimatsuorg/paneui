@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { RefreshIcon } from "@paneui/ui/icons"
+import { RotateCwIcon } from "kubai-icons-react/line"
 import { Button } from "@paneui/ui/components/button"
 import { DigitSwap } from "@paneui/ui/components/digit-swap"
 
@@ -22,7 +22,7 @@ export default function DigitSwapReplay() {
         <span className="text-xs text-muted-foreground">revenue this month</span>
       </div>
       <Button variant="ghost" size="sm" onClick={() => setKey((k) => k + 1)}>
-        <RefreshIcon data-icon="inline-start" />
+        <RotateCwIcon data-icon="inline-start" />
         Replay
       </Button>
     </div>

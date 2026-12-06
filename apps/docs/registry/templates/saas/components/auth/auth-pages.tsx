@@ -4,7 +4,7 @@ import * as React from "react"
 import { useRouter } from "next/navigation"
 import { GitHubDark, GitHubLight, Google } from "@ridemountainpig/svgl-react"
 
-import { ArrowLeftIcon, ArrowRightIcon, CheckCircleIcon, InboxIcon, WarningIcon } from "@paneui/ui/icons"
+import { ArrowLeftIcon, ArrowRightIcon, CircleCheckIcon, InboxIcon, TriangleAlertIcon } from "kubai-icons-react/line"
 import { OTPInput, type OTPStatus } from "@paneui/ui/blocks/otp-input/otp-input"
 import { SignupForm } from "@paneui/ui/blocks/signup-form/signup-form"
 import { Alert, AlertContent, AlertDescription, AlertIcon } from "@paneui/ui/components/alert"
@@ -225,7 +225,7 @@ export function LoginPage() {
           {errors.form && (
             <Alert variant="destructive" size="sm">
               <AlertIcon>
-                <WarningIcon />
+                <TriangleAlertIcon />
               </AlertIcon>
               <AlertContent>
                 <AlertDescription>{errors.form}</AlertDescription>
@@ -310,7 +310,7 @@ export function ForgotPasswordPage() {
   if (sent) {
     return (
       <div className="flex flex-col items-start gap-5">
-        <CheckCircleIcon className="size-6 shrink-0 text-success-text" />
+        <CircleCheckIcon className="size-6 shrink-0 text-success-text" />
         <AuthHeading title="Check your inbox" description={<>If an account exists for {email}, a reset link is on its way. It expires in 30 minutes.</>} />
         <div className="flex w-full flex-col gap-2">
           <Button size="lg" className="w-full" nativeButton={false} render={<AppLink href={routes.verify} />}>

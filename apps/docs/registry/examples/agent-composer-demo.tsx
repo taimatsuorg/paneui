@@ -4,7 +4,7 @@ import * as React from "react"
 
 import { ClaudeAI, OpenAIDark, OpenAILight } from "@ridemountainpig/svgl-react"
 
-import { GitPullRequestIcon } from "@paneui/ui/icons"
+import { GitPullRequestIcon } from "kubai-icons-react/line"
 import { AgentComposer, AgentComposerBanner } from "@paneui/ui/blocks/agent-composer/agent-composer"
 import { BrandIcon } from "@paneui/ui/components/brand-icon"
 import { EffortPicker, ModelPicker, ModePicker } from "@paneui/ui/components/model-picker"

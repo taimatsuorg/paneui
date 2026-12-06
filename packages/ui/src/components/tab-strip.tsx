@@ -4,7 +4,7 @@ import * as React from "react"
 import { useLocale } from "@paneui/ui/components/locale-provider"
 import { Reorder, useReducedMotion } from "motion/react"
 
-import { XIcon } from "@paneui/ui/icons"
+import { XIcon } from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
 import { OverflowHintText } from "@paneui/ui/components/overflow-hint"
 

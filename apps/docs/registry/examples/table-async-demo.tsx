@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { RefreshIcon } from "@paneui/ui/icons"
+import { RotateCwIcon } from "kubai-icons-react/line"
 import { Badge } from "@paneui/ui/components/badge"
 import { Button } from "@paneui/ui/components/button"
 import type { TableColumn } from "@paneui/ui/components/table"
@@ -96,7 +96,7 @@ export default function TableAsyncDemo() {
           {status.count === 0 ? "connecting…" : `${status.count} of ${PAGE_SIZE * PAGES} loaded`}
         </span>
         <Button size="xs" variant="secondary" onClick={() => setReloads((n) => n + 1)} disabled={status.status === "loading"}>
-          <RefreshIcon data-icon="inline-start" />
+          <RotateCwIcon data-icon="inline-start" />
           Reload
         </Button>
       </div>

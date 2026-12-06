@@ -1,6 +1,6 @@
 "use client"
 
-import { PlusIcon, UsersIcon } from "@paneui/ui/icons"
+import { PlusIcon, UsersIcon } from "kubai-icons-react/line"
 import { Button } from "@paneui/ui/components/button"
 import { DataTable } from "@paneui/ui/components/data-table"
 import { EmptyState, EmptyStateActions, EmptyStateDescription, EmptyStateIcon, EmptyStateTitle } from "@paneui/ui/components/empty-state"

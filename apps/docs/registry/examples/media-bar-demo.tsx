@@ -5,7 +5,7 @@ import * as React from "react"
 import { BottomStack } from "@paneui/ui/components/bottom-stack"
 import { Button } from "@paneui/ui/components/button"
 import { MediaBar, markSpeaking } from "@paneui/ui/components/media-bar"
-import { Volume2Icon } from "@paneui/ui/icons"
+import { Volume2Icon } from "kubai-icons-react/line"
 
 const BLOCKS = [
   "Release notes",

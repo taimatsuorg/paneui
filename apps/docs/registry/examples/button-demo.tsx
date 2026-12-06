@@ -1,4 +1,4 @@
-import { SettingsIcon, SparklesIcon } from "@paneui/ui/icons"
+import { SettingsIcon, SparklesIcon } from "kubai-icons-react/line"
 import { Button } from "@paneui/ui/components/button"
 
 export default function ButtonDemo() {

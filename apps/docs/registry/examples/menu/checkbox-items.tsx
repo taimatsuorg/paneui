@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { FilterIcon } from "@paneui/ui/icons"
+import { FilterIcon } from "kubai-icons-react/line"
 import { Button } from "@paneui/ui/components/button"
 import { Menu, MenuCheckboxItem, MenuContent, MenuGroup, MenuLabel, MenuTrigger } from "@paneui/ui/components/menu"
 

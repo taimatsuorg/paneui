@@ -3,7 +3,7 @@
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 
-import { CheckIcon, CopyIcon } from "@paneui/ui/icons"
+import { CheckIcon, CopyIcon } from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
 import { ActionSwapBlurIcon } from "@paneui/ui/components/action-swap-blur"
 import { Button } from "@paneui/ui/components/button"

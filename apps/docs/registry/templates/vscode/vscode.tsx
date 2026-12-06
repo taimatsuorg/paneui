@@ -12,13 +12,13 @@ import {
   MoonIcon,
   MoreHorizontalIcon,
   PanelBottomIcon,
-  RefreshIcon,
+  RotateCwIcon,
   SearchIcon,
   SettingsIcon,
   SidebarIcon,
-  TerminalSquareIcon,
-  WarningIcon,
-} from "@paneui/ui/icons"
+  SquareTerminalIcon,
+  TriangleAlertIcon,
+} from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
 import { CommandPalette, type CommandPaletteItem } from "@paneui/ui/blocks/command-palette/command-palette"
 import { BottomSheet, BottomSheetContent, BottomSheetTitle } from "@paneui/ui/components/bottom-sheet"
@@ -398,7 +398,7 @@ function Shell({ ws, docs, host }: { ws: Workspace; docs: Docs; host?: VsCodeHos
           { id: "save-all", label: "File: Save all", group: "File", shortcut: ["⌥", "⌘", "S"], icon: FileIcon, onSelect: saveAll },
           { id: "new-file", label: "File: New file…", group: "File", icon: FileIcon, onSelect: () => createInExplorer("file") },
           { id: "new-folder", label: "File: New folder…", group: "File", icon: FolderIcon, onSelect: () => createInExplorer("folder") },
-          { id: "revert", label: "File: Revert file", group: "File", icon: RefreshIcon, disabled: !active || !dirty.has(active), onSelect: () => active && docs.revert(active) },
+          { id: "revert", label: "File: Revert file", group: "File", icon: RotateCwIcon, disabled: !active || !dirty.has(active), onSelect: () => active && docs.revert(active) },
           { id: "close", label: "View: Close editor", group: "File", icon: FileIcon, disabled: !active, onSelect: () => active && closeTab(active) },
           { id: "quick-open", label: "Go to file…", group: "Go", shortcut: ["⌘", "P"], icon: SearchIcon, onSelect: () => setTimeout(() => setPalette("files"), 0) },
           { id: "go-line", label: "Go to line…", group: "Go", shortcut: ["⌃", "G"], icon: CodeIcon, disabled: !active, onSelect: () => editorRef.current?.run("editor.action.gotoLine") },
@@ -409,13 +409,13 @@ function Shell({ ws, docs, host }: { ws: Workspace; docs: Docs; host?: VsCodeHos
           { id: "extensions", label: "View: Show extensions", group: "View", shortcut: ["⇧", "⌘", "X"], icon: GridIcon, onSelect: () => showSidebar("extensions") },
           { id: "sidebar", label: "View: Toggle sidebar", group: "View", shortcut: ["⌘", "B"], icon: SidebarIcon, onSelect: toggleSidebar },
           { id: "panel", label: "View: Toggle panel", group: "View", shortcut: ["⌃", "`"], icon: PanelBottomIcon, onSelect: togglePanel },
-          { id: "problems", label: "View: Show problems", group: "View", shortcut: ["⇧", "⌘", "M"], icon: WarningIcon, onSelect: () => showPanel("problems") },
+          { id: "problems", label: "View: Show problems", group: "View", shortcut: ["⇧", "⌘", "M"], icon: TriangleAlertIcon, onSelect: () => showPanel("problems") },
           { id: "output", label: "View: Show output", group: "View", icon: PanelBottomIcon, onSelect: () => showPanel("output") },
-          { id: "term-new", label: "Terminal: New terminal", group: "Terminal", shortcut: ["⌃", "⇧", "`"], icon: TerminalSquareIcon, onSelect: () => newTerminal() },
-          ...(mobile ? [] : [{ id: "term-split", label: "Terminal: Split terminal", group: "Terminal", icon: TerminalSquareIcon, onSelect: () => (terms.split(), showPanel("terminal")) }]),
-          { id: "term-kill", label: "Terminal: Kill the active terminal", group: "Terminal", icon: TerminalSquareIcon, disabled: !terms.active, onSelect: () => terms.active && terms.kill(terms.active) },
+          { id: "term-new", label: "Terminal: New terminal", group: "Terminal", shortcut: ["⌃", "⇧", "`"], icon: SquareTerminalIcon, onSelect: () => newTerminal() },
+          ...(mobile ? [] : [{ id: "term-split", label: "Terminal: Split terminal", group: "Terminal", icon: SquareTerminalIcon, onSelect: () => (terms.split(), showPanel("terminal")) }]),
+          { id: "term-kill", label: "Terminal: Kill the active terminal", group: "Terminal", icon: SquareTerminalIcon, disabled: !terms.active, onSelect: () => terms.active && terms.kill(terms.active) },
           { id: "theme", label: "Preferences: Toggle dark theme", group: "Preferences", icon: MoonIcon, onSelect: toggleTheme },
-          { id: "reset", label: "Workspace: Reset to the starter project…", group: "Workspace", icon: RefreshIcon, onSelect: () => setConfirmReset(true) },
+          { id: "reset", label: "Workspace: Reset to the starter project…", group: "Workspace", icon: RotateCwIcon, onSelect: () => setConfirmReset(true) },
         ]
 
   const resetWorkspace = () => {
@@ -485,7 +485,7 @@ function Shell({ ws, docs, host }: { ws: Workspace; docs: Docs; host?: VsCodeHos
       </AppShellRailGroup>
       <AppShellRailSpacer />
       <AppShellRailGroup>
-        {!mobile && <AppShellRailItem label="Toggle panel" shortcut="⌃`" icon={<TerminalSquareIcon />} active={panelOpen} onClick={togglePanel} />}
+        {!mobile && <AppShellRailItem label="Toggle panel" shortcut="⌃`" icon={<SquareTerminalIcon />} active={panelOpen} onClick={togglePanel} />}
         <AppShellRailItem
           label="Show all commands"
           shortcut="⇧⌘P"
@@ -702,7 +702,7 @@ function Shell({ ws, docs, host }: { ws: Workspace; docs: Docs; host?: VsCodeHos
               <SearchIcon />
             </IconAction>
             <IconAction label="Terminal and problems" shortcut="⌃`" size="icon" pressed={sheetOpen} onClick={() => setSheetOpen(true)}>
-              <TerminalSquareIcon />
+              <SquareTerminalIcon />
             </IconAction>
           </header>
           <main className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-t-shell border-t border-shell-border bg-background">

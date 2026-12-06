@@ -5,7 +5,7 @@ import { useLocale } from "@paneui/ui/components/locale-provider"
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog"
 import { LayoutGroup, motion, useReducedMotion } from "motion/react"
 
-import { ArrowUpRightIcon, FolderIcon, XIcon } from "@paneui/ui/icons"
+import { ArrowUpRightIcon, FolderIcon, XIcon } from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
 
 export type ProjectFolderFile = {

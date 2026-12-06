@@ -5,11 +5,10 @@ import * as React from "react"
 import {
   Columns2Icon,
   CopyIcon,
-  EditIcon,
+  SquarePenIcon,
   InboxIcon,
-  PinFilledIcon,
   PinIcon,
-} from "@paneui/ui/icons"
+} from "kubai-icons-react/line"
 import { ActionSwapBlurIcon } from "@paneui/ui/components/action-swap-blur"
 import {
   Menu,
@@ -77,12 +76,12 @@ export function WorkspaceEntityMenu({
             onRename()
           }}
         >
-          <EditIcon />
+          <SquarePenIcon />
           <span>Rename</span>
         </MenuItem>
         <MenuItem onClick={onTogglePin}>
           <ActionSwapBlurIcon value={pinned ? "pinned" : "unpinned"}>
-            {pinned ? <PinFilledIcon /> : <PinIcon />}
+            {pinned ? <PinIcon variant="fill" /> : <PinIcon />}
           </ActionSwapBlurIcon>
           <span>{pinned ? "Unpin" : "Pin"}</span>
         </MenuItem>

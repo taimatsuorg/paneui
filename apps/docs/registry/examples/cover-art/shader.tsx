@@ -4,7 +4,7 @@ import * as React from "react"
 
 import { Button } from "@paneui/ui/components/button"
 import { CoverArt } from "@paneui/ui/components/cover-art"
-import { RefreshIcon } from "@paneui/ui/icons"
+import { RotateCwIcon } from "kubai-icons-react/line"
 
 export default function CoverArtShader() {
   const [seed, setSeed] = React.useState("summer-reading")
@@ -19,7 +19,7 @@ export default function CoverArtShader() {
         </div>
       </div>
       <Button variant="outline" size="sm" className="self-start" onClick={() => setSeed(Math.random().toString(36).slice(2))}>
-        <RefreshIcon data-icon="inline-start" />
+        <RotateCwIcon data-icon="inline-start" />
         Shuffle
       </Button>
     </div>

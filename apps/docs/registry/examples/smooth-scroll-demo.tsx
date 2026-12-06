@@ -2,7 +2,7 @@
 
 import { motion, useTransform } from "motion/react"
 
-import { ArrowUpIcon } from "@paneui/ui/icons"
+import { ArrowUpIcon } from "kubai-icons-react/line"
 import { Button } from "@paneui/ui/components/button"
 import { SmoothScroll, useSmoothScroll } from "@paneui/ui/components/smooth-scroll"
 

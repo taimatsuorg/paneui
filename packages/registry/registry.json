@@ -1302,23 +1302,6 @@
       }
     },
     {
-      "name": "icons",
-      "type": "registry:component",
-      "title": "Icons",
-      "description": "Rounded outline icon set used across the library.",
-      "files": [
-        {
-          "path": "packages/ui/src/icons/index.tsx",
-          "type": "registry:component",
-          "target": "components/icons.tsx"
-        }
-      ],
-      "meta": {
-        "category": "Foundations",
-        "hidden": true
-      }
-    },
-    {
       "name": "brand-icon",
       "type": "registry:ui",
       "title": "Brand Icon",
@@ -1346,11 +1329,11 @@
       "description": "Follows your reading position in the page outline.",
       "dependencies": [
         "@base-ui/react",
-        "motion"
+        "motion",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/button",
         "@paneui/popover",
         "@paneui/scroll-area",
@@ -1461,11 +1444,11 @@
       "description": "Compact text navigation for docs and settings sidebars.",
       "dependencies": [
         "@base-ui/react",
-        "class-variance-authority"
+        "class-variance-authority",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/kbd",
         "@paneui/locale-provider"
       ],
@@ -1503,10 +1486,11 @@
       "type": "registry:ui",
       "title": "Comparison Table",
       "description": "Compares features across plans with included and excluded marks.",
-      "dependencies": [],
+      "dependencies": [
+        "kubai-icons-react"
+      ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/locale-provider"
       ],
       "files": [
@@ -1524,10 +1508,11 @@
       "type": "registry:ui",
       "title": "Schema Tree",
       "description": "Lists schema properties in a table that nests objects and arrays.",
-      "dependencies": [],
+      "dependencies": [
+        "kubai-icons-react"
+      ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/locale-provider",
         "@paneui/badge",
         "@paneui/tabs",
@@ -1550,11 +1535,11 @@
       "description": "Pages for a product website and dashboard.",
       "dependencies": [
         "motion",
-        "@ridemountainpig/svgl-react"
+        "@ridemountainpig/svgl-react",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/otp-input",
         "@paneui/signup-form",
         "@paneui/avatar",
@@ -1806,11 +1791,11 @@
       "dependencies": [
         "@monaco-editor/react",
         "motion",
-        "@ridemountainpig/svgl-react"
+        "@ridemountainpig/svgl-react",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/command-palette",
         "@paneui/bottom-sheet",
         "@paneui/breadcrumb",
@@ -1932,12 +1917,12 @@
       "title": "Agent Workspace",
       "description": "Chat across hosts, bots, project sub-chats, previews and terminal.",
       "dependencies": [
-        "@ridemountainpig/svgl-react"
+        "@ridemountainpig/svgl-react",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
         "@paneui/typeset",
-        "@paneui/icons",
         "@paneui/app-shell",
         "@paneui/action-swap-blur",
         "@paneui/agent-code-block",
@@ -2046,7 +2031,8 @@
       "title": "Docs Site",
       "description": "Documentation site layout with search, navigation and a page outline.",
       "dependencies": [
-        "@ridemountainpig/svgl-react"
+        "@ridemountainpig/svgl-react",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -2059,7 +2045,6 @@
         "@paneui/code-block",
         "@paneui/command-palette",
         "@paneui/drawer",
-        "@paneui/icons",
         "@paneui/kbd",
         "@paneui/navigation-menu",
         "@paneui/outline",
@@ -2129,7 +2114,6 @@
       "registryDependencies": [
         "@paneui/theme",
         "@paneui/typeset",
-        "@paneui/icons",
         "@paneui/button",
         "@paneui/menu",
         "@paneui/theme-toggle",
@@ -2179,7 +2163,10 @@
       ],
       "meta": {
         "category": "Templates"
-      }
+      },
+      "dependencies": [
+        "kubai-icons-react"
+      ]
     },
     {
       "name": "team-chat",
@@ -2187,11 +2174,11 @@
       "title": "Team Chat",
       "description": "Team chat with channels, direct messages and threads.",
       "dependencies": [
-        "motion"
+        "motion",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/button",
         "@paneui/message",
         "@paneui/message-scroller",
@@ -2227,11 +2214,11 @@
       "title": "Muse Bot",
       "description": "Personal AI agent with continuous chat, live activity, goals and approval controls.",
       "dependencies": [
-        "motion"
+        "motion",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/app-shell",
         "@paneui/badge",
         "@paneui/button",
@@ -2339,12 +2326,12 @@
       "description": "Single-line text field.",
       "dependencies": [
         "@base-ui/react",
-        "class-variance-authority"
+        "class-variance-authority",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/control-size",
-        "@paneui/icons"
+        "@paneui/control-size"
       ],
       "files": [
         {
@@ -2363,8 +2350,7 @@
       "description": "A text field that grows with your writing.",
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/control-size",
-        "@paneui/icons"
+        "@paneui/control-size"
       ],
       "files": [
         {
@@ -2376,7 +2362,8 @@
         "category": "Forms"
       },
       "dependencies": [
-        "class-variance-authority"
+        "class-variance-authority",
+        "kubai-icons-react"
       ]
     },
     {
@@ -2401,12 +2388,12 @@
       "description": "Toggles a single option on or off.",
       "dependencies": [
         "@base-ui/react",
-        "class-variance-authority"
+        "class-variance-authority",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/control-size",
-        "@paneui/icons"
+        "@paneui/control-size"
       ],
       "files": [
         {
@@ -2426,12 +2413,12 @@
       "dependencies": [
         "@base-ui/react",
         "motion",
-        "class-variance-authority"
+        "class-variance-authority",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/control-size",
-        "@paneui/icons"
+        "@paneui/control-size"
       ],
       "files": [
         {
@@ -2450,11 +2437,11 @@
       "description": "Adjusts a number up or down in fixed steps.",
       "dependencies": [
         "@base-ui/react",
-        "motion"
+        "motion",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/locale-provider"
       ],
       "files": [
@@ -2473,12 +2460,12 @@
       "title": "Slider",
       "description": "Picks a value or range by dragging.",
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/control-size",
-        "@paneui/icons"
+        "@paneui/control-size"
       ],
       "files": [
         {
@@ -2496,11 +2483,11 @@
       "title": "Popover",
       "description": "Floating panel for extra content or actions near a trigger.",
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/locale-provider"
       ],
       "files": [
@@ -2519,11 +2506,11 @@
       "title": "Context Menu",
       "description": "Opens actions for an item on right-click or long-press.",
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/menu"
       ],
       "files": [
@@ -2543,11 +2530,11 @@
       "description": "Side panel for navigation or secondary tasks over the page.",
       "dependencies": [
         "@base-ui/react",
-        "motion"
+        "motion",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/locale-provider"
       ],
       "files": [
@@ -2590,11 +2577,11 @@
       "description": "Shows a message that needs attention.",
       "dependencies": [
         "motion",
-        "class-variance-authority"
+        "class-variance-authority",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/locale-provider"
       ],
       "files": [
@@ -2613,11 +2600,11 @@
       "title": "Banner",
       "description": "Announces news in a bar above the site header.",
       "dependencies": [
-        "class-variance-authority"
+        "class-variance-authority",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/locale-provider"
       ],
       "files": [
@@ -2635,10 +2622,11 @@
       "type": "registry:ui",
       "title": "Locale Switcher",
       "description": "Lets readers switch the site's language from the header.",
-      "dependencies": [],
+      "dependencies": [
+        "kubai-icons-react"
+      ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/button",
         "@paneui/menu",
         "@paneui/locale-provider"
@@ -2658,10 +2646,11 @@
       "type": "registry:ui",
       "title": "Version Switcher",
       "description": "Picks the docs version at the top of a sidebar.",
-      "dependencies": [],
+      "dependencies": [
+        "kubai-icons-react"
+      ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/badge",
         "@paneui/button",
         "@paneui/menu",
@@ -2707,11 +2696,11 @@
       "title": "Collapsible",
       "description": "Shows and hides a section of content.",
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
-        "@paneui/theme",
-        "@paneui/icons"
+        "@paneui/theme"
       ],
       "files": [
         {
@@ -2729,11 +2718,11 @@
       "title": "Accordion",
       "description": "Opens sections of content on demand.",
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
-        "@paneui/theme",
-        "@paneui/icons"
+        "@paneui/theme"
       ],
       "files": [
         {
@@ -2752,11 +2741,11 @@
       "description": "Shows where the current page sits in the site hierarchy.",
       "dependencies": [
         "@base-ui/react",
-        "class-variance-authority"
+        "class-variance-authority",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/menu",
         "@paneui/locale-provider"
       ],
@@ -2899,11 +2888,11 @@
       "description": "Picks one option from a long list by typing to filter.",
       "dependencies": [
         "@base-ui/react",
-        "class-variance-authority"
+        "class-variance-authority",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/control-size",
         "@paneui/locale-provider"
       ],
@@ -2944,11 +2933,11 @@
       "description": "Searchable picker for choosing several options at once.",
       "dependencies": [
         "@base-ui/react",
-        "motion"
+        "motion",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/combobox",
         "@paneui/control-size",
         "@paneui/locale-provider"
@@ -2970,11 +2959,11 @@
       "description": "Shows an action’s progress and result.",
       "dependencies": [
         "@base-ui/react",
-        "motion"
+        "motion",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/button",
         "@paneui/locale-provider"
       ],
@@ -3124,11 +3113,11 @@
       "title": "Select Morph",
       "description": "Select whose trigger unfolds into its option list.",
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
-        "@paneui/theme",
-        "@paneui/icons"
+        "@paneui/theme"
       ],
       "files": [
         {
@@ -3146,11 +3135,11 @@
       "title": "Popover Morph",
       "description": "Popover that grows out of its trigger and folds back.",
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/locale-provider"
       ],
       "files": [
@@ -3170,11 +3159,11 @@
       "description": "Dialog that moves between several views inside one panel.",
       "dependencies": [
         "@base-ui/react",
-        "motion"
+        "motion",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/locale-provider"
       ],
       "files": [
@@ -3237,11 +3226,11 @@
       "description": "Opens an image full size to zoom and pan.",
       "dependencies": [
         "@base-ui/react",
-        "motion"
+        "motion",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/button",
         "@paneui/locale-provider"
       ],
@@ -3261,11 +3250,11 @@
       "title": "Diagram",
       "description": "Frames a diagram drawn in the browser, with full-screen zoom.",
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/image-zoom",
         "@paneui/locale-provider"
       ],
@@ -3331,11 +3320,11 @@
       "description": "Picks a start and end date from a calendar.",
       "dependencies": [
         "@base-ui/react",
-        "motion"
+        "motion",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/popover",
         "@paneui/locale-provider"
       ],
@@ -3355,11 +3344,11 @@
       "title": "Sortable Stack",
       "description": "List the user can reorder by dragging or keyboard.",
       "dependencies": [
-        "motion"
+        "motion",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/locale-provider"
       ],
       "files": [
@@ -3400,11 +3389,11 @@
       "description": "Refreshes a scrolling list when the user pulls it down.",
       "dependencies": [
         "motion",
-        "@base-ui/react"
+        "@base-ui/react",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/loader",
         "@paneui/scroll-area",
         "@paneui/locale-provider"
@@ -3587,11 +3576,11 @@
       "description": "Browses files and folders in a keyboard-navigable tree.",
       "dependencies": [
         "class-variance-authority",
-        "motion"
+        "motion",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/locale-provider"
       ],
       "files": [
@@ -3634,11 +3623,11 @@
       "dependencies": [
         "@tanstack/react-virtual",
         "motion",
-        "@base-ui/react"
+        "@base-ui/react",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/checkbox",
         "@paneui/loader",
         "@paneui/scroll-area",
@@ -3662,11 +3651,11 @@
       "dependencies": [
         "@tanstack/react-virtual",
         "motion",
-        "@base-ui/react"
+        "@base-ui/react",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/table",
         "@paneui/menu",
         "@paneui/locale-provider"
@@ -3689,11 +3678,11 @@
       "dependencies": [
         "@tanstack/react-virtual",
         "motion",
-        "@base-ui/react"
+        "@base-ui/react",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/table",
         "@paneui/button",
         "@paneui/locale-provider"
@@ -3715,11 +3704,11 @@
       "description": "Holds one chat message in a speech bubble.",
       "dependencies": [
         "@base-ui/react",
-        "class-variance-authority"
+        "class-variance-authority",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/locale-provider"
       ],
       "files": [
@@ -3764,11 +3753,11 @@
       "title": "Message Scroller",
       "description": "Follows new messages until the reader scrolls up.",
       "dependencies": [
-        "motion"
+        "motion",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/locale-provider"
       ],
       "files": [
@@ -3788,11 +3777,11 @@
       "description": "Shows code highlighted at build time, alone or in tabs.",
       "dependencies": [
         "motion",
-        "@base-ui/react"
+        "@base-ui/react",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/scroll-area",
         "@paneui/tabs",
         "@paneui/file-tree",
@@ -3816,11 +3805,11 @@
       "description": "Shows a command or prompt with a button that copies it.",
       "dependencies": [
         "class-variance-authority",
-        "motion"
+        "motion",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/button",
         "@paneui/tabs",
         "@paneui/action-swap-blur",
@@ -3843,11 +3832,11 @@
       "description": "Displays code from an agent, including code still streaming in.",
       "dependencies": [
         "motion",
-        "@base-ui/react"
+        "@base-ui/react",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/scroll-area",
         "@paneui/code-block",
         "@paneui/highlight",
@@ -3871,11 +3860,11 @@
       "dependencies": [
         "@base-ui/react",
         "@pierre/diffs",
-        "motion"
+        "motion",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/agent-code-block",
         "@paneui/collapsible",
         "@paneui/loader",
@@ -3898,11 +3887,11 @@
       "description": "Shows what an agent tool call ran and what it returned.",
       "dependencies": [
         "@base-ui/react",
-        "motion"
+        "motion",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/action-swap-roll",
         "@paneui/locale-provider",
         "@paneui/highlight"
@@ -3924,11 +3913,11 @@
       "description": "Links an answer's claims to the sources behind them.",
       "dependencies": [
         "@base-ui/react",
-        "motion"
+        "motion",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/locale-provider"
       ],
       "files": [
@@ -3947,12 +3936,12 @@
       "title": "Streaming Response",
       "description": "Shows a reply as it arrives.",
       "dependencies": [
-        "motion"
+        "motion",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
         "@paneui/typeset",
-        "@paneui/icons",
         "@paneui/citations",
         "@paneui/tool-result",
         "@paneui/locale-provider",
@@ -3974,11 +3963,11 @@
       "title": "Image Generation",
       "description": "Shows image generation progress and results.",
       "dependencies": [
-        "motion"
+        "motion",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/tool-result",
         "@paneui/locale-provider"
       ],
@@ -3999,11 +3988,11 @@
       "description": "Asks the user to allow or deny an agent tool call.",
       "dependencies": [
         "@base-ui/react",
-        "motion"
+        "motion",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/button",
         "@paneui/tool-result",
         "@paneui/action-swap-roll",
@@ -4026,11 +4015,11 @@
       "description": "Summarises an agent’s work.",
       "dependencies": [
         "@base-ui/react",
-        "motion"
+        "motion",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/text-shimmer",
         "@paneui/citations",
         "@paneui/tool-result",
@@ -4100,11 +4089,11 @@
       "description": "Shows an agent's step-by-step plan and its progress.",
       "dependencies": [
         "@base-ui/react",
-        "motion"
+        "motion",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/digit-swap",
         "@paneui/locale-provider"
       ],
@@ -4285,11 +4274,11 @@
       "title": "Theme Toggle",
       "description": "Switches the page between light and dark themes.",
       "dependencies": [
-        "motion"
+        "motion",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/locale-provider"
       ],
       "files": [
@@ -4330,12 +4319,12 @@
       "description": "Toggles a setting with drag, press stretch, and async saving.",
       "dependencies": [
         "@base-ui/react",
-        "class-variance-authority"
+        "class-variance-authority",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/control-size",
-        "@paneui/icons"
+        "@paneui/control-size"
       ],
       "files": [
         {
@@ -4375,11 +4364,11 @@
       "title": "Dialog",
       "description": "Asks for a decision or input in a modal window.",
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/locale-provider"
       ],
       "files": [
@@ -4398,11 +4387,11 @@
       "title": "Menu",
       "description": "Dropdown of actions or options opened from a trigger.",
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
-        "@paneui/theme",
-        "@paneui/icons"
+        "@paneui/theme"
       ],
       "files": [
         {
@@ -4420,11 +4409,11 @@
       "title": "Tooltip",
       "description": "Labels a control with a short hint on hover or focus.",
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/kbd"
       ],
       "files": [
@@ -4444,11 +4433,11 @@
       "description": "Picks one option from a list.",
       "dependencies": [
         "@base-ui/react",
-        "class-variance-authority"
+        "class-variance-authority",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/control-size"
       ],
       "files": [
@@ -4467,11 +4456,11 @@
       "title": "Toast",
       "description": "Shows brief notifications that dismiss themselves.",
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/locale-provider"
       ],
       "files": [
@@ -4531,10 +4520,11 @@
       "type": "registry:ui",
       "title": "Media Bar",
       "description": "A floating bar that controls playback or reading aloud.",
-      "dependencies": [],
+      "dependencies": [
+        "kubai-icons-react"
+      ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/locale-provider",
         "@paneui/bottom-stack"
       ],
@@ -4554,11 +4544,11 @@
       "title": "Prompt Bar",
       "description": "Writes and sends prompts to an agent.",
       "dependencies": [
-        "motion"
+        "motion",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/button",
-        "@paneui/icons",
         "@paneui/locale-provider"
       ],
       "files": [
@@ -4599,13 +4589,13 @@
       "title": "Approval Card",
       "description": "Asks the user to approve or decline an agent's action.",
       "dependencies": [
-        "motion"
+        "motion",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/card",
         "@paneui/badge",
         "@paneui/button",
-        "@paneui/icons",
         "@paneui/locale-provider"
       ],
       "files": [
@@ -4624,11 +4614,11 @@
       "title": "Task Row",
       "description": "Shows the progress of one background task.",
       "dependencies": [
-        "motion"
+        "motion",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/locale-provider"
       ],
       "files": [
@@ -4671,11 +4661,11 @@
       "description": "Keyboard-first launcher for searching and running commands.",
       "dependencies": [
         "@base-ui/react",
-        "motion"
+        "motion",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/locale-provider"
       ],
       "files": [
@@ -4695,11 +4685,11 @@
       "description": "Agent workspace with a sidebar, conversation and prompt bar.",
       "dependencies": [
         "motion",
-        "@base-ui/react"
+        "@base-ui/react",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/button",
         "@paneui/chat",
         "@paneui/prompt-bar",
@@ -4725,11 +4715,11 @@
       "title": "Notification Stack",
       "description": "Groups notifications for review.",
       "dependencies": [
-        "motion"
+        "motion",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/locale-provider"
       ],
       "files": [
@@ -4749,11 +4739,11 @@
       "description": "Collects a short message and mood from users without leaving the page.",
       "dependencies": [
         "@base-ui/react",
-        "motion"
+        "motion",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/button-stateful",
         "@paneui/locale-provider"
       ],
@@ -4797,11 +4787,11 @@
       "description": "Keeps secondary actions in a menu.",
       "dependencies": [
         "@base-ui/react",
-        "motion"
+        "motion",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/locale-provider"
       ],
       "files": [
@@ -4820,11 +4810,11 @@
       "title": "Morphing Search",
       "description": "Search field that opens into a list of results.",
       "dependencies": [
-        "motion"
+        "motion",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/locale-provider"
       ],
       "files": [
@@ -4843,11 +4833,11 @@
       "title": "Expandable Tabs",
       "description": "Icon tab bar for switching panels in tight spaces.",
       "dependencies": [
-        "motion"
+        "motion",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/locale-provider"
       ],
       "files": [
@@ -4866,11 +4856,11 @@
       "title": "Morphing Tabs",
       "description": "Reorders tabs and switches their content.",
       "dependencies": [
-        "motion"
+        "motion",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/locale-provider"
       ],
       "files": [
@@ -4889,11 +4879,11 @@
       "title": "Swipeable List",
       "description": "List rows with actions revealed by swiping, for touch screens.",
       "dependencies": [
-        "motion"
+        "motion",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/locale-provider"
       ],
       "files": [
@@ -4913,11 +4903,11 @@
       "description": "Folder that previews its files and opens into a file view.",
       "dependencies": [
         "@base-ui/react",
-        "motion"
+        "motion",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/locale-provider"
       ],
       "files": [
@@ -4935,10 +4925,11 @@
       "type": "registry:block",
       "title": "Project Sidebar",
       "description": "Collapsible project folders with tree-connected sessions, sub-sessions and time badges.",
-      "dependencies": [],
+      "dependencies": [
+        "kubai-icons-react"
+      ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/hover-card",
         "@paneui/loader"
       ],
@@ -4958,11 +4949,11 @@
       "title": "Card Folder",
       "description": "Shows a saved payment card and reveals its details on request.",
       "dependencies": [
-        "motion"
+        "motion",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/locale-provider"
       ],
       "files": [
@@ -4982,11 +4973,11 @@
       "description": "Adds attachments to a message or form.",
       "dependencies": [
         "@base-ui/react",
-        "motion"
+        "motion",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/locale-provider"
       ],
       "files": [
@@ -5005,11 +4996,11 @@
       "title": "File Upload",
       "description": "Upload queue for dropping files and tracking each one.",
       "dependencies": [
-        "motion"
+        "motion",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/locale-provider"
       ],
       "files": [
@@ -5029,11 +5020,11 @@
       "description": "Edits weekly hours when someone is available.",
       "dependencies": [
         "@base-ui/react",
-        "motion"
+        "motion",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/button",
         "@paneui/switch",
         "@paneui/select",
@@ -5057,11 +5048,11 @@
       "description": "Account sign-up form with inline validation and password strength.",
       "dependencies": [
         "@base-ui/react",
-        "motion"
+        "motion",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/input",
         "@paneui/checkbox",
         "@paneui/button",
@@ -5107,7 +5098,8 @@
       "description": "Creates and edits avatars.",
       "dependencies": [
         "@base-ui/react",
-        "blobatar@^2.7.0"
+        "blobatar@^2.7.0",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -5117,7 +5109,6 @@
         "@paneui/select",
         "@paneui/slider",
         "@paneui/tabs",
-        "@paneui/icons",
         "@paneui/locale-provider"
       ],
       "files": [
@@ -5204,10 +5195,11 @@
       "type": "registry:ui",
       "title": "Stat Card",
       "description": "Card for a key metric and how it changed.",
-      "dependencies": [],
+      "dependencies": [
+        "kubai-icons-react"
+      ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/badge",
         "@paneui/sparkline",
         "@paneui/locale-provider"
@@ -5289,11 +5281,11 @@
       "title": "Settings Section",
       "description": "Layout for grouped settings pages.",
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
-        "@paneui/theme",
-        "@paneui/icons"
+        "@paneui/theme"
       ],
       "files": [
         {
@@ -5311,11 +5303,11 @@
       "title": "Timeline",
       "description": "Lists entries in time order along a line.",
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/locale-provider"
       ],
       "files": [
@@ -5335,12 +5327,12 @@
       "description": "Connects form labels, controls and feedback.",
       "dependencies": [
         "@base-ui/react",
-        "motion"
+        "motion",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/control-size",
-        "@paneui/icons"
+        "@paneui/control-size"
       ],
       "files": [
         {
@@ -5358,11 +5350,11 @@
       "title": "Password Input",
       "description": "Password field with a button to show or hide it.",
       "dependencies": [
-        "motion"
+        "motion",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/input",
         "@paneui/control-size",
         "@paneui/locale-provider"
@@ -5385,12 +5377,12 @@
       "dependencies": [
         "@base-ui/react",
         "motion",
-        "class-variance-authority"
+        "class-variance-authority",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/control-size",
-        "@paneui/icons"
+        "@paneui/control-size"
       ],
       "files": [
         {
@@ -5408,11 +5400,11 @@
       "title": "Accent Picker",
       "description": "Chooses and remembers an accent colour.",
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/locale-provider"
       ],
       "files": [
@@ -5430,10 +5422,11 @@
       "type": "registry:ui",
       "title": "Pagination",
       "description": "Moves through pages of results in a list or table.",
-      "dependencies": [],
+      "dependencies": [
+        "kubai-icons-react"
+      ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/button",
         "@paneui/select",
         "@paneui/locale-provider"
@@ -5453,10 +5446,11 @@
       "type": "registry:ui",
       "title": "Workspace Switcher",
       "description": "Switches between workspaces or teams from the sidebar header.",
-      "dependencies": [],
+      "dependencies": [
+        "kubai-icons-react"
+      ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/menu",
         "@paneui/locale-provider"
       ],
@@ -5475,10 +5469,11 @@
       "type": "registry:ui",
       "title": "User Menu",
       "description": "Opens account actions for the signed-in user.",
-      "dependencies": [],
+      "dependencies": [
+        "kubai-icons-react"
+      ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/avatar",
         "@paneui/menu",
         "@paneui/locale-provider"
@@ -5499,11 +5494,11 @@
       "title": "Data Table",
       "description": "Browses, filters and acts on a set of rows.",
       "dependencies": [
-        "motion"
+        "motion",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/button",
         "@paneui/empty-state",
         "@paneui/input",
@@ -5635,14 +5630,14 @@
         "remark-gfm",
         "remark-stringify",
         "mdast-util-mdx",
-        "@base-ui/react"
+        "@base-ui/react",
+        "kubai-icons-react"
       ],
       "devDependencies": [
         "@types/mdast"
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/button",
         "@paneui/input",
         "@paneui/menu",
@@ -5723,11 +5718,11 @@
         "@tiptap/extension-mention",
         "@react-email/components",
         "@react-email/render",
-        "@base-ui/react"
+        "@base-ui/react",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/notion-editor",
         "@paneui/button",
         "@paneui/input",
@@ -5812,11 +5807,11 @@
       "description": "App frame with floating, inset, or split collapsible sidebars.",
       "dependencies": [
         "@base-ui/react",
-        "motion"
+        "motion",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/drawer",
         "@paneui/menu",
         "@paneui/tooltip",
@@ -5862,11 +5857,11 @@
       "description": "Switches, closes and reorders document tabs.",
       "dependencies": [
         "motion",
-        "@base-ui/react"
+        "@base-ui/react",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/overflow-hint",
         "@paneui/locale-provider"
       ],
@@ -5980,7 +5975,6 @@
       "description": "Lists agent or chat threads in a sidebar.",
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/loader",
         "@paneui/locale-provider"
       ],
@@ -5992,7 +5986,10 @@
       ],
       "meta": {
         "category": "Agents"
-      }
+      },
+      "dependencies": [
+        "kubai-icons-react"
+      ]
     },
     {
       "name": "work-summary",
@@ -6000,11 +5997,11 @@
       "title": "Work Summary",
       "description": "Summarises the steps an agent took during one turn.",
       "dependencies": [
-        "motion"
+        "motion",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/loader",
         "@paneui/text-shimmer",
         "@paneui/locale-provider"
@@ -6025,11 +6022,11 @@
       "title": "Edited Files Card",
       "description": "Reviews and undoes an agent’s file changes.",
       "dependencies": [
-        "motion"
+        "motion",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/button",
         "@paneui/file-diff",
         "@paneui/locale-provider"
@@ -6073,7 +6070,6 @@
       "description": "Chooses an agent model.",
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/button",
         "@paneui/menu",
         "@paneui/locale-provider",
@@ -6092,7 +6088,8 @@
       },
       "dependencies": [
         "@base-ui/react",
-        "motion"
+        "motion",
+        "kubai-icons-react"
       ]
     },
     {
@@ -6101,11 +6098,11 @@
       "title": "Agent Composer",
       "description": "Prompt input for coding agents with file mentions and commands.",
       "dependencies": [
-        "motion"
+        "motion",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/button",
         "@paneui/tooltip",
         "@paneui/locale-provider"
@@ -6148,11 +6145,11 @@
       "title": "Command",
       "description": "Searchable list of actions, inline or in a dialog.",
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/locale-provider"
       ],
       "files": [
@@ -6172,7 +6169,6 @@
       "description": "Month grid for picking a date or a range.",
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/locale-provider"
       ],
       "files": [
@@ -6183,7 +6179,10 @@
       ],
       "meta": {
         "category": "Forms"
-      }
+      },
+      "dependencies": [
+        "kubai-icons-react"
+      ]
     },
     {
       "name": "date-picker",
@@ -6191,11 +6190,11 @@
       "title": "Date Picker",
       "description": "Field that opens a calendar to pick one date.",
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/control-size",
         "@paneui/calendar",
         "@paneui/popover",
@@ -6301,11 +6300,11 @@
       "description": "Enters a one-time code, one character per slot.",
       "dependencies": [
         "@base-ui/react",
-        "class-variance-authority"
+        "class-variance-authority",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/control-size"
       ],
       "files": [
@@ -6368,11 +6367,11 @@
       "title": "Native Select",
       "description": "The browser's own select, styled as a field.",
       "dependencies": [
-        "class-variance-authority"
+        "class-variance-authority",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/control-size"
       ],
       "files": [
@@ -6413,11 +6412,11 @@
       "title": "Navigation Menu",
       "description": "Site navigation with panels of links.",
       "dependencies": [
-        "@base-ui/react"
+        "@base-ui/react",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
-        "@paneui/theme",
-        "@paneui/icons"
+        "@paneui/theme"
       ],
       "files": [
         {
@@ -6436,7 +6435,6 @@
       "description": "Scrolls through slides one at a time.",
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/icons",
         "@paneui/button",
         "@paneui/locale-provider"
       ],
@@ -6448,7 +6446,10 @@
       ],
       "meta": {
         "category": "Display"
-      }
+      },
+      "dependencies": [
+        "kubai-icons-react"
+      ]
     },
     {
       "name": "hover-card",
@@ -6518,12 +6519,12 @@
       "title": "Search Button",
       "description": "Opens search from a responsive toolbar button.",
       "dependencies": [
-        "class-variance-authority"
+        "class-variance-authority",
+        "kubai-icons-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
         "@paneui/utils",
-        "@paneui/icons",
         "@paneui/kbd",
         "@paneui/locale-provider"
       ],

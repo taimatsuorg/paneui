@@ -1,10 +1,10 @@
-import { CalendarIcon, CartIcon, GlobeIcon, HeartIcon, MailIcon, StarIcon } from "@paneui/ui/icons"
+import { CalendarIcon, ShoppingCartIcon, GlobeIcon, HeartIcon, MailIcon, StarIcon } from "kubai-icons-react/line"
 import { Marquee } from "@paneui/ui/components/marquee"
 
 const ITEMS = [
   { icon: CalendarIcon, label: "Dinner booked for Friday" },
   { icon: MailIcon, label: "Replied to the landlord" },
-  { icon: CartIcon, label: "Groceries arrive at 6pm" },
+  { icon: ShoppingCartIcon, label: "Groceries arrive at 6pm" },
   { icon: GlobeIcon, label: "Flight to Tokyo held" },
   { icon: HeartIcon, label: "Flowers sent to Mum" },
   { icon: StarIcon, label: "Renewal cancelled" },

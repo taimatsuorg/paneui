@@ -5,7 +5,7 @@ import { siteCopy } from "@/lib/site-copy"
 
 import * as React from "react"
 
-import { ExternalLinkIcon, MaximizeIcon, MonitorIcon, SmartphoneIcon, TabletIcon } from "@paneui/ui/icons"
+import { ExternalLinkIcon, MaximizeIcon, MonitorIcon, SmartphoneIcon, TabletIcon } from "kubai-icons-react/line"
 import { Button } from "@paneui/ui/components/button"
 import { Tabs, TabsList, TabsPanel, TabsTab } from "@paneui/ui/components/tabs"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@paneui/ui/components/tooltip"
