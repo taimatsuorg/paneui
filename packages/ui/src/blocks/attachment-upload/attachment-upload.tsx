@@ -431,7 +431,7 @@ export function AttachmentUpload({
           if (controllers.current.get(item.id) === controller) controllers.current.delete(item.id)
         })
     },
-    [patch]
+    [patch, l10n.uploadFailed]
   )
 
   React.useEffect(() => {

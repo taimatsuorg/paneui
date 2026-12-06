@@ -527,3 +527,20 @@ test("docs tile utilities apply uniform squircle shape and docs SidebarNav uses 
   const sidebarNav = fs.readFileSync(path.join(root, "packages/ui/src/components/sidebar-nav.tsx"), "utf8")
   assert.match(sidebarNav, /!fill && isGroup[\s\S]{0,160}data-slot="sidebar-nav-guide"/)
 })
+
+test("frame-hairline utility keeps 1px inset borders above opaque or interactive children in overflow-hidden frames", () => {
+  const globals = fs.readFileSync(path.join(root, "packages/tokens/styles/globals.css"), "utf8")
+  assert.match(
+    globals,
+    /@utility frame-hairline \{[\s\S]*?position:\s*relative;[\s\S]*?&::after \{[\s\S]*?box-shadow:\s*var\(--shadow-border\);[\s\S]*?\}/
+  )
+
+  for (const rel of [
+    "packages/ui/src/blocks/swipeable-list/swipeable-list.tsx",
+    "packages/ui/src/components/settings-section.tsx",
+    "packages/ui/src/blocks/email-editor/email-editor.tsx",
+  ]) {
+    const src = fs.readFileSync(path.join(root, rel), "utf8")
+    assert.match(src, /\bframe-hairline\b/, `${rel} should use frame-hairline`)
+  }
+})

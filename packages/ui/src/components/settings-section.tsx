@@ -58,7 +58,7 @@ function SettingsGroup({
       data-slot="settings-group"
       data-tone={tone}
       className={cn(
-        "flex flex-col overflow-hidden rounded-xl bg-card text-ui text-card-foreground shadow-raised",
+        "frame-hairline flex flex-col overflow-hidden rounded-xl bg-card text-ui text-card-foreground shadow-raised",
         tone === "destructive" && "inset-ring inset-ring-destructive/30",
         className
       )}

@@ -156,7 +156,7 @@ function MorphingSearch({
     }
     const groups = [...map.entries()].map(([label, items]) => ({ label, items }))
     return { groups, flat: groups.flatMap((g) => g.items) }
-  }, [items, query, filter, limit])
+  }, [items, query, filter, limit, l10n.labelResults])
 
   const enabledFlat = flat.filter((item) => !item.disabled)
   const activeItem = enabledFlat[Math.min(cursor, enabledFlat.length - 1)]

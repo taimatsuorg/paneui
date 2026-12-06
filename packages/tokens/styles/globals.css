@@ -897,6 +897,20 @@ html[data-accent="violet"].dark {
   --frame-b: 1px;
 }
 
+/* Top-layer 1px inset hairline that stays above opaque or hover-filled children inside overflow-hidden containers. */
+@utility frame-hairline {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    pointer-events: none;
+    border-radius: inherit;
+    box-shadow: var(--shadow-border);
+  }
+}
+
 @utility rounded-inner {
   border-radius: var(--frame-inner-2, var(--frame-inner-1, var(--radius-lg)));
 }
