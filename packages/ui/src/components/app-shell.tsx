@@ -206,6 +206,18 @@ function AppShell({
     if (!isMobile) setMobileOpen(false)
   }, [isMobile])
 
+  // Compact window frames collapse their sidebar on narrow phones so the main pane stays readable.
+  React.useEffect(() => {
+    if (variant !== "window" || openProp !== undefined) return
+    const mq = window.matchMedia("(max-width: 639px)")
+    const sync = () => {
+      if (mq.matches) setInternalOpen(false)
+    }
+    sync()
+    mq.addEventListener("change", sync)
+    return () => mq.removeEventListener("change", sync)
+  }, [variant, openProp])
+
   const state: "expanded" | "collapsed" = open ? "expanded" : "collapsed"
 
   const ctx = React.useMemo<AppShellContextValue>(

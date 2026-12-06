@@ -155,8 +155,8 @@ export function Wall({ gallery, componentTotal }: { gallery: ComponentsGalleryDa
       </div>
 
       <div className="grid grid-flow-row-dense grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-        {visibleItems.map((item, idx) => (
-          <GalleryCard key={`${activeTab}-${item.name}`} item={item} eager={idx < 6} />
+        {visibleItems.map((item) => (
+          <GalleryCard key={`${activeTab}-${item.name}`} item={item} eager />
         ))}
       </div>
     </section>

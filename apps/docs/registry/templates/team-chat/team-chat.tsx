@@ -454,6 +454,14 @@ export function TeamChatApp({ initial = CONVERSATIONS }: { initial?: Conversatio
   const [conversations, setConversations] = React.useState(initial)
   const [activeId, setActiveId] = React.useState(initial.find((c) => c.id === "design")?.id ?? initial[0]!.id)
   const [threadId, setThreadId] = React.useState<string | null>(null)
+  React.useEffect(() => {
+    // On desktop viewports, open the active channel's first thread so the 3-pane layout feels balanced.
+    if (window.matchMedia("(min-width: 1024px)").matches) {
+      const initialActive = initial.find((c) => c.id === "design") ?? initial[0]
+      const firstThreaded = initialActive?.messages.find((m) => (m.replies?.length ?? 0) > 0)
+      if (firstThreaded) setThreadId(firstThreaded.id)
+    }
+  }, [initial])
   const [sidebarOpen, setSidebarOpen] = React.useState(true)
   const [query, setQuery] = React.useState("")
   const [tapped, setTapped] = React.useState<string | null>(null)
