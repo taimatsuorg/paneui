@@ -6,14 +6,12 @@ import {
   CheckIcon,
   ChevronDownIcon,
   DownloadIcon,
-  EditIcon,
-  HelpCircleIcon,
+  SquarePenIcon,
+  CircleHelpIcon,
   InboxIcon,
   MoonIcon,
   MoreHorizontalIcon,
   MoreVerticalIcon,
-  PaneuiLogoIcon,
-  PinFilledIcon,
   PinIcon,
   PlusIcon,
   SearchIcon,
@@ -21,7 +19,7 @@ import {
   SettingsIcon,
   SidebarIcon,
   SlidersIcon,
-} from "@paneui/ui/icons"
+} from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
 import {
   ProjectSidebar,
@@ -115,7 +113,7 @@ function SidebarHelpButton({
 function PinGlyphSwap({ pinned }: { pinned: boolean }) {
   return (
     <ActionSwapBlurIcon value={pinned ? "pinned" : "unpinned"}>
-      {pinned ? <PinFilledIcon /> : <PinIcon />}
+      {pinned ? <PinIcon variant="fill" /> : <PinIcon />}
     </ActionSwapBlurIcon>
   )
 }
@@ -435,7 +433,9 @@ export function WorkspaceSidebar({
             aria-label="Open command palette"
             className="inline-flex h-7 min-w-0 cursor-pointer items-center gap-2 rounded-lg px-2 text-start text-ui font-medium text-foreground transition-colors duration-150 outline-none hover:bg-fill-hover focus-visible:ring-2 focus-visible:ring-ring"
           >
-            <PaneuiLogoIcon className="size-4 shrink-0" />
+            <svg width={16} height={16} viewBox="0 0 24 24" fill="currentColor" aria-hidden className="size-4 shrink-0">
+              <path d="M6.5 20.352A10 10 0 1 1 9.5 21.682V17H12A5.5 5.5 0 1 0 6.5 11.5Z" />
+            </svg>
             <span className="truncate leading-none">PaneUI</span>
           </button>
 
@@ -694,7 +694,7 @@ export function WorkspaceSidebar({
                             aria-label={`New chat in ${project.name}`}
                             onClick={() => onNewChat(project.id)}
                           >
-                            <EditIcon className="size-3.5" />
+                            <SquarePenIcon className="size-3.5" />
                           </HeaderHoverAction>
                         </>
                       }
@@ -785,7 +785,7 @@ export function WorkspaceSidebar({
                     />
                   }
                 >
-                  {updateAvailable ? <DownloadIcon /> : <HelpCircleIcon />}
+                  {updateAvailable ? <DownloadIcon /> : <CircleHelpIcon />}
                 </TooltipTrigger>
                 <TooltipContent side="top" align="end">
                   {updateAvailable ? "Update available (v2.9.0)" : "Help & support"}
@@ -816,7 +816,7 @@ export function WorkspaceSidebar({
                     <span>{updateAvailable ? "Dismiss update" : "Check for updates"}</span>
                   </MenuItem>
                   <MenuItem onClick={onOpenSettings}>
-                    <HelpCircleIcon />
+                    <CircleHelpIcon />
                     <span>About PaneUI · v2.8.0</span>
                   </MenuItem>
                 </MenuGroup>

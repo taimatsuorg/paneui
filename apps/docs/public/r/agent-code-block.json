@@ -5,11 +5,11 @@
   "description": "Displays code from an agent, including code still streaming in.",
   "dependencies": [
     "motion",
-    "@base-ui/react"
+    "@base-ui/react",
+    "kubai-icons-react"
   ],
   "registryDependencies": [
     "https://paneui.dev/r/theme.json",
-    "https://paneui.dev/r/icons.json",
     "https://paneui.dev/r/scroll-area.json",
     "https://paneui.dev/r/code-block.json",
     "https://paneui.dev/r/highlight.json",

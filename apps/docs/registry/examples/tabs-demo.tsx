@@ -1,4 +1,4 @@
-import { ChartIcon, ChatIcon, ListIcon } from "@paneui/ui/icons"
+import { ChartBarIcon, MessageCircleIcon, ListIcon } from "kubai-icons-react/line"
 import { Tabs, TabsList, TabsPanel, TabsTab } from "@paneui/ui/components/tabs"
 
 export default function TabsDemo() {
@@ -6,7 +6,7 @@ export default function TabsDemo() {
     <Tabs defaultValue="chat" className="items-center">
       <TabsList>
         <TabsTab value="chat">
-          <ChatIcon />
+          <MessageCircleIcon />
           Chat
         </TabsTab>
         <TabsTab value="tasks">
@@ -14,7 +14,7 @@ export default function TabsDemo() {
           Tasks
         </TabsTab>
         <TabsTab value="stats">
-          <ChartIcon />
+          <ChartBarIcon />
           Stats
         </TabsTab>
       </TabsList>

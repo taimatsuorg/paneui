@@ -6,7 +6,7 @@ import { Badge } from "@paneui/ui/components/badge"
 import { Button } from "@paneui/ui/components/button"
 import { useLocale } from "@paneui/ui/components/locale-provider"
 import { Menu, MenuContent, MenuGroup, MenuLabel, MenuLinkItem, MenuTrigger } from "@paneui/ui/components/menu"
-import { CheckIcon, ChevronsUpDownIcon } from "@paneui/ui/icons"
+import { CheckIcon, ChevronsUpDownIcon } from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
 
 /*

@@ -5,7 +5,7 @@ import { siteCopy } from "@/lib/site-copy"
 
 import * as React from "react"
 
-import { ChevronDownIcon, MonitorIcon, MoonIcon, SunIcon } from "@paneui/ui/icons"
+import { ChevronDownIcon, MonitorIcon, MoonIcon, SunIcon } from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
 import { Button } from "@paneui/ui/components/button"
 import { Menu, MenuContent, MenuGroup, MenuLabel, MenuRadioGroup, MenuRadioItem, MenuTrigger } from "@paneui/ui/components/menu"

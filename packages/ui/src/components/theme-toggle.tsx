@@ -4,7 +4,7 @@ import * as React from "react"
 import { flushSync } from "react-dom"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 
-import { MonitorIcon, MoonIcon, SunIcon } from "@paneui/ui/icons"
+import { MonitorIcon, MoonIcon, SunIcon } from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
 import { useLocale } from "@paneui/ui/components/locale-provider"
 

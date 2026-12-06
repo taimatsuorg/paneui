@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { CalendarIcon, CheckCircleIcon, CreditCardIcon, MailIcon, WarningIcon } from "@paneui/ui/icons"
+import { CalendarIcon, CircleCheckIcon, CreditCardIcon, MailIcon, TriangleAlertIcon } from "kubai-icons-react/line"
 import {
   NotificationStack,
   type NotificationStackItem,
@@ -11,7 +11,7 @@ import {
 const initial: NotificationStackItem[] = [
   {
     id: "deploy",
-    icon: <CheckCircleIcon />,
+    icon: <CircleCheckIcon />,
     tone: "success",
     title: "Deploy finished",
     description: "web-app@a41f2c is live on production in 48s.",
@@ -34,7 +34,7 @@ const initial: NotificationStackItem[] = [
   },
   {
     id: "quota",
-    icon: <WarningIcon />,
+    icon: <TriangleAlertIcon />,
     tone: "warning",
     title: "Storage at 82%",
     description: "Archive old builds or upgrade before Friday.",

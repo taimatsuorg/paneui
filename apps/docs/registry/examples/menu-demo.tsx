@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { CopyIcon, EditIcon, LogOutIcon, MoreHorizontalIcon, SettingsIcon, TrashIcon, UserIcon } from "@paneui/ui/icons"
+import { CopyIcon, SquarePenIcon, LogOutIcon, MoreHorizontalIcon, SettingsIcon, TrashIcon, UserIcon } from "kubai-icons-react/line"
 import { Button } from "@paneui/ui/components/button"
 import {
   Menu,
@@ -73,7 +73,7 @@ export default function MenuDemo() {
         </MenuTrigger>
         <MenuContent align="end">
           <MenuItem>
-            <EditIcon />
+            <SquarePenIcon />
             Rename
           </MenuItem>
           <MenuItem>

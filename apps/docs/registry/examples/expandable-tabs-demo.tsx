@@ -1,4 +1,4 @@
-import { BellIcon, CalendarDaysIcon, HomeIcon, SettingsIcon } from "@paneui/ui/icons"
+import { BellIcon, CalendarDaysIcon, HomeIcon, SettingsIcon } from "kubai-icons-react/line"
 import { ExpandableTabs } from "@paneui/ui/blocks/expandable-tabs/expandable-tabs"
 
 function Row({ title, meta }: { title: string; meta: string }) {

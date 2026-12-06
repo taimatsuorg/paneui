@@ -4,7 +4,7 @@ import * as React from "react"
 
 import { BottomStackItem } from "@paneui/ui/components/bottom-stack"
 import { useLocale } from "@paneui/ui/components/locale-provider"
-import { PauseIcon, PlayIcon, SkipBackIcon, SkipForwardIcon, StopIcon } from "@paneui/ui/icons"
+import { PauseIcon, PlayIcon, SkipBackIcon, SkipForwardIcon, StopIcon } from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
 
 /*

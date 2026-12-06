@@ -1,4 +1,4 @@
-import { ChatIcon, HeartIcon, RefreshIcon } from "@paneui/ui/icons"
+import { MessageCircleIcon, HeartIcon, RotateCwIcon } from "kubai-icons-react/line"
 import { Avatar } from "@paneui/ui/components/avatar"
 import { GeneratedAvatarImage } from "@paneui/ui/components/generated-avatar"
 import { Marquee } from "@paneui/ui/components/marquee"
@@ -31,12 +31,12 @@ function PostCard({ post }: { post: Post }) {
       <p className="text-pretty">{post.text}</p>
       <footer className="flex items-center gap-5 text-ui-sm text-muted-foreground [&_svg]:size-3.5">
         <span className="flex items-center gap-1.5">
-          <ChatIcon aria-hidden />
+          <MessageCircleIcon aria-hidden />
           {post.replies}
           <span className="sr-only">replies</span>
         </span>
         <span className="flex items-center gap-1.5">
-          <RefreshIcon aria-hidden />
+          <RotateCwIcon aria-hidden />
           {post.reposts}
           <span className="sr-only">reposts</span>
         </span>

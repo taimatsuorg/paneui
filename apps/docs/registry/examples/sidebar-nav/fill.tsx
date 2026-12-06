@@ -1,14 +1,14 @@
 "use client"
 
 import { useT } from "@/lib/site-locale"
-import { CalendarDaysIcon, ChartIcon, HomeIcon, InboxIcon, SettingsIcon } from "@paneui/ui/icons"
+import { CalendarDaysIcon, ChartBarIcon, HomeIcon, InboxIcon, SettingsIcon } from "kubai-icons-react/line"
 import { SidebarNav, SidebarNavContent, SidebarNavLink, SidebarNavList, SidebarNavSection } from "@paneui/ui/components/sidebar-nav"
 
 const pages = [
   { label: "Overview", icon: <HomeIcon /> },
   { label: "Inbox", icon: <InboxIcon />, active: true },
   { label: "Calendar", icon: <CalendarDaysIcon /> },
-  { label: "Reports", icon: <ChartIcon /> },
+  { label: "Reports", icon: <ChartBarIcon /> },
 ]
 
 export default function SidebarNavFill() {

@@ -1,6 +1,6 @@
 "use client"
 
-import { UndoIcon } from "@paneui/ui/icons"
+import { UndoIcon } from "kubai-icons-react/line"
 import { Button } from "@paneui/ui/components/button"
 import {
   SortableStack,

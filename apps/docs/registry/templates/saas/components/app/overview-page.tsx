@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { BellIcon, ChartIcon, DownloadIcon, FileIcon, PlusIcon, ServerIcon, UsersIcon } from "@paneui/ui/icons"
+import { BellIcon, ChartBarIcon, DownloadIcon, FileIcon, PlusIcon, ServerIcon, UsersIcon } from "kubai-icons-react/line"
 import { Button } from "@paneui/ui/components/button"
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@paneui/ui/components/card"
 import {
@@ -155,7 +155,7 @@ export function OverviewPage() {
 }
 
 const activityIcon: Record<Activity["kind"], React.ReactNode> = {
-  upgrade: <ChartIcon />,
+  upgrade: <ChartBarIcon />,
   invoice: <FileIcon />,
   member: <UsersIcon />,
   alert: <BellIcon />,

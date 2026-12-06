@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { BoldIcon } from "@paneui/ui/icons"
+import { BoldIcon } from "kubai-icons-react/line"
 import { Toggle } from "@paneui/ui/components/toggle-group"
 
 export default function SingleToggle() {

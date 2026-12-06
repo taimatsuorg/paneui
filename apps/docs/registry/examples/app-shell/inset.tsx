@@ -3,7 +3,7 @@
 import * as React from "react"
 
 import {
-  EditIcon,
+  SquarePenIcon,
   FileIcon,
   FolderIcon,
   InboxIcon,
@@ -13,7 +13,7 @@ import {
   StarIcon,
   TagIcon,
   TrashIcon,
-} from "@paneui/ui/icons"
+} from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
 import {
   AppShell,
@@ -69,7 +69,7 @@ export default function AppShellInsetDemo() {
               <MenuItem>Personal Account</MenuItem>
             </AppShellSwitcher>
             <AppShellSidebarItem
-              icon={<EditIcon />}
+              icon={<SquarePenIcon />}
               label="Compose"
               shortcut="C"
               meta={<Kbd>C</Kbd>}

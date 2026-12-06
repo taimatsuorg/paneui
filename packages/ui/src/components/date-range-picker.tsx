@@ -4,7 +4,7 @@ import * as React from "react"
 import { Popover as PopoverPrimitive } from "@base-ui/react/popover"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 
-import { CalendarIcon, ChevronLeftIcon, ChevronRightIcon } from "@paneui/ui/icons"
+import { CalendarIcon, ChevronLeftIcon, ChevronRightIcon } from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
 import { PopoverContent } from "@paneui/ui/components/popover"
 import { useLocale } from "@paneui/ui/components/locale-provider"

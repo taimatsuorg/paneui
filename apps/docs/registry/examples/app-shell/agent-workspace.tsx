@@ -3,12 +3,12 @@
 import * as React from "react"
 
 import {
-  ChatIcon,
-  CheckCircleIcon,
+  MessageCircleIcon,
+  CircleCheckIcon,
   FolderIcon,
   PlusIcon,
   SettingsIcon,
-} from "@paneui/ui/icons"
+} from "kubai-icons-react/line"
 import {
   AppShell,
   AppShellMain,
@@ -127,7 +127,7 @@ export default function AppShellAgentWorkspaceDemo() {
                             thread.running ? (
                               <Loader variant="ring" size="sm" label="Running" className="text-success-text" />
                             ) : (
-                              <CheckCircleIcon className="text-primary-text" />
+                              <CircleCheckIcon className="text-primary-text" />
                             )
                           }
                           label={thread.title}
@@ -149,7 +149,7 @@ export default function AppShellAgentWorkspaceDemo() {
                 {SESSIONS.map((session) => (
                   <AppShellSidebarItem
                     key={session.id}
-                    icon={<ChatIcon />}
+                    icon={<MessageCircleIcon />}
                     label={session.title}
                     meta={session.meta}
                     statusDot={session.unread ? "info" : undefined}

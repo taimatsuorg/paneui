@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { CopyIcon, EditIcon, FolderIcon, LinkIcon, PinIcon, TrashIcon } from "@paneui/ui/icons"
+import { CopyIcon, SquarePenIcon, FolderIcon, LinkIcon, PinIcon, TrashIcon } from "kubai-icons-react/line"
 import {
   ContextMenu,
   ContextMenuCheckboxItem,
@@ -33,7 +33,7 @@ export default function ContextMenuDemo() {
         <ContextMenuGroup>
           <ContextMenuLabel>Lisbon, May 2027</ContextMenuLabel>
           <ContextMenuItem>
-            <EditIcon />
+            <SquarePenIcon />
             Rename
             <ContextMenuShortcut>F2</ContextMenuShortcut>
           </ContextMenuItem>

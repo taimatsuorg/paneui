@@ -3,7 +3,7 @@
 import * as React from "react"
 import Link from "next/link"
 
-import { ArrowRightIcon, CheckIcon, CopyIcon, SearchIcon, XIcon } from "@paneui/ui/icons"
+import { ArrowRightIcon, CheckIcon, CopyIcon, SearchIcon, XIcon } from "kubai-icons-react/line"
 import { ActionSwapBlurButton, type ActionSwapItem } from "@paneui/ui/components/action-swap-blur"
 import { Badge } from "@paneui/ui/components/badge"
 import { Button } from "@paneui/ui/components/button"

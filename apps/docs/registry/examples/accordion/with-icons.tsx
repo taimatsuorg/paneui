@@ -1,4 +1,4 @@
-import { CreditCardIcon, LockIcon, MailIcon } from "@paneui/ui/icons"
+import { CreditCardIcon, LockIcon, MailIcon } from "kubai-icons-react/line"
 import { Accordion, AccordionItem, AccordionPanel, AccordionTrigger } from "@paneui/ui/components/accordion"
 
 export default function AccordionWithIcons() {

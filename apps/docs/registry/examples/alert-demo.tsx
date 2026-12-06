@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { RefreshIcon } from "@paneui/ui/icons"
+import { RotateCwIcon } from "kubai-icons-react/line"
 import {
   Alert,
   AlertAction,
@@ -58,7 +58,7 @@ export default function AlertDemo() {
         </AlertContent>
         <AlertAction>
           <Button size="xs" variant="secondary">
-            <RefreshIcon data-icon="inline-start" />
+            <RotateCwIcon data-icon="inline-start" />
             Retry
           </Button>
         </AlertAction>

@@ -3,22 +3,18 @@
 import * as React from "react"
 
 import {
-  CalendarDaysFilledIcon,
   CalendarDaysIcon,
-  ChatFilledIcon,
-  ChatIcon,
-  HomeFilledIcon,
+  MessageCircleIcon,
   HomeIcon,
-  SettingsFilledIcon,
   SettingsIcon,
-} from "@paneui/ui/icons"
+} from "kubai-icons-react/line"
 import { TabBar, TabBarItem } from "@paneui/ui/components/tab-bar"
 
 const TABS = [
-  { id: "home", label: "Home", icon: <HomeIcon />, activeIcon: <HomeFilledIcon /> },
-  { id: "chats", label: "Chats", icon: <ChatIcon />, activeIcon: <ChatFilledIcon />, badge: 3 },
-  { id: "schedule", label: "Schedule", icon: <CalendarDaysIcon />, activeIcon: <CalendarDaysFilledIcon /> },
-  { id: "settings", label: "Settings", icon: <SettingsIcon />, activeIcon: <SettingsFilledIcon /> },
+  { id: "home", label: "Home", icon: <HomeIcon />, activeIcon: <HomeIcon variant="fill" /> },
+  { id: "chats", label: "Chats", icon: <MessageCircleIcon />, activeIcon: <MessageCircleIcon variant="fill" />, badge: 3 },
+  { id: "schedule", label: "Schedule", icon: <CalendarDaysIcon />, activeIcon: <CalendarDaysIcon variant="fill" /> },
+  { id: "settings", label: "Settings", icon: <SettingsIcon />, activeIcon: <SettingsIcon variant="fill" /> },
 ]
 
 export default function TabBarDemo() {

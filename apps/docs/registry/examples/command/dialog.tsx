@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { FileIcon, InboxIcon, SettingsIcon } from "@paneui/ui/icons"
+import { FileIcon, InboxIcon, SettingsIcon } from "kubai-icons-react/line"
 import { Button } from "@paneui/ui/components/button"
 import { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandShortcut } from "@paneui/ui/components/command"
 import { Kbd, KbdGroup } from "@paneui/ui/components/kbd"

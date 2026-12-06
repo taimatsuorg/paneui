@@ -5,12 +5,11 @@ import * as React from "react"
 import {
   FileIcon,
   GitBranchIcon,
-  GithubIcon,
   GlobeIcon,
   MaximizeIcon,
   PlusIcon,
   XIcon,
-} from "@paneui/ui/icons"
+} from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
 import { Badge } from "@paneui/ui/components/badge"
 import { Button } from "@paneui/ui/components/button"
@@ -177,7 +176,7 @@ export function TimelineSnapshotCard({
 }
 
 function SourceKindIcon({ kind }: { kind: WorkspaceSource["kind"] }) {
-  if (kind === "github") return <GithubIcon className="size-4 shrink-0 text-muted-foreground" />
+  if (kind === "github") return <GitBranchIcon className="size-4 shrink-0 text-muted-foreground" />
   if (kind === "web") return <GlobeIcon className="size-4 shrink-0 text-muted-foreground" />
   return <FileIcon className="size-4 shrink-0 text-muted-foreground" />
 }

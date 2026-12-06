@@ -4,13 +4,13 @@ import * as React from "react"
 
 import {
   ArrowUpRightIcon,
-  AttachIcon,
-  BoltIcon,
+  PaperclipIcon,
+  ZapIcon,
   BookmarkIcon,
   BotIcon,
   CalendarIcon,
-  ChatIcon,
-  CheckCircleIcon,
+  MessageCircleIcon,
+  CircleCheckIcon,
   CheckIcon,
   ClockIcon,
   FileIcon,
@@ -27,7 +27,7 @@ import {
   SlidersIcon,
   SparklesIcon,
   XIcon,
-} from "@paneui/ui/icons"
+} from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
 import {
   AppShell,
@@ -174,7 +174,7 @@ function ArtifactChipCard({
           {artifact.kind === "itinerary" ? (
             <CalendarIcon className="size-4" />
           ) : artifact.kind === "tracker" ? (
-            <BoltIcon className="size-4" />
+            <ZapIcon className="size-4" />
           ) : (
             <FileIcon className="size-4" />
           )}
@@ -510,7 +510,7 @@ export function MuseBotApp() {
             <AppShellSidebarGroup>
               <AppShellSidebarMenu>
                 <AppShellSidebarItem
-                  icon={<ChatIcon />}
+                  icon={<MessageCircleIcon />}
                   label="Chat"
                   badge={pendingApprovals.length || undefined}
                   statusDot={agentPaused ? "warning" : "success"}
@@ -521,7 +521,7 @@ export function MuseBotApp() {
                   }}
                 />
                 <AppShellSidebarItem
-                  icon={<BoltIcon />}
+                  icon={<ZapIcon />}
                   label="Activity"
                   badge={pendingApprovals.length || undefined}
                   statusDot={workingCount > 0 ? "success" : undefined}
@@ -741,7 +741,7 @@ export function MuseBotApp() {
                       className="flex items-end gap-2 frame-xl frame-p-1.5 bg-card shadow-border focus-within:ring-2 focus-within:ring-ring"
                     >
                       <Button type="button" variant="ghost" size="icon-sm" aria-label="Attach file">
-                        <AttachIcon />
+                        <PaperclipIcon />
                       </Button>
                       <textarea
                         rows={1}
@@ -872,11 +872,11 @@ export function MuseBotApp() {
                           <div className="flex min-w-0 items-start gap-3">
                             <span className="mt-0.5 text-muted-foreground">
                               {item.status === "working" ? (
-                                <BoltIcon className="size-4 text-primary-text" />
+                                <ZapIcon className="size-4 text-primary-text" />
                               ) : item.status === "scheduled" ? (
                                 <ClockIcon className="size-4" />
                               ) : (
-                                <CheckCircleIcon className="size-4 text-success-text" />
+                                <CircleCheckIcon className="size-4 text-success-text" />
                               )}
                             </span>
                             <div className="min-w-0">
@@ -958,7 +958,7 @@ export function MuseBotApp() {
                             size="sm"
                             onClick={() => startSideChat(goal.title, `Give me a quick status check on "${goal.title}".`)}
                           >
-                            <ChatIcon data-icon="inline-start" />
+                            <MessageCircleIcon data-icon="inline-start" />
                             Discuss in chat
                           </Button>
                         </CardFooter>

@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { CopyIcon, DownloadIcon, EditIcon, MailIcon, PlusIcon, TrashIcon, UsersIcon } from "@paneui/ui/icons"
+import { CopyIcon, DownloadIcon, SquarePenIcon, MailIcon, PlusIcon, TrashIcon, UsersIcon } from "kubai-icons-react/line"
 import { Avatar, AvatarFallback } from "@paneui/ui/components/avatar"
 import { Badge } from "@paneui/ui/components/badge"
 import { Button } from "@paneui/ui/components/button"
@@ -111,7 +111,7 @@ export function CustomersPage() {
         cell: (r) => (
           <DataTableRowActions label={`Actions for ${r.name}`}>
             <MenuItem onClick={() => setOpen(r)}>
-              <EditIcon />
+              <SquarePenIcon />
               Open details
             </MenuItem>
             <MenuItem

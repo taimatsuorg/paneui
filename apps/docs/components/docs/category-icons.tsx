@@ -1,12 +1,12 @@
 import type * as React from "react"
 
 import {
-  BoltIcon,
+  ZapIcon,
   BookmarkIcon,
   BotIcon,
-  ChartIcon,
+  ChartBarIcon,
   CopyIcon,
-  EditIcon,
+  SquarePenIcon,
   FileIcon,
   FolderIcon,
   GridIcon,
@@ -18,8 +18,8 @@ import {
   SettingsIcon,
   ShapesIcon,
   SparklesIcon,
-  TerminalSquareIcon,
-} from "@paneui/ui/icons"
+  SquareTerminalIcon,
+} from "kubai-icons-react/line"
 
 import { ICONS_HREF } from "./docs-pages"
 
@@ -33,15 +33,15 @@ type IconComponent = React.ComponentType<{ className?: string; size?: number }>
 export const categoryIcons: Record<string, IconComponent> = {
   Templates: MonitorIcon,
   Foundations: SparklesIcon,
-  Forms: EditIcon,
+  Forms: SquarePenIcon,
   Overlays: CopyIcon,
   Display: ShapesIcon,
   Navigation: NavigationIcon,
   Text: FileIcon,
-  Motion: BoltIcon,
+  Motion: ZapIcon,
   Data: ServerIcon,
   Agents: BotIcon,
-  Charts: ChartIcon,
+  Charts: ChartBarIcon,
   Blocks: InboxIcon,
 }
 
@@ -51,7 +51,7 @@ export const ComponentsIcon: IconComponent = GridIcon
 /** "Getting started" pages, keyed by href (see docs-pages.ts). Same solid family as the categories. */
 export const guideIcons: Record<string, IconComponent> = {
   "/docs": HomeIcon,
-  "/docs/installation": TerminalSquareIcon,
+  "/docs/installation": SquareTerminalIcon,
   "/docs/theming": SettingsIcon,
   [ICONS_HREF]: ShapesIcon,
   "/docs/cli": FolderIcon,

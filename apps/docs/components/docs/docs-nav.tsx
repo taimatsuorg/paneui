@@ -6,7 +6,7 @@ import { siteCopy } from "@/lib/site-copy"
 import * as React from "react"
 import Link from "next/link"
 
-import { ClockIcon, FileIcon, GridIcon, MonitorIcon } from "@paneui/ui/icons"
+import { ClockIcon, FileIcon, GridIcon, MonitorIcon } from "kubai-icons-react/line"
 import { Badge } from "@paneui/ui/components/badge"
 import {
   SidebarNav,

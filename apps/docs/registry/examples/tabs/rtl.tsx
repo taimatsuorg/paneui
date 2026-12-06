@@ -1,5 +1,5 @@
 import { DirectionProvider } from "@base-ui/react/direction-provider"
-import { ChartIcon, ChatIcon, ListIcon } from "@paneui/ui/icons"
+import { ChartBarIcon, MessageCircleIcon, ListIcon } from "kubai-icons-react/line"
 import { Tabs, TabsList, TabsPanel, TabsTab } from "@paneui/ui/components/tabs"
 
 export default function TabsRtl() {
@@ -9,7 +9,7 @@ export default function TabsRtl() {
         <Tabs defaultValue="chat" className="items-center">
           <TabsList>
             <TabsTab value="chat">
-              <ChatIcon />
+              <MessageCircleIcon />
               المحادثة
             </TabsTab>
             <TabsTab value="tasks">
@@ -17,7 +17,7 @@ export default function TabsRtl() {
               المهام
             </TabsTab>
             <TabsTab value="stats">
-              <ChartIcon />
+              <ChartBarIcon />
               الإحصاءات
             </TabsTab>
           </TabsList>

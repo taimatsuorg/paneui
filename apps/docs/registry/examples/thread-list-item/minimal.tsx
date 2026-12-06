@@ -1,4 +1,4 @@
-import { ChatIcon } from "@paneui/ui/icons"
+import { MessageCircleIcon } from "kubai-icons-react/line"
 import { ThreadList, ThreadListGroup, ThreadListItem } from "@paneui/ui/components/thread-list-item"
 
 export default function ThreadListItemMinimal() {
@@ -6,9 +6,9 @@ export default function ThreadListItemMinimal() {
     <div className="w-64 frame-3xl frame-p-2 bg-card shadow-raised">
       <ThreadList>
         <ThreadListGroup label="Chats">
-          <ThreadListItem title="Plan the offsite agenda" icon={<ChatIcon />} />
-          <ThreadListItem title="Summarise last week's tickets" icon={<ChatIcon />} active />
-          <ThreadListItem title="Draft the launch email" icon={<ChatIcon />} unread />
+          <ThreadListItem title="Plan the offsite agenda" icon={<MessageCircleIcon />} />
+          <ThreadListItem title="Summarise last week's tickets" icon={<MessageCircleIcon />} active />
+          <ThreadListItem title="Draft the launch email" icon={<MessageCircleIcon />} unread />
         </ThreadListGroup>
       </ThreadList>
     </div>

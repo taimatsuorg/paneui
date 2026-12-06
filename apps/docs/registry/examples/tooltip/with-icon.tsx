@@ -1,4 +1,4 @@
-import { InfoIcon, LockIcon } from "@paneui/ui/icons"
+import { InfoIcon, LockIcon } from "kubai-icons-react/line"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@paneui/ui/components/tooltip"
 
 export default function TooltipWithIcon() {

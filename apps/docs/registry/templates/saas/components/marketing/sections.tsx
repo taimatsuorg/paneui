@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { ArrowRightIcon, CheckIcon } from "@paneui/ui/icons"
+import { ArrowRightIcon, CheckIcon } from "kubai-icons-react/line"
 import { Accordion, AccordionItem, AccordionPanel, AccordionTrigger } from "@paneui/ui/components/accordion"
 import { Avatar, AvatarFallback } from "@paneui/ui/components/avatar"
 import { Badge } from "@paneui/ui/components/badge"

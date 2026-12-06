@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { GitBranchIcon } from "@paneui/ui/icons"
+import { GitBranchIcon } from "kubai-icons-react/line"
 import { ComposerPicker } from "@paneui/ui/components/model-picker"
 
 export default function ModelPickerComposerPicker() {

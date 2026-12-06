@@ -3,8 +3,9 @@
 import * as React from "react"
 import Link from "next/link"
 
-import { GithubIcon, MenuIcon, PaneuiLogoIcon, SearchIcon } from "@paneui/ui/icons"
+import { MenuIcon, SearchIcon } from "kubai-icons-react/line"
 import { CommandPalette } from "@paneui/ui/blocks/command-palette/command-palette"
+import { GithubLogo, PaneuiLogo } from "@/components/brand/paneui-logo"
 import { Button } from "@paneui/ui/components/button"
 import { Drawer, DrawerContent, DrawerTitle } from "@paneui/ui/components/drawer"
 import { Kbd } from "@paneui/ui/components/kbd"
@@ -56,7 +57,7 @@ export function LandingHeader({ groups }: { groups: NavGroup[] }) {
             aria-label={t({ en: "PaneUI home", zh: "PaneUI 首页" })}
             className="flex items-center gap-2 rounded-sm text-ui-lg font-semibold outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
-            <PaneuiLogoIcon size={20} />
+            <PaneuiLogo size={20} />
             PaneUI
           </Link>
           <nav aria-label={label("Main")} className="ms-3 hidden items-center gap-0.5 md:flex">
@@ -93,7 +94,7 @@ export function LandingHeader({ groups }: { groups: NavGroup[] }) {
                   />
                 }
               >
-                <GithubIcon />
+                <GithubLogo className="size-4" />
               </TooltipTrigger>
               <TooltipContent side="bottom">GitHub</TooltipContent>
             </Tooltip>
@@ -113,7 +114,7 @@ export function LandingHeader({ groups }: { groups: NavGroup[] }) {
         >
           <div className="flex h-14 shrink-0 items-center px-4">
             <DrawerTitle className="flex items-center gap-2 text-ui-lg font-semibold">
-              <PaneuiLogoIcon size={20} />
+              <PaneuiLogo size={20} />
               PaneUI
             </DrawerTitle>
           </div>
@@ -166,7 +167,7 @@ export function LandingFooter() {
         aria-label={t({ en: "PaneUI home", zh: "PaneUI 首页" })}
         className="flex w-fit items-center gap-3 rounded-lg font-heading text-5xl font-semibold tracking-tight outline-none focus-visible:ring-2 focus-visible:ring-ring sm:gap-4 sm:text-7xl"
       >
-        <PaneuiLogoIcon size={56} className="size-11 sm:size-16" />
+        <PaneuiLogo size={56} className="size-11 sm:size-16" />
         PaneUI
       </Link>
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">

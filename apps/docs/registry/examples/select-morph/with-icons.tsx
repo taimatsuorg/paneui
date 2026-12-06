@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { MonitorIcon, MoonIcon, SunIcon } from "@paneui/ui/icons"
+import { MonitorIcon, MoonIcon, SunIcon } from "kubai-icons-react/line"
 import { Label } from "@paneui/ui/components/label"
 import { MorphSelect, MorphSelectContent, MorphSelectItem, MorphSelectTrigger } from "@paneui/ui/components/select-morph"
 

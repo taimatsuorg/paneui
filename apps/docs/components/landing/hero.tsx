@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 
-import { ArrowRightIcon } from "@paneui/ui/icons"
+import { ArrowRightIcon } from "kubai-icons-react/line"
 import { Button } from "@paneui/ui/components/button"
 import { CommandCopy } from "@paneui/ui/components/command-copy"
 import { CLI_PACKAGE } from "@/components/docs/install-command"

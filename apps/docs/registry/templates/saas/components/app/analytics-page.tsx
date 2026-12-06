@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { DownloadIcon } from "@paneui/ui/icons"
+import { DownloadIcon } from "kubai-icons-react/line"
 import { BarList } from "@paneui/ui/components/bar-list"
 import { Button } from "@paneui/ui/components/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@paneui/ui/components/card"

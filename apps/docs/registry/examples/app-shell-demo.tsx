@@ -4,16 +4,16 @@ import * as React from "react"
 
 import {
   BlocksIcon,
-  BoltIcon,
+  ZapIcon,
   CloudIcon,
   PlusIcon,
-  RefreshIcon,
+  RotateCwIcon,
   ServerIcon,
   SettingsIcon,
   SparklesIcon,
-  TerminalSquareIcon,
+  SquareTerminalIcon,
   TrashIcon,
-} from "@paneui/ui/icons"
+} from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
 import {
   AppShell,
@@ -37,7 +37,7 @@ import {
 const TILES = [
   { id: "northwind", name: "northwind-studio", mark: "N", tone: "bg-tag-gray-bg text-tag-gray-text", icon: null, status: "success" as const },
   { id: "auth", name: "auth-service", mark: null, tone: "bg-tag-blue-bg text-tag-blue-text", icon: <CloudIcon />, status: "success" as const },
-  { id: "playground", name: "playground", mark: null, tone: "bg-tag-purple-bg text-tag-purple-text", icon: <BoltIcon />, status: undefined },
+  { id: "playground", name: "playground", mark: null, tone: "bg-tag-purple-bg text-tag-purple-text", icon: <ZapIcon />, status: undefined },
 ]
 
 const SERVICES = [
@@ -163,7 +163,7 @@ export default function AppShellDemo() {
               <AppShellSidebarGroupLabel>Servers</AppShellSidebarGroupLabel>
               <AppShellSidebarMenu>
                 {[
-                  { id: "playground", label: "playground", meta: ":5173", icon: <BoltIcon className="text-tag-purple-text" /> },
+                  { id: "playground", label: "playground", meta: ":5173", icon: <ZapIcon className="text-tag-purple-text" /> },
                   { id: "ui-kit", label: "ui-kit", meta: ":6006", icon: <BlocksIcon className="text-tag-red-text" /> },
                 ]
                   .filter((row) => !q || row.label.includes(q))
@@ -193,7 +193,7 @@ export default function AppShellDemo() {
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
             <div className="frame-inner frame-p-3 flex flex-col gap-2 bg-card shadow-raised">
               <div className="flex items-center gap-1.5 text-ui-xs font-medium text-muted-foreground">
-                <RefreshIcon className="size-3.5" />
+                <RotateCwIcon className="size-3.5" />
                 <span>Uptime</span>
               </div>
               <p className="font-heading text-xl font-semibold tracking-tight tabular-nums">
@@ -248,7 +248,7 @@ export default function AppShellDemo() {
 
           <div className="frame-inner frame-p-3 flex min-h-0 flex-1 flex-col gap-2 bg-card shadow-raised">
             <div className="flex items-center gap-1.5 text-ui-xs font-medium text-muted-foreground">
-              <TerminalSquareIcon className="size-3.5" />
+              <SquareTerminalIcon className="size-3.5" />
               <span>Logs</span>
             </div>
             <pre className="scrollbar-hover min-h-0 flex-1 overflow-y-auto rounded-inner bg-surface-sunken p-2.5 font-mono text-ui-xs leading-relaxed text-muted-foreground tabular-nums">

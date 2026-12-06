@@ -3,7 +3,7 @@
 import * as React from "react"
 import Link from "next/link"
 
-import { ArrowRightIcon, ArrowUpRightIcon } from "@paneui/ui/icons"
+import { ArrowRightIcon, ArrowUpRightIcon } from "kubai-icons-react/line"
 import { Button } from "@paneui/ui/components/button"
 import { SegmentedControl, SegmentedControlItem } from "@paneui/ui/components/segmented-control"
 import type { TemplateCard } from "@/components/pages/templates-overview-page"

@@ -3,7 +3,7 @@
 import * as React from "react"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 
-import { ArrowUpIcon, FileIcon, MicIcon, PlusIcon, StopIcon, TerminalIcon, XIcon } from "@paneui/ui/icons"
+import { ArrowUpIcon, FileIcon, MicIcon, PlusIcon, StopIcon, TerminalIcon, XIcon } from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
 import { Button } from "@paneui/ui/components/button"
 import { useLocale } from "@paneui/ui/components/locale-provider"

@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { CheckIcon, GitBranchIcon, UndoIcon } from "@paneui/ui/icons"
+import { CheckIcon, GitBranchIcon, UndoIcon } from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
 import { Button } from "@paneui/ui/components/button"
 import { getFileKind } from "@paneui/ui/components/file-tree"

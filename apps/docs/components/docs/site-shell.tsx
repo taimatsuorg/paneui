@@ -8,8 +8,9 @@ import * as React from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 
-import { GithubIcon, MenuIcon, PaneuiLogoIcon, SearchIcon } from "@paneui/ui/icons"
+import { MenuIcon, SearchIcon } from "kubai-icons-react/line"
 import { CommandPalette } from "@paneui/ui/blocks/command-palette/command-palette"
+import { GithubLogo, PaneuiLogo } from "@/components/brand/paneui-logo"
 import { Button } from "@paneui/ui/components/button"
 import { Drawer, DrawerContent, DrawerTitle } from "@paneui/ui/components/drawer"
 import { Kbd } from "@paneui/ui/components/kbd"
@@ -36,7 +37,7 @@ function Brand() {
       href="/"
       className="-ms-1 flex h-8 items-center gap-2 rounded-lg ps-1 pe-2 text-ui-lg font-semibold outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
-      <PaneuiLogoIcon size={20} className="text-foreground" />
+      <PaneuiLogo size={20} className="text-foreground" />
       PaneUI
     </Link>
   )
@@ -117,7 +118,7 @@ export function SiteShell({ groups, children }: { groups: NavGroup[]; children: 
                   />
                 }
               >
-                <GithubIcon className="size-4.5" />
+                <GithubLogo className="size-4.5" />
               </TooltipTrigger>
               <TooltipContent side="bottom">GitHub</TooltipContent>
             </Tooltip>
@@ -155,7 +156,7 @@ export function SiteShell({ groups, children }: { groups: NavGroup[]; children: 
           >
             <div className="flex h-14 shrink-0 items-center px-4">
               <DrawerTitle className="flex items-center gap-2 text-ui-lg font-semibold">
-                <PaneuiLogoIcon size={20} />
+                <PaneuiLogo size={20} />
                 PaneUI
               </DrawerTitle>
             </div>

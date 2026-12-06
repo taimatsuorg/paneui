@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { GitBranchIcon, MoonIcon, SunIcon, WarningIcon, XCircleIcon } from "@paneui/ui/icons"
+import { GitBranchIcon, MoonIcon, SunIcon, TriangleAlertIcon, CircleXIcon } from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
 import { ActionSwapBlurIcon } from "@paneui/ui/components/action-swap-blur"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@paneui/ui/components/tooltip"
@@ -75,9 +75,9 @@ export function StatusLine({
         {changes > 0 && "*"}
       </Item>
       <Item label={`${errors} errors, ${warnings} warnings`} onClick={onProblems}>
-        <XCircleIcon className={errors ? "text-destructive-text" : undefined} />
+        <CircleXIcon className={errors ? "text-destructive-text" : undefined} />
         {errors}
-        <WarningIcon className={cn("ml-1", warnings ? "text-warning-text" : undefined)} />
+        <TriangleAlertIcon className={cn("ml-1", warnings ? "text-warning-text" : undefined)} />
         {warnings}
       </Item>
       {remote && !compact && <Item label="Terminal connection">PTY</Item>}

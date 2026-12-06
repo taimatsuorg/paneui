@@ -4,14 +4,14 @@ import * as React from "react"
 
 import {
   BotIcon,
-  ChartIcon,
+  ChartBarIcon,
   FolderIcon,
   HomeIcon,
   InboxIcon,
   SettingsIcon,
   SlidersIcon,
   SparklesIcon,
-} from "@paneui/ui/icons"
+} from "kubai-icons-react/line"
 import {
   AppShell,
   AppShellMain,
@@ -297,7 +297,7 @@ export function WorkspaceStage() {
               {t({ en: "Agent", zh: "智能体" })}
             </SegmentedControlItem>
             <SegmentedControlItem value="dashboard">
-              <ChartIcon data-icon="inline-start" />
+              <ChartBarIcon data-icon="inline-start" />
               {t({ en: "Dashboard", zh: "仪表盘" })}
             </SegmentedControlItem>
             <SegmentedControlItem value="controls">

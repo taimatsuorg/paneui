@@ -7,7 +7,7 @@ import * as React from "react"
 import Link from "next/link"
 import { Collapsible as CollapsiblePrimitive } from "@base-ui/react/collapsible"
 
-import { ArrowLeftIcon, ArrowRightIcon, CheckIcon, ChevronRightIcon, CodeIcon, CopyIcon, EyeIcon, LinkIcon, XIcon } from "@paneui/ui/icons"
+import { ArrowLeftIcon, ArrowRightIcon, CheckIcon, ChevronRightIcon, CodeIcon, CopyIcon, EyeIcon, LinkIcon, XIcon } from "kubai-icons-react/line"
 import { ActionSwapBlurIcon } from "@paneui/ui/components/action-swap-blur"
 import { cn } from "@paneui/ui/lib/utils"
 import { Button } from "@paneui/ui/components/button"

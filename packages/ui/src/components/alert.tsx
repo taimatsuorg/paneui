@@ -4,7 +4,7 @@ import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { AnimatePresence, motion, useReducedMotion, type HTMLMotionProps } from "motion/react"
 
-import { AlertCircleIcon, CheckCircleIcon, InfoIcon, WarningIcon, XIcon } from "@paneui/ui/icons"
+import { CircleAlertIcon, CircleCheckIcon, InfoIcon, TriangleAlertIcon, XIcon } from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
 import { useLocale } from "@paneui/ui/components/locale-provider"
 
@@ -54,9 +54,9 @@ function useAlert() {
 const defaultIcon: Record<AlertVariant, React.ComponentType<{ className?: string }>> = {
   default: InfoIcon,
   info: InfoIcon,
-  success: CheckCircleIcon,
-  warning: WarningIcon,
-  destructive: AlertCircleIcon,
+  success: CircleCheckIcon,
+  warning: TriangleAlertIcon,
+  destructive: CircleAlertIcon,
 }
 
 const EASE = [0.22, 1, 0.36, 1] as const

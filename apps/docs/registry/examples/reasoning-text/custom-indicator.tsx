@@ -1,4 +1,4 @@
-import { SparklesIcon } from "@paneui/ui/icons"
+import { SparklesIcon } from "kubai-icons-react/line"
 import { ReasoningText } from "@paneui/ui/components/reasoning-text"
 
 export default function ReasoningTextCustomIndicator() {

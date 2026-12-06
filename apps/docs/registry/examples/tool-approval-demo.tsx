@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { GitPullRequestIcon, TerminalSquareIcon } from "@paneui/ui/icons"
+import { GitPullRequestIcon, SquareTerminalIcon } from "kubai-icons-react/line"
 import { ToolApproval, type ToolApprovalDecision, type ToolApprovalStatus } from "@paneui/ui/components/tool-approval"
 
 /** Approving starts the call; it finishes a moment later. */
@@ -31,7 +31,7 @@ export default function ToolApprovalDemo() {
     <div className="flex w-full max-w-md flex-col gap-2">
       <ToolApproval
         tool="shell.exec"
-        icon={<TerminalSquareIcon />}
+        icon={<SquareTerminalIcon />}
         risk="low"
         title={
           <>

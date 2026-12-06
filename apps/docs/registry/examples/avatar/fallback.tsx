@@ -1,4 +1,4 @@
-import { UserIcon } from "@paneui/ui/icons"
+import { UserIcon } from "kubai-icons-react/line"
 import { Avatar, AvatarFallback, AvatarImage } from "@paneui/ui/components/avatar"
 import { GeneratedAvatarImage } from "@paneui/ui/components/generated-avatar"
 

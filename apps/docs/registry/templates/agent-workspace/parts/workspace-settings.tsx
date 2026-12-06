@@ -35,7 +35,7 @@ import {
 import {
   ArrowLeftIcon,
   BlocksIcon,
-  ChartIcon,
+  ChartBarIcon,
   ChevronDownIcon,
   CodeIcon,
   Columns2Icon,
@@ -50,7 +50,7 @@ import {
   PanelBottomIcon,
   PlugIcon,
   PlusIcon,
-  ScrollTextIcon,
+  ScrollIcon,
   SearchIcon,
   ServerIcon,
   SettingsIcon,
@@ -60,11 +60,11 @@ import {
   SparklesIcon,
   SunIcon,
   TableIcon,
-  TerminalSquareIcon,
+  SquareTerminalIcon,
   TrashIcon,
   UsersIcon,
   Volume2Icon,
-} from "@paneui/ui/icons"
+} from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
 import { Badge } from "@paneui/ui/components/badge"
 import { BarList } from "@paneui/ui/components/bar-list"
@@ -154,7 +154,7 @@ const SETTINGS_GROUPS: { label: string; items: SettingsNavItem[] }[] = [
     items: [
       { id: "general", label: "General", icon: SettingsIcon },
       { id: "appearance", label: "Appearance", icon: PaletteIcon },
-      { id: "usage", label: "Usage", icon: ChartIcon },
+      { id: "usage", label: "Usage", icon: ChartBarIcon },
     ],
   },
   {
@@ -716,12 +716,12 @@ export const INITIAL_MCPS: McpEntry[] = [
 ]
 
 function renderSkillGlyph(key: SkillGlyphKey | undefined) {
-  if (key === "scroll") return <ScrollTextIcon className="size-4 shrink-0" />
+  if (key === "scroll") return <ScrollIcon className="size-4 shrink-0" />
   if (key === "users") return <UsersIcon className="size-4 shrink-0" />
-  if (key === "chart") return <ChartIcon className="size-4 shrink-0" />
+  if (key === "chart") return <ChartBarIcon className="size-4 shrink-0" />
   if (key === "table") return <TableIcon className="size-4 shrink-0" />
   if (key === "code") return <CodeIcon className="size-4 shrink-0" />
-  if (key === "plug") return <TerminalSquareIcon className="size-4 shrink-0" />
+  if (key === "plug") return <SquareTerminalIcon className="size-4 shrink-0" />
   return <FileIcon className="size-4 shrink-0" />
 }
 

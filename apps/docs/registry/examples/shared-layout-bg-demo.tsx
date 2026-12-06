@@ -1,4 +1,4 @@
-import { BellIcon, FolderIcon, HomeIcon, SettingsIcon } from "@paneui/ui/icons"
+import { BellIcon, FolderIcon, HomeIcon, SettingsIcon } from "kubai-icons-react/line"
 import { SharedLayoutBg, SharedLayoutBgItem } from "@paneui/ui/components/shared-layout-bg"
 
 const links = [

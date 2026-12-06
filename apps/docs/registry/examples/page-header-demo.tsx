@@ -1,4 +1,4 @@
-import { DownloadIcon, PlusIcon } from "@paneui/ui/icons"
+import { DownloadIcon, PlusIcon } from "kubai-icons-react/line"
 import { Button } from "@paneui/ui/components/button"
 import {
   PageHeader,

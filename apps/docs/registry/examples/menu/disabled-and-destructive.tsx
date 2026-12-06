@@ -1,4 +1,4 @@
-import { DownloadIcon, EditIcon, LinkIcon, MoreVerticalIcon, TrashIcon } from "@paneui/ui/icons"
+import { DownloadIcon, SquarePenIcon, LinkIcon, MoreVerticalIcon, TrashIcon } from "kubai-icons-react/line"
 import { Button } from "@paneui/ui/components/button"
 import { Menu, MenuContent, MenuItem, MenuSeparator, MenuShortcut, MenuTrigger } from "@paneui/ui/components/menu"
 
@@ -19,7 +19,7 @@ export default function MenuDisabledAndDestructive() {
           Copy payment link
         </MenuItem>
         <MenuItem disabled>
-          <EditIcon />
+          <SquarePenIcon />
           Edit (already paid)
         </MenuItem>
         <MenuSeparator />
