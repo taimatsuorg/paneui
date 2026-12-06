@@ -394,7 +394,7 @@ export function ComponentStudio({
                 <DeviceFrame key={src + device.width} src={src} width={device.width} title={`${example ?? group.item} preview, ${device.label}`} />
               </div>
             ) : (
-              <div className="flex min-w-0 flex-1 items-center justify-center overflow-x-auto p-6 sm:p-10">
+              <div className="flex min-w-0 flex-1 items-center justify-center overflow-x-auto p-3 sm:p-6 md:p-10">
                 {Demo ? <Demo key={`${sel.g}-${sel.id}`} /> : null}
               </div>
             )
@@ -415,7 +415,7 @@ export function ComponentStudio({
         </section>
 
         {/* Side panel: phones show it above the stage; from lg it fills the viewport and scrolls inside. */}
-        <aside className="tile flex min-w-0 flex-col gap-5 p-5 max-md:order-first lg:sticky lg:top-22 lg:h-(--studio-h)">
+        <aside className="tile flex min-w-0 flex-col gap-3.5 p-4 max-md:order-first sm:gap-5 sm:p-5 lg:sticky lg:top-22 lg:h-(--studio-h)">
           <div className="flex flex-col gap-2">
             <div className="flex items-start justify-between gap-3">
               <h1 className="font-heading text-2xl font-semibold tracking-tight text-balance text-foreground">
