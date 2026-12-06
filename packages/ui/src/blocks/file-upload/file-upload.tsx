@@ -343,7 +343,7 @@ export function FileUpload({
           if (controllers.current.get(item.id) === controller) controllers.current.delete(item.id)
         })
     },
-    [patch]
+    [patch, l10n.uploadFailed]
   )
 
   // Drive queued items when an upload handler is provided. Items without a `file` are still

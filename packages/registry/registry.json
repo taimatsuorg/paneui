@@ -2222,6 +2222,51 @@
       }
     },
     {
+      "name": "muse-bot",
+      "type": "registry:block",
+      "title": "Muse Bot",
+      "description": "Personal AI agent with continuous chat, live activity, goals and approval controls.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "@paneui/theme",
+        "@paneui/icons",
+        "@paneui/app-shell",
+        "@paneui/badge",
+        "@paneui/button",
+        "@paneui/card",
+        "@paneui/checkbox",
+        "@paneui/dialog",
+        "@paneui/message-scroller",
+        "@paneui/progress",
+        "@paneui/segmented-control",
+        "@paneui/switch",
+        "@paneui/theme-toggle",
+        "@paneui/tooltip"
+      ],
+      "files": [
+        {
+          "path": "apps/docs/registry/templates/muse-bot/muse-bot.tsx",
+          "type": "registry:component",
+          "target": "components/muse-bot/muse-bot.tsx"
+        },
+        {
+          "path": "apps/docs/registry/templates/muse-bot/parts/data.ts",
+          "type": "registry:component",
+          "target": "components/muse-bot/parts/data.ts"
+        },
+        {
+          "path": "apps/docs/registry/templates/muse-bot/page.tsx",
+          "type": "registry:page",
+          "target": "app/page.tsx"
+        }
+      ],
+      "meta": {
+        "category": "Templates"
+      }
+    },
+    {
       "name": "button",
       "type": "registry:ui",
       "title": "Button",

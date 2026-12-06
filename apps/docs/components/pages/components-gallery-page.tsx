@@ -32,6 +32,7 @@ export const WIDE_DEMOS = new Set([
   "saas",
   "vscode",
   "team-chat",
+  "muse-bot",
   "agent-workspace",
   "docs",
   "blog",

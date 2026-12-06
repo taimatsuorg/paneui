@@ -1,0 +1,11 @@
+---
+import Base from "@/src/layouts/Base.astro"
+import MuseBotTemplateRoute from "@/components/pages/templates/muse-bot-route"
+import { siteNavGroups } from "@/lib/build"
+
+const site = { pathname: Astro.url.pathname, groups: siteNavGroups() }
+---
+
+<Base fullscreen title="Muse Bot template">
+  <MuseBotTemplateRoute client:load site={site} />
+</Base>
