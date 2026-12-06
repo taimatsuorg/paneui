@@ -95,13 +95,23 @@ export function TemplatesBand({ templates }: { templates: TemplateCard[] }) {
         <Link
           href={`/docs/${active.name}`}
           aria-label={active.title}
-          className="block overflow-hidden rounded-inner bg-background outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="group/tpl block overflow-hidden rounded-inner bg-background shadow-border outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
+          <div className="flex items-center justify-between border-b border-border bg-shell/60 px-3 py-2">
+            <div className="flex items-center gap-1.5" aria-hidden>
+              <span className="size-2 rounded-full bg-foreground/15" />
+              <span className="size-2 rounded-full bg-foreground/15" />
+              <span className="size-2 rounded-full bg-foreground/15" />
+            </div>
+            <span className="rounded-md bg-background px-2.5 py-0.5 font-mono text-ui-2xs text-muted-foreground shadow-border">
+              /templates/{active.name}/
+            </span>
+            <span className="w-9" aria-hidden />
+          </div>
           {/* eslint-disable-next-line @next/next/no-img-element -- static JPG captures rendered natively for CSS light/dark toggling */}
           <img
             src={`${BASE_PATH}/templates-shots/${active.name}-light.jpg`}
             alt={active.title}
-            loading="lazy"
             width={1440}
             height={900}
             className="media-outline block w-full dark:hidden"
@@ -110,7 +120,6 @@ export function TemplatesBand({ templates }: { templates: TemplateCard[] }) {
           <img
             src={`${BASE_PATH}/templates-shots/${active.name}-dark.jpg`}
             alt={active.title}
-            loading="lazy"
             width={1440}
             height={900}
             className="media-outline hidden w-full dark:block"

@@ -83,13 +83,18 @@ function StatCardDelta({ value, unit = "%", invert = false, precision = 1, class
   const tone: Tone = value === 0 ? "neutral" : value > 0 !== invert ? "positive" : "negative"
   React.useLayoutEffect(() => setTone(tone), [tone, setTone])
   const Arrow = value >= 0 ? ArrowUpIcon : ArrowDownIcon
-  const variant = tone === "positive" ? "success" : tone === "negative" ? "destructive" : "outline"
+  const toneClass =
+    tone === "positive"
+      ? "bg-success-subtle text-success-text"
+      : tone === "negative"
+        ? "bg-destructive-subtle text-destructive-text"
+        : undefined
   return (
     <Badge
       data-slot="stat-card-delta"
       size="sm"
-      variant={variant}
-      className={cn("tabular-nums", className)}
+      variant={tone === "neutral" ? "outline" : "chip"}
+      className={cn("tabular-nums", toneClass, className)}
       {...props}
       aria-label={props["aria-label"] ?? `${value >= 0 ? l10n.up : l10n.down} ${Math.abs(value).toFixed(precision)}${unit}`}
     >

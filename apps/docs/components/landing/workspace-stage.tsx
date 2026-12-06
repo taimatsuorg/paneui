@@ -132,7 +132,8 @@ function AgentScene() {
             <AppShellTrigger />
             <span className="truncate text-ui font-semibold">{t({ en: "Production deploy", zh: "生产环境发布" })}</span>
           </div>
-          <Badge variant="success" size="sm">
+          <Badge variant="chip" size="sm" className="gap-1.5 bg-success-subtle text-success-text">
+            <span aria-hidden className="size-1.5 rounded-full bg-success" />
             {t({ en: "Ready", zh: "就绪" })}
           </Badge>
         </AppShellMainHeader>

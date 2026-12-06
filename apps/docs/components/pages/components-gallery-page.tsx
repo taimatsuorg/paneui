@@ -110,9 +110,19 @@ export function GalleryCard({
   )
 
   return (
-    <article className={cn("tile frame-p-1.5 group/gallery flex min-w-0 flex-col", wide && "sm:col-span-2")}>
+    <article
+      className={cn(
+        "tile frame-p-1.5 group/gallery flex min-w-0 flex-col transition-shadow duration-150 hover:shadow-raised-hover",
+        wide && "sm:col-span-2"
+      )}
+    >
       {/* Demos mount near the viewport and unmount when far away; see LazyDemo. */}
-      <LazyDemo name={item.name} fit={wide ? 880 : 440} eager={eager} className="h-60 rounded-inner bg-background" />
+      <LazyDemo
+        name={item.name}
+        fit={wide ? 880 : 440}
+        eager={eager}
+        className="h-60 rounded-inner bg-shell/70 shadow-border"
+      />
       <div className="flex min-w-0 items-center gap-1 pt-1.5 ps-2.5 pe-1 pb-0.5">
         <Link
           href={`/docs/${item.name}`}
