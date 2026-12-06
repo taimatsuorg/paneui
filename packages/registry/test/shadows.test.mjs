@@ -527,3 +527,15 @@ test("docs tile utilities apply uniform squircle shape and docs SidebarNav uses 
   const sidebarNav = fs.readFileSync(path.join(root, "packages/ui/src/components/sidebar-nav.tsx"), "utf8")
   assert.match(sidebarNav, /!fill && isGroup[\s\S]{0,160}data-slot="sidebar-nav-guide"/)
 })
+
+test("app-shell window frame and inset main surface keep unbroken 1px borders across headers and split panes", () => {
+  const appShell = fs.readFileSync(path.join(root, "packages/ui/src/components/app-shell.tsx"), "utf8")
+  assert.match(
+    appShell,
+    /after:pointer-events-none after:absolute after:inset-0 after:z-40 after:rounded-\[inherit\] after:shadow-border/
+  )
+  assert.match(appShell, /frame-inner frame-border mt-\(--app-shell-band-top\) me-2 mb-2 border border-border bg-background/)
+  assert.match(appShell, /rounded-shell shadow-border max-lg:ms-1\.5/)
+  assert.match(appShell, /rounded-t-shell bg-background shadow-border/)
+  assert.doesNotMatch(appShell, /inset-ring-\[0\.5px\]|inset-ring-shell-border/)
+})
