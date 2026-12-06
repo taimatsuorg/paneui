@@ -248,8 +248,12 @@ function AppShell({
           "[&:has(>[data-slot=app-shell-header])]:[--app-shell-gap:0px]",
           "[&:has(>[data-slot=app-shell-header])>[data-slot=sidebar]]:row-span-1 [&:has(>[data-slot=app-shell-header])>[data-slot=sidebar]]:row-start-2",
           "[&:has(>[data-slot=app-shell-header])>[data-slot=app-shell-main]]:row-span-1 [&:has(>[data-slot=app-shell-header])>[data-slot=app-shell-main]]:row-start-2",
-          // Without a sidebar, give the inset/floating panel symmetric leading gutter.
+          // Without a sidebar (or when a left offcanvas sidebar collapses to zero), give inset/floating panels symmetric leading gutter.
           layout !== "split" && "[&:not(:has(>[data-slot=sidebar]))>[data-slot=app-shell-main]]:ms-2",
+          layout === "inset" &&
+            (variant === "window"
+              ? "[&:has(>[data-slot=sidebar][data-side=left][data-collapsible=offcanvas])>[data-slot=app-shell-main]]:ms-2"
+              : "[&:has(>[data-slot=sidebar][data-side=left][data-collapsible=offcanvas])>[data-slot=app-shell-main]]:ms-1.5"),
           variant === "page"
             ? "min-h-svh grid-rows-[auto_1fr]"
             : cn(
@@ -462,7 +466,9 @@ function AppShellSidebar({
                 )
               : cn(
                   hasRail ? "gap-0 bg-shell p-0" : "gap-1.5 bg-shell p-2",
-                  layout === "split" && (side === "left" ? "border-e border-border" : "border-s border-border")
+                  layout === "split" &&
+                    !(collapsed && collapsible === "offcanvas") &&
+                    (side === "left" ? "border-e border-border" : "border-s border-border")
                 ),
             panelClassName
           )}

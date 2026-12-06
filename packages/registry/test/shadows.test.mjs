@@ -537,5 +537,13 @@ test("app-shell window frame and inset main surface keep unbroken 1px borders ac
   assert.match(appShell, /frame-inner frame-border mt-\(--app-shell-band-top\) me-2 mb-2 border border-border bg-background/)
   assert.match(appShell, /rounded-shell shadow-border max-lg:ms-1\.5/)
   assert.match(appShell, /rounded-t-shell bg-background shadow-border/)
+  assert.match(
+    appShell,
+    /\[&:has\(>\[data-slot=sidebar\]\[data-side=left\]\[data-collapsible=offcanvas\]\)>\[data-slot=app-shell-main\]\]:ms-2/
+  )
+  assert.match(
+    appShell,
+    /\[&:has\(>\[data-slot=sidebar\]\[data-side=left\]\[data-collapsible=offcanvas\]\)>\[data-slot=app-shell-main\]\]:ms-1\.5/
+  )
   assert.doesNotMatch(appShell, /inset-ring-\[0\.5px\]|inset-ring-shell-border/)
 })
