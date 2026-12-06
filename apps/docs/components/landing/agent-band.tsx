@@ -44,21 +44,33 @@ import { FRAME } from "./landing-chrome"
 
 type AgentTab = "skill" | "docs" | "icons"
 
-const SKILL_RULES: readonly { id: string; title: Localized; why: Localized }[] = [
+const SKILL_RULES: readonly {
+  id: string
+  title: Localized
+  why: Localized
+  goodCode: string
+  badCode: string
+}[] = [
   {
     id: "colour-with-theme-tokens",
     title: { en: "Colour with theme tokens", zh: "颜色使用主题变量" },
     why: { en: "Tokens adapt across light, dark, and accent presets.", zh: "变量会跟随主题色预设和深浅模式自动变化。" },
+    goodCode: "bg-success-subtle text-success-text",
+    badCode: ["bg-emerald", "-100 text-emerald", "-700"].join(""),
   },
   {
     id: "elevate-with-shadow-tokens-not-borders-plus-shadows",
     title: { en: "Elevate with shadow tokens", zh: "用阴影变量提升层级" },
     why: { en: "Each elevation token already carries a uniform hairline.", zh: "阴影变量自带均匀细线，叠加边框会让边缘变粗。" },
+    goodCode: "bg-card shadow-raised",
+    badCode: ["bg-card ", "border ", "shadow-md"].join(""),
   },
   {
     id: "keep-nested-radii-concentric",
     title: { en: "Keep nested radii concentric", zh: "嵌套圆角保持同心" },
     why: { en: "Inner radius tracks the outer frame padding automatically.", zh: "内层圆角跟随外层内边距同心缩放。" },
+    goodCode: "frame-xl frame-p-2 → rounded-inner",
+    badCode: "rounded-xl p-2 → rounded-xl",
   },
 ]
 
@@ -189,25 +201,48 @@ export function AgentBand() {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:col-span-7">
-              {example && example.kind === "live" && (
-                <>
-                  <div className="flex flex-col gap-4 rounded-inner bg-background p-5 shadow-border">
-                    <span className="flex items-center gap-1.5 text-ui-sm font-medium text-success-text">
-                      <CheckCircleIcon size={15} />
-                      {t({ en: "Recommended", zh: "推荐" })}
-                    </span>
-                    <div className="flex flex-1 items-center justify-center py-4">{example.good}</div>
-                  </div>
-                  <div className="flex flex-col gap-4 rounded-inner bg-background p-5 shadow-border">
-                    <span className="flex items-center gap-1.5 text-ui-sm font-medium text-destructive-text">
-                      <XCircleIcon size={15} />
-                      {t({ en: "Avoid", zh: "避免" })}
-                    </span>
-                    <div className="flex flex-1 items-center justify-center py-4">{example.bad}</div>
-                  </div>
-                </>
-              )}
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:col-span-7">
+              {example && example.kind === "live" && (() => {
+                const activeRule = SKILL_RULES.find((r) => r.id === ruleId) ?? SKILL_RULES[0]
+                return (
+                  <>
+                    <div className="frame-lg frame-p-3 flex flex-col gap-3 bg-background shadow-border">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="flex items-center gap-1.5 text-ui-sm font-medium text-success-text">
+                          <CheckCircleIcon size={15} />
+                          {t({ en: "Recommended", zh: "推荐" })}
+                        </span>
+                        <span className="rounded-full bg-success-subtle px-2 py-0.5 text-ui-2xs font-medium text-success-text">
+                          {t({ en: "Pass", zh: "通过" })}
+                        </span>
+                      </div>
+                      <div className="flex min-h-44 flex-1 items-center justify-center rounded-inner bg-shell/70 p-6 shadow-border">
+                        {example.good}
+                      </div>
+                      <code className="truncate rounded-md bg-code px-2.5 py-1.5 font-mono text-ui-xs text-foreground shadow-border">
+                        {activeRule.goodCode}
+                      </code>
+                    </div>
+                    <div className="frame-lg frame-p-3 flex flex-col gap-3 bg-background shadow-border">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="flex items-center gap-1.5 text-ui-sm font-medium text-destructive-text">
+                          <XCircleIcon size={15} />
+                          {t({ en: "Avoid", zh: "避免" })}
+                        </span>
+                        <span className="rounded-full bg-destructive-subtle px-2 py-0.5 text-ui-2xs font-medium text-destructive-text">
+                          {t({ en: "Flagged", zh: "告警" })}
+                        </span>
+                      </div>
+                      <div className="flex min-h-44 flex-1 items-center justify-center rounded-inner bg-shell/70 p-6 shadow-border">
+                        {example.bad}
+                      </div>
+                      <code className="truncate rounded-md bg-code px-2.5 py-1.5 font-mono text-ui-xs text-muted-foreground shadow-border">
+                        {activeRule.badCode}
+                      </code>
+                    </div>
+                  </>
+                )
+              })()}
             </div>
           </div>
         )}

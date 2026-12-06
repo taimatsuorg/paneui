@@ -678,26 +678,23 @@ export function MuseBotApp() {
                               Proactive catch · {msg.time}
                             </span>
                           )}
-                          <div
-                            className={cn(
-                              "max-w-lg rounded-2xl px-3.5 py-2.5 text-ui leading-relaxed text-pretty",
-                              isUser
-                                ? "rounded-ee-sm bg-primary text-primary-foreground"
-                                : "rounded-es-sm bg-muted text-foreground"
-                            )}
-                          >
-                            <p>{msg.text}</p>
-                            {!msg.proactive && (
-                              <span
-                                className={cn(
-                                  "mt-1 block text-end text-ui-2xs tabular-nums",
-                                  isUser ? "text-primary-foreground/70" : "text-muted-foreground"
-                                )}
-                              >
+                          {isUser ? (
+                            <div className="max-w-lg rounded-2xl rounded-ee-sm bg-secondary px-3.5 py-2.5 text-ui leading-relaxed text-pretty text-foreground">
+                              <p>{msg.text}</p>
+                              <span className="mt-1 block text-end text-ui-2xs text-muted-foreground tabular-nums">
                                 {msg.time}
                               </span>
-                            )}
-                          </div>
+                            </div>
+                          ) : (
+                            <div className="max-w-xl px-1 text-ui leading-relaxed text-pretty text-foreground">
+                              <p>{msg.text}</p>
+                              {!msg.proactive && (
+                                <span className="mt-1 block text-ui-2xs text-muted-foreground tabular-nums">
+                                  {msg.time}
+                                </span>
+                              )}
+                            </div>
+                          )}
 
                           {artifact && (
                             <ArtifactChipCard
@@ -714,7 +711,7 @@ export function MuseBotApp() {
                   </div>
                 </MessageScroller>
 
-                <div className="shrink-0 border-t border-border/70 bg-background px-4 py-3">
+                <div className="shrink-0 bg-background px-4 pt-2 pb-4">
                   <div className="mx-auto flex w-full max-w-2xl flex-col gap-2">
                     <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none sm:flex-wrap">
                       {[
@@ -726,7 +723,7 @@ export function MuseBotApp() {
                           key={chip}
                           type="button"
                           onClick={() => sendMessage(chip)}
-                          className="shrink-0 cursor-pointer rounded-full bg-muted px-2.5 py-1 text-ui-xs whitespace-nowrap text-muted-foreground transition-colors outline-none hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+                          className="shrink-0 cursor-pointer rounded-full bg-shell px-2.5 py-1 text-ui-xs whitespace-nowrap text-muted-foreground shadow-border transition-colors outline-none hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
                         >
                           {chip}
                         </button>
@@ -738,7 +735,7 @@ export function MuseBotApp() {
                         e.preventDefault()
                         sendMessage()
                       }}
-                      className="flex items-end gap-2 frame-xl frame-p-1.5 bg-card shadow-border focus-within:ring-2 focus-within:ring-ring"
+                      className="flex items-end gap-2 frame-xl frame-p-1.5 bg-card shadow-raised focus-within:ring-2 focus-within:ring-ring"
                     >
                       <Button type="button" variant="ghost" size="icon-sm" aria-label="Attach file">
                         <AttachIcon />
