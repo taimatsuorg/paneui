@@ -26,14 +26,14 @@ type IconProps = Omit<SVGProps<SVGSVGElement>, "children"> & {
   weight?: "regular" | "bold";
 };
 
-const WEIGHT = { regular: 1, bold: 1.2 } as const;
+const WEIGHT = { regular: 1, bold: 1.12 } as const;
 
 // Line width for the whole glyph, scaled by the weight tier (--icon-stroke-scale). The attribute is the
 // fallback for renderers without CSS.
 const stroke = (w: number) => ({ strokeWidth: w, style: { strokeWidth: `calc(${w}px * var(--icon-stroke-scale, 1))` } });
 
-function Icon({ size = 18, weight, style, children, ...props }: IconProps & { children: React.ReactNode }) {
-  const tier = stroke(1.75);
+function Icon({ size = 16, weight, style, children, ...props }: IconProps & { children: React.ReactNode }) {
+  const tier = stroke(1.55);
   return (
     <svg
       width={size}
