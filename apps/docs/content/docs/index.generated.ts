@@ -90,6 +90,7 @@ import d_message_scroller from "./message-scroller"
 import d_model_picker from "./model-picker"
 import d_morphing_modal from "./morphing-modal"
 import d_multi_select from "./multi-select"
+import d_muse_bot from "./muse-bot"
 import d_native_select from "./native-select"
 import d_navigation_menu from "./navigation-menu"
 import d_notion_editor from "./notion-editor"
@@ -263,6 +264,7 @@ export const docsContent: Record<string, ComponentDoc> = {
   "model-picker": d_model_picker,
   "morphing-modal": d_morphing_modal,
   "multi-select": d_multi_select,
+  "muse-bot": d_muse_bot,
   "native-select": d_native_select,
   "navigation-menu": d_navigation_menu,
   "notion-editor": d_notion_editor,
