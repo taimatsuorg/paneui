@@ -11,7 +11,7 @@ export default function ShaderBackgroundRandomColors() {
   return (
     <ShaderBackground colors="random" seed={seed} className="flex h-56 w-full max-w-lg items-end rounded-3xl p-6 shadow-surface">
       <Button variant="glass" size="sm" onClick={() => setSeed(Math.random().toString(36).slice(2))}>
-        <RefreshIcon />
+        <RefreshIcon data-icon="inline-start" />
         Shuffle
       </Button>
     </ShaderBackground>

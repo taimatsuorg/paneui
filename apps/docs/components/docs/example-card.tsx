@@ -47,7 +47,7 @@ export function ExampleCard({
       <div className="flex min-h-56 items-center justify-center p-6 sm:p-10">{Demo ? <Demo /> : null}</div>
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2 px-5 pb-4">
         <div className="flex min-w-0 flex-1 flex-col">
-          <h3 className="text-ui font-medium text-foreground">{title}</h3>
+          <h3 className="text-ui font-medium text-balance text-foreground">{title}</h3>
           {description && <p className="text-ui-sm text-pretty text-muted-foreground">{description}</p>}
         </div>
         <div className="flex items-center gap-2">

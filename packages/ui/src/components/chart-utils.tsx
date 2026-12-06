@@ -292,9 +292,12 @@ function ChartTooltip({
     const el = ref.current
     if (!el || !open) return
     const r = el.getBoundingClientRect()
-    if (Math.abs(r.width - box.w) > 0.5 || Math.abs(r.height - box.h) > 0.5)
-      setBox({ w: r.width, h: r.height })
-  })
+    setBox((prev) =>
+      Math.abs(r.width - prev.w) > 0.5 || Math.abs(r.height - prev.h) > 0.5
+        ? { w: r.width, h: r.height }
+        : prev
+    )
+  }, [open, children])
 
   let left: number
   let top: number

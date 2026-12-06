@@ -234,9 +234,9 @@ function SwipeRow({ item, openSide, onOpen, onCommit, actionWidth, fullSwipe, re
     .join(", ")
 
   return (
-    // The hairline lives on the row, not the sliding surface: an outer ring on the surface was clipped by
-    // this overflow-hidden at rest and drawn over the rail mid-drag, so a border blinked in and out.
-    <div ref={rowRef} role="listitem" data-slot="swipeable-list-item" className="relative isolate overflow-hidden rounded-2xl shadow-raised">
+    // The hairline lives on a top-layer pseudo-element (`frame-hairline`) on the row rather than the sliding surface,
+    // so the opaque `bg-card` child never buries the inset border at rest and the border never blinks mid-drag.
+    <div ref={rowRef} role="listitem" data-slot="swipeable-list-item" className="frame-hairline isolate overflow-hidden rounded-2xl shadow-raised">
       {rail("left", left)}
       {rail("right", right)}
       <motion.div
