@@ -14,7 +14,7 @@ import {
   SearchIcon,
   SidebarIcon,
   XIcon,
-} from "@paneui/ui/icons"
+} from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
 import { Drawer, DrawerContent, DrawerTitle } from "@paneui/ui/components/drawer"
 import { Kbd } from "@paneui/ui/components/kbd"

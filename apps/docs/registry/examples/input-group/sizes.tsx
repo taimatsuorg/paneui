@@ -1,4 +1,4 @@
-import { SearchIcon } from "@paneui/ui/icons"
+import { SearchIcon } from "kubai-icons-react/line"
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@paneui/ui/components/input-group"
 
 export default function InputGroupSizes() {

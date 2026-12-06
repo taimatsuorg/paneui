@@ -6,18 +6,18 @@ import { motion, useReducedMotion } from "motion/react"
 import { useCodeTokens } from "@paneui/ui/lib/use-code-tokens"
 
 import {
-  CheckCircleIcon,
+  CircleCheckIcon,
   CheckIcon,
   ChevronDownIcon,
   CodeIcon,
   CopyIcon,
   GlobeIcon,
   LoaderIcon,
-  RefreshIcon,
+  RotateCwIcon,
   StopIcon,
   TerminalIcon,
-  XCircleIcon,
-} from "@paneui/ui/icons"
+  CircleXIcon,
+} from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
 import { ActionSwapRollText } from "@paneui/ui/components/action-swap-roll"
 import { useLocale, type LocaleLabels } from "@paneui/ui/components/locale-provider"
@@ -217,8 +217,8 @@ const STATUS_TONE: Record<ToolResultStatus, string> = {
 function ToolStatusIcon({ status, className }: { status: ToolResultStatus; className?: string }) {
   const cls = cn("size-3.5", className)
   if (status === "running") return <LoaderIcon className={cn(cls, "animate-spin motion-reduce:animate-none")} />
-  if (status === "success") return <CheckCircleIcon className={cls} />
-  if (status === "error") return <XCircleIcon className={cls} />
+  if (status === "success") return <CircleCheckIcon className={cls} />
+  if (status === "error") return <CircleXIcon className={cls} />
   return <StopIcon className={cls} />
 }
 
@@ -377,7 +377,7 @@ function ToolResult({
                 {copyText ? <AgentCopyButton value={copyText} label={labels.copyOutput} className="rounded-inner" /> : null}
                 {onRetry ? (
                   <AgentIconButton label={labels.runAgain} onClick={onRetry} disabled={running} className="rounded-inner">
-                    <RefreshIcon />
+                    <RotateCwIcon />
                   </AgentIconButton>
                 ) : null}
                 <span className="ml-auto pr-1.5 text-ui-xs text-muted-foreground">

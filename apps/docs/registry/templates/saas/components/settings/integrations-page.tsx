@@ -18,7 +18,7 @@ import {
   VercelLight,
 } from "@ridemountainpig/svgl-react"
 
-import { SearchIcon } from "@paneui/ui/icons"
+import { SearchIcon } from "kubai-icons-react/line"
 import { Badge } from "@paneui/ui/components/badge"
 import { BrandIcon, type BrandIconSource } from "@paneui/ui/components/brand-icon"
 import { Button } from "@paneui/ui/components/button"

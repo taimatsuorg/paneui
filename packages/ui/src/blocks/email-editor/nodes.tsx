@@ -6,7 +6,7 @@ import { Extension, mergeAttributes, Node, type Editor } from "@tiptap/core"
 import { Mention } from "@tiptap/extension-mention"
 import { NodeViewContent, NodeViewWrapper, ReactNodeViewRenderer, type ReactNodeViewProps } from "@tiptap/react"
 
-import { BracesIcon, GitBranchIcon, ImageIcon, MoveVerticalIcon, RefreshIcon } from "@paneui/ui/icons"
+import { BracesIcon, GitBranchIcon, ImageIcon, MoveVerticalIcon, RotateCwIcon } from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
 import {
   filterSuggestionItems,
@@ -495,7 +495,7 @@ function LogicView({ node, updateAttributes, editor }: ReactNodeViewProps) {
       className="frame-xl frame-p-1 my-3 border border-dashed border-primary/40 frame-border"
     >
       <ContainerHeader>
-        {repeat ? <RefreshIcon className="text-primary-text" /> : <GitBranchIcon className="text-primary-text" />}
+        {repeat ? <RotateCwIcon className="text-primary-text" /> : <GitBranchIcon className="text-primary-text" />}
         <span className="font-medium text-foreground">{repeat ? l10n.repeatForEach : l10n.showIf}</span>
         <VariableSelect
           editor={editor}

@@ -3,7 +3,7 @@
 import * as React from "react"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 
-import { CheckIcon, CopyIcon } from "@paneui/ui/icons"
+import { CheckIcon, CopyIcon } from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
 import { getFileKind } from "@paneui/ui/components/file-tree"
 import { ScrollArea } from "@paneui/ui/components/scroll-area"

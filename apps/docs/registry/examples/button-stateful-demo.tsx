@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { SendIcon } from "@paneui/ui/icons"
+import { SendIcon } from "kubai-icons-react/line"
 import { StatefulButton, type ButtonState } from "@paneui/ui/components/button-stateful"
 
 function useFakeRequest(outcome: "success" | "error") {

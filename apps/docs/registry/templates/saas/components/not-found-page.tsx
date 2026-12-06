@@ -3,7 +3,7 @@
 import * as React from "react"
 import { usePathname } from "next/navigation"
 
-import { SearchIcon } from "@paneui/ui/icons"
+import { SearchIcon } from "kubai-icons-react/line"
 import { buttonVariants } from "@paneui/ui/components/button"
 import {
   EmptyState,

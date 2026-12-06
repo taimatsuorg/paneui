@@ -1,4 +1,4 @@
-import { CheckIcon, ClockIcon, WarningIcon } from "@paneui/ui/icons"
+import { CheckIcon, ClockIcon, TriangleAlertIcon } from "kubai-icons-react/line"
 import { Badge } from "@paneui/ui/components/badge"
 
 export default function BadgeWithIcon() {
@@ -13,7 +13,7 @@ export default function BadgeWithIcon() {
         Due Friday
       </Badge>
       <Badge variant="destructive" size="sm">
-        <WarningIcon />
+        <TriangleAlertIcon />
         Overdue
       </Badge>
     </div>

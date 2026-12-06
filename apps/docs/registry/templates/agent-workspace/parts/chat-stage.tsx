@@ -17,7 +17,7 @@ import {
   ShieldIcon,
   SidebarIcon,
   UploadIcon,
-} from "@paneui/ui/icons"
+} from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
 import { AgentComposer } from "@paneui/ui/blocks/agent-composer/agent-composer"
 import { BrandIcon, type BrandIconSource } from "@paneui/ui/components/brand-icon"

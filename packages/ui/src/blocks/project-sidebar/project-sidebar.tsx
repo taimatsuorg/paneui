@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { ChevronDownIcon, FolderIcon, FolderOpenIcon, PinFilledIcon } from "@paneui/ui/icons"
+import { ChevronDownIcon, FolderIcon, FolderOpenIcon, PinIcon } from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "@paneui/ui/components/hover-card"
 import { Loader } from "@paneui/ui/components/loader"
@@ -434,7 +434,7 @@ function ProjectSidebarItem({
       ) : null}
       <span className="min-w-0 flex-1 truncate">{title}</span>
       {pinned && !running && (
-        <PinFilledIcon
+        <PinIcon variant="fill"
           aria-label="Pinned"
           className={cn(
             "size-3 shrink-0 text-primary-text",

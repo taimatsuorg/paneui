@@ -3,12 +3,12 @@
 import * as React from "react"
 
 import {
-  AttachIcon,
+  PaperclipIcon,
   BellIcon,
   BoldIcon,
-  ChatIcon,
+  MessageCircleIcon,
   CodeIcon,
-  EditIcon,
+  SquarePenIcon,
   InboxIcon,
   MoreHorizontalIcon,
   SearchIcon,
@@ -17,7 +17,7 @@ import {
   ThumbsUpIcon,
   UsersIcon,
   XIcon,
-} from "@paneui/ui/icons"
+} from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
 import { Button } from "@paneui/ui/components/button"
 import { GeneratedAvatarImage } from "@paneui/ui/components/generated-avatar"
@@ -247,7 +247,7 @@ function MessageRow({ message, grouped, handlers }: { message: ChatMessage; grou
           </MessageAction>
           {handlers.onOpenThread && (
             <MessageAction label="Reply in thread" onClick={() => handlers.onOpenThread?.(message.id)}>
-              <ChatIcon />
+              <MessageCircleIcon />
             </MessageAction>
           )}
           <MessageAction label="More">
@@ -335,7 +335,7 @@ function Composer({ placeholder, onSend, autoFocus }: { placeholder: string; onS
       />
       <div className="flex items-center gap-0.5">
         <IconAction label="Attach" type="button">
-          <AttachIcon />
+          <PaperclipIcon />
         </IconAction>
         <IconAction label="Bold" type="button" onClick={() => wrap("**")}>
           <BoldIcon />
@@ -539,7 +539,7 @@ export function TeamChatApp({ initial = CONVERSATIONS }: { initial?: Conversatio
                   >
                     {WORKSPACE.initials}
                   </span>
-                  <AppShellRailItem label="Home" icon={<ChatIcon />} shortcut="⌘1" active badge={unread || undefined} />
+                  <AppShellRailItem label="Home" icon={<MessageCircleIcon />} shortcut="⌘1" active badge={unread || undefined} />
                   <AppShellRailItem label="Direct messages" icon={<UsersIcon />} shortcut="⌘2" />
                   <AppShellRailItem label="Activity" icon={<BellIcon />} shortcut="⌘3" />
                   <AppShellRailItem label="Later" icon={<InboxIcon />} shortcut="⌘4" />
@@ -558,7 +558,7 @@ export function TeamChatApp({ initial = CONVERSATIONS }: { initial?: Conversatio
               <div className="flex h-12 items-center justify-between ps-1">
                 <span className="truncate text-ui-lg font-semibold">{WORKSPACE.name}</span>
                 <IconAction label="New message">
-                  <EditIcon />
+                  <SquarePenIcon />
                 </IconAction>
               </div>
               <InputGroup size="sm">

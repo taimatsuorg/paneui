@@ -1,8 +1,8 @@
-import { CopyIcon, EditIcon, LinkIcon, TrashIcon } from "@paneui/ui/icons"
+import { CopyIcon, SquarePenIcon, LinkIcon, TrashIcon } from "kubai-icons-react/line"
 import { SharedLayoutBg, SharedLayoutBgItem } from "@paneui/ui/components/shared-layout-bg"
 
 const actions = [
-  { label: "Rename", icon: EditIcon },
+  { label: "Rename", icon: SquarePenIcon },
   { label: "Duplicate", icon: CopyIcon },
   { label: "Copy link", icon: LinkIcon, disabled: true },
   { label: "Delete", icon: TrashIcon },

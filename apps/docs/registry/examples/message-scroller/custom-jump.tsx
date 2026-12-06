@@ -1,6 +1,6 @@
 "use client"
 
-import { ArrowDownIcon } from "@paneui/ui/icons"
+import { ArrowDownIcon } from "kubai-icons-react/line"
 import { Button } from "@paneui/ui/components/button"
 import { Message, MessageBubble, MessageContent } from "@paneui/ui/components/message"
 import { MessageScroller, useMessageScroller } from "@paneui/ui/components/message-scroller"

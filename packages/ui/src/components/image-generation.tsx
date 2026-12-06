@@ -4,7 +4,7 @@ import * as React from "react"
 import { useLocale, localeLabels, type LocaleLabels } from "@paneui/ui/components/locale-provider"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 
-import { AlertCircleIcon, CheckIcon, ClockIcon, DownloadIcon, RefreshIcon, SparklesIcon } from "@paneui/ui/icons"
+import { CircleAlertIcon, CheckIcon, ClockIcon, DownloadIcon, RotateCwIcon, SparklesIcon } from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
 import { AGENT_EASE, AgentCopyButton, AgentIconButton } from "@paneui/ui/components/tool-result"
 
@@ -27,7 +27,6 @@ function getStatusText(l10n: LocaleLabels = localeLabels.en): Record<ImageGenera
   error: l10n.generationFailed,
 })
 }
-
 
 // Fine film grain from an SVG turbulence filter; tiled and jittered while working.
 const NOISE =
@@ -177,7 +176,7 @@ function ImageGeneration({
         {status === "error" ? (
           <div className="absolute inset-0 grid place-items-center p-6 text-center">
             <div className="flex flex-col items-center gap-2 text-ui text-muted-foreground">
-              <AlertCircleIcon className="size-5 text-destructive-text" />
+              <CircleAlertIcon className="size-5 text-destructive-text" />
               {errorText}
               {onRetry ? (
                 <button
@@ -185,7 +184,7 @@ function ImageGeneration({
                   onClick={onRetry}
                   className="mt-1 inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg bg-card px-3 text-ui-sm font-medium text-secondary-foreground shadow-raised transition-[box-shadow,background-color,scale] duration-150 ease-out outline-none hover:bg-accent hover:shadow-raised-hover focus-visible:ring-2 focus-visible:ring-ring"
                 >
-                  <RefreshIcon className="size-3.5" />
+                  <RotateCwIcon className="size-3.5" />
                   {retryLabel}
                 </button>
               ) : null}
@@ -210,7 +209,7 @@ function ImageGeneration({
               ) : status === "queued" ? (
                 <ClockIcon className="text-muted-foreground" />
               ) : status === "error" ? (
-                <AlertCircleIcon className="text-destructive-text" />
+                <CircleAlertIcon className="text-destructive-text" />
               ) : (
                 <SparklesIcon className="text-primary-text" />
               )}
@@ -240,7 +239,7 @@ function ImageGeneration({
             {prompt ? <AgentCopyButton value={prompt} label={l10n.copyPrompt} /> : null}
             {onRetry ? (
               <AgentIconButton label={l10n.generateAgain} onClick={onRetry}>
-                <RefreshIcon />
+                <RotateCwIcon />
               </AgentIconButton>
             ) : null}
             {onDownload ? (

@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { ChatIcon, EditIcon, MoreHorizontalIcon } from "@paneui/ui/icons"
+import { MessageCircleIcon, SquarePenIcon, MoreHorizontalIcon } from "kubai-icons-react/line"
 import { GeneratedAvatarImage } from "@paneui/ui/components/generated-avatar"
 import {
   Message,
@@ -27,10 +27,10 @@ export default function MessageFlat() {
   const actions = (
     <MessageActions>
       <MessageAction label="Reply in thread">
-        <ChatIcon />
+        <MessageCircleIcon />
       </MessageAction>
       <MessageAction label="Edit">
-        <EditIcon />
+        <SquarePenIcon />
       </MessageAction>
       <MessageAction label="More">
         <MoreHorizontalIcon />

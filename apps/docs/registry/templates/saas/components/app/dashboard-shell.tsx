@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation"
 import {
   BellIcon,
   BookmarkIcon,
-  ChartIcon,
+  ChartBarIcon,
   CheckIcon,
   ChevronsUpDownIcon,
   CreditCardIcon,
@@ -14,13 +14,13 @@ import {
   LogOutIcon,
   MoonIcon,
   PaletteIcon,
-  PaneuiLogoIcon,
   PlusIcon,
   SearchIcon,
   SettingsIcon,
+  SparklesIcon,
   UserIcon,
   UsersIcon,
-} from "@paneui/ui/icons"
+} from "kubai-icons-react/line"
 import { CommandPalette, type CommandPaletteItem } from "@paneui/ui/blocks/command-palette/command-palette"
 import {
   AppShell as Frame,
@@ -129,7 +129,7 @@ function AppNav() {
       <AppShellSidebarGroup>
         <AppShellSidebarMenu>
           <AppShellSidebarItem icon={<HomeIcon />} label="Overview" active={route === routes.dashboard} render={link(routes.dashboard)} />
-          <AppShellSidebarItem icon={<ChartIcon />} label="Analytics" active={route === routes.analytics} render={link(routes.analytics)} />
+          <AppShellSidebarItem icon={<ChartBarIcon />} label="Analytics" active={route === routes.analytics} render={link(routes.analytics)} />
           <AppShellSidebarItem icon={<UsersIcon />} label="Customers" badge={64} active={route === routes.customers} render={link(routes.customers)} />
         </AppShellSidebarMenu>
       </AppShellSidebarGroup>
@@ -154,7 +154,7 @@ function WorkspaceMenu() {
   return (
     <Menu>
       <MenuTrigger render={<Button variant="ghost" size="sm" className="-ms-2.5 min-w-0" />}>
-        <PaneuiLogoIcon data-icon="inline-start" />
+        <SparklesIcon data-icon="inline-start" />
         <span className="truncate font-semibold">{current.name}</span>
         <ChevronsUpDownIcon data-icon="inline-end" className="text-muted-foreground" />
       </MenuTrigger>
@@ -240,7 +240,7 @@ function TopBar() {
       { id: "add-customer", label: "Add customer", group: "Actions", icon: PlusIcon, onSelect: () => toast.add({ title: "Add customer", description: "Wire this to your create flow." }) },
       { id: "theme", label: "Toggle dark mode", group: "Actions", icon: MoonIcon, keywords: ["theme", "light", "dark"], onSelect: () => toggle() },
       { id: "overview", label: "Overview", group: "Go to", icon: HomeIcon, shortcut: ["G", "O"], onSelect: go(routes.dashboard) },
-      { id: "analytics", label: "Analytics", group: "Go to", icon: ChartIcon, shortcut: ["G", "A"], onSelect: go(routes.analytics) },
+      { id: "analytics", label: "Analytics", group: "Go to", icon: ChartBarIcon, shortcut: ["G", "A"], onSelect: go(routes.analytics) },
       { id: "customers", label: "Customers", group: "Go to", icon: UsersIcon, shortcut: ["G", "C"], onSelect: go(routes.customers) },
       ...settingsPages.map((p) => ({
         id: `settings-${p.label}`,

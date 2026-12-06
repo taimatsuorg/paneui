@@ -5,7 +5,7 @@ import { useLocale, localeLabels, type LocaleLabels } from "@paneui/ui/component
 import * as React from "react"
 import { AnimatePresence, motion } from "motion/react"
 
-import { AlertCircleIcon, CheckIcon, ChevronRightIcon, LoaderIcon } from "@paneui/ui/icons"
+import { CircleAlertIcon, CheckIcon, ChevronRightIcon, LoaderIcon } from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
 
 export type TaskStatus = "queued" | "running" | "done" | "failed"
@@ -18,7 +18,6 @@ function getStatusText(l10n: LocaleLabels = localeLabels.en): Record<TaskStatus,
   failed: l10n.toolFailed,
 })
 }
-
 
 function StatusMark({ status }: { status: TaskStatus }) {
   return (
@@ -39,7 +38,7 @@ function StatusMark({ status }: { status: TaskStatus }) {
           )}
         >
           {status === "done" && <CheckIcon size={15} />}
-          {status === "failed" && <AlertCircleIcon size={16} />}
+          {status === "failed" && <CircleAlertIcon size={16} />}
           {status === "running" && <LoaderIcon size={15} className="animate-spin" />}
         </motion.span>
       </AnimatePresence>

@@ -1,6 +1,6 @@
 "use client"
 
-import { CalendarIcon, ClockIcon, MapPinIcon } from "@paneui/ui/icons"
+import { CalendarIcon, ClockIcon, MapPinIcon } from "kubai-icons-react/line"
 import {
   BottomSheet,
   BottomSheetBody,

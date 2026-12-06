@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { ChartIcon, CodeIcon, FileIcon, TerminalIcon } from "@paneui/ui/icons"
+import { ChartBarIcon, CodeIcon, FileIcon, TerminalIcon } from "kubai-icons-react/line"
 import { MorphingTabs, type MorphingTabsItem } from "@paneui/ui/blocks/morphing-tabs/morphing-tabs"
 
 const initial: MorphingTabsItem[] = [
@@ -30,7 +30,7 @@ const initial: MorphingTabsItem[] = [
   {
     id: "metrics",
     label: "Metrics",
-    icon: <ChartIcon />,
+    icon: <ChartBarIcon />,
     content: (
       <div className="grid grid-cols-3 gap-3 text-sm">
         {[

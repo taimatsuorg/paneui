@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { BracesIcon, FileIcon, TerminalIcon } from "@paneui/ui/icons"
+import { BracesIcon, FileIcon, TerminalIcon } from "kubai-icons-react/line"
 import { SidebarNav, SidebarNavContent, SidebarNavLink, SidebarNavList, SidebarNavSection } from "@paneui/ui/components/sidebar-nav"
 
 /** Rows and group labels without an icon start where the icon rows' text starts. */

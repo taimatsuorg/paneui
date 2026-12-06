@@ -5,7 +5,7 @@ import * as React from "react"
 import { Badge } from "@paneui/ui/components/badge"
 import { useLocale } from "@paneui/ui/components/locale-provider"
 import { Tabs, TabsList, TabsPanel, TabsTab } from "@paneui/ui/components/tabs"
-import { ChevronDownIcon } from "@paneui/ui/icons"
+import { ChevronDownIcon } from "kubai-icons-react/line"
 import { InlineMarkdown } from "@paneui/ui/lib/inline-markdown"
 import { cn } from "@paneui/ui/lib/utils"
 

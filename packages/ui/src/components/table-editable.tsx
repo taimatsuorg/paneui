@@ -8,11 +8,11 @@ import {
   ArrowRightIcon,
   ArrowUpIcon,
   ChevronDownIcon,
-  EditIcon,
+  SquarePenIcon,
   GripVerticalIcon,
   PlusIcon,
   TrashIcon,
-} from "@paneui/ui/icons"
+} from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
 import { useLocale } from "@paneui/ui/components/locale-provider"
 import { Menu, MenuContent, MenuItem, MenuSeparator, MenuTrigger } from "@paneui/ui/components/menu"
@@ -427,7 +427,7 @@ function EditableTable({
               {labels.insertAfter}
             </MenuItem>
             <MenuItem onClick={() => setRenaming({ key, draft: String(ctx.column.header) })}>
-              <EditIcon />
+              <SquarePenIcon />
               {labels.rename}
             </MenuItem>
             <MenuSeparator />

@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { BellIcon } from "@paneui/ui/icons"
+import { BellIcon } from "kubai-icons-react/line"
 import { ExpandableButton } from "@paneui/ui/components/expandable-control"
 import { Switch } from "@paneui/ui/components/switch"
 

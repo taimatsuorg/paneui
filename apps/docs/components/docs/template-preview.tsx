@@ -4,7 +4,7 @@ import { T } from "@/lib/site-locale"
 
 import * as React from "react"
 
-import { ExternalLinkIcon } from "@paneui/ui/icons"
+import { ExternalLinkIcon } from "kubai-icons-react/line"
 import { Button } from "@paneui/ui/components/button"
 
 import { useFrameThemeSync } from "./theme-sync"

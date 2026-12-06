@@ -1,4 +1,4 @@
-import { CalendarDaysIcon, SparklesIcon } from "@paneui/ui/icons"
+import { CalendarDaysIcon, SparklesIcon } from "kubai-icons-react/line"
 import { Alert, AlertContent, AlertDescription, AlertIcon, AlertTitle } from "@paneui/ui/components/alert"
 
 export default function AlertCustomIcon() {

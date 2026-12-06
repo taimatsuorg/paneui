@@ -1,9 +1,9 @@
-import { CopyIcon, EditIcon, SettingsIcon, TrashIcon } from "@paneui/ui/icons"
+import { CopyIcon, SquarePenIcon, SettingsIcon, TrashIcon } from "kubai-icons-react/line"
 import { Button } from "@paneui/ui/components/button"
 import { Tooltip, TooltipContent, TooltipKbd, TooltipProvider, TooltipTrigger } from "@paneui/ui/components/tooltip"
 
 const actions = [
-  { label: "Edit", kbd: "E", icon: EditIcon },
+  { label: "Edit", kbd: "E", icon: SquarePenIcon },
   { label: "Copy", kbd: "⌘C", icon: CopyIcon },
   { label: "Settings", icon: SettingsIcon },
   { label: "Delete", kbd: "⌫", icon: TrashIcon },

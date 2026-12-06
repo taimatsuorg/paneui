@@ -21,13 +21,11 @@ test("all registry sources exist and have portable published paths", () => {
 
 test("workspace imports become registry aliases without changing item identifiers", () => {
   assert.equal(publishPath("packages/ui/src/blocks/notion-editor/mdx.ts"), "registry/web/blocks/notion-editor/mdx.ts")
-  assert.equal(publishPath("packages/ui/src/icons/index.tsx"), "components/icons.tsx")
   assert.equal(publishPath(".agents/skills/paneui-design/SKILL.md"), "skills/paneui-design/SKILL.md")
   assert.equal(publishSource('import { Button } from "@paneui/ui/components/button"'), 'import { Button } from "@/registry/web/ui/button"')
-  assert.equal(publishSource('import { XIcon } from "@paneui/ui/icons"'), 'import { XIcon } from "@/components/icons"')
+  assert.equal(publishSource('import { XIcon } from "kubai-icons-react/line"'), 'import { XIcon } from "kubai-icons-react/line"')
   assert.ok(manifest.items.some((item) => item.name === "button"))
 })
-
 
 test("published index and item files keep consumer installation targets", () => {
   const publicDir = path.join(root, "apps/docs/public/r")
@@ -39,6 +37,5 @@ test("published index and item files keep consumer installation targets", () => 
       if (file.target) assert.doesNotMatch(file.target, /^(packages|apps)\//)
     }
   }
-  const icons = JSON.parse(fs.readFileSync(path.join(publicDir, "icons.json"), "utf8"))
-  assert.equal(icons.files[0].target, "components/icons.tsx")
+  assert.equal(fs.existsSync(path.join(publicDir, "icons.json")), false, "public/r/icons.json must be removed")
 })

@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { BotIcon, CheckIcon, CopyIcon, RefreshIcon, ThumbsDownIcon, ThumbsUpIcon } from "@paneui/ui/icons"
+import { BotIcon, CheckIcon, CopyIcon, RotateCwIcon, ThumbsDownIcon, ThumbsUpIcon } from "kubai-icons-react/line"
 import {
   Message,
   MessageAction,
@@ -45,7 +45,7 @@ export default function MessageDemo() {
               <CopyIcon />
             </MessageAction>
             <MessageAction label="Regenerate">
-              <RefreshIcon />
+              <RotateCwIcon />
             </MessageAction>
             <MessageAction label="Good response" aria-pressed={liked === true} onClick={() => setLiked(true)}>
               <ThumbsUpIcon className={liked === true ? "text-primary-text" : undefined} />

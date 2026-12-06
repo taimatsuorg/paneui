@@ -5,7 +5,7 @@ import { useDirection } from "@base-ui/react/direction-provider"
 import { Combobox as ComboboxPrimitive } from "@base-ui/react/combobox"
 import { cva, type VariantProps } from "class-variance-authority"
 
-import { CheckIcon, ChevronsUpDownIcon, SearchIcon, XIcon } from "@paneui/ui/icons"
+import { CheckIcon, ChevronsUpDownIcon, SearchIcon, XIcon } from "kubai-icons-react/line"
 import { ControlSizeContext, useControlSize, type ControlSize } from "@paneui/core/control-size"
 import { cn } from "@paneui/ui/lib/utils"
 import { useLocale } from "@paneui/ui/components/locale-provider"

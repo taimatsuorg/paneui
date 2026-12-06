@@ -4,11 +4,11 @@
   "title": "Tooltip",
   "description": "Labels a control with a short hint on hover or focus.",
   "dependencies": [
-    "@base-ui/react"
+    "@base-ui/react",
+    "kubai-icons-react"
   ],
   "registryDependencies": [
     "https://paneui.dev/r/theme.json",
-    "https://paneui.dev/r/icons.json",
     "https://paneui.dev/r/kbd.json"
   ],
   "files": [

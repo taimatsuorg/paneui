@@ -4,14 +4,14 @@ import * as React from "react"
 
 import {
   BlocksIcon,
-  BoltIcon,
+  ZapIcon,
   CloudIcon,
   ServerIcon,
   SettingsIcon,
   SparklesIcon,
-  TerminalSquareIcon,
+  SquareTerminalIcon,
   TrashIcon,
-} from "@paneui/ui/icons"
+} from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
 import {
   AppShell,
@@ -35,7 +35,7 @@ import {
 const TILES = [
   { id: "northwind", name: "northwind-studio", mark: "N", tone: "bg-tag-gray-bg text-tag-gray-text", icon: null, status: "success" as const },
   { id: "auth", name: "auth-service", mark: null, tone: "bg-tag-blue-bg text-tag-blue-text", icon: <CloudIcon />, status: "success" as const },
-  { id: "playground", name: "playground", mark: null, tone: "bg-tag-purple-bg text-tag-purple-text", icon: <BoltIcon />, status: undefined },
+  { id: "playground", name: "playground", mark: null, tone: "bg-tag-purple-bg text-tag-purple-text", icon: <ZapIcon />, status: undefined },
 ]
 
 export default function AppShellCollapsedDemo() {
@@ -103,7 +103,7 @@ export default function AppShellCollapsedDemo() {
             <AppShellSidebarGroup>
               <AppShellSidebarGroupLabel>Servers</AppShellSidebarGroupLabel>
               <AppShellSidebarMenu>
-                <AppShellSidebarItem icon={<BoltIcon className="text-tag-purple-text" />} label="playground" meta=":5173" active={activeId === "playground"} onClick={() => setActiveId("playground")} />
+                <AppShellSidebarItem icon={<ZapIcon className="text-tag-purple-text" />} label="playground" meta=":5173" active={activeId === "playground"} onClick={() => setActiveId("playground")} />
                 <AppShellSidebarItem icon={<BlocksIcon className="text-tag-red-text" />} label="ui-kit" meta=":6006" active={activeId === "ui-kit"} onClick={() => setActiveId("ui-kit")} />
               </AppShellSidebarMenu>
             </AppShellSidebarGroup>
@@ -131,7 +131,7 @@ export default function AppShellCollapsedDemo() {
             </div>
             <div className="frame-inner frame-p-3 flex flex-col gap-1.5 bg-card shadow-raised">
               <div className="flex items-center gap-1.5 text-ui-xs font-medium text-muted-foreground">
-                <TerminalSquareIcon className="size-3.5" />
+                <SquareTerminalIcon className="size-3.5" />
                 <span>CPU</span>
               </div>
               <p className="font-heading text-xl font-semibold tracking-tight tabular-nums">

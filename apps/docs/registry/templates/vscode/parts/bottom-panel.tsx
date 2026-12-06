@@ -3,18 +3,18 @@
 import * as React from "react"
 
 import {
-  AlertCircleIcon,
+  CircleAlertIcon,
   ChevronDownIcon,
   ChevronUpIcon,
   Columns2Icon,
   InfoIcon,
   PlusIcon,
-  TerminalSquareIcon,
+  SquareTerminalIcon,
   TrashIcon,
-  WarningIcon,
-  XCircleIcon,
+  TriangleAlertIcon,
+  CircleXIcon,
   XIcon,
-} from "@paneui/ui/icons"
+} from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
 import { getFileKind } from "@paneui/ui/components/file-tree"
 import { ScrollArea } from "@paneui/ui/components/scroll-area"
@@ -30,8 +30,8 @@ export type PanelTab = "problems" | "output" | "terminal"
 export type OutputLine = { time: number; text: string; level?: "info" | "error" }
 
 const SEVERITY = {
-  error: { icon: <XCircleIcon />, className: "text-destructive-text" },
-  warning: { icon: <WarningIcon />, className: "text-warning-text" },
+  error: { icon: <CircleXIcon />, className: "text-destructive-text" },
+  warning: { icon: <TriangleAlertIcon />, className: "text-warning-text" },
   info: { icon: <InfoIcon />, className: "text-primary-text" },
 } as const
 
@@ -109,7 +109,7 @@ function TerminalArea({ terms, visible, compact }: { terms: Terminals; visible: 
                     className={cn("flex min-w-0 flex-1 items-center gap-1.5 text-start outline-none focus-visible:underline", selected ? "text-foreground" : "text-muted-foreground")}
                   >
                     {anySplit && <span aria-hidden className="w-2 shrink-0 font-mono text-ui-xs text-muted-foreground">{g.length < 2 ? "" : i === g.length - 1 ? "└" : i === 0 ? "┌" : "├"}</span>}
-                    <TerminalSquareIcon className="size-3.5 shrink-0" />
+                    <SquareTerminalIcon className="size-3.5 shrink-0" />
                     <span className="truncate">{s.title}</span>
                   </button>
                   <button
@@ -236,7 +236,7 @@ export function BottomPanel({
     <div className="flex h-full min-h-0 flex-col">
       <div className="flex h-9 shrink-0 items-center gap-1 px-2">
         <TabStrip variant="pill" value={tab} onValueChange={(v) => onTabChange(v as PanelTab)} aria-label="Panel" className="min-w-0 flex-1">
-          <TabStripItem value="problems" icon={<AlertCircleIcon />} hint={false}>
+          <TabStripItem value="problems" icon={<CircleAlertIcon />} hint={false}>
             <span className="flex items-center gap-1.5">
               Problems
               {problems.length > 0 && <span className="rounded-full bg-secondary px-1.5 text-ui-xs tabular-nums">{errors + warnings || problems.length}</span>}
@@ -245,7 +245,7 @@ export function BottomPanel({
           <TabStripItem value="output" icon={<InfoIcon />} hint={false}>
             Output
           </TabStripItem>
-          <TabStripItem value="terminal" icon={<TerminalSquareIcon />} hint={false}>
+          <TabStripItem value="terminal" icon={<SquareTerminalIcon />} hint={false}>
             Terminal
           </TabStripItem>
         </TabStrip>

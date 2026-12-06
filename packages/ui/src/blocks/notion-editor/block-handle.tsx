@@ -7,7 +7,7 @@ import type { Node as PMNode } from "@tiptap/pm/model"
 import { NodeSelection, Plugin, PluginKey, Selection, TextSelection } from "@tiptap/pm/state"
 import { Decoration, DecorationSet } from "@tiptap/pm/view"
 
-import { ArrowDownIcon, ArrowUpIcon, CopyIcon, GripVerticalIcon, PlusIcon, TrashIcon } from "@paneui/ui/icons"
+import { ArrowDownIcon, ArrowUpIcon, CopyIcon, GripVerticalIcon, PlusIcon, TrashIcon } from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
 import { getBlockTypes, type BlockType } from "@paneui/ui/blocks/notion-editor/block-types"
 import {

@@ -4,7 +4,7 @@ import { T, useT, type Localized } from "@/lib/site-locale"
 
 import Link from "next/link"
 
-import { ArrowUpRightIcon } from "@paneui/ui/icons"
+import { ArrowUpRightIcon } from "kubai-icons-react/line"
 import { Button } from "@paneui/ui/components/button"
 import { DocHeader } from "@/components/docs/doc-layout"
 import { SiteRoot, type SiteProps } from "@/components/site/site-root"

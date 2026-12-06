@@ -5,7 +5,7 @@ import { T, type Localized } from "@/lib/site-locale"
 import * as React from "react"
 import Link from "next/link"
 
-import { ArrowRightIcon } from "@paneui/ui/icons"
+import { ArrowRightIcon } from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
 import { categorySlug } from "@/components/docs/category-icons"
 import { Inline } from "@/components/docs/doc-inline"

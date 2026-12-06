@@ -9,9 +9,9 @@ import {
   PanelRightIcon,
   PlusIcon,
   SettingsIcon,
-  TerminalSquareIcon,
+  SquareTerminalIcon,
   XIcon,
-} from "@paneui/ui/icons"
+} from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
 import { CommandPalette, type CommandPaletteItem } from "@paneui/ui/blocks/command-palette/command-palette"
 import { BottomSheet, BottomSheetContent, BottomSheetTitle } from "@paneui/ui/components/bottom-sheet"
@@ -786,7 +786,7 @@ export function AgentWorkspace() {
         label: "Open Terminal Dock",
         group: "Panels",
         shortcut: ["⌘", "J"],
-        icon: TerminalSquareIcon,
+        icon: SquareTerminalIcon,
         onSelect: () => {
           setSettingsOpen(false)
           handleOpenDock("terminal")

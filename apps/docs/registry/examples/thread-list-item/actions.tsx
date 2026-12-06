@@ -2,13 +2,13 @@
 
 import * as React from "react"
 
-import { ChatIcon, FolderIcon, MoreHorizontalIcon } from "@paneui/ui/icons"
+import { MessageCircleIcon, FolderIcon, MoreHorizontalIcon } from "kubai-icons-react/line"
 import { Button } from "@paneui/ui/components/button"
 import { Menu, MenuContent, MenuItem, MenuTrigger } from "@paneui/ui/components/menu"
 import { ThreadList, ThreadListGroup, ThreadListItem } from "@paneui/ui/components/thread-list-item"
 
 const THREADS = [
-  { id: "1", title: "Direct messages", description: "Every platform's private chats", meta: "2m", icon: <ChatIcon /> },
+  { id: "1", title: "Direct messages", description: "Every platform's private chats", meta: "2m", icon: <MessageCircleIcon /> },
   { id: "2", title: "Launch plan", description: "Ship the beta to the first hundred users", meta: "3h", icon: <FolderIcon /> },
   { id: "3", title: "Weekly review", description: "Notes from Friday", meta: "Mon", icon: <FolderIcon /> },
 ]

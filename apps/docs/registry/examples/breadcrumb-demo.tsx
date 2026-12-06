@@ -1,6 +1,6 @@
 "use client"
 
-import { FolderIcon, HomeIcon } from "@paneui/ui/icons"
+import { FolderIcon, HomeIcon } from "kubai-icons-react/line"
 import {
   Breadcrumb,
   BreadcrumbEllipsis,

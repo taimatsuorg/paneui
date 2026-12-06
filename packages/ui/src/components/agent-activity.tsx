@@ -9,7 +9,7 @@ import {
   CheckIcon,
   ChevronDownIcon,
   CodeIcon,
-  EditIcon,
+  SquarePenIcon,
   FileIcon,
   LightbulbIcon,
   ListIcon,
@@ -17,7 +17,7 @@ import {
   SearchIcon,
   TerminalIcon,
   XIcon,
-} from "@paneui/ui/icons"
+} from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
 import { CitationFavicon, type CitationSource } from "@paneui/ui/components/citations"
 import { TextShimmer } from "@paneui/ui/components/text-shimmer"
@@ -122,8 +122,8 @@ const TYPE_ICON: Record<AgentActivityType, React.ComponentType<{ className?: str
 
 const ACTION_ICON: Record<string, React.ComponentType<{ className?: string }>> = {
   read: FileIcon,
-  edit: EditIcon,
-  write: EditIcon,
+  edit: SquarePenIcon,
+  write: SquarePenIcon,
   run: TerminalIcon,
 }
 

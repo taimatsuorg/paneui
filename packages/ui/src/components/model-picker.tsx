@@ -3,7 +3,7 @@
 import * as React from "react"
 import { Combobox as ComboboxPrimitive } from "@base-ui/react/combobox"
 
-import { BoltIcon, CheckIcon, ChevronDownIcon, ShieldIcon } from "@paneui/ui/icons"
+import { ZapIcon, CheckIcon, ChevronDownIcon, ShieldIcon } from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
 import { Button } from "@paneui/ui/components/button"
 import { Kbd } from "@paneui/ui/components/kbd"
@@ -335,7 +335,6 @@ function ModelPicker({ models, label, heading, showDescriptions = false, ...prop
 
 type EffortLevel = { value: string; label: string; description?: string }
 
-
 type EffortPickerProps = Omit<ComposerPickerProps, "options" | "label"> & {
   levels?: EffortLevel[]
   label?: string
@@ -356,7 +355,7 @@ function EffortPicker({ levels, label, icon, heading, compact = true, showDescri
       options={(levels ?? defaults).map((l) => ({ ...l }))}
       label={label ?? labels.reasoningEffort}
       heading={heading ?? labels.reasoningEffort}
-      icon={icon ?? <BoltIcon />}
+      icon={icon ?? <ZapIcon />}
       {...props}
     />
   )

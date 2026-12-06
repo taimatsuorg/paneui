@@ -1,4 +1,4 @@
-import { CalendarDaysIcon, FileIcon, InboxIcon, SettingsIcon, UserIcon } from "@paneui/ui/icons"
+import { CalendarDaysIcon, FileIcon, InboxIcon, SettingsIcon, UserIcon } from "kubai-icons-react/line"
 import {
   Command,
   CommandEmpty,
