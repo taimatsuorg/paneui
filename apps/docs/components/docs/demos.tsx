@@ -198,6 +198,7 @@ const AgentWorkspacePreview = () => <TemplatePreview name="agent-workspace" />
 const DocsTemplatePreview = () => <TemplatePreview name="docs" />
 const BlogPreview = () => <TemplatePreview name="blog" />
 const TeamChatPreview = () => <TemplatePreview name="team-chat" />
+const MuseBotPreview = () => <TemplatePreview name="muse-bot" />
 
 export const demos: Record<string, React.ComponentType> = {
   "sparkline": SparklineDemo,
@@ -231,6 +232,7 @@ export const demos: Record<string, React.ComponentType> = {
   saas: SaasPreview,
   vscode: VsCodePreview,
   "team-chat": TeamChatPreview,
+  "muse-bot": MuseBotPreview,
   terminal: TerminalDemo,
   "agent-workspace": AgentWorkspacePreview,
   docs: DocsTemplatePreview,

@@ -110,6 +110,10 @@ export const DOC_SUMMARIES: Record<string, Localized> = {
     "en": "Team chat with channels, direct messages and threads.",
     "zh": "带频道、私信和话题串的团队聊天。"
   },
+  "muse-bot": {
+    "en": "Personal AI agent with continuous chat, side chats, live activity, goals, ideas and approval controls.",
+    "zh": "带持续对话、分支会话、后台任务动态、目标追踪、主动建议与权限审批的个人 AI 助手。"
+  },
   "blog": {
     "en": "Personal blog with a post list and an article page.",
     "zh": "展示文章列表与正文。"

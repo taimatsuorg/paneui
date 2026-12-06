@@ -20,6 +20,7 @@ const DESCRIPTION_ZH: Record<string, string> = {
   docs: "带全局搜索、导航栏与目录大纲的文档站。",
   blog: "按年份归档文章的简洁博客模板。",
   "team-chat": "带频道、私信与话题串的团队协作聊天。",
+  "muse-bot": "带持续对话、后台动态、目标追踪与权限审批的个人 AI 助手。",
 }
 
 /**
