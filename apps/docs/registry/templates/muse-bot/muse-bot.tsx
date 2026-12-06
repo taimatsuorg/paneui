@@ -612,7 +612,7 @@ export function MuseBotApp() {
               <AppShellTrigger />
               <div className="min-w-0">
                 <h1 className="truncate text-ui font-semibold leading-tight text-balance">{headerTitle}</h1>
-                <p className="truncate text-ui-xs text-muted-foreground">{headerSubtitle}</p>
+                <p className="truncate text-ui-xs text-muted-foreground max-sm:hidden">{headerSubtitle}</p>
               </div>
             </div>
 
@@ -716,7 +716,7 @@ export function MuseBotApp() {
 
                 <div className="shrink-0 border-t border-border/70 bg-background px-4 py-3">
                   <div className="mx-auto flex w-full max-w-2xl flex-col gap-2">
-                    <div className="flex flex-wrap items-center gap-1.5">
+                    <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none sm:flex-wrap">
                       {[
                         "What are you working on?",
                         "Check my weekend weather",
@@ -726,7 +726,7 @@ export function MuseBotApp() {
                           key={chip}
                           type="button"
                           onClick={() => sendMessage(chip)}
-                          className="cursor-pointer rounded-full bg-muted px-2.5 py-1 text-ui-xs text-muted-foreground transition-colors outline-none hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+                          className="shrink-0 cursor-pointer rounded-full bg-muted px-2.5 py-1 text-ui-xs whitespace-nowrap text-muted-foreground transition-colors outline-none hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
                         >
                           {chip}
                         </button>
@@ -753,7 +753,7 @@ export function MuseBotApp() {
                             sendMessage()
                           }
                         }}
-                        placeholder={`Message ${activeThread.title}… send anytime, even mid-task`}
+                        placeholder={`Message ${activeThread.title}…`}
                         aria-label={`Message ${activeThread.title}`}
                         className="max-h-32 min-h-8 flex-1 resize-none bg-transparent py-1.5 text-ui text-foreground placeholder:text-muted-foreground focus:outline-none"
                       />
