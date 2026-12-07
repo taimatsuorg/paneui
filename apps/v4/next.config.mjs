@@ -1,5 +1,6 @@
 import { existsSync, readdirSync, readFileSync } from "fs"
 import path from "path"
+import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare"
 import { createMDX } from "fumadocs-mdx/next"
 
 // The generated styles under styles/ are gitignored (see styles/README.md),
@@ -62,6 +63,7 @@ const nextConfig = {
     ],
   },
   images: {
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: "https",
@@ -242,5 +244,7 @@ const nextConfig = {
 }
 
 const withMDX = createMDX({})
+
+initOpenNextCloudflareForDev()
 
 export default withMDX(nextConfig)

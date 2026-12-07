@@ -1,7 +1,38 @@
 import { createHash } from "crypto"
 import { LRUCache } from "lru-cache"
-import { codeToHtml } from "shiki"
-import type { ShikiTransformer } from "shiki"
+import type { HighlighterCore, ShikiTransformer } from "shiki/core"
+import { createHighlighterCore } from "shiki/core"
+import { createJavaScriptRegexEngine } from "shiki/engine/javascript"
+
+let highlighterPromise: Promise<HighlighterCore> | null = null
+
+function getHighlighter() {
+  if (!highlighterPromise) {
+    highlighterPromise = createHighlighterCore({
+      themes: [
+        import("shiki/themes/github-dark.mjs"),
+        import("shiki/themes/github-light.mjs"),
+      ],
+      langs: [
+        import("shiki/langs/tsx.mjs"),
+        import("shiki/langs/typescript.mjs"),
+        import("shiki/langs/jsx.mjs"),
+        import("shiki/langs/javascript.mjs"),
+        import("shiki/langs/bash.mjs"),
+        import("shiki/langs/json.mjs"),
+        import("shiki/langs/css.mjs"),
+        import("shiki/langs/html.mjs"),
+        import("shiki/langs/markdown.mjs"),
+        import("shiki/langs/mdx.mjs"),
+        import("shiki/langs/yaml.mjs"),
+        import("shiki/langs/diff.mjs"),
+        import("shiki/langs/shellscript.mjs"),
+      ],
+      engine: createJavaScriptRegexEngine(),
+    })
+  }
+  return highlighterPromise
+}
 
 // LRU cache for cross-request caching of highlighted code.
 // Shiki highlighting is CPU-intensive and deterministic, so caching is safe.
@@ -79,8 +110,12 @@ export async function highlightCode(code: string, language: string = "tsx") {
     return cached
   }
 
-  const html = await codeToHtml(code, {
-    lang: language,
+  const highlighter = await getHighlighter()
+  const loadedLangs = highlighter.getLoadedLanguages()
+  const lang = loadedLangs.includes(language) ? language : "text"
+
+  const html = highlighter.codeToHtml(code, {
+    lang,
     themes: {
       dark: "github-dark",
       light: "github-light",
