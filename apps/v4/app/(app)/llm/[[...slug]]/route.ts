@@ -7,7 +7,7 @@ import { type Style } from "@/registry/_legacy-styles"
 
 export const revalidate = false
 export const dynamic = "force-static"
-export const dynamicParams = true
+export const dynamicParams = false
 
 function getStyleFromSlug(_slug: string[] | undefined, fallbackStyle: string) {
   return fallbackStyle
@@ -41,5 +41,5 @@ export async function GET(
 }
 
 export function generateStaticParams() {
-  return []
+  return source.generateParams()
 }

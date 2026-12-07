@@ -1,11 +1,10 @@
 export const siteConfig = {
   name: "PaneUI",
   url: "https://paneui.dev",
-  ogImage: "https://paneui.dev/og.jpg",
+  ogImage: "https://paneui.dev/opengraph-image.png",
   description:
     "Composable, accessible Base UI components with thoughtful defaults. Build your own component library with code you can customize, extend, and make your own.",
   links: {
-    twitter: "https://twitter.com/shadcn",
     github: "https://github.com/taimatsuorg/paneui",
   },
   navItems: [

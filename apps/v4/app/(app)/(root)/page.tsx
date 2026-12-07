@@ -24,10 +24,10 @@ const websiteJsonLd = {
   "@id": `${siteConfig.url}/#website`,
   url: siteConfig.url,
   name: siteConfig.name,
-  alternateName: ["shadcn", "ui.shadcn.com"],
+  alternateName: ["PaneUI", "paneui.dev"],
   description: siteConfig.description,
   inLanguage: "en-US",
-  sameAs: [siteConfig.links.github, siteConfig.links.twitter],
+  sameAs: [siteConfig.links.github],
 }
 
 export const dynamic = "force-static"

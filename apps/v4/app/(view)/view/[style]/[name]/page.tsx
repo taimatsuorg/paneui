@@ -77,28 +77,30 @@ export async function generateMetadata({
       title,
       description,
       images: [siteConfig.ogImage],
-      creator: "@shadcn",
     },
   }
 }
 
 export async function generateStaticParams() {
   const { Index } = await import("@/registry/__index__")
-  // const { Index: BasesIndex } = await import("@/registry/bases/__index__")
+  const { Index: BasesIndex } = await import("@/registry/bases/__index__")
   const { ExamplesIndex } = await import("@/examples/__index__")
   const params: Array<{ style: string; name: string }> = []
 
   for (const style of legacyStyles) {
+    const added = new Set<string>()
+
     // Check if this is a base-prefixed style (e.g., base-nova, radix-nova).
     const baseMatch = style.name.match(/^(base|radix|aria|ui-sdk)-/)
     if (baseMatch) {
       const baseName = baseMatch[1]
 
-      // Add examples from ExamplesIndex.
+      // Add sidebar examples from ExamplesIndex.
       const examples = ExamplesIndex[baseName]
       if (examples) {
         for (const exampleName of Object.keys(examples)) {
           if (exampleName.startsWith("sidebar-")) {
+            added.add(exampleName)
             params.push({
               style: style.name,
               name: exampleName,
@@ -107,26 +109,25 @@ export async function generateStaticParams() {
         }
       }
 
-      // // Add UI components from BasesIndex.
-      // const baseIndex = BasesIndex[baseName]
-      // if (baseIndex) {
-      //   for (const itemName in baseIndex) {
-      //     const item = baseIndex[itemName]
-      //     if (
-      //       [
-      //         "registry:block",
-      //         "registry:component",
-      //         "registry:example",
-      //         "registry:internal",
-      //       ].includes(item.type)
-      //     ) {
-      //       params.push({
-      //         style: style.name,
-      //         name: item.name,
-      //       })
-      //     }
-      //   }
-      // }
+      // Pre-render charts and categorized blocks used by /blocks and /charts.
+      const baseIndex = BasesIndex[baseName]
+      if (baseIndex) {
+        for (const itemName in baseIndex) {
+          const item = baseIndex[itemName]
+          if (
+            item.type === "registry:block" &&
+            (item.name.startsWith("chart-") ||
+              (Array.isArray(item.categories) && item.categories.length > 0)) &&
+            !added.has(item.name)
+          ) {
+            added.add(item.name)
+            params.push({
+              style: style.name,
+              name: item.name,
+            })
+          }
+        }
+      }
 
       continue
     }

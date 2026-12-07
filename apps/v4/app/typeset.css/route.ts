@@ -1,10 +1,10 @@
 import { readFileSync } from "node:fs"
 import { join } from "node:path"
 
-export const dynamic = "force-dynamic"
+export const dynamic = "force-static"
+export const revalidate = false
 
-// Serves the raw stylesheet for the customizer's Get Code button, read from
-// disk so the copy is always the current source, never a stale snapshot.
+// Serves the raw stylesheet for the customizer's Get Code button.
 export async function GET() {
   const css = readFileSync(
     join(process.cwd(), "app/(app)/(typeset)/typeset.css"),
@@ -14,7 +14,7 @@ export async function GET() {
   return new Response(css, {
     headers: {
       "content-type": "text/plain; charset=utf-8",
-      "cache-control": "no-store",
+      "cache-control": "public, max-age=3600, s-maxage=86400",
     },
   })
 }

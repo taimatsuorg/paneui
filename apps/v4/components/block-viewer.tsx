@@ -1,7 +1,6 @@
 "use client"
 
 import * as React from "react"
-import Image from "next/image"
 import Link from "next/link"
 import { cn } from "cn"
 import {
@@ -27,7 +26,6 @@ import {
 } from "@/lib/registry"
 import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard"
 import { getIconForLanguageExtension } from "@/components/icons"
-import { OpenInV0Button } from "@/components/open-in-v0-button"
 import { type Style } from "@/registry/_legacy-styles"
 import { Button } from "@/styles/base-nova/ui/button"
 import {
@@ -228,8 +226,6 @@ function BlockViewerToolbar({ styleName }: { styleName: Style["name"] }) {
           {isCopied ? <Check /> : <Terminal />}
           <span>npx shadcn add {item.name}</span>
         </Button>
-        <Separator orientation="vertical" className="mx-1 h-4!" />
-        <OpenInV0Button name={item.name} />
       </div>
     </div>
   )
@@ -285,7 +281,13 @@ function BlockViewerView({ styleName }: { styleName: Style["name"] }) {
   )
 }
 
-function BlockViewerMobile({ children }: { children: React.ReactNode }) {
+function BlockViewerMobile({
+  children,
+  styleName,
+}: {
+  children: React.ReactNode
+  styleName: Style["name"]
+}) {
   const { item } = useBlockViewer()
 
   return (
@@ -301,22 +303,12 @@ function BlockViewerMobile({ children }: { children: React.ReactNode }) {
       {item.meta?.mobile === "component" ? (
         children
       ) : (
-        <div className="overflow-hidden rounded-xl border">
-          <Image
-            src={`/r/styles/new-york/${item.name}-light.png`}
-            alt={item.name}
-            data-block={item.name}
-            width={1440}
-            height={900}
-            className="object-cover dark:hidden"
-          />
-          <Image
-            src={`/r/styles/new-york/${item.name}-dark.png`}
-            alt={item.name}
-            data-block={item.name}
-            width={1440}
-            height={900}
-            className="hidden object-cover dark:block"
+        <div className="overflow-hidden rounded-xl border bg-background">
+          <iframe
+            src={`/view/${styleName}/${item.name}`}
+            height={item.meta?.iframeHeight ?? 600}
+            loading="lazy"
+            className="no-scrollbar w-full bg-background"
           />
         </div>
       )}
@@ -505,7 +497,7 @@ function BlockViewer({
       <BlockViewerToolbar styleName={styleName} />
       <BlockViewerView styleName={styleName} />
       <BlockViewerCode />
-      <BlockViewerMobile>{children}</BlockViewerMobile>
+      <BlockViewerMobile styleName={styleName}>{children}</BlockViewerMobile>
     </BlockViewerProvider>
   )
 }
