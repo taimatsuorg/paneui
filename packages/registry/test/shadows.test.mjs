@@ -559,3 +559,20 @@ test("frame-hairline utility keeps 1px inset borders above opaque or interactive
     assert.match(src, /\bframe-hairline\b/, `${rel} should use frame-hairline`)
   }
 })
+
+test("global base layer keeps icons inside controls non-interactive and suppresses decorative SVG focus outlines", () => {
+  const interactiveSelector =
+    ':where(button, a, label, summary, [role="button"], [role="tab"], [role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"], [role="option"], [role="radio"], [role="switch"], [role="checkbox"], [role="treeitem"]) :where(svg)'
+  const focusSelector = ':where(svg[aria-hidden="true"], svg.kubai-icon:not([tabindex])):focus'
+
+  const globals = fs.readFileSync(path.join(root, "packages/tokens/styles/globals.css"), "utf8")
+  assert.ok(globals.includes(interactiveSelector))
+  assert.ok(globals.includes(focusSelector))
+  assert.match(globals, /:where\(button,[\s\S]*?:where\(svg\) \{\s*pointer-events:\s*none;\s*\}/)
+  assert.match(globals, /:where\(svg\[aria-hidden="true"\], svg\.kubai-icon:not\(\[tabindex\]\)\):focus \{\s*outline:\s*none;\s*\}/)
+
+  const publishedTheme = JSON.parse(fs.readFileSync(path.join(root, "apps/docs/public/r/theme.json"), "utf8"))
+  const baseLayer = publishedTheme.css?.["@layer base"] ?? {}
+  assert.equal(baseLayer[interactiveSelector]?.["pointer-events"], "none")
+  assert.equal(baseLayer[focusSelector]?.outline, "none")
+})
