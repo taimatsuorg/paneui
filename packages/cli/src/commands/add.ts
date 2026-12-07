@@ -25,11 +25,10 @@ export async function add(inputs: string[], opts: AddOptions) {
   const index = ours.length ? await registry.index() : null
   if (index) assertKnown(index, ours)
 
-  const groups = { main: [] as string[], presets: [] as string[], icons: [] as string[] }
+  const groups = { main: [] as string[], icons: [] as string[] }
   for (const name of ours) {
     const kind = classify(index!, name)
-    if (kind === "accent") groups.presets.push(name)
-    else if (kind === "icons") groups.icons.push(name)
+    if (kind === "icons") groups.icons.push(name)
     else groups.main.push(name)
   }
 
@@ -43,19 +42,15 @@ export async function add(inputs: string[], opts: AddOptions) {
   const toAddress = (n: string) => address(project, registry, n)
   const batches = [
     [...groups.main.map(toAddress), ...foreign],
-    groups.presets.map(toAddress),
     groups.icons.map(toAddress),
   ].filter((b) => b.length > 0)
-  // Presets and icon styles go after the items so a dependency on the base theme or default icon set cannot undo them.
+  // Icon styles go after the items so a dependency on the default icon set cannot undo them.
   for (const batch of batches) await runShadcn(["add", ...batch, ...flags], { cwd: project.cwd })
 
   if (opts.dryRun) return
   if (!project.hasComponentsJson()) return
   const next = emptyLock(registry, lock)
   next.items = [...next.items, ...groups.main]
-  for (const name of groups.presets) {
-    next.theme = { ...next.theme, accent: name.slice("theme-".length) }
-  }
   const icon = groups.icons.at(-1)
   if (icon) next.icons = icon === DEFAULT_ICONS ? undefined : icon
   project.writeLockfile(next)

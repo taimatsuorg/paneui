@@ -22,7 +22,17 @@ const VIEWPORT = 1440
  * this page's <html> onto the iframe's <html> the moment they change (and on
  * every load), rather than waiting for the embedded page to re-read storage.
  */
-export function TemplatePreview({ name, path = `/templates/${name}/`, height = 440 }: { name: string; path?: string; height?: number }) {
+export function TemplatePreview({
+  name,
+  path = `/templates/${name}/`,
+  height = 440,
+  hideFooter = false,
+}: {
+  name: string
+  path?: string
+  height?: number
+  hideFooter?: boolean
+}) {
   const ref = React.useRef<HTMLDivElement>(null)
   const frameRef = React.useRef<HTMLIFrameElement>(null)
   const [scale, setScale] = React.useState(0)
@@ -60,12 +70,14 @@ export function TemplatePreview({ name, path = `/templates/${name}/`, height = 4
           />
         )}
       </div>
-      <div className="flex justify-end">
-        <Button variant="secondary" size="sm" nativeButton={false} render={<a href={src} target="_blank" rel="noreferrer" />}>
-          <T en="Open full page" zh="打开完整页面" />
-          <ExternalLinkIcon className="rtl:-scale-x-100" data-icon="inline-end" />
-        </Button>
-      </div>
+      {!hideFooter && (
+        <div className="flex justify-end">
+          <Button variant="secondary" size="sm" nativeButton={false} render={<a href={src} target="_blank" rel="noreferrer" />}>
+            <T en="Open full page" zh="打开完整页面" />
+            <ExternalLinkIcon className="rtl:-scale-x-100" data-icon="inline-end" />
+          </Button>
+        </div>
+      )}
     </div>
   )
 }

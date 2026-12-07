@@ -14,19 +14,11 @@ import { Alert, AlertContent, AlertDescription, AlertIcon, AlertTitle } from "@p
 export type InstallationData = { nav: DocNav; code: { config: string; usage: string } }
 
 export default function InstallationPage({ site, data }: { site: SiteProps; data: InstallationData }) {
-  const toc = [
-    { id: "requirements", title: { en: "Requirements", zh: "环境要求" } },
-    { id: "add-the-registry", title: { en: "Add the registry", zh: "添加组件库" } },
-    { id: "install-the-theme", title: { en: "Install the theme", zh: "安装主题" } },
-    { id: "add-components", title: { en: "Add components", zh: "添加组件" } },
-    { id: "use-them", title: { en: "Use them", zh: "开始使用" } },
-  ]
   return (
     <SiteRoot {...site}>
     <GuidePage
       href="/docs/installation"
       nav={data.nav}
-      toc={toc}
       lede={{ en: "Install the theme, then add components.", zh: "安装主题，再添加组件。" }}
     >
       {/* A note in the reading column: it keeps the prose measure, the steps below keep the full width for code. */}
@@ -74,20 +66,20 @@ export default function InstallationPage({ site, data }: { site: SiteProps; data
           <T
             en={
               <>
-                The accent is blue by default. To change it, add one accent preset after the theme.{" "}
-                <TextLink href="/docs/theming#accent-presets">Theming</TextLink> lists the presets and what each token
-                does.
+                See <TextLink href="/docs/colors">Colors</TextLink>, <TextLink href="/docs/radius">Radius</TextLink>,{" "}
+                <TextLink href="/docs/typography">Typography</TextLink>, and{" "}
+                <TextLink href="/docs/shadows">Shadows</TextLink> for the design tokens that shape the unified theme.
               </>
             }
             zh={
               <>
-                主题色默认为蓝色。要更换主题色，在主题之后添加一个主题色预设。{" "}
-                <TextLink href="/docs/theming#accent-presets">主题</TextLink>列出了所有预设以及每个变量的作用。
+                关于统一主题的设计变量，见 <TextLink href="/docs/colors">颜色</TextLink>、
+                <TextLink href="/docs/radius">圆角</TextLink>、<TextLink href="/docs/typography">文字排版</TextLink> 和{" "}
+                <TextLink href="/docs/shadows">阴影</TextLink>。
               </>
             }
           />
         </p>
-        <InstallCommand args={`add @${REGISTRY_NAME}/theme-violet`} />
       </GuideStep>
 
       <GuideStep as="h2" n={3} id="add-components" title="Add components">

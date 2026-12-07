@@ -37,18 +37,16 @@ function Card({ className, ...props }) {
 export { Card }
 `
 
-/** A small registry shaped like the real one: theme + presets, icon styles, ui items, a template. */
+/** A small registry shaped like the real one: theme, icon styles, ui items, a template. */
 export const ITEMS = [
   {
     name: "theme",
     type: "registry:theme",
     title: "Theme",
     description: "Design tokens every component reads.",
-    cssVars: { light: { primary: "#0090ff", "primary-subtle": "#008ff519", radius: "0.625rem" }, dark: { primary: "#0090ff" } },
-    meta: { category: "Foundations", version: "2.8" },
+    cssVars: { light: { primary: "#0090ff", "primary-subtle": "#008ff519", radius: "0.5rem" }, dark: { primary: "#0090ff" } },
+    meta: { category: "Foundations", version: "3.0" },
   },
-  { name: "theme-blue", type: "registry:theme", title: "Theme: Blue", description: "Blue accent.", cssVars: { light: { primary: "#0090ff" } }, registryDependencies: ["@paneui/theme"], meta: { category: "Foundations", hidden: true } },
-  { name: "theme-violet", type: "registry:theme", title: "Theme: Violet", description: "Violet accent.", cssVars: { light: { primary: "#6e56cf" } }, registryDependencies: ["@paneui/theme"], meta: { category: "Foundations", hidden: true } },
   { name: "icons", type: "registry:component", title: "Icons", description: "Icon set.", files: [{ path: "components/icons.tsx", type: "registry:component", target: "components/icons.tsx", content: "export const A = 1\nexport const B = 2\n// rounded\n" }], meta: { category: "Foundations" } },
   { name: "icons-custom", type: "registry:component", title: "Icons custom", description: "Custom icon set.", files: [{ path: "registry/web/icons/custom/icons.tsx", type: "registry:component", target: "components/icons.tsx", content: "export const A = 1\nexport const B = 2\n// outline\n// thin strokes\n" }], meta: { category: "Foundations", hidden: true } },
   { name: "button", type: "registry:ui", title: "Button", description: "Triggers an action or submits a form.", dependencies: ["class-variance-authority"], registryDependencies: ["@paneui/theme"], files: [{ path: "registry/web/ui/button.tsx", type: "registry:ui", content: button }], meta: { category: "Forms" } },

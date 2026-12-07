@@ -1,0 +1,12 @@
+---
+import Base from "@/src/layouts/Base.astro"
+import RadiusPage from "@/components/pages/radius-page"
+import { docNav, siteNavGroups } from "@/lib/build"
+
+const nav = docNav("/docs/radius", ["components/pages/radius-page.tsx"])
+const site = { pathname: Astro.url.pathname, groups: siteNavGroups() }
+---
+
+<Base title="Radius" description="Compact corner scale from 2px to 16px and concentric nesting.">
+  <RadiusPage client:load site={site} nav={nav} />
+</Base>

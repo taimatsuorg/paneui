@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// WCAG 2 contrast of every foreground / background role pair, for every accent preset plus sample
-// custom accents, in light and dark. Text pairs need 4.5:1, control and graphic pairs 3:1.
+// WCAG 2 contrast of every foreground / background role pair for the unified theme in light and dark.
+// Text pairs need 4.5:1, control and graphic pairs 3:1.
 //   node tooling/scripts/theme-contrast.mjs [--md <file>] [--json <file>] [--no-fail]
 import fs from "node:fs"
 import path from "node:path"
@@ -40,29 +40,17 @@ function blocks(css) {
   }
   return out
 }
+
 const globals = blocks(read("packages/tokens/styles/globals.css"))
-const accents = blocks(read("packages/tokens/styles/theme-accents.css"))
 const pick = (list, selector) => Object.assign({}, ...list.filter((b) => b.selectors.includes(selector)).map((b) => b.vars))
 
-/* Custom accents go through the same derivation the accent picker uses. */
-const { createJiti } = await import("jiti")
-const jiti = createJiti(import.meta.url, { fsCache: false })
-const { deriveAccent } = await jiti.import(path.join(root, "apps/docs/components/docs/accent-color.ts"))
-const CUSTOM = { "custom #e11d48": "#e11d48", "custom #eab308": "#eab308", "custom #14b8a6": "#14b8a6", "custom #7c3aed": "#7c3aed", "custom #0ea5e9": "#0ea5e9" }
-
-const PRESETS = ["neutral", "blue", "green", "orange", "rose", "violet"]
-function vars(accent, mode) {
+function vars(mode) {
   const dark = mode === "dark"
-  const v = { ...pick(globals, ":root"), ...(dark ? pick(globals, ".dark") : {}) }
-  if (accent !== "neutral" && PRESETS.includes(accent)) Object.assign(v, pick(accents, `html[data-accent="${accent}"]`), dark ? pick(accents, `html[data-accent="${accent}"].dark`) : {})
-  if (!PRESETS.includes(accent)) Object.assign(v, deriveAccent(CUSTOM[accent])[mode])
-  return v
+  return { ...pick(globals, ":root"), ...(dark ? pick(globals, ".dark") : {}) }
 }
 
-// --legacy: read a theme from before the -text / fill / info roles through the roles it drew them with.
-const LEGACY = { "fill-hover": "secondary", "fill-active": "accent", "border-control": "input", "primary-text": "primary", "destructive-text": "destructive", "success-text": "success", "warning-text": "warning" }
 const resolve = (v, name, seen = 0) => {
-  const raw = v[name] ?? (args.includes("--legacy") && LEGACY[name] ? v[LEGACY[name]] : undefined)
+  const raw = v[name]
   if (raw === undefined) return undefined
   const m = /^var\(--([\w-]+)(?:,\s*(.+))?\)$/.exec(raw)
   if (m) return seen > 8 ? undefined : resolve(v, m[1], seen + 1) ?? m[2]
@@ -88,80 +76,71 @@ function surface(v, name, base = "background") {
 
 const TAGS = ["default", "gray", "brown", "orange", "yellow", "green", "blue", "purple", "pink", "red"]
 const STATUS = ["destructive", "success", "warning", "info"]
-// [foreground, background, minimum, kind]; a background "a/b" is role a composited over surface b.
+const SURFACES = ["background", "surface-recessed", "card", "popover", "shell"]
+
 function pairs() {
   const p = []
   const text = (fg, bgs) => bgs.forEach((bg) => p.push([fg, bg, 4.5, "text"]))
   const ui = (fg, bgs) => bgs.forEach((bg) => p.push([fg, bg, 3, "ui"]))
-  text("foreground", ["background", "card", "popover", "shell", "fill-hover", "fill-active", "selection"])
-  text("muted-foreground", ["background", "card", "popover", "shell", "fill-hover"])
+  text("foreground", [...SURFACES, "fill-hover", "fill-active", "selection"])
+  text("muted-foreground", [...SURFACES, "fill-hover", "fill-active"])
   text("secondary-foreground", ["secondary"])
   text("accent-foreground", ["accent"])
   text("standout-foreground", ["surface-standout"])
   text("primary-foreground", ["primary", "primary-hover", "primary-active"])
-  text("primary-text", ["background", "card", "popover", "primary-subtle"])
-  text("muted-foreground", ["fill-active"])
+  text("primary-text", ["background", "surface-recessed", "card", "popover", "primary-subtle"])
   for (const s of STATUS) {
     text(`${s}-foreground`, [s, `${s}-hover`])
-    text(`${s}-text`, ["background", "card", `${s}-subtle`])
+    text(`${s}-text`, ["background", "surface-recessed", "card", `${s}-subtle`])
   }
-  for (const t of TAGS) text(`tag-${t}-text`, ["background", `tag-${t}-bg`, `tag-${t}-fill`])
-  ui("fg-tertiary", ["background", "card"])
-  ui("border-control", ["background", "card"])
-  ui("ring", ["background", "card"])
-  // Reference only: a solid carries its own label, so its edge against the page is not a requirement.
+  for (const t of TAGS) text(`tag-${t}-text`, ["background", "surface-recessed", `tag-${t}-bg`, `tag-${t}-fill`])
+  ui("fg-tertiary", ["background", "surface-recessed", "card"])
+  ui("border-control", ["background", "surface-recessed", "card"])
+  ui("ring", ["background", "surface-recessed", "card", "shell"])
   p.push(["primary", "background", 0, "ref"])
   for (const s of STATUS) p.push([s, "background", 0, "ref"])
-  for (let i = 1; i <= 8; i++) ui(`chart-${i}`, ["background", "card"])
+  for (let i = 1; i <= 8; i++) ui(`chart-${i}`, ["background", "surface-recessed", "card"])
   return p
 }
 
-const SOLID_BG = new Set(["background", "card", "popover", "shell", "surface-standout"])
+const SOLID_BG = new Set(["background", "surface-recessed", "card", "popover", "shell", "surface-standout"])
 const rows = []
-for (const accent of [...PRESETS, ...Object.keys(CUSTOM)]) {
-  for (const mode of ["light", "dark"]) {
-    const v = vars(accent, mode)
-    for (const [fg, bg, min, kind] of pairs()) {
-      // Solids sit on the page; alpha fills (subtle, selection, tag fills) are composited over the page.
-      const back = SOLID_BG.has(bg) ? surface(v, bg) : surface(v, bg, "background")
-      const fv = resolve(v, fg)
-      if (!back || !fv) {
-        rows.push({ accent, mode, fg, bg, min, kind, ratio: null })
-        continue
-      }
-      const front = parse(fv)
-      const f = front.a < 1 ? over(front, back) : front
-      rows.push({ accent, mode, fg, bg, min, kind, ratio: +ratio(f, back).toFixed(2), fgHex: hex(f), bgHex: hex(back) })
+for (const mode of ["light", "dark"]) {
+  const v = vars(mode)
+  for (const [fg, bg, min, kind] of pairs()) {
+    const back = SOLID_BG.has(bg) ? surface(v, bg) : surface(v, bg, "background")
+    const fv = resolve(v, fg)
+    if (!back || !fv) {
+      rows.push({ mode, fg, bg, min, kind, ratio: null })
+      continue
     }
+    const front = parse(fv)
+    const f = front.a < 1 ? over(front, back) : front
+    rows.push({ mode, fg, bg, min, kind, ratio: +ratio(f, back).toFixed(2), fgHex: hex(f), bgHex: hex(back) })
   }
 }
 
 const missing = rows.filter((r) => r.ratio === null)
 const failing = rows.filter((r) => r.ratio !== null && r.ratio < r.min)
-// Accent-independent pairs are reported once per mode; accent pairs per accent.
-const ACCENT_ROLES = /^(primary|ring)/
 const md = [
-  "# Theme contrast (after)",
+  "# Theme contrast",
   "",
-  `Generated by \`node tooling/scripts/theme-contrast.mjs\` on ${new Date().toISOString().slice(0, 10)}. WCAG 2 ratios; alpha roles are composited over the page (` +
-    "`--background`) of the same mode. Text pairs need 4.5:1, controls and graphics (tertiary text, control edge, focus ring, solids, charts) 3:1.",
+  `Generated by \`node tooling/scripts/theme-contrast.mjs\` on ${new Date().toISOString().slice(0, 10)}. WCAG 2 ratios; alpha roles are composited over \`--background\` of the same mode. Text pairs need 4.5:1, controls and graphics 3:1.`,
   "",
   `**${rows.length - missing.length} pairs checked, ${failing.length} below their minimum, ${missing.length} missing.**`,
   "",
 ]
 if (failing.length) {
-  md.push("## Failing", "", "| Accent | Mode | Foreground | Background | Ratio | Min |", "|---|---|---|---|---|---|")
-  for (const r of failing) md.push(`| ${r.accent} | ${r.mode} | ${r.fg} | ${r.bg} | ${r.ratio} | ${r.min} |`)
+  md.push("## Failing", "", "| Mode | Foreground | Background | Ratio | Min |", "|---|---|---|---|---|")
+  for (const r of failing) md.push(`| ${r.mode} | ${r.fg} | ${r.bg} | ${r.ratio} | ${r.min} |`)
   md.push("")
 }
 if (missing.length) {
-  md.push("## Missing roles", "", ...[...new Set(missing.map((r) => `- ${r.accent} ${r.mode}: ${r.fg} on ${r.bg}`))], "")
+  md.push("## Missing roles", "", ...[...new Set(missing.map((r) => `- ${r.mode}: ${r.fg} on ${r.bg}`))], "")
 }
-md.push("## Default style", "")
-md.push("### Neutral, status and tag roles (accent neutral)", "", "| Foreground | Background | Min | Light | Dark |", "|---|---|---|---|---|")
-const base = rows.filter((r) => r.accent === "neutral" && !ACCENT_ROLES.test(r.fg))
+md.push("## Role pairs", "", "| Foreground | Background | Min | Light | Dark |", "|---|---|---|---|---|")
 const keyed = new Map()
-for (const r of base) {
+for (const r of rows) {
   const k = `${r.fg}|${r.bg}|${r.min}`
   keyed.set(k, { ...(keyed.get(k) ?? {}), [r.mode]: r })
 }
@@ -170,23 +149,10 @@ for (const [k, m] of keyed) {
   const [fg, bg, min] = k.split("|")
   md.push(`| ${fg} | ${bg} | ${min} | ${cell(m.light)} | ${cell(m.dark)} |`)
 }
-md.push("", "### Accent roles per preset", "", "| Accent | Foreground | Background | Min | Light | Dark |", "|---|---|---|---|---|---|")
-for (const accent of [...PRESETS, ...Object.keys(CUSTOM)]) {
-  const accRows = rows.filter((r) => r.accent === accent && ACCENT_ROLES.test(r.fg))
-  const map = new Map()
-  for (const r of accRows) {
-    const k = `${r.fg}|${r.bg}|${r.min}`
-    map.set(k, { ...(map.get(k) ?? {}), [r.mode]: r })
-  }
-  for (const [k, m] of map) {
-    const [fg, bg, min] = k.split("|")
-    md.push(`| ${accent} | ${fg} | ${bg} | ${min} | ${cell(m.light)} | ${cell(m.dark)} |`)
-  }
-}
 md.push("")
 const out = md.join("\n")
 if (flag("--md")) fs.writeFileSync(flag("--md"), out + "\n")
 if (flag("--json")) fs.writeFileSync(flag("--json"), JSON.stringify(rows, null, 1))
 console.log(`${rows.length - missing.length} pairs, ${failing.length} failing, ${missing.length} missing`)
-for (const r of failing.slice(0, 60)) console.log(`  ✗ ${r.accent}/${r.mode} ${r.fg} on ${r.bg}: ${r.ratio} < ${r.min}`)
+for (const r of failing.slice(0, 60)) console.log(`  ✗ ${r.mode} ${r.fg} on ${r.bg}: ${r.ratio} < ${r.min}`)
 if ((failing.length || missing.length) && !args.includes("--no-fail")) process.exit(1)

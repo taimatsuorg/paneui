@@ -41,7 +41,6 @@
     "./blocks/signup-form/signup-form": "./src/blocks/signup-form/signup-form.tsx",
     "./blocks/swipeable-list/swipeable-list": "./src/blocks/swipeable-list/swipeable-list.tsx",
     "./blocks/task-row/task-row": "./src/blocks/task-row/task-row.tsx",
-    "./components/accent-picker": "./src/components/accent-picker.tsx",
     "./components/accordion": "./src/components/accordion.tsx",
     "./components/action-swap-blur": "./src/components/action-swap-blur.tsx",
     "./components/action-swap-roll": "./src/components/action-swap-roll.tsx",

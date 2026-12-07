@@ -1,9 +1,9 @@
 import { existsSync, readFileSync } from "node:fs"
 import path from "node:path"
 
-import { DEFAULT_ACCENT, DEFAULT_ICONS } from "./meta.js"
+import { DEFAULT_ICONS } from "./meta.js"
 import type { Project } from "./project.js"
-import { iconStyles, themePresets, type Registry, type RegistryIndex, type RegistryItem } from "./registry.js"
+import { iconStyles, type Registry, type RegistryIndex, type RegistryItem } from "./registry.js"
 
 /**
  * shadcn rewrites import paths to the project's aliases and may drop the client directive, so
@@ -131,7 +131,6 @@ export interface Detected {
   items: string[]
   templates: string[]
   theme: boolean
-  accent?: string
   icons?: string
 }
 
@@ -181,18 +180,6 @@ export async function detect(project: Project, registry: Registry, index: Regist
       result.theme = keys.length > 0 && keys.filter((k) => cssVarValue(css, k) !== null).length / keys.length >= 0.5
     } catch {
       // no theme item in this registry
-    }
-    if (result.theme) {
-      const { accents } = themePresets(index)
-      const matches = async (name: string) => {
-        try {
-          const vars = Object.entries((await registry.item(name)).cssVars?.light ?? {})
-          return vars.length > 0 && vars.every(([k, v]) => hasValue(css, k, v))
-        } catch {
-          return false
-        }
-      }
-      for (const a of accents) if (a !== DEFAULT_ACCENT && (await matches(`theme-${a}`))) result.accent = a
     }
   }
 

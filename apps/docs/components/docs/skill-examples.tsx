@@ -157,7 +157,7 @@ export const SKILL_EXAMPLES: Record<string, SkillExample> = {
       </div>
     ),
   },
-  "stay-at-or-under-22px": {
+  "stay-at-or-under-16px": {
     kind: "live",
     good: (
       <div className="flex w-60 flex-col gap-3 rounded-3xl bg-popover p-4 shadow-xl">

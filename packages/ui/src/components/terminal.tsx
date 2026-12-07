@@ -257,12 +257,12 @@ export function Terminal({ transport, className, fontSize = 12, autoFocus, onTit
         cancelAnimationFrame(frame)
       })
 
-      // Follow light/dark and accent changes on <html> and the OS scheme.
+      // Follow light/dark changes on <html> and the OS scheme.
       const retheme = () => {
         if (!disposed) term.options.theme = readTheme(root)
       }
       const mo = new MutationObserver(() => requestAnimationFrame(retheme))
-      mo.observe(root.ownerDocument.documentElement, { attributes: true, attributeFilter: ["class", "style", "data-accent", "data-theme"] })
+      mo.observe(root.ownerDocument.documentElement, { attributes: true, attributeFilter: ["class", "style", "data-theme"] })
       const mq = window.matchMedia("(prefers-color-scheme: dark)")
       mq.addEventListener("change", retheme)
       cleanups.push(() => {

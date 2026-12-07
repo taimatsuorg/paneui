@@ -1,4 +1,12 @@
 ---
-// Old color customization links land on Theming.
-return Astro.redirect("/docs/theming")
+import Base from "@/src/layouts/Base.astro"
+import ColorsPage from "@/components/pages/colors-page"
+import { docNav, siteNavGroups } from "@/lib/build"
+
+const nav = docNav("/docs/colors", ["components/pages/colors-page.tsx"])
+const site = { pathname: Astro.url.pathname, groups: siteNavGroups() }
 ---
+
+<Base title="Colors" description="Semantic surface, ink, border and status tokens.">
+  <ColorsPage client:load site={site} nav={nav} />
+</Base>

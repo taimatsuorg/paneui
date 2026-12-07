@@ -4,7 +4,6 @@ import type * as React from "react"
 
 import { CircleCheckIcon, CircleXIcon } from "kubai-icons-react/line"
 import { AgentSkill } from "@/components/docs/agent-skill"
-import type { TocEntry } from "@/components/docs/doc-toc"
 import { DocHeading } from "@/components/docs/doc-heading"
 import { Code, GuideH2, GuidePage } from "@/components/docs/guide-page"
 import { InstallCommand } from "@/components/docs/install-command"
@@ -55,19 +54,19 @@ const RULE_ZH: Record<number, { title: string; why: string }> = {
   },
   5: {
     title: "数据系列使用图表配色",
-    why: "八个固定色相在任何主题色和两种模式下表现一致，并让相邻系列保持区分。",
+    why: "八个固定色相在浅色与深色模式下表现一致，并让相邻系列保持区分。",
   },
   6: {
     title: "嵌套圆角保持同心",
     why: "子元素的圆角不跟随容器的曲线时，基于 `--radius` 就会显得不协调。",
   },
   7: {
-    title: "圆角不超过 22px",
-    why: "超过上限后容器会变成一团，嵌套部分也无法保持同心（圆弧上限 `1.375rem` / `22px`，支持 squircle 时缩放至 `2.2rem` / `35.2px`）。",
+    title: "圆角不超过 16px",
+    why: "超过上限后容器会变成一团，嵌套部分也无法保持同心（圆角上限 `1rem` / `16px`）。",
   },
   8: {
     title: "所有圆角都从基础圆角推导",
-    why: "基于 `--radius`（圆弧基准 `0.625rem`，squircle `1rem`）推导的变量让圆角保持统一，而不是写死的像素圆角。",
+    why: "基于 `--radius`（基准 `0.5rem`）推导的变量让圆角保持统一，而不是写死的像素圆角。",
   },
   9: {
     title: "使用界面文字层级",
@@ -286,21 +285,9 @@ function RuleExamples({ id, code }: { id: string; code: SkillData["code"] }) {
 
 export default function SkillPage({ site, data }: { site: SiteProps; data: SkillData }) {
   const groups = groupRules(data.rules)
-  const toc: TocEntry[] = [
-    { id: "installation", title: "Installation" },
-    { id: "check", title: { en: "Check", zh: "检查" } },
-    ...groups.flatMap((g) => [
-      { id: g.id, title: g.title },
-      ...g.rules.map((r) => ({
-        id: r.id,
-        title: { en: r.title.replace(/`/g, ""), zh: (RULE_ZH[r.n]?.title ?? r.title).replace(/`/g, "") },
-        depth: 2 as const,
-      })),
-    ]),
-  ]
   return (
     <SiteRoot {...site}>
-    <GuidePage href="/docs/skill" nav={data.nav} toc={toc}>
+    <GuidePage href="/docs/skill" nav={data.nav}>
       <section className="flex flex-col gap-4">
         <GuideH2 id="installation">Installation</GuideH2>
         <AgentSkill name="paneui-design" skill={data.skill} html={data.skillHtml} />

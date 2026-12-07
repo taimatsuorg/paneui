@@ -1,6 +1,6 @@
 import { NAMESPACE } from "./meta.js"
 import { Project, type Lockfile } from "./project.js"
-import { Registry, iconStyles, resolveRegistry, themePresets, type RegistryIndex } from "./registry.js"
+import { Registry, iconStyles, resolveRegistry, type RegistryIndex } from "./registry.js"
 import { suggest } from "./search.js"
 import { CliError } from "./ui.js"
 
@@ -33,13 +33,11 @@ export function assertKnown(index: RegistryIndex, names: string[]) {
   throw new CliError(`Not in the registry: ${lines.join("; ")}`)
 }
 
-export type ItemKind = "item" | "accent" | "icons" | "theme"
+export type ItemKind = "item" | "icons" | "theme"
 
-/** Theme presets and icon styles are recorded separately so `update` can re-apply them last. */
+/** Icon styles are recorded separately so `update` can re-apply them last. */
 export function classify(index: RegistryIndex, name: string): ItemKind {
   if (name === "theme") return "theme"
-  const { accents } = themePresets(index)
-  if (name.startsWith("theme-") && accents.includes(name.slice("theme-".length))) return "accent"
   if (iconStyles(index).includes(name)) return "icons"
   return "item"
 }

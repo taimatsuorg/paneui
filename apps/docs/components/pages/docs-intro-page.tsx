@@ -60,8 +60,8 @@ const PRINCIPLES: { title: { en: string; zh: string }; body: { en: string; zh: s
   {
     title: { en: "Tokens only", zh: "只用变量" },
     body: {
-      en: "Components read theme tokens, never raw colours, so a theme or accent change restyles everything at once. Lint rules enforce it.",
-      zh: "组件读取主题变量，从不使用原始颜色，因此更换主题或主题色会一次性更新所有样式。Lint 规则会强制这一点。",
+      en: "Components read theme tokens, never raw colours, so a mode or token update restyles everything at once. Lint rules enforce it.",
+      zh: "组件读取主题变量，从不使用原始颜色，因此模式切换或变量更新会一次性应用到全部界面。Lint 规则会强制这一点。",
     },
   },
 ]
@@ -69,19 +69,11 @@ const PRINCIPLES: { title: { en: string; zh: string }; body: { en: string; zh: s
 export type DocsIntroData = { nav: DocNav; groups: { category: string; count: number }[] }
 
 export default function DocsIntroPage({ site, data }: { site: SiteProps; data: DocsIntroData }) {
-  const toc = [
-    { id: "principles", title: { en: "Principles", zh: "设计原则" } },
-    { id: "whats-inside", title: { en: "What's inside", zh: "包含内容" } },
-    { id: "stack", title: { en: "Stack", zh: "技术栈" } },
-    { id: "quick-start", title: { en: "Quick start", zh: "快速开始" } },
-  ]
-
   return (
     <SiteRoot {...site}>
     <GuidePage
       href="/docs"
       nav={data.nav}
-      toc={toc}
       lede={{ en: "React components you own and edit.", zh: "将组件源码加入你的项目。" }}
     >
       <div className="flex flex-col gap-4 text-muted-foreground">

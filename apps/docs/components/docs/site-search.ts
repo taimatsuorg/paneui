@@ -9,7 +9,7 @@ import { useT } from "@/lib/site-locale"
 
 import { categoryIcons, ComponentsIcon, guideIcons } from "./category-icons"
 import type { DocsSection, NavGroup } from "./docs-nav"
-import { COMPONENTS_HREF, GUIDE_PAGES, ICONS_HREF, TEMPLATES_HREF } from "./docs-pages"
+import { COMPONENTS_HREF, FOUNDATION_PAGES, GUIDE_PAGES, ICONS_HREF, OVERVIEW_HREF, OVERVIEW_TITLE, TEMPLATES_HREF } from "./docs-pages"
 
 export const HEADER_LINKS: readonly { id: DocsSection; label: string; href: string }[] = [
   { id: "docs", label: "Docs", href: "/docs" },
@@ -33,6 +33,14 @@ export function useSiteSearchItems(groups: NavGroup[]): CommandPaletteItem[] {
   return React.useMemo<CommandPaletteItem[]>(() => {
     const go = (href: string) => () => router.push(href)
     return [
+      {
+        id: OVERVIEW_HREF,
+        label: label(OVERVIEW_TITLE),
+        group: label("Getting started"),
+        icon: guideIcons["/docs"],
+        keywords: ["overview", "home", "bento", "showcase"],
+        onSelect: go(OVERVIEW_HREF),
+      },
       ...GUIDE_PAGES.map((p) => ({
         id: p.href,
         label: label(p.title),
@@ -41,18 +49,26 @@ export function useSiteSearchItems(groups: NavGroup[]): CommandPaletteItem[] {
         keywords: [...p.keywords, t(p.description)],
         onSelect: go(p.href),
       })),
+      ...FOUNDATION_PAGES.map((p) => ({
+        id: p.href,
+        label: label(p.title),
+        group: label("Foundations"),
+        icon: guideIcons[p.href] ?? categoryIcons.Foundations,
+        keywords: [...p.keywords, t(p.description)],
+        onSelect: go(p.href),
+      })),
       {
         id: COMPONENTS_HREF,
         label: label("Components overview"),
-        group: label("Getting started"),
+        group: label("Components"),
         icon: ComponentsIcon,
-        keywords: ["components", "all", "gallery", "previews", "home"],
+        keywords: ["components", "all", "gallery", "previews"],
         onSelect: go(COMPONENTS_HREF),
       },
       {
         id: TEMPLATES_HREF,
         label: label("All templates"),
-        group: label("Getting started"),
+        group: label("Templates"),
         icon: categoryIcons.Templates,
         keywords: ["templates", "apps", "saas", "vscode", "workspace", "chat"],
         onSelect: go(TEMPLATES_HREF),

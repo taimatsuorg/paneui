@@ -49,5 +49,4 @@ stop.
 ## Light and dark
 
 Every change must look right with and without `.dark` on `<html>`. Use tokens, not `dark:` overrides with
-palette colours. Check both themes, an accent preset and the smallest and largest radius before you
-finish.
+palette colours. Check both modes before you finish.

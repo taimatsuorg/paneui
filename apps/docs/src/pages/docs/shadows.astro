@@ -1,0 +1,12 @@
+---
+import Base from "@/src/layouts/Base.astro"
+import ShadowsPage from "@/components/pages/shadows-page"
+import { docNav, siteNavGroups } from "@/lib/build"
+
+const nav = docNav("/docs/shadows", ["components/pages/shadows-page.tsx"])
+const site = { pathname: Astro.url.pathname, groups: siteNavGroups() }
+---
+
+<Base title="Shadows" description="Four elevation levels with inset hairlines in light and dark modes.">
+  <ShadowsPage client:load site={site} nav={nav} />
+</Base>

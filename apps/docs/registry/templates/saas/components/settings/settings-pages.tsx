@@ -4,7 +4,6 @@ import * as React from "react"
 import { useRouter } from "next/navigation"
 
 import { CreditCardIcon, DownloadIcon, MailIcon, PlusIcon, TrashIcon, UploadIcon, UsersIcon } from "kubai-icons-react/line"
-import { AccentPicker } from "@paneui/ui/components/accent-picker"
 import { Avatar, AvatarFallback } from "@paneui/ui/components/avatar"
 import { Badge } from "@paneui/ui/components/badge"
 import { Button } from "@paneui/ui/components/button"
@@ -828,7 +827,7 @@ export function NotificationSettings() {
 
 /* ───────────────────────── Appearance ───────────────────────── */
 
-/** `/dashboard/settings/appearance`: theme and accent (the theme's accent presets). */
+/** `/dashboard/settings/appearance`: light and dark interface preferences. */
 export function AppearanceSettings() {
   const { theme, setTheme } = useThemeToggle()
   return (
@@ -847,13 +846,6 @@ export function AppearanceSettings() {
             <SegmentedControlItem value="light">Light</SegmentedControlItem>
             <SegmentedControlItem value="dark">Dark</SegmentedControlItem>
           </SegmentedControl>
-        </SettingsRow>
-        <SettingsRow>
-          <SettingsRowText>
-            <SettingsRowTitle>Accent colour</SettingsRowTitle>
-            <SettingsRowDescription>Buttons, focus rings, links and selection.</SettingsRowDescription>
-          </SettingsRowText>
-          <AccentPicker showLabels />
         </SettingsRow>
         <SettingsRow>
           <SettingsRowText>

@@ -14,40 +14,32 @@ import { GithubLogo, PaneuiLogo } from "@/components/brand/paneui-logo"
 import { Button } from "@paneui/ui/components/button"
 import { Drawer, DrawerContent, DrawerTitle } from "@paneui/ui/components/drawer"
 import { Kbd } from "@paneui/ui/components/kbd"
-import { ThemeSwitch } from "@paneui/ui/components/theme-toggle"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@paneui/ui/components/tooltip"
 
-import { DocsNav, normalizePath, sectionOf, type NavGroup } from "./docs-nav"
-import { COMPONENTS_HREF } from "./docs-pages"
+import { DocsNav, normalizePath, type NavGroup } from "./docs-nav"
 import { LanguageToggle } from "./language-toggle"
-import { HEADER_LINKS, useIsMac, useSiteSearchItems } from "./site-search"
-import { AccentControl } from "./theme-controls"
-import { THEME_KEY } from "./theme-script"
+import { useIsMac, useSiteSearchItems } from "./site-search"
+import { ThemeSegmentedControl } from "./theme-controls"
 import { ThemeSync } from "./theme-sync"
 
 const GITHUB_URL = "https://github.com/taimatsuorg/paneui"
 
-const headerLink =
-  "rounded-md px-2 py-1 text-ui font-medium text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring aria-[current=page]:text-foreground"
-
-/** Mark plus wordmark; the mark is the favicon and the registry logo. */
 function Brand() {
   return (
     <Link
       href="/"
-      className="-ms-1 flex h-8 items-center gap-2 rounded-lg ps-1 pe-2 text-ui-lg font-semibold outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      className="flex h-7 items-center gap-2 rounded-control-md px-1.5 text-ui-lg font-semibold text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
-      <PaneuiLogo size={20} className="text-foreground" />
-      PaneUI
+      <PaneuiLogo size={18} className="text-foreground" />
+      <span>PaneUI</span>
     </Link>
   )
 }
 
-/*
- * Docs chrome: one white surface split by hairlines. The header's brand column is exactly the
- * sidebar's width and starts on the sidebar's content edge; the header tabs share the sidebar's
- * active treatment (a 2px indicator line, on the bottom edge here and the guide line there).
- * Notes: apps/docs/README.md.
+/**
+ * Full-site shell: bg-shell left sidebar (sticky on desktop, Drawer on mobile) with global search,
+ * flat category navigation, and mode/language footer controls; unboxed bg-shell for / (Bento grid)
+ * and inset bg-surface-recessed rounded-3xl container for /docs/*.
  */
 export function SiteShell({ groups, children }: { groups: NavGroup[]; children: React.ReactNode }) {
   const t = useT()
@@ -62,11 +54,9 @@ export function SiteShell({ groups, children }: { groups: NavGroup[]; children: 
   const [drawerOpen, setDrawerOpen] = React.useState(false)
 
   const items = useSiteSearchItems(groups)
-
   const shortcut = mac ? "⌘K" : "Ctrl K"
-  const section = sectionOf(pathname, groups)
-  // The gallery is a full-width grid with its own category row, so it drops the sidebar.
-  const gallery = pathname === COMPONENTS_HREF
+  const isHome = pathname === "/"
+
   const openSearch = React.useCallback(() => {
     setDrawerOpen(false)
     setSearchOpen(true)
@@ -74,104 +64,149 @@ export function SiteShell({ groups, children }: { groups: NavGroup[]; children: 
 
   return (
     <LocaleProvider locale={locale}>
-      <div data-slot="docs-shell" className="min-h-svh bg-background text-foreground">
-        {/* A theme or accent picked in another tab applies here too. */}
+      <div data-slot="docs-shell" className="flex min-h-dvh flex-col bg-shell text-foreground md:flex-row">
         <ThemeSync />
-        <header className="sticky top-0 z-40 flex h-12 items-center gap-2 border-b border-border bg-background px-3 lg:px-4">
-          <Button variant="ghost" size="icon-sm" aria-label={label("Open navigation")} onClick={() => setDrawerOpen(true)} className="lg:hidden">
+
+        {/* Mobile header */}
+        <header className="sticky top-0 z-30 flex h-12 items-center gap-2 bg-shell px-3 md:hidden">
+          <Button
+            variant="ghost"
+            size="icon-sm"
+            aria-label={label("Open navigation")}
+            onClick={() => setDrawerOpen(true)}
+          >
             <MenuIcon />
           </Button>
           <Brand />
-          <nav aria-label={label("Main")} className="ms-4 flex items-center gap-0.5 max-md:hidden">
-            {HEADER_LINKS.map((l) => (
-              <Link key={l.id} href={l.href} aria-current={section === l.id ? "page" : undefined} className={headerLink}>
-                {label(l.label)}
-              </Link>
-            ))}
-          </nav>
-
-          <div className="ms-auto flex items-center gap-1">
+          <div className="ms-auto flex items-center gap-1.5">
             <Button
-              variant="secondary"
-              size="sm"
-              onClick={openSearch}
+              variant="ghost"
+              size="icon-sm"
               aria-label={label("Search docs")}
               aria-keyshortcuts={mac ? "Meta+K" : "Control+K"}
-              // eslint-disable-next-line shadcn/no-restyle -- header search morphs from an icon button (below lg) to a field (lg+)
-              className="me-1 w-7 justify-center px-0 text-muted-foreground lg:w-56 lg:justify-start lg:ps-2 lg:pe-1"
+              onClick={openSearch}
             >
               <SearchIcon />
-              <span className="hidden lg:inline">{label("Search docs…")}</span>
-              <Kbd size="sm" className="ms-auto hidden lg:inline-flex">
-                {shortcut}
-              </Kbd>
             </Button>
+            <ThemeSegmentedControl />
+          </div>
+        </header>
+
+        {/* Desktop sidebar */}
+        <aside className="sticky top-0 hidden h-dvh w-60 shrink-0 flex-col gap-2.5 bg-shell px-3 py-3 md:flex">
+          <div className="flex items-center justify-between gap-2">
+            <Brand />
             <Tooltip>
               <TooltipTrigger
                 render={
                   <Button
                     variant="ghost"
-                    size="icon-sm"
+                    size="icon-xs"
                     nativeButton={false}
                     render={<a href={GITHUB_URL} target="_blank" rel="noreferrer" />}
                     aria-label={label("GitHub repository")}
+                    className="text-muted-foreground hover:text-foreground"
                   />
                 }
               >
-                <GithubLogo className="size-4.5" />
+                <GithubLogo className="size-4" />
               </TooltipTrigger>
               <TooltipContent side="bottom">GitHub</TooltipContent>
             </Tooltip>
-            <AccentControl />
-            <LanguageToggle />
-            <ThemeSwitch storageKey={THEME_KEY} className="ms-1" />
           </div>
-        </header>
 
-        <div className="flex">
-          {!gallery && (
-          <aside
-            // Fills the viewport under the header and sticks while the page scrolls.
-            style={{ "--docs-aside-h": "calc(100svh - 3rem)" } as React.CSSProperties}
-            className="sticky top-12 hidden h-(--docs-aside-h) w-64 shrink-0 flex-col border-e border-border/70 bg-shell lg:flex"
+          <button
+            type="button"
+            onClick={openSearch}
+            aria-label={label("Search docs")}
+            aria-keyshortcuts={mac ? "Meta+K" : "Control+K"}
+            className="flex h-8 w-full cursor-pointer items-center gap-2 rounded-control bg-card px-2.5 text-ui text-muted-foreground shadow-raised transition-colors outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
           >
-            <DocsNav groups={groups} pathname={pathname} onSearch={openSearch} searchShortcut={shortcut} />
-          </aside>
-          )}
+            <SearchIcon className="size-3.5 shrink-0" />
+            <span className="truncate">{label("Search docs…")}</span>
+            <Kbd size="sm" className="ms-auto shrink-0">
+              {shortcut}
+            </Kbd>
+          </button>
 
-          <main className="min-w-0 flex-1">
-            <div className="px-5 py-8 sm:px-8 lg:px-10 lg:py-10">
-              <div className={gallery ? "mx-auto w-full max-w-(--breakpoint-2xl)" : "mx-auto w-full max-w-6xl"}>{children}</div>
-            </div>
-          </main>
+          <div className="min-h-0 flex-1 overflow-y-auto pe-0.5">
+            <DocsNav groups={groups} pathname={pathname} />
+          </div>
+
+          <div className="flex items-center justify-between gap-1.5 pt-1">
+            <ThemeSegmentedControl />
+            <LanguageToggle />
+          </div>
+        </aside>
+
+        {/* Content pane: unboxed Bento canvas on /, inset rounded container on /docs/* */}
+        <div className="flex min-w-0 flex-1 flex-col">
+          {isHome ? (
+            <main id="main" className="flex-1 p-2 md:p-3">
+              {children}
+            </main>
+          ) : (
+            <main
+              id="main"
+              className="flex-1 overflow-x-clip bg-surface-recessed shadow-raised md:my-1.5 md:me-1.5 md:rounded-3xl"
+            >
+              {children}
+            </main>
+          )}
         </div>
 
+        {/* Mobile navigation drawer */}
         <Drawer side="left" open={drawerOpen} onOpenChange={setDrawerOpen}>
           <DrawerContent
-            className="w-80"
-            // a link inside the drawer navigates, so the drawer has done its job
+            className="w-72 p-0"
             onClickCapture={(e) => {
               if ((e.target as HTMLElement).closest("a[href]")) setDrawerOpen(false)
             }}
           >
-            <div className="flex h-14 shrink-0 items-center px-4">
-              <DrawerTitle className="flex items-center gap-2 text-ui-lg font-semibold">
-                <PaneuiLogo size={20} />
-                PaneUI
-              </DrawerTitle>
+            <div className="flex h-full flex-col bg-shell">
+              <div className="flex h-12 shrink-0 items-center justify-between px-4">
+                <DrawerTitle className="flex items-center gap-2 text-ui-lg font-semibold">
+                  <PaneuiLogo size={18} />
+                  PaneUI
+                </DrawerTitle>
+                <Button
+                  variant="ghost"
+                  size="icon-xs"
+                  nativeButton={false}
+                  render={<a href={GITHUB_URL} target="_blank" rel="noreferrer" />}
+                  aria-label={label("GitHub repository")}
+                >
+                  <GithubLogo className="size-4" />
+                </Button>
+              </div>
+              <div className="px-3 pb-2">
+                <button
+                  type="button"
+                  onClick={openSearch}
+                  aria-label={label("Search docs")}
+                  className="flex h-8 w-full cursor-pointer items-center gap-2 rounded-control bg-card px-2.5 text-ui text-muted-foreground shadow-raised outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <SearchIcon className="size-3.5 shrink-0" />
+                  <span className="truncate">{label("Search docs…")}</span>
+                </button>
+              </div>
+              <div className="min-h-0 flex-1 overflow-y-auto px-3">
+                <DocsNav groups={groups} pathname={pathname} />
+              </div>
+              <div className="flex items-center justify-between gap-2 border-t border-border px-3 py-2.5">
+                <ThemeSegmentedControl />
+                <LanguageToggle />
+              </div>
             </div>
-            <nav aria-label={label("Main")} className="flex gap-1 px-3 pb-1">
-              {HEADER_LINKS.map((l) => (
-                <Link key={l.id} href={l.href} aria-current={section === l.id ? "page" : undefined} className={headerLink}>
-                  {label(l.label)}
-                </Link>
-              ))}
-            </nav>
-            <DocsNav groups={groups} pathname={pathname} onSearch={openSearch} searchShortcut={shortcut} showSearch variant="default" />
           </DrawerContent>
         </Drawer>
 
-        <CommandPalette items={items} open={searchOpen} onOpenChange={setSearchOpen} placeholder={label("Search docs and components…")} />
+        <CommandPalette
+          items={items}
+          open={searchOpen}
+          onOpenChange={setSearchOpen}
+          placeholder={label("Search docs and components…")}
+        />
       </div>
     </LocaleProvider>
   )

@@ -18,7 +18,7 @@ export default async function Image() {
 }`,
   },
   examples: [
-    { id: "modes", title: { en: "Accents and Modes", zh: "主题色与模式" },  },
+    { id: "modes", title: { en: "Light and Dark Modes", zh: "浅色与深色模式" } },
     { id: "image", title: { en: "Background", zh: "背景" }, description: { en: "Use a photo or your own palette behind the title.", zh: "标题背后放图片或自定义配色时使用。" } },
     { id: "cover-art", title: { en: "Cover Art", zh: "封面" },  },
     { id: "cjk", title: { en: "CJK Titles", zh: "中日韩文标题" } },
@@ -46,7 +46,7 @@ export default async function Image() {
     },
     {
       title: "Colours",
-      body: { en: "`OG_IMAGE_TOKENS` holds the theme's background, card, foreground, muted foreground, border and primary roles for every accent in both modes. It is generated from the theme, with translucent roles flattened over the background and wide-gamut values converted to sRGB, so a theme update reaches the image when you reinstall it. `colors` overrides single roles.", zh: "`OG_IMAGE_TOKENS` 保存主题的背景、卡片、前景、柔和前景、边框和主色角色，用于两种模式下每个主题色。它从主题生成，半透明角色在背景上展平，宽色域值转换为 sRGB，因此重新安装图像时主题更新会到达图像。`colors` 覆盖单个角色。" },
+      body: { en: "`OG_IMAGE_TOKENS` holds the theme's background, card, foreground, muted foreground, border and primary roles in both light and dark modes. It is generated from the theme, with translucent roles flattened over the background and wide-gamut values converted to sRGB, so a theme update reaches the image when you reinstall it. `colors` overrides single roles.", zh: "`OG_IMAGE_TOKENS` 保存浅色与深色模式下主题的背景、卡片、前景、柔和前景、边框和主色角色。它从主题生成，半透明角色在背景上展平，宽色域值转换为 sRGB，因此重新安装图像时主题更新会到达图像。`colors` 覆盖单个角色。" },
     },
     {
       title: "Images",
@@ -70,12 +70,11 @@ export default async function Image() {
         { name: "logo", type: "string", description: { en: "Square image beside the site name.", zh: "站点名称旁的方形图像。" } },
         { name: "date", type: "string", description: { en: "Shown as given, so format it in the page's language.", zh: "按给定内容显示，因此使用页面语言格式化。" } },
         { name: "tags", type: "string[]", description: { en: "The first three are shown.", zh: "显示前三个。" } },
-        { name: "accent", type: `"blue" | "neutral" | "green" | "orange" | "rose" | "violet"`, default: `"blue"`, description: { en: "The theme accent preset.", zh: "主题主题色预设。" } },
         { name: "mode", type: `"light" | "dark"`, default: `"light"`, description: { en: "The theme mode.", zh: "主题模式。" } },
-        { name: "palette", type: `string[] | "random"`, description: { en: "Hex colours for the shader backdrop, or a random set. Defaults to the accent.", zh: "着色器背景的十六进制颜色，或随机集。默认为主题色。" } },
+        { name: "palette", type: `string[] | "random"`, description: { en: "Hex colours for the shader backdrop, or a random set. Defaults to the theme's primary colour ramp.", zh: "着色器背景的十六进制颜色，或随机集。默认为主色色阶。" } },
         { name: "seed", type: "string", description: { en: "Picks the random palette and layout. Defaults to `title`.", zh: "选择随机调色板和布局。默认为 `title`。" } },
         { name: "image", type: "string", description: { en: "Background image URL or data URI (PNG or JPEG) instead of the shader, under a wash that keeps text readable.", zh: "背景图像 URL 或数据 URI（PNG 或 JPEG）代替着色器，在保持文本可读的洗色下。" } },
-        { name: "colors", type: "Partial<OgImageColors>", description: { en: "Overrides for single roles, on top of the accent and mode.", zh: "在主题色和模式之上覆盖单个角色。" } },
+        { name: "colors", type: "Partial<OgImageColors>", description: { en: "Overrides for single roles, on top of the active mode.", zh: "在当前模式之上覆盖单个角色。" } },
         { name: "fontFamily", type: "string", description: { en: "The family name the fonts were registered under.", zh: "字体注册时使用的家族名称。" } },
         { name: "style", type: "React.CSSProperties", description: { en: "Merged onto the root, for a background image or a renderer quirk.", zh: "合并到根上，用于背景图像或渲染器怪癖。" } },
       ],
@@ -87,8 +86,7 @@ export default async function Image() {
       props: [
         { name: "seed", type: "string", description: { en: "Keeps the random palette and layout stable.", zh: "保持随机调色板和布局稳定。" } },
         { name: "image", type: "string", description: { en: "Image URL or data URI drawn edge to edge. Wins over the shader.", zh: "边缘到边缘绘制的图像 URL 或数据 URI。优先于着色器。" } },
-        { name: "palette", type: `string[] | "random"`, description: { en: "Hex colours, or a random set. Defaults to random with `seed`, else the accent.", zh: "十六进制颜色，或随机集。默认为带有 `seed` 的随机，否则为主题色。" } },
-        { name: "accent", type: "OgImageAccent", default: `"blue"`, description: { en: "The theme accent preset.", zh: "主题主题色预设。" } },
+        { name: "palette", type: `string[] | "random"`, description: { en: "Hex colours, or a random set. Defaults to random with `seed`, else the theme's primary colour ramp.", zh: "十六进制颜色，或随机集。默认为带有 `seed` 的随机，否则为主色色阶。" } },
         { name: "mode", type: `"light" | "dark"`, default: `"light"`, description: { en: "The theme mode.", zh: "主题模式。" } },
         { name: "width", type: "number", default: "1200", description: { en: "Width in px.", zh: "宽度，单位为 px。" } },
         { name: "height", type: "number", default: "630", description: { en: "Height in px.", zh: "高度，单位为 px。" } },
@@ -101,12 +99,12 @@ export default async function Image() {
     },
     {
       name: "ogImageColors",
-      description: { en: "`ogImageColors(accent, mode, overrides?)` returns the colours the card draws with.", zh: "`ogImageColors(accent, mode, overrides?)` 返回卡片绘制使用的颜色。" },
+      description: { en: "`ogImageColors(mode, overrides?)` returns the colours the card draws with.", zh: "`ogImageColors(mode, overrides?)` 返回卡片绘制使用的颜色。" },
       props: [],
     },
     {
       name: "OG_IMAGE_TOKENS",
-      description: { en: "The generated map, `OG_IMAGE_TOKENS[accent][mode]`, with `background`, `card`, `foreground`, `mutedForeground`, `border`, `primary`, `primaryForeground`, `primarySubtle` and `primaryBorder` as opaque hex.", zh: "生成的地图 `OG_IMAGE_TOKENS[accent][mode]`，其中 `background`、`card`、`foreground`、`mutedForeground`、`border`、`primary`、`primaryForeground`、`primarySubtle` 和 `primaryBorder` 为不透明十六进制。" },
+      description: { en: "The generated map, `OG_IMAGE_TOKENS[mode]`, with `background`, `card`, `foreground`, `mutedForeground`, `border`, `primary`, `primaryForeground`, `primarySubtle` and `primaryBorder` as opaque hex.", zh: "生成的映射 `OG_IMAGE_TOKENS[mode]`，其中 `background`、`card`、`foreground`、`mutedForeground`、`border`、`primary`、`primaryForeground`、`primarySubtle` 和 `primaryBorder` 为不透明十六进制。" },
       props: [],
     },
     {

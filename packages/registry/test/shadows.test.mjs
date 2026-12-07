@@ -86,34 +86,34 @@ test("shadow hairline rings use inset in the default theme so overflow container
   assertInsetRings("registry theme (dark)", theme.cssVars.dark)
 })
 
-test("default theme uses 0.625rem circular base (1.375rem cap) with @supports corner-shape: squircle scaling and clamped control radii", () => {
+test("default theme uses 0.5rem circular base (1rem cap) without squircle overrides and keeps clamped control radii", () => {
   const globalsSrc = fs.readFileSync(path.join(root, "packages/tokens/styles/globals.css"), "utf8")
   const globalsBlocks = parseBlocks(globalsSrc)
   const light = mergeVars(globalsBlocks, (s) => s === ":root")
-  assert.equal(light.radius, "0.625rem")
-  assert.equal(light["radius-max"], "1.375rem")
-  assert.match(globalsSrc, /@supports \(corner-shape: squircle\)[\s\S]*?--radius:\s*1rem;/)
-  assert.match(globalsSrc, /@supports \(corner-shape: squircle\)[\s\S]*?--radius-max:\s*2\.2rem;/)
-  assert.match(globalsSrc, /corner-shape:\s*squircle;/)
+  assert.equal(light.radius, "0.5rem")
+  assert.equal(light["radius-max"], "1rem")
+  assert.doesNotMatch(globalsSrc, /corner-shape:\s*squircle/)
   assert.doesNotMatch(globalsSrc, /html\[data-radius/)
-  assert.doesNotMatch(globalsSrc, /theme-(paper|studio)\.css/)
+  assert.doesNotMatch(globalsSrc, /html\[data-accent/)
+  assert.doesNotMatch(globalsSrc, /theme-(paper|studio|accents)\.css/)
 
   const manifest = JSON.parse(fs.readFileSync(path.join(root, "packages/registry/registry.json"), "utf8"))
   const theme = manifest.items.find((item) => item.name === "theme")
-  assert.equal(theme.cssVars.theme.radius, "0.625rem")
-  assert.equal(theme.cssVars.light.radius, "0.625rem")
-  assert.equal(theme.cssVars.light["radius-max"], "1.375rem")
-  assert.ok(theme.css["@supports (corner-shape: squircle)"], "theme css must export @supports (corner-shape: squircle)")
-  for (const removed of ["theme-paper", "theme-radii", "icon-chip"]) {
+  assert.equal(theme.cssVars.theme.radius, "0.5rem")
+  assert.equal(theme.cssVars.light.radius, "0.5rem")
+  assert.equal(theme.cssVars.light["radius-max"], "1rem")
+  assert.equal(theme.css["@supports (corner-shape: squircle)"], undefined)
+  for (const removed of ["theme-paper", "theme-radii", "theme-accents", "accent-picker", "icon-chip"]) {
     assert.equal(manifest.items.some((i) => i.name === removed), false, `${removed} must be removed`)
   }
-  assert.equal(manifest.items.some((i) => i.name.startsWith("theme-radius-")), false, "theme-radius-* items must be removed")
+  assert.equal(manifest.items.some((i) => i.name.startsWith("theme-radius-") || /^theme-(neutral|blue|green|orange|rose|violet)$/.test(i.name)), false, "theme-radius-* and multi-accent preset items must be removed")
   assert.equal(
-    manifest.items.some((i) => (i.registryDependencies ?? []).some((d) => d.includes("icon-chip"))),
+    manifest.items.some((i) => (i.registryDependencies ?? []).some((d) => d.includes("icon-chip") || d.includes("accent-picker"))),
     false,
-    "no item may depend on @paneui/icon-chip",
+    "no item may depend on @paneui/icon-chip or @paneui/accent-picker",
   )
   assert.equal(fs.existsSync(path.join(root, "apps/docs/public/r/icon-chip.json")), false, "public/r/icon-chip.json must be removed")
+  assert.equal(fs.existsSync(path.join(root, "apps/docs/public/r/accent-picker.json")), false, "public/r/accent-picker.json must be removed")
 
   const button = fs.readFileSync(path.join(root, "packages/ui/src/components/button.tsx"), "utf8")
   assert.match(button, /\brounded-control-md\b/)
@@ -129,25 +129,28 @@ test("default theme uses 0.625rem circular base (1.375rem cap) with @supports co
   assert.match(checkbox, /min\(calc\(var\(--radius\)\*0\.5\),6px\)/)
 })
 
-test("default theme uses pure achromatic surfaces, monochrome neutral ink, and royal blue preset", () => {
+test("default theme uses unified v3.0 achromatic surfaces and fixed primary tokens without accent presets", () => {
   const globalsBlocks = parseBlocks(fs.readFileSync(path.join(root, "packages/tokens/styles/globals.css"), "utf8"))
   const light = mergeVars(globalsBlocks, (s) => s === ":root")
   const dark = mergeVars(globalsBlocks, (s) => s === ".dark")
 
   assert.equal(light.background, "oklch(100% 0 0)")
-  assert.equal(light.shell, "oklch(97.6% 0 0)")
-  assert.equal(light.foreground, "oklch(10% 0 0)")
-  assert.equal(light.primary, "oklch(10% 0 0)")
+  assert.equal(light["surface-recessed"], "oklch(99.1% 0 0)")
+  assert.equal(light.shell, "oklch(97.3% 0 0)")
+  assert.equal(light.foreground, "oklch(24.3% 0 0)")
+  assert.equal(light.primary, "oklch(14% 0 0)")
 
-  assert.equal(dark.background, "oklch(14.5% 0 0)")
-  assert.equal(dark.card, "oklch(20.5% 0 0)")
-  assert.equal(dark.popover, "oklch(26.8% 0 0)")
-  assert.equal(dark.foreground, "oklch(98.5% 0 0)")
-  assert.equal(dark.primary, "oklch(98.5% 0 0)")
+  assert.equal(dark.background, "oklch(15% 0 0)")
+  assert.equal(dark["surface-recessed"], "oklch(17.8% 0 0)")
+  assert.equal(dark.shell, "oklch(0% 0 0)")
+  assert.equal(dark.card, "oklch(21.3% 0 0)")
+  assert.equal(dark.popover, "oklch(25.2% 0 0)")
+  assert.equal(dark.foreground, "oklch(95% 0 0)")
+  assert.equal(dark.primary, "oklch(96% 0 0)")
 
+  assert.equal(fs.existsSync(path.join(root, "packages/tokens/styles/theme-accents.css")), false)
   const manifest = JSON.parse(fs.readFileSync(path.join(root, "packages/registry/registry.json"), "utf8"))
-  const blue = manifest.items.find((i) => i.name === "theme-blue")
-  assert.equal(blue.cssVars.light.primary, "oklch(54.61% 0.2152 262.88)")
+  assert.equal(manifest.items.some((i) => i.name === "theme-blue"), false)
 })
 
 test("tables use clean horizontal row hairlines, opaque sticky/pinned tokens, and enhanced interactions", () => {
@@ -384,12 +387,6 @@ test("agent-workspace supports unpinned empty slot, ghost bot avatars, project c
   assert.match(chatStage, /Manage Plugins &amp; MCPs/)
   assert.doesNotMatch(chatStage, /\bparentThread\b/)
 
-  const globals = fs.readFileSync(path.join(root, "packages/tokens/styles/globals.css"), "utf8")
-  assert.match(globals, /after:rounded[^\n]+::after[\s\S]{0,80}corner-shape:\s*squircle;/)
-
-  const genTheme = fs.readFileSync(path.join(root, "tooling/scripts/gen-theme.mjs"), "utf8")
-  assert.match(genTheme, /after:rounded[^\n]+::after[\s\S]{0,80}"corner-shape":\s*"squircle"/)
-
   const editedFilesCard = fs.readFileSync(path.join(root, "packages/ui/src/components/edited-files-card.tsx"), "utf8")
   assert.match(editedFilesCard, /frame-xl frame-inset-2/)
   assert.doesNotMatch(editedFilesCard, /frame-3xl frame-inset-2/)
@@ -434,16 +431,9 @@ test("resizable collapse sync, seam-free file/project trees, and updated agent-w
   assert.doesNotMatch(dock, /\bpreviews\b/)
 })
 
-test("rounded-[inherit] preserves parent corner-shape for circular avatars and collapsed AppShell rails stay scrollbar-free and aligned", () => {
+test("collapsed AppShell rails stay scrollbar-free and circular radius scaling omits squircle overrides", () => {
   const globals = fs.readFileSync(path.join(root, "packages/tokens/styles/globals.css"), "utf8")
-  assert.match(globals, /:not\(\.rounded-\\\[inherit\\\]\)/)
-  assert.match(globals, /:not\(\[class\*="after:rounded-\[inherit\]"\]\)::after/)
-  assert.match(globals, /\[class\*="after:rounded-\[inherit\]"\]::after[\s\S]{0,40}corner-shape:\s*inherit;/)
-
-  const genTheme = fs.readFileSync(path.join(root, "tooling/scripts/gen-theme.mjs"), "utf8")
-  assert.match(genTheme, /:not\(\.rounded-\\\\\[inherit\\\\\]\)/)
-  assert.match(genTheme, /:not\(\[class\*="after:rounded-\[inherit\]"\]\)::after/)
-  assert.match(genTheme, /\[class\*="after:rounded-\[inherit\]"\]::after[\s\S]{0,60}"corner-shape":\s*"inherit"/)
+  assert.doesNotMatch(globals, /corner-shape:\s*squircle/)
 
   const appShell = fs.readFileSync(path.join(root, "packages/ui/src/components/app-shell.tsx"), "utf8")
   assert.match(appShell, /"--app-shell-sidebar-icon-width":\s*"3\.25rem"/)
@@ -466,10 +456,8 @@ test("cards use uniform shadow-border across all edges instead of bottom-weighte
   assert.doesNotMatch(card, /\bshadow-raised(?!-hover)\b/)
 })
 
-test("global elevation tokens keep uniform edge symmetry without asymmetrical bottom strokes or 0.5px bevels", () => {
-  const tokens = ["shadow-border", "shadow-default", "shadow-lg", "shadow-xl", "skeuo-raised-hover", "skeuo-primary"]
-  const badLayer = /\b(?:0\s+1px\s+0|0\s+1px\s+2px|0\s+1px\s+3px|0\s+2px\s+4px|inset\s+0\s+0\.5px\s+0)\b/
-
+test("global elevation tokens define all four shadow levels with inset hairlines in light and dark modes", () => {
+  const insetTokens = ["shadow-border", "shadow-default", "shadow-lg", "shadow-xl"]
   const globalsBlocks = parseBlocks(fs.readFileSync(path.join(root, "packages/tokens/styles/globals.css"), "utf8"))
   const manifest = JSON.parse(fs.readFileSync(path.join(root, "packages/registry/registry.json"), "utf8"))
   const theme = manifest.items.find((item) => item.name === "theme")
@@ -480,26 +468,27 @@ test("global elevation tokens keep uniform edge symmetry without asymmetrical bo
     ["registry theme (light)", theme.cssVars.light],
     ["registry theme (dark)", theme.cssVars.dark],
   ]) {
-    for (const token of tokens) {
-      assert.doesNotMatch(vars[token], badLayer, `${label}: --${token} still has asymmetrical edge layer (${vars[token]})`)
+    for (const token of insetTokens) {
+      assert.ok(vars[token], `${label}: missing --${token}`)
+      assert.match(vars[token], /\binset\b/, `${label}: --${token} must carry an inset hairline (${vars[token]})`)
     }
+    assert.ok(vars["skeuo-primary"], `${label}: missing --skeuo-primary`)
   }
 })
 
-test("refactored showcase unifies header navigation and global search, provides interactive homepage bands, filters the gallery, and syncs ComponentStudio URL state", () => {
+test("refactored docs shell uses unified search, Bento overview homepage, Foundations routes, and single-column PreviewCodeCard pages", () => {
   const siteSearch = fs.readFileSync(path.join(root, "apps/docs/components/docs/site-search.ts"), "utf8")
-  for (const label of ["Docs", "Components", "Icons", "Templates"]) {
-    assert.match(siteSearch, new RegExp(`label:\\s*"${label}"`))
+  for (const label of ["OVERVIEW_TITLE", "FOUNDATION_PAGES", "COMPONENTS_HREF", "TEMPLATES_HREF"]) {
+    assert.match(siteSearch, new RegExp(label))
   }
 
-  const landingChrome = fs.readFileSync(path.join(root, "apps/docs/components/landing/landing-chrome.tsx"), "utf8")
-  assert.match(landingChrome, /\bHEADER_LINKS\b/)
-  assert.match(landingChrome, /\bCommandPalette\b/)
+  const siteShell = fs.readFileSync(path.join(root, "apps/docs/components/docs/site-shell.tsx"), "utf8")
+  assert.match(siteShell, /\bThemeSegmentedControl\b/)
+  assert.match(siteShell, /\bCommandPalette\b/)
+  assert.match(siteShell, /\bbg-surface-recessed\b/)
 
   const landingPage = fs.readFileSync(path.join(root, "apps/docs/components/landing/landing-page.tsx"), "utf8")
-  for (const band of ["WorkspaceStage", "Wall", "AgentBand", "TemplatesBand"]) {
-    assert.match(landingPage, new RegExp(`<${band}\\b`))
-  }
+  assert.match(landingPage, /\bBentoTile\b/)
 
   const gallery = fs.readFileSync(path.join(root, "apps/docs/components/pages/components-gallery-page.tsx"), "utf8")
   assert.match(gallery, /\bGalleryCard\b/)
@@ -507,25 +496,20 @@ test("refactored showcase unifies header navigation and global search, provides 
   assert.match(gallery, /\bEmptyState\b/)
   assert.match(gallery, /Filter components/)
 
-  const studio = fs.readFileSync(path.join(root, "apps/docs/components/docs/component-studio.tsx"), "utf8")
-  assert.match(studio, /\bActionSwapBlurIcon\b/)
-  assert.match(studio, /\bsyncStudioUrl\b/)
-  assert.match(studio, /Copy install/)
-  assert.match(studio, /Share/)
+  const componentPage = fs.readFileSync(path.join(root, "apps/docs/components/pages/component-doc-page.tsx"), "utf8")
+  assert.match(componentPage, /\bPreviewCodeCard\b/)
+  assert.equal(fs.existsSync(path.join(root, "apps/docs/components/docs/component-studio.tsx")), false)
 })
 
-test("docs tile utilities apply uniform squircle shape and docs SidebarNav uses clean fill alignment without tree guides", () => {
+test("docs tile utility uses unified rounded-3xl shape without squircle and docs nav renders flat sidebar links", () => {
   const docsCss = fs.readFileSync(path.join(root, "apps/docs/styles/globals.css"), "utf8")
-  assert.match(docsCss, /@supports \(corner-shape: squircle\)[\s\S]*?\.tile[\s\S]*?corner-shape:\s*squircle;/)
+  assert.match(docsCss, /@utility tile \{[\s\S]*?--radius-3xl/)
+  assert.doesNotMatch(docsCss, /corner-shape:\s*squircle/)
 
   const docsNav = fs.readFileSync(path.join(root, "apps/docs/components/docs/docs-nav.tsx"), "utf8")
-  assert.match(docsNav, /indicator="fill"/)
-  for (const icon of ["FileIcon", "GridIcon", "MonitorIcon", "ClockIcon"]) {
-    assert.match(docsNav, new RegExp(`\\b${icon}\\b`))
+  for (const token of ["OVERVIEW_HREF", "GUIDE_PAGES", "FOUNDATION_PAGES", "COMPONENTS_HREF", "TEMPLATES_HREF"]) {
+    assert.match(docsNav, new RegExp(`\\b${token}\\b`))
   }
-
-  const sidebarNav = fs.readFileSync(path.join(root, "packages/ui/src/components/sidebar-nav.tsx"), "utf8")
-  assert.match(sidebarNav, /!fill && isGroup[\s\S]{0,160}data-slot="sidebar-nav-guide"/)
 })
 test("app-shell window frame and inset main surface keep unbroken 1px borders across headers and split panes", () => {
   const appShell = fs.readFileSync(path.join(root, "packages/ui/src/components/app-shell.tsx"), "utf8")

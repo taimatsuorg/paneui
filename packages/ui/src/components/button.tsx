@@ -19,7 +19,7 @@ const buttonVariants = cva(
         secondary:
           "bg-secondary text-secondary-foreground hover:bg-foreground/6 aria-expanded:bg-foreground/6",
         outline:
-          "bg-transparent text-foreground shadow-[inset_0_0_0_1px_var(--border)] hover:bg-secondary aria-expanded:bg-secondary",
+          "bg-card text-foreground shadow-raised hover:bg-secondary aria-expanded:bg-secondary dark:bg-fill-hover dark:hover:bg-fill-active",
         ghost: "text-foreground hover:bg-secondary aria-expanded:bg-secondary",
         destructive: "bg-destructive text-destructive-foreground hover:bg-destructive-hover",
         link: "rounded-md text-primary-text underline-offset-4 hover:underline",

@@ -52,7 +52,7 @@ const RULES = {
   "no-palette-colors": ["error", "Colours come from theme tokens, never the Tailwind palette."],
   "no-hex-colors": ["error", "No hex or rgb literals in classes or component CSS; add a token."],
   "on-solid-text": ["error", "Text on a solid uses its *-foreground token, never text-white."],
-  "radius-cap": ["error", "Nothing is rounder than 22px: no rounded-4xl/5xl, no arbitrary radius above 1.375rem."],
+  "radius-cap": ["error", "Nothing is rounder than 16px: no rounded-4xl/5xl, no arbitrary radius above 1rem."],
   "radius-literal": ["warn", "Radii derive from --radius: use a token or calc(var(--radius)*k)."],
   "concentric-radius": ["warn", "A child inside a padded rounded container is concentric: inner = outer − padding."],
   "type-scale": ["error", "Font sizes come from the scale (text-ui-2xs…text-ui-lg, text-sm…); no text-[Npx]."],
@@ -268,7 +268,7 @@ function checkClasses(s, file, line) {
   if (rt) report("radius-cap", file, line, `rounded-${rt[1]} is only an alias at the cap; use rounded-3xl (or rounded-full).`)
   for (const m of s.matchAll(RADIUS_ARB)) {
     const px = parseFloat(m[1]) * (m[2] === "rem" ? 16 : 1)
-    if (px > 22) report("radius-cap", file, line, `rounded-[${m[1]}${m[2]}] is above the 22px (1.375rem) cap.`)
+    if (px > 16) report("radius-cap", file, line, `rounded-[${m[1]}${m[2]}] is above the 16px (1rem) cap.`)
     else if (px > 2) report("radius-literal", file, line, `rounded-[${m[1]}${m[2]}] ignores --radius; use a token or rounded-[calc(var(--radius)*k)].`)
   }
   const ta = s.match(TEXT_ARB)
@@ -380,7 +380,7 @@ function checkCopy(text, file, line, kind) {
 
 /* ────────────────────────────── source files ────────────────────────────── */
 
-const RADIUS_PX = { none: 0, xs: 2.5, "2xs": 2.5, sm: 6, md: 8, lg: 10, xl: 14, "2xl": 18, "3xl": 22, "4xl": 22, "5xl": 22, shell: 18 }
+const RADIUS_PX = { none: 0, xs: 2, "2xs": 2, sm: 4, md: 6, lg: 8, xl: 10, "2xl": 12, "3xl": 16, "4xl": 16, "5xl": 16, shell: 16 }
 const LABEL_GROUP = /^(Menu|ContextMenu|DropdownMenu|Menubar|Select|MorphSelect|Combobox)(Group)?Label$/
 
 function boxOf(classes) {

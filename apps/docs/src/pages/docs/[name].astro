@@ -3,11 +3,10 @@ import Base from "@/src/layouts/Base.astro"
 import ComponentDocPage, {
   type ComponentDocData,
   type DocExampleData,
-  type DocFileData,
   type VariantData,
 } from "@/components/pages/component-doc-page"
 import { docNav, highlight, languageOf, siteNavGroups } from "@/lib/build"
-import { docSources, demoFile, getItem, getItems, readSource, SITE_URL } from "@/lib/docs"
+import { docSources, demoFile, getItem, getItems, readSource } from "@/lib/docs"
 import { docsContent } from "@/content/docs/index.generated"
 import type { ComponentDoc } from "@/lib/doc-types"
 import { english } from "@/lib/site-copy"
@@ -18,7 +17,6 @@ export function getStaticPaths() {
 }
 
 const { name = "" } = Astro.params
-// A variant documented on its base component's page: the old URL lands on its section there.
 const merged = MERGES[name]
 if (merged) return Astro.redirect(`/docs/${merged.host}/#${variantAnchor(name)}`)
 const found = getItem(name)
@@ -30,14 +28,9 @@ const isTemplate = item.category === "Templates"
 
 const read = (file: string) => readSource(file)
 
-// Every build-time read and highlight for the page, resolved to plain JSON before it crosses into the island.
 const usageFile = demoFile(name)
 const usageSource = read(usageFile)
 const demoLanguage = languageOf(usageFile)
-
-const files: DocFileData[] = await Promise.all(
-  item.files.map(async (file) => ({ path: file, language: languageOf(file), html: await highlight(read(file), languageOf(file)) }))
-)
 
 const examples: DocExampleData[] = await Promise.all(
   (doc?.examples ?? []).map(async (ex) => {
@@ -46,7 +39,6 @@ const examples: DocExampleData[] = await Promise.all(
   })
 )
 
-// Each variant: its install files, usage, demo and examples, highlighted like the host's own.
 const variants: VariantData[] = await Promise.all(
   variantsOf(name).map(async ({ name: vName, label }) => {
     const vItem = getItem(vName)
@@ -65,14 +57,6 @@ const variants: VariantData[] = await Promise.all(
       },
       label,
       doc: vDoc,
-      files: await Promise.all(
-        vItem.files.map(async (file) => ({ path: file, language: languageOf(file), html: await highlight(read(file), languageOf(file)) }))
-      ),
-      usage: {
-        imports: vDoc ? await highlight(vDoc.usage.imports, "tsx") : undefined,
-        code: vDoc ? await highlight(vDoc.usage.code, "tsx") : undefined,
-        composition: vDoc?.composition ? await highlight(vDoc.composition, "text") : undefined,
-      },
       examples: await Promise.all(
         (vDoc?.examples ?? []).map(async (ex) => ({
           id: ex.id,
@@ -98,16 +82,9 @@ const data: ComponentDocData = {
   nav: docNav(`/docs/${name}`, docSources(name)),
   isTemplate,
   doc,
-  files,
-  usage: {
-    imports: doc ? await highlight(doc.usage.imports, "tsx") : undefined,
-    code: doc ? await highlight(doc.usage.code, "tsx") : undefined,
-    composition: doc?.composition ? await highlight(doc.composition, "text") : undefined,
-  },
   examples,
   variants,
   demo: { html: await highlight(usageSource, demoLanguage), filename: `${name}-demo.tsx`, language: demoLanguage },
-  siteUrl: SITE_URL,
 }
 const site = { pathname: Astro.url.pathname, groups: siteNavGroups() }
 ---

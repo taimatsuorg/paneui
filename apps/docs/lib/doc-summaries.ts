@@ -54,10 +54,6 @@ export const DOC_SUMMARIES: Record<string, Localized> = {
     "en": "Design rules and checks for coding agents.",
     "zh": "为编码助手提供设计规则与检查。"
   },
-  "theme-accents": {
-    "en": "Switches the accent colour at runtime with one attribute.",
-    "zh": "在运行时切换主题色。"
-  },
   "brand-icon": {
     "en": "Shows brand logos.",
     "zh": "显示品牌标志。"
@@ -610,10 +606,6 @@ export const DOC_SUMMARIES: Record<string, Localized> = {
   "segmented-control": {
     "en": "Switches a setting between a few options.",
     "zh": "在少量选项间切换。"
-  },
-  "accent-picker": {
-    "en": "Chooses and remembers an accent colour.",
-    "zh": "选择并记住主题色。"
   },
   "pagination": {
     "en": "Moves through pages of results in a list or table.",

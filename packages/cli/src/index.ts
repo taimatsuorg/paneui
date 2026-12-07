@@ -32,11 +32,10 @@ const commands: Record<string, Command> = {
     options: {
       yes: { type: "boolean", short: "y" },
       "no-theme": { type: "boolean" },
-      accent: { type: "string" },
     },
-    help: ["-y, --yes             Skip shadcn prompts", "    --no-theme        Only register the namespace", "    --accent <name>   Accent preset to install with the theme"],
+    help: ["-y, --yes             Skip shadcn prompts", "    --no-theme        Only register the namespace"],
     run: (_p, v, rest) =>
-      init({ ...v, theme: !v["no-theme"], accent: v.accent as string, passthrough: rest } as never),
+      init({ ...v, theme: !v["no-theme"], passthrough: rest } as never),
   },
   add: {
     usage: "add <items...>",
@@ -61,7 +60,7 @@ const commands: Record<string, Command> = {
       limit: { type: "string", short: "l" },
       json: { type: "boolean" },
     },
-    help: ["-a, --all             Include hidden presets", "    --category <name> Only this category (Forms, Agents, Charts…)", "-t, --type <type>     Only this type (ui, block, theme…)", "-l, --limit <n>       Show at most n results", "    --json            Print JSON"],
+    help: ["-a, --all             Include hidden items", "    --category <name> Only this category (Forms, Agents, Charts…)", "-t, --type <type>     Only this type (ui, block, theme…)", "-l, --limit <n>       Show at most n results", "    --json            Print JSON"],
     run: (p, v) => search(p.join(" "), v as never),
   },
   list: {
@@ -73,7 +72,7 @@ const commands: Record<string, Command> = {
       type: { type: "string", short: "t" },
       json: { type: "boolean" },
     },
-    help: ["-a, --all             Include hidden presets", "    --category <name> Only this category", "-t, --type <type>     Only this type", "    --json            Print JSON"],
+    help: ["-a, --all             Include hidden items", "    --category <name> Only this category", "-t, --type <type>     Only this type", "    --json            Print JSON"],
     run: (p, v) => search(p.join(" "), v as never),
   },
   info: {
@@ -98,7 +97,7 @@ const commands: Record<string, Command> = {
     },
     help: [
       "    --dry-run         Show what would change and the commands, write nothing",
-      "    --theme-only      Only the theme and its accent preset",
+      "    --theme-only      Only reinstall the theme",
       "-y, --yes             Skip the confirmation",
       "    --templates       Also reinstall page templates (replaces their routes)",
       `    --no-detect       Only items recorded in ${LOCKFILE}`,
@@ -106,14 +105,14 @@ const commands: Record<string, Command> = {
     run: (_p, v) => update({ ...v, themeOnly: v["theme-only"], dryRun: v["dry-run"], detect: !v["no-detect"] } as never),
   },
   theme: {
-    usage: "theme [accent]",
-    summary: "Reinstall the theme, optionally with an accent preset",
+    usage: "theme",
+    summary: "Reinstall the theme",
     options: {
       list: { type: "boolean" },
       yes: { type: "boolean", short: "y" },
       "dry-run": { type: "boolean" },
     },
-    help: ["    --list            List accents", "-y, --yes             Skip confirmation prompts", "    --dry-run         List the changes without writing"],
+    help: ["    --list            Show theme info", "-y, --yes             Skip confirmation prompts", "    --dry-run         List the changes without writing"],
     run: (p, v) => theme(p[0], { ...v, dryRun: v["dry-run"] } as never),
   },
 }

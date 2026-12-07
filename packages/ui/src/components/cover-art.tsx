@@ -252,7 +252,7 @@ function CoverAscii({ colors, seed }: { colors: string[]; seed: string }) {
       resolveTheme()
       draw(performance.now())
     })
-    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class", "style", "data-accent", "data-theme"] })
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class", "style", "data-theme"] })
     const onMotion = () => {
       reduced = mql.matches
       syncLoop()

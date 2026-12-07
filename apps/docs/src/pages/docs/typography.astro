@@ -1,0 +1,12 @@
+---
+import Base from "@/src/layouts/Base.astro"
+import TypographyPage from "@/components/pages/typography-page"
+import { docNav, siteNavGroups } from "@/lib/build"
+
+const nav = docNav("/docs/typography", ["components/pages/typography-page.tsx"])
+const site = { pathname: Astro.url.pathname, groups: siteNavGroups() }
+---
+
+<Base title="Typography" description="Type scale, font stacks and readable rhythm.">
+  <TypographyPage client:load site={site} nav={nav} />
+</Base>

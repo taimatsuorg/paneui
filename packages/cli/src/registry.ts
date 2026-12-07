@@ -135,14 +135,6 @@ export class Registry {
   }
 }
 
-/** Accent presets are `theme-<colour>`. */
-export function themePresets(index: RegistryIndex) {
-  const themes = index.items.filter((i) => i.type === "registry:theme" && i.name.startsWith("theme-"))
-  return {
-    accents: themes.map((i) => i.name.slice("theme-".length)),
-  }
-}
-
 /** Items whose files all install to components/icons.tsx: the icon styles. */
 export function iconStyles(index: RegistryIndex) {
   return index.items.filter((i) => /^icons(-|$)/.test(i.name) && i.type === "registry:component").map((i) => i.name)
