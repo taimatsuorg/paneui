@@ -5,28 +5,20 @@
 @source "../components";
 
 /*
- * Studio parts for the site's own pages. A tile is a subtle shell-tinted container (var(--shell))
- * with a translucent hairline ring over the clean page canvas. A tile label is a small muted caption.
- * The lamp is a plain status dot.
+ * Studio parts for the site's own pages. A tile is a concentric surface container with a
+ * subtle hairline ring. A tile label is a small muted caption.
  */
 @utility tile {
   position: relative;
   /*
-   * The largest radius token, so presets and the radius slider rescale it. It is also a frame:
-   * add frame-p-* (or frame-inset-*) and children take rounded-inner to stay concentric.
+   * Uses the 16px cap radius so nested frames with frame-p-* and rounded-inner stay concentric.
    */
-  --frame-r: var(--radius-xl);
-  border-radius: var(--radius-xl);
+  --frame-r: var(--radius-3xl);
+  border-radius: var(--radius-3xl);
   --frame-inner-1: max(calc(var(--frame-r) - var(--frame-p) - var(--frame-b)), 0px);
   --frame-inner-2: initial;
-  background-color: var(--shell);
-  box-shadow: var(--shadow-border);
-}
-
-@supports (corner-shape: squircle) {
-  .tile {
-    corner-shape: squircle;
-  }
+  background-color: var(--card);
+  box-shadow: var(--shadow-default);
 }
 
 @utility tile-label {

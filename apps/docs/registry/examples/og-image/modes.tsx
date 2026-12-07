@@ -15,10 +15,10 @@ function Preview(props: OgImageProps) {
 export default function OgImageModes() {
   return (
     <div className="grid w-full max-w-3xl gap-4 sm:grid-cols-2">
-      <Preview title="One accent, eight roles" siteName="Field Notes" date="Sep 2, 2026" accent="green" />
-      <Preview title="One accent, eight roles" siteName="Field Notes" date="Sep 2, 2026" accent="green" mode="dark" />
-      <Preview title="Small websites" siteName="Field Notes" tags={["web"]} accent="rose" />
-      <Preview title="Small websites" siteName="Field Notes" tags={["web"]} accent="neutral" mode="dark" />
+      <Preview title="PaneUI Share Cards" siteName="Field Notes" date="Sep 2, 2026" />
+      <Preview title="PaneUI Share Cards" siteName="Field Notes" date="Sep 2, 2026" mode="dark" />
+      <Preview title="Small websites" siteName="Field Notes" tags={["web"]} />
+      <Preview title="Small websites" siteName="Field Notes" tags={["web"]} mode="dark" />
     </div>
   )
 }

@@ -113,13 +113,13 @@ const DIAGRAM_COLORS = [
 
 function subscribeTheme(onChange: () => void) {
   const observer = new MutationObserver(onChange)
-  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class", "style", "data-accent"] })
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class", "style"] })
   return () => observer.disconnect()
 }
 
 function themeSnapshot() {
   const root = document.documentElement
-  return [root.className, root.getAttribute("style"), root.getAttribute("data-accent")].join("|")
+  return [root.className, root.getAttribute("style")].join("|")
 }
 
 /* ───────────────────────── Diagram ───────────────────────── */

@@ -8,14 +8,13 @@ import { cn } from "@paneui/ui/lib/utils"
 import { DocHeading } from "./doc-heading"
 import { codeContent, INLINE_CODE_CLS } from "./doc-inline"
 import { DocFooter, DocHeader, DocLayout } from "./doc-layout"
-import type { TocEntry } from "./doc-toc"
-import { GUIDE_PAGES } from "./docs-pages"
+import { FOUNDATION_PAGES, GUIDE_PAGES } from "./docs-pages"
 import { LocalizedText } from "./localized"
 import { TextLink } from "./text-link"
 
 export { TextLink }
 
-/** Section heading with a copy-link anchor, matching the component pages. */
+/** Section heading with a copy-link anchor. */
 export function GuideH2({ id, children }: { id: string; children: React.ReactNode }) {
   return <DocHeading id={id}>{children}</DocHeading>
 }
@@ -29,9 +28,7 @@ export function GuideH3({ id, children }: { id: string; children: React.ReactNod
 }
 
 /**
- * Two-part row, the composition the introduction's principles use: a label column on the left
- * from `sm` (a date, a name, a heading) and the content beside it on the same top line. The content
- * column is the reading measure, so use it for prose and lists, not for wide code or previews.
+ * Two-part row: a label column on the left from `sm` and reading content beside it.
  */
 export function GuideRow({ label, children, className }: { label: React.ReactNode; children: React.ReactNode; className?: string }) {
   return (
@@ -43,8 +40,7 @@ export function GuideRow({ label, children, className }: { label: React.ReactNod
 }
 
 /**
- * One numbered step (installation steps, upgrade steps, the skill's rules). From `sm` the number
- * hangs in a narrow gutter so titles, prose and code share one edge; on phones it sits before the title.
+ * Numbered step with hanging gutter number on `sm+` screens.
  */
 export function GuideStep({
   n,
@@ -56,7 +52,6 @@ export function GuideStep({
   n: number
   id: string
   title: React.ReactNode
-  /** h2 when the steps are the page's sections (installation), h3 inside a section. */
   as?: "h2" | "h3"
   children?: React.ReactNode
 }) {
@@ -83,20 +78,34 @@ export function Code({ children }: { children: React.ReactNode }) {
   return <code className={INLINE_CODE_CLS}>{codeContent(children)}</code>
 }
 
-
-/** The files a guide page is made from, for its "Last updated" date. */
 /**
- * Layout for the "Getting started" pages: eyebrow, title, page actions and lede from
- * GUIDE_PAGES, the page body, previous / next in sidebar order with the last-updated date (`nav`,
- * computed at build time by guideNav() in lib/build.ts), and
- * the "On this page" outline.
+ * Unified single-column layout for Getting Started and Foundations pages.
  */
-export function GuidePage({ href, nav, toc, lede, children }: { href: string; nav: DocNav; toc?: TocEntry[]; lede?: React.ReactNode | Localized; children: React.ReactNode }) {
-  const page = GUIDE_PAGES.find((p) => p.href === href)!
+export function GuidePage({
+  href,
+  nav,
+  lede,
+  eyebrow,
+  children,
+}: {
+  href: string
+  nav: DocNav
+  lede?: React.ReactNode | Localized
+  eyebrow?: string
+  children: React.ReactNode
+}) {
+  const page = [...GUIDE_PAGES, ...FOUNDATION_PAGES].find((p) => p.href === href)!
+  const isFoundation = FOUNDATION_PAGES.some((p) => p.href === href)
 
   return (
-    <DocLayout toc={toc}>
-      <DocHeader href={href} eyebrow="Getting started" eyebrowHref="/docs" title={page.title} lede={lede ?? page.description} />
+    <DocLayout>
+      <DocHeader
+        href={href}
+        eyebrow={eyebrow ?? (isFoundation ? "Foundations" : "Getting started")}
+        eyebrowHref={isFoundation ? "/docs/colors" : "/docs"}
+        title={page.title}
+        lede={lede ?? page.description}
+      />
       {children}
       <DocFooter prev={nav.prev} next={nav.next} updated={nav.updated} />
     </DocLayout>

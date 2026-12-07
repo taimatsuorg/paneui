@@ -3,20 +3,22 @@
 import { T, type Localized } from "@/lib/site-locale"
 
 import * as React from "react"
-import Link from "next/link"
 
 import { ArrowRightIcon } from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
-import { categorySlug } from "@/components/docs/category-icons"
-import { Inline } from "@/components/docs/doc-inline"
+import { demos } from "@/components/docs/demos"
 import { DocHeading } from "@/components/docs/doc-heading"
-import { DocFooter, DocHeader, DocLayout, markdownPath } from "@/components/docs/doc-layout"
-import { ComponentStudio, type StudioCodeRow, type StudioGroup } from "@/components/docs/component-studio"
-import type { TocEntry } from "@/components/docs/doc-toc"
-import { addCommand, InstallCommand, usePackageManager } from "@/components/docs/install-command"
-import { PreviewTabs } from "@/components/docs/preview-tabs"
-import { StaticCode } from "@/components/site/static-code"
+import { Inline } from "@/components/docs/doc-inline"
+import { DocFooter, DocHeader, DocLayout } from "@/components/docs/doc-layout"
+import { examples as exampleComponents } from "@/components/docs/examples.generated"
+import { InstallCommand } from "@/components/docs/install-command"
+import { LocalizedText } from "@/components/docs/localized"
+import { PreviewCodeCard } from "@/components/docs/preview-code-card"
+import { TemplatePreview } from "@/components/docs/template-preview"
 import { SiteRoot, type SiteProps } from "@/components/site/site-root"
+import { variantAnchor } from "@/lib/doc-merges"
+import type { ComponentDoc, DocNav, PartDoc } from "@/lib/doc-types"
+import { REGISTRY_NAME } from "@/lib/site-constants"
 import { Button } from "@paneui/ui/components/button"
 import { Card } from "@paneui/ui/components/card"
 import {
@@ -27,12 +29,10 @@ import {
   SimpleTableHeader,
   SimpleTableRow,
 } from "@paneui/ui/components/simple-table"
-import { LocalizedText } from "@/components/docs/localized"
-import { REGISTRY_NAME } from "@/lib/site-constants"
-import { siteCopy } from "@/lib/site-copy"
-import type { ComponentDoc, DocNav, PartDoc } from "@/lib/doc-types"
 
-/** The subset of the registry item a page needs (the rest of DocItem is build-time detail). */
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? ""
+
+/** Subset of DocItem required by the client island. */
 export type DocItemData = {
   name: string
   title: string
@@ -42,68 +42,47 @@ export type DocItemData = {
   registryDependencies: string[]
 }
 
-/** One installable file: its path, the language it was highlighted as and the markup. */
-export type DocFileData = { path: string; language: string; html: string }
-
-/** One docs example: its id, its localised title and description, and the highlighted sample. */
+/** One docs example: its id, localized title and optional description, and highlighted source. */
 export type DocExampleData = { id: string; title: Localized; description?: Localized; html: string }
 
-/** A variant documented on this page (lib/doc-merges.ts): its own item, install files, usage, demo and examples. */
+/** A variant documented on its host component page. */
 export type VariantData = {
   item: DocItemData
   label: Localized
   doc?: ComponentDoc
-  files: DocFileData[]
-  usage: { imports?: string; code?: string; composition?: string }
   examples: DocExampleData[]
   demo: { html: string; filename: string; language: string }
 }
 
-/** Everything the page needs, computed at build time in src/pages/docs/[name].astro. */
+/** Everything built in src/pages/docs/[name].astro. */
 export type ComponentDocData = {
   item: DocItemData
   nav: DocNav
   isTemplate: boolean
-  /** The hand-written documentation entry for this item (content/docs/<name>.ts), if any. */
   doc?: ComponentDoc
-  /** Header files (install panel), in registry order. */
-  files: DocFileData[]
-  /** Usage samples, highlighted. */
-  usage: { imports?: string; code?: string; composition?: string }
-  /** Examples in `doc.examples` order, with their highlighted source. */
   examples: DocExampleData[]
-  /** Variants shown after the examples, each with its own install command. */
   variants: VariantData[]
-  /** The demo shown in the page's first preview tab. */
   demo: { html: string; filename: string; language: string }
 }
 
-/** The preview route of a template example: `/templates/docs/` for the classic layout, `/templates/docs/flux/` for the others. */
 function templateRoute(name: string, id: string) {
   return id === "classic" ? `/templates/${name}/` : `/templates/${name}/${id}/`
 }
 
-function H2({ id, children }: { id: string; children: React.ReactNode }) {
-  return <DocHeading id={id}>{children}</DocHeading>
-}
-
-function ApiPart({ part, compact }: { part: PartDoc; compact?: boolean }) {
+function ApiPart({ part }: { part: PartDoc }) {
   const id = `api-${part.name.toLowerCase()}`
   return (
     <div className="flex flex-col gap-3">
-      {compact ? (
-        <h4 className="px-1.5 pt-1 font-mono text-ui-lg font-medium text-foreground">{part.name}</h4>
-      ) : (
-        <DocHeading as="h3" id={id} className="font-mono text-base">
-          {part.name}
-        </DocHeading>
-      )}
+      <DocHeading as="h3" id={id} className="font-mono text-base">
+        {part.name}
+      </DocHeading>
       {(part.description || part.extends) && (
-        <p className={cn("text-muted-foreground", compact && "px-1.5 text-ui")}>
+        <p className="text-muted-foreground">
           {part.description && <Inline text={part.description} />}
           {part.extends && (
             <>
-              {part.description ? " " : ""}<T en="Also accepts every prop of " zh="同时接受 " />
+              {part.description ? " " : ""}
+              <T en="Also accepts every prop of " zh="同时接受 " />
               {part.extendsHref ? (
                 <a
                   href={part.extendsHref}
@@ -122,7 +101,6 @@ function ApiPart({ part, compact }: { part: PartDoc; compact?: boolean }) {
         </p>
       )}
       {part.props.length > 0 && (
-        // Phones: one stacked entry per prop (name and default, type, description) instead of a four-column table.
         <Card data-md-skip render={<dl />} className="gap-0 py-0 sm:hidden">
           {part.props.map((p) => (
             <div key={p.name} className="flex min-w-0 flex-col gap-1 border-b border-border px-4 py-3 text-sm last:border-b-0">
@@ -161,9 +139,7 @@ function ApiPart({ part, compact }: { part: PartDoc; compact?: boolean }) {
                   {p.required && <span className="text-destructive-text">*</span>}
                 </SimpleTableCell>
                 <SimpleTableCell variant="type">{p.type}</SimpleTableCell>
-                <SimpleTableCell variant="code-muted">
-                  {p.default ?? "—"}
-                </SimpleTableCell>
+                <SimpleTableCell variant="code-muted">{p.default ?? "—"}</SimpleTableCell>
                 <SimpleTableCell>
                   <Inline text={p.description} />
                 </SimpleTableCell>
@@ -208,17 +184,11 @@ function ApiPart({ part, compact }: { part: PartDoc; compact?: boolean }) {
   )
 }
 
-/** The install command. */
-function Install({ item }: { item: DocItemData; files?: DocFileData[] }) {
-  return <InstallCommand args={`add @${REGISTRY_NAME}/${item.name}`} />
-}
-
-/** The API row: the primitive it builds on, then each part with its props and data attributes. */
-function ApiBody({ doc, parts }: { doc?: ComponentDoc; parts: PartDoc[] }) {
+function ApiSection({ doc, parts }: { doc?: ComponentDoc; parts: PartDoc[] }) {
   return (
-    <div className="flex flex-col gap-6 pb-1">
+    <div className="flex flex-col gap-6">
       {doc?.baseUi && (
-        <p className="px-1.5 text-ui text-muted-foreground">
+        <p className="text-muted-foreground">
           <T en="Built on " zh="基于 " />
           <a
             href={`${doc.baseUi.href}#api-reference`}
@@ -233,263 +203,149 @@ function ApiBody({ doc, parts }: { doc?: ComponentDoc; parts: PartDoc[] }) {
         </p>
       )}
       {parts.map((part) => (
-        <ApiPart key={part.name} part={part} compact />
+        <ApiPart key={part.name} part={part} />
       ))}
     </div>
   )
 }
 
-/** The Notes row: each note as a short titled paragraph. */
-function NotesBody({ notes }: { notes: NonNullable<ComponentDoc["notes"]> }) {
-  return (
-    <div className="flex flex-col gap-4 px-1.5 pb-2">
-      {notes.map((n) => (
-        <div key={n.title} className="flex flex-col gap-1">
-          <h4 className="text-sm font-medium text-foreground">{n.title}</h4>
-          <div className="typeset typeset-docs max-w-2xl text-pretty text-muted-foreground">
-            <p>
-              <Inline text={n.body} />
-            </p>
-          </div>
-        </div>
-      ))}
-    </div>
-  )
-}
-
-/** Notes a variant carries over to its host page ("Related" would only point back to the host). */
-const variantNotes = (doc?: ComponentDoc) => (doc?.notes ?? []).filter((n) => n.title !== "Related")
-
-/** The Code rows one documented item brings: install and usage before the example's source; composition, API and notes after. */
-function itemRows({
-  item,
-  doc,
-  files,
-  usage,
-  composition,
-  api,
-  notes,
-  pm,
-}: {
-  item: DocItemData
-  doc?: ComponentDoc
-  files: DocFileData[]
-  usage: { imports?: string; code?: string }
-  composition?: string
-  api: PartDoc[]
-  notes: NonNullable<ComponentDoc["notes"]>
-  pm: ReturnType<typeof usePackageManager>
-}) {
-  const lead: StudioCodeRow[] = [
-    {
-      id: "install",
-      title: siteCopy("Install"),
-      body: <Install item={item} files={files} />,
-      copy: () => addCommand(pm, REGISTRY_NAME, item.name),
-    },
-  ]
-  if (doc)
-    lead.push({
-      id: "usage",
-      title: siteCopy("Usage"),
-      body: (
-        <>
-          <StaticCode html={usage.imports ?? ""} language="tsx" />
-          <StaticCode html={usage.code ?? ""} language="tsx" />
-        </>
-      ),
-      copy: `${doc.usage.imports}\n\n${doc.usage.code}`.trim(),
-    })
-  const tail: StudioCodeRow[] = []
-  if (doc?.composition && composition)
-    tail.push({ id: "composition", title: siteCopy("Composition"), body: <StaticCode html={composition} language="text" />, copy: doc.composition })
-  if (api.length > 0 || doc?.baseUi) tail.push({ id: "api", title: siteCopy("API"), body: <ApiBody doc={doc} parts={api} /> })
-  if (notes.length > 0) tail.push({ id: "notes", title: siteCopy("Notes"), body: <NotesBody notes={notes} /> })
-  return { lead, tail }
-}
-
-const pagerLink = (p?: { href: string; title: string }) => (p ? { href: p.href, title: p.title } : undefined)
-
+/**
+ * Minimal single-column component and template page:
+ * Header + PageActions + InstallCommand → Preview card → Examples → Merged variants → API Reference → Prev/Next Footer.
+ */
 export default function ComponentDocPage({ site, data }: { site: SiteProps; data: ComponentDocData }) {
-  const pm = usePackageManager()
+  const { item, doc, isTemplate } = data
+  const name = item.name
+  const Demo = demos[name]
+
+  const variantApis = data.variants.filter((v) => (v.doc?.api.length ?? 0) > 0 || Boolean(v.doc?.baseUi))
+  const hasHostApi = (doc?.api.length ?? 0) > 0 || Boolean(doc?.baseUi)
+  const hasApi = hasHostApi || variantApis.length > 0
+
   return (
     <SiteRoot {...site}>
-      {data.isTemplate ? <TemplateDoc data={data} /> : <ComponentPage data={data} pm={pm} />}
-    </SiteRoot>
-  )
-}
+      <DocLayout wide={isTemplate}>
+        <DocHeader
+          href={`/docs/${name}`}
+          eyebrow={item.category}
+          eyebrowHref={`/docs/components`}
+          title={item.title}
+          lede={doc?.summary ?? item.summary}
+        >
+          <div className={cn("flex flex-wrap items-center gap-3", isTemplate && "pt-1")}>
+            <InstallCommand args={`add @${REGISTRY_NAME}/${name}`} className="min-w-0 flex-1" />
+            {isTemplate && (
+              <Button
+                size="sm"
+                nativeButton={false}
+                render={<a href={`${BASE_PATH}/templates/${name}/`} target="_blank" rel="noreferrer" />}
+              >
+                <LocalizedText text="Open template" />
+                <ArrowRightIcon className="rtl:-scale-x-100" data-icon="inline-end" />
+              </Button>
+            )}
+          </div>
+        </DocHeader>
 
-/** A component page: the two panels hold everything (the Markdown twin carries the same text as prose). */
-function ComponentPage({ data, pm }: { data: ComponentDocData; pm: ReturnType<typeof usePackageManager> }) {
-  const { item, doc } = data
-  const name = item.name
-  const host = itemRows({
-    item,
-    doc,
-    files: data.files,
-    usage: data.usage,
-    composition: data.usage.composition,
-    api: doc?.api ?? [],
-    notes: doc?.notes ?? [],
-    pm,
-  })
-  const groups: StudioGroup[] = [
-    {
-      item: name,
-      label: item.title,
-      demo: { html: data.demo.html, filename: data.demo.filename },
-      examples: data.examples.map((ex) => ({
-        id: ex.id,
-        title: ex.title,
-        html: ex.html,
-        description: ex.description ? <Inline text={ex.description} /> : undefined,
-      })),
-      lead: host.lead,
-      tail: host.tail,
-    },
-    ...data.variants.map((v) => {
-      const rows = itemRows({
-        item: v.item,
-        doc: v.doc,
-        files: v.files,
-        usage: v.usage,
-        composition: v.usage.composition,
-        api: v.doc?.api ?? [],
-        notes: variantNotes(v.doc),
-        pm,
-      })
-      return {
-        item: v.item.name,
-        label: v.label,
-        summary: <Inline text={v.doc?.summary ?? v.item.summary} />,
-        demo: { html: v.demo.html, filename: v.demo.filename },
-        examples: v.examples.map((ex) => ({
-          id: ex.id,
-          title: ex.title,
-          html: ex.html,
-          description: ex.description ? <Inline text={ex.description} /> : undefined,
-        })),
-        lead: rows.lead,
-        tail: rows.tail,
-      }
-    }),
-  ]
+        <PreviewCodeCard
+          id="preview"
+          preview={
+            isTemplate ? (
+              <TemplatePreview name={name} height={460} hideFooter />
+            ) : Demo ? (
+              <Demo />
+            ) : null
+          }
+          previewClassName={isTemplate ? "min-h-0 p-2 md:p-3" : undefined}
+          codeHtml={data.demo.html}
+          templateHref={isTemplate ? `${BASE_PATH}/templates/${name}/` : undefined}
+        />
 
-  return (
-    <ComponentStudio
-      name={name}
-      title={item.title}
-      summary={<Inline text={doc?.summary ?? item.summary} />}
-      registry={REGISTRY_NAME}
-      backHref={`/docs/components/#${categorySlug(item.category)}`}
-      markdownPath={markdownPath(`/docs/${name}`)}
-      pagePath={`/docs/${name}/`}
-      groups={groups}
-      prev={pagerLink(data.nav.prev)}
-      next={pagerLink(data.nav.next)}
-    />
-  )
-}
-
-/** A template page keeps the long-form layout: header, preview, install, usage, examples, notes and API. */
-function TemplateDoc({ data }: { data: ComponentDocData }) {
-  const { item, doc } = data
-  const name = item.name
-  const apiParts = doc?.api ?? []
-  const hasApi = apiParts.length > 0 || Boolean(doc?.baseUi)
-  const { prev, next } = data.nav
-  const toc: TocEntry[] = [
-    { id: "preview", title: "Preview" },
-    { id: "installation", title: "Installation" },
-    ...(doc ? [{ id: "usage", title: "Usage" }] : []),
-    ...(doc?.composition ? [{ id: "composition", title: "Composition" }] : []),
-    ...(doc && doc.examples.length > 0
-      ? [{ id: "examples", title: "Examples" }, ...doc.examples.map((e) => ({ id: `example-${e.id}`, title: e.title, depth: 2 as const }))]
-      : []),
-    ...(doc?.notes ?? []).map((n) => ({ id: `note-${n.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`, title: n.title })),
-    ...(hasApi ? [{ id: "api-reference", title: "API Reference" }] : []),
-  ]
-
-  return (
-    <DocLayout toc={toc} wide>
-      <DocHeader
-        href={`/docs/${name}`}
-        eyebrow={item.category}
-        eyebrowHref={`/#${categorySlug(item.category)}`}
-        title={item.title}
-        lede={doc?.summary ?? item.summary}
-      >
-        <div className="flex flex-wrap gap-2 pt-1">
-          <Button nativeButton={false} render={<Link href={`/templates/${item.name}/`} />}>
-            <LocalizedText text="Open template" />
-            <ArrowRightIcon className="rtl:-scale-x-100" data-icon="inline-end" />
-          </Button>
-        </div>
-      </DocHeader>
-
-      <div id="preview" className="scroll-mt-24 xl:scroll-mt-20">
-        <PreviewTabs name={name} code={<StaticCode html={data.demo.html} filename={data.demo.filename} language={data.demo.language} maxHeight={520} />} />
-      </div>
-
-      <section className="flex flex-col gap-4">
-        <H2 id="installation">Installation</H2>
-        <Install item={item} files={data.files} />
-      </section>
-
-      {doc && (
-        <section className="flex flex-col gap-4">
-          <H2 id="usage">Usage</H2>
-          <StaticCode html={data.usage.imports ?? ""} language="tsx" />
-          <StaticCode html={data.usage.code ?? ""} language="tsx" />
-        </section>
-      )}
-
-      {doc?.composition && (
-        <section className="flex flex-col gap-4">
-          <H2 id="composition">Composition</H2>
-          <StaticCode html={data.usage.composition ?? ""} language="text" />
-        </section>
-      )}
-
-      {doc && doc.examples.length > 0 && (
-        <section className="flex flex-col gap-4">
-          <H2 id="examples">Examples</H2>
-          {data.examples.map((ex) => (
-            <div key={ex.id} className="flex flex-col gap-3">
-              <DocHeading as="h3" id={`example-${ex.id}`}>
+        {data.examples.map((ex) => {
+          const ExDemo = exampleComponents[`${name}/${ex.id}`]
+          const tplRoute = isTemplate ? templateRoute(name, ex.id) : undefined
+          return (
+            <section key={ex.id} className="flex flex-col gap-3">
+              <DocHeading id={`example-${ex.id}`}>
                 <LocalizedText text={ex.title} />
               </DocHeading>
-              <PreviewTabs
-                example={`${name}/${ex.id}`}
-                templatePath={templateRoute(name, ex.id)}
-                code={<StaticCode html={ex.html} filename={`${ex.id}.tsx`} language="tsx" maxHeight={420} />}
+              {ex.description && (
+                <p className="text-muted-foreground">
+                  <Inline text={ex.description} />
+                </p>
+              )}
+              <PreviewCodeCard
+                preview={
+                  tplRoute ? (
+                    <TemplatePreview name={`${name}/${ex.id}`} path={tplRoute} height={460} hideFooter />
+                  ) : ExDemo ? (
+                    <ExDemo />
+                  ) : null
+                }
+                previewClassName={isTemplate ? "min-h-0 p-2 md:p-3" : undefined}
+                codeHtml={ex.html}
+                templateHref={tplRoute ? `${BASE_PATH}${tplRoute}` : undefined}
               />
-            </div>
-          ))}
-        </section>
-      )}
+            </section>
+          )
+        })}
 
-      {doc?.notes?.map((n) => (
-        <section key={n.title} className="flex flex-col gap-3">
-          <H2 id={`note-${n.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}>{n.title}</H2>
-          <div className="typeset typeset-docs text-muted-foreground">
-            <p>
-              <Inline text={n.body} />
-            </p>
-          </div>
-        </section>
-      ))}
+        {data.variants.map((v) => {
+          const VDemo = demos[v.item.name]
+          const vSummary = v.doc?.summary ?? v.item.summary
+          return (
+            <section key={v.item.name} className="flex flex-col gap-5">
+              <div className="flex flex-col gap-3">
+                <DocHeading id={variantAnchor(v.item.name)}>
+                  <LocalizedText text={v.label} />
+                </DocHeading>
+                <p className="text-muted-foreground">
+                  <Inline text={vSummary} />
+                </p>
+                <InstallCommand args={`add @${REGISTRY_NAME}/${v.item.name}`} />
+              </div>
 
-      {hasApi && (
-        <section className="flex flex-col gap-8">
-          <div className="flex flex-col gap-3">
-            <H2 id="api-reference">API Reference</H2>
-          </div>
-          <ApiBody doc={doc} parts={apiParts} />
-        </section>
-      )}
+              <PreviewCodeCard preview={VDemo ? <VDemo /> : null} codeHtml={v.demo.html} />
 
-      <DocFooter prev={prev} next={next} updated={data.nav.updated} />
-    </DocLayout>
+              {v.examples.map((ex) => {
+                const VExDemo = exampleComponents[`${v.item.name}/${ex.id}`]
+                return (
+                  <div key={ex.id} className="flex flex-col gap-3 pt-2">
+                    <DocHeading as="h3" id={`example-${v.item.name}-${ex.id}`}>
+                      <LocalizedText text={ex.title} />
+                    </DocHeading>
+                    {ex.description && (
+                      <p className="text-muted-foreground">
+                        <Inline text={ex.description} />
+                      </p>
+                    )}
+                    <PreviewCodeCard preview={VExDemo ? <VExDemo /> : null} codeHtml={ex.html} />
+                  </div>
+                )
+              })}
+            </section>
+          )
+        })}
+
+        {hasApi && (
+          <section className="flex flex-col gap-6">
+            <DocHeading id="api-reference">
+              <LocalizedText text="API Reference" />
+            </DocHeading>
+            {hasHostApi && <ApiSection doc={doc} parts={doc?.api ?? []} />}
+            {variantApis.map((v) => (
+              <div key={v.item.name} className="flex flex-col gap-4 pt-2">
+                <h3 className="font-mono text-base font-medium text-balance text-foreground">
+                  <LocalizedText text={v.label} />
+                </h3>
+                <ApiSection doc={v.doc} parts={v.doc?.api ?? []} />
+              </div>
+            ))}
+          </section>
+        )}
+
+        <DocFooter prev={data.nav.prev} next={data.nav.next} updated={data.nav.updated} />
+      </DocLayout>
+    </SiteRoot>
   )
 }

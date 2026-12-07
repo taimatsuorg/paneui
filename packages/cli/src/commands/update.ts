@@ -1,4 +1,4 @@
-import { CLI_NAME, DEFAULT_ACCENT, LOCKFILE } from "../meta.js"
+import { CLI_NAME, LOCKFILE } from "../meta.js"
 import { detect, isTemplate, itemChange, type ItemChange } from "../detect.js"
 import { runShadcn, formatCommand } from "../shadcn.js"
 import { CliError, c, confirm, log } from "../ui.js"
@@ -41,8 +41,7 @@ function summarize(changes: ItemChange[]) {
 
 /**
  * Reinstalls everything this project got from the registry: the theme, then the recorded and
- * detected items with --overwrite, then the accent preset and the icon style, so a
- * dependency on the defaults cannot undo them.
+ * detected items with --overwrite, then the icon style, so a dependency on the defaults cannot undo it.
  */
 export async function update(opts: UpdateOptions) {
   const { project, registry, lock } = context(opts)
@@ -60,9 +59,7 @@ export async function update(opts: UpdateOptions) {
   const items = opts.themeOnly ? [] : all.filter((n) => opts.templates || !tpl.includes(n))
   const skippedTemplates = opts.themeOnly || opts.templates ? [] : tpl
 
-  const accent = lock?.theme?.accent ?? found?.accent
   const icons = opts.themeOnly ? undefined : (lock?.icons ?? found?.icons)
-  const presets = (accent && accent !== DEFAULT_ACCENT ? [`theme-${accent}`] : []).filter((n) => known.has(n))
 
   const detectedOnly = [...(found?.items ?? []), ...(found?.templates ?? [])].filter((n) => !recorded.includes(n))
   log.step(`Registry ${registry.base}`)
@@ -73,16 +70,13 @@ export async function update(opts: UpdateOptions) {
   if (skippedTemplates.length) log.warn(`Templates skipped, they would replace your routes (add --templates to include): ${skippedTemplates.join(", ")}`)
 
   const steps: string[][] = [["theme", ...items.filter((n) => n !== "theme")]]
-  if (presets.length) steps.push(presets)
   if (icons) steps.push([icons])
 
   log.info()
   log.step(opts.dryRun ? "Would change" : "Changes")
   const names = steps.flat()
   const fetched = await Promise.all(names.map((n) => registry.item(n)))
-  // Variables a preset sets are compared against the preset, not the base theme it overrides.
-  const presetKeys = new Set(fetched.filter((i) => presets.includes(i.name)).flatMap((i) => Object.keys(i.cssVars?.light ?? {})))
-  summarize(await Promise.all(fetched.map((item) => itemChange(project, item, item.name === "theme" ? presetKeys : undefined))))
+  summarize(await Promise.all(fetched.map((item) => itemChange(project, item))))
 
   const commands = steps.map((s) => ["add", ...s.map((n) => address(project, registry, n)), "--overwrite", "--yes"])
   log.info()
@@ -103,7 +97,6 @@ export async function update(opts: UpdateOptions) {
 
   const next = emptyLock(registry, lock)
   if (!opts.themeOnly) next.items = [...recorded, ...items.filter((n) => n !== "theme")]
-  next.theme = { accent: accent && accent !== DEFAULT_ACCENT ? accent : undefined }
   if (!opts.themeOnly) next.icons = icons
   project.writeLockfile(next)
   log.ok(`Updated ${opts.themeOnly ? "the theme" : `the theme and ${items.length} items`}`)

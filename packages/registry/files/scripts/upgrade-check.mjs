@@ -35,7 +35,7 @@ const UNDASHED =
 
 /* Faces the fonts item installs, and faces earlier theme versions named that it no longer ships. */
 const SELF_HOSTED = ["JetBrains Mono", "Newsreader", "Noto Serif SC", "Source Serif 4"]
-const RETIRED_FACES = ["Inter", "Noto Sans", "Noto Sans SC"]
+const RETIRED_FACES = ["Noto Sans", "Noto Sans SC"]
 
 /** The variable faces the --font-* stacks list, in stack order, without the " Variable" suffix. */
 function fontStackFaces(css) {
@@ -98,10 +98,10 @@ function checkCss(file, fix) {
   const radius = css.match(/:root\s*\{[^}]*?--radius:\s*([^;]+);/)
   if (
     radius &&
-    (radius[1].trim() === "0.5rem" || radius[1].trim() === "0.6875rem" || radius[1].trim() === "0.875rem")
+    (radius[1].trim() === "0.625rem" || radius[1].trim() === "0.6875rem" || radius[1].trim() === "0.875rem")
   )
-    note("info", file, `--radius is ${radius[1].trim()}, an earlier default (now 0.625rem)`,
-      "Keep it if you prefer different corners, or reinstall the theme for 0.625rem.")
+    note("info", file, `--radius is ${radius[1].trim()}, an earlier default (now 0.5rem)`,
+      "Keep it if you prefer different corners, or reinstall the theme for 0.5rem.")
 
   if (/--primary-subtle\s*:/.test(css) && !/--radius-max\s*:/.test(css))
     note("info", file, "radius tokens without the radius cap (--radius-max): corners above --radius grow cards and menus past the cap",
@@ -122,8 +122,6 @@ function checkCss(file, fix) {
   if (/--primary-subtle\s*:/.test(css) && !/@utility\s+icon-bold\b/.test(css))
     note("warn", file, "the icon-bold utility is missing, so icons beside semibold text keep the regular stroke",
       "Reinstall @paneui/theme: shadcn add <registry>/r/theme.json --overwrite")
-  if (!/--primary:\s*color\(display-p3/.test(css))
-    note("info", file, "no wide-gamut values: colours render in sRGB on P3 screens", "Reinstall the theme to add them.")
 
   // Name the self-hosted faces the stacks actually list, so the note matches the installed theme version.
   const stackFaces = fontStackFaces(css)
@@ -173,7 +171,7 @@ const RULES = [
     level: "warn",
     // design-check-ignore on-solid-text -- this rule describes the pattern
     message: "text-white on bg-primary",
-    hint: "Use text-primary-foreground: the neutral accent's solid is near-white in dark mode.",
+    hint: "Use text-primary-foreground so primary button contrast stays accurate across modes.",
   },
   {
     re: /\bhover:bg-primary\/90\b/g,

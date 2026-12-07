@@ -4,7 +4,6 @@ import * as React from "react"
 
 import { BotIcon } from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
-import { AccentPresets } from "@paneui/ui/components/accent-picker"
 import { ToastProvider } from "@paneui/ui/components/toast"
 import { TooltipProvider } from "@paneui/ui/components/tooltip"
 
@@ -15,7 +14,7 @@ import { AppLink } from "../lib/routes"
 const THEME_SCRIPT = `(function(){try{var m=localStorage.getItem("theme");var d=m==="dark"||((!m||m==="system")&&matchMedia("(prefers-color-scheme: dark)").matches);var e=document.documentElement;e.classList.toggle("dark",d);e.style.colorScheme=d?"dark":"light"}catch(_){}})()`
 
 /**
- * Providers every template page needs: toasts, tooltips, the accent presets and
+ * Providers every template page needs: toasts, tooltips and
  * the pre-paint theme script. Move them into your root layout if you like.
  */
 export function SaasProviders({ children }: { children: React.ReactNode }) {
@@ -23,7 +22,6 @@ export function SaasProviders({ children }: { children: React.ReactNode }) {
     <ToastProvider>
       <TooltipProvider>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
-        <AccentPresets />
         {children}
       </TooltipProvider>
     </ToastProvider>

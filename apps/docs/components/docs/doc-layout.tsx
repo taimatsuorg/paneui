@@ -1,18 +1,17 @@
+"use client"
+
 import { LocalizedDate, LocalizedText } from "./localized"
 import type { Localized } from "@/lib/site-locale"
 
-import type * as React from "react"
+import * as React from "react"
 import Link from "next/link"
+import { useRouter } from "next/navigation"
 
 import { ArrowLeftIcon, ArrowRightIcon } from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
 import type { DocsPageRef } from "@/lib/docs"
-import { Card } from "@paneui/ui/components/card"
-import { Outline, OutlinePopover } from "@paneui/ui/components/outline"
 import { PageHeader, PageHeaderActions, PageHeaderContent, PageHeaderDescription, PageHeaderTitle } from "@paneui/ui/components/page-header"
-import { Separator } from "@paneui/ui/components/separator"
 
-import { toOutline, type TocEntry } from "./doc-toc"
 import { PageActions } from "./page-actions"
 
 /** The page's Markdown twin, written by scripts/gen-docs-md.mjs: `/docs` → `/docs/index.md`, `/docs/button` → `/docs/button.md`. */
@@ -21,9 +20,8 @@ export function markdownPath(href: string) {
 }
 
 /**
- * Page header: the title with the page actions at the far end of its row, the lede on its own
- * row under them, then anything page-specific (badges, buttons), closed by a hairline. The actions
- * wrap under the title on phones. `eyebrow` is kept for callers but not shown.
+ * Single-column page header: title + copy/share actions on one row, 1-line description below,
+ * optional install command or action slot, closed by a crisp hairline divider.
  */
 export function DocHeader({
   href,
@@ -34,8 +32,8 @@ export function DocHeader({
   children,
 }: {
   href: string
-  eyebrow: string
-  eyebrowHref: string
+  eyebrow?: string
+  eyebrowHref?: string
   title: string
   lede?: React.ReactNode | Localized
   children?: React.ReactNode
@@ -43,18 +41,31 @@ export function DocHeader({
   void eyebrow
   void eyebrowHref
   return (
-    <div data-slot="doc-header" className="flex flex-col gap-5 border-b border-border pb-8">
+    <div data-slot="doc-header" className="flex flex-col gap-5 border-b border-border pb-7">
       <PageHeader size="lg">
         <PageHeaderContent>
-          <PageHeaderTitle className="sm:group-data-[size=lg]/page-header:text-4xl"><LocalizedText text={title} /></PageHeaderTitle>
+          <PageHeaderTitle className="sm:group-data-[size=lg]/page-header:text-3xl">
+            <LocalizedText text={title} />
+          </PageHeaderTitle>
         </PageHeaderContent>
         <PageHeaderActions>
-          <PageActions markdownPath={markdownPath(href)} pagePath={href === "/docs" ? "/docs/" : `${href}/`} title={title} />
+          <PageActions
+            markdownPath={markdownPath(href)}
+            pagePath={href === "/docs" ? "/docs/" : `${href}/`}
+            title={title}
+          />
         </PageHeaderActions>
         {lede && (
           <PageHeaderDescription>
-            {/* The row is full width; the sentence keeps a reading measure. */}
-            <span className="block max-w-xl">{typeof lede === "object" && "en" in lede ? <LocalizedText text={lede} /> : typeof lede === "string" ? <LocalizedText text={lede} /> : lede}</span>
+            <span className="block max-w-xl">
+              {typeof lede === "object" && "en" in lede ? (
+                <LocalizedText text={lede} />
+              ) : typeof lede === "string" ? (
+                <LocalizedText text={lede} />
+              ) : (
+                lede
+              )}
+            </span>
           </PageHeaderDescription>
         )}
       </PageHeader>
@@ -66,35 +77,55 @@ export function DocHeader({
 function PageCard({ page, dir }: { page: DocsPageRef; dir: "prev" | "next" }) {
   const Arrow = dir === "prev" ? ArrowLeftIcon : ArrowRightIcon
   return (
-    <Card
-      interactive
-      size="sm"
-      render={<Link href={page.href} rel={dir} />}
-      className={cn("min-w-0 flex-1 gap-1 px-4", dir === "next" && "items-end text-end")}
+    <Link
+      href={page.href}
+      rel={dir}
+      className={cn(
+        "flex min-w-0 flex-1 flex-col gap-1 rounded-3xl bg-card px-5 py-4 shadow-raised transition-colors outline-none hover:bg-fill-hover focus-visible:ring-2 focus-visible:ring-ring",
+        dir === "next" && "items-end text-end"
+      )}
     >
-      <span className="flex items-center gap-1 text-ui-sm text-muted-foreground">
-        {dir === "prev" && <Arrow className="size-3.5" />}
+      <span className="flex items-center gap-1.5 text-ui-xs font-medium text-muted-foreground">
+        {dir === "prev" && <Arrow className="size-3.5 rtl:-scale-x-100" />}
         <LocalizedText text={dir === "prev" ? "Previous" : "Next"} />
-        {dir === "next" && <Arrow className="size-3.5" />}
+        {dir === "next" && <Arrow className="size-3.5 rtl:-scale-x-100" />}
       </span>
-      <span className="w-full truncate text-ui-lg font-medium text-foreground"><LocalizedText text={page.title} /></span>
-      <span className="w-full truncate text-ui-sm text-muted-foreground"><LocalizedText text={page.section} /></span>
-    </Card>
+      <span className="w-full truncate text-ui-lg font-medium text-foreground">
+        <LocalizedText text={page.title} />
+      </span>
+      <span className="w-full truncate text-ui-xs text-muted-foreground">
+        <LocalizedText text={page.section} />
+      </span>
+    </Link>
   )
 }
 
-/** Previous and next page in sidebar order, then when the page's sources last changed. */
-/** `updated` is an ISO date string (props cross the island boundary as JSON). */
+/** Previous and next page cards in sidebar order (with J/K shortcuts), plus optional last-updated date. */
 export function DocFooter({ prev, next, updated }: { prev?: DocsPageRef; next?: DocsPageRef; updated?: string }) {
+  const router = useRouter()
+
+  React.useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return
+      const target = e.target as HTMLElement | null
+      if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.tagName === "SELECT" || target.isContentEditable)) {
+        return
+      }
+      if (e.key === "j" && next) router.push(next.href)
+      else if (e.key === "k" && prev) router.push(prev.href)
+    }
+    window.addEventListener("keydown", onKey)
+    return () => window.removeEventListener("keydown", onKey)
+  }, [prev, next, router])
+
   return (
-    <footer data-md-skip className="flex flex-col gap-4">
-      <Separator className="mb-2" />
-      <nav aria-label="Pagination" className="flex flex-col gap-3 sm:flex-row">
-        {prev ? <PageCard page={prev} dir="prev" /> : <span className="hidden flex-1 sm:block" />}
-        {next ? <PageCard page={next} dir="next" /> : <span className="hidden flex-1 sm:block" />}
+    <footer data-md-skip className="mt-4 flex flex-col gap-4 border-t border-border pt-8">
+      <nav aria-label="Pagination" className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        {prev ? <PageCard page={prev} dir="prev" /> : <span className="hidden sm:block" />}
+        {next ? <PageCard page={next} dir="next" /> : <span className="hidden sm:block" />}
       </nav>
       {updated && (
-        <p className="text-ui-sm text-muted-foreground">
+        <p className="text-ui-xs text-muted-foreground">
           <LocalizedText text="Last updated" /> <LocalizedDate iso={updated} />
         </p>
       )}
@@ -102,42 +133,22 @@ export function DocFooter({ prev, next, updated }: { prev?: DocsPageRef; next?: 
   )
 }
 
-/** Caps paragraphs and lists that aren't part of a component (no `data-slot` on them or between them and the article). */
 const PROSE_MEASURE = "[&_:is(p,ul,ol):not([data-slot],article_[data-slot]_*)]:max-w-xl"
 
 /**
- * Article plus outline on the content frame. The article hangs from the frame's left edge (the
- * same line the gallery and the overview pages start on) at a reading width; regular pages keep
- * the outline in a sticky rail on the frame's right edge from `xl` and fold it into a popover
- * button above the content below that. `wide` pages give the rail's width to the content and
- * always use the popover.
+ * Centered single-column container for docs, foundation, and component pages inside SiteShell's
+ * inset surface-recessed panel. Defaults to 48rem (max-w-3xl); `wide` opens to max-w-4xl.
  */
-export function DocLayout({ toc, wide, children }: { toc?: TocEntry[]; wide?: boolean; children: React.ReactNode }) {
-  const hasToc = !!toc && toc.length > 0
-  const rail = hasToc && !wide
+export function DocLayout({ wide, children }: { wide?: boolean; children: React.ReactNode }) {
   return (
-    <div className={cn("grid grid-cols-1 gap-12", rail && "xl:grid-cols-[minmax(0,1fr)_12rem]")}>
-      {/*
-        The column is 768px so previews, tables and code get the room; running prose (paragraphs and
-        lists outside any component) stops at a reading measure of about 70 characters.
-      */}
-      <article className={cn("flex w-full min-w-0 flex-col gap-12", wide ? "max-w-6xl" : "max-w-3xl", PROSE_MEASURE)}>
-        {hasToc && (
-          // Sticky under the header. The band bleeds into the page gutters (px-5/8/10 in site-shell) so
-          // nothing scrolls past at its sides; on wide pages the button keeps a reading width.
-          <div data-md-skip className={cn("sticky top-12 z-30 -mx-5 -my-6 bg-background px-5 py-2 sm:-mx-8 sm:px-8 lg:-mx-10 lg:px-10", !wide && "xl:hidden")}>
-            <OutlinePopover items={toOutline(toc)} className={cn(wide && "max-w-sm")} />
-          </div>
-        )}
-        {children}
-      </article>
-      {rail && (
-        <aside className="hidden xl:block">
-          <div className="sticky top-20">
-            <Outline items={toOutline(toc)} />
-          </div>
-        </aside>
+    <article
+      className={cn(
+        "mx-auto flex w-full min-w-0 flex-col gap-10 px-5 py-8 md:px-8 md:py-12",
+        wide ? "max-w-4xl" : "max-w-3xl",
+        PROSE_MEASURE
       )}
-    </div>
+    >
+      {children}
+    </article>
   )
 }

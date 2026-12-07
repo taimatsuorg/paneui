@@ -111,7 +111,7 @@ export default function TemplatesOverviewPage({ site, templates }: { site: SiteP
   const pairs = closing ? rest.slice(0, -1) : rest
   return (
     <SiteRoot {...site}>
-      <div className="flex flex-col gap-12">
+      <div className="mx-auto flex w-full max-w-5xl flex-col gap-12 px-5 py-8 md:px-8 md:py-12">
         <DocHeader
           href="/docs/templates"
           eyebrow="Docs"

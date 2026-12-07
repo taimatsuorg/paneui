@@ -2,57 +2,34 @@
 
 import * as React from "react"
 
-import { BASE_ACCENT, customAccentStyle } from "./accent-color"
-import { readAccentState, readCustomStyle, syncCustomStyle } from "./accent-store"
-import {
-  ACCENT_CHANGE_EVENT,
-  ACCENT_KEY,
-  CUSTOM_ACCENT_KEY,
-  THEME_KEY,
-} from "./theme-script"
+import { THEME_KEY } from "./theme-script"
 
 /** Mirrors THEME_CHANGE_EVENT in the theme toggle (fired once a light/dark switch is done). */
 const THEME_CHANGE_EVENT = "theme-change"
 
-/**
- * Theme state carried on <html>: the `dark` class, `color-scheme` and `data-accent`,
- * plus the custom accent's <style> text when `data-accent` is "custom".
- */
+/** Theme state carried on <html>: the `dark` class and `color-scheme`. */
 export type RootTheme = {
   dark: boolean
-  accent: string | null
-  custom?: string | null
 }
 
-export const readRootTheme = (root: HTMLElement): RootTheme => {
-  const accent = root.getAttribute("data-accent")
-  return {
-    dark: root.classList.contains("dark"),
-    accent,
-    custom: accent === "custom" ? readCustomStyle(root.ownerDocument) : null,
-  }
-}
+export const readRootTheme = (root: HTMLElement): RootTheme => ({
+  dark: root.classList.contains("dark"),
+})
 
 /**
  * Apply theme state to a document's <html> with transitions muted for the swap,
  * so an embedded or background page snaps to the new colours instead of easing.
  */
-export function applyRootTheme(doc: Document, { dark, accent, custom = null }: RootTheme) {
+export function applyRootTheme(doc: Document, { dark }: RootTheme) {
   const root = doc.documentElement
-  // The custom accent's colours live in a <style>, so they can change while data-accent stays "custom".
-  const styleChanged = syncCustomStyle(doc, accent === "custom" ? custom : null)
-  if (!styleChanged && root.classList.contains("dark") === dark && root.getAttribute("data-accent") === accent) return
+  if (root.classList.contains("dark") === dark) return
   const mute = doc.createElement("style")
   mute.textContent = "*,*::before,*::after{transition:none!important}"
   doc.head.appendChild(mute)
   root.classList.toggle("dark", dark)
   root.style.colorScheme = dark ? "dark" : "light"
-  if (accent) root.setAttribute("data-accent", accent)
-  else root.removeAttribute("data-accent")
   const win = doc.defaultView
   if (!win) return mute.remove()
-  // No forced recalc here: the mute and the flip share the frame's one recalc. Lift the mute after
-  // the toggle's reveal has played, so its recalc never lands inside the animation.
   win.setTimeout(() => mute.remove(), 700)
 }
 
@@ -65,22 +42,18 @@ function readStoredTheme(): RootTheme {
     // storage can be unavailable (private mode, sandboxed iframes)
   }
   const m = mode ?? "system"
-  const dark = m === "dark" || (m === "system" && matchMedia("(prefers-color-scheme: dark)").matches)
-  const { accent, custom } = readAccentState()
-  if (accent === "custom" && custom) return { dark, accent, custom: customAccentStyle(custom) }
-  return { dark, accent: accent === BASE_ACCENT ? null : accent }
+  return { dark: m === "dark" || (m === "system" && matchMedia("(prefers-color-scheme: dark)").matches) }
 }
 
 /**
- * Keeps a chrome-less page (the /templates/* routes) in step with theme and
- * accent changes made elsewhere: another tab, or the docs page embedding it,
- * via `storage` events, plus OS theme flips while in "system" mode.
+ * Keeps a chrome-less page (the /templates/* routes) in step with theme changes made elsewhere:
+ * another tab, or the docs page embedding it, via `storage` events, plus OS theme flips while in "system" mode.
  */
 export function ThemeSync() {
   React.useEffect(() => {
     const sync = () => applyRootTheme(document, readStoredTheme())
     const onStorage = (e: StorageEvent) => {
-      if (e.key === null || e.key === THEME_KEY || e.key === ACCENT_KEY || e.key === CUSTOM_ACCENT_KEY) sync()
+      if (e.key === null || e.key === THEME_KEY) sync()
     }
     const mq = matchMedia("(prefers-color-scheme: dark)")
     window.addEventListener("storage", onStorage)
@@ -94,16 +67,13 @@ export function ThemeSync() {
 }
 
 /**
- * Keeps a same-origin preview iframe in the docs page's theme: copies the `dark` class, accent
- * and custom accent <style> from this page's <html> into the frame whenever any of them
- * change (attribute changes, the custom accent's <style> text, and the same-tab change events),
- * and once more on every load. Returns the sync function for the iframe's `onLoad`.
+ * Keeps a same-origin preview iframe in the docs page's theme: copies the `dark` class from this
+ * page's <html> into the frame whenever it changes, and once more on every load.
  */
 export function useFrameThemeSync(frameRef: React.RefObject<HTMLIFrameElement | null>, enabled = true) {
   const sync = React.useCallback(() => {
     try {
       const doc = frameRef.current?.contentDocument
-      // about:blank before the frame navigates: the real page applies the stored theme before paint
       if (!doc?.documentElement || !doc.head || doc.URL === "about:blank") return
       applyRootTheme(doc, readRootTheme(document.documentElement))
     } catch {
@@ -115,9 +85,8 @@ export function useFrameThemeSync(frameRef: React.RefObject<HTMLIFrameElement | 
     if (!enabled) return
     sync()
     const mo = new MutationObserver(sync)
-    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class", "data-accent"] })
-    mo.observe(document.head, { childList: true, subtree: true, characterData: true })
-    const events = [ACCENT_CHANGE_EVENT, THEME_CHANGE_EVENT, "storage"]
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] })
+    const events = [THEME_CHANGE_EVENT, "storage"]
     for (const e of events) window.addEventListener(e, sync)
     return () => {
       mo.disconnect()

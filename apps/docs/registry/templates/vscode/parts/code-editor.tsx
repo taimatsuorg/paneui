@@ -169,7 +169,7 @@ export function CodeEditor({
     if (!monaco) return
     const html = document.documentElement
     const obs = new MutationObserver(() => applyEditorTheme(monaco))
-    obs.observe(html, { attributes: true, attributeFilter: ["class", "data-accent", "style"] })
+    obs.observe(html, { attributes: true, attributeFilter: ["class", "style"] })
     const collect = () => {
       const problems: Problem[] = []
       for (const m of monaco.editor.getModelMarkers({})) {

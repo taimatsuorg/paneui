@@ -26,7 +26,7 @@ const ENTRIES: Entry[] = [
         <Code>fill-active</Code> and <Code>fill-strong</Code> (<Code>secondary</Code>, <Code>muted</Code> and{" "}
         <Code>accent</Code> now read them); <Code>border-control</Code> at 3:1; <Code>selection</Code>; and ten{" "}
         <Code>tag-*</Code> colours with text, highlight and pill. Components use the <Code>-text</Code> roles for
-        coloured text. Every value is in <TextLink href="/docs/theming">Theming</TextLink>.
+        coloured text. Every token is documented under <TextLink href="/docs/colors">Colors</TextLink>.
       </>,
       <>
         Reinstall <Code>theme</Code> and any <Code>theme-&lt;accent&gt;</Code> preset. Replace <Code>text-primary</Code> and{" "}
@@ -176,8 +176,8 @@ const ENTRIES: Entry[] = [
         scrolls to it.
       </>,
       <>
-        The shadow swatches on <TextLink href="/docs/theme">Theme</TextLink> and the accent role strip on{" "}
-        <TextLink href="/docs/theming">Theming</TextLink> keep every label whole and centred on a phone.
+        The shadow swatches on <TextLink href="/docs/shadows">Shadows</TextLink> and the colour roles on{" "}
+        <TextLink href="/docs/colors">Colors</TextLink> keep every label whole and centred on a phone.
       </>,
     ],
   },
@@ -679,8 +679,8 @@ const ENTRIES: Entry[] = [
         and <Code>CardContent</Code> styles their content as prose inside a <Code>typeset</Code> container.
       </>,
       <>
-        New <TextLink href="/docs/theme-accents">Theme Accents</TextLink> switches every accent preset with{" "}
-        <Code>data-accent</Code>, and the hidden <Code>theme-radii</Code> does the same for <Code>data-radius</Code>.
+        The initial <Code>Theme Accents</Code> switcher used{" "}
+        <Code>data-accent</Code>, and the hidden <Code>theme-radii</Code> did the same for <Code>data-radius</Code>.
       </>,
       <>
         <Code>FileTreeFolder</Code> and <Code>FileTreeFile</Code> no longer need a <Code>value</Code>; it defaults to
@@ -946,7 +946,7 @@ const ENTRIES: Entry[] = [
       <>
         The primary colour is now neutral (near-black in light, near-white in dark). Five accent presets,{" "}
         <Code>theme-blue</Code>, <Code>theme-green</Code>, <Code>theme-orange</Code>, <Code>theme-rose</Code> and{" "}
-        <Code>theme-violet</Code>, ship as registry items; see <TextLink href="/docs/theming#accent-presets">Theming</TextLink>.
+        <Code>theme-violet</Code>, shipped as registry items; see <TextLink href="/docs/colors">Colors</TextLink>.
       </>,
       <>Desktop density across controls: 32px buttons and inputs, 26px menu rows, no press scale on standard controls.</>,
       <>Docs: a Getting started section (Introduction, Installation, Theming, CLI &amp; registry, Changelog) and a components overview.</>,
@@ -1005,7 +1005,7 @@ export type ChangelogData = { nav: DocNav }
 export default function ChangelogPage({ site, data }: { site: SiteProps; data: ChangelogData }) {
   return (
     <SiteRoot {...site}>
-    <GuidePage href="/docs/changelog" nav={data.nav} toc={ENTRIES.map((e) => ({ id: e.id, title: e.title }))}>
+    <GuidePage href="/docs/changelog" nav={data.nav}>
       {/* Date and tag in the left column, the release beside them: one reading column, scannable by date. */}
       <div className="flex flex-col gap-12">
         {ENTRIES.map((e) => (

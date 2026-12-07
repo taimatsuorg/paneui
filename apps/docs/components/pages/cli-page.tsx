@@ -2,7 +2,6 @@
 
 import { T } from "@/lib/site-locale"
 
-import type { TocEntry } from "@/components/docs/doc-toc"
 import { Code, GuideH2, GuideH3, GuidePage, GuideStep, TextLink } from "@/components/docs/guide-page"
 import { CLI_NAME, InstallCommand } from "@/components/docs/install-command"
 import { REGISTRY_NAME, REGISTRY_URL, SITE_URL } from "@/lib/site-constants"
@@ -189,29 +188,12 @@ export default function CliPage({ site, data }: { site: SiteProps; data: CliData
     { usage: "add <items...>", what: <T en={<>Adds items and records them in <Code>paneui.json</Code>.</>} zh={<>添加条目并记录在 <Code>paneui.json</Code> 中。</>} /> },
     { usage: "search [query]", what: <T en={<>Finds items by name, title, description or category. <Code>list</Code> shows them all.</>} zh={<>按名称、标题、描述或分类查找条目。<Code>list</Code> 会显示全部。</>} /> },
     { usage: "info <item>", what: <T en="Lists an item's dependencies and files, and where the files go." zh="列出条目的依赖和文件，以及文件的写入位置。" /> },
-    { usage: "update", what: <T en="Reinstalls the theme and every installed item, then your accent preset." zh="重新安装主题和所有已安装条目，然后是主题色预设。" /> },
-    { usage: "theme [accent]", what: <T en={<>Reinstalls the theme with an accent. <Code>--list</Code> shows the choices.</>} zh={<>用主题色重新安装主题。<Code>--list</Code> 显示可选值。</>} /> },
-  ]
-  const toc: TocEntry[] = [
-    { id: "templates", title: "Templates in one command" },
-    { id: "new-project", title: "New project", depth: 2 },
-    { id: "existing-project", title: "Existing project", depth: 2 },
-    { id: "the-registry", title: "The registry" },
-    { id: "own-cli", title: { en: `The ${CLI_NAME} CLI`, zh: `${CLI_NAME} 命令行工具` } },
-    { id: "shadcn-commands", title: { en: "shadcn CLI commands", zh: "shadcn CLI 命令" } },
-    { id: "add", title: "add", depth: 2 },
-    { id: "view", title: "view", depth: 2 },
-    { id: "search", title: "search", depth: 2 },
-    { id: "by-url", title: "Install by URL", depth: 2 },
-    { id: "updating", title: "Updating" },
-    { id: "upgrading", title: "Upgrading after a theme change" },
-    { id: "migrations", title: "Migrations", depth: 2 },
-    { id: "cli-limits", title: "What the CLI merges", depth: 2 },
-    { id: "item-types", title: "Item types" },
+    { usage: "update", what: <T en="Reinstalls the theme and every installed item." zh="重新安装主题和所有已安装条目。" /> },
+    { usage: "theme", what: <T en={<>Reinstalls the unified theme. <Code>--list</Code> shows theme info.</>} zh={<>重新安装统一主题。<Code>--list</Code> 显示主题信息。</>} /> },
   ]
   return (
     <SiteRoot {...site}>
-    <GuidePage href="/docs/cli" nav={data.nav} toc={toc}>
+    <GuidePage href="/docs/cli" nav={data.nav}>
       <section className="flex flex-col gap-4">
         <GuideH2 id="templates">Templates in one command</GuideH2>
         <p className="text-muted-foreground">
@@ -456,15 +438,7 @@ export default function CliPage({ site, data }: { site: SiteProps; data: CliData
             </p>
             <InstallCommand args={`add ${ns}/theme --overwrite`} />
           </GuideStep>
-          <GuideStep n={2} id="upgrade-presets" title={<T en="Reinstall your presets" zh="重新安装预设" />}>
-            <p className="text-muted-foreground">
-              <T
-                en="If you use an accent preset, reinstall it so it applies on top of the new theme."
-                zh="如果你使用了主题色预设，重新安装它，让它应用在新主题之上。"
-              />
-            </p>
-          </GuideStep>
-          <GuideStep n={3} id="upgrade-check" title={<T en="Run the upgrade check" zh="运行升级检查" />}>
+          <GuideStep n={2} id="upgrade-check" title={<T en="Run the upgrade check" zh="运行升级检查" />}>
             <p className="text-muted-foreground">
               <T
                 en={<>It lists tokens the release removed, broken rules from older installs and code that uses a changed API, with a fix for each. <Code>--fix</Code> cleans the stylesheet, then checks again and lists only what is left; it never edits your source.</>}
@@ -474,7 +448,7 @@ export default function CliPage({ site, data }: { site: SiteProps; data: CliData
             <InstallCommand args={`add ${ns}/upgrade-check`} />
             <StaticCode html={data.code.upgradeCheck} language="bash" lineNumbers={false} />
           </GuideStep>
-          <GuideStep n={4} id="upgrade-components" title={<T en="Re-add your components" zh="重新添加组件" />}>
+          <GuideStep n={3} id="upgrade-components" title={<T en="Re-add your components" zh="重新添加组件" />}>
             <p className="text-muted-foreground">
               <T
                 en={<>Re-add the components you use with <Code>--overwrite</Code>, a few at a time, and re-apply local edits from the diff.</>}
@@ -575,8 +549,8 @@ export default function CliPage({ site, data }: { site: SiteProps; data: CliData
           </li>
           <li>
             <T
-              en={<><Code>registry:theme</Code> is the theme or an accent preset, which writes CSS variables rather than files (see{" "}<TextLink href="/docs/theming">Theming</TextLink>).</>}
-              zh={<><Code>registry:theme</Code> 是主题或主题色预设，它写入 CSS 变量而不是文件（参见<TextLink href="/docs/theming">主题</TextLink>）。</>}
+              en={<><Code>registry:theme</Code> is the theme, which writes CSS variables rather than files (see{" "}<TextLink href="/docs/colors">Colors</TextLink>).</>}
+              zh={<><Code>registry:theme</Code> 是主题，它写入 CSS 变量而不是文件（参见<TextLink href="/docs/colors">颜色</TextLink>）。</>}
             />
           </li>
           <li>

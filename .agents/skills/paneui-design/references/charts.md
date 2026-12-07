@@ -10,8 +10,7 @@ amber, cyan, gray. Step 9 everywhere, except light orange (10) and amber (11) so
   eight before blending.
 - The order keeps neighbours far apart in both modes, and the first pair (blue, orange) survives
   red-green colour blindness. Green and pink are never neighbours.
-- Charts never use `primary` and never follow the accent preset: a neutral or green accent would collide
-  with the gray or green series.
+- Charts never use `primary`: status or primary accents could collide with series hues.
 - Status colours (`success`, `warning`, `destructive`) only where the colour means a status (up/down,
   errors).
 

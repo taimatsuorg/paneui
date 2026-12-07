@@ -5,7 +5,7 @@ description: Build and review PaneUI Web interfaces using semantic tokens, conce
 
 # PaneUI design
 
-PaneUI uses semantic CSS tokens, a 4px spacing grid, a `10px` (`0.625rem`) circular base radius capped at `22px` (`1rem` / `35.2px` squircle where supported),
+PaneUI uses semantic CSS tokens, a 4px spacing grid, an `8px` (`0.5rem`) base radius capped at `16px` (`1rem`),
 and desktop density across components, blocks, and templates. Keep one source of design values in
 the theme stylesheet and verify changes with the static checker and browser probes below.
 
@@ -46,7 +46,7 @@ components; `--self-test` checks them against their rule.
 
 ### 1. Colour with theme tokens
 
-Tokens follow the theme, the accent preset and dark mode; palette classes and hex values don't.
+Tokens follow the unified theme in light and dark modes; palette classes and hex values don't.
 
 Use `bg-card`, `text-muted-foreground`, `bg-success-subtle`, `inset-ring-success-border`, `var(--chart-3)`.
 Never `bg-zinc-100`, `text-green-600`, `[#0090ff]` or a hex in a component. `white`/`black` only for scrims.
@@ -89,21 +89,19 @@ Inner radius = outer radius − padding. Put `frame-{token} frame-p-{n}` on the 
 `rounded-inner` on the child; a padded child that holds more rows takes `frame-inner`, never
 `frame-inner` and `rounded-inner` together. Insets of 8px or less are always concentric.
 
-### 7. Stay at or under 22px
+### 7. Stay at or under 16px
 
 Past the radius cap containers turn into blobs and nested parts can't stay concentric.
 
-Use `rounded-sm` … `rounded-3xl`; the circular `--radius` is `0.625rem` (`10px`) capped at
-`--radius-max` (`1.375rem`, `22px`), scaling to `1rem` (`16px`) capped at `2.2rem` (`35.2px`) under
-`@supports (corner-shape: squircle)`. Never `rounded-4xl`/`5xl` in new code or an arbitrary radius
-above `1.375rem` (`22px`). `rounded-full` only for round things: avatars, dots, switches, slider
-thumbs, badges and tags, icon-only circular buttons, progress bars.
+Use `rounded-sm` … `rounded-3xl`; `--radius` is `0.5rem` (`8px`) capped at `--radius-max` (`1rem`, `16px`). Never
+`rounded-4xl`/`5xl` in new code or an arbitrary radius above `1rem` (`16px`). `rounded-full` only for round things:
+avatars, dots, switches, slider thumbs, badges and tags, icon-only circular buttons, progress bars.
 
 ### 8. Derive every radius from the base radius
 
 Tokens built on `--radius` keep one cohesive scale, never literal pixel radii.
 
-Use a token, or `rounded-[calc(var(--radius)*k)]` (clamped with `min(…, var(--radius-max))` above 2.2×).
+Use a token, or `rounded-[calc(var(--radius)*k)]` (clamped with `min(…, var(--radius-max))` above 2×).
 Only 1–2px caret radii, `rounded-full` and `rounded-[inherit]` stay literal.
 
 ### 9. Use the UI type scale
@@ -361,7 +359,7 @@ itself is left to right (code gutters) or a stored setting is physical (an email
 
 | File | Covers |
 | --- | --- |
-| `references/foundations.md` | Colour roles and values, accent presets, elevation, radius scale and cap, fonts and type |
+| `references/foundations.md` | Colour roles and values, elevation, radius scale and cap, fonts and type |
 | `references/components.md` | Composition, lint contracts, menus, cards, file trees, avatars, removed components |
 | `references/layout.md` | Density, spacing, shells, sidebars, docs chrome |
 | `references/copy.md` | Copy density, descriptions, long-form prose, naming |

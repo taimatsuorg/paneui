@@ -68,8 +68,8 @@ describe("units", () => {
     const names = search(ITEMS, "chart").map((i) => i.name)
     assert.deepEqual(names, ["donut-chart"])
     assert.ok(score(ITEMS.find((i) => i.name === "button"), "button") > score(ITEMS.find((i) => i.name === "button"), "action"))
-    assert.ok(!search(ITEMS, "theme").some((i) => i.meta?.hidden))
-    assert.ok(search(ITEMS, "theme", { all: true }).some((i) => i.name === "theme-violet"))
+    assert.ok(!search(ITEMS, "icons").some((i) => i.meta?.hidden))
+    assert.ok(search(ITEMS, "icons", { all: true }).some((i) => i.name === "icons-custom"))
     assert.deepEqual(search(ITEMS, "", { category: "forms" }).map((i) => i.name), ["button"])
     assert.deepEqual(search(ITEMS, "submits").map((i) => i.name), ["button"])
   })
@@ -102,7 +102,7 @@ describe("commands", () => {
     assert.match(r.stdout, /button\s+Forms\s+Triggers an action/)
     const j = await run(["list", "--json", "--registry", registry.base], { cwd })
     const names = JSON.parse(j.stdout).map((i) => i.name)
-    assert.ok(names.includes("card") && !names.includes("theme-violet"))
+    assert.ok(names.includes("card") && !names.includes("icons-custom"))
   })
 
   test("info shows files at their install path", async () => {
@@ -121,21 +121,20 @@ describe("commands", () => {
     assert.equal(r.calls.length, 0)
   })
 
-  test("add delegates to shadcn by URL, then presets and icon styles, and records them", async () => {
+  test("add delegates to shadcn by URL, then icon styles, and records them", async () => {
     const cwd = project()
-    const r = await run(["add", "button", "@paneui/card", "theme-violet", "icons-custom", "--yes", "-r", registry.base], { cwd })
+    const r = await run(["add", "button", "@paneui/card", "icons-custom", "--yes", "-r", registry.base], { cwd })
     assert.equal(r.code, 0, r.stderr)
     assert.deepEqual(
       r.calls.map((c) => c.args),
       [
         ["add", `${registry.base}/button.json`, `${registry.base}/card.json`, "--yes"],
-        ["add", `${registry.base}/theme-violet.json`, "--yes"],
         ["add", `${registry.base}/icons-custom.json`, "--yes"],
       ],
     )
     const lock = readJson(path.join(cwd, "paneui.json"))
     assert.deepEqual(lock.items, ["button", "card"])
-    assert.deepEqual(lock.theme, { accent: "violet" })
+    assert.equal(lock.theme, undefined)
     assert.equal(lock.icons, "icons-custom")
     assert.equal(lock.registry, registry.base)
   })
@@ -172,22 +171,19 @@ describe("commands", () => {
     assert.deepEqual(r.calls[0].args, ["add", "@paneui/theme", "--overwrite", "--yes"])
   })
 
-  test("theme <accent> reinstalls the theme, then the preset", async () => {
+  test("theme reinstalls the unified theme and rejects removed accent presets", async () => {
     const cwd = project()
-    const r = await run(["theme", "violet", "-y", "-r", registry.base], { cwd })
+    const r = await run(["theme", "-y", "-r", registry.base], { cwd })
     assert.equal(r.code, 0, r.stderr)
     assert.deepEqual(
       r.calls.map((c) => c.args),
-      [
-        ["add", `${registry.base}/theme.json`, "--overwrite", "--yes"],
-        ["add", `${registry.base}/theme-violet.json`, "--overwrite", "--yes"],
-      ],
+      [["add", `${registry.base}/theme.json`, "--overwrite", "--yes"]],
     )
-    assert.deepEqual(readJson(path.join(cwd, "paneui.json")).theme, { accent: "violet" })
-    const bad = await run(["theme", "pink", "-r", registry.base], { cwd })
+    assert.equal(readJson(path.join(cwd, "paneui.json")).theme, undefined)
+    const bad = await run(["theme", "violet", "-r", registry.base], { cwd })
     assert.equal(bad.code, 1)
-    assert.match(bad.stderr, /Choose one of: blue, violet/)
-    const badOpt = await run(["theme", "violet", "--radius", "lg", "-r", registry.base], { cwd })
+    assert.match(bad.stderr, /single unified theme/i)
+    const badOpt = await run(["theme", "--radius", "lg", "-r", registry.base], { cwd })
     assert.equal(badOpt.code, 1)
   })
 
@@ -203,7 +199,7 @@ describe("commands", () => {
         "components/icons.tsx": "export const A = 1\nexport const B = 2\n// outline\n// thin strokes\n",
       },
     })
-    write(cwd, "app/globals.css", ":root {\n  --primary: #6e56cf;\n  --primary-subtle: #008ff519;\n  --radius: 0.625rem;\n}\n")
+    write(cwd, "app/globals.css", ":root {\n  --primary: #0090ff;\n  --primary-subtle: #008ff519;\n  --radius: 0.5rem;\n}\n")
     const r = await run(["update", "--dry-run", "-r", registry.base], { cwd })
     assert.equal(r.code, 0, r.stderr)
     assert.equal(r.calls.length, 0, "dry run must not call shadcn")
@@ -214,11 +210,10 @@ describe("commands", () => {
     assert.doesNotMatch(r.stdout, /donut-chart/)
     const cmds = r.stdout.split("Would run")[1]
     assert.match(cmds, /add \S+\/theme\.json \S+\/button\.json \S+\/card\.json --overwrite --yes/)
-    assert.match(cmds, /add \S+\/theme-violet\.json --overwrite --yes/)
     assert.match(cmds, /add \S+\/icons-custom\.json --overwrite --yes/)
   })
 
-  test("update --yes reinstalls recorded items in order and keeps the lockfile", async () => {
+  test("update --yes reinstalls recorded items in order and ignores legacy accent entries", async () => {
     const cwd = project({ components: { registries: { "@paneui": `${registry.base}/{name}.json` } } })
     write(cwd, "paneui.json", JSON.stringify({ items: ["card", "gone-item"], theme: { accent: "violet" } }))
     const r = await run(["update", "--yes", "--no-detect"], { cwd })
@@ -226,31 +221,26 @@ describe("commands", () => {
     assert.match(r.stderr, /No longer in the registry, skipped: gone-item/)
     assert.deepEqual(
       r.calls.map((c) => c.args),
-      [
-        ["add", "@paneui/theme", "@paneui/card", "--overwrite", "--yes"],
-        ["add", "@paneui/theme-violet", "--overwrite", "--yes"],
-      ],
+      [["add", "@paneui/theme", "@paneui/card", "--overwrite", "--yes"]],
     )
     const lock = readJson(path.join(cwd, "paneui.json"))
     assert.deepEqual(lock.items, ["card"])
-    assert.deepEqual(lock.theme, { accent: "violet" })
+    assert.equal(lock.theme, undefined)
   })
 
-  test("update --theme-only touches only the theme and presets", async () => {
+  test("update --theme-only touches only the theme", async () => {
     const cwd = project()
     write(cwd, "paneui.json", JSON.stringify({ registry: registry.base, items: ["card"], theme: { accent: "violet" }, icons: "icons-custom" }))
     const r = await run(["update", "--theme-only", "--yes", "--no-detect"], { cwd })
     assert.equal(r.code, 0, r.stderr)
     assert.deepEqual(
       r.calls.map((c) => c.args),
-      [
-        ["add", `${registry.base}/theme.json`, "--overwrite", "--yes"],
-        ["add", `${registry.base}/theme-violet.json`, "--overwrite", "--yes"],
-      ],
+      [["add", `${registry.base}/theme.json`, "--overwrite", "--yes"]],
     )
     const lock = readJson(path.join(cwd, "paneui.json"))
     assert.deepEqual(lock.items, ["card"])
     assert.equal(lock.icons, "icons-custom")
+    assert.equal(lock.theme, undefined)
   })
 
   test("update without --yes refuses to run non-interactively", async () => {

@@ -6,24 +6,24 @@ import { siteCopy } from "@/lib/site-copy"
 import * as React from "react"
 import Link from "next/link"
 
-import { ClockIcon, FileIcon, GridIcon, MonitorIcon } from "kubai-icons-react/line"
+import { cn } from "@paneui/ui/lib/utils"
 import { Badge } from "@paneui/ui/components/badge"
-import {
-  SidebarNav,
-  SidebarNavContent,
-  SidebarNavFooter,
-  SidebarNavLink,
-  SidebarNavList,
-  SidebarNavSearch,
-  SidebarNavSection,
-} from "@paneui/ui/components/sidebar-nav"
 
-import { COMPONENTS_HREF, COMPONENTS_TITLE, GUIDE_PAGES, TEMPLATES_HREF } from "./docs-pages"
+import {
+  COMPONENTS_HREF,
+  COMPONENTS_TITLE,
+  FOUNDATION_PAGES,
+  GUIDE_PAGES,
+  OVERVIEW_HREF,
+  OVERVIEW_TITLE,
+  TEMPLATES_HREF,
+  TEMPLATES_TITLE,
+} from "./docs-pages"
 import { isNew } from "./whats-new"
 
 export type NavGroup = { category: string; items: { name: string; title: string; description: Localized }[] }
 
-/** Strip basePath-independent trailing slash so "/docs/button/" and "/docs/button" match. */
+/** Strip trailing slash so "/docs/button/" and "/docs/button" match identically. */
 export function normalizePath(pathname: string | null) {
   if (!pathname || pathname === "/") return "/"
   return pathname.replace(/\/+$/, "")
@@ -33,164 +33,109 @@ export type DocsSection = "docs" | "components" | "icons" | "templates"
 
 /** The header section a path belongs to. */
 export function sectionOf(pathname: string, groups: NavGroup[]): DocsSection {
-  if (GUIDE_PAGES.some((g) => g.href === pathname)) return "docs"
-  if (pathname === TEMPLATES_HREF || groups.some((g) => g.category === "Templates" && g.items.some((i) => pathname === `/docs/${i.name}`))) return "templates"
+  if (GUIDE_PAGES.some((g) => g.href === pathname) || FOUNDATION_PAGES.some((f) => f.href === pathname)) return "docs"
+  if (
+    pathname === TEMPLATES_HREF ||
+    groups.some((g) => g.category === "Templates" && g.items.some((i) => pathname === `/docs/${i.name}`))
+  ) {
+    return "templates"
+  }
   return "components"
 }
 
-const COLLAPSED_KEY = "docs-nav-collapsed"
-
-/** Collapsed sections and groups, persisted across visits while expanding active ancestors on navigation. */
-function useCollapsed(activeIds: string[]) {
-  const [collapsed, setCollapsed] = React.useState<Set<string>>(() => new Set())
-  const activeKey = activeIds.join("\0")
-
-  React.useEffect(() => {
-    let stored: string[] = []
-    try {
-      const raw = localStorage.getItem(COLLAPSED_KEY)
-      if (raw) stored = JSON.parse(raw) as string[]
-    } catch {
-      // storage can be unavailable
-    }
-    const active = activeKey ? activeKey.split("\0") : []
-    setCollapsed(new Set(stored.filter((id) => !active.includes(id))))
-  }, [activeKey])
-
-  const setOpen = React.useCallback((id: string, open: boolean) => {
-    setCollapsed((prev) => {
-      const next = new Set(prev)
-      if (open) next.delete(id)
-      else next.add(id)
-      try {
-        localStorage.setItem(COLLAPSED_KEY, JSON.stringify([...next]))
-      } catch {
-        // storage can be unavailable
-      }
-      return next
-    })
-  }, [])
-
-  return [collapsed, setOpen] as const
+function SectionLabel({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="px-2.5 pt-4 pb-1 text-ui-xs font-medium text-fg-tertiary select-none">
+      {children}
+    </div>
+  )
 }
 
 /**
- * Docs navigation using Default SidebarNav: collapsible sections, folder-like category groups
- * with counts and guide lines, a 2px gutter bar on the current row, and a pinned Changelog footer.
+ * Clean single-edge flat sidebar navigation:
+ * Overview → Getting Started → Foundations → Components (grouped by category) → Templates.
  */
-export function DocsNav({
-  groups,
-  pathname,
-  onSearch,
-  searchShortcut,
-  showSearch = false,
-  variant = "fill",
-  className,
-}: {
-  groups: NavGroup[]
-  pathname: string
-  onSearch: () => void
-  searchShortcut: string
-  /** The drawer has no header search, so it shows the field. */
-  showSearch?: boolean
-  variant?: "default" | "fill"
-  className?: string
-}) {
+export function DocsNav({ groups, pathname }: { groups: NavGroup[]; pathname: string }) {
   const t = useT()
   const label = (text: string) => t(siteCopy(text))
+  const activeRef = React.useRef<HTMLAnchorElement>(null)
+
+  React.useEffect(() => {
+    activeRef.current?.scrollIntoView({ block: "nearest" })
+  }, [pathname])
 
   const templates = groups.filter((g) => g.category === "Templates").flatMap((g) => g.items)
   const components = groups.filter((g) => g.category !== "Templates")
-  const componentCount = components.reduce((n, g) => n + g.items.length, 0)
-  const guideLinks = GUIDE_PAGES.filter((p) => p.href !== "/docs/changelog")
-  const changelog = GUIDE_PAGES.find((p) => p.href === "/docs/changelog")
 
-  const activeGroup = components.find((g) => g.items.some((i) => pathname === `/docs/${i.name}`))
-  const inGuides = guideLinks.some((p) => p.href === pathname)
-  const inComponents = pathname === COMPONENTS_HREF || activeGroup !== undefined
-  const inTemplates = pathname === TEMPLATES_HREF || templates.some((i) => pathname === `/docs/${i.name}`)
-  const activeIds = [
-    ...(inGuides ? ["docs"] : []),
-    ...(inComponents ? ["components"] : []),
-    ...(activeGroup ? [`group:${activeGroup.category}`] : []),
-    ...(inTemplates ? ["templates"] : []),
-  ]
-  const [collapsed, setOpen] = useCollapsed(activeIds)
-
-  const newBadge = (name: string) =>
-    isNew(name) ? (
-      <Badge variant="primary" size="sm">
-        {label("New")}
-      </Badge>
-    ) : undefined
-  const link = (href: string, title: string, badge?: React.ReactNode, icon?: React.ReactNode) => (
-    <SidebarNavLink key={href} active={pathname === href} badge={badge} icon={icon} render={<Link href={href} />}>
-      {label(title)}
-    </SidebarNavLink>
-  )
+  const navLink = (href: string, title: string, badge?: React.ReactNode) => {
+    const active = pathname === href
+    return (
+      <Link
+        key={href}
+        ref={active ? activeRef : undefined}
+        href={href}
+        aria-current={active ? "page" : undefined}
+        className={cn(
+          "flex h-7 items-center justify-between gap-2 rounded-control-md px-2.5 text-ui transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring",
+          active
+            ? "bg-card font-medium text-foreground shadow-raised"
+            : "text-muted-foreground hover:bg-fill-hover hover:text-foreground"
+        )}
+      >
+        <span className="truncate">{label(title)}</span>
+        {badge}
+      </Link>
+    )
+  }
 
   return (
-    <SidebarNav variant={variant} indicator="fill" className={className}>
-      {showSearch && (
-        <SidebarNavSearch shortcut={searchShortcut} onClick={onSearch} aria-label={label("Search docs")}>
-          {label("Search docs…")}
-        </SidebarNavSearch>
+    <nav aria-label={label("Docs")} className="flex flex-col pb-4">
+      <div className="flex flex-col gap-0.5 pt-1">
+        {navLink(OVERVIEW_HREF, OVERVIEW_TITLE)}
+      </div>
+
+      <SectionLabel>{label("Getting Started")}</SectionLabel>
+      <div className="flex flex-col gap-0.5">
+        {GUIDE_PAGES.map((p) => navLink(p.href, p.title))}
+      </div>
+
+      <SectionLabel>{label("Foundations")}</SectionLabel>
+      <div className="flex flex-col gap-0.5">
+        {FOUNDATION_PAGES.map((p) => navLink(p.href, p.title))}
+      </div>
+
+      <SectionLabel>{label(COMPONENTS_TITLE)}</SectionLabel>
+      <div className="flex flex-col gap-0.5">
+        {navLink(COMPONENTS_HREF, "All Components")}
+        {components.map((g) => (
+          <div key={g.category} className="mt-2 flex flex-col gap-0.5">
+            <div className="px-2.5 py-1 text-ui-xs font-medium text-fg-tertiary">
+              {label(g.category)}
+            </div>
+            {g.items.map((i) =>
+              navLink(
+                `/docs/${i.name}`,
+                i.title,
+                isNew(i.name) ? (
+                  <Badge variant="primary" size="sm">
+                    {label("New")}
+                  </Badge>
+                ) : undefined
+              )
+            )}
+          </div>
+        ))}
+      </div>
+
+      {templates.length > 0 && (
+        <>
+          <SectionLabel>{label(TEMPLATES_TITLE)}</SectionLabel>
+          <div className="flex flex-col gap-0.5">
+            {navLink(TEMPLATES_HREF, "All Templates")}
+            {templates.map((i) => navLink(`/docs/${i.name}`, i.title))}
+          </div>
+        </>
       )}
-      <SidebarNavContent aria-label={label("Docs")} className={showSearch ? undefined : "pt-3"}>
-        <SidebarNavSection
-          label={label("Getting started")}
-          icon={<FileIcon />}
-          open={!collapsed.has("docs")}
-          onOpenChange={(open) => setOpen("docs", open)}
-        >
-          <SidebarNavList>{guideLinks.map((p) => link(p.href, p.title))}</SidebarNavList>
-        </SidebarNavSection>
-
-        <div role="separator" className="my-0.5 border-t border-border/60" />
-
-        <SidebarNavSection
-          label={label(COMPONENTS_TITLE)}
-          count={componentCount}
-          icon={<GridIcon />}
-          labelRender={<Link href={COMPONENTS_HREF} />}
-          active={pathname === COMPONENTS_HREF}
-          open={!collapsed.has("components")}
-          onOpenChange={(open) => setOpen("components", open)}
-        >
-          {components.map((g) => (
-            <SidebarNavSection
-              key={g.category}
-              level="group"
-              label={label(g.category)}
-              count={g.items.length}
-              open={!collapsed.has(`group:${g.category}`)}
-              onOpenChange={(open) => setOpen(`group:${g.category}`, open)}
-            >
-              <SidebarNavList>{g.items.map((i) => link(`/docs/${i.name}`, i.title, newBadge(i.name)))}</SidebarNavList>
-            </SidebarNavSection>
-          ))}
-        </SidebarNavSection>
-
-        {templates.length > 0 && (
-          <SidebarNavSection
-            label={label("Templates")}
-            count={templates.length}
-            icon={<MonitorIcon />}
-            labelRender={<Link href={TEMPLATES_HREF} />}
-            active={pathname === TEMPLATES_HREF}
-            open={!collapsed.has("templates")}
-            onOpenChange={(open) => setOpen("templates", open)}
-          >
-            <SidebarNavList>{templates.map((i) => link(`/docs/${i.name}`, i.title, newBadge(i.name)))}</SidebarNavList>
-          </SidebarNavSection>
-        )}
-      </SidebarNavContent>
-
-      {changelog && (
-        <SidebarNavFooter>
-          <SidebarNavList>{link(changelog.href, changelog.title, undefined, <ClockIcon />)}</SidebarNavList>
-        </SidebarNavFooter>
-      )}
-    </SidebarNav>
+    </nav>
   )
 }

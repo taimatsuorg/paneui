@@ -12,7 +12,6 @@ export default function OgImageCjk() {
             author="陈米拉"
             date="2026年10月17日"
             tags={["前端", "工具"]}
-            accent="violet"
             mode="dark"
           />
         </foreignObject>

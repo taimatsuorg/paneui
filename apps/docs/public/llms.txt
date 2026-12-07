@@ -13,22 +13,23 @@ Every docs page has a Markdown twin at the same path with `.md` (`/docs/button.m
 
 - [Introduction](https://paneui.dev/docs/index.md): React components you own and edit.
 - [Installation](https://paneui.dev/docs/installation.md): Install the theme, then add components.
-- [Theming](https://paneui.dev/docs/theming.md): Change the theme tokens.
 - [CLI & registry](https://paneui.dev/docs/cli.md): Find, inspect and install components from the command line.
 - [Design skill](https://paneui.dev/docs/skill.md): Design rules and checks for consistent interfaces.
 - [Changelog](https://paneui.dev/docs/changelog.md): Updates to PaneUI.
+- [Colors](https://paneui.dev/docs/colors.md): Semantic surface, ink, border and status tokens.
+- [Typography](https://paneui.dev/docs/typography.md): Type scale, font stacks and readable rhythm.
+- [Radius](https://paneui.dev/docs/radius.md): Compact corner scale from 2px to 16px and concentric nesting.
+- [Shadows](https://paneui.dev/docs/shadows.md): Four elevation levels with inset hairlines in light and dark modes.
 
 ## Foundations
 
 - [Brand Icon](https://paneui.dev/docs/brand-icon.md): Shows brand logos. JSON: https://paneui.dev/r/brand-icon.json
 - [Locale Provider](https://paneui.dev/docs/locale-provider.md): Sets the language of every built-in label. JSON: https://paneui.dev/r/locale-provider.json
 - [Theme](https://paneui.dev/docs/theme.md): Shared design tokens for every component. JSON: https://paneui.dev/r/theme.json
-- [Theme Accents](https://paneui.dev/docs/theme-accents.md): Switches the accent colour at runtime with one attribute. JSON: https://paneui.dev/r/theme-accents.json
 - [Typeset](https://paneui.dev/docs/typeset.md): Styles long-form text in docs, articles and chat messages. JSON: https://paneui.dev/r/typeset.json
 
 ## Forms
 
-- [Accent Picker](https://paneui.dev/docs/accent-picker.md): Chooses and remembers an accent colour. JSON: https://paneui.dev/r/accent-picker.json
 - [Action Swap Blur](https://paneui.dev/docs/action-swap-blur.md): Blurs between button states. JSON: https://paneui.dev/r/action-swap-blur.json
 - [Action Swap Roll](https://paneui.dev/docs/action-swap-roll.md): Rolls between button states. JSON: https://paneui.dev/r/action-swap-roll.json
 - [Button](https://paneui.dev/docs/button.md): Triggers an action or submits a form. JSON: https://paneui.dev/r/button.json

@@ -25,7 +25,6 @@ import OverflowHintDemo from "@/registry/examples/overflow-hint-demo"
 import TerminalDemo from "@/registry/examples/terminal-demo"
 import ScrollAreaDemo from "@/registry/examples/scroll-area-demo"
 import TypesetDemo from "@/registry/examples/typeset-demo"
-import ThemeAccentsDemo from "@/registry/examples/theme-accents-demo"
 import CodeBlockDemo from "@/registry/examples/code-block-demo"
 import CommandCopyDemo from "@/registry/examples/command-copy-demo"
 import WindowFrameDemo from "@/registry/examples/window-frame-demo"
@@ -134,7 +133,6 @@ import SettingsSectionDemo from "@/registry/examples/settings-section-demo"
 import FieldDemo from "@/registry/examples/field-demo"
 import PasswordInputDemo from "@/registry/examples/password-input-demo"
 import SegmentedControlDemo from "@/registry/examples/segmented-control-demo"
-import AccentPickerDemo from "@/registry/examples/accent-picker-demo"
 import PaginationDemo from "@/registry/examples/pagination-demo"
 import WorkspaceSwitcherDemo from "@/registry/examples/workspace-switcher-demo"
 import UserMenuDemo from "@/registry/examples/user-menu-demo"
@@ -213,7 +211,6 @@ export const demos: Record<string, React.ComponentType> = {
   "field": FieldDemo,
   "password-input": PasswordInputDemo,
   "segmented-control": SegmentedControlDemo,
-  "accent-picker": AccentPickerDemo,
   "pagination": PaginationDemo,
   "workspace-switcher": WorkspaceSwitcherDemo,
   "user-menu": UserMenuDemo,
@@ -239,7 +236,6 @@ export const demos: Record<string, React.ComponentType> = {
   blog: BlogPreview,
   theme: ThemeDemo,
   typeset: TypesetDemo,
-  "theme-accents": ThemeAccentsDemo,
   "scroll-area": ScrollAreaDemo,
   "app-shell": AppShellDemo,
   "window-frame": WindowFrameDemo,

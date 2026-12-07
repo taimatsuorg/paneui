@@ -342,8 +342,7 @@ export default function ComponentsGalleryPage({ site, data }: { site: SiteProps;
   const total = data.total - (data.groups.find((g) => g.category === "Templates")?.items.length ?? 0)
   return (
     <SiteRoot {...site}>
-      {/* One column so the sticky bar stays pinned for the whole page. */}
-      <div className="flex flex-col">
+      <div className="mx-auto flex w-full max-w-5xl flex-col px-5 py-8 md:px-8 md:py-12">
         <h1 className="font-heading flex items-baseline gap-3 pb-3 text-3xl font-semibold tracking-tight text-balance">
           <T en="Components" zh="组件" />
           <span className="text-lg font-normal tabular-nums text-muted-foreground">{total}</span>
