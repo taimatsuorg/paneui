@@ -1,11 +1,11 @@
-import { BellIcon, CalendarDaysIcon, CartIcon, EditIcon, HeartIcon, StarIcon } from "@paneui/ui/icons"
+import { BellIcon, CalendarDaysIcon, ShoppingCartIcon, SquarePenIcon, HeartIcon, StarIcon } from "kubai-icons-react/line"
 import { ScrollReveal } from "@paneui/ui/components/scroll-reveal"
 import { SmoothScroll } from "@paneui/ui/components/smooth-scroll"
 
 const UPDATES = [
   { icon: CalendarDaysIcon, title: "Dinner booked", body: "Friday, 7:30pm, table for four." },
-  { icon: EditIcon, title: "Reply drafted", body: "Your note to the landlord is ready to review." },
-  { icon: CartIcon, title: "Groceries on the way", body: "Arriving between 6 and 7pm." },
+  { icon: SquarePenIcon, title: "Reply drafted", body: "Your note to the landlord is ready to review." },
+  { icon: ShoppingCartIcon, title: "Groceries on the way", body: "Arriving between 6 and 7pm." },
   { icon: HeartIcon, title: "Flowers sent", body: "Delivered to Mum with your card message." },
   { icon: BellIcon, title: "Renewal flagged", body: "Your streaming plan renews in three days." },
   { icon: StarIcon, title: "Weekend kept free", body: "No plans on Saturday, as asked." },

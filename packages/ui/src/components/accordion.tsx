@@ -3,7 +3,7 @@
 import * as React from "react"
 import { Accordion as AccordionPrimitive } from "@base-ui/react/accordion"
 
-import { ChevronDownIcon } from "@paneui/ui/icons"
+import { ChevronDownIcon } from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
 
 // Underdamped spring sampled into CSS linear(): ~8% overshoot, settles in ~600ms.

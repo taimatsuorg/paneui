@@ -1,6 +1,6 @@
 import { Collapsible as CollapsiblePrimitive } from "@base-ui/react/collapsible"
 
-import { ChevronDownIcon } from "@paneui/ui/icons"
+import { ChevronDownIcon } from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
 
 /*

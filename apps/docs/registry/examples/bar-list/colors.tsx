@@ -1,6 +1,6 @@
 "use client"
 
-import { GithubIcon, GlobeIcon } from "@paneui/ui/icons"
+import { GitBranchIcon, GlobeIcon } from "kubai-icons-react/line"
 import { BarList } from "@paneui/ui/components/bar-list"
 
 export default function BarListColors() {
@@ -10,7 +10,7 @@ export default function BarListColors() {
         color={2}
         labels={["Source", "Sign-ups"]}
         items={[
-          { name: "github.com", value: 1284, icon: <GithubIcon /> },
+          { name: "github.com", value: 1284, icon: <GitBranchIcon /> },
           { name: "google.com", value: 1021, icon: <GlobeIcon /> },
           { name: "news.ycombinator.com", value: 642, icon: <GlobeIcon /> },
         ]}

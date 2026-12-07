@@ -4,7 +4,7 @@ import * as React from "react"
 import { mergeProps } from "@base-ui/react/merge-props"
 import { useRender } from "@base-ui/react/use-render"
 
-import { ChevronRightIcon, ExternalLinkIcon } from "@paneui/ui/icons"
+import { ChevronRightIcon, ExternalLinkIcon } from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
 
 /*
@@ -58,7 +58,7 @@ function SettingsGroup({
       data-slot="settings-group"
       data-tone={tone}
       className={cn(
-        "flex flex-col overflow-hidden rounded-xl bg-card text-ui text-card-foreground shadow-raised",
+        "frame-hairline flex flex-col overflow-hidden rounded-xl bg-card text-ui text-card-foreground shadow-raised",
         tone === "destructive" && "inset-ring inset-ring-destructive/30",
         className
       )}

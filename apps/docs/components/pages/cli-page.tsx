@@ -35,6 +35,7 @@ export default function CliPage({ site, data }: { site: SiteProps; data: CliData
     { name: "docs", what: { en: "A docs site", zh: "一个文档站点" }, routes: ["app/docs/page.tsx"] },
     { name: "blog", what: { en: "A blog with a post page", zh: "带文章页的博客" }, routes: ["app/blog"] },
     { name: "team-chat", what: { en: "Team chat with channels and threads", zh: "带频道和话题串的团队聊天" }, routes: ["app/page.tsx"] },
+    { name: "muse-bot", what: { en: "Personal AI agent with continuous chat, activity, goals and approvals", zh: "带持续对话、后台动态、目标与权限审批的个人 AI 助手" }, routes: ["app/page.tsx"] },
   ]
   const migrations: { version: string; changed: React.ReactNode; todo: React.ReactNode }[] = [
     {

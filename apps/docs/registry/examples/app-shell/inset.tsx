@@ -3,9 +3,7 @@
 import * as React from "react"
 
 import {
-  CalendarIcon,
-  ClockIcon,
-  EditIcon,
+  SquarePenIcon,
   FileIcon,
   FolderIcon,
   InboxIcon,
@@ -15,7 +13,7 @@ import {
   StarIcon,
   TagIcon,
   TrashIcon,
-} from "@paneui/ui/icons"
+} from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
 import {
   AppShell,
@@ -38,10 +36,8 @@ import { MenuItem } from "@paneui/ui/components/menu"
 const MAILBOXES = [
   { id: "inbox", label: "Inbox", icon: <InboxIcon /> },
   { id: "starred", label: "Starred", icon: <StarIcon /> },
-  { id: "snoozed", label: "Snoozed", icon: <ClockIcon /> },
   { id: "sent", label: "Sent", icon: <SendIcon className="rtl:-scale-x-100" /> },
   { id: "drafts", label: "Drafts", icon: <FileIcon /> },
-  { id: "scheduled", label: "Scheduled", icon: <CalendarIcon /> },
   { id: "trash", label: "Trash", icon: <TrashIcon /> },
 ]
 
@@ -72,15 +68,13 @@ export default function AppShellInsetDemo() {
               <MenuItem>Mercury Mail</MenuItem>
               <MenuItem>Personal Account</MenuItem>
             </AppShellSwitcher>
-            <div className="flex items-center gap-1.5 group-data-[state=collapsed]/sidebar:justify-center">
-              <AppShellSidebarItem
-                icon={<EditIcon />}
-                label="Compose"
-                shortcut="C"
-                meta={<Kbd>C</Kbd>}
-                variant="outline"
-              />
-            </div>
+            <AppShellSidebarItem
+              icon={<SquarePenIcon />}
+              label="Compose"
+              shortcut="C"
+              meta={<Kbd>C</Kbd>}
+              variant="outline"
+            />
           </AppShellSidebarHeader>
 
           <AppShellSidebarContent>
@@ -122,7 +116,6 @@ export default function AppShellInsetDemo() {
                 Folders
               </AppShellSidebarGroupLabel>
               <AppShellSidebarMenu>
-                <AppShellSidebarItem icon={<FolderIcon />} label="Receipts" active={mailbox === "receipts"} onClick={() => setMailbox("receipts")} />
                 <AppShellSidebarItem icon={<FolderIcon />} label="Projects" active={mailbox === "projects"} onClick={() => setMailbox("projects")} />
                 <AppShellSidebarItem icon={<FolderIcon />} label="Clients" active={mailbox === "clients"} onClick={() => setMailbox("clients")} />
               </AppShellSidebarMenu>

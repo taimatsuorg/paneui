@@ -6,7 +6,7 @@ import type { DiffLineAnnotation, FileDiffMetadata, LineDiffTypes } from "@pierr
 import type { FileDiffOptions as RendererFileDiffOptions } from "@pierre/diffs/react"
 import { useReducedMotion } from "motion/react"
 
-import { ChevronDownIcon, FileIcon } from "@paneui/ui/icons"
+import { ChevronDownIcon, FileIcon } from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
 import { CodeCopyButton } from "@paneui/ui/components/agent-code-block"
 import { CollapsiblePanel } from "@paneui/ui/components/collapsible"

@@ -1,4 +1,4 @@
-import { AlignCenterIcon, AlignLeftIcon, AlignRightIcon } from "@paneui/ui/icons"
+import { AlignCenterIcon, AlignLeftIcon, AlignRightIcon } from "kubai-icons-react/line"
 import { ToggleGroup, ToggleGroupItem } from "@paneui/ui/components/toggle-group"
 
 export default function ToggleGroupSizes() {

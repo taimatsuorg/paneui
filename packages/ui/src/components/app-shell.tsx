@@ -14,7 +14,7 @@ import {
   SearchIcon,
   SidebarIcon,
   XIcon,
-} from "@paneui/ui/icons"
+} from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
 import { Drawer, DrawerContent, DrawerTitle } from "@paneui/ui/components/drawer"
 import { Kbd } from "@paneui/ui/components/kbd"
@@ -206,6 +206,18 @@ function AppShell({
     if (!isMobile) setMobileOpen(false)
   }, [isMobile])
 
+  // Compact window frames collapse their sidebar on narrow phones so the main pane stays readable.
+  React.useEffect(() => {
+    if (variant !== "window" || openProp !== undefined) return
+    const mq = window.matchMedia("(max-width: 639px)")
+    const sync = () => {
+      if (mq.matches) setInternalOpen(false)
+    }
+    sync()
+    mq.addEventListener("change", sync)
+    return () => mq.removeEventListener("change", sync)
+  }, [variant, openProp])
+
   const state: "expanded" | "collapsed" = open ? "expanded" : "collapsed"
 
   const ctx = React.useMemo<AppShellContextValue>(
@@ -232,7 +244,7 @@ function AppShell({
           {
             "--app-shell-header-height": variant === "window" ? "2.75rem" : "3rem",
             "--app-shell-sidebar-width": "15.5rem",
-            "--app-shell-sidebar-icon-width": "3.375rem",
+            "--app-shell-sidebar-icon-width": "3.25rem",
             "--app-shell-rail-width": "3rem",
             ...style,
           } as React.CSSProperties
@@ -248,12 +260,16 @@ function AppShell({
           "[&:has(>[data-slot=app-shell-header])]:[--app-shell-gap:0px]",
           "[&:has(>[data-slot=app-shell-header])>[data-slot=sidebar]]:row-span-1 [&:has(>[data-slot=app-shell-header])>[data-slot=sidebar]]:row-start-2",
           "[&:has(>[data-slot=app-shell-header])>[data-slot=app-shell-main]]:row-span-1 [&:has(>[data-slot=app-shell-header])>[data-slot=app-shell-main]]:row-start-2",
-          // Without a sidebar, give the inset/floating panel symmetric leading gutter.
+          // Without a sidebar (or when a left offcanvas sidebar collapses to zero), give inset/floating panels symmetric leading gutter.
           layout !== "split" && "[&:not(:has(>[data-slot=sidebar]))>[data-slot=app-shell-main]]:ms-2",
+          layout === "inset" &&
+            (variant === "window"
+              ? "[&:has(>[data-slot=sidebar][data-side=left][data-collapsible=offcanvas])>[data-slot=app-shell-main]]:ms-2"
+              : "[&:has(>[data-slot=sidebar][data-side=left][data-collapsible=offcanvas])>[data-slot=app-shell-main]]:ms-1.5"),
           variant === "page"
             ? "min-h-svh grid-rows-[auto_1fr]"
             : cn(
-                "grid-rows-[auto_minmax(0,1fr)] overflow-hidden shadow-raised",
+                "relative grid-rows-[auto_minmax(0,1fr)] overflow-hidden after:pointer-events-none after:absolute after:inset-0 after:z-40 after:rounded-[inherit] after:shadow-border",
                 layout === "split"
                   ? "frame-xl frame-inset-2 bg-background"
                   : "frame-2xl frame-inset-2 bg-shell"
@@ -351,7 +367,7 @@ function AppShellTrigger({ className, onClick, ...props }: React.ComponentProps<
         else toggle()
       }}
       className={cn(
-        "inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-control-sm text-muted-foreground transition-colors duration-150 outline-none",
+        "inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-control-sm text-muted-foreground transition-colors duration-150 outline-none group-data-[state=collapsed]/sidebar:size-8 group-data-[state=collapsed]/sidebar:rounded-inner-or-sm",
         "hover:bg-fill-hover hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring [&_svg]:size-4",
         className
       )}
@@ -457,12 +473,14 @@ function AppShellSidebar({
             hasRail ? (side === "right" ? "flex-row-reverse" : "flex-row") : "flex-col",
             floating
               ? cn(
-                  "frame-p-2 gap-1.5 bg-card shadow-raised",
+                  hasRail ? "gap-0 bg-card shadow-raised" : "frame-p-2 gap-1.5 bg-card shadow-raised",
                   variant === "window" ? "frame-inner" : "frame-xl"
                 )
               : cn(
-                  "bg-shell p-2 gap-1.5",
-                  layout === "split" && (side === "left" ? "border-e border-border" : "border-s border-border")
+                  hasRail ? "gap-0 bg-shell p-0" : "gap-1.5 bg-shell p-2",
+                  layout === "split" &&
+                    !(collapsed && collapsible === "offcanvas") &&
+                    (side === "left" ? "border-e border-border" : "border-s border-border")
                 ),
             panelClassName
           )}
@@ -476,9 +494,13 @@ function AppShellSidebar({
                 data-slot="app-shell-sidebar-secondary"
                 inert={collapsed || undefined}
                 className={cn(
-                  "flex min-w-0 flex-1 flex-col transition-opacity duration-200",
-                  side === "left" ? "border-s border-border/70 ps-1.5" : "border-e border-border/70 pe-1.5",
-                  collapsed && "opacity-0"
+                  "flex min-w-0 flex-1 flex-col overflow-hidden transition-opacity duration-200",
+                  collapsed
+                    ? "pointer-events-none border-transparent px-0 opacity-0"
+                    : side === "left"
+                      ? "border-s border-border/70 ps-1.5"
+                      : "border-e border-border/70 pe-1.5",
+                  floating && !collapsed && "py-2 pe-2"
                 )}
               >
                 <SidebarPanelContext.Provider value={{ collapsed: false, collapsible, side, surface: panelSurface }}>
@@ -545,8 +567,7 @@ function AppShellMain({ className, children, ...props }: React.ComponentProps<"m
           "relative col-start-2 row-span-2 row-start-1 flex min-h-0 min-w-0 flex-col overflow-y-auto overscroll-contain",
           layout === "floating" && "pt-(--app-shell-band-top) pe-2 pb-2 ps-2",
           layout === "inset" &&
-            // eslint-disable-next-line shadcn/no-arbitrary-values -- 0.5px crisp edge matching outer shell border
-            "frame-inner mt-(--app-shell-band-top) me-2 mb-2 bg-background inset-ring-[0.5px] inset-ring-shell-border",
+            "frame-inner frame-border mt-(--app-shell-band-top) me-2 mb-2 border border-border bg-background",
           layout === "split" && "bg-background",
           className
         )}
@@ -564,8 +585,7 @@ function AppShellMain({ className, children, ...props }: React.ComponentProps<"m
       className={cn(
         "relative col-start-2 row-span-2 row-start-1 flex min-w-0 flex-col bg-background",
         insetPage &&
-          // eslint-disable-next-line shadcn/no-arbitrary-values -- 0.5px crisp inset hairline matching shell chrome
-          "mt-(--app-shell-gap) me-1.5 mb-1.5 rounded-shell inset-ring-[0.5px] inset-ring-shell-border max-lg:ms-1.5",
+          "mt-(--app-shell-gap) me-1.5 mb-1.5 rounded-shell shadow-border max-lg:ms-1.5",
         layout === "floating" && "min-w-0 bg-shell p-2",
         "[&:has(>[data-slot=app-shell-inset-header])>[data-slot=app-shell-cap]]:hidden",
         className
@@ -577,8 +597,7 @@ function AppShellMain({ className, children, ...props }: React.ComponentProps<"m
         <div aria-hidden data-slot="app-shell-cap" className="pointer-events-none sticky top-[calc(var(--app-shell-top)+var(--app-shell-gap))] z-30 h-0">
           {/* eslint-disable-next-line shadcn/no-arbitrary-values -- band corner fill above rounded panel */}
           <div className="absolute inset-x-0 -top-(--app-shell-gap) h-[calc(1rem+var(--app-shell-gap))] overflow-hidden bg-shell">
-            {/* eslint-disable-next-line shadcn/no-arbitrary-values -- matches inset panel ring */}
-            <div className="mt-(--app-shell-gap) h-8 rounded-t-shell bg-background inset-ring-[0.5px] inset-ring-shell-border" />
+            <div className="mt-(--app-shell-gap) h-8 rounded-t-shell bg-background shadow-border" />
           </div>
         </div>
       )}
@@ -621,8 +640,7 @@ function AppShellMainHeader({ trigger = false, className, children, ...props }: 
       >
         <div aria-hidden className="absolute inset-x-0 bottom-full h-(--app-shell-gap) bg-shell" />
         <div className="h-12 overflow-hidden">
-          {/* eslint-disable-next-line shadcn/no-arbitrary-values -- matches inset panel hairline */}
-          <div className="h-16 rounded-t-shell bg-background inset-ring-[0.5px] inset-ring-shell-border">{inner}</div>
+          <div className="h-16 rounded-t-shell bg-background shadow-border">{inner}</div>
         </div>
       </header>
     )
@@ -640,7 +658,14 @@ const AppShellInsetHeader = AppShellMainHeader
 /* ───────────────────────── Sidebar Building Blocks ───────────────────────── */
 
 function AppShellSidebarHeader({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="app-shell-sidebar-header" className={cn("flex shrink-0 flex-col gap-1.5", className)} {...props} />
+  const { collapsed } = useSidebarPanel()
+  return (
+    <div
+      data-slot="app-shell-sidebar-header"
+      className={cn("flex shrink-0 flex-col", collapsed ? "items-center gap-1" : "gap-1.5", className)}
+      {...props}
+    />
+  )
 }
 
 type AppShellSidebarContentProps = React.ComponentProps<"div"> & {
@@ -649,12 +674,14 @@ type AppShellSidebarContentProps = React.ComponentProps<"div"> & {
 }
 
 function AppShellSidebarContent({ scrollable = true, className, ...props }: AppShellSidebarContentProps) {
+  const { collapsed } = useSidebarPanel()
   return (
     <div
       data-slot="app-shell-sidebar-content"
       className={cn(
-        "flex flex-col gap-3",
-        scrollable && "scrollbar-hover min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain",
+        "flex flex-col",
+        collapsed ? "items-center gap-1" : "gap-3",
+        scrollable && "scrollbar-none min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain",
         className
       )}
       {...props}
@@ -663,10 +690,15 @@ function AppShellSidebarContent({ scrollable = true, className, ...props }: AppS
 }
 
 function AppShellSidebarFooter({ className, ...props }: React.ComponentProps<"div">) {
+  const { collapsed } = useSidebarPanel()
   return (
     <div
       data-slot="app-shell-sidebar-footer"
-      className={cn("mt-auto flex shrink-0 flex-col gap-1 border-t border-border/60 pt-1.5", className)}
+      className={cn(
+        "mt-auto flex shrink-0 flex-col gap-1 border-t border-border/60 pt-1.5",
+        collapsed && "items-center",
+        className
+      )}
       {...props}
     />
   )
@@ -716,8 +748,8 @@ function AppShellSidebarSearch({
                 onSearchClick?.()
               }}
               className={cn(
-                "mx-auto flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-inner-or-sm bg-secondary/80 text-muted-foreground shadow-[inset_0_0_0_1px_var(--border)] transition-colors duration-150 outline-none",
-                "hover:bg-fill-active hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring [&_svg]:size-4",
+                "mx-auto flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-inner-or-sm text-muted-foreground transition-colors duration-150 outline-none",
+                "hover:bg-fill-hover hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring [&_svg]:size-4 [&_svg]:shrink-0",
                 className
               )}
               {...props}
@@ -793,11 +825,26 @@ function AppShellSidebarSearch({
 }
 
 function AppShellSidebarSeparator({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="app-shell-sidebar-separator" role="separator" className={cn("mx-1 h-px bg-border/60", className)} {...props} />
+  const { collapsed } = useSidebarPanel()
+  return (
+    <div
+      data-slot="app-shell-sidebar-separator"
+      role="separator"
+      className={cn(collapsed ? "mx-auto my-0.5 h-px w-5 shrink-0 bg-border/60" : "mx-1 h-px bg-border/60", className)}
+      {...props}
+    />
+  )
 }
 
 function AppShellSidebarGroup({ className, ...props }: React.ComponentProps<"section">) {
-  return <section data-slot="app-shell-sidebar-group" className={cn("flex min-w-0 flex-col gap-0.5", className)} {...props} />
+  const { collapsed } = useSidebarPanel()
+  return (
+    <section
+      data-slot="app-shell-sidebar-group"
+      className={cn("flex w-full min-w-0 flex-col gap-0.5", collapsed && "items-center", className)}
+      {...props}
+    />
+  )
 }
 
 type AppShellSidebarGroupLabelProps = React.ComponentProps<"div"> & {
@@ -820,7 +867,7 @@ function AppShellSidebarGroupLabel({
 }: AppShellSidebarGroupLabelProps) {
   const { collapsed } = useSidebarPanel()
   if (collapsed) {
-    return <div data-slot="app-shell-sidebar-group-divider" aria-hidden className="mx-1.5 my-1 h-px bg-border/60" />
+    return <div data-slot="app-shell-sidebar-group-divider" aria-hidden className="mx-auto my-0.5 h-px w-5 shrink-0 bg-border/60" />
   }
 
   return (
@@ -853,7 +900,15 @@ function AppShellSidebarGroupLabel({
 }
 
 function AppShellSidebarMenu({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="app-shell-sidebar-menu" role="list" className={cn("flex min-w-0 flex-col gap-0.5", className)} {...props} />
+  const { collapsed } = useSidebarPanel()
+  return (
+    <div
+      data-slot="app-shell-sidebar-menu"
+      role="list"
+      className={cn("flex w-full min-w-0 flex-col gap-0.5", collapsed && "items-center", className)}
+      {...props}
+    />
+  )
 }
 
 function AppShellSidebarSub({ className, ...props }: React.ComponentProps<"div">) {
@@ -949,15 +1004,25 @@ function AppShellSidebarItem({
   const rowClasses = cn(
     "relative flex cursor-pointer items-center text-ui transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-ring [&_svg]:size-4 [&_svg]:shrink-0",
     collapsed
-      ? "mx-auto size-9 justify-center rounded-inner-or-sm px-0"
+      ? "mx-auto size-8 shrink-0 justify-center rounded-inner-or-sm px-0"
       : "h-8 min-w-0 flex-1 gap-2.5 rounded-inner-or-sm px-2 text-start",
     active ? activeFill : inactiveFill,
     className
   )
 
-  const iconSlot = icon ? (
+  const collapsedGlyph =
+    icon ??
+    (collapsed ? (
+      typeof label === "string" && label.trim() ? (
+        <span className="text-ui-xs leading-none font-medium">{label.trim().charAt(0).toUpperCase()}</span>
+      ) : (
+        <span aria-hidden className="size-1.5 rounded-full bg-muted-foreground/50" />
+      )
+    ) : null)
+
+  const iconSlot = collapsedGlyph ? (
     <span className="relative grid size-4 shrink-0 place-items-center text-muted-foreground group-data-[active=true]/row:text-foreground">
-      {icon}
+      {collapsedGlyph}
       {collapsed && statusDot && (
         <span
           aria-hidden
@@ -1066,7 +1131,7 @@ function AppShellSidebarItem({
       role="listitem"
       data-slot="app-shell-sidebar-row"
       data-active={active || undefined}
-      className={cn("group/row flex min-w-0 items-center gap-0.5", collapsed && "justify-center")}
+      className={cn("group/row flex w-full min-w-0 items-center gap-0.5", collapsed && "justify-center")}
     >
       {wrappedTrigger}
       {!collapsed && actions && (
@@ -1107,8 +1172,8 @@ function AppShellSidebarTiles({ columns = 3, className, ...props }: AppShellSide
       data-slot="app-shell-sidebar-tiles"
       data-columns={collapsed ? 1 : columns}
       className={cn(
-        "grid gap-1.5",
-        collapsed ? "grid-cols-1 justify-items-center" : columns === 2 ? "grid-cols-2" : "grid-cols-3",
+        "grid w-full",
+        collapsed ? "grid-cols-1 justify-items-center gap-1" : columns === 2 ? "grid-cols-2 gap-1.5" : "grid-cols-3 gap-1.5",
         className
       )}
       {...props}
@@ -1141,13 +1206,14 @@ function AppShellSidebarTile({ label, description, icon, active = false, status,
             aria-pressed={active}
             className={cn(
               "relative flex shrink-0 cursor-pointer items-center justify-center rounded-inner-or-sm transition-[background-color,box-shadow] duration-150 outline-none focus-visible:ring-2 focus-visible:ring-ring",
-              collapsed ? "size-9" : "h-10 w-full",
+              collapsed ? "size-8" : "h-10 w-full",
               surface === "card"
                 ? active
                   ? "bg-fill-active shadow-[inset_0_0_0_1px_var(--border-strong)]"
                   : "bg-secondary/75 shadow-[inset_0_0_0_1px_var(--border)] hover:bg-fill-active"
                 : active
-                  ? "bg-card shadow-raised ring-2 ring-primary/30"
+                  ? // eslint-disable-next-line shadcn/no-arbitrary-values -- inset ring avoids clipping inside collapsed overflow-hidden rail
+                    "bg-card shadow-[var(--shadow-raised),inset_0_0_0_1.5px_color-mix(in_oklab,var(--primary)_45%,transparent)]"
                   : "bg-card/85 shadow-raised hover:bg-card hover:shadow-raised-hover",
               className
             )}
@@ -1155,12 +1221,13 @@ function AppShellSidebarTile({ label, description, icon, active = false, status,
           />
         }
       >
-        <span className="grid size-6 place-items-center [&_svg]:size-4">{icon}</span>
+        <span className={cn("grid place-items-center [&_svg]:size-4", collapsed ? "size-5" : "size-6")}>{icon}</span>
         {status && (
           <span
             aria-hidden
             className={cn(
-              "absolute top-1.5 end-1.5 size-1.5 rounded-full ring-2",
+              "absolute size-1.5 rounded-full ring-2",
+              collapsed ? "top-1 end-1" : "top-1.5 end-1.5",
               surface === "card" ? "ring-card" : "ring-background",
               STATUS_DOT_CLASSES[status]
             )}
@@ -1184,7 +1251,7 @@ function AppShellSidebarQuickTabs({ className, ...props }: React.ComponentProps<
     <div
       role="tablist"
       data-slot="app-shell-sidebar-quick-tabs"
-      className={cn("flex items-center gap-1", collapsed && "flex-col", className)}
+      className={cn("flex items-center gap-1", collapsed && "w-full flex-col", className)}
       {...props}
     />
   )
@@ -1211,7 +1278,7 @@ function AppShellSidebarQuickTab({ icon, label, active = false, className, ...pr
       data-active={active || undefined}
       className={cn(
         "flex shrink-0 cursor-pointer items-center justify-center rounded-inner-or-sm text-ui font-medium transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-ring [&_svg]:size-4 [&_svg]:shrink-0",
-        showLabel ? "h-8 gap-1.5 px-2.5" : collapsed ? "size-9" : "size-8",
+        showLabel ? "h-8 gap-1.5 px-2.5" : "size-8",
         active ? activeBg : "text-muted-foreground hover:bg-fill-hover hover:text-foreground",
         className
       )}
@@ -1263,7 +1330,7 @@ function AppShellSwitcher({
       aria-label={collapsed && typeof name === "string" ? name : props["aria-label"]}
       className={cn(
         "flex cursor-pointer items-center rounded-inner-or-sm text-start text-ui transition-colors duration-150 outline-none",
-        collapsed ? "mx-auto size-9 justify-center px-0" : "h-9 w-full min-w-0 gap-2 px-1.5",
+        collapsed ? "mx-auto size-8 shrink-0 justify-center px-0" : "h-9 w-full min-w-0 gap-2 px-1.5",
         "hover:bg-fill-hover focus-visible:ring-2 focus-visible:ring-ring data-popup-open:bg-fill-hover",
         className
       )}
@@ -1331,7 +1398,7 @@ function AppShellRail({ orientation = "vertical", tooltipSide, className, ...pro
           "flex shrink-0 items-center gap-1",
           orientation === "horizontal"
             ? "h-12 w-full min-w-0 flex-row overflow-x-auto overscroll-x-contain px-2 scrollbar-none"
-            : "h-full w-12 flex-col py-2",
+            : "h-full w-12 flex-col py-2.5",
           className
         )}
         {...props}
@@ -1353,7 +1420,7 @@ function AppShellRailItem({ label, icon, shortcut, active = false, badge, render
   const { labels } = useLocale()
   const { side } = React.useContext(RailContext)
   const classes = cn(
-    "relative flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-inner-or-sm text-muted-foreground outline-none hover:bg-fill-hover hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring data-active:bg-foreground/6 data-active:text-foreground [&_svg]:size-4.5 [&_svg]:shrink-0",
+    "relative flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-inner-or-sm text-muted-foreground outline-none hover:bg-fill-hover hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring data-active:bg-foreground/6 data-active:text-foreground [&_svg]:size-4 [&_svg]:shrink-0",
     className
   )
   const content = (

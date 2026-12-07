@@ -4,7 +4,7 @@ import * as React from "react"
 
 import { ClaudeAI, OpenAIDark, OpenAILight } from "@ridemountainpig/svgl-react"
 
-import { PlusIcon } from "@paneui/ui/icons"
+import { PlusIcon } from "kubai-icons-react/line"
 import { BrandIcon } from "@paneui/ui/components/brand-icon"
 import { Button } from "@paneui/ui/components/button"
 import { TabStrip, TabStripItem } from "@paneui/ui/components/tab-strip"

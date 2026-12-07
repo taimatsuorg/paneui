@@ -4,7 +4,7 @@ import * as React from "react"
 import { useLocale } from "@paneui/ui/components/locale-provider"
 import { AnimatePresence, LayoutGroup, motion, useReducedMotion, type Transition } from "motion/react"
 
-import { SearchIcon, XIcon } from "@paneui/ui/icons"
+import { SearchIcon, XIcon } from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
 
 type MorphingSearchItem = {
@@ -156,7 +156,7 @@ function MorphingSearch({
     }
     const groups = [...map.entries()].map(([label, items]) => ({ label, items }))
     return { groups, flat: groups.flatMap((g) => g.items) }
-  }, [items, query, filter, limit])
+  }, [items, query, filter, limit, l10n.labelResults])
 
   const enabledFlat = flat.filter((item) => !item.disabled)
   const activeItem = enabledFlat[Math.min(cursor, enabledFlat.length - 1)]

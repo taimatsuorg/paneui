@@ -1,6 +1,6 @@
 "use client"
 
-import { SparklesIcon } from "@paneui/ui/icons"
+import { SparklesIcon } from "kubai-icons-react/line"
 import { NotionEditor } from "@paneui/ui/blocks/notion-editor/notion-editor"
 import { defaultSlashItems, type SlashItem } from "@paneui/ui/blocks/notion-editor/slash-command"
 

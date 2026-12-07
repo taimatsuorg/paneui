@@ -1,6 +1,6 @@
 import { Avatar, AvatarFallback } from "@paneui/ui/components/avatar"
 import { GeneratedAvatar } from "@paneui/ui/components/generated-avatar"
-import { UserIcon } from "@paneui/ui/icons"
+import { UserIcon } from "kubai-icons-react/line"
 
 export default function AvatarGhost() {
   return (

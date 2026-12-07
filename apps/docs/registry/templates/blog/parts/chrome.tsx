@@ -3,7 +3,7 @@
 import * as React from "react"
 import Link from "next/link"
 
-import { ChevronDownIcon, HomeIcon } from "@paneui/ui/icons"
+import { ChevronDownIcon, HomeIcon } from "kubai-icons-react/line"
 import { Button } from "@paneui/ui/components/button"
 import { Menu, MenuContent, MenuItem, MenuTrigger } from "@paneui/ui/components/menu"
 import { ThemeToggle } from "@paneui/ui/components/theme-toggle"

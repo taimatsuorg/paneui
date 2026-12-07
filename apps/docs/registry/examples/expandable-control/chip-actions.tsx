@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { CopyIcon, EditIcon } from "@paneui/ui/icons"
+import { CopyIcon, SquarePenIcon } from "kubai-icons-react/line"
 import { ExpandableChip } from "@paneui/ui/components/expandable-control"
 
 export default function ExpandableControlChipActions() {
@@ -18,12 +18,12 @@ export default function ExpandableControlChipActions() {
         />
         <ExpandableChip
           label="Due Oct 31"
-          actionIcon={<EditIcon />}
+          actionIcon={<SquarePenIcon />}
           actionLabel="Edit due date"
           collapseOnAction={false}
           defaultExpanded
         />
-        <ExpandableChip label="Archived" actionIcon={<EditIcon />} actionLabel="Edit status" disabled />
+        <ExpandableChip label="Archived" actionIcon={<SquarePenIcon />} actionLabel="Edit status" disabled />
       </div>
       <p className="text-xs text-muted-foreground">{copied ? "Invoice number copied." : "Click a chip to reveal its action."}</p>
     </div>

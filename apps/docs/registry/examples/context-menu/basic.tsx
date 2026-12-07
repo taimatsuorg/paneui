@@ -1,4 +1,4 @@
-import { CopyIcon, DownloadIcon, EditIcon, TrashIcon } from "@paneui/ui/icons"
+import { CopyIcon, DownloadIcon, SquarePenIcon, TrashIcon } from "kubai-icons-react/line"
 import {
   ContextMenu,
   ContextMenuContent,
@@ -16,7 +16,7 @@ export default function ContextMenuBasic() {
       </ContextMenuTrigger>
       <ContextMenuContent>
         <ContextMenuItem>
-          <EditIcon />
+          <SquarePenIcon />
           Rename
           <ContextMenuShortcut>F2</ContextMenuShortcut>
         </ContextMenuItem>

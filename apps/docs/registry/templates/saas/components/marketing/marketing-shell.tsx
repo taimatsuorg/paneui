@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { MenuIcon } from "@paneui/ui/icons"
+import { MenuIcon } from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
 import { Button } from "@paneui/ui/components/button"
 import { Drawer, DrawerBody, DrawerContent, DrawerFooter, DrawerHeader, DrawerTitle } from "@paneui/ui/components/drawer"

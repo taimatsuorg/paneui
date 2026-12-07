@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { FolderIcon, GitBranchIcon, GitPullRequestIcon } from "@paneui/ui/icons"
+import { FolderIcon, GitBranchIcon, GitPullRequestIcon } from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
 import { Loader } from "@paneui/ui/components/loader"
 import { useLocale } from "@paneui/ui/components/locale-provider"

@@ -1,5 +1,11 @@
 # Third-party notices
 
+## Kubai Icons
+
+UI icons across PaneUI components, blocks, templates, and documentation are provided by
+`kubai-icons-react` (https://icons.kubai.design, https://github.com/kubai087/kubai-icons),
+licensed under the MIT License.
+
 ## Synara (visual style reference)
 
 The library's native desktop structure (the 13px UI type scale, translucent fills, the Codex

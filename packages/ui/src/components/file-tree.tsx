@@ -9,7 +9,7 @@ import {
   FileIcon,
   FolderIcon,
   FolderOpenIcon,
-} from "@paneui/ui/icons"
+} from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
 
 /*
@@ -100,7 +100,7 @@ function flatten(nodes: FileTreeNode[], open: ReadonlySet<string>, depth = 0, pa
     const isLast = i === nodes.length - 1
     const row: Row = { node, depth, parent, pos: i + 1, size: nodes.length, isLast, guides }
     if (node.type !== "folder" || !open.has(node.value) || !node.children?.length) return [row]
-    return [row, ...flatten(node.children, open, depth + 1, node.value, [...guides, !isLast])]
+    return [row, ...flatten(node.children, open, depth + 1, node.value, depth === 0 ? guides : [...guides, !isLast])]
   })
 }
 
@@ -229,6 +229,7 @@ function FileTree({
   const l10n = useLocale().labels
   const indent = indentProp ?? (size === "sm" ? 12 : 20)
   if (label === undefined) label = l10n.files
+  const treeId = React.useId()
 
   const [internalValue, setInternalValue] = React.useState(defaultValue)
   const [internalExpanded, setInternalExpanded] = React.useState(defaultExpanded)
@@ -344,7 +345,7 @@ function FileTree({
       {...props}
       aria-label={props["aria-label"] ?? label}
     >
-      {rows.map((row) => {
+      {rows.map((row, rowIdx) => {
         const { node } = row
         const isFolder = node.type === "folder"
         const isOpen = isFolder && open.has(node.value)
@@ -355,6 +356,8 @@ function FileTree({
         const targetX = PAD[size] + row.depth * indent + (isFolder ? -2 : CHEVRON - 4)
         const elbowW = Math.max(targetX - parentX, 6)
         const elbowR = Math.min(size === "sm" ? 4 : 6, Math.max(elbowW - 1, 2))
+        const elbowPath = `M0.5 0 A${elbowR} ${elbowR} 0 0 0 ${0.5 + elbowR} ${elbowR} H${elbowW}`
+        const elbowMaskId = `${treeId}-elbow-${rowIdx}`
         const rowPadStart = PAD[size] + row.depth * indent + (isFolder ? 0 : CHEVRON)
         return (
           <div
@@ -394,7 +397,7 @@ function FileTree({
           >
             {row.depth > 0 && (
               <>
-                {row.guides.slice(0, -1).map((active, d) =>
+                {row.guides.map((active, d) =>
                   active ? (
                     <span
                       key={d}
@@ -411,7 +414,7 @@ function FileTree({
                   style={{
                     insetInlineStart: parentX,
                     top: -gapBleed,
-                    height: row.isLast ? `calc(50% + ${gapBleed}px - ${elbowR}px)` : `calc(100% + ${gapBleed}px)`,
+                    height: `calc(50% + ${gapBleed}px - ${elbowR}px)`,
                   }}
                   className="pointer-events-none absolute w-px bg-border"
                 />
@@ -425,11 +428,38 @@ function FileTree({
                   style={{ insetInlineStart: parentX, top: `calc(50% - ${elbowR}px)` }}
                   className="pointer-events-none absolute text-border rtl:-scale-x-100"
                 >
-                  <path
-                    d={`M0.5 0 A${elbowR} ${elbowR} 0 0 0 ${0.5 + elbowR} ${elbowR} H${elbowW}`}
-                    stroke="currentColor"
-                  />
+                  {row.isLast ? (
+                    <path d={elbowPath} stroke="currentColor" />
+                  ) : (
+                    <>
+                      <defs>
+                        {/* Combine trunk and elbow in a single alpha mask so translucent borders do not double-darken at the tangent. */}
+                        <mask
+                          id={elbowMaskId}
+                          maskUnits="userSpaceOnUse"
+                          x={0}
+                          y={0}
+                          width={elbowW}
+                          height={elbowR + 1}
+                          className="text-foreground"
+                          style={{ maskType: "alpha" }}
+                        >
+                          <line x1={0.5} y1={0} x2={0.5} y2={elbowR + 1} stroke="currentColor" strokeWidth={1} />
+                          <path d={elbowPath} stroke="currentColor" strokeWidth={1} fill="none" />
+                        </mask>
+                      </defs>
+                      <rect width={elbowW} height={elbowR + 1} fill="currentColor" mask={`url(#${elbowMaskId})`} />
+                    </>
+                  )}
                 </svg>
+                {!row.isLast && (
+                  <span
+                    aria-hidden
+                    data-slot="file-tree-guide"
+                    style={{ insetInlineStart: parentX, top: "calc(50% + 1px)" }}
+                    className="pointer-events-none absolute bottom-0 w-px bg-border"
+                  />
+                )}
               </>
             )}
             {isFolder && isOpen && node.children?.length ? (

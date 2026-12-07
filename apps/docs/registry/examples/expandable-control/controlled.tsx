@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { MicIcon, MonitorIcon, UsersIcon } from "@paneui/ui/icons"
+import { MicIcon, MonitorIcon, UsersIcon } from "kubai-icons-react/line"
 import { ExpandableButton } from "@paneui/ui/components/expandable-control"
 
 const TOOLS = [

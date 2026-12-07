@@ -5,7 +5,7 @@ import { useLocale } from "@paneui/ui/components/locale-provider"
 import { useDirection } from "@base-ui/react/direction-provider"
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog"
 
-import { SearchIcon } from "@paneui/ui/icons"
+import { SearchIcon } from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
 
 /*
@@ -100,12 +100,12 @@ function Command({
   const rootRef = React.useRef<HTMLDivElement>(null)
   const listId = React.useId()
 
-  // After every render: keep the highlight on a visible item and count what is shown.
+  // Keep the highlight on a visible item and count what is shown whenever search or items change.
   React.useLayoutEffect(() => {
     const items = Array.from(rootRef.current?.querySelectorAll(itemSelector) ?? [])
-    if (items.length !== count) setCount(items.length)
-    if (!items.some((el) => valueOf(el) === active)) setActive(items[0] ? valueOf(items[0]) : null)
-  })
+    setCount((prev) => (prev === items.length ? prev : items.length))
+    setActive((prev) => (items.some((el) => valueOf(el) === prev) ? prev : items[0] ? valueOf(items[0]) : null))
+  }, [search, props.children])
 
   // A new search starts at the top.
   React.useLayoutEffect(() => {

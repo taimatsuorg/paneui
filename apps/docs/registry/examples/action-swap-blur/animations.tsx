@@ -1,6 +1,6 @@
 "use client"
 
-import { CheckIcon, CopyIcon } from "@paneui/ui/icons"
+import { CheckIcon, CopyIcon } from "kubai-icons-react/line"
 import { ActionSwapButton, type ActionSwapAnimation } from "@paneui/ui/components/action-swap-blur"
 
 const ANIMATIONS: ActionSwapAnimation[] = ["blur", "roll", "cascade"]

@@ -1,4 +1,4 @@
-import { ChevronDownIcon, FolderIcon } from "@paneui/ui/icons"
+import { ChevronDownIcon, FolderIcon } from "kubai-icons-react/line"
 import { ThreadList, ThreadListGroup, ThreadListItem } from "@paneui/ui/components/thread-list-item"
 
 const folders = [

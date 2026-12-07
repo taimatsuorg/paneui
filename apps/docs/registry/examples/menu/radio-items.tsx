@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { SortIcon } from "@paneui/ui/icons"
+import { SortIcon } from "kubai-icons-react/line"
 import { Button } from "@paneui/ui/components/button"
 import { Menu, MenuContent, MenuGroup, MenuLabel, MenuRadioGroup, MenuRadioItem, MenuTrigger } from "@paneui/ui/components/menu"
 

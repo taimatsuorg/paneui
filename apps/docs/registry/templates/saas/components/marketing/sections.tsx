@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { ArrowRightIcon, CheckIcon } from "@paneui/ui/icons"
+import { ArrowRightIcon, CheckIcon } from "kubai-icons-react/line"
 import { Accordion, AccordionItem, AccordionPanel, AccordionTrigger } from "@paneui/ui/components/accordion"
 import { Avatar, AvatarFallback } from "@paneui/ui/components/avatar"
 import { Badge } from "@paneui/ui/components/badge"
@@ -33,8 +33,14 @@ const compact = new Intl.NumberFormat("en-US", { notation: "compact", maximumFra
  */
 export function Hero() {
   return (
-    <section aria-labelledby="hero-title">
-      <Container className="grid grid-cols-1 items-end gap-8 pt-16 pb-12 sm:pt-24 lg:grid-cols-12 lg:gap-x-12 lg:pb-16">
+    <section aria-labelledby="hero-title" className="bg-linear-to-b from-shell/70 to-background">
+      <Container className="grid grid-cols-1 items-end gap-6 pt-14 pb-12 sm:pt-20 lg:grid-cols-12 lg:gap-x-12 lg:pb-14">
+        <div className="lg:col-span-12">
+          <span className="inline-flex items-center gap-2 rounded-full bg-card px-3 py-1 text-ui-xs font-medium text-muted-foreground shadow-border">
+            <span aria-hidden className="size-1.5 rounded-full bg-success" />
+            <span>Tessel 2.4 · Parallel sandbox reviews</span>
+          </span>
+        </div>
         <TextReveal
           as="h1"
           id="hero-title"
@@ -53,7 +59,7 @@ export function Hero() {
               Start free
               <ArrowRightIcon className="rtl:-scale-x-100" data-icon="inline-end" />
             </Button>
-            <Button size="lg" variant="secondary" nativeButton={false} render={<AppLink href={routes.pricing} />}>
+            <Button size="lg" variant="outline" nativeButton={false} render={<AppLink href={routes.pricing} />}>
               See pricing
             </Button>
           </StaggerItem>
@@ -62,7 +68,7 @@ export function Hero() {
           </StaggerItem>
         </Stagger>
       </Container>
-      <div className="bg-muted py-10 sm:py-14">
+      <div className="border-y border-border/60 bg-shell py-10 sm:py-14">
         <Container>
           <Stagger delay={0.8}>
             <StaggerItem>
@@ -79,24 +85,40 @@ export function Hero() {
 function ProductShot() {
   const shown = kpis.slice(0, 3)
   return (
-    <Card data-ui aria-hidden className="text-start">
-      <dl className="grid grid-cols-3 px-(--card-spacing)">
-        {shown.map((k, i) => (
-          <div key={k.id} className={i > 0 ? "flex min-w-0 flex-col gap-1 border-s border-border ps-4" : "flex min-w-0 flex-col gap-1 pe-4"}>
-            <dt className="truncate text-ui text-muted-foreground">{k.label}</dt>
-            <dd className="flex min-w-0 flex-wrap items-center gap-2">
-              <span className="text-xl font-semibold tracking-tight tabular-nums">{new Intl.NumberFormat("en-US", k.format).format(k.value)}</span>
-              <span className="max-sm:hidden">
-                <StatCardDelta value={k.delta} invert={k.invert} />
-              </span>
-            </dd>
+    <div data-ui aria-hidden className="frame-2xl frame-p-2 bg-card/60 text-start shadow-raised">
+      <div className="overflow-hidden rounded-inner bg-card shadow-border">
+        <div className="flex items-center justify-between border-b border-border bg-shell/60 px-4 py-2.5">
+          <div className="flex items-center gap-1.5">
+            <span className="size-2 rounded-full bg-foreground/15" />
+            <span className="size-2 rounded-full bg-foreground/15" />
+            <span className="size-2 rounded-full bg-foreground/15" />
           </div>
-        ))}
-      </dl>
-      <CardContent>
-        <TrendChart series={revenueSeries} data={revenue} variant="area" stacked height={260} showLegend={false} formatValue={(v) => usd.format(v)} label="Revenue by plan" />
-      </CardContent>
-    </Card>
+          <span className="rounded-md bg-background px-2.5 py-0.5 font-mono text-ui-2xs text-muted-foreground shadow-border">
+            app.tessel.dev / overview
+          </span>
+          <span className="inline-flex items-center gap-1.5 text-ui-2xs font-medium text-success-text">
+            <span className="size-1.5 rounded-full bg-success" />
+            Live
+          </span>
+        </div>
+        <dl className="grid grid-cols-3 border-b border-border px-5 py-4">
+          {shown.map((k, i) => (
+            <div key={k.id} className={i > 0 ? "flex min-w-0 flex-col gap-1 border-s border-border ps-4" : "flex min-w-0 flex-col gap-1 pe-4"}>
+              <dt className="truncate text-ui text-muted-foreground">{k.label}</dt>
+              <dd className="flex min-w-0 flex-wrap items-center gap-2">
+                <span className="text-xl font-semibold tracking-tight tabular-nums">{new Intl.NumberFormat("en-US", k.format).format(k.value)}</span>
+                <span className="max-sm:hidden">
+                  <StatCardDelta value={k.delta} invert={k.invert} />
+                </span>
+              </dd>
+            </div>
+          ))}
+        </dl>
+        <div className="p-5">
+          <TrendChart series={revenueSeries} data={revenue} variant="area" stacked height={260} showLegend={false} formatValue={(v) => usd.format(v)} label="Revenue by plan" />
+        </div>
+      </div>
+    </div>
   )
 }
 

@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { FolderIcon, GlobeIcon, TerminalSquareIcon } from "@paneui/ui/icons"
+import { FolderIcon, GlobeIcon, SquareTerminalIcon } from "kubai-icons-react/line"
 import { TabStrip, TabStripItem } from "@paneui/ui/components/tab-strip"
 
 export default function TabStripPill() {
@@ -10,7 +10,7 @@ export default function TabStripPill() {
   return (
     <div className="w-full max-w-md frame-2xl frame-inset-1.75 bg-card p-1.5 shadow-raised">
       <TabStrip variant="pill" value={tab} onValueChange={setTab} aria-label="Panels">
-        <TabStripItem value="terminal" icon={<TerminalSquareIcon />}>
+        <TabStripItem value="terminal" icon={<SquareTerminalIcon />}>
           Terminal
         </TabStripItem>
         <TabStripItem value="explorer" icon={<FolderIcon />}>

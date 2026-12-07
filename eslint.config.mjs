@@ -149,7 +149,7 @@ const designSystemRules = [
       next: { rootDir: fileURLToPath(new URL("./apps/docs/", import.meta.url)) },
       shadcn: {
         ui: ["@paneui/ui/components", "@paneui/ui/blocks"],
-        componentImports: ["^@paneui/ui/icons$"],
+        componentImports: ["^kubai-icons-react(?:/.*)?$"],
         note: "See AGENTS.md for PaneUI design rules.",
       },
     },

@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { FileIcon, FolderIcon, ListCollapseIcon, RefreshIcon } from "@paneui/ui/icons"
+import { FileIcon, FolderIcon, ListMinusIcon, RotateCwIcon } from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
 import { Button } from "@paneui/ui/components/button"
 import {
@@ -212,10 +212,10 @@ export function Explorer({
           <FolderIcon />
         </IconAction>
         <IconAction label="Refresh" onClick={() => setExpanded((e) => [...e])}>
-          <RefreshIcon />
+          <RotateCwIcon />
         </IconAction>
         <IconAction label="Collapse folders" onClick={() => setExpanded([])}>
-          <ListCollapseIcon />
+          <ListMinusIcon />
         </IconAction>
       </SidebarHeader>
 

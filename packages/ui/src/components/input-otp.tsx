@@ -4,7 +4,7 @@ import * as React from "react"
 import { OTPField as OTPFieldPrimitive } from "@base-ui/react/otp-field"
 import { cva } from "class-variance-authority"
 
-import { MinusIcon } from "@paneui/ui/icons"
+import { MinusIcon } from "kubai-icons-react/line"
 import { ControlSizeContext, useControlSize, type ControlSize } from "@paneui/core/control-size"
 import { cn } from "@paneui/ui/lib/utils"
 

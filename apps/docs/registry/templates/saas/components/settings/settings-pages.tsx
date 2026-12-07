@@ -3,7 +3,7 @@
 import * as React from "react"
 import { useRouter } from "next/navigation"
 
-import { CreditCardIcon, DownloadIcon, MailIcon, PlusIcon, TrashIcon, UploadIcon, UsersIcon } from "@paneui/ui/icons"
+import { CreditCardIcon, DownloadIcon, MailIcon, PlusIcon, TrashIcon, UploadIcon, UsersIcon } from "kubai-icons-react/line"
 import { AccentPicker } from "@paneui/ui/components/accent-picker"
 import { Avatar, AvatarFallback } from "@paneui/ui/components/avatar"
 import { Badge } from "@paneui/ui/components/badge"

@@ -4,7 +4,7 @@ import type { Localized } from "@/lib/site-locale"
 import type * as React from "react"
 import Link from "next/link"
 
-import { ArrowLeftIcon, ArrowRightIcon } from "@paneui/ui/icons"
+import { ArrowLeftIcon, ArrowRightIcon } from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
 import type { DocsPageRef } from "@/lib/docs"
 import { Card } from "@paneui/ui/components/card"

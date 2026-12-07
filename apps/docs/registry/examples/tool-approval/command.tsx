@@ -1,4 +1,4 @@
-import { TerminalSquareIcon } from "@paneui/ui/icons"
+import { SquareTerminalIcon } from "kubai-icons-react/line"
 import { ToolApproval } from "@paneui/ui/components/tool-approval"
 
 export default function ToolApprovalCommand() {
@@ -6,7 +6,7 @@ export default function ToolApprovalCommand() {
     <div className="flex w-full max-w-md flex-col gap-2">
       <ToolApproval
         tool="shell.exec"
-        icon={<TerminalSquareIcon />}
+        icon={<SquareTerminalIcon />}
         title="Run the database migration?"
         description="Applies pending migrations to production."
         risk="high"

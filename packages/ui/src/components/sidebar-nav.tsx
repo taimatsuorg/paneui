@@ -6,7 +6,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { mergeProps } from "@base-ui/react/merge-props"
 import { useRender } from "@base-ui/react/use-render"
 
-import { ChevronRightIcon, SearchIcon } from "@paneui/ui/icons"
+import { ChevronRightIcon, SearchIcon } from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
 import { Kbd } from "@paneui/ui/components/kbd"
 import { useLocale } from "@paneui/ui/components/locale-provider"
@@ -43,8 +43,9 @@ import { useLocale } from "@paneui/ui/components/locale-provider"
  * icon add it to their start padding. Nested groups inherit it, so their rows line up too.
  */
 const iconInsetScope =
-  "[&:has(>[data-slot=sidebar-nav-list]>[data-slot=sidebar-nav-item]>*>[data-slot=sidebar-nav-link-icon])]:[--sidebar-nav-inset:1.5rem] [&:has(>[data-slot=sidebar-nav-section]>[data-slot=sidebar-nav-section-label]_[data-slot=sidebar-nav-section-icon])]:[--sidebar-nav-inset:1.5rem]"
+  "[&:has(>[data-slot=sidebar-nav-list]>[data-slot=sidebar-nav-item]>*>[data-slot=sidebar-nav-link-icon])]:[--sidebar-nav-inset:1.5rem] [&:has(>[data-slot=sidebar-nav-section]>[data-slot=sidebar-nav-section-label]_[data-slot=sidebar-nav-section-icon])]:[--sidebar-nav-inset:1.5rem] [&:has(>[data-slot=sidebar-nav-section]>button>[data-slot=sidebar-nav-section-icon])]:[--sidebar-nav-inset:1.5rem] [&:has(>[data-slot=sidebar-nav-section]>[data-slot=sidebar-nav-section-icon])]:[--sidebar-nav-inset:1.5rem]"
 const insetStart = "ps-[calc(0.5rem+var(--sidebar-nav-inset,0px))] pe-2"
+const SidebarNavContext = React.createContext<"bar" | "fill">("bar")
 // A trailing badge sits 4px inside its row: concentric with it at large radii, its own token below that.
 // A style that sets --control-radius-sm (pill badges) keeps its value.
 const badgeRadius =
@@ -77,13 +78,15 @@ type SidebarNavProps = React.ComponentProps<"div"> &
 
 function SidebarNav({ className, variant, indicator = "bar", ...props }: SidebarNavProps) {
   return (
-    <div
-      data-slot="sidebar-nav"
-      data-variant={variant ?? "default"}
-      data-indicator={indicator}
-      className={cn(sidebarNavVariants({ variant }), className)}
-      {...props}
-    />
+    <SidebarNavContext.Provider value={indicator}>
+      <div
+        data-slot="sidebar-nav"
+        data-variant={variant ?? "default"}
+        data-indicator={indicator}
+        className={cn(sidebarNavVariants({ variant }), className)}
+        {...props}
+      />
+    </SidebarNavContext.Provider>
   )
 }
 
@@ -206,15 +209,33 @@ function SidebarNavFoldSection({
   ...props
 }: SidebarNavSectionProps) {
   const { labels } = useLocale()
+  const indicator = React.useContext(SidebarNavContext)
+  const fill = indicator === "fill"
   const isLink = href !== undefined || labelRender !== undefined
   const isGroup = level === "group"
   const labelClass = cn(
-    isGroup ? "h-7 text-ui font-medium text-foreground" : "h-7 text-ui font-semibold text-foreground icon-bold",
+    fill
+      ? isGroup
+        ? "h-7 text-ui-sm font-medium text-muted-foreground"
+        : "h-8 text-ui font-medium text-foreground"
+      : isGroup
+        ? "h-7 text-ui font-medium text-foreground"
+        : "h-7 text-ui font-semibold text-foreground icon-bold",
     badgeRadius
   )
   const badgeEl = trailingBadge(badge)
-  // a group starts with its chevron slot (16px), so the label sits where an icon row's text does
-  const pad = isGroup ? "gap-1.5 ps-2 pe-2" : icon ? "gap-2 px-2" : cn("gap-1.5", insetStart)
+  // a group starts with its chevron slot (16px) in `bar` mode, or aligns cleanly with the section label edge in `fill` mode
+  const pad = fill
+    ? isGroup
+      ? cn("gap-1.5", insetStart)
+      : icon
+        ? "gap-2 px-2"
+        : cn("gap-1.5", insetStart)
+    : isGroup
+      ? "gap-1.5 ps-2 pe-2"
+      : icon
+        ? "gap-2 px-2"
+        : cn("gap-1.5", insetStart)
   const iconEl = (hover: string) =>
     icon && (
       <span
@@ -234,7 +255,7 @@ function SidebarNavFoldSection({
       aria-hidden
       className={cn(
         "shrink-0 text-muted-foreground transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-panel-open/trigger:rotate-90 motion-reduce:transition-none rtl:-scale-x-100 rtl:group-data-panel-open/trigger:-rotate-90",
-        "size-3.5"
+        fill ? "size-3 text-muted-foreground/75" : "size-3.5"
       )}
     />
   )
@@ -252,31 +273,71 @@ function SidebarNavFoldSection({
       "aria-current": active ? "page" : undefined,
       "data-slot": "sidebar-nav-section-link",
       className: cn(
-        "group/nav relative flex min-w-0 flex-1 items-center rounded-md outline-none hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
-        "aria-[current=page]:bg-secondary aria-[current=page]:text-foreground",
+        "group/nav relative flex min-w-0 items-center rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
+        fill
+          ? "flex-1 gap-2 transition-colors duration-150"
+          : cn(
+              "flex-1 hover:bg-secondary aria-[current=page]:bg-secondary aria-[current=page]:text-foreground",
+              // the fold toggle sits over the chevron slot at the start
+              isGroup && collapsible && "ps-[calc(0.5rem+1rem+0.375rem)]"
+            ),
+        fill && !isGroup && "flex-none pe-1",
         pad,
-        // the fold toggle sits over the chevron slot at the start
-        isGroup && collapsible && "ps-[calc(0.5rem+1rem+0.375rem)]",
         labelClass
       ),
       children: (
         <>
-          <span
-            aria-hidden
-            className="absolute inset-y-1.5 start-[var(--sidebar-nav-bar,-0.5rem)] w-0.5 rounded-full bg-transparent group-aria-[current=page]/nav:bg-foreground"
-          />
-          {isGroup && !collapsible && chevronSlot(null)}
+          {!fill && (
+            <span
+              aria-hidden
+              className="absolute inset-y-1.5 start-[var(--sidebar-nav-bar,-0.5rem)] w-0.5 rounded-full bg-transparent group-aria-[current=page]/nav:bg-foreground"
+            />
+          )}
+          {!fill && isGroup && !collapsible && chevronSlot(null)}
           {iconEl("group-hover/nav:text-foreground group-aria-[current=page]/nav:text-foreground")}
           <span className="truncate">{label}</span>
           {countEl}
-          {badgeEl}
+          {!(fill && !isGroup) && badgeEl}
         </>
       ),
     },
   })
   let heading: React.ReactNode
   const toggleName = toggleLabel ?? (typeof label === "string" ? labels.toggleNamed(label) : labels.toggleSection)
-  if (isLink && isGroup) {
+  if (isLink && fill && !isGroup) {
+    heading = (
+      <div
+        data-slot="sidebar-nav-section-label"
+        data-active={active ? "" : undefined}
+        className="flex h-8 items-center gap-0.5 rounded-md pe-1.5 transition-colors duration-150 hover:bg-foreground/5 data-active:bg-foreground/7"
+      >
+        {labelLink}
+        {collapsible && (
+          <CollapsiblePrimitive.Trigger
+            aria-label={toggleName}
+            className="group/trigger grid size-5 shrink-0 cursor-pointer place-items-center rounded-sm text-muted-foreground/80 outline-none hover:bg-foreground/8 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            {chevron}
+          </CollapsiblePrimitive.Trigger>
+        )}
+        {badgeEl}
+      </div>
+    )
+  } else if (isLink && fill && isGroup) {
+    heading = (
+      <div data-slot="sidebar-nav-section-label" className="flex items-center gap-1">
+        {labelLink}
+        {collapsible && (
+          <CollapsiblePrimitive.Trigger
+            aria-label={toggleName}
+            className="group/trigger grid size-5 shrink-0 cursor-pointer place-items-center rounded-sm text-muted-foreground/80 outline-none hover:bg-foreground/8 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            {chevron}
+          </CollapsiblePrimitive.Trigger>
+        )}
+      </div>
+    )
+  } else if (isLink && isGroup) {
     heading = (
       <div data-slot="sidebar-nav-section-label" className="relative flex items-center">
         {labelLink}
@@ -304,6 +365,23 @@ function SidebarNavFoldSection({
         )}
       </div>
     )
+  } else if (collapsible && fill) {
+    heading = (
+      <CollapsiblePrimitive.Trigger
+        data-slot="sidebar-nav-section-label"
+        className={cn(
+          "group/trigger flex w-full cursor-pointer items-center rounded-md text-start outline-none transition-colors duration-150 hover:bg-foreground/5 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
+          pad,
+          labelClass
+        )}
+      >
+        {iconEl("group-hover/trigger:text-foreground")}
+        <span className="truncate">{label}</span>
+        {countEl}
+        <span className="flex shrink-0">{chevron}</span>
+        {badgeEl}
+      </CollapsiblePrimitive.Trigger>
+    )
   } else if (collapsible) {
     heading = (
       <CollapsiblePrimitive.Trigger
@@ -324,7 +402,7 @@ function SidebarNavFoldSection({
   } else {
     heading = (
       <div className={cn("flex items-center", pad, labelClass)}>
-        {isGroup && chevronSlot(null)}
+        {!fill && isGroup && chevronSlot(null)}
         {iconEl("")}
         <span className="truncate">{label}</span>
         {countEl}
@@ -338,25 +416,27 @@ function SidebarNavFoldSection({
       data-level={level}
       data-active={active ? "" : undefined}
       defaultOpen={collapsible ? defaultOpen : true}
-      className={cn("flex flex-col gap-px", className)}
+      className={cn("flex flex-col gap-px", fill && isGroup && "not-first:mt-2.5", className)}
       {...props}
     >
       {heading}
       <CollapsiblePrimitive.Panel
         data-slot="sidebar-nav-section-panel"
         className={cn(
-          // height folds; the panel reaches into the gutter so the current-row bar is not clipped
+          // height folds; in `bar` mode the panel reaches into the gutter so the current-row bar is not clipped
           "h-(--collapsible-panel-height) overflow-hidden transition-[height,opacity] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] data-ending-style:h-0 data-ending-style:opacity-0 data-starting-style:h-0 data-starting-style:opacity-0 motion-reduce:transition-none",
-          isGroup
-            ? cn(
-                "relative ms-4 ps-1.5 [--sidebar-nav-bar:-0.375rem]",
-                // rows start where the group's own label text does (after its icon, when it has one)
-                icon ? "[--sidebar-nav-inset:1.375rem]" : "[--sidebar-nav-inset:0px]"
-              )
-            : "-ms-2 ps-2"
+          fill
+            ? undefined
+            : isGroup
+              ? cn(
+                  "relative ms-4 ps-1.5 [--sidebar-nav-bar:-0.375rem]",
+                  // rows start where the group's own label text does (after its icon, when it has one)
+                  icon ? "[--sidebar-nav-inset:1.375rem]" : "[--sidebar-nav-inset:0px]"
+                )
+              : "-ms-2 ps-2"
         )}
       >
-        {isGroup && (
+        {!fill && isGroup && (
           // the guide: runs down from the chevron's centre beside the group's own rows
           <span aria-hidden data-slot="sidebar-nav-guide" className="pointer-events-none absolute inset-y-0.5 start-0 w-px bg-border" />
         )}
@@ -430,7 +510,14 @@ function SidebarNavLink({ active = false, badge, icon, className, children, rend
 
 /** Pinned under the list: a changelog link, a version switcher. */
 function SidebarNavFooter({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="sidebar-nav-footer" className={cn("shrink-0 border-t border-border p-2", className)} {...props} />
+  const indicator = React.useContext(SidebarNavContext)
+  return (
+    <div
+      data-slot="sidebar-nav-footer"
+      className={cn("shrink-0 border-t border-border/70", indicator === "fill" ? "px-3 py-2" : "p-2", className)}
+      {...props}
+    />
+  )
 }
 
 export { SidebarNav, SidebarNavSearch, SidebarNavContent, SidebarNavSection, SidebarNavList, SidebarNavLink, SidebarNavFooter }

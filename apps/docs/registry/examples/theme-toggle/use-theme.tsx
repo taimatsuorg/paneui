@@ -1,6 +1,6 @@
 "use client"
 
-import { MonitorIcon, MoonIcon, SunIcon } from "@paneui/ui/icons"
+import { MonitorIcon, MoonIcon, SunIcon } from "kubai-icons-react/line"
 import { SegmentedControl, SegmentedControlItem } from "@paneui/ui/components/segmented-control"
 import { useTheme, type ThemeMode } from "@paneui/ui/components/theme-toggle"
 

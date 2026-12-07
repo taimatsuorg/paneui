@@ -1,6 +1,6 @@
 "use client"
 
-import { AlignCenterIcon, AlignLeftIcon, AlignRightIcon } from "@paneui/ui/icons"
+import { AlignCenterIcon, AlignLeftIcon, AlignRightIcon } from "kubai-icons-react/line"
 import { Toolbar, ToolbarToggle } from "@paneui/ui/components/toolbar"
 
 export default function ToolbarInset() {

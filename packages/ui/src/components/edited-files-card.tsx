@@ -3,7 +3,7 @@
 import * as React from "react"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 
-import { ChevronDownIcon, FolderIcon, UndoIcon } from "@paneui/ui/icons"
+import { ChevronDownIcon, FolderIcon, UndoIcon } from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
 import { Button } from "@paneui/ui/components/button"
 import { FileDiff, parseUnifiedDiff } from "@paneui/ui/components/file-diff"

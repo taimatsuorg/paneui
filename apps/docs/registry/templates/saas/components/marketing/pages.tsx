@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { CheckIcon, MinusIcon } from "@paneui/ui/icons"
+import { CheckIcon, MinusIcon } from "kubai-icons-react/line"
 import { Badge } from "@paneui/ui/components/badge"
 
 import { changelog, comparison, plans } from "../../lib/data"

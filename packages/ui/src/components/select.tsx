@@ -5,7 +5,7 @@ import { useDirection } from "@base-ui/react/direction-provider"
 import { Select as SelectPrimitive } from "@base-ui/react/select"
 import { cva, type VariantProps } from "class-variance-authority"
 
-import { CheckIcon, ChevronDownIcon, ChevronUpIcon, ChevronsUpDownIcon } from "@paneui/ui/icons"
+import { CheckIcon, ChevronDownIcon, ChevronUpIcon, ChevronsUpDownIcon } from "kubai-icons-react/line"
 import { ControlSizeContext, useControlSize, type ControlSize } from "@paneui/core/control-size"
 import { cn } from "@paneui/ui/lib/utils"
 

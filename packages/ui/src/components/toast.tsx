@@ -4,7 +4,7 @@ import * as React from "react"
 import { useDirection } from "@base-ui/react/direction-provider"
 import { Toast as ToastPrimitive } from "@base-ui/react/toast"
 
-import { CheckCircleIcon, InfoIcon, LoaderIcon, WarningIcon, XCircleIcon, XIcon } from "@paneui/ui/icons"
+import { CircleCheckIcon, InfoIcon, LoaderIcon, TriangleAlertIcon, CircleXIcon, XIcon } from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
 import { useLocale } from "@paneui/ui/components/locale-provider"
 
@@ -31,9 +31,9 @@ function ToastProvider({ children, limit = 3, timeout = 5000, ...props }: ToastP
 }
 
 const typeIcon: Record<string, React.ReactNode> = {
-  success: <CheckCircleIcon className="text-success-text" />,
-  error: <XCircleIcon className="text-destructive-text" />,
-  warning: <WarningIcon className="text-warning-text" />,
+  success: <CircleCheckIcon className="text-success-text" />,
+  error: <CircleXIcon className="text-destructive-text" />,
+  warning: <TriangleAlertIcon className="text-warning-text" />,
   info: <InfoIcon className="text-primary-text" />,
   loading: <LoaderIcon className="animate-spin text-muted-foreground" />,
 }

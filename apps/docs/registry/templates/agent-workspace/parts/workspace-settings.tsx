@@ -35,7 +35,7 @@ import {
 import {
   ArrowLeftIcon,
   BlocksIcon,
-  ChartIcon,
+  ChartBarIcon,
   ChevronDownIcon,
   CodeIcon,
   Columns2Icon,
@@ -50,7 +50,7 @@ import {
   PanelBottomIcon,
   PlugIcon,
   PlusIcon,
-  ScrollTextIcon,
+  ScrollIcon,
   SearchIcon,
   ServerIcon,
   SettingsIcon,
@@ -60,11 +60,11 @@ import {
   SparklesIcon,
   SunIcon,
   TableIcon,
-  TerminalSquareIcon,
+  SquareTerminalIcon,
   TrashIcon,
   UsersIcon,
   Volume2Icon,
-} from "@paneui/ui/icons"
+} from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
 import { Badge } from "@paneui/ui/components/badge"
 import { BarList } from "@paneui/ui/components/bar-list"
@@ -154,7 +154,7 @@ const SETTINGS_GROUPS: { label: string; items: SettingsNavItem[] }[] = [
     items: [
       { id: "general", label: "General", icon: SettingsIcon },
       { id: "appearance", label: "Appearance", icon: PaletteIcon },
-      { id: "usage", label: "Usage", icon: ChartIcon },
+      { id: "usage", label: "Usage", icon: ChartBarIcon },
     ],
   },
   {
@@ -716,12 +716,12 @@ export const INITIAL_MCPS: McpEntry[] = [
 ]
 
 function renderSkillGlyph(key: SkillGlyphKey | undefined) {
-  if (key === "scroll") return <ScrollTextIcon className="size-4 shrink-0" />
+  if (key === "scroll") return <ScrollIcon className="size-4 shrink-0" />
   if (key === "users") return <UsersIcon className="size-4 shrink-0" />
-  if (key === "chart") return <ChartIcon className="size-4 shrink-0" />
+  if (key === "chart") return <ChartBarIcon className="size-4 shrink-0" />
   if (key === "table") return <TableIcon className="size-4 shrink-0" />
   if (key === "code") return <CodeIcon className="size-4 shrink-0" />
-  if (key === "plug") return <TerminalSquareIcon className="size-4 shrink-0" />
+  if (key === "plug") return <SquareTerminalIcon className="size-4 shrink-0" />
   return <FileIcon className="size-4 shrink-0" />
 }
 
@@ -970,17 +970,33 @@ function TabStylePreviewButton({
   )
 }
 
+/** Full-width back button aligned horizontally with Settings navigation items below it. */
+function SettingsBackButton({
+  className,
+  ...props
+}: React.ComponentProps<"button">) {
+  return (
+    <button
+      type="button"
+      data-slot="settings-back-btn"
+      className={cn(
+        "flex h-8 w-full cursor-pointer items-center gap-2.5 rounded-lg px-2 text-start text-ui font-medium text-muted-foreground transition-colors duration-150 outline-none hover:bg-fill-hover hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring",
+        className,
+      )}
+      {...props}
+    />
+  )
+}
+
 /** Searchable grouped settings sidebar replacing the workspace navigation while Settings is open. */
 export function SettingsSidebar({
   activeSection,
   onSelectSection,
   onBack,
-  onHideSidebar,
 }: {
   activeSection: SettingsSectionId
   onSelectSection: (id: SettingsSectionId) => void
   onBack: () => void
-  onHideSidebar?: () => void
 }) {
   const [query, setQuery] = React.useState("")
   const [feedbackSent, setFeedbackSent] = React.useState(false)
@@ -1002,54 +1018,28 @@ export function SettingsSidebar({
 
   return (
     <div data-slot="settings-sidebar" className="flex h-full min-h-0 flex-col bg-shell select-none">
-      {/* Top back bar aligned on the same horizontal centerline as WorkspaceSidebar */}
+      {/* Full-width back item matching the exact width and icon/label column of the nav rows below */}
       <div
         data-slot="sidebar-top-bar"
-        className="flex h-11 shrink-0 items-center justify-between gap-2 border-b border-transparent px-3"
+        className="flex h-11 shrink-0 items-center px-3"
       >
         <Tooltip>
           <TooltipTrigger
             render={
-              <Button
-                variant="ghost"
-                size="sm"
-                data-slot="settings-back-btn"
+              <SettingsBackButton
                 aria-label="Back to workspace"
                 onClick={onBack}
-                className="-ms-1.5 text-muted-foreground"
               />
             }
           >
-            <ArrowLeftIcon data-icon="inline-start" className="rtl:-scale-x-100" />
-            <span className="leading-none">Back</span>
+            <ArrowLeftIcon className="size-4 shrink-0 rtl:-scale-x-100" />
+            <span className="min-w-0 flex-1 truncate">Back</span>
           </TooltipTrigger>
           <TooltipContent side="bottom" align="start">
-            Back to chats
+            Back to workspace
             <TooltipKbd>Esc</TooltipKbd>
           </TooltipContent>
         </Tooltip>
-
-        {onHideSidebar && (
-          <Tooltip>
-            <TooltipTrigger
-              render={
-                <Button
-                  variant="ghost"
-                  size="icon-sm"
-                  aria-label="Hide sidebar"
-                  onClick={onHideSidebar}
-                  className="text-muted-foreground"
-                />
-              }
-            >
-              <SidebarIcon />
-            </TooltipTrigger>
-            <TooltipContent side="bottom">
-              Hide sidebar
-              <TooltipKbd>⌘B</TooltipKbd>
-            </TooltipContent>
-          </Tooltip>
-        )}
       </div>
 
       {/* Search settings */}
@@ -1133,8 +1123,6 @@ export function SettingsSidebar({
 export function SettingsStage({
   section,
   onBack,
-  sidebarOpen,
-  onShowSidebar,
   onOpenMobileNav,
   hosts,
   activeHost,
@@ -1163,8 +1151,6 @@ export function SettingsStage({
   section: SettingsSectionId
   onSelectSection?: (id: SettingsSectionId) => void
   onBack: () => void
-  sidebarOpen: boolean
-  onShowSidebar: () => void
   onOpenMobileNav?: () => void
   hosts: HostProfile[]
   activeHost: HostProfile
@@ -1241,7 +1227,7 @@ export function SettingsStage({
   const [archivedChats, setArchivedChats] = React.useState([
     { id: "arch-1", title: "Migrate radius tokens to 16px cap", age: "4d", project: "paneui-web" },
     { id: "arch-2", title: "Audit mobile drawer touch targets", age: "1w", project: "tokens-cli" },
-    { id: "arch-3", title: "Initial host switcher prototype", age: "2w", project: "Chats" },
+    { id: "arch-3", title: "Initial host switcher prototype", age: "2w", project: "paneui-web" },
   ])
   const [restoredCount, setRestoredCount] = React.useState(0)
 
@@ -1383,7 +1369,7 @@ export function SettingsStage({
 
   return (
     <div className="flex h-full min-h-0 w-full min-w-0 flex-1 flex-col bg-background">
-      {(onOpenMobileNav || !sidebarOpen) && (
+      {onOpenMobileNav && (
         <header
           data-slot="stage-top-bar"
           className="flex h-11 shrink-0 items-center justify-between gap-2 border-b border-border px-2.5"
@@ -1393,7 +1379,7 @@ export function SettingsStage({
               variant="ghost"
               size="icon-sm"
               aria-label="Show settings sidebar"
-              onClick={onOpenMobileNav ?? onShowSidebar}
+              onClick={onOpenMobileNav}
               className="text-muted-foreground"
             >
               <SidebarIcon />

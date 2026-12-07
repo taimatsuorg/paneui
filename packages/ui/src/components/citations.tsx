@@ -6,7 +6,7 @@ import { Collapsible as CollapsiblePrimitive } from "@base-ui/react/collapsible"
 import { PreviewCard as PreviewCardPrimitive } from "@base-ui/react/preview-card"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 
-import { ArrowUpRightIcon, BookmarkIcon, ChevronDownIcon, FileIcon } from "@paneui/ui/icons"
+import { ArrowUpRightIcon, BookmarkIcon, ChevronDownIcon, FileIcon } from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
 import { useLocale } from "@paneui/ui/components/locale-provider"
 

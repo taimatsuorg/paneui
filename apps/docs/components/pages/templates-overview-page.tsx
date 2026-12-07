@@ -4,7 +4,7 @@ import { T, useT, type Localized } from "@/lib/site-locale"
 
 import Link from "next/link"
 
-import { ArrowUpRightIcon } from "@paneui/ui/icons"
+import { ArrowUpRightIcon } from "kubai-icons-react/line"
 import { Button } from "@paneui/ui/components/button"
 import { DocHeader } from "@/components/docs/doc-layout"
 import { SiteRoot, type SiteProps } from "@/components/site/site-root"
@@ -21,6 +21,7 @@ const DESCRIPTION_ZH: Record<string, string> = {
   docs: "带搜索、导航和页面大纲的文档站。",
   blog: "按年份归档文章的个人博客。",
   "team-chat": "带频道、私信和话题串的团队聊天。",
+  "muse-bot": "带持续对话、后台动态、目标追踪与权限审批的个人 AI 助手。",
 }
 
 /*
@@ -64,13 +65,24 @@ function Actions({ name }: { name: string }) {
  */
 function TemplateEntry({ tpl, lead, mirror }: { tpl: TemplateCard; lead?: boolean; mirror?: boolean }) {
   return (
-    <article className={lead ? "grid grid-cols-1 gap-4 md:col-span-2 lg:grid-cols-12 lg:items-end lg:gap-10" : "flex flex-col gap-4"}>
+    <article className={lead ? "grid grid-cols-1 gap-5 md:col-span-2 lg:grid-cols-12 lg:items-center lg:gap-10" : "flex flex-col gap-3.5"}>
       <Link
         href={`/docs/${tpl.name}`}
         aria-label={tpl.title}
-        className={`block overflow-hidden frame-xl bg-shell shadow-raised outline-none focus-visible:ring-2 focus-visible:ring-ring ${lead ? "lg:col-span-8" : ""}`}
+        className={`tile frame-p-1.5 block overflow-hidden transition-shadow duration-150 outline-none hover:shadow-raised-hover focus-visible:ring-2 focus-visible:ring-ring ${lead ? "lg:col-span-8" : ""}`}
       >
-        <Shot name={tpl.name} title={tpl.title} />
+        <div className="overflow-hidden rounded-inner bg-background shadow-border">
+          <div className="flex items-center justify-between border-b border-border bg-shell/60 px-3 py-1.5">
+            <div className="flex items-center gap-1.5" aria-hidden>
+              <span className="size-2 rounded-full bg-foreground/15" />
+              <span className="size-2 rounded-full bg-foreground/15" />
+              <span className="size-2 rounded-full bg-foreground/15" />
+            </div>
+            <span className="font-mono text-ui-2xs text-muted-foreground">/templates/{tpl.name}/</span>
+            <span className="w-8" aria-hidden />
+          </div>
+          <Shot name={tpl.name} title={tpl.title} />
+        </div>
       </Link>
       <div className={lead ? `flex flex-col gap-4 lg:col-span-4 ${mirror ? "lg:order-first" : ""}` : "flex flex-col gap-3"}>
         <div className="flex min-w-0 flex-col gap-1 px-1">

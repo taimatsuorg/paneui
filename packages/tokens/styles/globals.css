@@ -323,16 +323,16 @@
   --tag-red-text: oklch(48.5% 0.17 25);
   --tag-red-bg: oklch(96.5% 0.0173 25);
   --tag-red-fill: oklch(93% 0.0355 25);
-  /* Shadow scale: inset hairline ring plus subtle bottom drop depth. */
+  /* Shadow scale: uniform inset hairline ring plus balanced elevation depth. */
   --shadow-border: inset 0 0 0 1px oklch(0% 0 0 / 0.07);
-  --shadow-default: inset 0 0 0 1px oklch(0% 0 0 / 0.07), 0 1px 0 oklch(0% 0 0 / 0.03), 0 1px 2px oklch(0% 0 0 / 0.04);
-  --shadow-lg: inset 0 0 0 1px oklch(0% 0 0 / 0.07), 0 1px 0 oklch(0% 0 0 / 0.03), 0 10px 15px -3px oklch(0% 0 0 / 0.05), 0 4px 6px -4px oklch(0% 0 0 / 0.04);
-  --shadow-xl: inset 0 0 0 1px oklch(0% 0 0 / 0.07), 0 1px 0 oklch(0% 0 0 / 0.03), 0 20px 25px -5px oklch(0% 0 0 / 0.07), 0 8px 10px -6px oklch(0% 0 0 / 0.05);
+  --shadow-default: inset 0 0 0 1px oklch(0% 0 0 / 0.07), 0 0 3px oklch(0% 0 0 / 0.03);
+  --shadow-lg: inset 0 0 0 1px oklch(0% 0 0 / 0.07), 0 10px 15px -3px oklch(0% 0 0 / 0.05), 0 4px 6px -4px oklch(0% 0 0 / 0.04);
+  --shadow-xl: inset 0 0 0 1px oklch(0% 0 0 / 0.07), 0 20px 25px -5px oklch(0% 0 0 / 0.07), 0 8px 10px -6px oklch(0% 0 0 / 0.05);
   /* Named elevation (components use these), restated in .dark so they resolve per mode. */
   --skeuo-raised: var(--shadow-default);
-  --skeuo-raised-hover: inset 0 0 0 1px oklch(0% 0 0 / 0.13), 0 1px 0 oklch(0% 0 0 / 0.04), 0 2px 4px oklch(0% 0 0 / 0.05);
+  --skeuo-raised-hover: inset 0 0 0 1px oklch(0% 0 0 / 0.13), 0 0 6px oklch(0% 0 0 / 0.05);
   --skeuo-pressed: inset 0 1px 2px oklch(0% 0 0 / 0.09), inset 0 0 0 1px oklch(0% 0 0 / 0.11);
-  --skeuo-primary: 0 1px 0 oklch(0% 0 0 / 0.08), 0 1px 2px oklch(0% 0 0 / 0.08);
+  --skeuo-primary: 0 0 0 0 transparent;
   --skeuo-well: inset 0 0 0 1px var(--input);
   --skeuo-surface: var(--shadow-lg);
   --skeuo-chip: var(--shadow-border);
@@ -453,14 +453,14 @@
   --tag-red-text: oklch(77% 0.1357 25);
   --tag-red-bg: oklch(27% 0.03 25);
   --tag-red-fill: oklch(36% 0.085 25);
-  /* Shadow scale: inset hairline ring plus subtle bottom drop depth and crisp top highlight. */
+  /* Shadow scale: uniform inset hairline ring plus balanced elevation depth. */
   --shadow-border: inset 0 0 0 1px oklch(100% 0 0 / 0.09);
-  --shadow-default: inset 0 0.5px 0 oklch(100% 0 0 / 0.08), inset 0 0 0 1px oklch(100% 0 0 / 0.08), 0 1px 2px oklch(0% 0 0 / 0.36);
-  --shadow-lg: inset 0 0.5px 0 oklch(100% 0 0 / 0.09), inset 0 0 0 1px oklch(100% 0 0 / 0.1), 0 10px 15px -3px oklch(0% 0 0 / 0.5), 0 4px 6px -4px oklch(0% 0 0 / 0.38);
-  --shadow-xl: inset 0 0.5px 0 oklch(100% 0 0 / 0.09), inset 0 0 0 1px oklch(100% 0 0 / 0.1), 0 20px 25px -5px oklch(0% 0 0 / 0.6), 0 8px 10px -6px oklch(0% 0 0 / 0.45);
+  --shadow-default: inset 0 0 0 1px oklch(100% 0 0 / 0.09), 0 0 3px oklch(0% 0 0 / 0.25);
+  --shadow-lg: inset 0 0 0 1px oklch(100% 0 0 / 0.1), 0 10px 15px -3px oklch(0% 0 0 / 0.5), 0 4px 6px -4px oklch(0% 0 0 / 0.38);
+  --shadow-xl: inset 0 0 0 1px oklch(100% 0 0 / 0.1), 0 20px 25px -5px oklch(0% 0 0 / 0.6), 0 8px 10px -6px oklch(0% 0 0 / 0.45);
   /* Named elevation (components use these), restated in .dark so they resolve per mode. */
   --skeuo-raised: var(--shadow-default);
-  --skeuo-raised-hover: inset 0 0.5px 0 oklch(100% 0 0 / 0.12), inset 0 0 0 1px oklch(100% 0 0 / 0.14), 0 1px 3px oklch(0% 0 0 / 0.42);
+  --skeuo-raised-hover: inset 0 0 0 1px oklch(100% 0 0 / 0.15), 0 0 6px oklch(0% 0 0 / 0.36);
   --skeuo-pressed: inset 0 1px 2px oklch(0% 0 0 / 0.5), inset 0 0 0 1px oklch(100% 0 0 / 0.1);
   --skeuo-primary: 0 0 0 0 transparent;
   --skeuo-well: inset 0 0 0 1px var(--input);
@@ -674,10 +674,15 @@ html[data-accent="violet"].dark {
     --radius: 1rem;
     --radius-max: 2.2rem;
   }
-  :is([class*="rounded"], [class*="frame-"], .shell-inset, .shell-cap):not(.rounded-full):not(.rounded-l-full):not(.rounded-r-full):not(.rounded-none),
-  :is([class*="before:rounded"], [class*="before:frame-"]):not([class*="before:rounded-full"]):not([class*="before:rounded-none"])::before,
-  :is([class*="after:rounded"], [class*="after:frame-"]):not([class*="after:rounded-full"]):not([class*="after:rounded-none"])::after {
+  :is([class*="rounded"], [class*="frame-"], .shell-inset, .shell-cap):not(.rounded-full):not(.rounded-l-full):not(.rounded-r-full):not(.rounded-s-full):not(.rounded-e-full):not(.rounded-none):not(.rounded-\[inherit\]):not(.rounded-t-\[inherit\]):not(.rounded-b-\[inherit\]):not(.rounded-l-\[inherit\]):not(.rounded-r-\[inherit\]):not(.rounded-s-\[inherit\]):not(.rounded-e-\[inherit\]),
+  :is([class*="before:rounded"], [class*="before:frame-"]):not([class*="before:rounded-full"]):not([class*="before:rounded-none"]):not([class*="before:rounded-[inherit]"])::before,
+  :is([class*="after:rounded"], [class*="after:frame-"]):not([class*="after:rounded-full"]):not([class*="after:rounded-none"]):not([class*="after:rounded-[inherit]"])::after {
     corner-shape: squircle;
+  }
+  :is(.rounded-\[inherit\], .rounded-t-\[inherit\], .rounded-b-\[inherit\], .rounded-l-\[inherit\], .rounded-r-\[inherit\], .rounded-s-\[inherit\], .rounded-e-\[inherit\]),
+  [class*="before:rounded-[inherit]"]::before,
+  [class*="after:rounded-[inherit]"]::after {
+    corner-shape: inherit;
   }
 }
 
@@ -890,6 +895,20 @@ html[data-accent="violet"].dark {
 
 @utility frame-border {
   --frame-b: 1px;
+}
+
+/* Top-layer 1px inset hairline that stays above opaque or hover-filled children inside overflow-hidden containers. */
+@utility frame-hairline {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    pointer-events: none;
+    border-radius: inherit;
+    box-shadow: var(--shadow-border);
+  }
 }
 
 @utility rounded-inner {

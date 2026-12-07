@@ -6,17 +6,17 @@ import { Dialog as DialogPrimitive } from "@base-ui/react/dialog"
 import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "motion/react"
 
 import {
-  AlertCircleIcon,
-  AttachIcon,
+  CircleAlertIcon,
+  PaperclipIcon,
   CheckIcon,
   FileIcon,
   GlobeIcon,
   ImageIcon,
   PlusIcon,
-  RefreshIcon,
+  RotateCwIcon,
   UploadIcon,
   XIcon,
-} from "@paneui/ui/icons"
+} from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
 
 export type AttachmentKind = "file" | "image" | "link"
@@ -215,7 +215,7 @@ function StatusMark({ status }: { status: AttachmentStatus }) {
           className="inline-flex text-destructive-text"
           aria-label={l10n.toolFailed}
         >
-          <AlertCircleIcon size={14} />
+          <CircleAlertIcon size={14} />
         </motion.span>
       )}
     </AnimatePresence>
@@ -344,7 +344,7 @@ function AttachmentRow({
             disabled={disabled}
             aria-label={l10n.retryNamed(item.name)}
           >
-            <RefreshIcon size={15} />
+            <RotateCwIcon size={15} />
           </button>
         )}
         <button
@@ -431,7 +431,7 @@ export function AttachmentUpload({
           if (controllers.current.get(item.id) === controller) controllers.current.delete(item.id)
         })
     },
-    [patch]
+    [patch, l10n.uploadFailed]
   )
 
   React.useEffect(() => {
@@ -511,7 +511,7 @@ export function AttachmentUpload({
       >
         <div className="flex items-center justify-between gap-2 px-2.5 pt-1.5">
           <div className="flex items-center gap-2 text-ui font-medium">
-            <AttachIcon size={16} className="text-muted-foreground" />
+            <PaperclipIcon size={16} className="text-muted-foreground" />
             {label}
             {items.length > 0 && (
               <span className="text-ui-sm text-muted-foreground tabular-nums">

@@ -3,7 +3,7 @@
 import * as React from "react"
 import { useLocale } from "@paneui/ui/components/locale-provider"
 
-import { CheckCircleIcon, RefreshIcon } from "@paneui/ui/icons"
+import { CircleCheckIcon, RotateCwIcon } from "kubai-icons-react/line"
 import { Button } from "@paneui/ui/components/button"
 import { Table, TableLoadingFooter, type TableHandle, type TableProps } from "@paneui/ui/components/table"
 
@@ -144,7 +144,7 @@ function AsyncTable<T>({ loadPage, resetKey, endMessage, onStatusChange, ref, ..
       <div role="alert" className="flex h-full items-center justify-center gap-3 text-ui text-muted-foreground">
         {l10n.couldNotLoadMoreRows}
         <Button size="xs" variant="secondary" onClick={rows.length ? retry : reload}>
-          <RefreshIcon data-icon="inline-start" />
+          <RotateCwIcon data-icon="inline-start" />
           {l10n.retry}
         </Button>
       </div>
@@ -157,7 +157,7 @@ function AsyncTable<T>({ loadPage, resetKey, endMessage, onStatusChange, ref, ..
         endMessage
       ) : (
         <div className="flex h-full items-center justify-center gap-1.5 text-ui-sm text-muted-foreground">
-          <CheckCircleIcon className="size-3.5 text-success-text" />
+          <CircleCheckIcon className="size-3.5 text-success-text" />
           {l10n.allRowsLoaded(rows.length.toLocaleString("en-US"))}
         </div>
       )
@@ -176,7 +176,7 @@ function AsyncTable<T>({ loadPage, resetKey, endMessage, onStatusChange, ref, ..
           <div role="alert" className="flex flex-col items-center gap-3">
             {l10n.couldNotLoadThisTable}
             <Button size="sm" variant="secondary" onClick={reload}>
-              <RefreshIcon data-icon="inline-start" />
+              <RotateCwIcon data-icon="inline-start" />
               {l10n.tryAgain}
             </Button>
           </div>

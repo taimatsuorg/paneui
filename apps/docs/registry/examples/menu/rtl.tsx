@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { DirectionProvider } from "@base-ui/react/direction-provider"
-import { LogOutIcon, SettingsIcon, UserIcon } from "@paneui/ui/icons"
+import { LogOutIcon, SettingsIcon, UserIcon } from "kubai-icons-react/line"
 import { Button } from "@paneui/ui/components/button"
 import {
   Menu,

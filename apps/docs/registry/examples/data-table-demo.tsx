@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { MailIcon, TrashIcon } from "@paneui/ui/icons"
+import { MailIcon, TrashIcon } from "kubai-icons-react/line"
 import { Badge } from "@paneui/ui/components/badge"
 import { Button } from "@paneui/ui/components/button"
 import { DataTable, DataTableRowActions, type DataTableColumn } from "@paneui/ui/components/data-table"

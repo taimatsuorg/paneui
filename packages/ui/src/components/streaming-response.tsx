@@ -3,7 +3,7 @@
 import * as React from "react"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 
-import { AlertCircleIcon, RefreshIcon, ThumbsDownIcon, ThumbsUpIcon } from "@paneui/ui/icons"
+import { CircleAlertIcon, RotateCwIcon, ThumbsDownIcon, ThumbsUpIcon } from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
 import { Checkbox } from "@paneui/ui/components/checkbox"
 import { Citation, CitationGroup, Citations, type CitationSource } from "@paneui/ui/components/citations"
@@ -331,7 +331,7 @@ function StreamingResponse({
               role="alert"
               className="flex items-center gap-2 rounded-xl bg-destructive/10 px-3 py-2 text-ui text-destructive-text shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--destructive)_22%,transparent)]"
             >
-              <AlertCircleIcon className="size-4 shrink-0" />
+              <CircleAlertIcon className="size-4 shrink-0" />
               <span className="flex-1">{errorMessage}</span>
               {onRetry ? (
                 <button
@@ -339,7 +339,7 @@ function StreamingResponse({
                   onClick={onRetry}
                   className="inline-flex h-7 cursor-pointer items-center gap-1 rounded-control px-2.5 text-ui-sm font-medium outline-none hover:bg-destructive/12 focus-visible:ring-2 focus-visible:ring-ring"
                 >
-                  <RefreshIcon className="size-3.5" />
+                  <RotateCwIcon className="size-3.5" />
                   {l10n.retry}
                 </button>
               ) : null}
@@ -360,7 +360,7 @@ function StreamingResponse({
             <AgentCopyButton value={copyValue} label={labels.copyResponse} />
             {onRetry ? (
               <AgentIconButton label={labels.regenerate} onClick={onRetry}>
-                <RefreshIcon />
+                <RotateCwIcon />
               </AgentIconButton>
             ) : null}
             <AgentIconButton label={labels.goodResponse} pressed={feedback === "up"} onClick={() => toggleFeedback("up")}>

@@ -3,7 +3,7 @@
 import * as React from "react"
 import Link from "next/link"
 
-import { CodeIcon, MailIcon } from "@paneui/ui/icons"
+import { CodeIcon, MailIcon } from "kubai-icons-react/line"
 
 import { BlogTopBar, Container, TextLink } from "./parts/chrome"
 import { author, formatPostDate, groupPostsByYear, site, socials, type Social } from "./parts/data"
