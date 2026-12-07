@@ -134,7 +134,7 @@ function SidebarNavContent({ className, children, ...props }: React.ComponentPro
     <nav
       ref={ref}
       data-slot="sidebar-nav-content"
-      className={cn("scrollbar-hover scroll-fade-y min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 pb-4", className)}
+      className={cn("scrollbar-none scroll-fade-y min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 pb-4", className)}
       {...props}
     >
       <div className={cn("flex flex-col gap-4", iconInsetScope)}>{children}</div>

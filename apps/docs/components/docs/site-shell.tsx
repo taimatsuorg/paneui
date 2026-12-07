@@ -28,7 +28,7 @@ function Brand() {
   return (
     <Link
       href="/"
-      className="flex h-7 items-center gap-2 rounded-control-md px-1.5 text-ui-lg font-semibold text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      className="flex h-7 items-center gap-2 rounded-control-md px-2.5 text-ui-lg font-semibold text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
       <PaneuiLogo size={18} className="text-foreground" />
       <span>PaneUI</span>
@@ -54,7 +54,6 @@ export function SiteShell({ groups, children }: { groups: NavGroup[]; children: 
   const [drawerOpen, setDrawerOpen] = React.useState(false)
 
   const items = useSiteSearchItems(groups)
-  const shortcut = mac ? "⌘K" : "Ctrl K"
   const isHome = pathname === "/"
 
   const openSearch = React.useCallback(() => {
@@ -93,8 +92,8 @@ export function SiteShell({ groups, children }: { groups: NavGroup[]; children: 
         </header>
 
         {/* Desktop sidebar */}
-        <aside className="sticky top-0 hidden h-dvh w-60 shrink-0 flex-col gap-2.5 bg-shell px-3 py-3 md:flex">
-          <div className="flex items-center justify-between gap-2">
+        <aside className="sticky top-0 hidden h-dvh w-60 shrink-0 flex-col gap-2.5 bg-shell py-3 md:flex">
+          <div className="flex items-center justify-between gap-2 px-3">
             <Brand />
             <Tooltip>
               <TooltipTrigger
@@ -115,25 +114,31 @@ export function SiteShell({ groups, children }: { groups: NavGroup[]; children: 
             </Tooltip>
           </div>
 
-          <button
-            type="button"
-            onClick={openSearch}
-            aria-label={label("Search docs")}
-            aria-keyshortcuts={mac ? "Meta+K" : "Control+K"}
-            className="flex h-8 w-full cursor-pointer items-center gap-2 rounded-control bg-card px-2.5 text-ui text-muted-foreground shadow-raised transition-colors outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            <SearchIcon className="size-3.5 shrink-0" />
-            <span className="truncate">{label("Search docs…")}</span>
-            <Kbd size="sm" className="ms-auto shrink-0">
-              {shortcut}
-            </Kbd>
-          </button>
+          <div className="px-3">
+            <button
+              type="button"
+              onClick={openSearch}
+              aria-label={label("Search docs")}
+              aria-keyshortcuts={mac ? "Meta+K" : "Control+K"}
+              className="flex h-8 w-full cursor-pointer items-center gap-2 rounded-control bg-card ps-2.5 pe-1.5 text-ui text-muted-foreground shadow-raised transition-colors outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <SearchIcon className="size-3.5 shrink-0" />
+              <span className="truncate">{label("Search docs…")}</span>
+              <span className="ms-auto flex shrink-0 items-center gap-1">
+                <Kbd size="sm">{mac ? "⌘" : "Ctrl"}</Kbd>
+                <Kbd size="sm">K</Kbd>
+              </span>
+            </button>
+          </div>
 
-          <div className="min-h-0 flex-1 overflow-y-auto pe-0.5">
+          <div
+            data-slot="docs-sidebar-scroll"
+            className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 scrollbar-none scroll-fade-y"
+          >
             <DocsNav groups={groups} pathname={pathname} />
           </div>
 
-          <div className="flex items-center justify-between gap-1.5 pt-1">
+          <div className="flex items-center justify-between gap-1.5 px-3 pt-1">
             <ThemeSegmentedControl />
             <LanguageToggle />
           </div>
@@ -181,7 +186,7 @@ export function SiteShell({ groups, children }: { groups: NavGroup[]; children: 
                   <span className="truncate">{label("Search docs…")}</span>
                 </button>
               </div>
-              <div className="min-h-0 flex-1 overflow-y-auto px-3">
+              <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 scrollbar-none scroll-fade-y">
                 <DocsNav groups={groups} pathname={pathname} />
               </div>
               <div className="flex items-center justify-between gap-2 border-t border-border px-3 py-2.5">

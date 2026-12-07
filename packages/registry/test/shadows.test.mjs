@@ -522,6 +522,17 @@ test("docs tile utility uses unified rounded-3xl shape without squircle and docs
   for (const token of ["OVERVIEW_HREF", "GUIDE_PAGES", "FOUNDATION_PAGES", "COMPONENTS_HREF", "TEMPLATES_HREF"]) {
     assert.match(docsNav, new RegExp(`\\b${token}\\b`))
   }
+  assert.match(docsNav, /h-8 w-full[^\n"]*rounded-control/)
+  assert.match(docsNav, /\bbg-fill-active\b/)
+  assert.doesNotMatch(docsNav, /bg-card font-medium text-foreground shadow-raised/)
+
+  const siteShell = fs.readFileSync(path.join(root, "apps/docs/components/docs/site-shell.tsx"), "utf8")
+  assert.match(siteShell, /data-slot="docs-sidebar-scroll"[\s\S]{0,120}\bpx-3 scrollbar-none\b/)
+  assert.doesNotMatch(siteShell, /overflow-y-auto pe-0\.5/)
+
+  const sidebarNav = fs.readFileSync(path.join(root, "packages/ui/src/components/sidebar-nav.tsx"), "utf8")
+  assert.match(sidebarNav, /data-slot="sidebar-nav-content"[\s\S]{0,180}\bscrollbar-none\b/)
+  assert.doesNotMatch(sidebarNav, /data-slot="sidebar-nav-content"[\s\S]{0,180}\bscrollbar-hover\b/)
 })
 test("app-shell window frame and inset main surface keep unbroken 1px borders across headers and split panes", () => {
   const appShell = fs.readFileSync(path.join(root, "packages/ui/src/components/app-shell.tsx"), "utf8")
