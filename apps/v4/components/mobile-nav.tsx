@@ -39,6 +39,10 @@ const TOP_LEVEL_SECTIONS = [
     href: "/docs/cli",
   },
   {
+    name: "Typeset",
+    href: "/docs/typeset",
+  },
+  {
     name: "RTL",
     href: "/docs/rtl",
   },

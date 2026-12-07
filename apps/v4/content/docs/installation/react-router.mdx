@@ -1,6 +1,6 @@
 ---
 title: React Router
-description: Install and configure shadcn/ui for React Router.
+description: Install and configure PaneUI for React Router.
 ---
 
 Choose the setup that matches your starting point.
@@ -10,7 +10,7 @@ Choose the setup that matches your starting point.
     href="#scaffold-with-create"
     className="items-start gap-1 p-6 text-sm md:p-6"
   >
-    <div className="font-medium">Use shadcn/create</div>
+    <div className="font-medium">Use PaneUI Create</div>
     <div className="leading-relaxed text-muted-foreground">
       Build your preset and generate a React Router project.
     </div>
@@ -30,29 +30,33 @@ Choose the setup that matches your starting point.
   >
     <div className="font-medium">Existing Project</div>
     <div className="leading-relaxed text-muted-foreground">
-      Configure shadcn/ui manually in an existing React Router project.
+      Configure PaneUI manually in an existing React Router project.
     </div>
   </LinkedCard>
 </div>
 
 <div id="scaffold-with-create" className="scroll-mt-24" />
-## Use shadcn/create
+## Use PaneUI Create
 
 <Steps>
 
 ### Build Your Preset
 
-Open [shadcn/create](/create?template=react-router) and build your preset visually. Choose your style, colors, fonts, icons, and more.
+Open [PaneUI Create](/create?template=react-router) and build your preset visually. Choose your style, colors, fonts, icons, and more.
 
-<Button asChild size="sm">
-  <Link
-    href="/create?template=react-router"
-    target="_blank"
-    rel="noopener noreferrer"
-    className="mt-6 no-underline!"
-  >
-    Open shadcn/create
-  </Link>
+<Button
+  size="sm"
+  nativeButton={false}
+  render={
+    <Link
+      href="/create?template=react-router"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="mt-6 no-underline!"
+    />
+  }
+>
+  Open PaneUI Create
 </Button>
 
 ### Create Project
@@ -191,11 +195,11 @@ If you need a new React Router project, create one first. Otherwise, skip this s
 npm create react-router@latest
 ```
 
-`create-react-router` already configures Tailwind CSS and the default `~/*` import alias for you. If you're adding shadcn/ui to an older or custom React Router app, make sure both are configured before continuing.
+`create-react-router` already configures Tailwind CSS and the default `~/*` import alias for you. If you're adding PaneUI to an older or custom React Router app, make sure both are configured before continuing.
 
 ### Run the CLI
 
-Run the `shadcn` init command to set up shadcn/ui in your project.
+Run the `shadcn` init command to set up PaneUI in your project.
 
 ```bash
 npx shadcn@latest init

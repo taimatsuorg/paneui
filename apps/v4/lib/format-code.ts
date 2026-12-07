@@ -18,7 +18,7 @@ function getStyleFromStyleName(styleName: string) {
 
 function buildDisplayConfig(styleName: string) {
   return {
-    $schema: "https://ui.shadcn.com/schema.json",
+    $schema: "https://paneui.dev/schema.json",
     style: styleName,
     rsc: true,
     tsx: true,

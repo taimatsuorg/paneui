@@ -35,7 +35,7 @@ npx shadcn@latest add message bubble tooltip
 
 <Steps className="mb-0 pt-2">
 
-<Step>Install the required shadcn/ui dependencies:</Step>
+<Step>Install the required PaneUI dependencies:</Step>
 
 ```bash
 npx shadcn@latest add message bubble tooltip
@@ -145,16 +145,16 @@ return (
 If you added Message from [AI SDK Elements](https://elements.ai-sdk.dev), your project has a `components/ai-elements/message.tsx` wrapper. Paste this prompt into your coding agent to rebuild it on Message, Bubble and Tooltip. Every export keeps its name and props, so the code that uses it keeps working.
 
 ```txt title="Prompt" prompt
-Migrate components/ai-elements/message.tsx from AI SDK Elements to the shadcn/ui Message, Bubble and Tooltip components.
+Migrate components/ai-elements/message.tsx from AI SDK Elements to the PaneUI Message, Bubble and Tooltip components.
 
 Keep every export, with the same name and props, so the code that imports it keeps working. Only change how each part renders.
 
 1. Install the components: npx shadcn@latest add message bubble tooltip
-2. Read https://ui.shadcn.com/docs/ai-elements/base/message.md and build Message the same way.
+2. Read https://paneui.dev/docs/ai-elements/base/message.md and build Message the same way.
 3. Rebuild each part:
-   - This file exports Message and MessageContent too, so import the shadcn/ui parts under other names, like MessageRoot and MessageBody.
-   - Message renders the shadcn/ui Message, with align="end" when from is "user". Pass from down in a context.
-   - MessageContent renders the shadcn/ui MessageContent. For the person's messages, wrap the children in a Bubble with align="end" and variant="muted".
+   - This file exports Message and MessageContent too, so import the PaneUI parts under other names, like MessageRoot and MessageBody.
+   - Message renders the PaneUI Message, with align="end" when from is "user". Pass from down in a context.
+   - MessageContent renders the PaneUI MessageContent. For the person's messages, wrap the children in a Bubble with align="end" and variant="muted".
    - MessageActions renders a MessageFooter.
    - MessageAction renders a Button with variant="ghost" and size="icon-sm" in a Tooltip, with its label as the aria-label.
    - Keep MessageResponse on Streamdown, and keep the branch parts and MessageToolbar as they are.

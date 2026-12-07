@@ -37,7 +37,7 @@ npx shadcn@latest add trace code-block badge
 
 <Steps className="mb-0 pt-2">
 
-<Step>Install the required shadcn/ui dependencies:</Step>
+<Step>Install the required PaneUI dependencies:</Step>
 
 ```bash
 npx shadcn@latest add collapsible code-block badge
@@ -171,12 +171,12 @@ const failed = steps.filter((part) => part.state === "output-error").length
 If you added ChainOfThought from [AI SDK Elements](https://elements.ai-sdk.dev), your project has a `components/ai-elements/chain-of-thought.tsx` wrapper. Paste this prompt into your coding agent to rebuild it on Trace and Badge. Every export keeps its name and props, so the code that uses it keeps working.
 
 ```txt title="Prompt" prompt
-Migrate components/ai-elements/chain-of-thought.tsx from AI SDK Elements to the shadcn/ui Trace and Badge components.
+Migrate components/ai-elements/chain-of-thought.tsx from AI SDK Elements to the PaneUI Trace and Badge components.
 
 Keep every export, with the same name and props, so the code that imports it keeps working. Only change how each part renders.
 
 1. Install the components: npx shadcn@latest add trace badge
-2. Read https://ui.shadcn.com/docs/ai-elements/base/chain-of-thought.md and build Chain of Thought the same way.
+2. Read https://paneui.dev/docs/ai-elements/base/chain-of-thought.md and build Chain of Thought the same way.
 3. Rebuild each part:
    - ChainOfThought renders a Trace with a TraceCollapsible. Pass open, defaultOpen and onOpenChange to the TraceCollapsible.
    - ChainOfThoughtHeader renders a TraceCollapsibleTrigger with a TraceLine, a TraceIcon and a TraceTitle, like "Researched in 3 steps".

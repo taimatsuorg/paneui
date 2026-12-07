@@ -13,12 +13,8 @@
     "monorepo",
     "skills",
     "javascript",
-    "blocks",
-    "figma",
     "[Changelog](/docs/changelog)",
     "[llms.txt](/llms.txt)",
-    "legacy",
-    "!official",
     "!new"
   ]
 }

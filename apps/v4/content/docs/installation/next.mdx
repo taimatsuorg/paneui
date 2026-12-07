@@ -1,6 +1,6 @@
 ---
 title: Next.js
-description: Install and configure shadcn/ui for Next.js.
+description: Install and configure PaneUI for Next.js.
 ---
 
 Choose the setup that matches your starting point.
@@ -10,7 +10,7 @@ Choose the setup that matches your starting point.
     href="#scaffold-with-create"
     className="items-start gap-1 p-6 text-sm md:p-6"
   >
-    <div className="font-medium">Use shadcn/create</div>
+    <div className="font-medium">Use PaneUI Create</div>
     <div className="leading-relaxed text-muted-foreground">
       Build your preset and generate a Next.js project command.
     </div>
@@ -30,29 +30,33 @@ Choose the setup that matches your starting point.
   >
     <div className="font-medium">Existing Project</div>
     <div className="leading-relaxed text-muted-foreground">
-      Configure shadcn/ui manually in an existing Next.js project.
+      Configure PaneUI manually in an existing Next.js project.
     </div>
   </LinkedCard>
 </div>
 
 <div id="scaffold-with-create" className="scroll-mt-24" />
-## Use shadcn/create
+## Use PaneUI Create
 
 <Steps>
 
 ### Build Your Preset
 
-Open [shadcn/create](/create?template=next) and build your preset visually. Choose your style, colors, fonts, icons, and more.
+Open [PaneUI Create](/create?template=next) and build your preset visually. Choose your style, colors, fonts, icons, and more.
 
-<Button asChild size="sm">
-  <Link
-    href="/create?template=next"
-    target="_blank"
-    rel="noopener noreferrer"
-    className="mt-6 no-underline!"
-  >
-    Open shadcn/create
-  </Link>
+<Button
+  size="sm"
+  nativeButton={false}
+  render={
+    <Link
+      href="/create?template=next"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="mt-6 no-underline!"
+    />
+  }
+>
+  Open PaneUI Create
 </Button>
 
 ### Create Project
@@ -205,7 +209,7 @@ With `--src-dir`, Next.js places your app in `src/app` and configures the `@/*` 
 
 If you created your project with the recommended `create-next-app` defaults, you can skip this step.
 
-If you're adding shadcn/ui to an older or custom Next.js app, make sure Tailwind CSS is installed first. You can follow the official [Next.js installation guide](https://nextjs.org/docs/app/getting-started).
+If you're adding PaneUI to an older or custom Next.js app, make sure Tailwind CSS is installed first. You can follow the official [Next.js installation guide](https://nextjs.org/docs/app/getting-started).
 
 Then make sure your `tsconfig.json` includes the `@/*` import alias:
 
@@ -223,7 +227,7 @@ If you used `--src-dir`, point the alias to `./src/*` instead.
 
 ### Run the CLI
 
-Run the `shadcn` init command to set up shadcn/ui in your project.
+Run the `shadcn` init command to set up PaneUI in your project.
 
 ```bash
 npx shadcn@latest init

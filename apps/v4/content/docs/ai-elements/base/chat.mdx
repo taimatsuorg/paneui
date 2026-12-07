@@ -36,7 +36,7 @@ npx shadcn@latest add message-scroller message bubble input-group
 
 <Steps className="mb-0 pt-2">
 
-<Step>Install the required shadcn/ui dependencies:</Step>
+<Step>Install the required PaneUI dependencies:</Step>
 
 ```bash
 npx shadcn@latest add message-scroller message bubble input-group
@@ -113,12 +113,12 @@ const nextMessage = chat.next(messages)
 If you added Conversation from [AI SDK Elements](https://elements.ai-sdk.dev), your project has a `components/ai-elements/conversation.tsx` wrapper. Paste this prompt into your coding agent to rebuild it on Message Scroller. Every export keeps its name and props, so the code that uses it keeps working.
 
 ```txt title="Prompt" prompt
-Migrate components/ai-elements/conversation.tsx from AI SDK Elements to the shadcn/ui Message Scroller component.
+Migrate components/ai-elements/conversation.tsx from AI SDK Elements to the PaneUI Message Scroller component.
 
 Keep every export, with the same name and props, so the code that imports it keeps working. Only change how each part renders.
 
 1. Install Message Scroller: npx shadcn@latest add message-scroller
-2. Read https://ui.shadcn.com/docs/ai-elements/base/chat.md and build Chat the same way.
+2. Read https://paneui.dev/docs/ai-elements/base/chat.md and build Chat the same way.
 3. Rebuild each part:
    - Conversation renders a MessageScrollerProvider with autoScroll and a MessageScroller, instead of StickToBottom.
    - ConversationContent renders a MessageScrollerViewport and a MessageScrollerContent.

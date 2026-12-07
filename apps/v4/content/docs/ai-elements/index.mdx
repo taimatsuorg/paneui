@@ -1,13 +1,13 @@
 ---
 title: AI Elements
-description: Patterns for agentic interfaces, built from shadcn/ui components.
+description: Patterns for agentic interfaces, built from PaneUI components.
 ---
 
-AI Elements are patterns for building agentic interfaces. Each one is a composition of shadcn/ui components that you copy into your project. There is no package to install. The code is yours.
+AI Elements are patterns for building agentic interfaces. Each one is a composition of PaneUI components that you copy into your project. There is no package to install. The code is yours.
 
 A [Chat](/docs/ai-elements/base/chat) is a list of [Message](/docs/ai-elements/base/message) turns inside a [Message Scroller](/docs/components/base/message-scroller). The steps an agent takes inside a turn, like [Reasoning](/docs/ai-elements/base/reasoning), [Tool](/docs/ai-elements/base/tool) and [Plan](/docs/ai-elements/base/plan), are built on [Trace](/docs/components/base/trace), so every step has the same shape.
 
-**Building a chatbot?** Start from the [chatbot template](https://github.com/shadcn-ui/chatbot-template). It is a Next.js app built with the AI SDK and shadcn/ui, with streaming chat, tool calls, web search and clarifying questions.
+**Building a chatbot?** Start from the [chatbot template](https://github.com/shadcn-ui/chatbot-template). It is a Next.js app built with the AI SDK and Base UI components, with streaming chat, tool calls, web search and clarifying questions.
 
 **Coming from [elements.ai-sdk.dev](https://elements.ai-sdk.dev)?** See [Migrating from AI SDK Elements](#migrating-from-ai-sdk-elements).
 
@@ -214,15 +214,15 @@ If you used AI SDK Elements from [elements.ai-sdk.dev](https://elements.ai-sdk.d
 
 You do not need to migrate. When you installed components from elements.ai-sdk.dev, the code was copied into your project. It is yours, and it keeps working as is.
 
-To move a wrapper onto shadcn/ui components, use the prompt in the **Migrating from AI SDK Elements** section of its pattern page. Paste it into your coding agent. It rebuilds the file in `components/ai-elements` on Trace, Code Block and the other shadcn/ui components, and keeps every export and its props, so the code that uses it does not change.
+To move a wrapper onto PaneUI components, use the prompt in the **Migrating from AI SDK Elements** section of its pattern page. Paste it into your coding agent. It rebuilds the file in `components/ai-elements` on Trace, Code Block and the other PaneUI components, and keeps every export and its props, so the code that uses it does not change.
 
 For example, the [Queue](/docs/ai-elements/base/queue#migrating-from-ai-sdk-elements) prompt rebuilds `queue.tsx` on Trace, and the [Inline Citation](/docs/ai-elements/base/inline-citation#migrating-from-ai-sdk-elements) prompt rebuilds `inline-citation.tsx` on Hover Card.
 
 ### What replaces each element
 
-Each file from AI SDK Elements, and the shadcn/ui pattern or component that replaces it.
+Each file from AI SDK Elements, and the PaneUI pattern or component that replaces it.
 
-| AI SDK Elements        | shadcn/ui                                                   |
+| AI SDK Elements        | PaneUI                                                   |
 | ---------------------- | ----------------------------------------------------------- |
 | `agent.tsx`            | [Subagent](/docs/ai-elements/base/subagent)                 |
 | `attachments.tsx`      | [Attachment](/docs/components/base/attachment)              |
@@ -253,9 +253,9 @@ Each file from AI SDK Elements, and the shadcn/ui pattern or component that repl
 
 ### Elements without a replacement
 
-We did not rebuild these elements. We looked at how often each one is used, and the numbers are low. Each one is also a small composition you can build from components shadcn/ui already has, listed below.
+We did not rebuild these elements. We looked at how often each one is used, and the numbers are low. Each one is also a small composition you can build from components PaneUI already has, listed below.
 
-Your copy keeps working. If you still need one of these, [open an issue](https://github.com/shadcn-ui/ui/issues/new?template=feature_request.yml) and we will help you build it.
+Your copy keeps working. If you still need one of these, [open an issue](https://github.com/taimatsuorg/paneui/issues/new) and we will help you build it.
 
 | AI SDK Elements                                                                                       | Build it with                                                                                                                             |
 | ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
@@ -278,7 +278,7 @@ Your copy keeps working. If you still need one of these, [open an issue](https:/
 
 ### New projects
 
-Build from shadcn/ui components instead. For a chatbot, start from the [chatbot template](https://github.com/shadcn-ui/chatbot-template).
+Build from PaneUI components instead. For a chatbot, start from the [chatbot template](https://github.com/shadcn-ui/chatbot-template).
 
 <Steps>
 
@@ -295,13 +295,13 @@ Open a pattern above and copy its code into your project. Each page lists any ot
 Or ask your coding agent to do it:
 
 ```txt title="Prompt" prompt
-Add the Reasoning pattern from https://ui.shadcn.com/docs/ai-elements/base/reasoning.md to my chat.
+Add the Reasoning pattern from https://paneui.dev/docs/ai-elements/base/reasoning.md to my chat.
 ```
 
 </Steps>
 
 <Callout>
   **Missing an element?** [Open an
-  issue](https://github.com/shadcn-ui/ui/issues/new?template=feature_request.yml)
+  issue](https://github.com/taimatsuorg/paneui/issues/new)
   and tell us what you need.
 </Callout>

@@ -37,7 +37,7 @@ npx shadcn@latest add trace code-block
 
 <Steps className="mb-0 pt-2">
 
-<Step>Install the required shadcn/ui dependencies:</Step>
+<Step>Install the required PaneUI dependencies:</Step>
 
 ```bash
 npx shadcn@latest add collapsible code-block
@@ -250,12 +250,12 @@ Pass `sendAutomaticallyWhen: lastAssistantMessageIsCompleteWithApprovalResponses
 If you added Tool from [AI SDK Elements](https://elements.ai-sdk.dev), your project has a `components/ai-elements/tool.tsx` wrapper. Paste this prompt into your coding agent to rebuild it on Trace and Code Block. Every export keeps its name and props, so the code that uses it keeps working.
 
 ```txt title="Prompt" prompt
-Migrate components/ai-elements/tool.tsx from AI SDK Elements to the shadcn/ui Trace and Code Block components.
+Migrate components/ai-elements/tool.tsx from AI SDK Elements to the PaneUI Trace and Code Block components.
 
 Keep every export, with the same name and props, so the code that imports it keeps working. Only change how each part renders.
 
 1. Install the components: npx shadcn@latest add trace code-block
-2. Read https://ui.shadcn.com/docs/ai-elements/base/tool.md and build Tool the same way.
+2. Read https://paneui.dev/docs/ai-elements/base/tool.md and build Tool the same way.
 3. Rebuild each part:
    - Import CodeBlock and CodeBlockContent from @/components/ui/code-block, not from ./code-block.
    - Tool renders a Trace with a TraceCollapsible.

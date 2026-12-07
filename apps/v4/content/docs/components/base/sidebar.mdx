@@ -549,11 +549,16 @@ Here are some tips for styling the sidebar based on different states.
 
 ## RTL
 
-To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl).
+To enable RTL support in PaneUI, see the [RTL configuration guide](/docs/rtl).
 
 {/* prettier-ignore */}
-<Button asChild size="sm" className="mt-6">
-  <a href="/view/base-nova/sidebar-rtl" target="_blank">View RTL Sidebar <ExternalLinkIcon /></a>
+<Button
+  size="sm"
+  className="mt-6"
+  nativeButton={false}
+  render={<a href="/view/base-nova/sidebar-rtl" target="_blank" />}
+>
+  View RTL Sidebar <ExternalLinkIcon />
 </Button>
 
 ## Changelog

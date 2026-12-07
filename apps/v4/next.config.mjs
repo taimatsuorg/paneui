@@ -132,28 +132,13 @@ const nextConfig = {
         permanent: true,
       },
       {
-        source: "/official",
-        destination: "/docs/official",
-        permanent: true,
-      },
-      {
         source: "/docs/primitives/:path*",
         destination: "/docs/components/:path*",
         permanent: true,
       },
       {
-        source: "/figma",
-        destination: "/docs/figma",
-        permanent: true,
-      },
-      {
         source: "/sidebar",
         destination: "/docs/components/sidebar",
-        permanent: true,
-      },
-      {
-        source: "/react-19",
-        destination: "/docs/react-19",
         permanent: true,
       },
       {

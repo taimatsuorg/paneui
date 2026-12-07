@@ -35,7 +35,7 @@ npx shadcn@latest add marker button
 
 <Steps className="mb-0 pt-2">
 
-<Step>Install the required shadcn/ui dependencies:</Step>
+<Step>Install the required PaneUI dependencies:</Step>
 
 ```bash
 npx shadcn@latest add marker button
@@ -109,12 +109,12 @@ const chat = createChat()
 If you added Checkpoint from [AI SDK Elements](https://elements.ai-sdk.dev), your project has a `components/ai-elements/checkpoint.tsx` wrapper. Paste this prompt into your coding agent to rebuild it on Marker and Button. Every export keeps its name and props, so the code that uses it keeps working.
 
 ```txt title="Prompt" prompt
-Migrate components/ai-elements/checkpoint.tsx from AI SDK Elements to the shadcn/ui Marker and Button components.
+Migrate components/ai-elements/checkpoint.tsx from AI SDK Elements to the PaneUI Marker and Button components.
 
 Keep every export, with the same name and props, so the code that imports it keeps working. Only change how each part renders.
 
 1. Install the components: npx shadcn@latest add marker button
-2. Read https://ui.shadcn.com/docs/ai-elements/base/checkpoint.md and build Checkpoint the same way.
+2. Read https://paneui.dev/docs/ai-elements/base/checkpoint.md and build Checkpoint the same way.
 3. Rebuild each part:
    - Checkpoint renders a Marker with variant="separator" and a MarkerContent, instead of a Separator.
    - CheckpointIcon renders a MarkerIcon.

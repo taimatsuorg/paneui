@@ -39,7 +39,7 @@ npx shadcn@latest add trace
 
 <Steps className="mb-0 pt-2">
 
-<Step>Install the required shadcn/ui dependencies:</Step>
+<Step>Install the required PaneUI dependencies:</Step>
 
 ```bash
 npx shadcn@latest add collapsible
@@ -145,12 +145,12 @@ const plan = message.parts.find((part) => part.type === "data-plan")
 If you added Plan from [AI SDK Elements](https://elements.ai-sdk.dev), your project has a `components/ai-elements/plan.tsx` wrapper. Paste this prompt into your coding agent to rebuild it on Trace. Every export keeps its name and props, so the code that uses it keeps working.
 
 ```txt title="Prompt" prompt
-Migrate components/ai-elements/plan.tsx from AI SDK Elements to the shadcn/ui Trace component.
+Migrate components/ai-elements/plan.tsx from AI SDK Elements to the PaneUI Trace component.
 
 Keep every export, with the same name and props, so the code that imports it keeps working. Only change how each part renders.
 
 1. Install Trace: npx shadcn@latest add trace
-2. Read https://ui.shadcn.com/docs/ai-elements/base/plan.md and build Plan the same way.
+2. Read https://paneui.dev/docs/ai-elements/base/plan.md and build Plan the same way.
 3. Rebuild each part:
    - Plan renders a Trace with a TraceCollapsible, instead of a Card. Pass isStreaming down in a context.
    - PlanHeader renders a TraceCollapsibleTrigger with a TraceLine. Set status="running" on the TraceLine while isStreaming is true, instead of the Shimmer.

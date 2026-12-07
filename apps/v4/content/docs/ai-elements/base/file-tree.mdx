@@ -35,7 +35,7 @@ npx shadcn@latest add collapsible button
 
 <Steps className="mb-0 pt-2">
 
-<Step>Install the required shadcn/ui dependencies:</Step>
+<Step>Install the required PaneUI dependencies:</Step>
 
 ```bash
 npx shadcn@latest add collapsible button
@@ -105,12 +105,12 @@ See [Collapsible](/docs/components/base/collapsible#file-tree).
 If you added File Tree from [AI SDK Elements](https://elements.ai-sdk.dev), your project has a `components/ai-elements/file-tree.tsx` wrapper. Paste this prompt into your coding agent to rebuild it on Collapsible and Button. Every export keeps its name and props, so the code that uses it keeps working.
 
 ```txt title="Prompt" prompt
-Migrate components/ai-elements/file-tree.tsx from AI SDK Elements to the shadcn/ui Collapsible and Button components.
+Migrate components/ai-elements/file-tree.tsx from AI SDK Elements to the PaneUI Collapsible and Button components.
 
 Keep every export, with the same name and props, so the code that imports it keeps working. Only change how each part renders.
 
 1. Install the components: npx shadcn@latest add collapsible button
-2. Read https://ui.shadcn.com/docs/ai-elements/base/file-tree.md and build File Tree the same way.
+2. Read https://paneui.dev/docs/ai-elements/base/file-tree.md and build File Tree the same way.
 3. Rebuild each part:
    - FileTreeFolder renders a Collapsible. Its trigger is a CollapsibleTrigger with render={<Button variant="ghost" size="sm" className="w-full justify-start" />}, and its children go in a CollapsibleContent.
    - FileTreeFile renders a Button with variant="ghost" and size="sm" that calls onSelect with its path. If a file has FileTreeActions, render them next to the Button, not inside it.

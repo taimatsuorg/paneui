@@ -2,8 +2,6 @@
   "title": "AI Elements",
   "pages": [
     "index",
-    "base",
-    "radix",
-    "aria"
+    "base"
   ]
 }

@@ -37,7 +37,7 @@ npx shadcn@latest add trace
 
 <Steps className="mb-0 pt-2">
 
-<Step>Install the required shadcn/ui dependencies:</Step>
+<Step>Install the required PaneUI dependencies:</Step>
 
 ```bash
 npx shadcn@latest add collapsible
@@ -174,12 +174,12 @@ Map each todo status to a section, an icon and a `TraceLine` status. Set `"runni
 If you added Queue from [AI SDK Elements](https://elements.ai-sdk.dev), your project has a `components/ai-elements/queue.tsx` wrapper. Paste this prompt into your coding agent to rebuild it on Trace. Every export keeps its name and props, so the code that uses it keeps working.
 
 ```txt title="Prompt" prompt
-Migrate components/ai-elements/queue.tsx from AI SDK Elements to the shadcn/ui Trace component.
+Migrate components/ai-elements/queue.tsx from AI SDK Elements to the PaneUI Trace component.
 
 Keep every export, with the same name and props, so the code that imports it keeps working. Only change how each part renders.
 
 1. Install Trace: npx shadcn@latest add trace
-2. Read https://ui.shadcn.com/docs/ai-elements/base/queue.md and build Queue the same way.
+2. Read https://paneui.dev/docs/ai-elements/base/queue.md and build Queue the same way.
 3. Rebuild each part:
    - Queue renders a Trace.
    - QueueSection, QueueSectionTrigger and QueueSectionContent render TraceCollapsible, TraceCollapsibleTrigger and TraceCollapsibleContent.

@@ -1,142 +1,180 @@
 # PaneUI
 
-> PaneUI is a Base UI-only fork of shadcn/ui — a collection of beautifully-designed, accessible components built with TypeScript, Tailwind CSS, and Base UI primitives. Open Source. Open Code. AI-Ready.
+> PaneUI is a Base UI-only fork of shadcn/ui — a collection of beautifully-designed, accessible components built with TypeScript, Tailwind CSS v4, and Base UI primitives. Open Source. Open Code. AI-Ready.
 
 ## Overview
 
 - [Introduction](https://paneui.dev/docs): Core principles—Open Code, Composition, Distribution, Beautiful Defaults, and AI-Ready design.
+- [Installation](https://paneui.dev/docs/installation): Framework setup guides and visual preset creation.
 - [CLI](https://paneui.dev/docs/cli): Command-line tool for installing and managing components.
 - [components.json](https://paneui.dev/docs/components-json): Configuration file for customizing the CLI and component installation.
+- [Package Imports](https://paneui.dev/docs/package-imports): Configure private `package.json#imports` aliases.
 - [Theming](https://paneui.dev/docs/theming): Guide to customizing colors, typography, and design tokens.
 - [Typeset](https://paneui.dev/docs/typeset): Typography for rendered markdown, from blog posts to streaming chat. One CSS file that scales from its container and reads your theme.
+- [Create](https://paneui.dev/create): Visual theme and preset builder for PaneUI Base UI styles.
+- [Blocks](https://paneui.dev/blocks): Pre-built dashboard, sidebar, login, and signup blocks.
+- [Charts](https://paneui.dev/charts/area): Copy-and-paste Recharts chart components.
 - [Changelog](https://paneui.dev/docs/changelog): Release notes and version history.
 - [Skills](https://paneui.dev/docs/skills): Deep component library knowledge for AI assistants like Claude Code.
 
 ## Installation
 
-- [Next.js](https://ui.shadcn.com/docs/installation/next): Install shadcn/ui in a Next.js project.
-- [Vite](https://ui.shadcn.com/docs/installation/vite): Install shadcn/ui in a Vite project.
-- [Remix](https://ui.shadcn.com/docs/installation/remix): Install shadcn/ui in a Remix project.
-- [Astro](https://ui.shadcn.com/docs/installation/astro): Install shadcn/ui in an Astro project.
-- [Laravel](https://ui.shadcn.com/docs/installation/laravel): Install shadcn/ui in a Laravel project.
-- [Gatsby](https://ui.shadcn.com/docs/installation/gatsby): Install shadcn/ui in a Gatsby project.
-- [React Router](https://ui.shadcn.com/docs/installation/react-router): Install shadcn/ui in a React Router project.
-- [TanStack Router](https://ui.shadcn.com/docs/installation/tanstack-router): Install shadcn/ui in a TanStack Router project.
-- [TanStack Start](https://ui.shadcn.com/docs/installation/tanstack): Install shadcn/ui in a TanStack Start project.
-- [Manual Installation](https://ui.shadcn.com/docs/installation/manual): Manually install shadcn/ui without the CLI.
+- [Next.js](https://paneui.dev/docs/installation/next): Install PaneUI in a Next.js project.
+- [Vite](https://paneui.dev/docs/installation/vite): Install PaneUI in a Vite project.
+- [Laravel](https://paneui.dev/docs/installation/laravel): Install PaneUI in a Laravel project.
+- [React Router](https://paneui.dev/docs/installation/react-router): Install PaneUI in a React Router project.
+- [Remix](https://paneui.dev/docs/installation/remix): Install PaneUI in a Remix project.
+- [Astro](https://paneui.dev/docs/installation/astro): Install PaneUI in an Astro project.
+- [TanStack Start](https://paneui.dev/docs/installation/tanstack): Install PaneUI in a TanStack Start project.
+- [TanStack Router](https://paneui.dev/docs/installation/tanstack-router): Install PaneUI in a TanStack Router project.
+- [Manual Installation](https://paneui.dev/docs/installation/manual): Manually install PaneUI without the CLI.
 
 ## Components
 
 ### Form & Input
 
-- [Field](https://ui.shadcn.com/docs/components/field): Field component for form inputs with labels and error messages.
-- [Button](https://ui.shadcn.com/docs/components/button): Button component with multiple variants.
-- [Button Group](https://ui.shadcn.com/docs/components/button-group): Group multiple buttons together.
-- [Input](https://ui.shadcn.com/docs/components/input): Text input component.
-- [Input Group](https://ui.shadcn.com/docs/components/input-group): Input component with prefix and suffix addons.
-- [Input OTP](https://ui.shadcn.com/docs/components/input-otp): One-time password input component.
-- [Textarea](https://ui.shadcn.com/docs/components/textarea): Multi-line text input component.
-- [Checkbox](https://ui.shadcn.com/docs/components/checkbox): Checkbox input component.
-- [Radio Group](https://ui.shadcn.com/docs/components/radio-group): Radio button group component.
-- [Select](https://ui.shadcn.com/docs/components/select): Select dropdown component.
-- [Native Select](https://ui.shadcn.com/docs/components/native-select): Styled native HTML select element.
-- [Switch](https://ui.shadcn.com/docs/components/switch): Toggle switch component.
-- [Slider](https://ui.shadcn.com/docs/components/slider): Slider input component.
-- [Calendar](https://ui.shadcn.com/docs/components/calendar): Calendar component for date selection.
-- [Date Picker](https://ui.shadcn.com/docs/components/date-picker): Date picker component combining input and calendar.
-- [Combobox](https://ui.shadcn.com/docs/components/combobox): Searchable select component with autocomplete.
-- [Label](https://ui.shadcn.com/docs/components/label): Form label component.
+- [Field](https://paneui.dev/docs/components/base/field): Field component for form inputs with labels and error messages.
+- [Button](https://paneui.dev/docs/components/base/button): Button component with multiple variants.
+- [Button Group](https://paneui.dev/docs/components/base/button-group): Group multiple buttons together.
+- [Input](https://paneui.dev/docs/components/base/input): Text input component.
+- [Input Group](https://paneui.dev/docs/components/base/input-group): Input component with prefix and suffix addons.
+- [Input OTP](https://paneui.dev/docs/components/base/input-otp): One-time password input component.
+- [Textarea](https://paneui.dev/docs/components/base/textarea): Multi-line text input component.
+- [Checkbox](https://paneui.dev/docs/components/base/checkbox): Checkbox input component.
+- [Radio Group](https://paneui.dev/docs/components/base/radio-group): Radio button group component.
+- [Select](https://paneui.dev/docs/components/base/select): Select dropdown component.
+- [Native Select](https://paneui.dev/docs/components/base/native-select): Styled native HTML select element.
+- [Switch](https://paneui.dev/docs/components/base/switch): Toggle switch component.
+- [Slider](https://paneui.dev/docs/components/base/slider): Slider input component.
+- [Calendar](https://paneui.dev/docs/components/base/calendar): Calendar component for date selection.
+- [Date Picker](https://paneui.dev/docs/components/base/date-picker): Date picker component combining input and calendar.
+- [Combobox](https://paneui.dev/docs/components/base/combobox): Searchable select component with autocomplete.
+- [Label](https://paneui.dev/docs/components/base/label): Form label component.
+- [Questionnaire](https://paneui.dev/docs/components/base/questionnaire): Multi-step clarification and intake form component.
 
 ### Layout & Navigation
 
-- [Accordion](https://ui.shadcn.com/docs/components/accordion): Collapsible accordion component.
-- [Breadcrumb](https://ui.shadcn.com/docs/components/breadcrumb): Breadcrumb navigation component.
-- [Navigation Menu](https://ui.shadcn.com/docs/components/navigation-menu): Accessible navigation menu with dropdowns.
-- [Sidebar](https://ui.shadcn.com/docs/components/sidebar): Collapsible sidebar component for app layouts.
-- [Tabs](https://ui.shadcn.com/docs/components/tabs): Tabbed interface component.
-- [Separator](https://ui.shadcn.com/docs/components/separator): Visual divider between content sections.
-- [Scroll Area](https://ui.shadcn.com/docs/components/scroll-area): Custom scrollable area with styled scrollbars.
-- [Resizable](https://ui.shadcn.com/docs/components/resizable): Resizable panel layout component.
+- [Accordion](https://paneui.dev/docs/components/base/accordion): Collapsible accordion component.
+- [Breadcrumb](https://paneui.dev/docs/components/base/breadcrumb): Breadcrumb navigation component.
+- [Navigation Menu](https://paneui.dev/docs/components/base/navigation-menu): Accessible navigation menu with dropdowns.
+- [Sidebar](https://paneui.dev/docs/components/base/sidebar): Collapsible sidebar component for app layouts.
+- [Tabs](https://paneui.dev/docs/components/base/tabs): Tabbed interface component.
+- [Separator](https://paneui.dev/docs/components/base/separator): Visual divider between content sections.
+- [Scroll Area](https://paneui.dev/docs/components/base/scroll-area): Custom scrollable area with styled scrollbars.
+- [Resizable](https://paneui.dev/docs/components/base/resizable): Resizable panel layout component.
 
 ### Overlays & Dialogs
 
-- [Dialog](https://ui.shadcn.com/docs/components/dialog): Modal dialog component.
-- [Alert Dialog](https://ui.shadcn.com/docs/components/alert-dialog): Alert dialog for confirmation prompts.
-- [Sheet](https://ui.shadcn.com/docs/components/sheet): Slide-out panel component (drawer).
-- [Drawer](https://ui.shadcn.com/docs/components/drawer): Mobile-friendly drawer component using Vaul.
-- [Popover](https://ui.shadcn.com/docs/components/popover): Floating popover component.
-- [Tooltip](https://ui.shadcn.com/docs/components/tooltip): Tooltip component for additional context.
-- [Hover Card](https://ui.shadcn.com/docs/components/hover-card): Card that appears on hover.
-- [Context Menu](https://ui.shadcn.com/docs/components/context-menu): Right-click context menu.
-- [Dropdown Menu](https://ui.shadcn.com/docs/components/dropdown-menu): Dropdown menu component.
-- [Menubar](https://ui.shadcn.com/docs/components/menubar): Horizontal menubar component.
-- [Command](https://ui.shadcn.com/docs/components/command): Command palette component (cmdk).
+- [Dialog](https://paneui.dev/docs/components/base/dialog): Modal dialog component.
+- [Alert Dialog](https://paneui.dev/docs/components/base/alert-dialog): Alert dialog for confirmation prompts.
+- [Sheet](https://paneui.dev/docs/components/base/sheet): Slide-out panel component (drawer).
+- [Drawer](https://paneui.dev/docs/components/base/drawer): Mobile-friendly drawer component using Vaul.
+- [Popover](https://paneui.dev/docs/components/base/popover): Floating popover component.
+- [Tooltip](https://paneui.dev/docs/components/base/tooltip): Tooltip component for additional context.
+- [Hover Card](https://paneui.dev/docs/components/base/hover-card): Card that appears on hover.
+- [Context Menu](https://paneui.dev/docs/components/base/context-menu): Right-click context menu.
+- [Dropdown Menu](https://paneui.dev/docs/components/base/dropdown-menu): Dropdown menu component.
+- [Menubar](https://paneui.dev/docs/components/base/menubar): Horizontal menubar component.
+- [Command](https://paneui.dev/docs/components/base/command): Command palette component (cmdk).
 
 ### Feedback & Status
 
-- [Alert](https://ui.shadcn.com/docs/components/alert): Alert component for messages and notifications.
-- [Toast](https://ui.shadcn.com/docs/components/toast): Toast notification component using Sonner.
-- [Sonner](https://ui.shadcn.com/docs/components/sonner): Opinionated toast component for React.
-- [Progress](https://ui.shadcn.com/docs/components/progress): Progress bar component.
-- [Spinner](https://ui.shadcn.com/docs/components/spinner): Loading spinner component.
-- [Skeleton](https://ui.shadcn.com/docs/components/skeleton): Skeleton loading placeholder.
-- [Badge](https://ui.shadcn.com/docs/components/badge): Badge component for labels and status indicators.
-- [Empty](https://ui.shadcn.com/docs/components/empty): Empty state component for no data scenarios.
+- [Alert](https://paneui.dev/docs/components/base/alert): Alert component for messages and notifications.
+- [Toast](https://paneui.dev/docs/components/base/toast): Succinct temporary notification built on Base UI Toast.
+- [Progress](https://paneui.dev/docs/components/base/progress): Progress bar component.
+- [Spinner](https://paneui.dev/docs/components/base/spinner): Loading spinner component.
+- [Skeleton](https://paneui.dev/docs/components/base/skeleton): Skeleton loading placeholder.
+- [Badge](https://paneui.dev/docs/components/base/badge): Badge component for labels and status indicators.
+- [Empty](https://paneui.dev/docs/components/base/empty): Empty state component for no data scenarios.
+- [Marker](https://paneui.dev/docs/components/base/marker): Inline status pill with icon and shimmer support.
 
-### Display & Media
+### Display & AI Chat
 
-- [Avatar](https://ui.shadcn.com/docs/components/avatar): Avatar component for user profiles.
-- [Card](https://ui.shadcn.com/docs/components/card): Card container component.
-- [Table](https://ui.shadcn.com/docs/components/table): Table component for displaying data.
-- [Data Table](https://ui.shadcn.com/docs/components/data-table): Advanced data table with sorting, filtering, and pagination.
-- [Chart](https://ui.shadcn.com/docs/components/chart): Chart components using Recharts.
-- [Carousel](https://ui.shadcn.com/docs/components/carousel): Carousel component using Embla Carousel.
-- [Aspect Ratio](https://ui.shadcn.com/docs/components/aspect-ratio): Container that maintains aspect ratio.
-- [Typography](https://ui.shadcn.com/docs/components/typography): Typography styles and components.
-- [Item](https://ui.shadcn.com/docs/components/item): Generic item component for lists and menus.
-- [Kbd](https://ui.shadcn.com/docs/components/kbd): Keyboard shortcut display component.
+- [Avatar](https://paneui.dev/docs/components/base/avatar): Avatar component for user profiles.
+- [Card](https://paneui.dev/docs/components/base/card): Card container component.
+- [Table](https://paneui.dev/docs/components/base/table): Table component for displaying data.
+- [Data Table](https://paneui.dev/docs/components/base/data-table): Advanced data table with sorting, filtering, and pagination.
+- [Chart](https://paneui.dev/docs/components/base/chart): Chart components using Recharts.
+- [Carousel](https://paneui.dev/docs/components/base/carousel): Carousel component using Embla Carousel.
+- [Aspect Ratio](https://paneui.dev/docs/components/base/aspect-ratio): Container that maintains aspect ratio.
+- [Typography](https://paneui.dev/docs/components/base/typography): Typography styles and components.
+- [Item](https://paneui.dev/docs/components/base/item): Generic item component for lists and menus.
+- [Kbd](https://paneui.dev/docs/components/base/kbd): Keyboard shortcut display component.
+- [Code Block](https://paneui.dev/docs/components/base/code-block): Syntax-highlighted code block with copy and line numbers.
+- [Trace](https://paneui.dev/docs/components/base/trace): Collapsible trace timeline for agent execution steps.
+- [Bubble](https://paneui.dev/docs/components/base/bubble): Chat message bubble component.
+- [Attachment](https://paneui.dev/docs/components/base/attachment): File and image attachment preview cards.
+- [Message](https://paneui.dev/docs/components/base/message): Structured conversation turn and message layout.
+- [Message Scroller](https://paneui.dev/docs/components/base/message-scroller): Anchored, streaming-aware chat transcript scroller.
 
 ### Misc
 
-- [Collapsible](https://ui.shadcn.com/docs/components/collapsible): Collapsible container component.
-- [Toggle](https://ui.shadcn.com/docs/components/toggle): Toggle button component.
-- [Toggle Group](https://ui.shadcn.com/docs/components/toggle-group): Group of toggle buttons.
-- [Pagination](https://ui.shadcn.com/docs/components/pagination): Pagination component for lists and tables.
-- [Direction](https://ui.shadcn.com/docs/components/direction): Text direction provider for RTL support.
+- [Collapsible](https://paneui.dev/docs/components/base/collapsible): Collapsible container component.
+- [Toggle](https://paneui.dev/docs/components/base/toggle): Toggle button component.
+- [Toggle Group](https://paneui.dev/docs/components/base/toggle-group): Group of toggle buttons.
+- [Pagination](https://paneui.dev/docs/components/base/pagination): Pagination component for lists and tables.
+- [Direction](https://paneui.dev/docs/components/base/direction): Text direction provider for RTL support.
+
+## AI Elements
+
+- [AI Elements Overview](https://paneui.dev/docs/ai-elements): Composable patterns for agentic interfaces built from PaneUI components.
+- [Chain of Thought](https://paneui.dev/docs/ai-elements/base/chain-of-thought): Expandable agent reasoning summary and steps.
+- [Chat](https://paneui.dev/docs/ai-elements/base/chat): Complete conversation thread using Message and Message Scroller.
+- [Checkpoint](https://paneui.dev/docs/ai-elements/base/checkpoint): Restorable conversation checkpoint marker.
+- [Confirmation](https://paneui.dev/docs/ai-elements/base/confirmation): Interactive approval prompt before a tool executes.
+- [Context](https://paneui.dev/docs/ai-elements/base/context): Context window token usage indicator.
+- [File Tree](https://paneui.dev/docs/ai-elements/base/file-tree): Interactive folder tree for agent file changes.
+- [Inline Citation](https://paneui.dev/docs/ai-elements/base/inline-citation): Hoverable inline citation source badge.
+- [Message](https://paneui.dev/docs/ai-elements/base/message): User and assistant message turn pattern.
+- [Model Selector](https://paneui.dev/docs/ai-elements/base/model-selector): Model and reasoning effort selector menus.
+- [Plan](https://paneui.dev/docs/ai-elements/base/plan): Agent execution plan steps and progress tracker.
+- [Prompt Input](https://paneui.dev/docs/ai-elements/base/prompt-input): Prompt composer with attachments and submit controls.
+- [Queue](https://paneui.dev/docs/ai-elements/base/queue): Todo queue split into remaining and completed tasks.
+- [Reasoning](https://paneui.dev/docs/ai-elements/base/reasoning): Streaming reasoning collapsible block.
+- [Sources](https://paneui.dev/docs/ai-elements/base/sources): Cited URLs and references list.
+- [Stack Trace](https://paneui.dev/docs/ai-elements/base/stack-trace): Failed tool call and stack frame display.
+- [Subagent](https://paneui.dev/docs/ai-elements/base/subagent): Subagent execution run with tool calls and result.
+- [Suggestion](https://paneui.dev/docs/ai-elements/base/suggestion): One-click suggested prompt chips.
+- [Task](https://paneui.dev/docs/ai-elements/base/task): Live streaming agent task steps.
+- [Terminal](https://paneui.dev/docs/ai-elements/base/terminal): Streaming command output terminal block.
+- [Test Results](https://paneui.dev/docs/ai-elements/base/test-results): Test suite and failure summary display.
+- [Tool](https://paneui.dev/docs/ai-elements/base/tool): Tool call lifecycle display from input to output.
+
+## Packages, Utilities & Helpers
+
+- [Message Scroller Primitive](https://paneui.dev/docs/react/message-scroller): Headless `@shadcn/react/message-scroller` primitive.
+- [Questionnaire Primitive](https://paneui.dev/docs/react/questionnaire): Headless `@shadcn/react/questionnaire` primitive.
+- [AI SDK Helper](https://paneui.dev/docs/helpers/ai-sdk): `@shadcn/helpers/ai-sdk` deterministic chat fixture helper.
+- [TanStack AI Helper](https://paneui.dev/docs/helpers/tanstack-ai): `@shadcn/helpers/tanstack-ai` deterministic chat fixture helper.
+- [scroll-fade](https://paneui.dev/docs/utils/scroll-fade): CSS scroll-driven container edge fade utilities.
+- [shimmer](https://paneui.dev/docs/utils/shimmer): Pure CSS text shimmer utilities.
 
 ## Dark Mode
 
-- [Dark Mode](https://ui.shadcn.com/docs/dark-mode): Overview of dark mode implementation.
-- [Dark Mode - Next.js](https://ui.shadcn.com/docs/dark-mode/next): Dark mode setup for Next.js.
-- [Dark Mode - Vite](https://ui.shadcn.com/docs/dark-mode/vite): Dark mode setup for Vite.
-- [Dark Mode - Astro](https://ui.shadcn.com/docs/dark-mode/astro): Dark mode setup for Astro.
-- [Dark Mode - Remix](https://ui.shadcn.com/docs/dark-mode/remix): Dark mode setup for Remix.
+- [Dark Mode](https://paneui.dev/docs/dark-mode): Overview of dark mode implementation.
+- [Dark Mode - Next.js](https://paneui.dev/docs/dark-mode/next): Dark mode setup for Next.js.
+- [Dark Mode - Vite](https://paneui.dev/docs/dark-mode/vite): Dark mode setup for Vite.
+- [Dark Mode - Astro](https://paneui.dev/docs/dark-mode/astro): Dark mode setup for Astro.
+- [Dark Mode - Remix](https://paneui.dev/docs/dark-mode/remix): Dark mode setup for Remix.
+- [Dark Mode - TanStack Start](https://paneui.dev/docs/dark-mode/tanstack-start): Dark mode setup for TanStack Start.
 
 ## RTL
 
-- [RTL](https://ui.shadcn.com/docs/rtl): Overview of right-to-left language support.
-- [RTL - Next.js](https://ui.shadcn.com/docs/rtl/next): RTL setup for Next.js.
-- [RTL - Vite](https://ui.shadcn.com/docs/rtl/vite): RTL setup for Vite.
-- [RTL - TanStack Start](https://ui.shadcn.com/docs/rtl/start): RTL setup for TanStack Start.
+- [RTL](https://paneui.dev/docs/rtl): Overview of right-to-left language support.
+- [RTL - Next.js](https://paneui.dev/docs/rtl/next): RTL setup for Next.js.
+- [RTL - Vite](https://paneui.dev/docs/rtl/vite): RTL setup for Vite.
+- [RTL - TanStack Start](https://paneui.dev/docs/rtl/start): RTL setup for TanStack Start.
 
 ## Forms
 
-- [Forms Overview](https://ui.shadcn.com/docs/forms): Guide to building forms with shadcn/ui.
-- [React Hook Form](https://ui.shadcn.com/docs/forms/react-hook-form): Using shadcn/ui with React Hook Form.
-- [TanStack Form](https://ui.shadcn.com/docs/forms/tanstack-form): Using shadcn/ui with TanStack Form.
-- [Formisch](https://ui.shadcn.com/docs/forms/formisch): Using shadcn/ui with Formisch.
-- [Forms - Next.js](https://ui.shadcn.com/docs/forms/next): Building forms in Next.js with Server Actions.
+- [Forms Overview](https://paneui.dev/docs/forms): Guide to building forms with PaneUI.
+- [React Hook Form](https://paneui.dev/docs/forms/react-hook-form): Using PaneUI with React Hook Form.
+- [TanStack Form](https://paneui.dev/docs/forms/tanstack-form): Using PaneUI with TanStack Form.
+- [Formisch](https://paneui.dev/docs/forms/formisch): Using PaneUI with Formisch.
+- [Forms - Next.js](https://paneui.dev/docs/forms/next): Building forms in Next.js with Server Actions.
 
-## Advanced
+## Advanced & MCP
 
-- [Monorepo](https://ui.shadcn.com/docs/monorepo): Using shadcn/ui in a monorepo setup.
-- [React 19](https://ui.shadcn.com/docs/react-19): React 19 support and migration guide.
-- [Tailwind CSS v4](https://ui.shadcn.com/docs/tailwind-v4): Tailwind CSS v4 support and setup.
-- [JavaScript](https://ui.shadcn.com/docs/javascript): Using shadcn/ui with JavaScript (no TypeScript).
-- [Figma](https://ui.shadcn.com/docs/figma): Figma design resources.
-- [v0](https://ui.shadcn.com/docs/v0): Generating UI with v0 by Vercel.
-
-## MCP Server
-
-- [MCP Server](https://paneui.dev/docs/mcp): Model Context Protocol server for AI integrations. Allows AI assistants to browse, search, and install components using natural language. Works with Claude Code, Cursor, VS Code (GitHub Copilot), Codex and more.
-
+- [Monorepo](https://paneui.dev/docs/monorepo): Using PaneUI in a monorepo setup.
+- [JavaScript](https://paneui.dev/docs/javascript): Using PaneUI with JavaScript (no TypeScript).
+- [MCP Server](https://paneui.dev/docs/mcp): Model Context Protocol server for AI integrations. Works with Claude Code, Cursor, VS Code (GitHub Copilot), Codex, and OpenCode.

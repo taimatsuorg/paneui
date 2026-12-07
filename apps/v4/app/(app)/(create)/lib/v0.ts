@@ -283,7 +283,7 @@ function buildGlobalsCss(
 function buildComponentsJson(designSystemConfig: DesignSystemConfig) {
   const content = JSON.stringify(
     {
-      $schema: "https://ui.shadcn.com/schema.json",
+      $schema: "https://paneui.dev/schema.json",
       style: getStyle(designSystemConfig),
       rsc: true,
       tsx: true,
@@ -545,7 +545,7 @@ async function buildComponentFiles(designSystemConfig: DesignSystemConfig) {
 
 function buildTransformConfig(designSystemConfig: DesignSystemConfig) {
   return {
-    $schema: "https://ui.shadcn.com/schema.json",
+    $schema: "https://paneui.dev/schema.json",
     style: getStyle(designSystemConfig),
     rsc: true,
     tsx: true,

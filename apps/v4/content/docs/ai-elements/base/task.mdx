@@ -50,7 +50,7 @@ npx shadcn@latest add trace
 
 <Steps className="mb-0 pt-2">
 
-<Step>Install the required shadcn/ui dependencies:</Step>
+<Step>Install the required PaneUI dependencies:</Step>
 
 ```bash
 npx shadcn@latest add collapsible
@@ -149,12 +149,12 @@ const tasks = message.parts.filter((part) => part.type === "data-task")
 If you added Task from [AI SDK Elements](https://elements.ai-sdk.dev), your project has a `components/ai-elements/task.tsx` wrapper. Paste this prompt into your coding agent to rebuild it on Trace. Every export keeps its name and props, so the code that uses it keeps working.
 
 ```txt title="Prompt" prompt
-Migrate components/ai-elements/task.tsx from AI SDK Elements to the shadcn/ui Trace component.
+Migrate components/ai-elements/task.tsx from AI SDK Elements to the PaneUI Trace component.
 
 Keep every export, with the same name and props, so the code that imports it keeps working. Only change how each part renders.
 
 1. Install Trace: npx shadcn@latest add trace
-2. Read https://ui.shadcn.com/docs/ai-elements/base/task.md and build Task the same way.
+2. Read https://paneui.dev/docs/ai-elements/base/task.md and build Task the same way.
 3. Rebuild each part:
    - Task renders a Trace with a TraceCollapsible.
    - TaskTrigger renders a TraceCollapsibleTrigger with a TraceLine and a TraceTitle with title.

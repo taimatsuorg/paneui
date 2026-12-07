@@ -37,7 +37,7 @@ npx shadcn@latest add hover-card button
 
 <Steps className="mb-0 pt-2">
 
-<Step>Install the required shadcn/ui dependencies:</Step>
+<Step>Install the required PaneUI dependencies:</Step>
 
 ```bash
 npx shadcn@latest add hover-card button
@@ -88,8 +88,8 @@ A `source-url` part is the citation. Set `sendSources: true` on `toUIMessageStre
 writer.write({
   type: "source-url",
   sourceId: "shadcn",
-  url: "https://ui.shadcn.com",
-  title: "shadcn/ui",
+  url: "https://paneui.dev",
+  title: "PaneUI",
 })
 ```
 
@@ -104,12 +104,12 @@ const sources = message.parts.filter((part) => part.type === "source-url")
 If you added Inline Citation from [AI SDK Elements](https://elements.ai-sdk.dev), your project has a `components/ai-elements/inline-citation.tsx` wrapper. Paste this prompt into your coding agent to rebuild it on Hover Card and Button. Every export keeps its name and props, so the code that uses it keeps working.
 
 ```txt title="Prompt" prompt
-Migrate components/ai-elements/inline-citation.tsx from AI SDK Elements to the shadcn/ui Hover Card and Button components.
+Migrate components/ai-elements/inline-citation.tsx from AI SDK Elements to the PaneUI Hover Card and Button components.
 
 Keep every export, with the same name and props, so the code that imports it keeps working. Only change how each part renders.
 
 1. Install the components: npx shadcn@latest add hover-card button
-2. Read https://ui.shadcn.com/docs/ai-elements/base/inline-citation.md and build Inline Citation the same way.
+2. Read https://paneui.dev/docs/ai-elements/base/inline-citation.md and build Inline Citation the same way.
 3. Rebuild each part:
    - InlineCitationCard renders a HoverCard.
    - InlineCitationCardTrigger renders a HoverCardTrigger with render={<Button variant="secondary" size="xs" />} instead of a Badge, so it can take keyboard focus. Set delay and closeDelay on the trigger.

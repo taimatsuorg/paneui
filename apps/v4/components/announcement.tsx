@@ -10,7 +10,7 @@ export function Announcement() {
       variant="secondary"
       className="bg-muted"
     >
-      Trace, Code Block and AI Elements <ArrowRightIcon />
+      PaneUI — Base UI Components, AI Elements & Typeset <ArrowRightIcon />
     </Badge>
   )
 }

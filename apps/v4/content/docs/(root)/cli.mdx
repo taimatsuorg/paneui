@@ -1,6 +1,6 @@
 ---
-title: shadcn
-description: Use the shadcn CLI to add components to your project.
+title: CLI
+description: Use the shadcn CLI to add PaneUI components to your project.
 ---
 
 import { TriangleAlertIcon } from "lucide-react"
@@ -27,7 +27,7 @@ Arguments:
 
 Options:
   -t, --template <template>  the template to use. (next, vite, start, react-router, laravel, astro)
-  -b, --base <base>          the component library to use. (base, radix, aria)
+  -b, --base <base>          the component library to use. (base)
   -p, --preset [name]        use a preset configuration
   -y, --yes                  skip confirmation prompt. (default: true)
   -d, --defaults             use default configuration: --template=next --preset=nova (default: false)
@@ -247,7 +247,7 @@ npx shadcn@latest view button card dialog
 Or view items from namespaced registries:
 
 ```bash
-npx shadcn@latest view @acme/auth @v0/dashboard
+npx shadcn@latest view @acme/auth @acme/dashboard
 ```
 
 **Options**
@@ -284,7 +284,7 @@ npx shadcn@latest search @shadcn -q "button"
 Or search multiple registries at once:
 
 ```bash
-npx shadcn@latest search @shadcn @v0 @acme
+npx shadcn@latest search @shadcn @acme
 ```
 
 The `list` command is an alias for `search`:
@@ -368,7 +368,7 @@ Arguments:
 
 Options:
   -c, --cwd <cwd>    the working directory. defaults to the current directory.
-  -b, --base <base>  the base to use: base, radix, or aria. defaults to project base.
+  -b, --base <base>  the base to use: base. defaults to project base.
   --json             output as JSON. (default: false)
   -h, --help         display help for command
 ```
@@ -413,7 +413,6 @@ npx shadcn@latest migrate [migration]
 | `cn`         | Migrate `clsx` and `tailwind-merge` to `cn`.            |
 | `icons`      | Migrate your UI components to a different icon library. |
 | `base-color` | Migrate your theme to a different base color.           |
-| `radix`      | Migrate to radix-ui.                                    |
 | `rtl`        | Migrate your components to support RTL (right-to-left). |
 
 **Options**
@@ -531,7 +530,7 @@ npx shadcn@latest migrate icons
 
 This will prompt you for the source and target libraries, rewrite icon imports and JSX usage in your `ui` directory, install the target library and update `iconLibrary` in your `components.json` so future `npx shadcn add` installs use the new library.
 
-The following libraries are supported: `lucide`, `tabler`, `hugeicons`, `phosphor`, `remixicon` and `radix` (legacy).
+The following libraries are supported: `lucide`, `tabler`, `hugeicons`, `phosphor`, and `remixicon`.
 
 **Non-interactive**
 
@@ -608,50 +607,6 @@ npx shadcn@latest migrate rtl "src/components/ui/**"
 ```
 
 If no path is provided, the migration will transform all files in your `ui` directory (from `components.json`).
-
----
-
-### migrate radix
-
-The `radix` migration updates your imports from individual `@radix-ui/react-*` packages to the unified `radix-ui` package.
-
-```bash
-npx shadcn@latest migrate radix
-```
-
-This will:
-
-1. Transform imports from `@radix-ui/react-*` to `radix-ui`
-2. Add the `radix-ui` package to your `package.json`
-
-**Before**
-
-```tsx
-import * as DialogPrimitive from "@radix-ui/react-dialog"
-import * as SelectPrimitive from "@radix-ui/react-select"
-```
-
-**After**
-
-```tsx
-import { Dialog as DialogPrimitive, Select as SelectPrimitive } from "radix-ui"
-```
-
-**Migrate specific files**
-
-You can migrate specific files or use glob patterns:
-
-```bash
-# Migrate a specific file.
-npx shadcn@latest migrate radix src/components/ui/dialog.tsx
-
-# Migrate files matching a glob pattern.
-npx shadcn@latest migrate radix "src/components/ui/**"
-```
-
-If no path is provided, the migration will transform all files in your `ui` directory (from `components.json`).
-
-Once complete, you can remove any unused `@radix-ui/react-*` packages from your `package.json`.
 
 ---
 

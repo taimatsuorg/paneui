@@ -35,7 +35,7 @@ npx shadcn@latest add input-group attachment dropdown-menu
 
 <Steps className="mb-0 pt-2">
 
-<Step>Install the required shadcn/ui dependencies:</Step>
+<Step>Install the required PaneUI dependencies:</Step>
 
 ```bash
 npx shadcn@latest add input-group attachment dropdown-menu
@@ -138,12 +138,12 @@ The route streams the reply with `result.toUIMessageStreamResponse()`.
 If you added Prompt Input from [AI SDK Elements](https://elements.ai-sdk.dev), your project has a `components/ai-elements/prompt-input.tsx` wrapper. Paste this prompt into your coding agent to rebuild it on Input Group and Attachment. Every export keeps its name and props, so the code that uses it keeps working.
 
 ```txt title="Prompt" prompt
-Migrate components/ai-elements/prompt-input.tsx from AI SDK Elements to the shadcn/ui Input Group and Attachment components.
+Migrate components/ai-elements/prompt-input.tsx from AI SDK Elements to the PaneUI Input Group and Attachment components.
 
 Keep every export, with the same name and props, so the code that imports it keeps working. Only change how each part renders.
 
 1. Install the components: npx shadcn@latest add input-group attachment
-2. Read https://ui.shadcn.com/docs/ai-elements/base/prompt-input.md and build Prompt Input the same way.
+2. Read https://paneui.dev/docs/ai-elements/base/prompt-input.md and build Prompt Input the same way.
 3. Rebuild each part:
    - PromptInput already renders an Input Group. Keep the form, the provider, the attachment state and the command parts as they are.
    - PromptInputTextarea renders an InputGroupTextarea with className="p-3".

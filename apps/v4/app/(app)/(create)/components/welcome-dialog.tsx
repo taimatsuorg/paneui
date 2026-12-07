@@ -47,7 +47,7 @@ export function WelcomeDialog() {
         </div>
         <DialogHeader className="gap-1 p-4">
           <DialogTitle className="text-left text-base">
-            Build your own shadcn/ui
+            Build your own PaneUI
           </DialogTitle>
           <DialogDescription className="text-left leading-relaxed text-foreground">
             Customize everything from the ground up. Pick your component

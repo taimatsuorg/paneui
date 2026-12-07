@@ -33,7 +33,7 @@ npx shadcn@latest add dropdown-menu input-group
 
 <Steps className="mb-0 pt-2">
 
-<Step>Install the required shadcn/ui dependencies:</Step>
+<Step>Install the required PaneUI dependencies:</Step>
 
 ```bash
 npx shadcn@latest add dropdown-menu input-group
@@ -173,12 +173,12 @@ Each provider reads its own key in `providerOptions` and ignores the rest.
 If you added Model Selector from [AI SDK Elements](https://elements.ai-sdk.dev), your project has a `components/ai-elements/model-selector.tsx` wrapper. Paste this prompt into your coding agent to rebuild it on Dropdown Menu. Every export keeps its name and props, so the code that uses it keeps working.
 
 ```txt title="Prompt" prompt
-Migrate components/ai-elements/model-selector.tsx from AI SDK Elements to the shadcn/ui Dropdown Menu component.
+Migrate components/ai-elements/model-selector.tsx from AI SDK Elements to the PaneUI Dropdown Menu component.
 
 Keep every export, with the same name and props, so the code that imports it keeps working. Only change how each part renders.
 
 1. Install Dropdown Menu: npx shadcn@latest add dropdown-menu
-2. Read https://ui.shadcn.com/docs/ai-elements/base/model-selector.md and build Model Selector the same way.
+2. Read https://paneui.dev/docs/ai-elements/base/model-selector.md and build Model Selector the same way.
 3. Rebuild each part:
    - ModelSelector renders a DropdownMenu, instead of a Dialog. ModelSelectorTrigger renders a DropdownMenuTrigger.
    - ModelSelectorContent renders a DropdownMenuContent, and ModelSelectorList a DropdownMenuRadioGroup with the selected model as its value.

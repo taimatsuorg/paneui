@@ -37,7 +37,7 @@ npx shadcn@latest add trace
 
 <Steps className="mb-0 pt-2">
 
-<Step>Install the required shadcn/ui dependencies:</Step>
+<Step>Install the required PaneUI dependencies:</Step>
 
 ```bash
 npx shadcn@latest add collapsible
@@ -168,12 +168,12 @@ Some models send several reasoning parts in one message. Each one is a line in t
 If you added Reasoning from [AI SDK Elements](https://elements.ai-sdk.dev), your project has a `components/ai-elements/reasoning.tsx` wrapper. Paste this prompt into your coding agent to rebuild it on Trace. Every export keeps its name and props, so the code that uses it keeps working.
 
 ```txt title="Prompt" prompt
-Migrate components/ai-elements/reasoning.tsx from AI SDK Elements to the shadcn/ui Trace component.
+Migrate components/ai-elements/reasoning.tsx from AI SDK Elements to the PaneUI Trace component.
 
 Keep every export, with the same name and props, so the code that imports it keeps working. Only change how each part renders.
 
 1. Install Trace: npx shadcn@latest add trace
-2. Read https://ui.shadcn.com/docs/ai-elements/base/reasoning.md and build Reasoning the same way.
+2. Read https://paneui.dev/docs/ai-elements/base/reasoning.md and build Reasoning the same way.
 3. Rebuild each part:
    - Reasoning renders a Trace with a TraceCollapsible. Keep isStreaming, open, defaultOpen, onOpenChange and duration, and the useReasoning context.
    - ReasoningTrigger renders a TraceCollapsibleTrigger with a TraceLine, a TraceIcon and a TraceTitle. Set status="running" while isStreaming is true, instead of the Shimmer. The title reads "Thinking" while it streams, then the duration, like "Thought for 5s".

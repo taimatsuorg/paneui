@@ -35,7 +35,7 @@ npx shadcn@latest add item button
 
 <Steps className="mb-0 pt-2">
 
-<Step>Install the required shadcn/ui dependencies:</Step>
+<Step>Install the required PaneUI dependencies:</Step>
 
 ```bash
 npx shadcn@latest add item button
@@ -128,12 +128,12 @@ const chat = createChat()
 If you added Confirmation from [AI SDK Elements](https://elements.ai-sdk.dev), your project has a `components/ai-elements/confirmation.tsx` wrapper. Paste this prompt into your coding agent to rebuild it on Item and Button. Every export keeps its name and props, so the code that uses it keeps working.
 
 ```txt title="Prompt" prompt
-Migrate components/ai-elements/confirmation.tsx from AI SDK Elements to the shadcn/ui Item and Button components.
+Migrate components/ai-elements/confirmation.tsx from AI SDK Elements to the PaneUI Item and Button components.
 
 Keep every export, with the same name and props, so the code that imports it keeps working. Only change how each part renders.
 
 1. Install the components: npx shadcn@latest add item button
-2. Read https://ui.shadcn.com/docs/ai-elements/base/confirmation.md and build Confirmation the same way.
+2. Read https://paneui.dev/docs/ai-elements/base/confirmation.md and build Confirmation the same way.
 3. Rebuild each part:
    - Confirmation renders an Item with variant="outline" and size="sm", instead of an Alert. Keep the approval and state props and the context they feed.
    - ConfirmationTitle renders an ItemContent with an ItemTitle.

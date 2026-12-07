@@ -22,11 +22,11 @@ See the <Link href="/docs/cli">CLI section</Link> for more information.
 
 ## $schema
 
-You can see the JSON Schema for `components.json` [here](https://ui.shadcn.com/schema.json).
+You can see the JSON Schema for `components.json` [here](https://paneui.dev/schema.json).
 
 ```json title="components.json"
 {
-  "$schema": "https://ui.shadcn.com/schema.json"
+  "$schema": "https://paneui.dev/schema.json"
 }
 ```
 
@@ -36,11 +36,11 @@ The style for your components. **This cannot be changed after initialization.**
 
 ```json title="components.json"
 {
-  "style": "new-york"
+  "style": "base-nova"
 }
 ```
 
-The `default` style has been deprecated. Use the `new-york` style instead.
+Available Base UI styles: `base-nova`, `base-vega`, `base-lyra`, `base-maia`, `base-mira`, `base-luma`, `base-sera`, and `base-rhea`.
 
 ## tailwind
 
@@ -291,8 +291,6 @@ Import alias for `hooks` such as `use-media-query` or `use-toast`.
 
 Configure multiple resource registries for your project. This allows you to install components, libraries, utilities, and other resources from various sources including private registries.
 
-See the <Link href="/docs/registry/namespace">Namespaced Registries</Link> documentation for detailed information.
-
 ### Basic Configuration
 
 Configure registries with URL templates:
@@ -300,7 +298,7 @@ Configure registries with URL templates:
 ```json title="components.json"
 {
   "registries": {
-    "@v0": "https://v0.dev/chat/b/{name}",
+    "@company": "https://company.com/r/{name}.json",
     "@acme": "https://registry.acme.com/{name}.json",
     "@internal": "https://internal.company.com/{name}.json"
   }
@@ -338,7 +336,7 @@ Once configured, install resources using the namespace syntax:
 
 ```bash
 # Install from a configured registry
-npx shadcn@latest add @v0/dashboard
+npx shadcn@latest add @acme/dashboard
 
 # Install from private registry
 npx shadcn@latest add @private/button
@@ -352,7 +350,7 @@ npx shadcn@latest add @acme/header @internal/auth-utils
 ```json title="components.json"
 {
   "registries": {
-    "@shadcn": "https://ui.shadcn.com/r/{name}.json",
+    "@paneui": "https://paneui.dev/r/{name}.json",
     "@company-ui": {
       "url": "https://registry.company.com/ui/{name}.json",
       "headers": {
@@ -372,8 +370,6 @@ npx shadcn@latest add @acme/header @internal/auth-utils
 
 This configuration allows you to:
 
-- Install public components from shadcn/ui
+- Install public Base UI components from PaneUI
 - Access private company UI components with authentication
 - Use team-specific resources with versioning
-
-For more information about authentication, see the <Link href="/docs/registry/authentication">Authentication</Link> documentation.
