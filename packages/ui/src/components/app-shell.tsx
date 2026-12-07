@@ -260,12 +260,16 @@ function AppShell({
           "[&:has(>[data-slot=app-shell-header])]:[--app-shell-gap:0px]",
           "[&:has(>[data-slot=app-shell-header])>[data-slot=sidebar]]:row-span-1 [&:has(>[data-slot=app-shell-header])>[data-slot=sidebar]]:row-start-2",
           "[&:has(>[data-slot=app-shell-header])>[data-slot=app-shell-main]]:row-span-1 [&:has(>[data-slot=app-shell-header])>[data-slot=app-shell-main]]:row-start-2",
-          // Without a sidebar, give the inset/floating panel symmetric leading gutter.
+          // Without a sidebar (or when a left offcanvas sidebar collapses to zero), give inset/floating panels symmetric leading gutter.
           layout !== "split" && "[&:not(:has(>[data-slot=sidebar]))>[data-slot=app-shell-main]]:ms-2",
+          layout === "inset" &&
+            (variant === "window"
+              ? "[&:has(>[data-slot=sidebar][data-side=left][data-collapsible=offcanvas])>[data-slot=app-shell-main]]:ms-2"
+              : "[&:has(>[data-slot=sidebar][data-side=left][data-collapsible=offcanvas])>[data-slot=app-shell-main]]:ms-1.5"),
           variant === "page"
             ? "min-h-svh grid-rows-[auto_1fr]"
             : cn(
-                "grid-rows-[auto_minmax(0,1fr)] overflow-hidden shadow-raised",
+                "relative grid-rows-[auto_minmax(0,1fr)] overflow-hidden after:pointer-events-none after:absolute after:inset-0 after:z-40 after:rounded-[inherit] after:shadow-border",
                 layout === "split"
                   ? "frame-xl frame-inset-2 bg-background"
                   : "frame-2xl frame-inset-2 bg-shell"
@@ -474,7 +478,9 @@ function AppShellSidebar({
                 )
               : cn(
                   hasRail ? "gap-0 bg-shell p-0" : "gap-1.5 bg-shell p-2",
-                  layout === "split" && (side === "left" ? "border-e border-border" : "border-s border-border")
+                  layout === "split" &&
+                    !(collapsed && collapsible === "offcanvas") &&
+                    (side === "left" ? "border-e border-border" : "border-s border-border")
                 ),
             panelClassName
           )}
@@ -561,8 +567,7 @@ function AppShellMain({ className, children, ...props }: React.ComponentProps<"m
           "relative col-start-2 row-span-2 row-start-1 flex min-h-0 min-w-0 flex-col overflow-y-auto overscroll-contain",
           layout === "floating" && "pt-(--app-shell-band-top) pe-2 pb-2 ps-2",
           layout === "inset" &&
-            // eslint-disable-next-line shadcn/no-arbitrary-values -- 0.5px crisp edge matching outer shell border
-            "frame-inner mt-(--app-shell-band-top) me-2 mb-2 bg-background inset-ring-[0.5px] inset-ring-shell-border",
+            "frame-inner frame-border mt-(--app-shell-band-top) me-2 mb-2 border border-border bg-background",
           layout === "split" && "bg-background",
           className
         )}
@@ -580,8 +585,7 @@ function AppShellMain({ className, children, ...props }: React.ComponentProps<"m
       className={cn(
         "relative col-start-2 row-span-2 row-start-1 flex min-w-0 flex-col bg-background",
         insetPage &&
-          // eslint-disable-next-line shadcn/no-arbitrary-values -- 0.5px crisp inset hairline matching shell chrome
-          "mt-(--app-shell-gap) me-1.5 mb-1.5 rounded-shell inset-ring-[0.5px] inset-ring-shell-border max-lg:ms-1.5",
+          "mt-(--app-shell-gap) me-1.5 mb-1.5 rounded-shell shadow-border max-lg:ms-1.5",
         layout === "floating" && "min-w-0 bg-shell p-2",
         "[&:has(>[data-slot=app-shell-inset-header])>[data-slot=app-shell-cap]]:hidden",
         className
@@ -593,8 +597,7 @@ function AppShellMain({ className, children, ...props }: React.ComponentProps<"m
         <div aria-hidden data-slot="app-shell-cap" className="pointer-events-none sticky top-[calc(var(--app-shell-top)+var(--app-shell-gap))] z-30 h-0">
           {/* eslint-disable-next-line shadcn/no-arbitrary-values -- band corner fill above rounded panel */}
           <div className="absolute inset-x-0 -top-(--app-shell-gap) h-[calc(1rem+var(--app-shell-gap))] overflow-hidden bg-shell">
-            {/* eslint-disable-next-line shadcn/no-arbitrary-values -- matches inset panel ring */}
-            <div className="mt-(--app-shell-gap) h-8 rounded-t-shell bg-background inset-ring-[0.5px] inset-ring-shell-border" />
+            <div className="mt-(--app-shell-gap) h-8 rounded-t-shell bg-background shadow-border" />
           </div>
         </div>
       )}
@@ -637,8 +640,7 @@ function AppShellMainHeader({ trigger = false, className, children, ...props }: 
       >
         <div aria-hidden className="absolute inset-x-0 bottom-full h-(--app-shell-gap) bg-shell" />
         <div className="h-12 overflow-hidden">
-          {/* eslint-disable-next-line shadcn/no-arbitrary-values -- matches inset panel hairline */}
-          <div className="h-16 rounded-t-shell bg-background inset-ring-[0.5px] inset-ring-shell-border">{inner}</div>
+          <div className="h-16 rounded-t-shell bg-background shadow-border">{inner}</div>
         </div>
       </header>
     )
