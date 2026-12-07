@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "pnpm icons:dev & next dev --turbopack --port 4000",
     "build": "pnpm registry:build && next build",
-    "build:cf": "pnpm registry:build && next build --webpack",
+    "build:cf": "pnpm registry:build:cf && next build --webpack",
     "start": "next start --port 4000",
     "preview": "pnpm registry:build && next build && next start --port 4000",
     "cf:build": "NEXT_PRIVATE_STANDALONE=true pnpm build:cf && opennextjs-cloudflare build --skipNextBuild && opennextjs-cloudflare populateCache local",
@@ -23,6 +23,7 @@
     "icons:dev": "tsx --tsconfig ./tsconfig.scripts.json ./scripts/build-icons.ts --watch",
     "icons:build": "tsx --tsconfig ./tsconfig.scripts.json ./scripts/build-icons.ts",
     "registry:build": "pnpm --filter=@shadcn/react build && pnpm --filter=@shadcn/helpers build && pnpm --filter=shadcn... build && tsx --tsconfig ./tsconfig.scripts.json ./scripts/build-registry.mts",
+    "registry:build:cf": "pnpm --filter=@shadcn/react --filter=@shadcn/helpers --filter=shadcn... exec tsup --no-dts && tsx --tsconfig ./tsconfig.scripts.json ./scripts/build-registry.mts --no-format",
     "registry:capture": "tsx --tsconfig ./tsconfig.scripts.json ./scripts/capture-registry.mts",
     "explore:capture": "tsx --tsconfig ./tsconfig.scripts.json ./scripts/capture-explore.mts",
     "test:apps": "tsx --tsconfig ./tsconfig.scripts.json ./scripts/build-test-app.mts",

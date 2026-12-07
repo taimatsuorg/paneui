@@ -151,6 +151,7 @@ type BuildOptions = {
   indexes: boolean
   style: "all" | string | null
   registry: "all" | string | null
+  noFormat: boolean
 }
 
 const USAGE = `Usage: registry:build [options]
@@ -161,6 +162,7 @@ Run with no options for a full registry build, or target a single artifact:
   --indexes               Rebuild the runtime registry indexes only.
   --style <style|all>     Rebuild local generated style files under styles/<style>/ui.
   --registry <style|all>  Rebuild installable registry JSON under public/r/styles/<style>.
+  --no-format             Skip Prettier formatting on generated output (for CI/deploy builds).
 
 <style> must be "all" or a known final style id (e.g. base-nova, radix-nova, base-sera, new-york-v4).
 Flags can be combined, e.g. --style base-nova --registry base-nova.`
@@ -189,6 +191,7 @@ function parseBuildOptions(argv: string[]): BuildOptions {
     indexes?: boolean
     style?: string
     registry?: string
+    "no-format"?: boolean
   }
 
   try {
@@ -199,6 +202,7 @@ function parseBuildOptions(argv: string[]): BuildOptions {
         indexes: { type: "boolean" },
         style: { type: "string" },
         registry: { type: "string" },
+        "no-format": { type: "boolean" },
       },
       allowPositionals: false,
       strict: true,
@@ -219,6 +223,7 @@ function parseBuildOptions(argv: string[]): BuildOptions {
     indexes: values.indexes ?? false,
     style: values.style ?? null,
     registry: values.registry ?? null,
+    noFormat: values["no-format"] ?? false,
   }
 }
 
@@ -611,6 +616,7 @@ async function getCachedStyledContent({
   const cachePath = path.join(TRANSFORM_CACHE_ROOT, styleName, filePath)
   const inputHash = hashContent(
     TRANSFORM_CACHE_VERSION,
+    shouldFormatOutput ? "formatted" : "raw",
     styleName,
     baseName,
     filePath,
@@ -635,9 +641,8 @@ async function getCachedStyledContent({
     new RegExp(`@/registry/bases/${baseName}/`, "g"),
     `@/registry/${styleName}/`
   )
-  // Always format cached content so a later full build never reads an
-  // unformatted entry produced by a targeted dev build.
-  transformedContent = await formatSource(
+  // Format cached content unless --no-format was passed; inputHash encodes formatting mode.
+  transformedContent = await formatGeneratedSource(
     transformedContent,
     path.join(getTemporaryRegistryRoot(styleName), filePath)
   )
@@ -685,6 +690,10 @@ async function runWithConcurrency<T, R>(
 try {
   const totalStart = performance.now()
   const options = parseBuildOptions(process.argv.slice(2))
+
+  if (options.noFormat) {
+    shouldFormatOutput = false
+  }
 
   if (isFullBuild(options)) {
     await runFullBuild()
