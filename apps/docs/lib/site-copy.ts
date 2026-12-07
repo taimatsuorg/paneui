@@ -251,7 +251,7 @@ export const SITE_COPY: Record<string, string> = {
   "Install command copied": "安装命令已复制", "Couldn't copy the command": "无法复制命令", "Open": "打开", API: "API",
   "Copy code": "复制代码", "Code copied": "代码已复制", "Show code": "查看代码", Notes: "说明", View: "视图", Pagination: "翻页",
   "All components": "全部组件", "All Components": "全部组件", "All Templates": "全部模板", Categories: "分类",
-  Radius: "圆角", Shadows: "阴影", "Getting Started": "开始使用",
+  Radius: "圆角", Shadows: "阴影", "Getting Started": "开始使用", Primitives: "基础组件",
   "Built with PaneUI": "组件全景", "Surface hierarchy": "表面层级", "Ink and fills": "文字与填充", "Status roles": "状态色",
   "Font stacks": "字体栈", "UI type scale": "界面字号", "Reading prose": "长文排版",
   "Corner scale": "圆角尺度", "Concentric nesting": "同心嵌套", "Elevation levels": "阴影层级", "Interactive states": "交互状态",

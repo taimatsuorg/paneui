@@ -52,7 +52,7 @@ export default function RadiusPage({ site, nav }: { site: SiteProps; nav: DocNav
           </GuideH2>
           <div data-md-skip className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
             {RADIUS_SCALE.map((r) => (
-              <div key={r.token} className="flex flex-col gap-2 rounded-2xl bg-card p-3 shadow-raised">
+              <div key={r.token} className="flex flex-col gap-2 rounded-2xl bg-card p-4 shadow-raised">
                 <div className={`h-14 w-full bg-surface-sunken shadow-border ${r.className}`} />
                 <div className="flex items-center justify-between gap-2">
                   <code className="font-mono text-ui-xs text-foreground">{r.className.replace("rounded-", "")}</code>

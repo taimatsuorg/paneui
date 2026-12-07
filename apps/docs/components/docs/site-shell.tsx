@@ -164,20 +164,11 @@ export function SiteShell({ groups, children }: { groups: NavGroup[]; children: 
             }}
           >
             <div className="flex h-full flex-col bg-shell">
-              <div className="flex h-12 shrink-0 items-center justify-between px-4">
+              <div className="flex h-12 shrink-0 items-center px-4">
                 <DrawerTitle className="flex items-center gap-2 text-ui-lg font-semibold">
                   <PaneuiLogo size={18} />
                   PaneUI
                 </DrawerTitle>
-                <Button
-                  variant="ghost"
-                  size="icon-xs"
-                  nativeButton={false}
-                  render={<a href={GITHUB_URL} target="_blank" rel="noreferrer" />}
-                  aria-label={label("GitHub repository")}
-                >
-                  <GithubLogo className="size-4" />
-                </Button>
               </div>
               <div className="px-3 pb-2">
                 <button
@@ -195,7 +186,19 @@ export function SiteShell({ groups, children }: { groups: NavGroup[]; children: 
               </div>
               <div className="flex items-center justify-between gap-2 border-t border-border px-3 py-2.5">
                 <ThemeSegmentedControl />
-                <LanguageToggle />
+                <div className="flex items-center gap-1">
+                  <LanguageToggle />
+                  <Button
+                    variant="ghost"
+                    size="icon-xs"
+                    nativeButton={false}
+                    render={<a href={GITHUB_URL} target="_blank" rel="noreferrer" />}
+                    aria-label={label("GitHub repository")}
+                    className="text-muted-foreground hover:text-foreground"
+                  >
+                    <GithubLogo className="size-4" />
+                  </Button>
+                </div>
               </div>
             </div>
           </DrawerContent>

@@ -1,3 +1,16 @@
----
-return Astro.redirect("/docs/colors/")
----
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Redirecting to: /docs/colors/</title>
+    <meta http-equiv="refresh" content="0;url=/docs/colors/" />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href="https://paneui.dev/docs/colors/" />
+    <script>
+      window.location.replace("/docs/colors/")
+    </script>
+  </head>
+  <body>
+    <a href="/docs/colors/">Redirecting from <code>/docs/theming/</code> to <code>/docs/colors/</code></a>
+  </body>
+</html>

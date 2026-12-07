@@ -110,7 +110,7 @@ export function DocsNav({ groups, pathname }: { groups: NavGroup[]; pathname: st
         {components.map((g) => (
           <div key={g.category} className="mt-2 flex flex-col gap-0.5">
             <div className="px-2.5 py-1 text-ui-xs font-medium text-fg-tertiary">
-              {label(g.category)}
+              {label(g.category === "Foundations" ? "Primitives" : g.category)}
             </div>
             {g.items.map((i) =>
               navLink(
