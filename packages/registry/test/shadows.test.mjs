@@ -502,6 +502,11 @@ test("refactored docs shell uses unified search, Bento overview homepage, Founda
   assert.match(gallery, /\baddCommand\b/)
   assert.match(gallery, /\bEmptyState\b/)
   assert.match(gallery, /Filter components/)
+  assert.match(gallery, /sticky top-12[^"\n]*md:top-0/)
+  assert.match(gallery, /bg-surface-recessed/)
+  assert.match(gallery, /\bscroll-fade-x\b/)
+  assert.doesNotMatch(gallery, /bg-background\/95/)
+  assert.doesNotMatch(gallery, /-mx-10/)
 
   const componentPage = fs.readFileSync(path.join(root, "apps/docs/components/pages/component-doc-page.tsx"), "utf8")
   assert.match(componentPage, /\bPreviewCodeCard\b/)
