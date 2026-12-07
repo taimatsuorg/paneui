@@ -1,8 +1,5 @@
 blank_issues_enabled: false
 contact_links:
-  - name: Documentation
-    url: https://paneui.dev/docs
-    about: Installation, theming, CLI and design rules.
-  - name: Components overview
-    url: https://paneui.dev/docs/components
-    about: Live previews of every component, block and template.
+  - name: Get Help
+    url: https://github.com/shadcn-ui/ui/discussions/new?category=general
+    about: If you can't get something to work the way you expect, open a question in our discussion forums.
