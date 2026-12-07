@@ -1,0 +1,44 @@
+import * as React from "react"
+import Link from "next/link"
+
+import { siteConfig } from "@/lib/config"
+import { Icons } from "@/components/icons"
+import { Button } from "@/styles/base-nova/ui/button"
+import { Skeleton } from "@/styles/base-nova/ui/skeleton"
+
+export function GitHubLink() {
+  return (
+    <Button
+      nativeButton={false}
+      render={
+        <Link href={siteConfig.links.github} target="_blank" rel="noreferrer" />
+      }
+      size="sm"
+      variant="ghost"
+      className="h-8 shadow-none"
+    >
+      <Icons.gitHub />
+      <React.Suspense fallback={<Skeleton className="h-4 w-[42px]" />}>
+        <StarsCount />
+      </React.Suspense>
+    </Button>
+  )
+}
+
+export async function StarsCount() {
+  const data = await fetch("https://api.github.com/repos/taimatsuorg/paneui", {
+    next: { revalidate: 86400 },
+  })
+  const json = await data.json()
+
+  const formattedCount =
+    json.stargazers_count >= 1000
+      ? `${Math.round(json.stargazers_count / 1000)}k`
+      : json.stargazers_count?.toLocaleString()
+
+  return (
+    <span className="w-fit text-xs text-muted-foreground tabular-nums">
+      {formattedCount}
+    </span>
+  )
+}

@@ -1,28 +1,20 @@
 {
-  "extends": "./apps/docs/tsconfig.json",
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "display": "Default",
   "compilerOptions": {
-    "paths": {
-      "@/*": [
-        "./apps/docs/*"
-      ]
-    }
+    "composite": false,
+    "declaration": true,
+    "declarationMap": true,
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "inlineSources": false,
+    "isolatedModules": true,
+    "moduleResolution": "node",
+    "noUnusedLocals": false,
+    "noUnusedParameters": false,
+    "preserveWatchOutput": true,
+    "skipLibCheck": true,
+    "strict": true
   },
-  "include": [
-    "apps/docs/**/*.ts",
-    "apps/docs/**/*.tsx",
-    "apps/docs/.next/types/**/*.ts",
-    "packages/ui/src/**/*.ts",
-    "packages/ui/src/**/*.tsx",
-    "packages/core/src/**/*.ts",
-    "packages/tokens/src/**/*.ts",
-    "tooling/scripts/**/*.tsx",
-    "tooling/scripts/**/*.ts"
-  ],
-  "exclude": [
-    "node_modules",
-    "apps/docs/node_modules",
-    "apps/docs/.next/cache",
-    "apps/docs/out",
-    "tooling/scripts/fixtures"
-  ]
+  "exclude": ["node_modules"]
 }

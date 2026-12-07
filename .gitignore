@@ -1,29 +1,21 @@
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
 # dependencies
-node_modules/
-/.pnp
-.pnp.*
-.yarn/*
-!.yarn/patches
-!.yarn/plugins
-!.yarn/releases
-!.yarn/versions
+node_modules
+.pnp
+.pnp.js
 
 # testing
-/coverage
+coverage
 
 # next.js
-**/.next/
-/out/
-**/.wrangler/
-**/.cloudflare/
-
-# production
-/build
+.next/
+out/
+build
 
 # misc
 .DS_Store
+.eslintcache
 *.pem
 
 # debug
@@ -32,27 +24,35 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
-.env*
+# local env files
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
 
-# vercel
+# turbo
+.turbo
+
+.contentlayer
+tsconfig.tsbuildinfo
+
+# ide
+.idea
+.fleet
+.vscode
+
+.notes
+.playwright-mcp
+.playwright-cli
+shadcn-workspace
+plans
+
+# vitest browser mode writes these only on test failure.
+__screenshots__
+.codex-artifacts
+.registry-health
 .vercel
+.tmp*
 
-# typescript
-*.tsbuildinfo
-next-env.d.ts
-
-# static export and application build output
-out/
-apps/native/dist/
-.expo/
-
-# workspace package builds
-packages/*/dist/
-*.tgz
-
-# duplicate copy the skills CLI makes (canonical: .agents/skills, linked from .claude/skills)
-/agent/
-
-# astro
-.astro/
+CONTEXT.md
+docs/adr
