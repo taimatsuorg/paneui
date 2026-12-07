@@ -18,8 +18,8 @@ const commandCopyVariants = cva("flex h-10 w-full min-w-0 items-center gap-2 ps-
   variants: {
     variant: {
       // The ghost button sits 6px from the bar's edge, so its corners follow the bar's.
-      default: "frame-xl frame-inset-1.5 bg-code shadow-raised",
-      floating: "frame-xl frame-inset-1.5 bg-card/80 shadow-xl backdrop-blur-xl",
+      default: "frame-2xl frame-inset-1.5 bg-code shadow-raised",
+      floating: "frame-2xl frame-inset-1.5 bg-card/80 shadow-xl backdrop-blur-xl",
       /** Inside a `CommandGroup`: the group owns the frame, the row is just the command line. */
       plain: "bg-transparent",
     },
@@ -201,10 +201,10 @@ function CommandGroup({
   return (
     <div
       data-slot="command-group"
-      className={cn("frame-xl frame-p-1.5 overflow-hidden bg-surface-sunken text-ui text-card-foreground shadow-border", className)}
+      className={cn("frame-2xl frame-p-1 overflow-hidden bg-surface-sunken text-ui text-card-foreground shadow-border", className)}
       {...props}
     >
-      <Tabs value={active.value} onValueChange={(v) => select(String(v))} className="gap-1.5">
+      <Tabs value={active.value} onValueChange={(v) => select(String(v))} className="gap-1">
         <div data-slot="command-group-header" className="flex h-7 items-center justify-between gap-2">
           <TabsList
             variant="ghost"
@@ -276,7 +276,7 @@ function PromptCopy({ text, title, label, onCopy, className, ...props }: PromptC
   return (
     <div
       data-slot="prompt-copy"
-      className={cn("flex flex-col gap-1.5 frame-xl frame-p-1.5 overflow-hidden bg-surface-sunken text-ui text-card-foreground shadow-border", className)}
+      className={cn("flex flex-col gap-1 frame-2xl frame-p-1 overflow-hidden bg-surface-sunken text-ui text-card-foreground shadow-border", className)}
       {...props}
     >
       <div data-slot="prompt-copy-header" className="flex h-7 items-center justify-between gap-2">

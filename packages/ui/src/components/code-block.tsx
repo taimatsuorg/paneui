@@ -258,7 +258,7 @@ function CodeBlock({
       <div
         data-slot="code-block"
         className={cn(
-          "group/code relative frame-xl frame-inset-1.5 overflow-hidden bg-code text-ui text-foreground shadow-raised",
+          "group/code relative frame-2xl frame-inset-1.5 overflow-hidden bg-code text-ui text-foreground shadow-raised",
           // Touch screens always show the floating copy button, so the code scrolls in the space
           // left of it instead of sliding underneath.
           copyButton && "pointer-coarse:[&>[data-slot=scroll-area]]:me-11",
@@ -267,7 +267,7 @@ function CodeBlock({
         {...props}
       >
         {copyButton && (
-          <div className="absolute top-2 right-2 z-10 rounded-inner bg-code/80 opacity-0 backdrop-blur-sm transition-opacity duration-150 group-hover/code:opacity-100 group-focus-within/code:opacity-100 pointer-coarse:opacity-100">
+          <div className="absolute top-1.5 right-1.5 z-10 rounded-inner bg-code/80 opacity-0 backdrop-blur-sm transition-opacity duration-150 group-hover/code:opacity-100 group-focus-within/code:opacity-100 pointer-coarse:opacity-100">
             {copyButton}
           </div>
         )}
@@ -280,7 +280,7 @@ function CodeBlock({
     <div
       data-slot="code-block"
       className={cn(
-        "group/code relative flex flex-col gap-1.5 frame-xl frame-p-1.5 overflow-hidden bg-surface-sunken text-ui text-foreground shadow-border",
+        "group/code relative flex flex-col gap-1 frame-2xl frame-p-1 overflow-hidden bg-surface-sunken text-ui text-foreground shadow-border",
         className
       )}
       {...props}
@@ -394,10 +394,10 @@ function CodeGroup({
     <div
       ref={rootRef}
       data-slot="code-group"
-      className={cn("group/code relative frame-xl frame-p-1.5 overflow-hidden bg-surface-sunken text-ui text-foreground shadow-border", className)}
+      className={cn("group/code relative frame-2xl frame-p-1 overflow-hidden bg-surface-sunken text-ui text-foreground shadow-border", className)}
       {...props}
     >
-      <Tabs value={active.value} onValueChange={(v) => select(String(v))} className="gap-1.5">
+      <Tabs value={active.value} onValueChange={(v) => select(String(v))} className="gap-1">
         <div data-slot="code-group-header" className="flex h-7 items-center justify-between gap-2">
           <TabsList
             variant="ghost"
