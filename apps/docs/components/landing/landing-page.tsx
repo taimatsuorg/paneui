@@ -93,9 +93,9 @@ const MODELS = [
 
 const TABLE_ROWS = [
   { token: "--shell", light: "97.3% L", dark: "0% L", role: "App frame" },
-  { token: "--surface-recessed", light: "99% L", dark: "6.7% L", role: "Content panel" },
-  { token: "--card", light: "100% L", dark: "10% L", role: "Elevated surface" },
-  { token: "--primary", light: "Blue 500", dark: "Blue 500", role: "Interactive accent" },
+  { token: "--surface-recessed", light: "99.1% L", dark: "17.8% L", role: "Content panel" },
+  { token: "--card", light: "100% L", dark: "21.3% L", role: "Elevated surface" },
+  { token: "--primary", light: "14% L", dark: "96% L", role: "Primary action" },
 ]
 
 const SWATCHES: { name: string; swatchClass: string }[] = [

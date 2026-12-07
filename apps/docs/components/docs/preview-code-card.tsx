@@ -85,7 +85,7 @@ export function PreviewCodeCard({
         {preview}
       </div>
 
-      <div className="flex h-9 items-center justify-between gap-2 px-1.5 pt-1">
+      <div className="flex items-center justify-between gap-2 p-2">
         <Button
           variant="ghost"
           size="xs"
