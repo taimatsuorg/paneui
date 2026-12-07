@@ -253,12 +253,19 @@ test("badge tinted variants use solid same-color fills without contrasting borde
 
 test("code blocks and tool results frame nested copy/action buttons concentrically", () => {
   const codeBlock = fs.readFileSync(path.join(root, "packages/ui/src/components/code-block.tsx"), "utf8")
-  assert.match(codeBlock, /frame-xl frame-inset-1\.5/)
+  assert.match(codeBlock, /frame-2xl frame-inset-1\.5/)
+  assert.match(codeBlock, /frame-2xl frame-p-1/)
+  assert.doesNotMatch(codeBlock, /frame-xl frame-p-1\.5/)
   assert.match(codeBlock, /CodeCopyButton className="rounded-inner"/)
 
   const agentCodeBlock = fs.readFileSync(path.join(root, "packages/ui/src/components/agent-code-block.tsx"), "utf8")
-  assert.match(agentCodeBlock, /frame-xl frame-inset-1\.5/)
+  assert.match(agentCodeBlock, /frame-2xl frame-inset-1\.5/)
   assert.match(agentCodeBlock, /CodeCopyButton className="rounded-inner"/)
+
+  const commandCopy = fs.readFileSync(path.join(root, "packages/ui/src/components/command-copy.tsx"), "utf8")
+  assert.match(commandCopy, /frame-2xl frame-inset-1\.5/)
+  assert.match(commandCopy, /frame-2xl frame-p-1/)
+  assert.doesNotMatch(commandCopy, /frame-xl frame-p-1\.5/)
 
   const toolResult = fs.readFileSync(path.join(root, "packages/ui/src/components/tool-result.tsx"), "utf8")
   assert.match(toolResult, /frame-inner frame-inset-1/)
