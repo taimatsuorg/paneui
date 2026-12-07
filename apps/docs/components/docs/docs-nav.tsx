@@ -76,9 +76,9 @@ export function DocsNav({ groups, pathname }: { groups: NavGroup[]; pathname: st
         href={href}
         aria-current={active ? "page" : undefined}
         className={cn(
-          "flex h-7 items-center justify-between gap-2 rounded-control-md px-2.5 text-ui transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring",
+          "flex h-8 w-full items-center justify-between gap-2 rounded-control px-2.5 text-ui transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring",
           active
-            ? "bg-card font-medium text-foreground shadow-raised"
+            ? "bg-fill-active font-medium text-foreground"
             : "text-muted-foreground hover:bg-fill-hover hover:text-foreground"
         )}
       >
