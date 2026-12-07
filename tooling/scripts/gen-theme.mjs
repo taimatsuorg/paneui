@@ -452,6 +452,12 @@ function main() {
   delete theme.css["@supports (corner-shape: squircle)"]
   theme.css["@layer base"] ??= {}
   theme.css["@layer base"]["::selection"] = { "background-color": "var(--selection)" }
+  theme.css["@layer base"][':where(button, a, label, summary, [role="button"], [role="tab"], [role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"], [role="option"], [role="radio"], [role="switch"], [role="checkbox"], [role="treeitem"]) :where(svg)'] = {
+    "pointer-events": "none",
+  }
+  theme.css["@layer base"][':where(svg[aria-hidden="true"], svg.kubai-icon:not([tabindex])):focus'] = {
+    outline: "none",
+  }
   theme.css["@supports (-webkit-touch-callout: none)"] = {
     'input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="button"], [type="submit"], [type="reset"], [type="color"], [type="hidden"], [type="image"]), textarea, select': {
       "font-size": "max(1rem, 1em)",
