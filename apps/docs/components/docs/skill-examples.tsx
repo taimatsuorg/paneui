@@ -8,14 +8,13 @@ import {
   ChevronRightIcon,
   FileIcon,
   FolderIcon,
-  InboxFilledIcon,
   InboxIcon,
-  RefreshIcon,
+  RotateCwIcon,
   TerminalIcon,
-  TerminalSquareIcon,
+  SquareTerminalIcon,
   UserIcon,
   UsersIcon,
-} from "@paneui/ui/icons"
+} from "kubai-icons-react/line"
 import { Avatar, AvatarFallback } from "@paneui/ui/components/avatar"
 import { Badge } from "@paneui/ui/components/badge"
 import { BrandIcon } from "@paneui/ui/components/brand-icon"
@@ -339,12 +338,12 @@ export const SKILL_EXAMPLES: Record<string, SkillExample> = {
       <Panel>
         <NavRow icon={<InboxIcon />} label="Inbox" active />
         <NavRow icon={<CalendarDaysIcon />} label="Calendar" />
-        <NavRow icon={<TerminalSquareIcon />} label="Terminal" />
+        <NavRow icon={<SquareTerminalIcon />} label="Terminal" />
       </Panel>
     ),
     bad: (
       <Panel>
-        <NavRow icon={<InboxFilledIcon />} label="Inbox" active />
+        <NavRow icon={<InboxIcon variant="fill" />} label="Inbox" active />
         <NavRow icon={<CalendarIcon />} label="Calendar" />
         <NavRow icon={<TerminalIcon />} label="Terminal" />
       </Panel>
@@ -401,7 +400,7 @@ export const SKILL_EXAMPLES: Record<string, SkillExample> = {
     good: (
       <Row>
         <Button variant="outline">
-          <RefreshIcon />
+          <RotateCwIcon />
           Press me
         </Button>
       </Row>
@@ -412,7 +411,7 @@ export const SKILL_EXAMPLES: Record<string, SkillExample> = {
           type="button"
           className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg bg-card px-3 text-ui font-medium shadow-raised transition-transform duration-150 active:scale-90 [&_svg]:size-4"
         >
-          <RefreshIcon />
+          <RotateCwIcon />
           Press me
         </button>
       </Row>

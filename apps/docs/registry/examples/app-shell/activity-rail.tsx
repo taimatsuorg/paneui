@@ -5,12 +5,12 @@ import * as React from "react"
 import {
   BellIcon,
   BookmarkIcon,
-  ChatIcon,
+  MessageCircleIcon,
   FolderIcon,
   InboxIcon,
   SettingsIcon,
   UsersIcon,
-} from "@paneui/ui/icons"
+} from "kubai-icons-react/line"
 import {
   AppShell,
   AppShellMain,
@@ -30,7 +30,7 @@ import {
 } from "@paneui/ui/components/app-shell"
 
 const SECTIONS = [
-  { id: "chat", label: "Messages", icon: <ChatIcon />, badge: 4 },
+  { id: "chat", label: "Messages", icon: <MessageCircleIcon />, badge: 4 },
   { id: "team", label: "People", icon: <UsersIcon /> },
   { id: "activity", label: "Activity", icon: <BellIcon /> },
   { id: "saved", label: "Saved", icon: <InboxIcon /> },
@@ -50,7 +50,6 @@ export default function AppShellActivityRailDemo() {
     <div className="w-full max-w-3xl">
       <AppShell variant="window" layout="inset" shortcut={null} className="h-120 w-full">
         <AppShellSidebar
-          panelClassName="p-0"
           rail={
             <AppShellRail aria-label="Workspace sections">
               <AppShellRailGroup>

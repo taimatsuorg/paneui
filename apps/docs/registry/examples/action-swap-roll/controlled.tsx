@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { CheckIcon, LoaderIcon, SendIcon } from "@paneui/ui/icons"
+import { CheckIcon, LoaderIcon, SendIcon } from "kubai-icons-react/line"
 import { ActionSwapRollButton } from "@paneui/ui/components/action-swap-roll"
 
 export default function ActionSwapRollControlled() {

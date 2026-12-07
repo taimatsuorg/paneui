@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { BellIcon, CreditCardIcon, GridIcon, PaletteIcon, ShieldIcon, UserIcon, UsersIcon } from "@paneui/ui/icons"
+import { BellIcon, CreditCardIcon, GridIcon, PaletteIcon, ShieldIcon, UserIcon, UsersIcon } from "kubai-icons-react/line"
 import { PageHeader, PageHeaderContent, PageHeaderDescription, PageHeaderTitle } from "@paneui/ui/components/page-header"
 import { SettingsNav, SettingsNavItem } from "@paneui/ui/components/settings-section"
 

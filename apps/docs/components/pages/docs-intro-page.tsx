@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 
-import { ArrowRightIcon } from "@paneui/ui/icons"
+import { ArrowRightIcon } from "kubai-icons-react/line"
 import { categoryIcons, categorySlug } from "@/components/docs/category-icons"
 import { Code, GuideH2, GuidePage, TextLink } from "@/components/docs/guide-page"
 import { InstallCommand } from "@/components/docs/install-command"

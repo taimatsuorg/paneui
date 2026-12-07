@@ -2,13 +2,13 @@
 
 import * as React from "react"
 
-import { ChatIcon, PanelRightIcon, TableIcon, TypeIcon } from "@paneui/ui/icons"
+import { MessageCircleIcon, PanelRightIcon, TableIcon, TypeIcon } from "kubai-icons-react/line"
 import { ToggleGroup, ToggleGroupItem, ToggleGroupItemIcon } from "@paneui/ui/components/toggle-group"
 
 const KINDS = [
   { value: "forms", label: "Forms", icon: <TypeIcon /> },
   { value: "data", label: "Data", icon: <TableIcon /> },
-  { value: "agent", label: "Agent", icon: <ChatIcon /> },
+  { value: "agent", label: "Agent", icon: <MessageCircleIcon /> },
   { value: "overlays", label: "Overlays", icon: <PanelRightIcon /> },
 ]
 

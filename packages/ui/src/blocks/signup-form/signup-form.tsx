@@ -5,7 +5,7 @@ import { useLocale, localeLabels, type LocaleLabels } from "@paneui/ui/component
 import * as React from "react"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 
-import { AlertCircleIcon, ArrowRightIcon, EyeIcon, EyeOffIcon } from "@paneui/ui/icons"
+import { CircleAlertIcon, ArrowRightIcon, EyeIcon, EyeOffIcon } from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
 import { StatefulButton, type ButtonState } from "@paneui/ui/components/button-stateful"
 import { Checkbox } from "@paneui/ui/components/checkbox"
@@ -66,7 +66,6 @@ function getStrengthLabels(l10n: LocaleLabels = localeLabels.en) {
   { label: l10n.strong, tone: "bg-success" },
 ])
 }
-
 
 /**
  * Composed sign-up form. A field is only flagged once it has been left (or on
@@ -282,7 +281,7 @@ function SignupForm({
               className="overflow-hidden"
             >
               <span className="flex items-center gap-2 rounded-xl bg-destructive/10 px-3 py-2 text-ui-sm text-destructive-text [&_svg]:size-4">
-                <AlertCircleIcon />
+                <CircleAlertIcon />
                 {formError}
               </span>
             </motion.p>

@@ -3,22 +3,18 @@
 import * as React from "react"
 
 import {
-  ChartIcon,
-  HomeFilledIcon,
+  ChartBarIcon,
   HomeIcon,
   SendIcon,
   ServerIcon,
-  SettingsFilledIcon,
   SettingsIcon,
-  UserFilledIcon,
   UserIcon,
-} from "@paneui/ui/icons"
+} from "kubai-icons-react/line"
 import { Badge } from "@paneui/ui/components/badge"
 import { Button } from "@paneui/ui/components/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@paneui/ui/components/card"
 import { Input } from "@paneui/ui/components/input"
 import { Label } from "@paneui/ui/components/label"
-import { MessageBubble, MessageBubbleGroup } from "@paneui/ui/components/message-bubble"
 import { Progress, ProgressLabel, ProgressValue } from "@paneui/ui/components/progress"
 import { SegmentedControl, SegmentedControlItem } from "@paneui/ui/components/segmented-control"
 import { Separator } from "@paneui/ui/components/separator"
@@ -45,13 +41,29 @@ import { useT, type Localized } from "@/lib/site-locale"
 export function Messages() {
   const t = useT()
   return (
-    <div className="flex flex-col gap-3">
-      <MessageBubbleGroup align="end">
-        <MessageBubble tone="primary">{t({ en: "Can you check the release before I ship?", zh: "发布前帮我检查一下？" })}</MessageBubble>
-      </MessageBubbleGroup>
-      <MessageBubbleGroup>
-        <MessageBubble>{t({ en: "Tests pass. One step needs your OK.", zh: "测试已通过，还有一步需要你确认。" })}</MessageBubble>
-      </MessageBubbleGroup>
+    <div className="flex flex-col gap-3.5">
+      <div className="flex justify-end">
+        <div className="max-w-[85%] rounded-2xl bg-secondary px-3.5 py-2 text-ui text-foreground">
+          {t({ en: "Can you check the release before I ship?", zh: "发布前帮我检查一下？" })}
+        </div>
+      </div>
+      <div className="flex flex-col gap-2">
+        <p className="text-ui leading-relaxed text-foreground">
+          {t({
+            en: "All 28 registry tests and 2,200 contrast pairs passed with zero regressions. One production step needs your approval.",
+            zh: "全部 28 项单测与 2,200 对对比度均已通过，零回归问题。还有一步生产发布需要你确认。",
+          })}
+        </p>
+        <div className="flex flex-wrap items-center gap-1.5 text-ui-xs text-muted-foreground">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-shell px-2.5 py-0.5 shadow-border">
+            <span aria-hidden className="size-1.5 rounded-full bg-success" />
+            <span className="tabular-nums">{t({ en: "28 tests passed", zh: "28 项测试通过" })}</span>
+          </span>
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-shell px-2.5 py-0.5 shadow-border">
+            <span className="tabular-nums">{t({ en: "Bundle -4.2 KB", zh: "体积 -4.2 KB" })}</span>
+          </span>
+        </div>
+      </div>
     </div>
   )
 }
@@ -88,9 +100,13 @@ export function Deploy() {
 export function Composer() {
   const t = useT()
   return (
-    <div className="flex items-center gap-2">
-      <Input aria-label={t({ en: "Message", zh: "消息" })} placeholder={t({ en: "Ask a follow-up", zh: "继续提问" })} className="flex-1" />
-      <Button size="icon" aria-label={t({ en: "Send", zh: "发送" })}>
+    <div className="frame-xl frame-p-1.5 flex items-center gap-1.5 bg-card shadow-raised">
+      <Input
+        aria-label={t({ en: "Message", zh: "消息" })}
+        placeholder={t({ en: "Ask a follow-up…", zh: "继续提问…" })}
+        className="flex-1 bg-transparent shadow-none focus-visible:ring-0"
+      />
+      <Button size="icon-sm" className="rounded-inner" aria-label={t({ en: "Send", zh: "发送" })}>
         <SendIcon className="rtl:-scale-x-100" />
       </Button>
     </div>
@@ -185,7 +201,7 @@ export function Usage() {
     <div className="flex flex-col gap-4 p-4 sm:p-6">
       <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
         <div className="flex items-center gap-2">
-          <ChartIcon size={16} className="text-muted-foreground" />
+          <ChartBarIcon size={16} className="text-muted-foreground" />
           <span className="text-ui-lg font-semibold">{t({ en: "Usage", zh: "用量" })}</span>
         </div>
         <SegmentedControl size="sm" value={range} onValueChange={(v) => setRange(String(v))} aria-label={t({ en: "Range", zh: "范围" })}>
@@ -254,11 +270,11 @@ export function Phone({ className }: { className?: string }) {
             </div>
           </div>
           <TabBar>
-            <TabBarItem icon={<HomeIcon />} activeIcon={<HomeFilledIcon />} label={t({ en: "Home", zh: "首页" })} active={tab === "home"} onClick={() => setTab("home")} />
-            <TabBarItem icon={<UserIcon />} activeIcon={<UserFilledIcon />} label={t({ en: "Profile", zh: "我的" })} active={tab === "profile"} onClick={() => setTab("profile")} />
+            <TabBarItem icon={<HomeIcon />} activeIcon={<HomeIcon variant="fill" />} label={t({ en: "Home", zh: "首页" })} active={tab === "home"} onClick={() => setTab("home")} />
+            <TabBarItem icon={<UserIcon />} activeIcon={<UserIcon variant="fill" />} label={t({ en: "Profile", zh: "我的" })} active={tab === "profile"} onClick={() => setTab("profile")} />
             <TabBarItem
               icon={<SettingsIcon />}
-              activeIcon={<SettingsFilledIcon />}
+              activeIcon={<SettingsIcon variant="fill" />}
               label={t({ en: "Settings", zh: "设置" })}
               active={tab === "settings"}
               onClick={() => setTab("settings")}

@@ -5,7 +5,7 @@ import { useLocale } from "@paneui/ui/components/locale-provider"
 import { useDirection } from "@base-ui/react/direction-provider"
 import { Popover as PopoverPrimitive } from "@base-ui/react/popover"
 
-import { XIcon } from "@paneui/ui/icons"
+import { XIcon } from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
 
 /*

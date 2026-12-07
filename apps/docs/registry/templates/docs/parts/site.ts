@@ -1,6 +1,6 @@
 import type * as React from "react"
 
-import { BoltIcon, LightbulbIcon, HomeIcon, KeyIcon, ServerIcon, ShieldIcon, TerminalSquareIcon } from "@paneui/ui/icons"
+import { ZapIcon, LightbulbIcon, HomeIcon, KeyIcon, ServerIcon, ShieldIcon, SquareTerminalIcon } from "kubai-icons-react/line"
 import type { CommandPaletteItem } from "@paneui/ui/blocks/command-palette/command-palette"
 
 /** Site content shared by every layout: sections (header tabs), their nav groups, search and the pager. */
@@ -33,7 +33,7 @@ export const SECTIONS: SectionData[] = [
     id: "reference",
     title: "Reference",
     description: "Every command, flag and setting in one place.",
-    icon: TerminalSquareIcon,
+    icon: SquareTerminalIcon,
     groups: [
       { label: "CLI", pages: [page("tessel run"), page("tessel approve"), page("tessel logs")] },
       { label: "Configuration", pages: [page("tessel.toml"), page("Environment")] },
@@ -50,7 +50,7 @@ export const SECTIONS: SectionData[] = [
     id: "integrations",
     title: "Integrations",
     description: "Run Tessel from CI and the tools your team already uses.",
-    icon: BoltIcon,
+    icon: ZapIcon,
     groups: [{ label: "CI", pages: [page("GitHub Actions"), page("Buildkite")] }],
   },
 ]
@@ -68,7 +68,7 @@ export const SEARCH_ITEMS: CommandPaletteItem[] = [
   { id: "github", label: "Install the GitHub app", group: "Getting started", icon: HomeIcon },
   { id: "approvals", label: "Approval policies", group: "Guides", icon: ShieldIcon, keywords: ["allow", "deny", "risk"] },
   { id: "sandboxes", label: "Sandbox images", group: "Guides", icon: ServerIcon },
-  { id: "ci", label: "Auto-fix GitHub Actions", group: "Integrations", icon: BoltIcon },
-  { id: "run", label: "tessel run", group: "Reference", icon: TerminalSquareIcon, keywords: ["cli"] },
+  { id: "ci", label: "Auto-fix GitHub Actions", group: "Integrations", icon: ZapIcon },
+  { id: "run", label: "tessel run", group: "Reference", icon: SquareTerminalIcon, keywords: ["cli"] },
   { id: "auth", label: "API authentication", group: "API", icon: KeyIcon, keywords: ["token"] },
 ]

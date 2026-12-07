@@ -1,4 +1,4 @@
-import { GridIcon, ListIcon } from "@paneui/ui/icons"
+import { GridIcon, ListIcon } from "kubai-icons-react/line"
 import { Tabs, TabsList, TabsPanel, TabsTab } from "@paneui/ui/components/tabs"
 
 export default function TabsIconOnly() {

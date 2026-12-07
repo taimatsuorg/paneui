@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { DirectionProvider } from "@base-ui/react/direction-provider"
-import { AlignLeftIcon, AlignRightIcon, BoldIcon, ItalicIcon, UnderlineIcon, AlignCenterIcon } from "@paneui/ui/icons"
+import { AlignLeftIcon, AlignRightIcon, BoldIcon, ItalicIcon, UnderlineIcon, AlignCenterIcon } from "kubai-icons-react/line"
 import { ToggleGroup, ToggleGroupItem } from "@paneui/ui/components/toggle-group"
 
 export default function ToggleGroupRtl() {

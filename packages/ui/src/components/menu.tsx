@@ -4,7 +4,7 @@ import * as React from "react"
 import { useDirection } from "@base-ui/react/direction-provider"
 import { Menu as MenuPrimitive } from "@base-ui/react/menu"
 
-import { CheckIcon, ChevronRightIcon } from "@paneui/ui/icons"
+import { CheckIcon, ChevronRightIcon } from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
 
 const Menu = MenuPrimitive.Root

@@ -228,7 +228,7 @@ test("switch supports track icons, pointer drag, and optimistic pending state wi
   assert.match(sw, /\brounded-full\b/)
 
   const published = JSON.parse(fs.readFileSync(path.join(root, "apps/docs/public/r/switch.json"), "utf8"))
-  assert.ok(published.registryDependencies.some((d) => /icons(\.json)?$/.test(d)))
+  assert.ok((published.dependencies ?? []).includes("kubai-icons-react"))
 })
 
 test("badge tinted variants use solid same-color fills without contrasting border rings", () => {
@@ -400,4 +400,166 @@ test("agent-workspace supports unpinned empty slot, ghost bot avatars, project c
   const previews = fs.readFileSync(path.join(root, "apps/docs/registry/templates/agent-workspace/parts/floating-previews.tsx"), "utf8")
   assert.match(previews, /\bbg-shell\b/)
   assert.match(previews, /ring-2 ring-primary\/50/)
+})
+
+test("resizable collapse sync, seam-free file/project trees, and updated agent-workspace chrome hold", () => {
+  const resizable = fs.readFileSync(path.join(root, "packages/ui/src/components/resizable.tsx"), "utf8")
+  assert.match(resizable, /\bcommitCollapsed\b/)
+  assert.match(resizable, /\bnotifiedCollapsedRef\b/)
+  assert.match(resizable, /resizePair\(start,\s*handleIndex,[^\n]+latest\.nextCollapsed\)/)
+
+  const fileTree = fs.readFileSync(path.join(root, "packages/ui/src/components/file-tree.tsx"), "utf8")
+  assert.match(fileTree, /depth === 0 \? guides : \[\.\.\.guides, !isLast\]/)
+  assert.doesNotMatch(fileTree, /row\.guides\.slice\(0,\s*-1\)/)
+  assert.match(fileTree, /<mask\s+id=\{elbowMaskId\}/)
+
+  const projectSidebar = fs.readFileSync(path.join(root, "packages/ui/src/blocks/project-sidebar/project-sidebar.tsx"), "utf8")
+  assert.match(projectSidebar, /<mask\s+id=\{elbowMaskId\}/)
+  assert.match(projectSidebar, /style=\{\{ top: 19 \}\}/)
+
+  const sidebar = fs.readFileSync(path.join(root, "apps/docs/registry/templates/agent-workspace/parts/workspace-sidebar.tsx"), "utf8")
+  assert.doesNotMatch(sidebar, /aria-label="Chats"/)
+  assert.match(sidebar, /data-slot="sidebar-brand"/)
+  assert.match(sidebar, /data-slot="sidebar-hosts-btn"/)
+  assert.doesNotMatch(sidebar, /hosts\.map[\s\S]{0,180}GeneratedAvatar/)
+  assert.match(sidebar, /data-slot="sidebar-help-btn"/)
+  assert.match(sidebar, /bg-info-subtle text-info-text/)
+  assert.match(sidebar, /data-slot="sidebar-settings-btn"/)
+
+  const settings = fs.readFileSync(path.join(root, "apps/docs/registry/templates/agent-workspace/parts/workspace-settings.tsx"), "utf8")
+  assert.doesNotMatch(settings, /SettingsSidebar\([\s\S]{0,180}onHideSidebar/)
+  assert.match(settings, /data-slot="settings-back-btn"[\s\S]{0,160}w-full/)
+
+  const dock = fs.readFileSync(path.join(root, "apps/docs/registry/templates/agent-workspace/parts/workspace-dock.tsx"), "utf8")
+  assert.doesNotMatch(dock, /\bpreviews\b/)
+})
+
+test("rounded-[inherit] preserves parent corner-shape for circular avatars and collapsed AppShell rails stay scrollbar-free and aligned", () => {
+  const globals = fs.readFileSync(path.join(root, "packages/tokens/styles/globals.css"), "utf8")
+  assert.match(globals, /:not\(\.rounded-\\\[inherit\\\]\)/)
+  assert.match(globals, /:not\(\[class\*="after:rounded-\[inherit\]"\]\)::after/)
+  assert.match(globals, /\[class\*="after:rounded-\[inherit\]"\]::after[\s\S]{0,40}corner-shape:\s*inherit;/)
+
+  const genTheme = fs.readFileSync(path.join(root, "tooling/scripts/gen-theme.mjs"), "utf8")
+  assert.match(genTheme, /:not\(\.rounded-\\\\\[inherit\\\\\]\)/)
+  assert.match(genTheme, /:not\(\[class\*="after:rounded-\[inherit\]"\]\)::after/)
+  assert.match(genTheme, /\[class\*="after:rounded-\[inherit\]"\]::after[\s\S]{0,60}"corner-shape":\s*"inherit"/)
+
+  const appShell = fs.readFileSync(path.join(root, "packages/ui/src/components/app-shell.tsx"), "utf8")
+  assert.match(appShell, /"--app-shell-sidebar-icon-width":\s*"3\.25rem"/)
+  assert.match(appShell, /data-slot="app-shell-sidebar-content"[\s\S]{0,220}\bscrollbar-none\b/)
+  assert.doesNotMatch(appShell, /data-slot="app-shell-sidebar-content"[\s\S]{0,220}\bscrollbar-hover\b/)
+  assert.match(appShell, /data-slot="app-shell-sidebar-search"[\s\S]{0,260}size-8 shrink-0[\s\S]{0,260}\[&_svg\]:size-4/)
+  assert.doesNotMatch(appShell, /data-slot="app-shell-sidebar-search"[\s\S]{0,260}bg-secondary\/80/)
+  assert.match(appShell, /"mx-auto size-8 shrink-0 justify-center rounded-inner-or-sm px-0"/)
+  assert.match(appShell, /collapsed \? "size-8" : "h-10 w-full"/)
+  assert.match(appShell, /showLabel \? "h-8 gap-1\.5 px-2\.5" : "size-8"/)
+  assert.match(appShell, /collapsed \? "mx-auto size-8 shrink-0 justify-center px-0" : "h-9 w-full min-w-0 gap-2 px-1\.5"/)
+  assert.doesNotMatch(appShell, /\bring-2 ring-primary\/30\b/)
+})
+
+test("cards use uniform shadow-border across all edges instead of bottom-weighted resting shadow-raised", () => {
+  const card = fs.readFileSync(path.join(root, "packages/ui/src/components/card.tsx"), "utf8")
+  assert.match(card, /default:\s*"bg-card shadow-border"/)
+  assert.match(card, /inset:\s*"[^"\n]*\bshadow-border\b/)
+  assert.match(card, /data-slot="card-panel"[\s\S]{0,160}\bshadow-border\b/)
+  assert.doesNotMatch(card, /\bshadow-raised(?!-hover)\b/)
+})
+
+test("global elevation tokens keep uniform edge symmetry without asymmetrical bottom strokes or 0.5px bevels", () => {
+  const tokens = ["shadow-border", "shadow-default", "shadow-lg", "shadow-xl", "skeuo-raised-hover", "skeuo-primary"]
+  const badLayer = /\b(?:0\s+1px\s+0|0\s+1px\s+2px|0\s+1px\s+3px|0\s+2px\s+4px|inset\s+0\s+0\.5px\s+0)\b/
+
+  const globalsBlocks = parseBlocks(fs.readFileSync(path.join(root, "packages/tokens/styles/globals.css"), "utf8"))
+  const manifest = JSON.parse(fs.readFileSync(path.join(root, "packages/registry/registry.json"), "utf8"))
+  const theme = manifest.items.find((item) => item.name === "theme")
+
+  for (const [label, vars] of [
+    ["globals.css (:root light)", mergeVars(globalsBlocks, (s) => s === ":root")],
+    ["globals.css (.dark)", mergeVars(globalsBlocks, (s) => s === ".dark")],
+    ["registry theme (light)", theme.cssVars.light],
+    ["registry theme (dark)", theme.cssVars.dark],
+  ]) {
+    for (const token of tokens) {
+      assert.doesNotMatch(vars[token], badLayer, `${label}: --${token} still has asymmetrical edge layer (${vars[token]})`)
+    }
+  }
+})
+
+test("refactored showcase unifies header navigation and global search, provides interactive homepage bands, filters the gallery, and syncs ComponentStudio URL state", () => {
+  const siteSearch = fs.readFileSync(path.join(root, "apps/docs/components/docs/site-search.ts"), "utf8")
+  for (const label of ["Docs", "Components", "Icons", "Templates"]) {
+    assert.match(siteSearch, new RegExp(`label:\\s*"${label}"`))
+  }
+
+  const landingChrome = fs.readFileSync(path.join(root, "apps/docs/components/landing/landing-chrome.tsx"), "utf8")
+  assert.match(landingChrome, /\bHEADER_LINKS\b/)
+  assert.match(landingChrome, /\bCommandPalette\b/)
+
+  const landingPage = fs.readFileSync(path.join(root, "apps/docs/components/landing/landing-page.tsx"), "utf8")
+  for (const band of ["WorkspaceStage", "Wall", "AgentBand", "TemplatesBand"]) {
+    assert.match(landingPage, new RegExp(`<${band}\\b`))
+  }
+
+  const gallery = fs.readFileSync(path.join(root, "apps/docs/components/pages/components-gallery-page.tsx"), "utf8")
+  assert.match(gallery, /\bGalleryCard\b/)
+  assert.match(gallery, /\baddCommand\b/)
+  assert.match(gallery, /\bEmptyState\b/)
+  assert.match(gallery, /Filter components/)
+
+  const studio = fs.readFileSync(path.join(root, "apps/docs/components/docs/component-studio.tsx"), "utf8")
+  assert.match(studio, /\bActionSwapBlurIcon\b/)
+  assert.match(studio, /\bsyncStudioUrl\b/)
+  assert.match(studio, /Copy install/)
+  assert.match(studio, /Share/)
+})
+
+test("docs tile utilities apply uniform squircle shape and docs SidebarNav uses clean fill alignment without tree guides", () => {
+  const docsCss = fs.readFileSync(path.join(root, "apps/docs/styles/globals.css"), "utf8")
+  assert.match(docsCss, /@supports \(corner-shape: squircle\)[\s\S]*?\.tile[\s\S]*?corner-shape:\s*squircle;/)
+
+  const docsNav = fs.readFileSync(path.join(root, "apps/docs/components/docs/docs-nav.tsx"), "utf8")
+  assert.match(docsNav, /indicator="fill"/)
+  for (const icon of ["FileIcon", "GridIcon", "MonitorIcon", "ClockIcon"]) {
+    assert.match(docsNav, new RegExp(`\\b${icon}\\b`))
+  }
+
+  const sidebarNav = fs.readFileSync(path.join(root, "packages/ui/src/components/sidebar-nav.tsx"), "utf8")
+  assert.match(sidebarNav, /!fill && isGroup[\s\S]{0,160}data-slot="sidebar-nav-guide"/)
+})
+test("app-shell window frame and inset main surface keep unbroken 1px borders across headers and split panes", () => {
+  const appShell = fs.readFileSync(path.join(root, "packages/ui/src/components/app-shell.tsx"), "utf8")
+  assert.match(
+    appShell,
+    /after:pointer-events-none after:absolute after:inset-0 after:z-40 after:rounded-\[inherit\] after:shadow-border/
+  )
+  assert.match(appShell, /frame-inner frame-border mt-\(--app-shell-band-top\) me-2 mb-2 border border-border bg-background/)
+  assert.match(appShell, /rounded-shell shadow-border max-lg:ms-1\.5/)
+  assert.match(appShell, /rounded-t-shell bg-background shadow-border/)
+  assert.match(
+    appShell,
+    /\[&:has\(>\[data-slot=sidebar\]\[data-side=left\]\[data-collapsible=offcanvas\]\)>\[data-slot=app-shell-main\]\]:ms-2/
+  )
+  assert.match(
+    appShell,
+    /\[&:has\(>\[data-slot=sidebar\]\[data-side=left\]\[data-collapsible=offcanvas\]\)>\[data-slot=app-shell-main\]\]:ms-1\.5/
+  )
+  assert.doesNotMatch(appShell, /inset-ring-\[0\.5px\]|inset-ring-shell-border/)
+})
+
+test("frame-hairline utility keeps 1px inset borders above opaque or interactive children in overflow-hidden frames", () => {
+  const globals = fs.readFileSync(path.join(root, "packages/tokens/styles/globals.css"), "utf8")
+  assert.match(
+    globals,
+    /@utility frame-hairline \{[\s\S]*?position:\s*relative;[\s\S]*?&::after \{[\s\S]*?box-shadow:\s*var\(--shadow-border\);[\s\S]*?\}/
+  )
+
+  for (const rel of [
+    "packages/ui/src/blocks/swipeable-list/swipeable-list.tsx",
+    "packages/ui/src/components/settings-section.tsx",
+    "packages/ui/src/blocks/email-editor/email-editor.tsx",
+  ]) {
+    const src = fs.readFileSync(path.join(root, rel), "utf8")
+    assert.match(src, /\bframe-hairline\b/, `${rel} should use frame-hairline`)
+  }
 })

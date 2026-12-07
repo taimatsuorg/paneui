@@ -10,7 +10,7 @@ import {
   TypeScript,
 } from "@ridemountainpig/svgl-react"
 
-import { TerminalSquareIcon } from "@paneui/ui/icons"
+import { SquareTerminalIcon } from "kubai-icons-react/line"
 import { BrandIcon } from "@paneui/ui/components/brand-icon"
 import { Input } from "@paneui/ui/components/input"
 import { ScrollArea } from "@paneui/ui/components/scroll-area"
@@ -26,7 +26,7 @@ const BUILT_IN: Extension[] = [
   { id: "css", name: "CSS", summary: "Completions and color previews", icon: <BrandIcon icon={CSS} color="brand" /> },
   { id: "md", name: "Markdown", summary: "Headings, lists and code fences", icon: <BrandIcon icon={{ light: MarkdownLight, dark: MarkdownDark }} color="current" /> },
   { id: "git", name: "Source control", summary: "Changes, discard and commit", icon: <BrandIcon icon={Git} color="brand" /> },
-  { id: "shell", name: "Terminal", summary: "A shell on the workspace files", icon: <TerminalSquareIcon /> },
+  { id: "shell", name: "Terminal", summary: "A shell on the workspace files", icon: <SquareTerminalIcon /> },
 ]
 
 /** Extensions view: the built-in language features, searchable, each with an on/off switch. */

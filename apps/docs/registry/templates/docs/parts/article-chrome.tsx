@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { ArrowLeftIcon, ArrowRightIcon, EditIcon, ThumbsDownIcon, ThumbsUpIcon } from "@paneui/ui/icons"
+import { ArrowLeftIcon, ArrowRightIcon, SquarePenIcon, ThumbsDownIcon, ThumbsUpIcon } from "kubai-icons-react/line"
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -51,7 +51,7 @@ export function ArticleHeader() {
           href="#"
           className="inline-flex items-center gap-1.5 rounded-sm transition-colors duration-150 outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
         >
-          <EditIcon size={14} />
+          <SquarePenIcon size={14} />
           Edit on GitHub
         </a>
       </div>

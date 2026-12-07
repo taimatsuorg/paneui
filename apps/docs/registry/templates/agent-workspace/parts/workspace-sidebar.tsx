@@ -5,21 +5,21 @@ import * as React from "react"
 import {
   CheckIcon,
   ChevronDownIcon,
-  ClockIcon,
-  EditIcon,
-  FolderIcon,
+  DownloadIcon,
+  SquarePenIcon,
+  CircleHelpIcon,
   InboxIcon,
   MoonIcon,
   MoreHorizontalIcon,
   MoreVerticalIcon,
-  PinFilledIcon,
   PinIcon,
   PlusIcon,
   SearchIcon,
+  ServerIcon,
   SettingsIcon,
   SidebarIcon,
   SlidersIcon,
-} from "@paneui/ui/icons"
+} from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
 import {
   ProjectSidebar,
@@ -39,8 +39,6 @@ import { ActionSwapBlurIcon } from "@paneui/ui/components/action-swap-blur"
 import { Button } from "@paneui/ui/components/button"
 import { EmptyState } from "@paneui/ui/components/empty-state"
 import { GeneratedAvatar } from "@paneui/ui/components/generated-avatar"
-import { HoverCard, HoverCardContent, HoverCardTrigger } from "@paneui/ui/components/hover-card"
-import { Loader } from "@paneui/ui/components/loader"
 import {
   Menu,
   MenuContent,
@@ -60,7 +58,6 @@ import type { CustomBot, HostProfile, WorkspaceProject, WorkspaceThread } from "
 const HOVER_GROUPS = {
   projects: "opacity-0 group-hover/projects:opacity-100 group-focus-within/projects:opacity-100 group-has-[[data-popup-open]]/projects:opacity-100",
   proj: "opacity-0 group-hover/proj:opacity-100 group-focus-within/proj:opacity-100 group-has-[[data-popup-open]]/proj:opacity-100",
-  chats: "opacity-0 group-hover/chats:opacity-100 group-focus-within/chats:opacity-100 group-has-[[data-popup-open]]/chats:opacity-100",
   bot: "opacity-0 group-hover/bot:opacity-100 group-focus-within/bot:opacity-100 group-has-[[data-popup-open]]/bot:opacity-100",
 } as const
 
@@ -88,10 +85,35 @@ function HeaderHoverAction({
   )
 }
 
+/** Footer icon button for Help & Support, adopting an info wash when an update is ready. */
+function SidebarHelpButton({
+  updateAvailable,
+  className,
+  ...props
+}: React.ComponentProps<"button"> & {
+  updateAvailable: boolean
+}) {
+  return (
+    <button
+      type="button"
+      data-slot="sidebar-help-btn"
+      data-update-available={updateAvailable ? "true" : "false"}
+      className={cn(
+        "inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-control-md text-ui font-medium transition-[box-shadow,background-color,color,opacity] duration-150 ease-out outline-none select-none focus-visible:ring-2 focus-visible:ring-ring [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='opacity-'])]:opacity-80",
+        updateAvailable
+          ? "bg-info-subtle text-info-text hover:bg-info/15 hover:text-info-text"
+          : "text-muted-foreground hover:bg-secondary hover:text-foreground aria-expanded:bg-secondary",
+        className,
+      )}
+      {...props}
+    />
+  )
+}
+
 function PinGlyphSwap({ pinned }: { pinned: boolean }) {
   return (
     <ActionSwapBlurIcon value={pinned ? "pinned" : "unpinned"}>
-      {pinned ? <PinFilledIcon /> : <PinIcon />}
+      {pinned ? <PinIcon variant="fill" /> : <PinIcon />}
     </ActionSwapBlurIcon>
   )
 }
@@ -106,18 +128,13 @@ function ThreadHoverPreview({
   updatedAtLabel?: string
 }) {
   return (
-    <div data-slot="thread-hover-preview" className="flex flex-col gap-1.5">
+    <div data-slot="thread-hover-preview" className="flex flex-col gap-1">
       <div className="text-ui font-medium text-pretty text-foreground">{title}</div>
-      {projectName && (
-        <div className="flex items-center gap-1.5 text-ui-xs text-muted-foreground">
-          <FolderIcon className="size-3.5 shrink-0" />
-          <span className="truncate">{projectName}</span>
+      {(projectName || updatedAtLabel) && (
+        <div className="text-ui-xs text-muted-foreground">
+          {[projectName, updatedAtLabel ?? "Updated just now"].filter(Boolean).join(" · ")}
         </div>
       )}
-      <div className="flex items-center gap-1.5 text-ui-xs text-muted-foreground">
-        <ClockIcon className="size-3.5 shrink-0" />
-        <span>{updatedAtLabel ?? "Updated just now"}</span>
-      </div>
     </div>
   )
 }
@@ -212,132 +229,8 @@ function ThreadRowActions({
   )
 }
 
-function ThreadRow({
-  thread,
-  active,
-  isSubChat,
-  isLastSubChat,
-  actions,
-  preview,
-  onSelect,
-}: {
-  thread: WorkspaceThread
-  active: boolean
-  isSubChat?: boolean
-  isLastSubChat?: boolean
-  actions?: React.ReactNode
-  preview?: React.ReactNode
-  onSelect: () => void
-}) {
-  const rowCardRef = React.useRef<HTMLDivElement>(null)
-  const rowButton = (
-    <button
-      type="button"
-      aria-current={active ? "page" : undefined}
-      onClick={onSelect}
-      className={cn(
-        "flex min-h-7.5 min-w-0 flex-1 cursor-pointer items-center gap-1.5 rounded-lg pe-2 text-start text-ui outline-none focus-visible:ring-2 focus-visible:ring-ring",
-        isSubChat ? "ps-2" : thread.projectId ? "ps-7" : "ps-2.5",
-        active ? "font-medium text-foreground" : "text-foreground/85 group-hover/thread:text-foreground",
-      )}
-    >
-      {thread.running ? (
-        <Loader variant="ring" size="sm" label="Running" className="size-3.5 shrink-0 text-success-text" />
-      ) : isSubChat ? (
-        <span className="inline-flex size-3.5 shrink-0 items-center justify-center rounded-full bg-primary/15 text-primary-text">
-          <CheckIcon className="size-2.5" />
-        </span>
-      ) : null}
-      <span className="min-w-0 flex-1 truncate">{thread.title}</span>
-      {thread.pinned && !thread.running && (
-        <PinFilledIcon
-          aria-label="Pinned"
-          className={cn(
-            "size-3 shrink-0 text-primary-text",
-            actions && "group-hover/thread:hidden group-focus-within/thread:hidden group-has-[[data-popup-open]]/thread:hidden",
-          )}
-        />
-      )}
-      {thread.unread && !thread.running && (
-        <span
-          aria-label="Unread"
-          className={cn(
-            "size-2 shrink-0 rounded-full bg-info",
-            actions && "group-hover/thread:hidden group-focus-within/thread:hidden group-has-[[data-popup-open]]/thread:hidden",
-          )}
-        />
-      )}
-      {thread.updatedLabel && (
-        <span
-          className={cn(
-            "shrink-0 font-mono text-ui-2xs text-muted-foreground tabular-nums",
-            actions && "group-hover/thread:hidden group-focus-within/thread:hidden group-has-[[data-popup-open]]/thread:hidden",
-          )}
-        >
-          {thread.updatedLabel}
-        </span>
-      )}
-    </button>
-  )
-
-  return (
-    <div className={cn("relative", isSubChat && "ps-3.5")}>
-      {isSubChat && (
-        <>
-          <span
-            aria-hidden="true"
-            className={cn(
-              "pointer-events-none absolute start-0 top-0 w-px bg-border",
-              isLastSubChat ? "h-2.25" : "bottom-0",
-            )}
-          />
-          <svg
-            aria-hidden="true"
-            width="12"
-            height="7"
-            viewBox="0 0 12 7"
-            fill="none"
-            className="pointer-events-none absolute start-0 top-2.25 text-border rtl:-scale-x-100"
-          >
-            <path d="M0.5 0a6 6 0 0 0 6 6H12" stroke="currentColor" />
-          </svg>
-        </>
-      )}
-
-      <div
-        ref={rowCardRef}
-        data-slot={isSubChat ? "sidebar-subchat" : "sidebar-chat"}
-        data-thread-id={thread.id}
-        data-active={active || undefined}
-        className={cn(
-          "group/thread flex min-h-7.5 w-full items-center gap-1 rounded-lg transition-[background-color,box-shadow,color] duration-150",
-          active ? "bg-card shadow-raised" : "hover:bg-fill-hover has-[[data-popup-open]]:bg-fill-hover",
-        )}
-      >
-        {preview ? (
-          <HoverCard>
-            <HoverCardTrigger variant="plain" delay={320} closeDelay={80} render={rowButton} />
-            <HoverCardContent side="right" sideOffset={14} align="start" anchor={rowCardRef} className="w-60 pointer-events-none">
-              {preview}
-            </HoverCardContent>
-          </HoverCard>
-        ) : (
-          rowButton
-        )}
-        {actions && (
-          <div
-            data-slot="sidebar-chat-actions"
-            className="hidden shrink-0 items-center gap-0.5 pe-1 group-hover/thread:flex group-focus-within/thread:flex group-has-[[data-popup-open]]/thread:flex"
-          >
-            {actions}
-          </div>
-        )}
-      </div>
-    </div>
-  )
-}
-
 export function WorkspaceSidebar({
+  sidebarOpen = true,
   hosts,
   activeHost,
   onSelectHost,
@@ -368,11 +261,14 @@ export function WorkspaceSidebar({
   onReplaceWithNew,
   onCopyEntity,
   onNewChat,
+  updateAvailable = false,
+  onToggleUpdateAvailable,
   onOpenSettings,
   onHideSidebar,
   onOpenPalette,
   onToggleTheme,
 }: {
+  sidebarOpen?: boolean
   hosts: HostProfile[]
   activeHost: HostProfile
   onSelectHost: (id: string) => void
@@ -403,6 +299,8 @@ export function WorkspaceSidebar({
   onReplaceWithNew: (target: { kind: "bot" | "thread"; id: string }) => void
   onCopyEntity: (target: { kind: "bot" | "thread"; id: string }, mode: "title" | "link" | "summary") => void
   onNewChat: (projectId: string | null) => void
+  updateAvailable?: boolean
+  onToggleUpdateAvailable?: () => void
   onOpenSettings: () => void
   onHideSidebar?: () => void
   onOpenPalette: () => void
@@ -410,7 +308,6 @@ export function WorkspaceSidebar({
 }) {
   const [showAllBots, setShowAllBots] = React.useState(false)
   const [projectsOpen, setProjectsOpen] = React.useState(true)
-  const [chatsOpen, setChatsOpen] = React.useState(true)
   const [showSubChats, setShowSubChats] = React.useState(true)
   const [collapsedParents, setCollapsedParents] = React.useState<Record<string, boolean>>({})
 
@@ -440,11 +337,6 @@ export function WorkspaceSidebar({
     }
     return map
   }, [visibleThreads])
-
-  const standaloneParents = React.useMemo(
-    () => visibleThreads.filter((t) => t.projectId === null && !t.parentId),
-    [visibleThreads],
-  )
 
   const threadActionsFor = (thread: WorkspaceThread) => (
     <ThreadRowActions
@@ -528,131 +420,26 @@ export function WorkspaceSidebar({
     )
   }
 
-  const renderThreadTree = (parent: WorkspaceThread) => {
-    const children = showSubChats ? (childrenByParent.get(parent.id) ?? []) : []
-    const subExpanded = !collapsedParents[parent.id]
-    const toggleSubs = () =>
-      setCollapsedParents((prev) => ({ ...prev, [parent.id]: !prev[parent.id] }))
-    return (
-      <div key={parent.id} className="flex flex-col gap-0.5">
-        <ThreadRow
-          thread={parent}
-          active={viewMode === "thread" && parent.id === activeThreadId}
-          onSelect={() => onSelectThread(parent.id)}
-          actions={threadActionsFor(parent)}
-          preview={
-            <ThreadHoverPreview
-              title={parent.title}
-              updatedAtLabel={parent.updatedAtLabel}
-            />
-          }
-        />
-        {children.length > 0 && (
-          <div className="flex flex-col gap-0.5">
-            <button
-              type="button"
-              aria-expanded={subExpanded}
-              aria-label={`Toggle ${children.length} sub-sessions`}
-              onClick={toggleSubs}
-              className={cn(
-                "inline-flex w-fit cursor-pointer items-center gap-1 rounded-md py-0.5 pe-2 text-ui-xs text-muted-foreground transition-colors duration-150 outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring",
-                parent.projectId ? "ps-7" : "ps-2.5",
-              )}
-            >
-              <ChevronDownIcon
-                className={cn(
-                  "size-3 shrink-0 transition-transform duration-150",
-                  !subExpanded && "-rotate-90 rtl:rotate-90",
-                )}
-              />
-              <span className="tabular-nums">{children.length} sub-sessions</span>
-            </button>
-            {subExpanded && (
-              <div
-                data-slot="sub-chats"
-                className={cn("flex flex-col gap-0.5", parent.projectId ? "ms-8.5" : "ms-4")}
-              >
-                {children.map((child, idx) => (
-                  <ThreadRow
-                    key={child.id}
-                    thread={child}
-                    active={viewMode === "thread" && child.id === activeThreadId}
-                    isSubChat
-                    isLastSubChat={idx === children.length - 1}
-                    onSelect={() => onSelectThread(child.id)}
-                    actions={threadActionsFor(child)}
-                    preview={
-                      <ThreadHoverPreview
-                        title={child.title}
-                        updatedAtLabel={child.updatedAtLabel}
-                      />
-                    }
-                  />
-                ))}
-              </div>
-            )}
-          </div>
-        )}
-      </div>
-    )
-  }
-
   return (
     <div className="flex h-full min-h-0 flex-col bg-shell select-none">
-      {/* Top host bar */}
+      {/* Top workspace row aligned on the exact centerline of ChatStage top bar */}
       <AppShellSidebarHeader data-slot="sidebar-top-bar">
         <div className="flex flex-col">
         <div className="flex h-11 shrink-0 items-center justify-between gap-2 border-b border-transparent px-3">
-          <Menu>
-            <MenuTrigger
-              render={
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  className="-ms-1.5 min-w-0"
-                  aria-label={`Host ${activeHost.name}`}
-                />
-              }
-            >
-              <span className="inline-flex min-w-0 items-center gap-2">
-                <GeneratedAvatar seed={activeHost.id} size="xs" />
-                <span className="truncate font-heading text-ui-lg font-semibold text-foreground">
-                  {activeHost.name}
-                </span>
-                <ChevronDownIcon className="size-3.5 shrink-0 text-muted-foreground" />
-              </span>
-            </MenuTrigger>
-            <MenuContent className="w-60" align="start">
-              <MenuGroup>
-                <MenuLabel>Hosts</MenuLabel>
-                {hosts.map((host) => (
-                  <MenuItem key={host.id} onClick={() => onSelectHost(host.id)}>
-                    <GeneratedAvatar seed={host.id} size="xs" />
-                    <div className="min-w-0 flex-1">
-                      <div className="truncate font-medium">{host.name}</div>
-                      <div className="truncate text-ui-xs text-muted-foreground">{host.role}</div>
-                    </div>
-                    {host.id === activeHost.id && <CheckIcon className="text-foreground" />}
-                  </MenuItem>
-                ))}
-              </MenuGroup>
-              <MenuSeparator />
-              <MenuGroup>
-                <MenuLabel>Preferences</MenuLabel>
-                <MenuItem onClick={onOpenPalette}>
-                  <SearchIcon />
-                  Command palette
-                  <MenuShortcut>⌘K</MenuShortcut>
-                </MenuItem>
-                <MenuItem onClick={onToggleTheme}>
-                  <MoonIcon />
-                  Toggle dark mode
-                </MenuItem>
-              </MenuGroup>
-            </MenuContent>
-          </Menu>
+          <button
+            type="button"
+            data-slot="sidebar-brand"
+            onClick={onOpenPalette}
+            aria-label="Open command palette"
+            className="inline-flex h-7 min-w-0 cursor-pointer items-center gap-2 rounded-lg px-2 text-start text-ui font-medium text-foreground transition-colors duration-150 outline-none hover:bg-fill-hover focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            <svg width={16} height={16} viewBox="0 0 24 24" fill="currentColor" aria-hidden className="size-4 shrink-0">
+              <path d="M6.5 20.352A10 10 0 1 1 9.5 21.682V17H12A5.5 5.5 0 1 0 6.5 11.5Z" />
+            </svg>
+            <span className="truncate leading-none">PaneUI</span>
+          </button>
 
-          {onHideSidebar && (
+          {onHideSidebar && sidebarOpen && (
             <Tooltip>
               <TooltipTrigger
                 render={
@@ -700,7 +487,7 @@ export function WorkspaceSidebar({
         </div>
       </AppShellSidebarHeader>
 
-      {/* Scrollable nav sections: Bots, Projects, Chats */}
+      {/* Scrollable nav sections: Bots and Projects */}
       <ScrollArea className="min-h-0 flex-1" viewportClassName="px-3 pb-4">
         <AppShellSidebarContent scrollable={false}>
           <div className="flex flex-col gap-4">
@@ -907,7 +694,7 @@ export function WorkspaceSidebar({
                             aria-label={`New chat in ${project.name}`}
                             onClick={() => onNewChat(project.id)}
                           >
-                            <EditIcon className="size-3.5" />
+                            <SquarePenIcon className="size-3.5" />
                           </HeaderHoverAction>
                         </>
                       }
@@ -922,83 +709,141 @@ export function WorkspaceSidebar({
             )}
           </AppShellSidebarGroup>
 
-          {/* Standalone Chats outside any project */}
-          <AppShellSidebarGroup aria-label="Chats">
-            <div
-              data-slot="chats-header"
-              className="group/chats flex h-7 items-center justify-between gap-1 rounded-lg px-2"
-            >
-              <button
-                type="button"
-                aria-expanded={chatsOpen}
-                onClick={() => setChatsOpen((v) => !v)}
-                className="flex min-w-0 cursor-pointer items-center gap-1 rounded-md py-0.5 text-ui-xs font-medium text-muted-foreground transition-colors duration-150 outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
-              >
-                <span>Chats</span>
-                <ChevronDownIcon
-                  data-slot="chats-collapse-icon"
-                  className={cn(
-                    "size-3.5 shrink-0 text-muted-foreground opacity-0 transition-[opacity,transform] duration-150 group-hover/chats:opacity-100 group-focus-within/chats:opacity-100",
-                    !chatsOpen && "-rotate-90 rtl:rotate-90",
-                  )}
-                />
-              </button>
-
-              <Tooltip>
-                <TooltipTrigger
-                  render={
-                    <HeaderHoverAction
-                      hoverGroup="chats"
-                      aria-label="New standalone chat"
-                      data-slot="standalone-new-chat-btn"
-                      onClick={() => onNewChat(null)}
-                    />
-                  }
-                >
-                  <EditIcon className="size-3.5" />
-                </TooltipTrigger>
-                <TooltipContent side="bottom">New standalone chat</TooltipContent>
-              </Tooltip>
-            </div>
-
-            {chatsOpen && (
-              <div className="flex flex-col gap-0.5">
-                {standaloneParents.length === 0 ? (
-                  <p className="px-2 py-1.5 text-ui-xs text-pretty text-muted-foreground">No standalone chats yet.</p>
-                ) : (
-                  standaloneParents.map(renderThreadTree)
-                )}
-              </div>
-            )}
-          </AppShellSidebarGroup>
+          {/* Standalone Chats outside any project removed */}
           </div>
         </AppShellSidebarContent>
       </ScrollArea>
 
-      {/* Pinned bottom-left settings button */}
-      <AppShellSidebarFooter>
-        <div className="flex h-9 items-center px-3">
-        <Tooltip>
-          <TooltipTrigger
-            render={
-              <Button
-                variant="ghost"
-                size="sm"
-                data-slot="sidebar-settings-btn"
-                aria-label="Open settings"
-                onClick={onOpenSettings}
-                className="-ms-1.5 self-start text-muted-foreground"
-              />
-            }
-          >
-            <SettingsIcon data-icon="inline-start" />
-            <span className="leading-none">Settings</span>
-          </TooltipTrigger>
-          <TooltipContent side="top" align="start">
-            Settings
-            <TooltipKbd>⌘,</TooltipKbd>
-          </TooltipContent>
-        </Tooltip>
+      {/* Pinned bottom controls: Hosts on far-left; Help & support / Update + Settings on far-right */}
+      <AppShellSidebarFooter className="pt-0">
+        <div data-slot="sidebar-footer-bar" className="flex h-11 items-center justify-between gap-1 px-3">
+          <Menu>
+            <Tooltip>
+              <TooltipTrigger
+                render={
+                  <MenuTrigger
+                    render={
+                      <Button
+                        variant="ghost"
+                        size="icon-sm"
+                        data-slot="sidebar-hosts-btn"
+                        aria-label={`Hosts (${activeHost.name})`}
+                        className="text-muted-foreground hover:text-foreground"
+                      />
+                    }
+                  />
+                }
+              >
+                <ServerIcon />
+              </TooltipTrigger>
+              <TooltipContent side="top" align="start">
+                Hosts · {activeHost.name}
+              </TooltipContent>
+            </Tooltip>
+            <MenuContent className="w-60" side="top" align="start">
+              <MenuGroup>
+                <MenuLabel>Hosts</MenuLabel>
+                {hosts.map((host) => (
+                  <MenuItem key={host.id} onClick={() => onSelectHost(host.id)}>
+                    <ServerIcon className="size-4 shrink-0 text-muted-foreground" />
+                    <div className="min-w-0 flex-1">
+                      <div className="truncate font-medium">{host.name}</div>
+                      <div className="truncate text-ui-xs text-muted-foreground">{host.role}</div>
+                    </div>
+                    {host.id === activeHost.id && <CheckIcon className="text-foreground" />}
+                  </MenuItem>
+                ))}
+              </MenuGroup>
+              <MenuSeparator />
+              <MenuGroup>
+                <MenuLabel>Preferences</MenuLabel>
+                <MenuItem onClick={onOpenPalette}>
+                  <SearchIcon />
+                  Command palette
+                  <MenuShortcut>⌘K</MenuShortcut>
+                </MenuItem>
+                <MenuItem onClick={onToggleTheme}>
+                  <MoonIcon />
+                  Toggle dark mode
+                </MenuItem>
+              </MenuGroup>
+            </MenuContent>
+          </Menu>
+
+          <div className="flex items-center gap-0.5">
+            <Menu>
+              <Tooltip>
+                <TooltipTrigger
+                  render={
+                    <MenuTrigger
+                      render={
+                        <SidebarHelpButton
+                          updateAvailable={updateAvailable}
+                          aria-label={updateAvailable ? "Update available" : "Help and support"}
+                        />
+                      }
+                    />
+                  }
+                >
+                  {updateAvailable ? <DownloadIcon /> : <CircleHelpIcon />}
+                </TooltipTrigger>
+                <TooltipContent side="top" align="end">
+                  {updateAvailable ? "Update available (v2.9.0)" : "Help & support"}
+                </TooltipContent>
+              </Tooltip>
+              <MenuContent className="w-56" side="top" align="end">
+                {updateAvailable && (
+                  <>
+                    <MenuGroup>
+                      <MenuLabel>Update ready</MenuLabel>
+                      <MenuItem onClick={onToggleUpdateAvailable}>
+                        <DownloadIcon className="text-info-text" />
+                        <span>Install update v2.9.0</span>
+                      </MenuItem>
+                    </MenuGroup>
+                    <MenuSeparator />
+                  </>
+                )}
+                <MenuGroup>
+                  <MenuLabel>Help &amp; support</MenuLabel>
+                  <MenuItem onClick={onOpenPalette}>
+                    <SearchIcon />
+                    <span>Keyboard shortcuts</span>
+                    <MenuShortcut>⌘K</MenuShortcut>
+                  </MenuItem>
+                  <MenuItem onClick={onToggleUpdateAvailable}>
+                    <DownloadIcon />
+                    <span>{updateAvailable ? "Dismiss update" : "Check for updates"}</span>
+                  </MenuItem>
+                  <MenuItem onClick={onOpenSettings}>
+                    <CircleHelpIcon />
+                    <span>About PaneUI · v2.8.0</span>
+                  </MenuItem>
+                </MenuGroup>
+              </MenuContent>
+            </Menu>
+
+            <Tooltip>
+              <TooltipTrigger
+                render={
+                  <Button
+                    variant="ghost"
+                    size="icon-sm"
+                    data-slot="sidebar-settings-btn"
+                    aria-label="Open settings"
+                    onClick={onOpenSettings}
+                    className="text-muted-foreground hover:text-foreground"
+                  />
+                }
+              >
+                <SettingsIcon />
+              </TooltipTrigger>
+              <TooltipContent side="top" align="end">
+                Settings
+                <TooltipKbd>⌘,</TooltipKbd>
+              </TooltipContent>
+            </Tooltip>
+          </div>
         </div>
       </AppShellSidebarFooter>
     </div>

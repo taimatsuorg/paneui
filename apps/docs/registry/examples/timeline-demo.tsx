@@ -1,6 +1,6 @@
 "use client"
 
-import { TrashIcon } from "@paneui/ui/icons"
+import { TrashIcon } from "kubai-icons-react/line"
 import { Button } from "@paneui/ui/components/button"
 import { Timeline, TimelineDescription, TimelineItem, TimelineTitle } from "@paneui/ui/components/timeline"
 

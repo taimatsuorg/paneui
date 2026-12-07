@@ -5,7 +5,7 @@ import { Switch as SwitchPrimitive } from "@base-ui/react/switch"
 import { cva, type VariantProps } from "class-variance-authority"
 
 import { useControlSize, type ControlSize } from "@paneui/core/control-size"
-import { CheckIcon, LoaderIcon } from "@paneui/ui/icons"
+import { CheckIcon, LoaderIcon } from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
 
 /*
@@ -312,7 +312,6 @@ function Switch({
           className="pointer-events-none absolute inset-0 flex items-center justify-between px-[calc((var(--switch-h)-0.625rem)/2)] text-primary-foreground [&_svg]:size-2.5"
         >
           <CheckIcon
-            weight="bold"
             className="opacity-0 transition-opacity duration-200 group-data-[drag=off]/switch:opacity-0 group-data-[drag=on]/switch:opacity-100 group-[:not([data-dragging])[data-checked]]/switch:opacity-100"
           />
           <span className="size-2 rounded-full opacity-100 inset-ring-[1.5px] inset-ring-muted-foreground transition-opacity duration-200 group-data-[drag=off]/switch:opacity-100 group-data-[drag=on]/switch:opacity-0 group-[:not([data-dragging])[data-checked]]/switch:opacity-0" />

@@ -6,7 +6,7 @@ import { Radio } from "@base-ui/react/radio"
 import { RadioGroup } from "@base-ui/react/radio-group"
 import { AnimatePresence, motion, useReducedMotion, type Transition } from "motion/react"
 
-import { ChatIcon, CheckIcon, XIcon } from "@paneui/ui/icons"
+import { MessageCircleIcon, CheckIcon, XIcon } from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
 import { StatefulButton } from "@paneui/ui/components/button-stateful"
 
@@ -48,7 +48,6 @@ function getMoods(l10n: LocaleLabels = localeLabels.en): { value: FeedbackMood; 
   { value: "love", emoji: "😍", label: l10n.loveIt },
 ])
 }
-
 
 // Overshoots a little on the way open, settles calmly on the way back.
 const OPEN: Transition = { type: "spring", stiffness: 340, damping: 26, mass: 0.8 }
@@ -250,7 +249,7 @@ function FloatingFeedback({
                   onClick={() => setStatus("open")}
                   className="inline-flex h-10 items-center gap-2 rounded-3xl px-4 text-ui font-medium whitespace-nowrap outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset [&_svg]:size-4"
                 >
-                  <ChatIcon />
+                  <MessageCircleIcon />
                   {label}
                 </button>
               )}

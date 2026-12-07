@@ -1,4 +1,4 @@
-import { InfoIcon } from "@paneui/ui/icons"
+import { InfoIcon } from "kubai-icons-react/line"
 import {
   MorphPopover,
   MorphPopoverContent,

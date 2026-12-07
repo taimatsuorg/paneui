@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { ChevronRightIcon, ListCollapseIcon, XIcon } from "@paneui/ui/icons"
+import { ChevronRightIcon, ListMinusIcon, XIcon } from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
 import { Button } from "@paneui/ui/components/button"
 import { getFileKind } from "@paneui/ui/components/file-tree"
@@ -129,7 +129,7 @@ export function SearchView({
     <div className="flex h-full min-w-0 flex-col">
       <SidebarHeader title="Search">
         <IconAction label="Collapse all" onClick={() => setCollapsed(new Set(found?.results.map((r) => r.path)))} disabled={!found?.results.length}>
-          <ListCollapseIcon />
+          <ListMinusIcon />
         </IconAction>
         <IconAction label="Clear results" onClick={() => setQuery("")} disabled={!query}>
           <XIcon />

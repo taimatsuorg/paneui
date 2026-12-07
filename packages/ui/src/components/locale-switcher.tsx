@@ -5,7 +5,7 @@ import * as React from "react"
 import { Button } from "@paneui/ui/components/button"
 import { useLocale } from "@paneui/ui/components/locale-provider"
 import { Menu, MenuContent, MenuGroup, MenuLabel, MenuLinkItem, MenuTrigger } from "@paneui/ui/components/menu"
-import { CheckIcon, GlobeIcon } from "@paneui/ui/icons"
+import { CheckIcon, GlobeIcon } from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
 
 /*

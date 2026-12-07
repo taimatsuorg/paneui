@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { ArrowDownIcon, ArrowUpIcon } from "@paneui/ui/icons"
+import { ArrowDownIcon, ArrowUpIcon } from "kubai-icons-react/line"
 import { Button } from "@paneui/ui/components/button"
 import { DigitSwap } from "@paneui/ui/components/digit-swap"
 

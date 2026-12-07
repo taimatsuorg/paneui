@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 
-import { ArrowLeftIcon, ArrowRightIcon } from "@paneui/ui/icons"
+import { ArrowLeftIcon, ArrowRightIcon } from "kubai-icons-react/line"
 import { CodeBlock } from "@paneui/ui/components/code-block"
 
 import { BlogTopBar, Container, TextLink } from "./parts/chrome"

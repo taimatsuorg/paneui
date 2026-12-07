@@ -1,4 +1,4 @@
-import { BoltIcon } from "@paneui/ui/icons"
+import { ZapIcon } from "kubai-icons-react/line"
 import { Badge, BadgeAvatar } from "@paneui/ui/components/badge"
 
 export default function BadgeDemo() {
@@ -10,7 +10,7 @@ export default function BadgeDemo() {
       </Badge>
       <Badge variant="success">7 days</Badge>
       <Badge variant="primary">
-        <BoltIcon />
+        <ZapIcon />
         Fast
       </Badge>
       <Badge variant="warning">Needs review</Badge>

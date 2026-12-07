@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { BotIcon } from "@paneui/ui/icons"
+import { BotIcon } from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
 import { AccentPresets } from "@paneui/ui/components/accent-picker"
 import { ToastProvider } from "@paneui/ui/components/toast"

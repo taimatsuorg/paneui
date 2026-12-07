@@ -1,6 +1,6 @@
 "use client"
 
-import { ArrowUpIcon } from "@paneui/ui/icons"
+import { ArrowUpIcon } from "kubai-icons-react/line"
 import { Button } from "@paneui/ui/components/button"
 import {
   SortableStack,

@@ -495,65 +495,6 @@ export const INITIAL_THREADS: WorkspaceThread[] = [
       },
     ],
   },
-  {
-    id: "thread-chat-markdown",
-    botId: "docs-writer",
-    projectId: null,
-    title: "Compare streaming markdown parsers",
-    updatedLabel: "40m",
-    updatedAtLabel: "Updated Dec 2, 15:35",
-    sources: [
-      {
-        id: "src-md-web",
-        label: "Web search",
-        kind: "web",
-        url: "https://directory.staging.local/billing",
-      },
-    ],
-    entries: [
-      {
-        id: "e-u-5",
-        kind: "user",
-        text: "Evaluate incremental table and fenced code block buffering outside any project repo.",
-      },
-      {
-        id: "e-asst-5",
-        kind: "assistant",
-        text: "Buffering incomplete fenced code blocks until the closing fence avoids layout jitter while streaming inline spans progressively.",
-        at: now - 2_400_000,
-      },
-    ],
-  },
-  {
-    id: "thread-chat-copy",
-    botId: "craft",
-    projectId: null,
-    title: "Draft release changelog copy",
-    updatedLabel: "1h",
-    updatedAtLabel: "Updated Dec 2, 14:40",
-    unread: true,
-    sources: [
-      {
-        id: "src-copy-readme",
-        label: "README.md",
-        kind: "file",
-        filePath: "README.md",
-      },
-    ],
-    entries: [
-      {
-        id: "e-u-6",
-        kind: "user",
-        text: "Keep release highlights concise and scannable for the v2.8 registry update.",
-      },
-      {
-        id: "e-asst-6",
-        kind: "assistant",
-        text: "Prepared crisp two-clause entries focusing on host switching, custom bot pinning and project sub-chats.",
-        at: now - 3_600_000,
-      },
-    ],
-  },
 ]
 
 export const DEMO_FILES = [

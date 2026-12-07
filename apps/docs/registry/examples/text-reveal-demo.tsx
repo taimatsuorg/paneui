@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { RefreshIcon } from "@paneui/ui/icons"
+import { RotateCwIcon } from "kubai-icons-react/line"
 import { Button } from "@paneui/ui/components/button"
 import { TextReveal } from "@paneui/ui/components/text-reveal"
 
@@ -25,7 +25,7 @@ export default function TextRevealDemo() {
         />
       </div>
       <Button variant="secondary" size="sm" onClick={() => setRun((r) => r + 1)}>
-        <RefreshIcon data-icon="inline-start" />
+        <RotateCwIcon data-icon="inline-start" />
         Replay
       </Button>
     </div>

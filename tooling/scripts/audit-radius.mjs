@@ -119,7 +119,9 @@ function measure({ tol, maxInset, phase }) {
     return /(auto|scroll)/.test(c.overflowY + c.overflowX) && (n.scrollHeight > n.clientHeight + 1 || n.scrollWidth > n.clientWidth + 1)
   }
   const radii = (el, cs, r) => {
-    const w = r.width, h = r.height, cap = Math.min(w, h) / 2
+    const w = el.offsetWidth > 0 ? el.offsetWidth : r.width
+    const h = el.offsetHeight > 0 ? el.offsetHeight : r.height
+    const cap = Math.min(w, h) / 2
     const c = (v) => Math.min(px(v, w), cap)
     return {
       tl: c(cs.borderTopLeftRadius),
@@ -211,11 +213,13 @@ function measure({ tol, maxInset, phase }) {
     if (!anc) continue
     if (isRound(rr)) continue // pills, avatars, dots: intentional
     const elRounded = rr.tl + rr.tr + rr.br + rr.bl > 0
+    const sx = anc.offsetWidth > 0 && ar.width > 0 ? ar.width / anc.offsetWidth : 1
+    const sy = anc.offsetHeight > 0 && ar.height > 0 ? ar.height / anc.offsetHeight : 1
     const corners = [
-      ["tl", r.left - ar.left, r.top - ar.top],
-      ["tr", ar.right - r.right, r.top - ar.top],
-      ["br", ar.right - r.right, ar.bottom - r.bottom],
-      ["bl", r.left - ar.left, ar.bottom - r.bottom],
+      ["tl", (r.left - ar.left) / sx, (r.top - ar.top) / sy],
+      ["tr", (ar.right - r.right) / sx, (r.top - ar.top) / sy],
+      ["br", (ar.right - r.right) / sx, (ar.bottom - r.bottom) / sy],
+      ["bl", (r.left - ar.left) / sx, (ar.bottom - r.bottom) / sy],
     ]
     const clips = acs.overflow !== "visible" || acs.overflowX !== "visible" || acs.overflowY !== "visible"
     const bad = []

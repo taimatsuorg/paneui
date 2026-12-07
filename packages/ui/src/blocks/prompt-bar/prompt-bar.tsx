@@ -4,7 +4,7 @@ import * as React from "react"
 import { useLocale } from "@paneui/ui/components/locale-provider"
 import { AnimatePresence, motion } from "motion/react"
 
-import { ArrowUpIcon, AttachIcon, MicIcon, StopIcon } from "@paneui/ui/icons"
+import { ArrowUpIcon, PaperclipIcon, MicIcon, StopIcon } from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
 import { Button } from "@paneui/ui/components/button"
 
@@ -62,7 +62,7 @@ export function PromptBar({
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-1">
           <Button type="button" variant="ghost" size="icon-sm" className="rounded-full" aria-label={l10n.attach}>
-            <AttachIcon />
+            <PaperclipIcon />
           </Button>
           <Button type="button" variant="ghost" size="icon-sm" className="rounded-full" aria-label={l10n.voice}>
             <MicIcon />

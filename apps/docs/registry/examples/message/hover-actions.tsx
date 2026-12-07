@@ -1,4 +1,4 @@
-import { CopyIcon, EditIcon, RefreshIcon } from "@paneui/ui/icons"
+import { CopyIcon, SquarePenIcon, RotateCwIcon } from "kubai-icons-react/line"
 import { Message, MessageAction, MessageActions, MessageBubble, MessageContent, MessageList } from "@paneui/ui/components/message"
 
 export default function MessageHoverActions() {
@@ -9,7 +9,7 @@ export default function MessageHoverActions() {
           <MessageBubble tone="primary">Translate “see you Friday” into Japanese.</MessageBubble>
           <MessageActions>
             <MessageAction label="Edit">
-              <EditIcon />
+              <SquarePenIcon />
             </MessageAction>
           </MessageActions>
         </MessageContent>
@@ -22,7 +22,7 @@ export default function MessageHoverActions() {
               <CopyIcon />
             </MessageAction>
             <MessageAction label="Regenerate">
-              <RefreshIcon />
+              <RotateCwIcon />
             </MessageAction>
           </MessageActions>
         </MessageContent>

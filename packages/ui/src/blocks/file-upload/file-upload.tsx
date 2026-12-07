@@ -5,14 +5,14 @@ import { useLocale, localeLabels, type LocaleLabels } from "@paneui/ui/component
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 
 import {
-  AlertCircleIcon,
+  CircleAlertIcon,
   CheckIcon,
   FileIcon,
   ImageIcon,
-  RefreshIcon,
+  RotateCwIcon,
   UploadIcon,
   XIcon,
-} from "@paneui/ui/icons"
+} from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
 
 export type FileUploadStatus = "queued" | "uploading" | "success" | "error"
@@ -68,7 +68,6 @@ function getStatusLabel(l10n: LocaleLabels = localeLabels.en): Record<FileUpload
   error: l10n.toolFailed,
 })
 }
-
 
 export function formatBytes(bytes: number) {
   if (!Number.isFinite(bytes) || bytes <= 0) return "0 B"
@@ -177,7 +176,7 @@ function StatusBadge({ status }: { status: FileUploadStatus }) {
           )}
         >
           {status === "success" && <CheckIcon size={13} />}
-          {status === "error" && <AlertCircleIcon size={13} />}
+          {status === "error" && <CircleAlertIcon size={13} />}
           {statusLabel[status]}
         </motion.span>
       </AnimatePresence>
@@ -258,7 +257,7 @@ function FileUploadRow({
             aria-label={l10n.retryNamed(item.name)}
             className="inline-flex size-8 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-[background-color,color,scale] duration-150 ease-out outline-none hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50"
           >
-            <RefreshIcon size={15} />
+            <RotateCwIcon size={15} />
           </button>
         )}
         <button
@@ -343,7 +342,7 @@ export function FileUpload({
           if (controllers.current.get(item.id) === controller) controllers.current.delete(item.id)
         })
     },
-    [patch]
+    [patch, l10n.uploadFailed]
   )
 
   // Drive queued items when an upload handler is provided. Items without a `file` are still

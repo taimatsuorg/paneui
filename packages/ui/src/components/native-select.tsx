@@ -3,7 +3,7 @@
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 
-import { ChevronsUpDownIcon } from "@paneui/ui/icons"
+import { ChevronsUpDownIcon } from "kubai-icons-react/line"
 import { useControlSize } from "@paneui/core/control-size"
 import { cn } from "@paneui/ui/lib/utils"
 

@@ -23,6 +23,12 @@
   box-shadow: var(--shadow-border);
 }
 
+@supports (corner-shape: squircle) {
+  .tile {
+    corner-shape: squircle;
+  }
+}
+
 @utility tile-label {
   font-size: 0.8125rem;
   line-height: 1.25rem;

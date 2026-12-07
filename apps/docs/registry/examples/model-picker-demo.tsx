@@ -3,7 +3,7 @@
 import * as React from "react"
 import { ClaudeAI, Gemini, OpenAIDark, OpenAILight } from "@ridemountainpig/svgl-react"
 
-import { ShieldIcon } from "@paneui/ui/icons"
+import { ShieldIcon } from "kubai-icons-react/line"
 import { BrandIcon } from "@paneui/ui/components/brand-icon"
 import { EffortPicker, ModelPicker, ModePicker } from "@paneui/ui/components/model-picker"
 

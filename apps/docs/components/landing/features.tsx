@@ -17,7 +17,7 @@ export function AccentControls({ className }: { className?: string }) {
   }))
   return (
     <div className={cn("flex flex-wrap items-center gap-3", className)}>
-      <div className="flex h-8 items-center rounded-control border border-border bg-card px-3">
+      <div className="flex h-8 items-center rounded-control bg-card px-3 shadow-border">
         <SwatchPicker
           aria-label={t({ en: "Accent", zh: "主题色" })}
           swatches={swatches}

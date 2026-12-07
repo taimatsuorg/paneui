@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { BookmarkIcon, ChatIcon, HeartIcon, LinkIcon, SendIcon } from "@paneui/ui/icons"
+import { BookmarkIcon, MessageCircleIcon, HeartIcon, LinkIcon, SendIcon } from "kubai-icons-react/line"
 import {
   ExpandableActionBar,
   type ExpandableActionBarItem,
@@ -10,7 +10,7 @@ import {
 
 const items: ExpandableActionBarItem[] = [
   { id: "like", label: "Like", icon: <HeartIcon />, shortcut: "L" },
-  { id: "reply", label: "Reply", icon: <ChatIcon />, badge: 3, shortcut: "R" },
+  { id: "reply", label: "Reply", icon: <MessageCircleIcon />, badge: 3, shortcut: "R" },
   { id: "save", label: "Save", icon: <BookmarkIcon /> },
   { id: "share", label: "Share", icon: <SendIcon className="rtl:-scale-x-100" /> },
   { id: "copy", label: "Copy link", icon: <LinkIcon /> },

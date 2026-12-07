@@ -1,4 +1,4 @@
-import { CalendarDaysIcon, FileIcon, InboxIcon } from "@paneui/ui/icons"
+import { CalendarDaysIcon, FileIcon, InboxIcon } from "kubai-icons-react/line"
 import { Citation, CitationGroup, Citations, type CitationSource } from "@paneui/ui/components/citations"
 
 const SOURCES: CitationSource[] = [

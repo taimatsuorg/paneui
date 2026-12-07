@@ -4,21 +4,19 @@ import * as React from "react"
 
 import {
   BotIcon,
-  ChatIcon,
+  MessageCircleIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
   ClipboardListIcon,
   ClockIcon,
-  EditIcon,
-  FolderIcon,
+  SquarePenIcon,
   HomeIcon,
   InboxIcon,
   LightbulbIcon,
   ServerIcon,
-  ShapesIcon,
   SparklesIcon,
-  WarningIcon,
-} from "@paneui/ui/icons"
+  TriangleAlertIcon,
+} from "kubai-icons-react/line"
 import {
   AppShell,
   AppShellMain,
@@ -41,23 +39,20 @@ import { Button } from "@paneui/ui/components/button"
 const FAVORITES = [
   { id: "prep", label: "Preparedness reviews", icon: <ClipboardListIcon /> },
   { id: "compute", label: "Compute and capacity plan", icon: <ServerIcon /> },
-  { id: "safety", label: "Safety review queue", icon: <WarningIcon /> },
-  { id: "evals", label: "Evaluation results", icon: <ShapesIcon /> },
+  { id: "safety", label: "Safety review queue", icon: <TriangleAlertIcon /> },
   { id: "launch", label: "Model launch tracker", icon: <SparklesIcon /> },
 ]
 
 const AGENTS = [
   { id: "policy", label: "Usage policy triage", icon: <InboxIcon /> },
-  { id: "watcher", label: "Eval regression watcher", icon: <ClockIcon /> },
   { id: "triage", label: "Finding triage assistant", icon: <BotIcon /> },
-  { id: "drafter", label: "System card drafter", icon: <FolderIcon /> },
   { id: "synthesis", label: "Research synthesis", icon: <LightbulbIcon /> },
 ]
 
 const QUICK_TABS = [
   { id: "home", label: "Home", icon: <HomeIcon /> },
   { id: "recent", label: "History", icon: <ClockIcon /> },
-  { id: "chat", label: "Threads", icon: <ChatIcon /> },
+  { id: "chat", label: "Threads", icon: <MessageCircleIcon /> },
   { id: "launches", label: "Launches", icon: <SparklesIcon /> },
 ]
 
@@ -74,7 +69,7 @@ export default function AppShellAiWorkspaceDemo() {
       <AppShell variant="window" layout="split" shortcut={null} className="h-124 w-full">
         <AppShellSidebar collapsible="icon">
           <AppShellSidebarHeader>
-            <div className="flex h-7 items-center justify-between gap-1 px-1 group-data-[state=collapsed]/sidebar:justify-center">
+            <div className="flex h-8 items-center justify-between gap-1 px-1 group-data-[state=collapsed]/sidebar:justify-center group-data-[state=collapsed]/sidebar:px-0">
               <div className="flex items-center gap-2 group-data-[state=collapsed]/sidebar:hidden">
                 <AppShellWindowControls />
                 <AppShellTrigger />
@@ -87,7 +82,7 @@ export default function AppShellAiWorkspaceDemo() {
                   <InboxIcon />
                 </Button>
                 <Button variant="ghost" size="icon-sm" aria-label="New thread" className="text-muted-foreground">
-                  <EditIcon />
+                  <SquarePenIcon />
                 </Button>
               </div>
             </div>

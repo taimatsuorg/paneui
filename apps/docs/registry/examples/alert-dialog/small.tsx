@@ -1,4 +1,4 @@
-import { LogOutIcon } from "@paneui/ui/icons"
+import { LogOutIcon } from "kubai-icons-react/line"
 import {
   AlertDialog,
   AlertDialogAction,

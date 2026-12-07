@@ -1,7 +1,7 @@
 "use client"
 
 import { useT } from "@/lib/site-locale"
-import { CloudIcon, HomeIcon, PaletteIcon, PlugIcon, SettingsIcon } from "@paneui/ui/icons"
+import { CloudIcon, HomeIcon, PaletteIcon, PlugIcon, SettingsIcon } from "kubai-icons-react/line"
 import { Badge } from "@paneui/ui/components/badge"
 import { SidebarNav, SidebarNavContent, SidebarNavLink, SidebarNavList, SidebarNavSection } from "@paneui/ui/components/sidebar-nav"
 

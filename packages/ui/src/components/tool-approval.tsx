@@ -3,7 +3,7 @@
 import * as React from "react"
 import { AnimatePresence, animate, motion, useReducedMotion, type AnimationPlaybackControls } from "motion/react"
 
-import { CheckIcon, ChevronDownIcon, ShieldIcon, UndoIcon, WarningIcon } from "@paneui/ui/icons"
+import { CheckIcon, ChevronDownIcon, ShieldIcon, UndoIcon, TriangleAlertIcon } from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
 import { ActionSwapRollText } from "@paneui/ui/components/action-swap-roll"
 import { Button } from "@paneui/ui/components/button"
@@ -226,7 +226,7 @@ function ToolApproval({
   const argsLang: CodeLanguage = typeof args === "string" ? argsLanguage : "json"
   const riskInfo = RISK[risk]
   const showAlways = allowAlways ?? rememberKey != null
-  const tileIcon = icon ?? (risk === "high" ? <WarningIcon /> : <ShieldIcon />)
+  const tileIcon = icon ?? (risk === "high" ? <TriangleAlertIcon /> : <ShieldIcon />)
   const lineTitle =
     resultTitle ??
     (titleProp === undefined ? tool : typeof titleProp === "string" ? titleProp.replace(/\s*[?？]$/, "") : titleProp)

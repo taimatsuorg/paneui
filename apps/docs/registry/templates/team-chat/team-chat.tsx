@@ -3,12 +3,12 @@
 import * as React from "react"
 
 import {
-  AttachIcon,
+  PaperclipIcon,
   BellIcon,
   BoldIcon,
-  ChatIcon,
+  MessageCircleIcon,
   CodeIcon,
-  EditIcon,
+  SquarePenIcon,
   InboxIcon,
   MoreHorizontalIcon,
   SearchIcon,
@@ -17,7 +17,7 @@ import {
   ThumbsUpIcon,
   UsersIcon,
   XIcon,
-} from "@paneui/ui/icons"
+} from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
 import { Button } from "@paneui/ui/components/button"
 import { GeneratedAvatarImage } from "@paneui/ui/components/generated-avatar"
@@ -247,7 +247,7 @@ function MessageRow({ message, grouped, handlers }: { message: ChatMessage; grou
           </MessageAction>
           {handlers.onOpenThread && (
             <MessageAction label="Reply in thread" onClick={() => handlers.onOpenThread?.(message.id)}>
-              <ChatIcon />
+              <MessageCircleIcon />
             </MessageAction>
           )}
           <MessageAction label="More">
@@ -335,7 +335,7 @@ function Composer({ placeholder, onSend, autoFocus }: { placeholder: string; onS
       />
       <div className="flex items-center gap-0.5">
         <IconAction label="Attach" type="button">
-          <AttachIcon />
+          <PaperclipIcon />
         </IconAction>
         <IconAction label="Bold" type="button" onClick={() => wrap("**")}>
           <BoldIcon />
@@ -454,6 +454,14 @@ export function TeamChatApp({ initial = CONVERSATIONS }: { initial?: Conversatio
   const [conversations, setConversations] = React.useState(initial)
   const [activeId, setActiveId] = React.useState(initial.find((c) => c.id === "design")?.id ?? initial[0]!.id)
   const [threadId, setThreadId] = React.useState<string | null>(null)
+  React.useEffect(() => {
+    // On desktop viewports, open the active channel's first thread so the 3-pane layout feels balanced.
+    if (window.matchMedia("(min-width: 1024px)").matches) {
+      const initialActive = initial.find((c) => c.id === "design") ?? initial[0]
+      const firstThreaded = initialActive?.messages.find((m) => (m.replies?.length ?? 0) > 0)
+      if (firstThreaded) setThreadId(firstThreaded.id)
+    }
+  }, [initial])
   const [sidebarOpen, setSidebarOpen] = React.useState(true)
   const [query, setQuery] = React.useState("")
   const [tapped, setTapped] = React.useState<string | null>(null)
@@ -531,7 +539,7 @@ export function TeamChatApp({ initial = CONVERSATIONS }: { initial?: Conversatio
                   >
                     {WORKSPACE.initials}
                   </span>
-                  <AppShellRailItem label="Home" icon={<ChatIcon />} shortcut="⌘1" active badge={unread || undefined} />
+                  <AppShellRailItem label="Home" icon={<MessageCircleIcon />} shortcut="⌘1" active badge={unread || undefined} />
                   <AppShellRailItem label="Direct messages" icon={<UsersIcon />} shortcut="⌘2" />
                   <AppShellRailItem label="Activity" icon={<BellIcon />} shortcut="⌘3" />
                   <AppShellRailItem label="Later" icon={<InboxIcon />} shortcut="⌘4" />
@@ -550,7 +558,7 @@ export function TeamChatApp({ initial = CONVERSATIONS }: { initial?: Conversatio
               <div className="flex h-12 items-center justify-between ps-1">
                 <span className="truncate text-ui-lg font-semibold">{WORKSPACE.name}</span>
                 <IconAction label="New message">
-                  <EditIcon />
+                  <SquarePenIcon />
                 </IconAction>
               </div>
               <InputGroup size="sm">

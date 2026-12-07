@@ -20,7 +20,7 @@ import {
   BracesIcon,
   CopyIcon,
   DownloadIcon,
-  EditIcon,
+  SquarePenIcon,
   EyeIcon,
   GitBranchIcon,
   Heading1Icon,
@@ -36,14 +36,14 @@ import {
   CircleDotIcon,
   Columns2Icon,
   RectangleHorizontalIcon,
-  RefreshIcon,
-  Rows2Icon,
+  RotateCwIcon,
+  RowsIcon,
   SmartphoneIcon,
   TrashIcon,
   TypeIcon,
   UploadIcon,
   QuoteIcon,
-} from "@paneui/ui/icons"
+} from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
 import {
   Column,
@@ -106,9 +106,9 @@ export function getEmailSlashItems(l10n: LocaleLabels = localeLabels.en): SlashI
   { id: "footer", title: l10n.footer, description: l10n.smallPrintAddressUnsubscribe, group: l10n.blocks, icon: icon(PanelBottomIcon), keywords: ["unsubscribe", "address"], command: ({ editor, range }) => editor.chain().focus().deleteRange(range).insertFooter().run() },
   { id: "columns-2", title: l10n.twoColumns, description: l10n.sideBySideContent, group: l10n.layout, icon: icon(Columns2Icon), keywords: ["grid", "columns"], command: ({ editor, range }) => editor.chain().focus().deleteRange(range).insertColumns(2).run() },
   { id: "columns-3", title: l10n.threeColumns, description: l10n.threeAcross, group: l10n.layout, icon: icon(Columns2Icon), keywords: ["grid", "columns"], command: ({ editor, range }) => editor.chain().focus().deleteRange(range).insertColumns(3).run() },
-  { id: "section", title: l10n.section, description: l10n.tintedBoxAroundBlocks, group: l10n.layout, icon: icon(Rows2Icon), keywords: ["container", "box", "card"], command: ({ editor, range }) => editor.chain().focus().deleteRange(range).insertSection().run() },
+  { id: "section", title: l10n.section, description: l10n.tintedBoxAroundBlocks, group: l10n.layout, icon: icon(RowsIcon), keywords: ["container", "box", "card"], command: ({ editor, range }) => editor.chain().focus().deleteRange(range).insertSection().run() },
   { id: "show-if", title: l10n.showIf, description: l10n.onlyWhenAVariableIsSet, group: l10n.logic, icon: icon(GitBranchIcon), keywords: ["condition", "if"], command: ({ editor, range }) => editor.chain().focus().deleteRange(range).insertShowIf().run() },
-  { id: "repeat", title: l10n.repeat, description: l10n.oncePerItemOfAList, group: l10n.logic, icon: icon(RefreshIcon), keywords: ["loop", "each", "for"], command: ({ editor, range }) => editor.chain().focus().deleteRange(range).insertRepeat().run() },
+  { id: "repeat", title: l10n.repeat, description: l10n.oncePerItemOfAList, group: l10n.logic, icon: icon(RotateCwIcon), keywords: ["loop", "each", "for"], command: ({ editor, range }) => editor.chain().focus().deleteRange(range).insertRepeat().run() },
 ])
 }
 
@@ -632,12 +632,12 @@ export function EmailEditor({
   return (
     <div
       data-slot="email-editor"
-      className={cn("flex min-h-0 flex-col overflow-hidden rounded-xl bg-card text-card-foreground shadow-raised", className)}
+      className={cn("frame-hairline flex min-h-0 flex-col overflow-hidden rounded-xl bg-card text-card-foreground shadow-raised", className)}
     >
       <div className="flex min-h-12 shrink-0 flex-wrap items-center gap-2 border-b border-border px-3 py-2">
         <SegmentedControl size="sm" value={view} onValueChange={(v) => setView(v as "edit" | "preview")} aria-label={l10n.mode}>
           <SegmentedControlItem value="edit">
-            <EditIcon />
+            <SquarePenIcon />
             {l10n.edit}
           </SegmentedControlItem>
           <SegmentedControlItem value="preview">

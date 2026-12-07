@@ -5,12 +5,12 @@
   "description": "Connects form labels, controls and feedback.",
   "dependencies": [
     "@base-ui/react",
-    "motion"
+    "motion",
+    "kubai-icons-react"
   ],
   "registryDependencies": [
     "https://paneui.dev/r/theme.json",
-    "https://paneui.dev/r/control-size.json",
-    "https://paneui.dev/r/icons.json"
+    "https://paneui.dev/r/control-size.json"
   ],
   "files": [
     {

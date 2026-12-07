@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { ChevronLeftIcon, ChevronRightIcon, MoreHorizontalIcon } from "@paneui/ui/icons"
+import { ChevronLeftIcon, ChevronRightIcon, MoreHorizontalIcon } from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
 import { Button } from "@paneui/ui/components/button"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@paneui/ui/components/select"
@@ -72,7 +72,7 @@ function Pagination({ page, pageCount, onPageChange, siblings = 1, compact = fal
         <ChevronLeftIcon className="rtl:rotate-180" />
       </Button>
       {compact ? (
-        <span className={cn("px-2 text-muted-foreground tabular-nums", size === "sm" ? "text-ui-xs" : "text-ui")} aria-live="polite">
+        <span className={cn("px-2 whitespace-nowrap text-muted-foreground tabular-nums", size === "sm" ? "text-ui-xs" : "text-ui")} aria-live="polite">
           {labels.pageOf(current, count)}
         </span>
       ) : (
@@ -125,7 +125,7 @@ function PaginationSummary({
   const to = Math.min(total, page * pageSize)
   const nf = new Intl.NumberFormat(locale)
   return (
-    <p data-slot="pagination-summary" className={cn("text-ui text-muted-foreground tabular-nums", className)} {...props}>
+    <p data-slot="pagination-summary" className={cn("text-ui whitespace-nowrap text-muted-foreground tabular-nums", className)} {...props}>
       {total === 0 ? labels.noItems(noun) : labels.itemRange(nf.format(from), nf.format(to), nf.format(total), noun)}
     </p>
   )

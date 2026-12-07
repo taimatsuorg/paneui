@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { ChevronLeftIcon, ChevronRightIcon } from "@paneui/ui/icons"
+import { ChevronLeftIcon, ChevronRightIcon } from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
 import { Button } from "@paneui/ui/components/button"
 import { useLocale } from "@paneui/ui/components/locale-provider"

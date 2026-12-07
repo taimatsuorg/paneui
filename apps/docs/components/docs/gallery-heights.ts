@@ -24,6 +24,7 @@ export const galleryHeights: Record<string, number> = {
   "docs": 544,
   "blog": 544,
   "team-chat": 544,
+  "muse-bot": 544,
   "accordion": 264,
   "agent-code-block": 444,
   "alert": 464,

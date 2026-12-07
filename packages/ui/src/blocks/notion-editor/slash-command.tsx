@@ -8,12 +8,12 @@ import { PluginKey } from "@tiptap/pm/state"
 import { Suggestion } from "@tiptap/suggestion"
 
 import {
-  CalloutIcon,
+  MessageSquareQuoteIcon,
   Heading1Icon,
   Heading2Icon,
   Heading3Icon,
   ImageIcon,
-  ListCollapseIcon,
+  ListMinusIcon,
   ListIcon,
   ListOrderedIcon,
   ListTodoIcon,
@@ -22,7 +22,7 @@ import {
   SquareCodeIcon,
   TableIcon,
   TypeIcon,
-} from "@paneui/ui/icons"
+} from "kubai-icons-react/line"
 import { fileToDataUrl, type ImageUploader } from "@paneui/ui/blocks/notion-editor/extensions"
 import {
   filterSuggestionItems,
@@ -139,7 +139,7 @@ export function getDefaultSlashItems(l10n: LocaleLabels = localeLabels.en): Slas
     title: l10n.toggle,
     description: l10n.collapsibleSection,
     group: l10n.basicBlocks,
-    icon: icon(ListCollapseIcon),
+    icon: icon(ListMinusIcon),
     keywords: ["details", "collapse", "accordion"],
     command: ({ editor, range }) => editor.chain().focus().deleteRange(range).setDetails().run(),
   },
@@ -158,7 +158,7 @@ export function getDefaultSlashItems(l10n: LocaleLabels = localeLabels.en): Slas
     title: l10n.callout,
     description: l10n.makeANoteStandOut,
     group: l10n.basicBlocks,
-    icon: icon(CalloutIcon),
+    icon: icon(MessageSquareQuoteIcon),
     keywords: ["note", "info", "warning", "admonition"],
     command: ({ editor, range }) => editor.chain().focus().deleteRange(range).setCallout({ type: "info", icon: "💡" }).run(),
   },
