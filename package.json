@@ -29,7 +29,7 @@
     "cf:build": "pnpm --filter=v4 cf:build",
     "cf:preview": "pnpm --filter=v4 cf:preview",
     "cf:deploy": "pnpm --filter=v4 cf:deploy",
-    "cf:deploy:dev": "pnpm --filter=v4 cf:deploy:dev",
+    "cf:deploy:preview": "pnpm --filter=v4 cf:deploy:preview",
     "lint": "turbo run lint",
     "lint:fix": "turbo run lint:fix",
     "preview": "turbo run preview",

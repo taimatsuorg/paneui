@@ -4,6 +4,13 @@
   "name": "paneui",
   "compatibility_date": "2026-04-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "routes": [
+    {
+      "pattern": "paneui.dev",
+      "custom_domain": true,
+      "previews_enabled": true
+    }
+  ],
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS"
@@ -16,16 +23,5 @@
   ],
   "observability": {
     "enabled": true
-  },
-  "env": {
-    "dev": {
-      "name": "paneui-dev",
-      "services": [
-        {
-          "binding": "WORKER_SELF_REFERENCE",
-          "service": "paneui-dev"
-        }
-      ]
-    }
   }
 }
