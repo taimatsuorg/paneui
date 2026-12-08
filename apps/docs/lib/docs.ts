@@ -27,8 +27,8 @@ export type DocItem = {
   files: string[]
 }
 
-/** Strictly two groups: base Components first, composite Blocks last. */
-export const ORDER = ["Components", "Blocks"] as const
+/** Three groups: base Components, composite Blocks, and full-page Screens. */
+export const ORDER = ["Components", "Blocks", "Screens"] as const
 
 export const TEMPLATE_NAMES = new Set(["docs", "agent-workspace"])
 export const isTemplateItem = (name: string) => TEMPLATE_NAMES.has(name)

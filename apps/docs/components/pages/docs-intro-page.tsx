@@ -16,6 +16,7 @@ import type { DocNav } from "@/lib/doc-types"
 const CATEGORY_ZH: Record<string, string> = {
   Components: "基础组件",
   Blocks: "组合组件",
+  Screens: "页面",
 }
 
 const PRINCIPLES: { title: { en: string; zh: string }; body: { en: string; zh: string } }[] = [
@@ -115,11 +116,11 @@ export default function DocsIntroPage({ site, data }: { site: SiteProps; data: D
         <GuideH2 id="whats-inside">
           <T en="What's inside" zh="包含内容" />
         </GuideH2>
-        <div data-md="links" className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <div data-md="links" className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           {data.groups.map((g) => {
             const Icon = categoryIcons[g.category]
             return (
-              <Card key={g.category} interactive size="sm" render={<Link href={`/#${categorySlug(g.category)}`} />} className="px-4">
+              <Card key={g.category} interactive size="sm" render={<Link href={`/${categorySlug(g.category)}`} />} className="px-4">
                 <span className="flex items-center gap-2 font-medium">
                   {Icon && <Icon size={16} className="text-muted-foreground" />}
                   <span data-md-title>
@@ -218,7 +219,7 @@ export default function DocsIntroPage({ site, data }: { site: SiteProps; data: D
             <T en="Installation" zh="安装" />
             <ArrowRightIcon className="rtl:-scale-x-100" data-icon="inline-end" />
           </Button>
-          <Button variant="secondary" nativeButton={false} render={<Link href="/" />}>
+          <Button variant="secondary" nativeButton={false} render={<Link href="/components" />}>
             <T en="Browse components" zh="浏览组件" />
           </Button>
         </div>

@@ -226,7 +226,7 @@ export default function ComponentDocPage({ site, data }: { site: SiteProps; data
         <DocHeader
           href={`/docs/${name}`}
           eyebrow={item.category}
-          eyebrowHref={`/#${categorySlug(item.category)}`}
+          eyebrowHref={`/${categorySlug(item.category)}`}
           title={item.title}
           lede={doc?.summary ?? item.summary}
         >

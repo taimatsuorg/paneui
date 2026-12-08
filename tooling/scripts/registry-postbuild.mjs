@@ -62,7 +62,7 @@ console.log(`registry-postbuild: ${changed} items rewritten (dependencies → ${
 
 // 3. public/llms.txt: an index of the items with their one-line descriptions, for agents.
 {
-  const order = ["Components", "Blocks"]
+  const order = ["Components", "Blocks", "Screens"]
   // Getting started pages, read from components/docs/docs-pages.ts (href, title, description in order).
   const guideSrc = fs.readFileSync(path.join(root, "apps/docs/components/docs/docs-pages.ts"), "utf8")
   const guides = [...guideSrc.matchAll(/href: "([^"]+)",\s*title: "([^"]+)",\s*description: (?:\{ en: )?"([^"]+)"/g)].map(([, href, title, description]) => ({ href, title, description }))

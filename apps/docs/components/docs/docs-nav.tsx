@@ -9,6 +9,7 @@ import Link from "next/link"
 import { cn } from "@paneui/ui/lib/utils"
 import { Badge } from "@paneui/ui/components/badge"
 
+import { categorySlug } from "./category-icons"
 import {
   FOUNDATION_PAGES,
   GUIDE_PAGES,
@@ -25,18 +26,31 @@ export function normalizePath(pathname: string | null) {
   return pathname.replace(/\/+$/, "")
 }
 
-export type DocsSection = "docs" | "components" | "blocks"
+export type DocsSection = "docs" | "components" | "blocks" | "screens"
 
 /** The header section a path belongs to. */
 export function sectionOf(pathname: string, groups: NavGroup[]): DocsSection {
   if (GUIDE_PAGES.some((g) => g.href === pathname) || FOUNDATION_PAGES.some((f) => f.href === pathname)) return "docs"
+  if (groups.some((g) => g.category === "Screens" && g.items.some((i) => pathname === `/docs/${i.name}`))) {
+    return "screens"
+  }
   if (groups.some((g) => g.category === "Blocks" && g.items.some((i) => pathname === `/docs/${i.name}`))) {
     return "blocks"
   }
   return "components"
 }
 
-function SectionLabel({ children }: { children: React.ReactNode }) {
+function SectionLabel({ href, children }: { href?: string; children: React.ReactNode }) {
+  if (href) {
+    return (
+      <Link
+        href={href}
+        className="rounded-control px-2.5 pt-4 pb-1 text-ui-xs font-medium text-fg-tertiary transition-colors outline-none select-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+      >
+        {children}
+      </Link>
+    )
+  }
   return (
     <div className="px-2.5 pt-4 pb-1 text-ui-xs font-medium text-fg-tertiary select-none">
       {children}
@@ -46,7 +60,7 @@ function SectionLabel({ children }: { children: React.ReactNode }) {
 
 /**
  * Clean single-edge flat sidebar navigation:
- * Overview → Getting Started → Foundations → Components → Blocks.
+ * Overview → Getting Started → Foundations → Components → Blocks → Screens.
  */
 export function DocsNav({ groups, pathname }: { groups: NavGroup[]; pathname: string }) {
   const t = useT()
@@ -96,7 +110,7 @@ export function DocsNav({ groups, pathname }: { groups: NavGroup[]; pathname: st
 
       {groups.map((g) => (
         <React.Fragment key={g.category}>
-          <SectionLabel>{label(g.category)}</SectionLabel>
+          <SectionLabel href={`/${categorySlug(g.category)}`}>{label(g.category)}</SectionLabel>
           <div className="flex flex-col gap-0.5">
             {g.items.map((i) =>
               navLink(

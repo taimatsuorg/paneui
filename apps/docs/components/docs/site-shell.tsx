@@ -23,6 +23,13 @@ import { ThemeSegmentedControl } from "./theme-controls"
 import { ThemeSync } from "./theme-sync"
 
 const GITHUB_URL = "https://github.com/taimatsuorg/paneui"
+const BENTO_PATHS = new Set(["/", "/components", "/blocks", "/screens"])
+
+const SiteSearchContext = React.createContext<(() => void) | null>(null)
+
+export function useOpenSiteSearch() {
+  return React.useContext(SiteSearchContext)
+}
 
 function Brand() {
   return (
@@ -37,8 +44,8 @@ function Brand() {
 }
 
 /**
- * Full-site shell: sidebar-free full-viewport Bento canvas on /, and sticky bg-shell sidebar +
- * Drawer + inset bg-surface-recessed container on /docs/*.
+ * Full-site shell: sidebar-free full-viewport Bento canvas on `/`, `/components`, `/blocks`, and
+ * `/screens`, and sticky bg-shell sidebar + Drawer + inset bg-surface-recessed container on `/docs/*`.
  */
 export function SiteShell({ groups, children }: { groups: NavGroup[]; children: React.ReactNode }) {
   const t = useT()
@@ -53,7 +60,7 @@ export function SiteShell({ groups, children }: { groups: NavGroup[]; children: 
   const [drawerOpen, setDrawerOpen] = React.useState(false)
 
   const items = useSiteSearchItems(groups)
-  const isHome = pathname === "/"
+  const isCanvas = BENTO_PATHS.has(pathname)
 
   const openSearch = React.useCallback(() => {
     setDrawerOpen(false)
@@ -62,10 +69,11 @@ export function SiteShell({ groups, children }: { groups: NavGroup[]; children: 
 
   return (
     <LocaleProvider locale={locale}>
+      <SiteSearchContext.Provider value={openSearch}>
       <div data-slot="docs-shell" className="flex min-h-dvh flex-col bg-shell text-foreground md:flex-row">
         <ThemeSync />
 
-        {!isHome && (
+        {!isCanvas && (
           <>
             {/* Mobile header */}
             <header className="sticky top-0 z-30 flex h-12 items-center gap-2 bg-shell px-3 md:hidden">
@@ -147,9 +155,9 @@ export function SiteShell({ groups, children }: { groups: NavGroup[]; children: 
           </>
         )}
 
-        {/* Content pane: unboxed Bento canvas on /, inset rounded container on /docs/* */}
+        {/* Content pane: unboxed Bento canvas on /, /components, /blocks, /screens; inset sheet on /docs/* */}
         <div className="flex min-w-0 flex-1 flex-col">
-          {isHome ? (
+          {isCanvas ? (
             <main id="main" className="min-h-dvh w-full p-2 md:p-3">
               {children}
             </main>
@@ -164,7 +172,7 @@ export function SiteShell({ groups, children }: { groups: NavGroup[]; children: 
         </div>
 
         {/* Mobile navigation drawer */}
-        {!isHome && (
+        {!isCanvas && (
           <Drawer side="left" open={drawerOpen} onOpenChange={setDrawerOpen}>
             <DrawerContent
               className="w-72 p-0"
@@ -221,6 +229,7 @@ export function SiteShell({ groups, children }: { groups: NavGroup[]; children: 
           placeholder={label("Search docs and components…")}
         />
       </div>
+      </SiteSearchContext.Provider>
     </LocaleProvider>
   )
 }

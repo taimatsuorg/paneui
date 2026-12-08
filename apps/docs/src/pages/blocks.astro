@@ -1,0 +1,17 @@
+---
+import Base from "@/src/layouts/Base.astro"
+import BentoGalleryRoute from "@/components/pages/bento-gallery-route"
+import { componentsGalleryData, siteNavGroups } from "@/lib/build"
+
+const site = { pathname: Astro.url.pathname, groups: siteNavGroups() }
+const gallery = componentsGalleryData()
+const categories = gallery.groups.map((g) => ({ category: g.category, count: g.items.length }))
+const items = gallery.groups.find((g) => g.category === "Blocks")?.items ?? []
+---
+
+<Base
+  title="Blocks"
+  description="Composite UI blocks wired together from PaneUI primitives."
+>
+  <BentoGalleryRoute client:load site={site} category="Blocks" items={items} categories={categories} />
+</Base>

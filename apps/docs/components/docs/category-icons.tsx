@@ -1,6 +1,7 @@
 import type * as React from "react"
 
 import {
+  AppWindowIcon,
   BlocksIcon,
   BookmarkIcon,
   FileTextIcon,
@@ -22,6 +23,7 @@ type IconComponent = React.ComponentType<{ className?: string; size?: number }>
 export const categoryIcons: Record<string, IconComponent> = {
   Components: ShapesIcon,
   Blocks: BlocksIcon,
+  Screens: AppWindowIcon,
 }
 
 /** Components overview link. */
@@ -30,6 +32,9 @@ export const ComponentsIcon: IconComponent = GridIcon
 /** Guide and foundation pages, keyed by href (see docs-pages.ts). */
 export const guideIcons: Record<string, IconComponent> = {
   "/": GridIcon,
+  "/components": ShapesIcon,
+  "/blocks": BlocksIcon,
+  "/screens": AppWindowIcon,
   "/docs": HomeIcon,
   "/docs/installation": SquareTerminalIcon,
   "/docs/cli": FolderIcon,

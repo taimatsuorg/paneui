@@ -27,11 +27,13 @@ export function TemplatePreview({
   path = `/templates/${name}/`,
   height = 440,
   hideFooter = false,
+  frameClassName,
 }: {
   name: string
   path?: string
   height?: number
   hideFooter?: boolean
+  frameClassName?: string
 }) {
   const ref = React.useRef<HTMLDivElement>(null)
   const frameRef = React.useRef<HTMLIFrameElement>(null)
@@ -54,7 +56,7 @@ export function TemplatePreview({
         ref={ref}
         // Frame height is a prop and the scale is measured, so both are runtime values.
         style={{ "--frame-h": `${height}px` } as React.CSSProperties}
-        className="relative h-(--frame-h) w-full overflow-hidden rounded-xl bg-background shadow-raised"
+        className={frameClassName ? `relative h-(--frame-h) w-full overflow-hidden bg-background shadow-raised ${frameClassName}` : "relative h-(--frame-h) w-full overflow-hidden rounded-xl bg-background shadow-raised"}
       >
         {scale > 0 && (
           <iframe

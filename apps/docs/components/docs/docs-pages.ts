@@ -70,5 +70,10 @@ export const FOUNDATION_PAGES = [
   },
 ] as const satisfies readonly GuidePage[]
 
+export const COMPONENTS_HREF = "/components"
+export const BLOCKS_HREF = "/blocks"
+export const SCREENS_HREF = "/screens"
+
 export const COMPONENTS_TITLE = "Components"
 export const BLOCKS_TITLE = "Blocks"
+export const SCREENS_TITLE = "Screens"

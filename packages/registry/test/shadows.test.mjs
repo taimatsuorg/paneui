@@ -481,40 +481,63 @@ test("global elevation tokens define all four shadow levels with inset hairlines
   }
 })
 
-test("refactored docs shell uses unified search, downward Bento stream homepage, Foundations routes, and two-category Components/Blocks nav", () => {
+test("refactored docs shell uses unified search, 2/3 Hero + 3-card home, Bento gallery routes, and three-category Components/Blocks/Screens nav", () => {
   const libDocs = fs.readFileSync(path.join(root, "apps/docs/lib/docs.ts"), "utf8")
-  assert.match(libDocs, /export const ORDER = \["Components", "Blocks"\] as const/)
+  assert.match(libDocs, /export const ORDER = \["Components", "Blocks", "Screens"\] as const/)
 
   const docsPages = fs.readFileSync(path.join(root, "apps/docs/components/docs/docs-pages.ts"), "utf8")
-  assert.doesNotMatch(docsPages, /\bICONS_HREF\b|\bTEMPLATES_HREF\b/)
+  for (const symbol of ["COMPONENTS_HREF", "BLOCKS_HREF", "SCREENS_HREF"]) {
+    assert.match(docsPages, new RegExp(`\\b${symbol}\\b`))
+  }
 
   const siteSearch = fs.readFileSync(path.join(root, "apps/docs/components/docs/site-search.ts"), "utf8")
-  for (const label of ["OVERVIEW_TITLE", "FOUNDATION_PAGES"]) {
+  for (const label of ["OVERVIEW_TITLE", "FOUNDATION_PAGES", "COMPONENTS_HREF", "BLOCKS_HREF", "SCREENS_HREF"]) {
     assert.match(siteSearch, new RegExp(label))
   }
-  assert.doesNotMatch(siteSearch, /\bCOMPONENTS_HREF\b|\bTEMPLATES_HREF\b|\bICONS_HREF\b/)
 
   const siteShell = fs.readFileSync(path.join(root, "apps/docs/components/docs/site-shell.tsx"), "utf8")
   assert.match(siteShell, /\bThemeSegmentedControl\b/)
   assert.match(siteShell, /\bCommandPalette\b/)
   assert.match(siteShell, /\bbg-surface-recessed\b/)
-  assert.match(siteShell, /\{!isHome && \(/)
+  assert.match(siteShell, /\{!isCanvas && \(/)
+  for (const route of ['"/"', '"/components"', '"/blocks"', '"/screens"']) {
+    assert.ok(siteShell.includes(route), `siteShell BENTO_PATHS should include ${route}`)
+  }
 
   const landingPage = fs.readFileSync(path.join(root, "apps/docs/components/landing/landing-page.tsx"), "utf8")
-  for (const token of ["BentoTile", "LazyDemo", "PaneuiLogo", "InstallCommand", "Get started"]) {
+  for (const token of ["PaneuiLogo", "InstallCommand", "Get started", "home-category-card"]) {
     assert.match(landingPage, new RegExp(token))
+  }
+  assert.doesNotMatch(landingPage, /\bLazyDemo\b/)
+
+  const galleryPage = fs.readFileSync(path.join(root, "apps/docs/components/pages/bento-gallery-page.tsx"), "utf8")
+  for (const token of ["LazyDemo", "TemplatePreview", "computeBentoSpans", "screen-bento-card", "bento-item-card"]) {
+    assert.match(galleryPage, new RegExp(token))
+  }
+  for (const astroRoute of ["components.astro", "blocks.astro", "screens.astro"]) {
+    assert.equal(fs.existsSync(path.join(root, "apps/docs/src/pages", astroRoute)), true, `missing src/pages/${astroRoute}`)
   }
 
   assert.equal(fs.existsSync(path.join(root, "apps/docs/components/pages/components-gallery-page.tsx")), false)
   assert.equal(fs.existsSync(path.join(root, "apps/docs/components/pages/templates-overview-page.tsx")), false)
   const componentsRedirect = fs.readFileSync(path.join(root, "apps/docs/src/pages/docs/components.astro"), "utf8")
-  assert.match(componentsRedirect, /window\.location\.replace\("\/"\)/)
+  assert.match(componentsRedirect, /window\.location\.replace\("\/components\/"\)/)
   const templatesRedirect = fs.readFileSync(path.join(root, "apps/docs/src/pages/docs/templates.astro"), "utf8")
-  assert.match(templatesRedirect, /window\.location\.replace\("\/#blocks"\)/)
+  assert.match(templatesRedirect, /window\.location\.replace\("\/screens\/"\)/)
 
   const componentPage = fs.readFileSync(path.join(root, "apps/docs/components/pages/component-doc-page.tsx"), "utf8")
   assert.match(componentPage, /\bPreviewCodeCard\b/)
   assert.equal(fs.existsSync(path.join(root, "apps/docs/components/docs/component-studio.tsx")), false)
+
+  const docLayout = fs.readFileSync(path.join(root, "apps/docs/components/docs/doc-layout.tsx"), "utf8")
+  assert.match(docLayout, /\bOutline\b/)
+  assert.match(docLayout, /data-slot="doc-outline"/)
+  assert.match(docLayout, /\bdata-md-skip\b/)
+
+  const outlineSrc = fs.readFileSync(path.join(root, "packages/ui/src/components/outline.tsx"), "utf8")
+  assert.match(outlineSrc, /<circle/)
+  assert.match(outlineSrc, /strokeDasharray/)
+  assert.doesNotMatch(outlineSrc, /PLANE|paper plane/i)
 })
 
 test("docs tile utility uses unified rounded-3xl shape without squircle and docs nav omits All Components and Templates", () => {
@@ -608,7 +631,8 @@ test("template doc page omits Open template button, docs block uses showcase/ins
   assert.doesNotMatch(docsLayouts, /\bClassicLayout\b/)
 
   const manifest = JSON.parse(fs.readFileSync(path.join(root, "packages/registry/registry.json"), "utf8"))
-  assert.deepEqual([...new Set(manifest.items.map((i) => i.meta?.category))], ["Components", "Blocks"])
+  const categories = [...new Set(manifest.items.map((i) => i.meta?.category))]
+  assert.deepEqual(new Set(categories), new Set(["Components", "Blocks", "Screens"]))
   for (const item of manifest.items) {
     assert.ok(!(item.dependencies ?? []).includes("kubai-icons-react"))
   }

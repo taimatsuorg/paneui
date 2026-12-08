@@ -4,7 +4,10 @@ import LandingRoute from "@/components/pages/landing-route"
 import { componentsGalleryData, siteNavGroups } from "@/lib/build"
 
 const site = { pathname: Astro.url.pathname, groups: siteNavGroups() }
-const gallery = componentsGalleryData()
+const categories = componentsGalleryData().groups.map((g) => ({
+  category: g.category,
+  count: g.items.length,
+}))
 ---
 
 <Base
@@ -12,5 +15,5 @@ const gallery = componentsGalleryData()
   absoluteTitle
   description="React components for app interfaces. The source lands in your app."
 >
-  <LandingRoute client:load site={site} gallery={gallery} />
+  <LandingRoute client:load site={site} categories={categories} />
 </Base>
