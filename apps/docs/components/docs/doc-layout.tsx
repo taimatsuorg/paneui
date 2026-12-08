@@ -136,6 +136,50 @@ export function DocFooter({ prev, next, updated }: { prev?: DocsPageRef; next?: 
 
 const PROSE_MEASURE = "[&_:is(p,ul,ol):not([data-slot],article_[data-slot]_*)]:max-w-xl"
 
+type OutlineMarker = { __outlineKind?: "heading" | "h2" | "h3" | "step" }
+
+function asOutlineTitle(node: React.ReactNode): React.ReactNode {
+  return typeof node === "string" ? <LocalizedText text={node} /> : node
+}
+
+function collectStaticOutline(root: React.ReactNode): OutlineItem[] {
+  const items: OutlineItem[] = []
+  const visit = (node: React.ReactNode): void => {
+    if (node == null || typeof node === "boolean" || typeof node === "string" || typeof node === "number") return
+    if (Array.isArray(node)) {
+      node.forEach(visit)
+      return
+    }
+    if (!React.isValidElement(node)) return
+    const props = node.props as {
+      id?: string
+      as?: "h2" | "h3"
+      title?: React.ReactNode
+      children?: React.ReactNode
+      "data-md-skip"?: unknown
+      "data-slot"?: string
+    }
+    if (props["data-md-skip"] !== undefined && props["data-md-skip"] !== false) return
+    if (props["data-slot"] === "preview-code-card" || props["data-slot"] === "gallery-preview") return
+
+    const kind = typeof node.type === "function" ? (node.type as OutlineMarker).__outlineKind : undefined
+    if (kind === "h2" && props.id && props.children !== undefined) {
+      items.push({ id: props.id, title: asOutlineTitle(props.children), depth: 2 })
+    } else if (kind === "h3" && props.id && props.children !== undefined) {
+      items.push({ id: props.id, title: asOutlineTitle(props.children), depth: 3 })
+    } else if (kind === "heading" && props.id && props.children !== undefined) {
+      items.push({ id: props.id, title: asOutlineTitle(props.children), depth: props.as === "h3" ? 3 : 2 })
+    } else if (kind === "step" && props.id && props.title !== undefined) {
+      items.push({ id: props.id, title: asOutlineTitle(props.title), depth: props.as === "h2" ? 2 : 3 })
+      visit(props.children)
+      return
+    }
+    if (props.children !== undefined) visit(props.children)
+  }
+  visit(root)
+  return items
+}
+
 function extractHeadingTitle(el: HTMLElement): string {
   const clone = el.cloneNode(true) as HTMLElement
   for (const skip of clone.querySelectorAll("[data-md-skip]")) skip.remove()
@@ -156,15 +200,25 @@ function collectOutlineItems(root: HTMLElement | null): OutlineItem[] {
 
 /**
  * Centered single-column container for docs, foundation, and component pages inside SiteShell's
- * inset surface-recessed panel with a sticky right-rail outline on `xl+` viewports.
+ * inset surface-recessed panel with an SSR-ready sticky right-rail outline on `xl+` viewports.
  */
-export function DocLayout({ wide, children }: { wide?: boolean; children: React.ReactNode }) {
+export function DocLayout({
+  wide,
+  outline,
+  children,
+}: {
+  wide?: boolean
+  outline?: readonly OutlineItem[]
+  children: React.ReactNode
+}) {
   const locale = useSiteLocale()
   const articleRef = React.useRef<HTMLElement>(null)
-  const [outlineItems, setOutlineItems] = React.useState<OutlineItem[]>([])
+  const staticItems = React.useMemo(() => (outline ? [...outline] : collectStaticOutline(children)), [outline, children])
+  const [domItems, setDomItems] = React.useState<OutlineItem[]>([])
   const keyRef = React.useRef("")
 
   React.useEffect(() => {
+    if (staticItems.length > 0) return
     const el = articleRef.current
     if (!el) return
     const sync = () => {
@@ -172,14 +226,16 @@ export function DocLayout({ wide, children }: { wide?: boolean; children: React.
       const nextKey = next.map((i) => `${i.id}\u0001${i.depth}\u0001${i.title}`).join("\u0000")
       if (nextKey !== keyRef.current) {
         keyRef.current = nextKey
-        setOutlineItems(next)
+        setDomItems(next)
       }
     }
     sync()
     const mo = new MutationObserver(sync)
     mo.observe(el, { childList: true, subtree: true, characterData: true })
     return () => mo.disconnect()
-  }, [locale])
+  }, [locale, staticItems.length])
+
+  const outlineItems = staticItems.length > 0 ? staticItems : domItems
 
   return (
     <div

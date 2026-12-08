@@ -18,6 +18,7 @@ import { SiteRoot, type SiteProps } from "@/components/site/site-root"
 import { variantAnchor } from "@/lib/doc-merges"
 import type { ComponentDoc, DocNav, PartDoc } from "@/lib/doc-types"
 import { REGISTRY_NAME } from "@/lib/site-constants"
+import type { OutlineItem } from "@paneui/ui/components/outline"
 import { Card } from "@paneui/ui/components/card"
 import {
   SimpleTable,
@@ -220,9 +221,36 @@ export default function ComponentDocPage({ site, data }: { site: SiteProps; data
   const hasHostApi = (doc?.api.length ?? 0) > 0 || Boolean(doc?.baseUi)
   const hasApi = hasHostApi || variantApis.length > 0
 
+  const outlineItems = React.useMemo<OutlineItem[]>(() => {
+    const out: OutlineItem[] = []
+    for (const ex of data.examples) {
+      out.push({ id: `example-${ex.id}`, title: <LocalizedText text={ex.title} />, depth: 2 })
+    }
+    for (const v of data.variants) {
+      out.push({ id: variantAnchor(v.item.name), title: <LocalizedText text={v.label} />, depth: 2 })
+      for (const ex of v.examples) {
+        out.push({ id: `example-${v.item.name}-${ex.id}`, title: <LocalizedText text={ex.title} />, depth: 3 })
+      }
+    }
+    if (hasApi) {
+      out.push({ id: "api-reference", title: <LocalizedText text="API Reference" />, depth: 2 })
+      if (hasHostApi) {
+        for (const part of doc?.api ?? []) {
+          out.push({ id: `api-${part.name.toLowerCase()}`, title: part.name, depth: 3 })
+        }
+      }
+      for (const v of variantApis) {
+        for (const part of v.doc?.api ?? []) {
+          out.push({ id: `api-${part.name.toLowerCase()}`, title: part.name, depth: 3 })
+        }
+      }
+    }
+    return out
+  }, [data.examples, data.variants, hasApi, hasHostApi, doc?.api, variantApis])
+
   return (
     <SiteRoot {...site}>
-      <DocLayout wide={isTemplate}>
+      <DocLayout wide={isTemplate} outline={outlineItems}>
         <DocHeader
           href={`/docs/${name}`}
           eyebrow={item.category}

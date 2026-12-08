@@ -383,7 +383,7 @@ function ThemeSwitch({ className, storageKey, duration, onThemeChange, modes = "
       role="radiogroup"
       aria-label={props["aria-label"] ?? labels.toggleTheme}
       data-slot="theme-switch"
-      className={cn("inline-flex h-7 shrink-0 items-center gap-px rounded-control bg-secondary p-0.5", className)}
+      className={cn("frame-control frame-p-0.5 inline-flex h-7 shrink-0 items-center gap-0.5 bg-muted", className)}
       {...props}
     >
       {options.map(({ value, label, Icon }) => {
@@ -402,7 +402,7 @@ function ThemeSwitch({ className, storageKey, duration, onThemeChange, modes = "
               setTheme(value, { origin })
             }}
             className={cn(
-              "relative grid h-full w-7 cursor-pointer place-items-center rounded-[max(calc(var(--radius-control)-var(--spacing)*0.5),1px)] text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring",
+              "after:absolute after:inset-x-0 after:-inset-y-0.5 relative grid h-full w-7 cursor-pointer place-items-center rounded-inner text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring",
               checked && "text-foreground"
             )}
           >
@@ -411,7 +411,7 @@ function ThemeSwitch({ className, storageKey, duration, onThemeChange, modes = "
                 layoutId={thumbId}
                 aria-hidden
                 transition={reduceMotion ? { duration: 0 } : { type: "spring", stiffness: 700, damping: 50, mass: 0.5 }}
-                className="absolute inset-0 rounded-[max(calc(var(--radius-control)-var(--spacing)*0.5),1px)] bg-background shadow-raised"
+                className="absolute inset-0 rounded-inner bg-background shadow-raised dark:bg-fill-active"
               />
             )}
             <Icon size={14} className="relative" />

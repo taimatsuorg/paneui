@@ -74,3 +74,5 @@ export function DocHeading({
     </Tag>
   )
 }
+
+;(DocHeading as { __outlineKind?: "heading" }).__outlineKind = "heading"
