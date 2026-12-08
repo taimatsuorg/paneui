@@ -494,11 +494,12 @@ test("refactored docs shell uses unified search, downward Bento stream homepage,
   assert.match(siteShell, /\bThemeSegmentedControl\b/)
   assert.match(siteShell, /\bCommandPalette\b/)
   assert.match(siteShell, /\bbg-surface-recessed\b/)
+  assert.match(siteShell, /\{!isHome && \(/)
 
   const landingPage = fs.readFileSync(path.join(root, "apps/docs/components/landing/landing-page.tsx"), "utf8")
-  assert.match(landingPage, /\bBentoTile\b/)
-  assert.match(landingPage, /\bLazyDemo\b/)
-  assert.match(landingPage, /Design System/)
+  for (const token of ["BentoTile", "LazyDemo", "PaneuiLogo", "InstallCommand", "Get started"]) {
+    assert.match(landingPage, new RegExp(token))
+  }
 
   assert.equal(fs.existsSync(path.join(root, "apps/docs/components/pages/components-gallery-page.tsx")), false)
   const componentsRedirect = fs.readFileSync(path.join(root, "apps/docs/src/pages/docs/components.astro"), "utf8")
