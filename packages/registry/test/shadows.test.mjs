@@ -662,3 +662,43 @@ test("command group tab bar loads lazily-isolated demos, paints before hydration
   const docsCss = fs.readFileSync(path.join(root, "apps/docs/styles/globals.css"), "utf8")
   assert.match(docsCss, /@layer base \{[\s\S]*?\[data-slot="tabs-panel"\]\[data-value="bun"\][\s\S]*?display:\s*block !important;/)
 })
+
+test("outline renders deterministic SSR rail geometry and docs pages populate static outline items", () => {
+  const outlineSrc = fs.readFileSync(path.join(root, "packages/ui/src/components/outline.tsx"), "utf8")
+  assert.match(outlineSrc, /\bbuildEstimatedTrack\b/)
+  assert.match(outlineSrc, /\bcompileTrack\b/)
+  assert.match(outlineSrc, /\buseIsoLayoutEffect\b/)
+
+  const docLayout = fs.readFileSync(path.join(root, "apps/docs/components/docs/doc-layout.tsx"), "utf8")
+  assert.match(docLayout, /\bcollectStaticOutline\b/)
+  assert.match(docLayout, /\bstaticItems\b/)
+
+  const componentPage = fs.readFileSync(path.join(root, "apps/docs/components/pages/component-doc-page.tsx"), "utf8")
+  assert.match(componentPage, /outline=\{outlineItems\}/)
+})
+
+test("skill example cards use sunken outer frame and segmented/theme controls share uniform frame-control radii", () => {
+  const skillPage = fs.readFileSync(path.join(root, "apps/docs/components/pages/skill-page.tsx"), "utf8")
+  assert.match(skillPage, /data-slot="skill-example-card"/)
+  assert.match(skillPage, /frame-2xl frame-p-1[^\n"]*bg-surface-sunken shadow-border/)
+  assert.match(skillPage, /rounded-inner bg-card p-6 shadow-raised/)
+
+  const seg = fs.readFileSync(path.join(root, "packages/ui/src/components/segmented-control.tsx"), "utf8")
+  assert.match(seg, /sm:\s*"frame-control frame-p-0\.5"/)
+  assert.match(seg, /default:\s*"frame-control frame-p-0\.5"/)
+  assert.match(seg, /lg:\s*"frame-control frame-p-0\.5"/)
+
+  const themeToggle = fs.readFileSync(path.join(root, "packages/ui/src/components/theme-toggle.tsx"), "utf8")
+  assert.match(themeToggle, /data-slot="theme-switch"[\s\S]{0,120}\bframe-control frame-p-0\.5\b/)
+  assert.match(themeToggle, /layoutId=\{thumbId\}[\s\S]{0,200}\brounded-inner\b/)
+})
+
+test("docs chunk names sanitize filter-list tokens and next/dynamic shim isolates failed module loads", () => {
+  const astroCfg = fs.readFileSync(path.join(root, "apps/docs/astro.config.mjs"), "utf8")
+  assert.match(astroCfg, /\bsanitizeChunkNames\b/)
+  assert.match(astroCfg, /consent/)
+
+  const dynShim = fs.readFileSync(path.join(root, "apps/docs/shims/next-dynamic.tsx"), "utf8")
+  assert.match(dynShim, /\bDynamicErrorBoundary\b/)
+  assert.match(dynShim, /catch\s*\{/)
+})

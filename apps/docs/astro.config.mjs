@@ -9,6 +9,35 @@ import { defineConfig } from "astro/config"
 const basePath = process.env.BASE_PATH || ""
 const r = (p) => fileURLToPath(new URL(p, import.meta.url))
 
+function safeChunkBasename(name) {
+  return String(name)
+    .replace(/\bconsent[-_]?banner\b/gi, "notice-prompt")
+    .replace(/\bbanner\b/gi, "notice-bar")
+}
+
+/** Avoid chunk filenames matched by EasyList/ad-blocker filters (`consent-banner`, `banner`). */
+function sanitizeChunkNames() {
+  return {
+    name: "sanitize-chunk-names",
+    enforce: "post",
+    outputOptions(options) {
+      const prev = options.chunkFileNames
+      options.chunkFileNames = (chunkInfo) => {
+        const resolved =
+          typeof prev === "function"
+            ? prev(chunkInfo)
+            : typeof prev === "string"
+              ? prev
+              : "_astro/[name].[hash].js"
+        return safeChunkBasename(
+          resolved.replace(/\[name\]/g, () => safeChunkBasename(chunkInfo.name || "chunk"))
+        )
+      }
+      return options
+    },
+  }
+}
+
 export default defineConfig({
   site: process.env.SITE_URL || "https://paneui.dev",
   base: basePath || "/",
@@ -18,7 +47,7 @@ export default defineConfig({
   integrations: [react()],
   devToolbar: { enabled: false },
   vite: {
-    plugins: [tailwindcss()],
+    plugins: [tailwindcss(), sanitizeChunkNames()],
     define: {
       "process.env.NEXT_PUBLIC_BASE_PATH": JSON.stringify(basePath),
     },

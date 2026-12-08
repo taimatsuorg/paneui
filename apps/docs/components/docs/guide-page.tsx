@@ -3,6 +3,7 @@ import type { Localized } from "@/lib/site-locale"
 import type * as React from "react"
 
 import type { DocNav } from "@/lib/doc-types"
+import type { OutlineItem } from "@paneui/ui/components/outline"
 import { cn } from "@paneui/ui/lib/utils"
 
 import { DocHeading } from "./doc-heading"
@@ -18,6 +19,7 @@ export { TextLink }
 export function GuideH2({ id, children }: { id: string; children: React.ReactNode }) {
   return <DocHeading id={id}>{children}</DocHeading>
 }
+;(GuideH2 as { __outlineKind?: "h2" }).__outlineKind = "h2"
 
 export function GuideH3({ id, children }: { id: string; children: React.ReactNode }) {
   return (
@@ -26,6 +28,7 @@ export function GuideH3({ id, children }: { id: string; children: React.ReactNod
     </DocHeading>
   )
 }
+;(GuideH3 as { __outlineKind?: "h3" }).__outlineKind = "h3"
 
 /**
  * Two-part row: a label column on the left from `sm` and reading content beside it.
@@ -72,6 +75,7 @@ export function GuideStep({
     </section>
   )
 }
+;(GuideStep as { __outlineKind?: "step" }).__outlineKind = "step"
 
 /** Inline code in reading copy. */
 export function Code({ children }: { children: React.ReactNode }) {
@@ -86,19 +90,21 @@ export function GuidePage({
   nav,
   lede,
   eyebrow,
+  outline,
   children,
 }: {
   href: string
   nav: DocNav
   lede?: React.ReactNode | Localized
   eyebrow?: string
+  outline?: readonly OutlineItem[]
   children: React.ReactNode
 }) {
   const page = [...GUIDE_PAGES, ...FOUNDATION_PAGES].find((p) => p.href === href)!
   const isFoundation = FOUNDATION_PAGES.some((p) => p.href === href)
 
   return (
-    <DocLayout>
+    <DocLayout outline={outline}>
       <DocHeader
         href={href}
         eyebrow={eyebrow ?? (isFoundation ? "Foundations" : "Getting started")}

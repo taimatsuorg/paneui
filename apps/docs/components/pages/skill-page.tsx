@@ -244,12 +244,15 @@ function Md({ text }: { text: string }) {
 
 function LiveExample({ tone, children }: { tone: keyof typeof LABEL; children: React.ReactNode }) {
   return (
-    <figure className="flex min-w-0 flex-col overflow-hidden rounded-xl bg-card shadow-raised">
-      <figcaption className="flex h-10 items-center gap-2 border-b px-4 text-ui-sm font-medium">
+    <figure
+      data-slot="skill-example-card"
+      className="frame-2xl frame-p-1 flex min-w-0 flex-col gap-1 bg-surface-sunken shadow-border"
+    >
+      <figcaption className="flex h-8 items-center gap-2 px-2.5 text-ui-sm font-medium text-foreground">
         {LABEL[tone].icon}
         <T en={LABEL[tone].text.en} zh={LABEL[tone].text.zh} />
       </figcaption>
-      <div className="grid min-h-40 flex-1 place-items-center bg-background p-6">{children}</div>
+      <div className="grid min-h-40 flex-1 place-items-center rounded-inner bg-card p-6 shadow-raised">{children}</div>
     </figure>
   )
 }

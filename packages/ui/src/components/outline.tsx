@@ -30,7 +30,9 @@ type OutlineRenderLink = (props: OutlineLinkProps, item: OutlineItem) => React.R
 const TRACK_X = { 2: 5, 3: 19 } as const
 const NODE_GAP = 5
 const DEFAULT_LINE = 112
+const EST_ROW_HEIGHT = 32
 const RAIL_SPRING = { stiffness: 220, damping: 32, mass: 0.5 } as const
+const useIsoLayoutEffect = typeof window !== "undefined" ? React.useLayoutEffect : React.useEffect
 
 const reducedMotion = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
 
@@ -212,21 +214,15 @@ type Track = {
 }
 
 /** Builds disconnected node-to-node rail segments with clean circular node gaps. */
-function buildTrack(
-  list: HTMLElement,
+function compileTrack(
+  nodes: NodePoint[],
+  height: number,
   mode: TrackMode,
   activeId: string | undefined,
   lastVisibleId: string | undefined,
   segmentProgress: number
 ): Track | null {
-  const links = [...list.querySelectorAll<HTMLElement>("[data-outline-id]")]
-  if (links.length === 0) return null
-
-  const nodes: NodePoint[] = links.map((link) => ({
-    id: link.dataset.outlineId ?? "",
-    x: TRACK_X[link.dataset.depth === "3" ? 3 : 2],
-    y: link.offsetTop + link.offsetHeight / 2,
-  }))
+  if (nodes.length === 0) return null
 
   const leadInEndY = Math.max(0, nodes[0].y - NODE_GAP)
   const leadInD = leadInEndY > 1 ? `M${nodes[0].x} 0 L${nodes[0].x} ${leadInEndY}` : ""
@@ -267,12 +263,42 @@ function buildTrack(
     leadInD,
     leadInEndY,
     segmentsD: segParts.join(" "),
-    height: list.scrollHeight,
+    height,
     width: Math.max(...nodes.map((n) => n.x)) + NODE_GAP + 2,
     activeIndex,
     lastVisibleIndex,
     active,
   }
+}
+
+/** Deterministic SSR geometry so the rail and dots paint before client layout measurement. */
+function buildEstimatedTrack(items: readonly OutlineItem[], mode: TrackMode): Track | null {
+  if (items.length === 0) return null
+  const nodes: NodePoint[] = items.map((item, i) => ({
+    id: item.id,
+    x: TRACK_X[item.depth],
+    y: i * EST_ROW_HEIGHT + EST_ROW_HEIGHT / 2,
+  }))
+  return compileTrack(nodes, items.length * EST_ROW_HEIGHT, mode, items[0].id, items[0].id, 0)
+}
+
+function buildTrack(
+  list: HTMLElement,
+  mode: TrackMode,
+  activeId: string | undefined,
+  lastVisibleId: string | undefined,
+  segmentProgress: number
+): Track | null {
+  const links = [...list.querySelectorAll<HTMLElement>("[data-outline-id]")]
+  if (links.length === 0) return null
+
+  const nodes: NodePoint[] = links.map((link) => ({
+    id: link.dataset.outlineId ?? "",
+    x: TRACK_X[link.dataset.depth === "3" ? 3 : 2],
+    y: link.offsetTop + link.offsetHeight / 2,
+  }))
+
+  return compileTrack(nodes, list.scrollHeight, mode, activeId, lastVisibleId, segmentProgress)
 }
 
 function OutlineList({
@@ -299,7 +325,9 @@ function OutlineList({
   renderLink?: OutlineRenderLink
 }) {
   const gradId = `outline-fade-${React.useId().replace(/[^\w-]/g, "")}`
+  const estimatedTrack = React.useMemo(() => buildEstimatedTrack(items, mode), [items, mode])
   const [track, setTrack] = React.useState<Track | null>(null)
+  const renderedTrack = track ?? estimatedTrack
   const reduce = useReducedMotion()
   const top = useSpring(0, RAIL_SPRING)
   const bottom = useSpring(0, RAIL_SPRING)
@@ -308,7 +336,7 @@ function OutlineList({
   const clipPath = useMotionTemplate`inset(${top}px -4px ${bottomInset}px -4px)`
   const placed = React.useRef(false)
 
-  React.useLayoutEffect(() => {
+  useIsoLayoutEffect(() => {
     const list = listRef.current
     if (!list) return
     const place = () => setTrack(buildTrack(list, mode, active, lastVisible, segmentProgress))
@@ -319,7 +347,7 @@ function OutlineList({
     return () => ro.disconnect()
   }, [mode, active, lastVisible, segmentProgress, items, listRef])
 
-  React.useLayoutEffect(() => {
+  useIsoLayoutEffect(() => {
     if (!track) return
     height.set(track.height)
     if (!track.active) return
@@ -354,26 +382,26 @@ function OutlineList({
 
   return (
     <ul ref={listRef} data-slot="outline-list" className="relative flex flex-col">
-      {track && (
+      {renderedTrack && (
         <li aria-hidden className="pointer-events-none absolute start-0 top-0 rtl:-scale-x-100">
-          <svg width={track.width} height={track.height} viewBox={`0 0 ${track.width} ${track.height}`} fill="none" className="overflow-visible">
-            {track.leadInD && (
+          <svg width={renderedTrack.width} height={renderedTrack.height} viewBox={`0 0 ${renderedTrack.width} ${renderedTrack.height}`} fill="none" className="overflow-visible">
+            {renderedTrack.leadInD && (
               <defs>
-                <linearGradient id={gradId} gradientUnits="userSpaceOnUse" x1={track.nodes[0].x} y1={0} x2={track.nodes[0].x} y2={track.leadInEndY}>
+                <linearGradient id={gradId} gradientUnits="userSpaceOnUse" x1={renderedTrack.nodes[0].x} y1={0} x2={renderedTrack.nodes[0].x} y2={renderedTrack.leadInEndY}>
                   <stop offset="0" stopColor="currentColor" stopOpacity={0} />
                   <stop offset="1" stopColor="currentColor" stopOpacity={1} />
                 </linearGradient>
               </defs>
             )}
 
-            {track.leadInD && (
+            {renderedTrack.leadInD && (
               <g className={mode === "progress" ? "text-foreground/55" : "text-foreground/25"}>
-                <path d={track.leadInD} stroke={`url(#${gradId})`} strokeWidth={1.25} strokeLinecap="round" />
+                <path d={renderedTrack.leadInD} stroke={`url(#${gradId})`} strokeWidth={1.25} strokeLinecap="round" />
               </g>
             )}
 
             <path
-              d={track.segmentsD}
+              d={renderedTrack.segmentsD}
               className="stroke-foreground/25"
               strokeWidth={1.25}
               strokeDasharray="2 5"
@@ -381,22 +409,22 @@ function OutlineList({
               strokeLinejoin="round"
             />
             <motion.path
-              d={track.segmentsD}
+              d={renderedTrack.segmentsD}
               data-slot="outline-indicator"
               className="stroke-foreground/60 transition-opacity duration-200 motion-reduce:transition-none"
               strokeWidth={1.5}
               strokeLinecap="round"
               strokeLinejoin="round"
-              style={{ clipPath, opacity: track.active ? 1 : 0 }}
+              style={{ clipPath, opacity: renderedTrack.active ? 1 : 0 }}
             />
 
-            {track.nodes.map((node, i) => {
-              const isCurrent = i === track.activeIndex
+            {renderedTrack.nodes.map((node, i) => {
+              const isCurrent = i === renderedTrack.activeIndex
               const isReached =
                 mode === "progress"
-                  ? i <= track.activeIndex
+                  ? i <= renderedTrack.activeIndex
                   : mode === "range"
-                    ? i >= track.activeIndex && i <= track.lastVisibleIndex
+                    ? i >= renderedTrack.activeIndex && i <= renderedTrack.lastVisibleIndex
                     : isCurrent
 
               return (
@@ -450,7 +478,7 @@ function useKeepInView(
   active: string | undefined,
   enabled = true
 ) {
-  React.useLayoutEffect(() => {
+  useIsoLayoutEffect(() => {
     const vp = viewportRef.current
     const link = listRef.current?.querySelector<HTMLElement>(`[data-outline-id="${CSS.escape(active ?? "")}"]`)
     if (!enabled || !vp || !link) return

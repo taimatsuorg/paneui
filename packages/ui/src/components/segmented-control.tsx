@@ -23,15 +23,15 @@ import { cn } from "@paneui/ui/lib/utils"
  */
 
 // Same look as the default TabsList: a flat grey track and a raised chip. Outer heights match Button
-// (xs 24, sm 28, default 32, lg 36): items sit inside a 4px inset (2px at xs), and the track is a frame on
-// the control radius, so the chip stays concentric with it at every radius preset.
+// (xs 24, sm 28, default 32, lg 36): items sit inside a 2px inset (`frame-p-0.5`), and sm/default/lg tracks
+// share `frame-control` (`8px` outer, `6px` `rounded-inner` thumb) so theme switchers stay uniform everywhere.
 const segmentedControlVariants = cva("relative inline-flex w-fit items-center gap-0.5 bg-muted", {
   variants: {
     size: {
-      xs: "frame-control-sm frame-p-0.5",
-      sm: "frame-control-md frame-p-1",
-      default: "frame-control frame-p-1",
-      lg: "frame-control frame-p-1",
+      xs: "frame-control-md frame-p-0.5",
+      sm: "frame-control frame-p-0.5",
+      default: "frame-control frame-p-0.5",
+      lg: "frame-control frame-p-0.5",
     },
   },
   defaultVariants: { size: "default" },
@@ -43,9 +43,9 @@ const segmentedControlItemVariants = cva(
     variants: {
       size: {
         xs: "after:absolute after:inset-x-0 after:-inset-y-0.5 h-5 rounded-inner px-2 text-ui-xs [&_svg]:size-3",
-        sm: "after:absolute after:inset-x-0 after:-inset-y-1 h-5 rounded-inner px-2.5 text-ui-sm",
-        default: "h-6 rounded-inner px-3 text-ui",
-        lg: "h-7 rounded-inner px-3.5 text-ui-lg [&_svg]:size-4",
+        sm: "after:absolute after:inset-x-0 after:-inset-y-0.5 h-6 rounded-inner px-2.5 text-ui-sm",
+        default: "h-7 rounded-inner px-3 text-ui",
+        lg: "h-8 rounded-inner px-3.5 text-ui-lg [&_svg]:size-4",
       },
     },
     defaultVariants: { size: "default" },
