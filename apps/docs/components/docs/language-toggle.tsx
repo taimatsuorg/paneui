@@ -1,7 +1,7 @@
 "use client"
 
 import { setSiteLocale, useSiteLocale } from "@/lib/site-locale"
-import { ChevronDownIcon, GlobeIcon } from "kubai-icons-react/line"
+import { ChevronDownIcon, GlobeIcon } from "lucide-react"
 import { Button } from "@paneui/ui/components/button"
 import { Menu, MenuContent, MenuGroup, MenuLabel, MenuRadioGroup, MenuRadioItem, MenuTrigger } from "@paneui/ui/components/menu"
 

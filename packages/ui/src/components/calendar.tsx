@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { ChevronLeftIcon, ChevronRightIcon } from "kubai-icons-react/line"
+import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react"
 import { cn } from "@paneui/ui/lib/utils"
 import { useLocale } from "@paneui/ui/components/locale-provider"
 

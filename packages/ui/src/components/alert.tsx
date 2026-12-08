@@ -4,7 +4,7 @@ import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { AnimatePresence, motion, useReducedMotion, type HTMLMotionProps } from "motion/react"
 
-import { CircleAlertIcon, CircleCheckIcon, InfoIcon, TriangleAlertIcon, XIcon } from "kubai-icons-react/line"
+import { CircleAlertIcon, CircleCheckIcon, InfoIcon, TriangleAlertIcon, XIcon } from "lucide-react"
 import { cn } from "@paneui/ui/lib/utils"
 import { useLocale } from "@paneui/ui/components/locale-provider"
 

@@ -5,7 +5,7 @@ import { useLocale } from "@paneui/ui/components/locale-provider"
 import { useDirection } from "@base-ui/react/direction-provider"
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog"
 
-import { SearchIcon } from "kubai-icons-react/line"
+import { SearchIcon } from "lucide-react"
 import { cn } from "@paneui/ui/lib/utils"
 
 /*

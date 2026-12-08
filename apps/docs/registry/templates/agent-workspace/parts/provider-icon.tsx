@@ -1,38 +1,32 @@
 import { ClaudeAI, Gemini, OpenAIDark, OpenAILight } from "@ridemountainpig/svgl-react"
 
-import { BotIcon, PaletteIcon, ShieldIcon, SquareTerminalIcon } from "kubai-icons-react/line"
+import { SparklesIcon } from "lucide-react"
 import { cn } from "@paneui/ui/lib/utils"
 import { BrandIcon, type BrandIconSource } from "@paneui/ui/components/brand-icon"
 
-export type BotProvider = "claude" | "codex" | "gemini" | "custom"
-export type CustomBotGlyph = "shield" | "palette" | "terminal" | "bot"
+export type ModelProvider = "claude" | "codex" | "gemini" | "custom"
 
-const MARKS: Partial<Record<BotProvider, BrandIconSource>> = {
+const MARKS: Partial<Record<ModelProvider, BrandIconSource>> = {
   codex: { light: OpenAILight, dark: OpenAIDark },
   claude: ClaudeAI,
   gemini: Gemini,
 }
 
-/** Brand or specialized glyph for a pinned bot or model option. */
+/** Brand or fallback glyph for a model provider option or session. */
 export function ProviderIcon({
   provider,
-  glyph,
   className,
 }: {
   provider: string | undefined
-  glyph?: CustomBotGlyph
   className?: string
 }) {
-  const mark = MARKS[(provider ?? "custom") as BotProvider]
+  const mark = MARKS[(provider ?? "custom") as ModelProvider]
   if (mark) return <BrandIcon icon={mark} color="brand" className={className} />
-  if (glyph === "shield") return <ShieldIcon className={cn("text-primary-text", className)} />
-  if (glyph === "palette") return <PaletteIcon className={cn("text-chart-4", className)} />
-  if (glyph === "terminal") return <SquareTerminalIcon className={cn("text-success-text", className)} />
-  return <BotIcon className={cn("text-muted-foreground", className)} />
+  return <SparklesIcon className={cn("text-muted-foreground", className)} />
 }
 
 /** Derives a provider key from a model identifier or display label. */
-export function modelProvider(model: string): BotProvider | undefined {
+export function modelProvider(model: string): ModelProvider | undefined {
   const m = model.toLowerCase()
   if (/^(gpt|o\d|codex)/.test(m)) return "codex"
   if (/(claude|sonnet|opus|haiku)/.test(m)) return "claude"

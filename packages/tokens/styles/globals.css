@@ -494,8 +494,12 @@
     pointer-events: none;
   }
   /* Decorative SVGs (including icon libraries that bind pointer/focus listeners) never show a browser focus ring. */
-  :where(svg[aria-hidden="true"], svg.kubai-icon:not([tabindex])):focus {
+  :where(svg[aria-hidden="true"], svg.lucide:not([tabindex])):focus {
     outline: none;
+  }
+  /* Line icons follow PaneUI's 1.75px stroke baseline and 1.2x bold tier via --icon-stroke-scale. */
+  :where(svg.lucide) {
+    stroke-width: calc(1.75 * var(--icon-stroke-scale, 1));
   }
   /* The block being read aloud (media-bar's markSpeaking): the accent fill, widened by a halo, and a soft ring. */
   [data-speaking] {

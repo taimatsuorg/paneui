@@ -59,7 +59,7 @@ const RULES = {
   "tracking": ["warn", "Negative tracking only from text-xl up; wide tracking only on uppercase labels and shortcuts."],
   "no-press-scale": ["error", "Standard controls answer a press with a fill change, not a scale."],
   "no-transition-all": ["error", "Transition named properties, never all."],
-  "icon-source": ["error", "Icons come from the house icon set; brand marks from per-logo imports."],
+  "icon-source": ["error", "Icons come from lucide-react (*Icon imports); brand marks from per-logo imports."],
   "menu-label-group": ["error", "A menu, select or combobox label sits inside its group."],
   "copy-description": ["error", "A registry description is one plain sentence of 12 words or fewer."],
   "copy-colon-list": ["warn", "Never write the colon-list pattern (\"X: a, b, c and d\")."],
@@ -246,7 +246,7 @@ const RADIUS_TOKEN = /(?:^|[\s:])rounded(?:-[trblse]{1,2})?-(4xl|5xl)\b/
 const RADIUS_ARB = /(?:^|[\s:])rounded(?:-[trblse]{1,2})?-\[(\d*\.?\d+)(px|rem)\]/g
 // em sizes stay relative to the surrounding text (inline code, superscripts), so they pass.
 const TEXT_ARB = /(?:^|[\s:])text-\[(?:length:)?(\d*\.?\d+)(px|rem)\]/
-const ICON_PKGS = /^(lucide-react|@heroicons\/react|react-icons|@tabler\/icons-react|@phosphor-icons\/react|@radix-ui\/react-icons|@remixicon\/react|react-feather)(\/|$)/
+const ICON_PKGS = /^(kubai-icons-react|@heroicons\/react|react-icons|@tabler\/icons-react|@phosphor-icons\/react|@radix-ui\/react-icons|@remixicon\/react|react-feather)(\/|$)/
 const CLASSY = /^[\w!:\-[\]/.()%#,&>*@=+'~|^$<]+$/
 
 function looksLikeClasses(s) {
@@ -433,7 +433,7 @@ function checkSourceTs(file, text) {
     // Imports: icon packages.
     if (ts.isImportDeclaration(node) && ts.isStringLiteral(node.moduleSpecifier)) {
       const spec = node.moduleSpecifier.text
-      if (ICON_PKGS.test(spec)) report("icon-source", file, lineOf(node.getStart(sf)), `"${spec}": use the house icon set (components/icons) for glyphs.`)
+      if (ICON_PKGS.test(spec)) report("icon-source", file, lineOf(node.getStart(sf)), `"${spec}": import *Icon glyphs from "lucide-react" instead.`)
       if ((spec === "@ridemountainpig/svgl-react" || spec === "simple-icons") && node.importClause?.namedBindings && ts.isNamespaceImport(node.importClause.namedBindings))
         report("icon-source", file, lineOf(node.getStart(sf)), "import * from the brand icon package pulls in every logo; import each logo by name.")
       return
@@ -724,7 +724,7 @@ function checkSourcePlain(file, text) {
   text.split("\n").forEach((l, i) => {
     const line = i + 1
     const imp = l.match(/from\s+["']([^"']+)["']/)
-    if (imp && ICON_PKGS.test(imp[1])) report("icon-source", file, line, `"${imp[1]}": use the house icon set (components/icons) for glyphs.`)
+    if (imp && ICON_PKGS.test(imp[1])) report("icon-source", file, line, `"${imp[1]}": import *Icon glyphs from "lucide-react" instead.`)
     if (/^\s*import\b/.test(l)) return
     for (const m of l.matchAll(/(["'`])((?:(?!\1).)*)\1/g)) if (looksLikeClasses(m[2])) checkClasses(m[2], file, line)
     const c = l.match(/\/\/(.*)$|\/\*(.*?)(\*\/|$)/)

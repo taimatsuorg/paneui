@@ -3,7 +3,7 @@
 import * as React from "react"
 import { motion, useMotionTemplate, useMotionValue, useReducedMotion, useSpring, useTransform } from "motion/react"
 
-import { ArrowUpIcon, ChevronDownIcon } from "kubai-icons-react/line"
+import { ArrowUpIcon, ChevronDownIcon } from "lucide-react"
 import { cn } from "@paneui/ui/lib/utils"
 import { Button } from "@paneui/ui/components/button"
 import { useLocale } from "@paneui/ui/components/locale-provider"

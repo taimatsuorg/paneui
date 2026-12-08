@@ -1,4 +1,4 @@
-import { ZapIcon } from "kubai-icons-react/line"
+import { ZapIcon } from "lucide-react"
 import { Badge, BadgeAvatar } from "@paneui/ui/components/badge"
 
 export default function BadgeDemo() {

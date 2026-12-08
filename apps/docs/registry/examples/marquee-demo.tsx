@@ -1,4 +1,4 @@
-import { CalendarIcon, ShoppingCartIcon, GlobeIcon, HeartIcon, MailIcon, StarIcon } from "kubai-icons-react/line"
+import { CalendarIcon, ShoppingCartIcon, GlobeIcon, HeartIcon, MailIcon, StarIcon } from "lucide-react"
 import { Marquee } from "@paneui/ui/components/marquee"
 
 const ITEMS = [

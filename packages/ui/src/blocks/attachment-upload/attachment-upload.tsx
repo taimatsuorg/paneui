@@ -16,7 +16,7 @@ import {
   RotateCwIcon,
   UploadIcon,
   XIcon,
-} from "kubai-icons-react/line"
+} from "lucide-react"
 import { cn } from "@paneui/ui/lib/utils"
 
 export type AttachmentKind = "file" | "image" | "link"

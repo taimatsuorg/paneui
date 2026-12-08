@@ -6,7 +6,7 @@ import { Extension, mergeAttributes, Node, type Editor } from "@tiptap/core"
 import { Mention } from "@tiptap/extension-mention"
 import { NodeViewContent, NodeViewWrapper, ReactNodeViewRenderer, type ReactNodeViewProps } from "@tiptap/react"
 
-import { BracesIcon, GitBranchIcon, ImageIcon, MoveVerticalIcon, RotateCwIcon } from "kubai-icons-react/line"
+import { BracesIcon, GitBranchIcon, ImageIcon, MoveVerticalIcon, RotateCwIcon } from "lucide-react"
 import { cn } from "@paneui/ui/lib/utils"
 import {
   filterSuggestionItems,

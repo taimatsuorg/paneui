@@ -1,11 +1,10 @@
 ---
 import Base from "@/src/layouts/Base.astro"
 import LandingRoute from "@/components/pages/landing-route"
-import { componentsGalleryData, siteNavGroups, templatesOverviewData } from "@/lib/build"
+import { componentsGalleryData, siteNavGroups } from "@/lib/build"
 
 const site = { pathname: Astro.url.pathname, groups: siteNavGroups() }
 const gallery = componentsGalleryData()
-const templates = templatesOverviewData()
 ---
 
 <Base
@@ -13,5 +12,5 @@ const templates = templatesOverviewData()
   absoluteTitle
   description="React components for app interfaces. The source lands in your app."
 >
-  <LandingRoute client:load site={site} gallery={gallery} templates={templates} />
+  <LandingRoute client:load site={site} gallery={gallery} />
 </Base>

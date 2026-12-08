@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { FolderIcon, GlobeIcon, SquareTerminalIcon } from "kubai-icons-react/line"
+import { FolderIcon, GlobeIcon, SquareTerminalIcon } from "lucide-react"
 import { TabStrip, TabStripItem } from "@paneui/ui/components/tab-strip"
 
 export default function TabStripPill() {

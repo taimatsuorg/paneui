@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { ChartBarIcon, CodeIcon, FileIcon, TerminalIcon } from "kubai-icons-react/line"
+import { ChartBarIcon, CodeIcon, FileIcon, TerminalIcon } from "lucide-react"
 import { MorphingTabs, type MorphingTabsItem } from "@paneui/ui/blocks/morphing-tabs/morphing-tabs"
 
 const initial: MorphingTabsItem[] = [

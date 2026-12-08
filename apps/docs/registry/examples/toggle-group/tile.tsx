@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { MessageCircleIcon, PanelRightIcon, TableIcon, TypeIcon } from "kubai-icons-react/line"
+import { MessageCircleIcon, PanelRightIcon, TableIcon, TypeIcon } from "lucide-react"
 import { ToggleGroup, ToggleGroupItem, ToggleGroupItemIcon } from "@paneui/ui/components/toggle-group"
 
 const KINDS = [

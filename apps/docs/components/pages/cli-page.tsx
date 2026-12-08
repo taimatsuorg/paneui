@@ -28,13 +28,8 @@ export default function CliPage({ site, data }: { site: SiteProps; data: CliData
   const ns = `@${REGISTRY_NAME}`
   const templateUrl = (name: string) => REGISTRY_URL.replace("{name}", name)
   const templates: { name: string; what: { en: string; zh: string }; routes: string[] }[] = [
-    { name: "saas", what: { en: "Marketing pages, sign-in and a dashboard", zh: "营销页面、登录页和一个仪表盘" }, routes: ["app/page.tsx", "app/not-found.tsx", "app/pricing", "app/changelog", "app/(auth)", "app/dashboard"] },
-    { name: "vscode", what: { en: "A code editor with a shared workspace and terminals", zh: "带共享工作区和终端的代码编辑器" }, routes: ["app/page.tsx"] },
-    { name: "agent-workspace", what: { en: "A multi-agent workspace with hosts, bots, projects and dock", zh: "带主机切换、智能体列表、项目子会话与工具停靠栏的多智能体工作区" }, routes: ["app/page.tsx"] },
-    { name: "docs", what: { en: "A docs site", zh: "一个文档站点" }, routes: ["app/docs/page.tsx"] },
-    { name: "blog", what: { en: "A blog with a post page", zh: "带文章页的博客" }, routes: ["app/blog"] },
-    { name: "team-chat", what: { en: "Team chat with channels and threads", zh: "带频道和话题串的团队聊天" }, routes: ["app/page.tsx"] },
-    { name: "muse-bot", what: { en: "Personal AI agent with continuous chat, activity, goals and approvals", zh: "带持续对话、后台动态、目标与权限审批的个人 AI 助手" }, routes: ["app/page.tsx"] },
+    { name: "agent-workspace", what: { en: "A chat workspace with hosts, projects, sub-chats, previews and dock", zh: "带主机切换、项目子会话、悬浮预览与工具停靠栏的对话工作区" }, routes: ["app/page.tsx"] },
+    { name: "docs", what: { en: "Showcase home and inset docs layout", zh: "包含展示首页与内嵌文档布局的文档站点" }, routes: ["app/docs/page.tsx"] },
   ]
   const migrations: { version: string; changed: React.ReactNode; todo: React.ReactNode }[] = [
     {
@@ -210,11 +205,11 @@ export default function CliPage({ site, data }: { site: SiteProps; data: CliData
               zh={<>如果是从零开始，请使用 <Code>init</Code>。它会创建 Next.js 应用，并带上主题和模板需要的所有组件，因此无需事先配置。</>}
             />
           </p>
-          <InstallCommand args={`init -d -n my-saas ${templateUrl("saas")}`} />
+          <InstallCommand args={`init -d -n my-docs ${templateUrl("docs")}`} />
           <p className="text-muted-foreground">
             <T
-              en={<>Then run <Code>cd my-saas</Code> and <Code>pnpm dev</Code>.</>}
-              zh={<>然后运行 <Code>cd my-saas</Code> 和 <Code>pnpm dev</Code>。</>}
+              en={<>Then run <Code>cd my-docs</Code> and <Code>pnpm dev</Code>.</>}
+              zh={<>然后运行 <Code>cd my-docs</Code> 和 <Code>pnpm dev</Code>。</>}
             />
           </p>
         </div>
@@ -223,11 +218,11 @@ export default function CliPage({ site, data }: { site: SiteProps; data: CliData
           <GuideH3 id="existing-project">Existing project</GuideH3>
           <p className="text-muted-foreground">
             <T
-              en={<>Use <Code>add</Code> when the app is already set up and you want the template&apos;s pages next to your own.</>}
-              zh={<>如果应用已经搭建好，而你想把模板的页面放在自己的页面旁边，请使用 <Code>add</Code>。</>}
+              en={<>Use <Code>add</Code> when the app is already set up and you want the block&apos;s pages next to your own.</>}
+              zh={<>如果应用已经搭建好，而你想把组合区块的页面放在自己的页面旁边，请使用 <Code>add</Code>。</>}
             />
           </p>
-          <InstallCommand args={`add ${templateUrl("saas")}`} />
+          <InstallCommand args={`add ${templateUrl("docs")}`} />
           <p className="text-muted-foreground">
             <T en="Before you run it, check these." zh="运行之前，请先确认以下几点。" />
           </p>
@@ -269,8 +264,8 @@ export default function CliPage({ site, data }: { site: SiteProps; data: CliData
           <GuideH3 id="template-list">Pick a template</GuideH3>
           <p className="text-muted-foreground">
             <T
-              en={<>Swap <Code>saas</Code> in either command for another name. Each one also adds its parts under <Code>components/&lt;name&gt;/</Code>.</>}
-              zh={<>在任一命令中把 <Code>saas</Code> 换成其他名称即可。每个模板还会把它的部件添加到 <Code>components/&lt;name&gt;/</Code> 下。</>}
+              en={<>Swap <Code>docs</Code> in either command for <Code>agent-workspace</Code>. Each one adds its parts under <Code>components/&lt;name&gt;/</Code>.</>}
+              zh={<>在任一命令中把 <Code>docs</Code> 换成 <Code>agent-workspace</Code> 即可。每个组合区块都会把它的部件添加到 <Code>components/&lt;name&gt;/</Code> 下。</>}
             />
           </p>
           <SimpleTable className="min-w-xl">
@@ -555,8 +550,8 @@ export default function CliPage({ site, data }: { site: SiteProps; data: CliData
           </li>
           <li>
             <T
-              en={<><Code>registry:lib</Code> and <Code>registry:component</Code> are shared files such as <Code>{ns}/utils</Code>{" "}and <Code>{ns}/icons</Code>.</>}
-              zh={<><Code>registry:lib</Code> 和 <Code>registry:component</Code> 是共享文件，例如 <Code>{ns}/utils</Code>{" "}和 <Code>{ns}/icons</Code>。</>}
+              en={<><Code>registry:lib</Code> and <Code>registry:component</Code> are shared files such as <Code>{ns}/utils</Code>{" "}and <Code>{ns}/typeset</Code>.</>}
+              zh={<><Code>registry:lib</Code> 和 <Code>registry:component</Code> 是共享文件，例如 <Code>{ns}/utils</Code>{" "}和 <Code>{ns}/typeset</Code>。</>}
             />
           </li>
         </ul>

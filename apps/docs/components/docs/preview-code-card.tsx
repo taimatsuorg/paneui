@@ -5,7 +5,7 @@ import { useT } from "@/lib/site-locale"
 
 import * as React from "react"
 
-import { CheckIcon, CodeIcon, CopyIcon, ExternalLinkIcon } from "kubai-icons-react/line"
+import { CheckIcon, CodeIcon, CopyIcon, ExternalLinkIcon } from "lucide-react"
 import { cn } from "@paneui/ui/lib/utils"
 import { ActionSwapBlurButton, type ActionSwapItem } from "@paneui/ui/components/action-swap-blur"
 import { Button } from "@paneui/ui/components/button"

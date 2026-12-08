@@ -1,4 +1,4 @@
-import { SquareTerminalIcon } from "kubai-icons-react/line"
+import { SquareTerminalIcon } from "lucide-react"
 import { ToolApproval } from "@paneui/ui/components/tool-approval"
 
 export default function ToolApprovalCommand() {

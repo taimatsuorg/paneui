@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { MessageCircleIcon, FolderIcon, MoreHorizontalIcon } from "kubai-icons-react/line"
+import { MessageCircleIcon, FolderIcon, MoreHorizontalIcon } from "lucide-react"
 import { Button } from "@paneui/ui/components/button"
 import { Menu, MenuContent, MenuItem, MenuTrigger } from "@paneui/ui/components/menu"
 import { ThreadList, ThreadListGroup, ThreadListItem } from "@paneui/ui/components/thread-list-item"

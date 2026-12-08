@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { BellIcon, CreditCardIcon, PaletteIcon, UserIcon } from "kubai-icons-react/line"
+import { BellIcon, CreditCardIcon, PaletteIcon, UserIcon } from "lucide-react"
 import { SettingsNav, SettingsNavItem } from "@paneui/ui/components/settings-section"
 
 const pages = [

@@ -9,13 +9,12 @@ import { useT } from "@/lib/site-locale"
 
 import { categoryIcons, guideIcons } from "./category-icons"
 import type { DocsSection, NavGroup } from "./docs-nav"
-import { FOUNDATION_PAGES, GUIDE_PAGES, ICONS_HREF, OVERVIEW_HREF, OVERVIEW_TITLE, TEMPLATES_HREF } from "./docs-pages"
+import { FOUNDATION_PAGES, GUIDE_PAGES, OVERVIEW_HREF, OVERVIEW_TITLE } from "./docs-pages"
 
 export const HEADER_LINKS: readonly { id: DocsSection; label: string; href: string }[] = [
   { id: "docs", label: "Docs", href: "/docs" },
-  { id: "components", label: "Components", href: OVERVIEW_HREF },
-  { id: "icons", label: "Icons", href: ICONS_HREF },
-  { id: "templates", label: "Templates", href: TEMPLATES_HREF },
+  { id: "components", label: "Components", href: "/#components" },
+  { id: "blocks", label: "Blocks", href: "/#blocks" },
 ]
 
 export function useIsMac() {
@@ -38,7 +37,7 @@ export function useSiteSearchItems(groups: NavGroup[]): CommandPaletteItem[] {
         label: label(OVERVIEW_TITLE),
         group: label("Getting started"),
         icon: guideIcons["/docs"],
-        keywords: ["overview", "home", "bento", "showcase", "components", "gallery", "previews"],
+        keywords: ["overview", "home", "bento", "showcase", "components", "blocks", "previews"],
         onSelect: go(OVERVIEW_HREF),
       },
       ...GUIDE_PAGES.map((p) => ({
@@ -53,26 +52,10 @@ export function useSiteSearchItems(groups: NavGroup[]): CommandPaletteItem[] {
         id: p.href,
         label: label(p.title),
         group: label("Foundations"),
-        icon: guideIcons[p.href] ?? categoryIcons.Foundations,
+        icon: guideIcons[p.href] ?? categoryIcons.Components,
         keywords: [...p.keywords, t(p.description)],
         onSelect: go(p.href),
       })),
-      {
-        id: TEMPLATES_HREF,
-        label: label("All templates"),
-        group: label("Templates"),
-        icon: categoryIcons.Templates,
-        keywords: ["templates", "apps", "saas", "vscode", "workspace", "chat"],
-        onSelect: go(TEMPLATES_HREF),
-      },
-      {
-        id: ICONS_HREF,
-        label: label("Icons"),
-        group: label("Getting started"),
-        icon: guideIcons[ICONS_HREF],
-        keywords: ["icons", "svg", "glyphs", "mcp", "copy", "search", "library"],
-        onSelect: go(ICONS_HREF),
-      },
       ...groups.flatMap((g) =>
         g.items.map((i) => ({
           id: i.name,

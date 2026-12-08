@@ -9,6 +9,7 @@ import {
   SquarePenIcon,
   CircleHelpIcon,
   InboxIcon,
+  MessageSquareIcon,
   MoonIcon,
   MoreHorizontalIcon,
   MoreVerticalIcon,
@@ -19,7 +20,7 @@ import {
   SettingsIcon,
   SidebarIcon,
   SlidersIcon,
-} from "kubai-icons-react/line"
+} from "lucide-react"
 import { cn } from "@paneui/ui/lib/utils"
 import {
   ProjectSidebar,
@@ -30,15 +31,10 @@ import {
   AppShellSidebarContent,
   AppShellSidebarFooter,
   AppShellSidebarGroup,
-  AppShellSidebarGroupLabel,
   AppShellSidebarHeader,
-  AppShellSidebarTile,
-  AppShellSidebarTiles,
 } from "@paneui/ui/components/app-shell"
 import { ActionSwapBlurIcon } from "@paneui/ui/components/action-swap-blur"
 import { Button } from "@paneui/ui/components/button"
-import { EmptyState } from "@paneui/ui/components/empty-state"
-import { GeneratedAvatar } from "@paneui/ui/components/generated-avatar"
 import {
   Menu,
   MenuContent,
@@ -53,12 +49,12 @@ import { ScrollArea } from "@paneui/ui/components/scroll-area"
 import { Tooltip, TooltipContent, TooltipKbd, TooltipTrigger } from "@paneui/ui/components/tooltip"
 
 import { WorkspaceEntityMenu } from "./entity-menu"
-import type { CustomBot, HostProfile, WorkspaceProject, WorkspaceThread } from "./workspace-store"
+import type { HostProfile, WorkspaceProject, WorkspaceThread } from "./workspace-store"
 
 const HOVER_GROUPS = {
   projects: "opacity-0 group-hover/projects:opacity-100 group-focus-within/projects:opacity-100 group-has-[[data-popup-open]]/projects:opacity-100",
   proj: "opacity-0 group-hover/proj:opacity-100 group-focus-within/proj:opacity-100 group-has-[[data-popup-open]]/proj:opacity-100",
-  bot: "opacity-0 group-hover/bot:opacity-100 group-focus-within/bot:opacity-100 group-has-[[data-popup-open]]/bot:opacity-100",
+  chats: "opacity-0 group-hover/chats:opacity-100 group-focus-within/chats:opacity-100 group-has-[[data-popup-open]]/chats:opacity-100",
 } as const
 
 /** Hover-revealed 24px icon action inside section or row headers. */
@@ -113,7 +109,7 @@ function SidebarHelpButton({
 function PinGlyphSwap({ pinned }: { pinned: boolean }) {
   return (
     <ActionSwapBlurIcon value={pinned ? "pinned" : "unpinned"}>
-      {pinned ? <PinIcon variant="fill" /> : <PinIcon />}
+      {pinned ? <PinIcon className="fill-current" /> : <PinIcon />}
     </ActionSwapBlurIcon>
   )
 }
@@ -202,7 +198,6 @@ function ThreadRowActions({
       </Tooltip>
 
       <WorkspaceEntityMenu
-        kind="thread"
         pinned={!!thread.pinned}
         align="end"
         onRename={onRename}
@@ -234,12 +229,6 @@ export function WorkspaceSidebar({
   hosts,
   activeHost,
   onSelectHost,
-  bots,
-  activeBotId,
-  viewMode,
-  onSelectBot,
-  onTogglePinBot,
-  onRenameBot,
   projects,
   expandedProjects,
   activeProjectId,
@@ -272,12 +261,6 @@ export function WorkspaceSidebar({
   hosts: HostProfile[]
   activeHost: HostProfile
   onSelectHost: (id: string) => void
-  bots: CustomBot[]
-  activeBotId: string
-  viewMode: "bot" | "thread"
-  onSelectBot: (botId: string) => void
-  onTogglePinBot: (botId: string) => void
-  onRenameBot: (botId: string) => void
   projects: WorkspaceProject[]
   expandedProjects: Record<string, boolean>
   activeProjectId: string | null
@@ -294,10 +277,10 @@ export function WorkspaceSidebar({
   onRenameThread: (threadId: string) => void
   onTogglePinThread: (threadId: string) => void
   onArchiveThread: (threadId: string) => void
-  onSplitRight: (target: { kind: "bot" | "thread"; id: string }) => void
-  onSplitDown: (target: { kind: "bot" | "thread"; id: string }) => void
-  onReplaceWithNew: (target: { kind: "bot" | "thread"; id: string }) => void
-  onCopyEntity: (target: { kind: "bot" | "thread"; id: string }, mode: "title" | "link" | "summary") => void
+  onSplitRight: (threadId: string) => void
+  onSplitDown: (threadId: string) => void
+  onReplaceWithNew: (threadId: string) => void
+  onCopyEntity: (threadId: string, mode: "title" | "link" | "summary") => void
   onNewChat: (projectId: string | null) => void
   updateAvailable?: boolean
   onToggleUpdateAvailable?: () => void
@@ -306,21 +289,20 @@ export function WorkspaceSidebar({
   onOpenPalette: () => void
   onToggleTheme: () => void
 }) {
-  const [showAllBots, setShowAllBots] = React.useState(false)
   const [projectsOpen, setProjectsOpen] = React.useState(true)
+  const [chatsOpen, setChatsOpen] = React.useState(true)
   const [showSubChats, setShowSubChats] = React.useState(true)
   const [collapsedParents, setCollapsedParents] = React.useState<Record<string, boolean>>({})
-
-  const pinnedBots = React.useMemo(() => bots.filter((b) => b.pinned).slice(0, 6), [bots])
-  const listedBots = React.useMemo(
-    () => (showAllBots ? bots : bots.slice(0, 4)),
-    [bots, showAllBots],
-  )
 
   const visibleThreads = React.useMemo(() => {
     const filtered = showArchived ? threads : threads.filter((t) => !t.archived)
     return [...filtered].sort((a, b) => Number(!!b.pinned) - Number(!!a.pinned))
   }, [threads, showArchived])
+
+  const standaloneChats = React.useMemo(
+    () => visibleThreads.filter((t) => t.projectId === null && !t.parentId),
+    [visibleThreads],
+  )
 
   const projectNames = React.useMemo(
     () => new Map(projects.map((p) => [p.id, p.name])),
@@ -344,12 +326,12 @@ export function WorkspaceSidebar({
       onRename={() => onRenameThread(thread.id)}
       onTogglePin={() => onTogglePinThread(thread.id)}
       onArchive={() => onArchiveThread(thread.id)}
-      onSplitRight={() => onSplitRight({ kind: "thread", id: thread.id })}
-      onSplitDown={() => onSplitDown({ kind: "thread", id: thread.id })}
-      onReplaceWithNew={() => onReplaceWithNew({ kind: "thread", id: thread.id })}
-      onCopyTitle={() => onCopyEntity({ kind: "thread", id: thread.id }, "title")}
-      onCopyLink={() => onCopyEntity({ kind: "thread", id: thread.id }, "link")}
-      onCopySummary={() => onCopyEntity({ kind: "thread", id: thread.id }, "summary")}
+      onSplitRight={() => onSplitRight(thread.id)}
+      onSplitDown={() => onSplitDown(thread.id)}
+      onReplaceWithNew={() => onReplaceWithNew(thread.id)}
+      onCopyTitle={() => onCopyEntity(thread.id, "title")}
+      onCopyLink={() => onCopyEntity(thread.id, "link")}
+      onCopySummary={() => onCopyEntity(thread.id, "summary")}
     />
   )
 
@@ -363,7 +345,7 @@ export function WorkspaceSidebar({
         itemId={parent.id}
         title={parent.title}
         timestamp={parent.updatedLabel}
-        active={viewMode === "thread" && parent.id === activeThreadId}
+        active={parent.id === activeThreadId}
         pinned={parent.pinned}
         running={parent.running}
         unread={parent.unread}
@@ -391,7 +373,7 @@ export function WorkspaceSidebar({
               itemId={child.id}
               title={child.title}
               timestamp={child.updatedLabel}
-              active={viewMode === "thread" && child.id === activeThreadId}
+              active={child.id === activeThreadId}
               pinned={child.pinned}
               running={child.running}
               unread={child.unread}
@@ -462,107 +444,44 @@ export function WorkspaceSidebar({
           )}
         </div>
 
-        {/* Pinned custom bots 3x2 grid using AppShellSidebarTiles, or dashed empty state */}
-        <div className="px-3 pt-1 pb-3">
-          {pinnedBots.length === 0 ? (
-            <EmptyState variant="outline" size="xs" data-slot="pinned-bots-empty">
-              Pin bots here for quick access
-            </EmptyState>
-          ) : (
-            <AppShellSidebarTiles columns={3} aria-label="Pinned bots">
-              {pinnedBots.map((bot) => (
-                <AppShellSidebarTile
-                  key={bot.id}
-                  data-bot-id={bot.id}
-                  label={bot.name}
-                  description={bot.role}
-                  icon={<GeneratedAvatar seed={bot.avatarSeed} variant="ghost" size="sm" />}
-                  active={viewMode === "bot" && bot.id === activeBotId}
-                  onClick={() => onSelectBot(bot.id)}
+        {/* New chat action row */}
+        <div className="flex items-center gap-1.5 px-3 pt-0.5 pb-2.5">
+          <button
+            type="button"
+            data-slot="sidebar-new-chat-btn"
+            onClick={() => onNewChat(null)}
+            className="flex h-8 min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-control bg-card px-2.5 text-ui font-medium text-foreground shadow-raised transition-colors duration-150 outline-none hover:bg-fill-hover focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            <SquarePenIcon className="size-3.5 shrink-0 text-muted-foreground" />
+            <span className="truncate">New chat</span>
+          </button>
+          <Tooltip>
+            <TooltipTrigger
+              render={
+                <Button
+                  variant="ghost"
+                  size="icon-sm"
+                  aria-label="Search chats"
+                  onClick={onOpenPalette}
+                  className="shrink-0 text-muted-foreground hover:text-foreground"
                 />
-              ))}
-            </AppShellSidebarTiles>
-          )}
+              }
+            >
+              <SearchIcon />
+            </TooltipTrigger>
+            <TooltipContent side="bottom">
+              Search
+              <TooltipKbd>⌘K</TooltipKbd>
+            </TooltipContent>
+          </Tooltip>
         </div>
         </div>
       </AppShellSidebarHeader>
 
-      {/* Scrollable nav sections: Bots and Projects */}
+      {/* Scrollable nav sections: Projects and Chats */}
       <ScrollArea className="min-h-0 flex-1" viewportClassName="px-3 pb-4">
         <AppShellSidebarContent scrollable={false}>
           <div className="flex flex-col gap-4">
-          {/* Bots list */}
-          <AppShellSidebarGroup aria-label="Bots">
-            <AppShellSidebarGroupLabel
-              action={
-                <button
-                  type="button"
-                  onClick={() => setShowAllBots((v) => !v)}
-                  className="cursor-pointer rounded-md px-1 py-0.5 text-ui-xs text-muted-foreground transition-colors duration-150 outline-none hover:bg-fill-hover hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
-                >
-                  {showAllBots ? "Less" : "All"}
-                </button>
-              }
-            >
-              Bots
-            </AppShellSidebarGroupLabel>
-            {listedBots.map((bot) => {
-              const active = viewMode === "bot" && bot.id === activeBotId
-              return (
-                <div
-                  key={bot.id}
-                  data-slot="sidebar-bot"
-                  data-bot-id={bot.id}
-                  className={cn(
-                    "group/bot flex h-8 items-center gap-0.5 rounded-lg ps-2 pe-1 transition-colors duration-150",
-                    active ? "bg-fill-active text-foreground" : "text-foreground/85 hover:bg-fill-hover hover:text-foreground has-[[data-popup-open]]:bg-fill-hover",
-                  )}
-                >
-                  <button
-                    type="button"
-                    onClick={() => onSelectBot(bot.id)}
-                    className="flex min-w-0 flex-1 cursor-pointer items-center gap-2.5 text-start text-ui font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                  >
-                    <GeneratedAvatar seed={bot.avatarSeed} variant="ghost" size="xs" />
-                    <span className="min-w-0 flex-1 truncate">{bot.name}</span>
-                  </button>
-                  <HeaderHoverAction
-                    data-slot="bot-pin-btn"
-                    activeTone={bot.pinned}
-                    hoverGroup={bot.pinned ? undefined : "bot"}
-                    aria-label={bot.pinned ? `Unpin ${bot.name}` : `Pin ${bot.name}`}
-                    aria-pressed={bot.pinned}
-                    onClick={() => onTogglePinBot(bot.id)}
-                  >
-                    <PinGlyphSwap pinned={bot.pinned} />
-                  </HeaderHoverAction>
-                  <WorkspaceEntityMenu
-                    kind="bot"
-                    pinned={bot.pinned}
-                    align="end"
-                    onRename={() => onRenameBot(bot.id)}
-                    onTogglePin={() => onTogglePinBot(bot.id)}
-                    onSplitRight={() => onSplitRight({ kind: "bot", id: bot.id })}
-                    onSplitDown={() => onSplitDown({ kind: "bot", id: bot.id })}
-                    onReplaceWithNew={() => onReplaceWithNew({ kind: "bot", id: bot.id })}
-                    onCopyTitle={() => onCopyEntity({ kind: "bot", id: bot.id }, "title")}
-                    onCopyLink={() => onCopyEntity({ kind: "bot", id: bot.id }, "link")}
-                    trigger={
-                      <HeaderHoverAction
-                        hoverGroup="bot"
-                        data-slot="bot-more-btn"
-                        aria-label={`Actions for ${bot.name}`}
-                        className="rounded-full"
-                      >
-                        <MoreVerticalIcon className="size-3.5" />
-                      </HeaderHoverAction>
-                    }
-                  />
-                </div>
-              )
-            })}
-          </AppShellSidebarGroup>
-
           {/* Projects with folder states + hover-only header actions */}
           <AppShellSidebarGroup aria-label="Projects">
             <div
@@ -653,9 +572,7 @@ export function WorkspaceSidebar({
                   const projectParents = visibleThreads.filter(
                     (t) => t.projectId === project.id && !t.parentId,
                   )
-                  const hasActiveSession =
-                    viewMode === "thread" &&
-                    visibleThreads.some((t) => t.projectId === project.id && t.id === activeThreadId)
+                  const hasActiveSession = visibleThreads.some((t) => t.projectId === project.id && t.id === activeThreadId)
                   return (
                     <ProjectSidebarGroup
                       key={project.id}
@@ -709,7 +626,72 @@ export function WorkspaceSidebar({
             )}
           </AppShellSidebarGroup>
 
-          {/* Standalone Chats outside any project removed */}
+          {/* Standalone Chats outside any project */}
+          <AppShellSidebarGroup aria-label="Chats">
+            <div
+              data-slot="chats-header"
+              className="group/chats flex h-7 items-center justify-between gap-1 rounded-lg px-2"
+            >
+              <button
+                type="button"
+                aria-expanded={chatsOpen}
+                onClick={() => setChatsOpen((v) => !v)}
+                className="flex min-w-0 cursor-pointer items-center gap-1 rounded-md py-0.5 text-ui-xs font-medium text-muted-foreground transition-colors duration-150 outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <span>Chats</span>
+                <ChevronDownIcon
+                  data-slot="chats-collapse-icon"
+                  className={cn(
+                    "size-3.5 shrink-0 text-muted-foreground opacity-0 transition-[opacity,transform] duration-150 group-hover/chats:opacity-100 group-focus-within/chats:opacity-100",
+                    !chatsOpen && "-rotate-90 rtl:rotate-90",
+                  )}
+                />
+              </button>
+
+              <Tooltip>
+                <TooltipTrigger
+                  render={
+                    <HeaderHoverAction
+                      hoverGroup="chats"
+                      aria-label="New standalone chat"
+                      data-slot="chats-new-btn"
+                      onClick={() => onNewChat(null)}
+                    />
+                  }
+                >
+                  <PlusIcon className="size-3.5" />
+                </TooltipTrigger>
+                <TooltipContent side="bottom">New chat</TooltipContent>
+              </Tooltip>
+            </div>
+
+            {chatsOpen && (
+              <ProjectSidebar>
+                {standaloneChats.map((chat, idx) => (
+                  <ProjectSidebarItem
+                    key={chat.id}
+                    itemId={chat.id}
+                    title={chat.title}
+                    timestamp={chat.updatedLabel}
+                    active={chat.id === activeThreadId}
+                    pinned={chat.pinned}
+                    running={chat.running}
+                    unread={chat.unread}
+                    isLast={idx === standaloneChats.length - 1}
+                    leading={<MessageSquareIcon className="size-3.5 text-muted-foreground" />}
+                    onSelect={() => onSelectThread(chat.id)}
+                    actions={threadActionsFor(chat)}
+                    preview={
+                      <ThreadHoverPreview
+                        title={chat.title}
+                        updatedAtLabel={chat.updatedAtLabel}
+                      />
+                    }
+                  />
+                ))}
+              </ProjectSidebar>
+            )}
+          </AppShellSidebarGroup>
           </div>
         </AppShellSidebarContent>
       </ScrollArea>

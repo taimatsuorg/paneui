@@ -1,4 +1,4 @@
-import { ArrowRightIcon, SparklesIcon } from "kubai-icons-react/line"
+import { ArrowRightIcon, SparklesIcon } from "lucide-react"
 import { Button } from "@paneui/ui/components/button"
 
 export default function ButtonWithIcon() {

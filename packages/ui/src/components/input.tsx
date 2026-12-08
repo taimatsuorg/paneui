@@ -4,7 +4,7 @@ import * as React from "react"
 import { Input as InputPrimitive } from "@base-ui/react/input"
 import { cva, type VariantProps } from "class-variance-authority"
 
-import { FolderIcon } from "kubai-icons-react/line"
+import { FolderIcon } from "lucide-react"
 import { useControlSize, type ControlSize } from "@paneui/core/control-size"
 import { cn } from "@paneui/ui/lib/utils"
 

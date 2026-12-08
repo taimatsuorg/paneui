@@ -6,7 +6,7 @@ import { Radio } from "@base-ui/react/radio"
 import { RadioGroup } from "@base-ui/react/radio-group"
 import { AnimatePresence, motion, useReducedMotion, type Transition } from "motion/react"
 
-import { MessageCircleIcon, CheckIcon, XIcon } from "kubai-icons-react/line"
+import { MessageCircleIcon, CheckIcon, XIcon } from "lucide-react"
 import { cn } from "@paneui/ui/lib/utils"
 import { StatefulButton } from "@paneui/ui/components/button-stateful"
 

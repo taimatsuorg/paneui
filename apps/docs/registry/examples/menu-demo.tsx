@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { CopyIcon, SquarePenIcon, LogOutIcon, MoreHorizontalIcon, SettingsIcon, TrashIcon, UserIcon } from "kubai-icons-react/line"
+import { CopyIcon, SquarePenIcon, LogOutIcon, MoreHorizontalIcon, SettingsIcon, TrashIcon, UserIcon } from "lucide-react"
 import { Button } from "@paneui/ui/components/button"
 import {
   Menu,

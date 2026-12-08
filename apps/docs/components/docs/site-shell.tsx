@@ -8,7 +8,7 @@ import * as React from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 
-import { MenuIcon, SearchIcon } from "kubai-icons-react/line"
+import { MenuIcon, SearchIcon } from "lucide-react"
 import { CommandPalette } from "@paneui/ui/blocks/command-palette/command-palette"
 import { GithubLogo, PaneuiLogo } from "@/components/brand/paneui-logo"
 import { Button } from "@paneui/ui/components/button"

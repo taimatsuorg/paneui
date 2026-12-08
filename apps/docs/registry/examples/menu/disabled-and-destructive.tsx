@@ -1,4 +1,4 @@
-import { DownloadIcon, SquarePenIcon, LinkIcon, MoreVerticalIcon, TrashIcon } from "kubai-icons-react/line"
+import { DownloadIcon, SquarePenIcon, LinkIcon, MoreVerticalIcon, TrashIcon } from "lucide-react"
 import { Button } from "@paneui/ui/components/button"
 import { Menu, MenuContent, MenuItem, MenuSeparator, MenuShortcut, MenuTrigger } from "@paneui/ui/components/menu"
 

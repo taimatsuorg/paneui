@@ -1,4 +1,4 @@
-import { CalendarDaysIcon, ChartBarIcon, HomeIcon, InboxIcon, SettingsIcon } from "kubai-icons-react/line"
+import { CalendarDaysIcon, ChartBarIcon, HomeIcon, InboxIcon, SettingsIcon } from "lucide-react"
 import { SidebarNav, SidebarNavContent, SidebarNavLink, SidebarNavList, SidebarNavSection } from "@paneui/ui/components/sidebar-nav"
 
 const pages = [

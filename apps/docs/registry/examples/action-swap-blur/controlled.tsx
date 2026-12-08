@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { CheckIcon, LoaderIcon, UploadIcon } from "kubai-icons-react/line"
+import { CheckIcon, LoaderIcon, UploadIcon } from "lucide-react"
 import { ActionSwapBlurButton } from "@paneui/ui/components/action-swap-blur"
 
 export default function ActionSwapBlurControlled() {

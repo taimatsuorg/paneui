@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { RotateCwIcon } from "kubai-icons-react/line"
+import { RotateCwIcon } from "lucide-react"
 import { Badge } from "@paneui/ui/components/badge"
 import { Button } from "@paneui/ui/components/button"
 import type { TableColumn } from "@paneui/ui/components/table"

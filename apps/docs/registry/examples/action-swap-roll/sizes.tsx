@@ -1,6 +1,6 @@
 "use client"
 
-import { BookmarkIcon, CheckIcon } from "kubai-icons-react/line"
+import { BookmarkIcon, CheckIcon } from "lucide-react"
 import { ActionSwapRollButton } from "@paneui/ui/components/action-swap-roll"
 
 const ITEMS = [

@@ -1,7 +1,7 @@
 "use client"
 
 import { DirectionProvider } from "@base-ui/react/direction-provider"
-import { CreditCardIcon, LockIcon, MailIcon } from "kubai-icons-react/line"
+import { CreditCardIcon, LockIcon, MailIcon } from "lucide-react"
 import { Accordion, AccordionItem, AccordionPanel, AccordionTrigger } from "@paneui/ui/components/accordion"
 
 const faqs = [

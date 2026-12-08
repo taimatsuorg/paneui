@@ -1,4 +1,4 @@
-import { BellIcon } from "kubai-icons-react/line"
+import { BellIcon } from "lucide-react"
 import { Button } from "@paneui/ui/components/button"
 import {
   MorphPopover,

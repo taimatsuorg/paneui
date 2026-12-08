@@ -3,7 +3,7 @@
 import * as React from "react"
 import { AnimatePresence, animate, motion, useReducedMotion, type AnimationPlaybackControls } from "motion/react"
 
-import { CheckIcon, ChevronDownIcon, ShieldIcon, UndoIcon, TriangleAlertIcon } from "kubai-icons-react/line"
+import { CheckIcon, ChevronDownIcon, ShieldIcon, UndoIcon, TriangleAlertIcon } from "lucide-react"
 import { cn } from "@paneui/ui/lib/utils"
 import { ActionSwapRollText } from "@paneui/ui/components/action-swap-roll"
 import { Button } from "@paneui/ui/components/button"

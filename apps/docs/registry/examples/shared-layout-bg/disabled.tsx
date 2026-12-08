@@ -1,4 +1,4 @@
-import { CopyIcon, SquarePenIcon, LinkIcon, TrashIcon } from "kubai-icons-react/line"
+import { CopyIcon, SquarePenIcon, LinkIcon, TrashIcon } from "lucide-react"
 import { SharedLayoutBg, SharedLayoutBgItem } from "@paneui/ui/components/shared-layout-bg"
 
 const actions = [

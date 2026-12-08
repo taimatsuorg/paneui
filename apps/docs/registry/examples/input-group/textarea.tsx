@@ -1,4 +1,4 @@
-import { ArrowUpIcon, PaperclipIcon } from "kubai-icons-react/line"
+import { ArrowUpIcon, PaperclipIcon } from "lucide-react"
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupText, InputGroupTextarea } from "@paneui/ui/components/input-group"
 
 export default function InputGroupTextareaExample() {

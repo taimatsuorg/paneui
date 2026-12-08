@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { SidebarIcon } from "kubai-icons-react/line"
+import { SidebarIcon } from "lucide-react"
 import { Button } from "@paneui/ui/components/button"
 import {
   ResizableHandle,

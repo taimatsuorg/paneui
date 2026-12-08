@@ -1,4 +1,4 @@
-import { InfoIcon } from "kubai-icons-react/line"
+import { InfoIcon } from "lucide-react"
 import {
   MorphPopover,
   MorphPopoverContent,

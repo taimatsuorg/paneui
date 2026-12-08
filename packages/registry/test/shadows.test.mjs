@@ -231,7 +231,7 @@ test("switch supports track icons, pointer drag, and optimistic pending state wi
   assert.match(sw, /\brounded-full\b/)
 
   const published = JSON.parse(fs.readFileSync(path.join(root, "apps/docs/public/r/switch.json"), "utf8"))
-  assert.ok((published.dependencies ?? []).includes("kubai-icons-react"))
+  assert.ok((published.dependencies ?? []).includes("lucide-react"))
 })
 
 test("badge tinted variants use solid same-color fills without contrasting border rings", () => {
@@ -313,9 +313,6 @@ test("app-shell consolidates sidebar and rail primitives after animated-sidebar 
 
   for (const relPath of [
     "packages/ui/src/blocks/chat-app/chat-app.tsx",
-    "apps/docs/registry/templates/saas/components/app/dashboard-shell.tsx",
-    "apps/docs/registry/templates/vscode/vscode.tsx",
-    "apps/docs/registry/templates/team-chat/team-chat.tsx",
     "apps/docs/registry/templates/agent-workspace/parts/workspace-sidebar.tsx",
   ]) {
     const src = fs.readFileSync(path.join(root, relPath), "utf8")
@@ -324,7 +321,7 @@ test("app-shell consolidates sidebar and rail primitives after animated-sidebar 
   }
 
   const manifest = JSON.parse(fs.readFileSync(path.join(root, "packages/registry/registry.json"), "utf8"))
-  for (const itemName of ["chat-app", "vscode", "team-chat", "agent-workspace"]) {
+  for (const itemName of ["chat-app", "agent-workspace"]) {
     const item = manifest.items.find((x) => x.name === itemName)
     assert.ok(item && item.registryDependencies.includes("@paneui/app-shell"), `${itemName} must depend on @paneui/app-shell`)
   }
@@ -357,11 +354,7 @@ test("scaled text-cascade measurement, inset frame hairline overlays, and button
   assert.match(merges, /"action-swap-roll":\s*\{\s*host:\s*"button"/)
 })
 
-test("agent-workspace supports unpinned empty slot, ghost bot avatars, project composer footer, and hover menus", () => {
-  const emptyState = fs.readFileSync(path.join(root, "packages/ui/src/components/empty-state.tsx"), "utf8")
-  assert.match(emptyState, /xs:\s*"min-h-14/)
-  assert.match(emptyState, /border-dashed/)
-
+test("agent-workspace acts as bot-free Chat Workspace with standalone Chats, project composer footer, and hover menus", () => {
   const projectSidebar = fs.readFileSync(path.join(root, "packages/ui/src/blocks/project-sidebar/project-sidebar.tsx"), "utf8")
   assert.match(projectSidebar, /\bactions\?:/)
   assert.match(projectSidebar, /\bpreview\?:/)
@@ -374,9 +367,15 @@ test("agent-workspace supports unpinned empty slot, ghost bot avatars, project c
   assert.match(composer, /data-slot="agent-composer-footer"/)
 
   const store = fs.readFileSync(path.join(root, "apps/docs/registry/templates/agent-workspace/parts/workspace-store.ts"), "utf8")
-  assert.doesNotMatch(store, /avatarSeed: "bot-[^"]+",[^\n]+pinned: true/)
+  assert.doesNotMatch(store, /\bINITIAL_BOTS\b|\bCustomBot\b|\bbotId\b/)
   assert.match(store, /\bbranch: "dev"/)
   assert.match(store, /\bbranches: \["dev"/)
+  assert.match(store, /projectId:\s*null/)
+
+  const sidebar = fs.readFileSync(path.join(root, "apps/docs/registry/templates/agent-workspace/parts/workspace-sidebar.tsx"), "utf8")
+  assert.doesNotMatch(sidebar, /pinned-bots-empty|sidebar-bot/)
+  assert.match(sidebar, /data-slot="sidebar-new-chat-btn"/)
+  assert.match(sidebar, /aria-label="Chats"/)
 
   const entityMenu = fs.readFileSync(path.join(root, "apps/docs/registry/templates/agent-workspace/parts/entity-menu.tsx"), "utf8")
   assert.match(entityMenu, /Split Right/)
@@ -387,7 +386,7 @@ test("agent-workspace supports unpinned empty slot, ghost bot avatars, project c
   assert.doesNotMatch(timeline, /<h2>\{thread\.title\}<\/h2>/)
 
   const settings = fs.readFileSync(path.join(root, "apps/docs/registry/templates/agent-workspace/parts/workspace-settings.tsx"), "utf8")
-  assert.doesNotMatch(settings, /truncate leading-none/)
+  assert.doesNotMatch(settings, /truncate leading-none|Pinned bots|Import pinned bots/)
 
   const chatStage = fs.readFileSync(path.join(root, "apps/docs/registry/templates/agent-workspace/parts/chat-stage.tsx"), "utf8")
   assert.match(chatStage, /data-slot="composer-plugins-trigger"/)
@@ -422,7 +421,6 @@ test("resizable collapse sync, seam-free file/project trees, and updated agent-w
   assert.match(projectSidebar, /style=\{\{ top: 19 \}\}/)
 
   const sidebar = fs.readFileSync(path.join(root, "apps/docs/registry/templates/agent-workspace/parts/workspace-sidebar.tsx"), "utf8")
-  assert.doesNotMatch(sidebar, /aria-label="Chats"/)
   assert.match(sidebar, /data-slot="sidebar-brand"/)
   assert.match(sidebar, /data-slot="sidebar-hosts-btn"/)
   assert.doesNotMatch(sidebar, /hosts\.map[\s\S]{0,180}GeneratedAvatar/)
@@ -483,12 +481,18 @@ test("global elevation tokens define all four shadow levels with inset hairlines
   }
 })
 
-test("refactored docs shell uses unified search, downward Bento stream homepage, Foundations routes, and single-column PreviewCodeCard pages", () => {
+test("refactored docs shell uses unified search, downward Bento stream homepage, Foundations routes, and two-category Components/Blocks nav", () => {
+  const libDocs = fs.readFileSync(path.join(root, "apps/docs/lib/docs.ts"), "utf8")
+  assert.match(libDocs, /export const ORDER = \["Components", "Blocks"\] as const/)
+
+  const docsPages = fs.readFileSync(path.join(root, "apps/docs/components/docs/docs-pages.ts"), "utf8")
+  assert.doesNotMatch(docsPages, /\bICONS_HREF\b|\bTEMPLATES_HREF\b/)
+
   const siteSearch = fs.readFileSync(path.join(root, "apps/docs/components/docs/site-search.ts"), "utf8")
-  for (const label of ["OVERVIEW_TITLE", "FOUNDATION_PAGES", "TEMPLATES_HREF"]) {
+  for (const label of ["OVERVIEW_TITLE", "FOUNDATION_PAGES"]) {
     assert.match(siteSearch, new RegExp(label))
   }
-  assert.doesNotMatch(siteSearch, /\bCOMPONENTS_HREF\b/)
+  assert.doesNotMatch(siteSearch, /\bCOMPONENTS_HREF\b|\bTEMPLATES_HREF\b|\bICONS_HREF\b/)
 
   const siteShell = fs.readFileSync(path.join(root, "apps/docs/components/docs/site-shell.tsx"), "utf8")
   assert.match(siteShell, /\bThemeSegmentedControl\b/)
@@ -502,25 +506,28 @@ test("refactored docs shell uses unified search, downward Bento stream homepage,
   }
 
   assert.equal(fs.existsSync(path.join(root, "apps/docs/components/pages/components-gallery-page.tsx")), false)
+  assert.equal(fs.existsSync(path.join(root, "apps/docs/components/pages/templates-overview-page.tsx")), false)
   const componentsRedirect = fs.readFileSync(path.join(root, "apps/docs/src/pages/docs/components.astro"), "utf8")
   assert.match(componentsRedirect, /window\.location\.replace\("\/"\)/)
+  const templatesRedirect = fs.readFileSync(path.join(root, "apps/docs/src/pages/docs/templates.astro"), "utf8")
+  assert.match(templatesRedirect, /window\.location\.replace\("\/#blocks"\)/)
 
   const componentPage = fs.readFileSync(path.join(root, "apps/docs/components/pages/component-doc-page.tsx"), "utf8")
   assert.match(componentPage, /\bPreviewCodeCard\b/)
   assert.equal(fs.existsSync(path.join(root, "apps/docs/components/docs/component-studio.tsx")), false)
 })
 
-test("docs tile utility uses unified rounded-3xl shape without squircle and docs nav omits All Components", () => {
+test("docs tile utility uses unified rounded-3xl shape without squircle and docs nav omits All Components and Templates", () => {
   const docsCss = fs.readFileSync(path.join(root, "apps/docs/styles/globals.css"), "utf8")
   assert.match(docsCss, /@utility tile \{[\s\S]*?--radius-3xl/)
   assert.doesNotMatch(docsCss, /corner-shape:\s*squircle/)
 
   const docsNav = fs.readFileSync(path.join(root, "apps/docs/components/docs/docs-nav.tsx"), "utf8")
-  for (const token of ["OVERVIEW_HREF", "GUIDE_PAGES", "FOUNDATION_PAGES", "TEMPLATES_HREF"]) {
+  for (const token of ["OVERVIEW_HREF", "GUIDE_PAGES", "FOUNDATION_PAGES"]) {
     assert.match(docsNav, new RegExp(`\\b${token}\\b`))
   }
-  assert.doesNotMatch(docsNav, /\bCOMPONENTS_HREF\b/)
-  assert.doesNotMatch(docsNav, /All Components/)
+  assert.doesNotMatch(docsNav, /\bCOMPONENTS_HREF\b|\bTEMPLATES_HREF\b/)
+  assert.doesNotMatch(docsNav, /All Components|All Templates/)
   assert.match(docsNav, /h-8 w-full[^\n"]*rounded-control/)
   assert.match(docsNav, /\bbg-fill-active\b/)
   assert.doesNotMatch(docsNav, /bg-card font-medium text-foreground shadow-raised/)
@@ -573,27 +580,37 @@ test("frame-hairline utility keeps 1px inset borders above opaque or interactive
 test("global base layer keeps icons inside controls non-interactive and suppresses decorative SVG focus outlines", () => {
   const interactiveSelector =
     ':where(button, a, label, summary, [role="button"], [role="tab"], [role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"], [role="option"], [role="radio"], [role="switch"], [role="checkbox"], [role="treeitem"]) :where(svg)'
-  const focusSelector = ':where(svg[aria-hidden="true"], svg.kubai-icon:not([tabindex])):focus'
+  const focusSelector = ':where(svg[aria-hidden="true"], svg.lucide:not([tabindex])):focus'
+  const strokeSelector = ":where(svg.lucide)"
 
   const globals = fs.readFileSync(path.join(root, "packages/tokens/styles/globals.css"), "utf8")
   assert.ok(globals.includes(interactiveSelector))
   assert.ok(globals.includes(focusSelector))
+  assert.ok(globals.includes(strokeSelector))
   assert.match(globals, /:where\(button,[\s\S]*?:where\(svg\) \{\s*pointer-events:\s*none;\s*\}/)
-  assert.match(globals, /:where\(svg\[aria-hidden="true"\], svg\.kubai-icon:not\(\[tabindex\]\)\):focus \{\s*outline:\s*none;\s*\}/)
+  assert.match(globals, /:where\(svg\[aria-hidden="true"\], svg\.lucide:not\(\[tabindex\]\)\):focus \{\s*outline:\s*none;\s*\}/)
 
   const publishedTheme = JSON.parse(fs.readFileSync(path.join(root, "apps/docs/public/r/theme.json"), "utf8"))
   const baseLayer = publishedTheme.css?.["@layer base"] ?? {}
   assert.equal(baseLayer[interactiveSelector]?.["pointer-events"], "none")
   assert.equal(baseLayer[focusSelector]?.outline, "none")
+  assert.equal(baseLayer[strokeSelector]?.["stroke-width"], "calc(1.75 * var(--icon-stroke-scale, 1))")
 })
 
-test("template doc page omits Open template button and SaaS homepage renders redesigned sections", () => {
+test("template doc page omits Open template button, docs block uses showcase/inset layouts, and lucide-react replaces kubai-icons-react", () => {
   const docPage = fs.readFileSync(path.join(root, "apps/docs/components/pages/component-doc-page.tsx"), "utf8")
   assert.doesNotMatch(docPage, /Open template/)
 
-  const saasPages = fs.readFileSync(path.join(root, "apps/docs/registry/templates/saas/components/marketing/pages.tsx"), "utf8")
-  for (const section of ["PillarOverview", "QuoteBanner", "DeepDiveSections", "SecurityStrip", "LatestReleases"]) {
-    assert.match(saasPages, new RegExp(`\\b${section}\\b`))
+  const docsLayouts = fs.readFileSync(path.join(root, "apps/docs/registry/templates/docs/parts/layouts.tsx"), "utf8")
+  assert.match(docsLayouts, /\bDocsPageLayout\b/)
+  assert.match(docsLayouts, /\bShowcaseHomeLayout\b/)
+  assert.match(docsLayouts, /\bbg-surface-recessed\b/)
+  assert.doesNotMatch(docsLayouts, /\bClassicLayout\b/)
+
+  const manifest = JSON.parse(fs.readFileSync(path.join(root, "packages/registry/registry.json"), "utf8"))
+  assert.deepEqual([...new Set(manifest.items.map((i) => i.meta?.category))], ["Components", "Blocks"])
+  for (const item of manifest.items) {
+    assert.ok(!(item.dependencies ?? []).includes("kubai-icons-react"))
   }
 })
 

@@ -1,4 +1,4 @@
-import { ImageIcon } from "kubai-icons-react/line"
+import { ImageIcon } from "lucide-react"
 import { Button } from "@paneui/ui/components/button"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardPanel, CardTitle } from "@paneui/ui/components/card"
 

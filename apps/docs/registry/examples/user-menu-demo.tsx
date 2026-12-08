@@ -1,4 +1,4 @@
-import { LogOutIcon, SettingsIcon, UserIcon } from "kubai-icons-react/line"
+import { LogOutIcon, SettingsIcon, UserIcon } from "lucide-react"
 import { MenuGroup, MenuItem, MenuSeparator } from "@paneui/ui/components/menu"
 import { UserMenu } from "@paneui/ui/components/user-menu"
 

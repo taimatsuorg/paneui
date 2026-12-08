@@ -1,6 +1,6 @@
 "use client"
 
-import { TrashIcon } from "kubai-icons-react/line"
+import { TrashIcon } from "lucide-react"
 import { Button } from "@paneui/ui/components/button"
 import { Timeline, TimelineDescription, TimelineItem, TimelineTitle } from "@paneui/ui/components/timeline"
 

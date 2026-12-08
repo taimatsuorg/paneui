@@ -7,7 +7,7 @@ import * as React from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 
-import { ArrowLeftIcon, ArrowRightIcon } from "kubai-icons-react/line"
+import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react"
 import { cn } from "@paneui/ui/lib/utils"
 import type { DocsPageRef } from "@/lib/docs"
 import { PageHeader, PageHeaderActions, PageHeaderContent, PageHeaderDescription, PageHeaderTitle } from "@paneui/ui/components/page-header"

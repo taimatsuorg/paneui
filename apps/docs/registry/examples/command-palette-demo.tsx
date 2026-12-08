@@ -15,7 +15,7 @@ import {
   SparklesIcon,
   TrashIcon,
   UserIcon,
-} from "kubai-icons-react/line"
+} from "lucide-react"
 import { CommandPalette, type CommandPaletteItem } from "@paneui/ui/blocks/command-palette/command-palette"
 import { Button } from "@paneui/ui/components/button"
 

@@ -1,6 +1,6 @@
 "use client"
 
-import { AlignCenterIcon, AlignLeftIcon, AlignRightIcon } from "kubai-icons-react/line"
+import { AlignCenterIcon, AlignLeftIcon, AlignRightIcon } from "lucide-react"
 import { Toolbar, ToolbarToggle } from "@paneui/ui/components/toolbar"
 
 export default function ToolbarInset() {

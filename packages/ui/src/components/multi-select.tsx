@@ -5,7 +5,7 @@ import { useDirection } from "@base-ui/react/direction-provider"
 import { Combobox as ComboboxPrimitive } from "@base-ui/react/combobox"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 
-import { CheckIcon, ChevronsUpDownIcon, XIcon } from "kubai-icons-react/line"
+import { CheckIcon, ChevronsUpDownIcon, XIcon } from "lucide-react"
 import { useControlSize } from "@paneui/core/control-size"
 import { cn } from "@paneui/ui/lib/utils"
 import { useLocale } from "@paneui/ui/components/locale-provider"

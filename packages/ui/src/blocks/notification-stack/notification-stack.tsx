@@ -4,7 +4,7 @@ import * as React from "react"
 import { useLocale } from "@paneui/ui/components/locale-provider"
 import { AnimatePresence, motion, useReducedMotion, type Transition } from "motion/react"
 
-import { ArrowUpRightIcon, BellIcon, ChevronDownIcon, XIcon } from "kubai-icons-react/line"
+import { ArrowUpRightIcon, BellIcon, ChevronDownIcon, XIcon } from "lucide-react"
 import { cn } from "@paneui/ui/lib/utils"
 
 export type NotificationTone = "default" | "primary" | "success" | "warning" | "destructive"

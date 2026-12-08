@@ -1,4 +1,4 @@
-import { SparklesIcon } from "kubai-icons-react/line"
+import { SparklesIcon } from "lucide-react"
 import { TextShimmer } from "@paneui/ui/components/text-shimmer"
 
 export default function TextShimmerDemo() {

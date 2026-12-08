@@ -455,8 +455,12 @@ function main() {
   theme.css["@layer base"][':where(button, a, label, summary, [role="button"], [role="tab"], [role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"], [role="option"], [role="radio"], [role="switch"], [role="checkbox"], [role="treeitem"]) :where(svg)'] = {
     "pointer-events": "none",
   }
-  theme.css["@layer base"][':where(svg[aria-hidden="true"], svg.kubai-icon:not([tabindex])):focus'] = {
+  delete theme.css["@layer base"][':where(svg[aria-hidden="true"], svg.kubai-icon:not([tabindex])):focus']
+  theme.css["@layer base"][':where(svg[aria-hidden="true"], svg.lucide:not([tabindex])):focus'] = {
     outline: "none",
+  }
+  theme.css["@layer base"][":where(svg.lucide)"] = {
+    "stroke-width": "calc(1.75 * var(--icon-stroke-scale, 1))",
   }
   theme.css["@supports (-webkit-touch-callout: none)"] = {
     'input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="button"], [type="submit"], [type="reset"], [type="color"], [type="hidden"], [type="image"]), textarea, select': {

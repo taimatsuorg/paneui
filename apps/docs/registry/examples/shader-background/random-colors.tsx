@@ -4,7 +4,7 @@ import * as React from "react"
 
 import { Button } from "@paneui/ui/components/button"
 import { ShaderBackground } from "@paneui/ui/components/shader-background"
-import { RotateCwIcon } from "kubai-icons-react/line"
+import { RotateCwIcon } from "lucide-react"
 
 export default function ShaderBackgroundRandomColors() {
   const [seed, setSeed] = React.useState("launch")

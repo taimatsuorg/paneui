@@ -1,4 +1,4 @@
-import { ChevronDownIcon, MinusIcon, PlusIcon } from "kubai-icons-react/line"
+import { ChevronDownIcon, MinusIcon, PlusIcon } from "lucide-react"
 import { Button } from "@paneui/ui/components/button"
 import { ButtonGroup, ButtonGroupSeparator, ButtonGroupText } from "@paneui/ui/components/button-group"
 import { Input } from "@paneui/ui/components/input"

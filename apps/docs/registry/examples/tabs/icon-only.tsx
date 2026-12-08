@@ -1,4 +1,4 @@
-import { GridIcon, ListIcon } from "kubai-icons-react/line"
+import { GridIcon, ListIcon } from "lucide-react"
 import { Tabs, TabsList, TabsPanel, TabsTab } from "@paneui/ui/components/tabs"
 
 export default function TabsIconOnly() {

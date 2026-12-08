@@ -1,4 +1,4 @@
-import { ChevronLeftIcon, ChevronRightIcon } from "kubai-icons-react/line"
+import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react"
 import { Button } from "@paneui/ui/components/button"
 import { ButtonGroup } from "@paneui/ui/components/button-group"
 

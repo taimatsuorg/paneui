@@ -3,7 +3,7 @@
 import * as React from "react"
 import { useLocale } from "@paneui/ui/components/locale-provider"
 
-import { CircleCheckIcon, RotateCwIcon } from "kubai-icons-react/line"
+import { CircleCheckIcon, RotateCwIcon } from "lucide-react"
 import { Button } from "@paneui/ui/components/button"
 import { Table, TableLoadingFooter, type TableHandle, type TableProps } from "@paneui/ui/components/table"
 

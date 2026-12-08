@@ -16,7 +16,7 @@ import {
   SquareTerminalIcon,
   TrashIcon,
   XIcon,
-} from "kubai-icons-react/line"
+} from "lucide-react"
 import { AgentCodeBlock } from "@paneui/ui/components/agent-code-block"
 import { Button } from "@paneui/ui/components/button"
 import { FileTree, type FileTreeNode } from "@paneui/ui/components/file-tree"

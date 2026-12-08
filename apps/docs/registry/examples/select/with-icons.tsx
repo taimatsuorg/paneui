@@ -1,4 +1,4 @@
-import { GlobeIcon, LockIcon, UsersIcon } from "kubai-icons-react/line"
+import { GlobeIcon, LockIcon, UsersIcon } from "lucide-react"
 import { Label } from "@paneui/ui/components/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@paneui/ui/components/select"
 

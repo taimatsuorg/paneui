@@ -3,7 +3,7 @@
 import * as React from "react"
 import { Popover as PopoverPrimitive } from "@base-ui/react/popover"
 
-import { CalendarIcon, ChevronsUpDownIcon } from "kubai-icons-react/line"
+import { CalendarIcon, ChevronsUpDownIcon } from "lucide-react"
 import { useControlSize, type ControlSize } from "@paneui/core/control-size"
 import { cn } from "@paneui/ui/lib/utils"
 import { Calendar, type CalendarProps } from "@paneui/ui/components/calendar"

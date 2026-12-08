@@ -4,7 +4,7 @@ import * as React from "react"
 import { useDirection } from "@base-ui/react/direction-provider"
 import { Toast as ToastPrimitive } from "@base-ui/react/toast"
 
-import { CircleCheckIcon, InfoIcon, LoaderIcon, TriangleAlertIcon, CircleXIcon, XIcon } from "kubai-icons-react/line"
+import { CircleCheckIcon, InfoIcon, LoaderIcon, TriangleAlertIcon, CircleXIcon, XIcon } from "lucide-react"
 import { cn } from "@paneui/ui/lib/utils"
 import { useLocale } from "@paneui/ui/components/locale-provider"
 

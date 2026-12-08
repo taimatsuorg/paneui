@@ -12,7 +12,7 @@ import {
   GridIcon,
   PlusIcon,
   SparklesIcon,
-} from "kubai-icons-react/line"
+} from "lucide-react"
 import { cn } from "@paneui/ui/lib/utils"
 import { ChatBubble, ChatThread } from "@paneui/ui/blocks/chat/chat"
 import { PromptBar } from "@paneui/ui/blocks/prompt-bar/prompt-bar"

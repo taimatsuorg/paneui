@@ -1,4 +1,4 @@
-import { DownloadIcon } from "kubai-icons-react/line"
+import { DownloadIcon } from "lucide-react"
 import { StatefulButton, type ButtonState } from "@paneui/ui/components/button-stateful"
 
 const STATES: ButtonState[] = ["idle", "loading", "success", "error"]

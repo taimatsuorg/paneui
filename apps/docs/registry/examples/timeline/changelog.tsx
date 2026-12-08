@@ -2,7 +2,7 @@
 
 import { Button } from "@paneui/ui/components/button"
 import { Timeline, TimelineDescription, TimelineItem, TimelineTitle } from "@paneui/ui/components/timeline"
-import { BellIcon } from "kubai-icons-react/line"
+import { BellIcon } from "lucide-react"
 
 export default function TimelineChangelog() {
   return (

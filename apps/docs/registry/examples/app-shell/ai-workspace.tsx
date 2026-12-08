@@ -16,7 +16,7 @@ import {
   ServerIcon,
   SparklesIcon,
   TriangleAlertIcon,
-} from "kubai-icons-react/line"
+} from "lucide-react"
 import {
   AppShell,
   AppShellMain,

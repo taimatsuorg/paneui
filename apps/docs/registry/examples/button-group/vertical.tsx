@@ -1,4 +1,4 @@
-import { MinusIcon, PlusIcon } from "kubai-icons-react/line"
+import { MinusIcon, PlusIcon } from "lucide-react"
 import { Button } from "@paneui/ui/components/button"
 import { ButtonGroup } from "@paneui/ui/components/button-group"
 

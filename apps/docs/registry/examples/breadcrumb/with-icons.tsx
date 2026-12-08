@@ -1,4 +1,4 @@
-import { FolderIcon, HomeIcon } from "kubai-icons-react/line"
+import { FolderIcon, HomeIcon } from "lucide-react"
 import {
   Breadcrumb,
   BreadcrumbItem,

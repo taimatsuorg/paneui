@@ -4,19 +4,12 @@ import DocsTemplateRoute, { type DocsTemplateData } from "@/components/pages/tem
 import { siteNavGroups } from "@/lib/build"
 import type { DocsLayout } from "@/registry/templates/docs/docs"
 
-/** Preview routes for the docs template's other layouts; /templates/docs is the classic one. */
-// The old route set `dynamicParams = false`: only these four layouts exist.
+/** Preview route for the showcase home layout; /templates/docs is the inset docs layout. */
 export function getStaticPaths() {
-  // getStaticPaths is hoisted out of the frontmatter, so it cannot read LAYOUTS.
-  return [
-    { params: { layout: "notebook" }, props: { title: "Notebook" } },
-    { params: { layout: "flux" }, props: { title: "Flux" } },
-    { params: { layout: "spacious" }, props: { title: "Spacious" } },
-    { params: { layout: "home" }, props: { title: "Home" } },
-  ]
+  return [{ params: { layout: "home" }, props: { title: "Home" } }]
 }
 
-const { layout = "classic" } = Astro.params
+const { layout = "docs" } = Astro.params
 const { title } = Astro.props as { title: string }
 const data: DocsTemplateData = { layout: layout as DocsLayout }
 const site = { pathname: Astro.url.pathname, groups: siteNavGroups() }

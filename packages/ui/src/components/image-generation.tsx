@@ -4,7 +4,7 @@ import * as React from "react"
 import { useLocale, localeLabels, type LocaleLabels } from "@paneui/ui/components/locale-provider"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 
-import { CircleAlertIcon, CheckIcon, ClockIcon, DownloadIcon, RotateCwIcon, SparklesIcon } from "kubai-icons-react/line"
+import { CircleAlertIcon, CheckIcon, ClockIcon, DownloadIcon, RotateCwIcon, SparklesIcon } from "lucide-react"
 import { cn } from "@paneui/ui/lib/utils"
 import { AGENT_EASE, AgentCopyButton, AgentIconButton } from "@paneui/ui/components/tool-result"
 

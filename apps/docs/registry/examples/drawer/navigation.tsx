@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { CalendarDaysIcon, FolderIcon, HomeIcon, InboxIcon, MenuIcon, SettingsIcon } from "kubai-icons-react/line"
+import { CalendarDaysIcon, FolderIcon, HomeIcon, InboxIcon, MenuIcon, SettingsIcon } from "lucide-react"
 import { Button } from "@paneui/ui/components/button"
 import {
   Drawer,

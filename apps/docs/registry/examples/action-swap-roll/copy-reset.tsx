@@ -1,6 +1,6 @@
 "use client"
 
-import { CheckIcon, CopyIcon } from "kubai-icons-react/line"
+import { CheckIcon, CopyIcon } from "lucide-react"
 import { ActionSwapRollButton } from "@paneui/ui/components/action-swap-roll"
 
 export default function ActionSwapRollCopyReset() {

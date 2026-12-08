@@ -4,7 +4,7 @@ import * as React from "react"
 
 import { Button } from "@paneui/ui/components/button"
 import { CoverArt } from "@paneui/ui/components/cover-art"
-import { RotateCwIcon } from "kubai-icons-react/line"
+import { RotateCwIcon } from "lucide-react"
 
 export default function CoverArtShader() {
   const [seed, setSeed] = React.useState("summer-reading")

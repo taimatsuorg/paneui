@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { ChevronLeftIcon, ChevronRightIcon, MoreHorizontalIcon } from "kubai-icons-react/line"
+import { ChevronLeftIcon, ChevronRightIcon, MoreHorizontalIcon } from "lucide-react"
 import { cn } from "@paneui/ui/lib/utils"
 import { Button } from "@paneui/ui/components/button"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@paneui/ui/components/select"

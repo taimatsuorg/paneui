@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { EyeIcon, EyeOffIcon, MinusIcon, PlusIcon } from "kubai-icons-react/line"
+import { EyeIcon, EyeOffIcon, MinusIcon, PlusIcon } from "lucide-react"
 import { ActionSwapBlurIcon } from "@paneui/ui/components/action-swap-blur"
 import { Button } from "@paneui/ui/components/button"
 import { DigitSwap } from "@paneui/ui/components/digit-swap"

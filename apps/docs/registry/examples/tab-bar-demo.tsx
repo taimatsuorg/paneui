@@ -7,14 +7,14 @@ import {
   MessageCircleIcon,
   HomeIcon,
   SettingsIcon,
-} from "kubai-icons-react/line"
+} from "lucide-react"
 import { TabBar, TabBarItem } from "@paneui/ui/components/tab-bar"
 
 const TABS = [
-  { id: "home", label: "Home", icon: <HomeIcon />, activeIcon: <HomeIcon variant="fill" /> },
-  { id: "chats", label: "Chats", icon: <MessageCircleIcon />, activeIcon: <MessageCircleIcon variant="fill" />, badge: 3 },
-  { id: "schedule", label: "Schedule", icon: <CalendarDaysIcon />, activeIcon: <CalendarDaysIcon variant="fill" /> },
-  { id: "settings", label: "Settings", icon: <SettingsIcon />, activeIcon: <SettingsIcon variant="fill" /> },
+  { id: "home", label: "Home", icon: <HomeIcon />, activeIcon: <HomeIcon className="fill-current" /> },
+  { id: "chats", label: "Chats", icon: <MessageCircleIcon />, activeIcon: <MessageCircleIcon className="fill-current" />, badge: 3 },
+  { id: "schedule", label: "Schedule", icon: <CalendarDaysIcon />, activeIcon: <CalendarDaysIcon className="fill-current" /> },
+  { id: "settings", label: "Settings", icon: <SettingsIcon />, activeIcon: <SettingsIcon className="fill-current" /> },
 ]
 
 export default function TabBarDemo() {

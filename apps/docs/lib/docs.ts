@@ -27,8 +27,11 @@ export type DocItem = {
   files: string[]
 }
 
-/** Component categories first (sidebar "Components" section, gallery), full-page templates last. */
-export const ORDER = ["Foundations", "Forms", "Overlays", "Display", "Navigation", "Text", "Motion", "Data", "Agents", "Charts", "Blocks", "Templates"] as const
+/** Strictly two groups: base Components first, composite Blocks last. */
+export const ORDER = ["Components", "Blocks"] as const
+
+export const TEMPLATE_NAMES = new Set(["docs", "agent-workspace"])
+export const isTemplateItem = (name: string) => TEMPLATE_NAMES.has(name)
 
 /**
  * Short display copy for items whose registry description is a full spec
@@ -39,8 +42,7 @@ const SUMMARIES = DOC_SUMMARIES
 function categoryOf(type: string, meta?: { category?: string }): Category {
   if (meta?.category && (ORDER as readonly string[]).includes(meta.category)) return meta.category as Category
   if (type === "registry:block") return "Blocks"
-  if (type === "registry:ui") return "Display"
-  return "Foundations"
+  return "Components"
 }
 
 export const REGISTRY_NAME = registry.name
@@ -102,8 +104,8 @@ export function demoFile(name: string) {
 export type DocsPageRef = { href: string; title: string; section: string }
 
 /**
- * Every docs page in sidebar order: the Getting started pages, the components overview, each
- * component category (A–Z inside it), then templates. Drives the prev/next cards.
+ * Every docs page in sidebar order: the Getting started pages, Foundations, then Components and
+ * Blocks (A–Z inside each). Drives the prev/next cards.
  */
 export function getDocsSequence(): DocsPageRef[] {
   return [

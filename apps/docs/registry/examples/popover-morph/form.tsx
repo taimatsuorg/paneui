@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { MailIcon } from "kubai-icons-react/line"
+import { MailIcon } from "lucide-react"
 import { Button } from "@paneui/ui/components/button"
 import { Input } from "@paneui/ui/components/input"
 import { Label } from "@paneui/ui/components/label"

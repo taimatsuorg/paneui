@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { DirectionProvider } from "@base-ui/react/direction-provider"
-import { LogOutIcon, SettingsIcon, UserIcon } from "kubai-icons-react/line"
+import { LogOutIcon, SettingsIcon, UserIcon } from "lucide-react"
 import { Button } from "@paneui/ui/components/button"
 import {
   Menu,

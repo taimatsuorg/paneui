@@ -64,7 +64,7 @@ export type ComponentDocData = {
 }
 
 function templateRoute(name: string, id: string) {
-  return id === "classic" ? `/templates/${name}/` : `/templates/${name}/${id}/`
+  return id === "docs" ? `/templates/${name}/` : `/templates/${name}/${id}/`
 }
 
 function ApiPart({ part }: { part: PartDoc }) {

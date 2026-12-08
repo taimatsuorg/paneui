@@ -2,7 +2,7 @@
 
 import type * as React from "react"
 
-import { CircleCheckIcon, CircleXIcon } from "kubai-icons-react/line"
+import { CircleCheckIcon, CircleXIcon } from "lucide-react"
 import { AgentSkill } from "@/components/docs/agent-skill"
 import { DocHeading } from "@/components/docs/doc-heading"
 import { Code, GuideH2, GuidePage } from "@/components/docs/guide-page"

@@ -434,8 +434,11 @@
       ":where(button, a, label, summary, [role=\"button\"], [role=\"tab\"], [role=\"menuitem\"], [role=\"menuitemcheckbox\"], [role=\"menuitemradio\"], [role=\"option\"], [role=\"radio\"], [role=\"switch\"], [role=\"checkbox\"], [role=\"treeitem\"]) :where(svg)": {
         "pointer-events": "none"
       },
-      ":where(svg[aria-hidden=\"true\"], svg.kubai-icon:not([tabindex])):focus": {
+      ":where(svg[aria-hidden=\"true\"], svg.lucide:not([tabindex])):focus": {
         "outline": "none"
+      },
+      ":where(svg.lucide)": {
+        "stroke-width": "calc(1.75 * var(--icon-stroke-scale, 1))"
       }
     },
     "@utility scrollbar-thin": {
@@ -596,7 +599,7 @@
     }
   },
   "meta": {
-    "category": "Foundations",
+    "category": "Components",
     "version": "3.0"
   },
   "type": "registry:theme"

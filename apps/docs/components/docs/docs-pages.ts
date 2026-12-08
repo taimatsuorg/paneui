@@ -71,7 +71,4 @@ export const FOUNDATION_PAGES = [
 ] as const satisfies readonly GuidePage[]
 
 export const COMPONENTS_TITLE = "Components"
-/** Kubai Icons catalog linked from the sidebar. */
-export const ICONS_HREF = "https://icons.kubai.design"
-export const TEMPLATES_HREF = "/docs/templates"
-export const TEMPLATES_TITLE = "Templates"
+export const BLOCKS_TITLE = "Blocks"

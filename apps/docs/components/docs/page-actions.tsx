@@ -6,7 +6,7 @@ import { siteCopy } from "@/lib/site-copy"
 import * as React from "react"
 import { ClaudeAI, OpenAIDark, OpenAILight } from "@ridemountainpig/svgl-react"
 
-import { CheckIcon, ChevronDownIcon, CopyIcon, ExternalLinkIcon, FileIcon, LinkIcon } from "kubai-icons-react/line"
+import { CheckIcon, ChevronDownIcon, CopyIcon, ExternalLinkIcon, FileIcon, LinkIcon } from "lucide-react"
 import { ActionSwapBlurIcon } from "@paneui/ui/components/action-swap-blur"
 import { BrandIcon } from "@paneui/ui/components/brand-icon"
 import { Button } from "@paneui/ui/components/button"

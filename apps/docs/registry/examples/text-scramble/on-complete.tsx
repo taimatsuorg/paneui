@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { CircleCheckIcon } from "kubai-icons-react/line"
+import { CircleCheckIcon } from "lucide-react"
 import { Button } from "@paneui/ui/components/button"
 import { TextScramble } from "@paneui/ui/components/text-scramble"
 

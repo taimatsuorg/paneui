@@ -17,7 +17,7 @@ import {
   StrikethroughIcon,
   TrashIcon,
   UnderlineIcon,
-} from "kubai-icons-react/line"
+} from "lucide-react"
 import { cn } from "@paneui/ui/lib/utils"
 import {
   getBlockTypes,

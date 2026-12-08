@@ -5,7 +5,7 @@ import { useLocale, localeLabels, type LocaleLabels } from "@paneui/ui/component
 import * as React from "react"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 
-import { CircleAlertIcon, ArrowRightIcon, EyeIcon, EyeOffIcon } from "kubai-icons-react/line"
+import { CircleAlertIcon, ArrowRightIcon, EyeIcon, EyeOffIcon } from "lucide-react"
 import { cn } from "@paneui/ui/lib/utils"
 import { StatefulButton, type ButtonState } from "@paneui/ui/components/button-stateful"
 import { Checkbox } from "@paneui/ui/components/checkbox"

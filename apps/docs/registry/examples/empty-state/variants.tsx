@@ -1,4 +1,4 @@
-import { SearchIcon } from "kubai-icons-react/line"
+import { SearchIcon } from "lucide-react"
 import { EmptyState, EmptyStateDescription, EmptyStateIcon, EmptyStateTitle } from "@paneui/ui/components/empty-state"
 
 export default function EmptyStateVariants() {

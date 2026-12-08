@@ -5,7 +5,7 @@ import { siteCopy } from "@/lib/site-copy"
 
 import * as React from "react"
 
-import { MonitorIcon, MoonIcon, SunIcon } from "kubai-icons-react/line"
+import { MonitorIcon, MoonIcon, SunIcon } from "lucide-react"
 import { cn } from "@paneui/ui/lib/utils"
 import { SegmentedControl, SegmentedControlItem } from "@paneui/ui/components/segmented-control"
 import { THEME_CHANGE_EVENT, useThemeToggle, type ThemeChangeDetail } from "@paneui/ui/components/theme-toggle"

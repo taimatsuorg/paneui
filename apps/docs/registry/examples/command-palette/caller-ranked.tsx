@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { FileIcon, ListIcon, SearchIcon } from "kubai-icons-react/line"
+import { FileIcon, ListIcon, SearchIcon } from "lucide-react"
 import { CommandPalette, type CommandPaletteItem } from "@paneui/ui/blocks/command-palette/command-palette"
 import { Button } from "@paneui/ui/components/button"
 
