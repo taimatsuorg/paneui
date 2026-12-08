@@ -7,7 +7,20 @@ import { Badge } from "@paneui/ui/components/badge"
 
 import { changelog, comparison, plans } from "../../lib/data"
 import { Container, MarketingShell, SectionHeading } from "./marketing-shell"
-import { CycleToggle, Cta, Faq, Features, Hero, LogoStrip, PlanCards, PricingSection, Testimonials, type Cycle } from "./sections"
+import {
+  CycleToggle,
+  Cta,
+  DeepDiveSections,
+  Faq,
+  Hero,
+  LatestReleases,
+  LogoStrip,
+  PillarOverview,
+  PlanCards,
+  QuoteBanner,
+  SecurityStrip,
+  type Cycle,
+} from "./sections"
 import { Stagger, StaggerItem } from "./stagger"
 
 /** `/` */
@@ -16,10 +29,11 @@ export function HomePage() {
     <MarketingShell>
       <Hero />
       <LogoStrip />
-      <Features />
-      <PricingSection />
-      <Testimonials />
-      <Faq />
+      <PillarOverview />
+      <QuoteBanner />
+      <DeepDiveSections />
+      <SecurityStrip />
+      <LatestReleases />
       <Cta />
     </MarketingShell>
   )
