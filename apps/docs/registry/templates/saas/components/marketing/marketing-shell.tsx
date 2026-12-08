@@ -6,6 +6,7 @@ import { MenuIcon } from "kubai-icons-react/line"
 import { cn } from "@paneui/ui/lib/utils"
 import { Button } from "@paneui/ui/components/button"
 import { Drawer, DrawerBody, DrawerContent, DrawerFooter, DrawerHeader, DrawerTitle } from "@paneui/ui/components/drawer"
+import { Kbd } from "@paneui/ui/components/kbd"
 import { ThemeToggle } from "@paneui/ui/components/theme-toggle"
 
 import { useSession } from "../../lib/auth"
@@ -32,14 +33,34 @@ export function MarketingShell({ children }: { children: React.ReactNode }) {
 
 function SiteHeader() {
   const [open, setOpen] = React.useState(false)
+  const headerRef = React.useRef<HTMLElement>(null)
   const route = useRoute()
   const { signedIn } = useSession()
 
+  React.useEffect(() => {
+    if (signedIn) return
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return
+      const target = e.target as HTMLElement | null
+      if (target && (target.closest("input, textarea, select") || target.isContentEditable)) return
+      const k = e.key.toLowerCase()
+      if (k === "l") {
+        headerRef.current?.querySelector<HTMLAnchorElement>('[data-shortcut="login"]')?.click()
+      } else if (k === "s") {
+        headerRef.current?.querySelector<HTMLAnchorElement>('[data-shortcut="signup"]')?.click()
+      }
+    }
+    window.addEventListener("keydown", onKeyDown)
+    return () => window.removeEventListener("keydown", onKeyDown)
+  }, [signedIn])
+
   return (
-    <header className="sticky top-0 z-40 h-14 border-b border-border bg-background">
-      <Container className="flex h-full items-center gap-6">
-        <BrandMark />
-        <nav aria-label="Main" className="flex items-center gap-0.5 max-md:hidden">
+    <header ref={headerRef} className="sticky top-0 z-40 h-16 border-b border-border/60 bg-background/90 backdrop-blur-md">
+      <Container className="grid h-full grid-cols-[1fr_auto] items-center gap-4 md:grid-cols-[1fr_auto_1fr]">
+        <div className="flex items-center">
+          <BrandMark />
+        </div>
+        <nav aria-label="Main" className="flex items-center justify-center gap-1 max-md:hidden">
           {marketingNav.map((l) => {
             const active = l.href === route
             return (
@@ -56,18 +77,31 @@ function SiteHeader() {
             )
           })}
         </nav>
-        <div className="ml-auto flex items-center gap-2">
+        <div className="flex items-center justify-end gap-2">
           {signedIn ? (
             <Button size="sm" nativeButton={false} render={<AppLink href={routes.dashboard} />}>
               Open dashboard
             </Button>
           ) : (
             <>
-              <Button variant="ghost" size="sm" nativeButton={false} render={<AppLink href={routes.login} />} className="max-sm:hidden">
-                Sign in
+              <Button
+                variant="ghost"
+                size="sm"
+                nativeButton={false}
+                render={<AppLink href={routes.login} data-shortcut="login" />}
+                className="max-sm:hidden"
+              >
+                Log in
+                <Kbd size="sm">L</Kbd>
               </Button>
-              <Button size="sm" nativeButton={false} render={<AppLink href={routes.signup} />}>
-                Start free
+              <Button
+                variant="outline"
+                size="sm"
+                nativeButton={false}
+                render={<AppLink href={routes.signup} data-shortcut="signup" />}
+              >
+                Sign up
+                <Kbd size="sm">S</Kbd>
               </Button>
             </>
           )}
@@ -98,10 +132,10 @@ function SiteHeader() {
           </DrawerBody>
           <DrawerFooter className="flex flex-col gap-2">
             <Button variant="secondary" className="w-full" nativeButton={false} render={<AppLink href={routes.login} />}>
-              Sign in
+              Log in
             </Button>
             <Button className="w-full" nativeButton={false} render={<AppLink href={routes.signup} />}>
-              Start free
+              Sign up
             </Button>
           </DrawerFooter>
         </DrawerContent>
@@ -112,29 +146,39 @@ function SiteHeader() {
 
 function SiteFooter() {
   return (
-    <footer className="border-t border-border py-14">
-      <Container className="grid grid-cols-2 gap-10 md:grid-cols-[minmax(0,2fr)_repeat(3,minmax(0,1fr))]">
-        <div className="col-span-2 flex flex-col gap-4 md:col-span-1">
-          <BrandMark />
-          <p className="max-w-xs text-sm text-pretty text-muted-foreground">{brand.tagline}</p>
-          <p className="text-xs text-muted-foreground">
-            © {new Date().getFullYear()} {brand.company}
+    <footer className="overflow-hidden border-t border-border bg-shell pt-14">
+      <Container>
+        <div className="grid grid-cols-2 gap-10 md:grid-cols-5">
+          {footerColumns.map((col) => (
+            <nav key={col.title} aria-label={col.title} className="flex flex-col gap-3">
+              <h3 className="text-ui-sm font-medium text-foreground">{col.title}</h3>
+              <ul className="flex flex-col gap-2">
+                {col.links.map((l) => (
+                  <li key={l.label}>
+                    <AppLink href={l.href} className="text-ui text-muted-foreground transition-colors hover:text-foreground">
+                      {l.label}
+                    </AppLink>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
+          <div className="col-span-2 flex items-start md:col-span-1 md:justify-end">
+            <BrandMark showName={false} />
+          </div>
+        </div>
+
+        <div className="mt-14 border-t border-border py-6 text-ui-xs text-muted-foreground">
+          <p>
+            © {new Date().getFullYear()} {brand.company} All rights reserved.
           </p>
         </div>
-        {footerColumns.map((col) => (
-          <nav key={col.title} aria-label={col.title} className="flex flex-col gap-3">
-            <h3 className="text-xs font-medium text-muted-foreground">{col.title}</h3>
-            <ul className="flex flex-col gap-2">
-              {col.links.map((l) => (
-                <li key={l.label}>
-                  <AppLink href={l.href} className="text-sm text-foreground/80 transition-colors hover:text-foreground">
-                    {l.label}
-                  </AppLink>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        ))}
+
+        <div aria-hidden className="pt-2 text-center select-none">
+          <span className="block -mb-4 text-7xl leading-none font-semibold tracking-tight text-foreground/6 sm:-mb-6 sm:text-9xl">
+            {brand.name}
+          </span>
+        </div>
       </Container>
     </footer>
   )

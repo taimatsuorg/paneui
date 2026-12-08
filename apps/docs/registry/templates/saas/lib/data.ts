@@ -10,9 +10,9 @@
 
 export const brand = {
   name: "Tessel",
-  tagline: "The coding agent that ships reviewed pull requests.",
+  tagline: "Ship software that never breaks.",
   description:
-    "Tessel plans the change, runs it in a sandbox, tests it and asks before anything leaves. You review a finished PR, not a wall of autocomplete.",
+    "Tessel gives engineers, product managers, and reviewers real-time visibility into regressions, root-cause diffs, and merge-ready pull requests.",
   supportEmail: "help@tessel.dev",
   company: "Tessel Labs, Inc.",
 }
@@ -144,10 +144,169 @@ export const faqs = [
 ]
 
 export const footerColumns = [
-  { title: "Product", links: [{ label: "Features", href: "/#features" }, { label: "Pricing", href: "/pricing" }, { label: "Changelog", href: "/changelog" }] },
-  { title: "Account", links: [{ label: "Sign in", href: "/login" }, { label: "Create account", href: "/signup" }, { label: "Dashboard", href: "/dashboard" }] },
-  { title: "Company", links: [{ label: "About", href: "/#customers" }, { label: "Security", href: "/#faq" }, { label: "Contact", href: "/#faq" }] },
+  {
+    title: "Product",
+    links: [
+      { label: "Features", href: "/#features" },
+      { label: "Pricing", href: "/pricing" },
+      { label: "Customers", href: "/#customers" },
+      { label: "Changelog", href: "/changelog" },
+    ],
+  },
+  {
+    title: "Resources",
+    links: [
+      { label: "Quickstart", href: "/signup" },
+      { label: "Security", href: "/#security" },
+      { label: "FAQ", href: "/#faq" },
+    ],
+  },
+  {
+    title: "Company",
+    links: [
+      { label: "Overview", href: "/" },
+      { label: "Pricing tiers", href: "/pricing" },
+      { label: "Release notes", href: "/changelog" },
+    ],
+  },
+  {
+    title: "Account",
+    links: [
+      { label: "Sign in", href: "/login" },
+      { label: "Create account", href: "/signup" },
+      { label: "Dashboard", href: "/dashboard" },
+    ],
+  },
 ]
+
+export const heroIncident = {
+  id: "#142",
+  title: "Stale token in auth middleware",
+  summary: "Users encounter session drops after password reset when staging callback URLs leak into production links.",
+  priority: "High",
+  assignee: "Dana Chen",
+  status: "Active",
+  services: ["Web Frontend", "Worker API"],
+  regression: "Yes",
+  duration: "4 min 18 s",
+  findingsCount: "3 checks",
+  impactedRequests: 12_480,
+  file: "src/auth/verify.ts",
+  activity: [
+    {
+      label: "Regression detected",
+      time: "4 min ago",
+      detail: "Reset links pointed to staging host after the latest environment sync.",
+    },
+    {
+      label: "Root cause isolated",
+      time: "3 min ago",
+      detail: "Narrowed mismatch to buildResetLink in src/auth/verify.ts (lines 10–11).",
+    },
+    {
+      label: "Verified patch ready",
+      time: "1 min ago",
+      detail: "Sandbox regression suite passed across 320 replayed auth requests.",
+    },
+  ],
+  diffLines: [
+    { line: 7, kind: "context", code: "export function buildResetLink(userId: string) {" },
+    { line: 8, kind: "context", code: "  const token = signResetToken({ uid: userId })" },
+    { line: 10, kind: "remove", code: '  const baseUrl = "https://staging.tessel.dev"' },
+    { line: 11, kind: "add", code: '  const baseUrl = "https://app.tessel.dev/reset"' },
+    { line: 12, kind: "context", code: "  return `${baseUrl}?token=${token}`" },
+    { line: 13, kind: "context", code: "}" },
+  ],
+  checks: [
+    { name: "verify.test.ts · reset URL origin", status: "Passed", duration: "140 ms" },
+    { name: "auth-replay · 320 session flows", status: "Passed", duration: "1.8 s" },
+    { name: "typecheck & lint", status: "Passed", duration: "920 ms" },
+  ],
+  changedFiles: [
+    { path: "src/auth/verify.ts", additions: 1, deletions: 1 },
+    { path: "src/auth/verify.test.ts", additions: 14, deletions: 0 },
+  ],
+}
+
+export const pillarSteps = [
+  {
+    id: "find",
+    verb: "finds",
+    title: "Learn about issues before your customers do",
+    body: "Tessel monitors traces, deploy diffs, and user flows continuously so subtle regressions surface before tickets arrive.",
+  },
+  {
+    id: "understand",
+    verb: "understands",
+    title: "Understand what is going wrong",
+    body: "Tessel correlates logs, state transitions, and recent commits to explain the root cause and exact blast radius.",
+  },
+  {
+    id: "fix",
+    verb: "resolution",
+    title: "Fix problems with confidence",
+    body: "Tessel prepares minimal patches verified in a clean sandbox and asks for explicit approval before opening a PR.",
+  },
+] as const
+
+export const deepDiveSections = {
+  find: {
+    id: "features",
+    eyebrow: "Full-stack understanding",
+    title: "Learn about issues before your customers do",
+    body: "Continuous runtime and CI checks flag broken flows, latency spikes, and failing assertions within minutes of deploy.",
+    capabilities: [
+      "User Tracking",
+      "Logging & Alerting",
+      "Session Replays",
+      "Predictive Analysis",
+      "Release Tracking",
+      "Sandbox Replay",
+    ],
+    kanbanColumns: [
+      {
+        title: "INVESTIGATING",
+        count: 2,
+        items: [
+          { id: "#139", title: "Export worker times out on large CSVs", priority: "High", impacted: "1,520", badge: "Reproducing", author: "Dana Chen" },
+          { id: "#135", title: "Webhook retries duplicate webhook events", priority: "Low", impacted: "340", badge: "Queued", author: "Kenji Sato" },
+        ],
+      },
+      {
+        title: "ACTIVE",
+        count: 3,
+        items: [
+          { id: "#142", title: "Stale token in auth middleware", priority: "High", impacted: "2,120", badge: "Patch ready", author: "Dana Chen" },
+          { id: "#138", title: "Onboarding digest skipped in EU region", priority: "Medium", impacted: "870", badge: "Verified", author: "Priya Raman" },
+        ],
+      },
+    ],
+  },
+  understand: {
+    eyebrow: "Zero-touch triage",
+    title: "Understand what is going wrong",
+    body: "Tessel connects failing routes back to the offending commit and quantifies impacted workspaces automatically.",
+    capabilities: ["Prioritization", "User Impact", "Team Routing", "Root Cause Analysis"],
+  },
+  fix: {
+    eyebrow: "Built for speed and teams of any size",
+    title: "Fix problems with confidence",
+    body: "Every fix arrives as a minimal diff backed by sandbox checks, approval gates, and full audit history.",
+    capabilities: [
+      "Multiplayer Collaboration",
+      "SAML & OIDC SSO",
+      "Policy Approval Gates",
+      "SCIM Provisioning",
+      "Custom Roles & Permissions",
+      "Audit Trail",
+    ],
+  },
+}
+
+export const complianceItems = [
+  { id: "soc2", title: "SOC 2 Type II", status: "Completed" },
+  { id: "gdpr", title: "GDPR", status: "Completed" },
+] as const
 
 export const changelog = [
   {

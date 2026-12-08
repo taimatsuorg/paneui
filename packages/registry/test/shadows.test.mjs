@@ -587,3 +587,13 @@ test("global base layer keeps icons inside controls non-interactive and suppress
   assert.equal(baseLayer[interactiveSelector]?.["pointer-events"], "none")
   assert.equal(baseLayer[focusSelector]?.outline, "none")
 })
+
+test("template doc page omits Open template button and SaaS homepage renders redesigned sections", () => {
+  const docPage = fs.readFileSync(path.join(root, "apps/docs/components/pages/component-doc-page.tsx"), "utf8")
+  assert.doesNotMatch(docPage, /Open template/)
+
+  const saasPages = fs.readFileSync(path.join(root, "apps/docs/registry/templates/saas/components/marketing/pages.tsx"), "utf8")
+  for (const section of ["PillarOverview", "QuoteBanner", "DeepDiveSections", "SecurityStrip", "LatestReleases"]) {
+    assert.match(saasPages, new RegExp(`\\b${section}\\b`))
+  }
+})

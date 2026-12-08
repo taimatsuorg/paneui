@@ -4,8 +4,6 @@ import { T, type Localized } from "@/lib/site-locale"
 
 import * as React from "react"
 
-import { ArrowRightIcon } from "kubai-icons-react/line"
-import { cn } from "@paneui/ui/lib/utils"
 import { demos } from "@/components/docs/demos"
 import { DocHeading } from "@/components/docs/doc-heading"
 import { Inline } from "@/components/docs/doc-inline"
@@ -19,7 +17,6 @@ import { SiteRoot, type SiteProps } from "@/components/site/site-root"
 import { variantAnchor } from "@/lib/doc-merges"
 import type { ComponentDoc, DocNav, PartDoc } from "@/lib/doc-types"
 import { REGISTRY_NAME } from "@/lib/site-constants"
-import { Button } from "@paneui/ui/components/button"
 import { Card } from "@paneui/ui/components/card"
 import {
   SimpleTable,
@@ -232,19 +229,7 @@ export default function ComponentDocPage({ site, data }: { site: SiteProps; data
           title={item.title}
           lede={doc?.summary ?? item.summary}
         >
-          <div className={cn("flex flex-wrap items-center gap-3", isTemplate && "pt-1")}>
-            <InstallCommand args={`add @${REGISTRY_NAME}/${name}`} className="min-w-0 flex-1" />
-            {isTemplate && (
-              <Button
-                size="sm"
-                nativeButton={false}
-                render={<a href={`${BASE_PATH}/templates/${name}/`} target="_blank" rel="noreferrer" />}
-              >
-                <LocalizedText text="Open template" />
-                <ArrowRightIcon className="rtl:-scale-x-100" data-icon="inline-end" />
-              </Button>
-            )}
-          </div>
+          <InstallCommand args={`add @${REGISTRY_NAME}/${name}`} className={isTemplate ? "pt-1" : undefined} />
         </DocHeader>
 
         <PreviewCodeCard
