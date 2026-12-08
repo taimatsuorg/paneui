@@ -228,7 +228,7 @@ export const SITE_COPY: Record<string, string> = {
   "Getting started": "开始使用", Docs: "文档", Components: "基础组件", Templates: "模板", "All templates": "全部模板",
   Foundations: "基础", Forms: "表单", Overlays: "浮层", Display: "展示",
   Navigation: "导航", Text: "文本", Motion: "动效", Data: "数据", Agents: "助手",
-  Charts: "图表", Blocks: "组合组件", Overview: "概览", Introduction: "介绍",
+  Charts: "图表", Blocks: "组合组件", Screens: "页面", Overview: "概览", Introduction: "介绍",
   Installation: "安装", Theming: "主题", Customize: "自定义", "CLI & registry": "CLI 与组件库",
   "Design skill": "设计技能", Changelog: "更新记录", Usage: "用法", Composition: "组成",
   Examples: "示例", Preview: "预览", Code: "代码", "API Reference": "API 参考",

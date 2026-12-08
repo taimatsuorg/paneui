@@ -1,13 +1,14 @@
 "use client"
 
 import { LocalizedDate, LocalizedText } from "./localized"
-import type { Localized } from "@/lib/site-locale"
+import { useSiteLocale, type Localized } from "@/lib/site-locale"
 
 import * as React from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 
 import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react"
+import { Outline, type OutlineItem } from "@paneui/ui/components/outline"
 import { cn } from "@paneui/ui/lib/utils"
 import type { DocsPageRef } from "@/lib/docs"
 import { PageHeader, PageHeaderActions, PageHeaderContent, PageHeaderDescription, PageHeaderTitle } from "@paneui/ui/components/page-header"
@@ -135,20 +136,69 @@ export function DocFooter({ prev, next, updated }: { prev?: DocsPageRef; next?: 
 
 const PROSE_MEASURE = "[&_:is(p,ul,ol):not([data-slot],article_[data-slot]_*)]:max-w-xl"
 
+function extractHeadingTitle(el: HTMLElement): string {
+  const clone = el.cloneNode(true) as HTMLElement
+  for (const skip of clone.querySelectorAll("[data-md-skip]")) skip.remove()
+  return (clone.textContent ?? "").replace(/\s+/g, " ").trim()
+}
+
+function collectOutlineItems(root: HTMLElement | null): OutlineItem[] {
+  if (!root) return []
+  const items: OutlineItem[] = []
+  for (const el of root.querySelectorAll<HTMLElement>("h2[id], h3[id]")) {
+    if (el.closest('[data-slot="preview-code-card"], [data-slot="gallery-preview"], [data-md-skip]')) continue
+    const title = extractHeadingTitle(el)
+    if (!title) continue
+    items.push({ id: el.id, title, depth: el.tagName === "H3" ? 3 : 2 })
+  }
+  return items
+}
+
 /**
  * Centered single-column container for docs, foundation, and component pages inside SiteShell's
- * inset surface-recessed panel. Defaults to 48rem (max-w-3xl); `wide` opens to max-w-4xl.
+ * inset surface-recessed panel with a sticky right-rail outline on `xl+` viewports.
  */
 export function DocLayout({ wide, children }: { wide?: boolean; children: React.ReactNode }) {
+  const locale = useSiteLocale()
+  const articleRef = React.useRef<HTMLElement>(null)
+  const [outlineItems, setOutlineItems] = React.useState<OutlineItem[]>([])
+  const keyRef = React.useRef("")
+
+  React.useEffect(() => {
+    const el = articleRef.current
+    if (!el) return
+    const sync = () => {
+      const next = collectOutlineItems(el)
+      const nextKey = next.map((i) => `${i.id}\u0001${i.depth}\u0001${i.title}`).join("\u0000")
+      if (nextKey !== keyRef.current) {
+        keyRef.current = nextKey
+        setOutlineItems(next)
+      }
+    }
+    sync()
+    const mo = new MutationObserver(sync)
+    mo.observe(el, { childList: true, subtree: true, characterData: true })
+    return () => mo.disconnect()
+  }, [locale])
+
   return (
-    <article
+    <div
       className={cn(
-        "mx-auto flex w-full min-w-0 flex-col gap-10 px-5 py-8 md:px-8 md:py-12",
-        wide ? "max-w-4xl" : "max-w-3xl",
-        PROSE_MEASURE
+        "mx-auto flex w-full min-w-0 items-start justify-center gap-10 px-5 py-8 md:px-8 md:py-12",
+        wide ? "max-w-6xl" : "max-w-5xl"
       )}
     >
-      {children}
-    </article>
+      <article
+        ref={articleRef}
+        className={cn("flex min-w-0 flex-1 flex-col gap-10", wide ? "max-w-4xl" : "max-w-3xl", PROSE_MEASURE)}
+      >
+        {children}
+      </article>
+      {outlineItems.length >= 2 && (
+        <aside data-md-skip data-slot="doc-outline" className="sticky top-10 hidden w-48 shrink-0 xl:block">
+          <Outline items={outlineItems} variant="progress" maxHeight="calc(100svh - 5rem)" />
+        </aside>
+      )}
+    </div>
   )
 }

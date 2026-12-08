@@ -81,7 +81,7 @@ const read = (p: string) => readFileSync(p, "utf8")
 
 /** Items that are page templates: re-adding them would replace the app's own routes. */
 export function isTemplate(item: RegistryItem) {
-  return item.meta?.category === "Templates" || (item.files ?? []).some((f) => f.type === "registry:page")
+  return item.meta?.category === "Screens" || item.meta?.category === "Templates" || (item.files ?? []).some((f) => f.type === "registry:page")
 }
 
 /** Every value the stylesheet gives `--name` (in :root, .dark, @theme…), in source order. */

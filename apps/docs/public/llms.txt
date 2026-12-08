@@ -169,7 +169,6 @@ Every docs page has a Markdown twin at the same path with `.md` (`/docs/button.m
 - [Agent Code Block](https://paneui.dev/docs/agent-code-block.md): Displays code from an agent, including code still streaming in. JSON: https://paneui.dev/r/agent-code-block.json
 - [Agent Composer](https://paneui.dev/docs/agent-composer.md): Prompt input for coding agents with file mentions and commands. JSON: https://paneui.dev/r/agent-composer.json
 - [Agent Progress](https://paneui.dev/docs/agent-progress.md): Shows how long an agent has been working. JSON: https://paneui.dev/r/agent-progress.json
-- [Chat Workspace](https://paneui.dev/docs/agent-workspace.md): Chat workspace across hosts, project folders, sub-chats, previews and terminal. JSON: https://paneui.dev/r/agent-workspace.json
 - [Approval Card](https://paneui.dev/docs/approval-card.md): Asks the user to approve or decline an agent's action. JSON: https://paneui.dev/r/approval-card.json
 - [Attachment Upload](https://paneui.dev/docs/attachment-upload.md): Adds attachments to a message or form. JSON: https://paneui.dev/r/attachment-upload.json
 - [Availability Scheduler](https://paneui.dev/docs/availability-scheduler.md): Edits weekly hours when someone is available. JSON: https://paneui.dev/r/availability-scheduler.json
@@ -178,7 +177,6 @@ Every docs page has a Markdown twin at the same path with `.md` (`/docs/button.m
 - [Chat App](https://paneui.dev/docs/chat-app.md): Agent workspace with a sidebar, conversation and prompt bar. JSON: https://paneui.dev/r/chat-app.json
 - [Citations](https://paneui.dev/docs/citations.md): Links an answer's claims to the sources behind them. JSON: https://paneui.dev/r/citations.json
 - [Command Palette](https://paneui.dev/docs/command-palette.md): Keyboard-first launcher for searching and running commands. JSON: https://paneui.dev/r/command-palette.json
-- [Docs Site](https://paneui.dev/docs/docs.md): Showcase home and inset documentation layout with search and navigation. JSON: https://paneui.dev/r/docs.json
 - [Edited Files Card](https://paneui.dev/docs/edited-files-card.md): Reviews and undoes an agent’s file changes. JSON: https://paneui.dev/r/edited-files-card.json
 - [Email Editor](https://paneui.dev/docs/email-editor.md): Edits and exports email templates. JSON: https://paneui.dev/r/email-editor.json
 - [Expandable Action Bar](https://paneui.dev/docs/expandable-action-bar.md): Icon toolbar that reveals labels when the user reaches for it. JSON: https://paneui.dev/r/expandable-action-bar.json
@@ -214,3 +212,8 @@ Every docs page has a Markdown twin at the same path with `.md` (`/docs/button.m
 - [Tool Approval](https://paneui.dev/docs/tool-approval.md): Asks the user to allow or deny an agent tool call. JSON: https://paneui.dev/r/tool-approval.json
 - [Tool Result](https://paneui.dev/docs/tool-result.md): Shows what an agent tool call ran and what it returned. JSON: https://paneui.dev/r/tool-result.json
 - [Work Summary](https://paneui.dev/docs/work-summary.md): Summarises the steps an agent took during one turn. JSON: https://paneui.dev/r/work-summary.json
+
+## Screens
+
+- [Chat Workspace](https://paneui.dev/docs/agent-workspace.md): Chat workspace across hosts, project folders, sub-chats, previews and terminal. JSON: https://paneui.dev/r/agent-workspace.json
+- [Docs Site](https://paneui.dev/docs/docs.md): Showcase home and inset documentation layout with search and navigation. JSON: https://paneui.dev/r/docs.json
