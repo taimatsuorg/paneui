@@ -1,4 +1,4 @@
-import { CopyIcon, SquarePenIcon, RotateCwIcon } from "kubai-icons-react/line"
+import { CopyIcon, SquarePenIcon, RotateCwIcon } from "lucide-react"
 import { Message, MessageAction, MessageActions, MessageBubble, MessageContent, MessageList } from "@paneui/ui/components/message"
 
 export default function MessageHoverActions() {

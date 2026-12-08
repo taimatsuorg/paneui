@@ -149,7 +149,7 @@ const designSystemRules = [
       next: { rootDir: fileURLToPath(new URL("./apps/docs/", import.meta.url)) },
       shadcn: {
         ui: ["@paneui/ui/components", "@paneui/ui/blocks"],
-        componentImports: ["^kubai-icons-react(?:/.*)?$"],
+        componentImports: ["^lucide-react$"],
         note: "See AGENTS.md for PaneUI design rules.",
       },
     },
@@ -241,12 +241,12 @@ const designSystemRules = [
             },
             // Loader draws in currentColor: a token text colour is its tint.
             { pattern: "^Loader$", allow: ["layout", "text-color"] },
-            // Icons from components/icons.tsx.
+            // Icons from lucide-react.
             {
               pattern: "^.+Icon$",
-              allow: ["layout", "size-*", "text-color", "opacity", "motion"],
+              allow: ["layout", "size-*", "text-color", "opacity", "motion", "fill-current"],
               message:
-                '"{{className}}": icons take size, layout, and a token text color only (16px text-muted-foreground in nav, text-foreground when active). ' +
+                '"{{className}}": icons take size, layout, fill-current, and a token text color only (16px text-muted-foreground in nav, text-foreground when active). ' +
                 "See .agents/skills/paneui-design/references/icons.md.",
             },
             { pattern: re(TEXT_COMPONENTS), allow: ["layout", "typography", "text-color"] },

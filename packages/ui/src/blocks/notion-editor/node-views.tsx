@@ -4,7 +4,7 @@ import * as React from "react"
 import { useLocale } from "@paneui/ui/components/locale-provider"
 import { NodeViewContent, NodeViewWrapper, ReactNodeViewRenderer, type ReactNodeViewProps } from "@tiptap/react"
 
-import { CodeIcon } from "kubai-icons-react/line"
+import { CodeIcon } from "lucide-react"
 import { cn } from "@paneui/ui/lib/utils"
 import { Callout, MdxBlock, type CalloutType } from "@paneui/ui/blocks/notion-editor/extensions"
 import { Menu, MenuContent, MenuGroup, MenuLabel, MenuRadioGroup, MenuRadioItem, MenuTrigger } from "@paneui/ui/components/menu"

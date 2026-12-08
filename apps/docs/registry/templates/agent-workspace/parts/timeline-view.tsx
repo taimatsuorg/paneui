@@ -3,7 +3,6 @@
 import * as React from "react"
 
 import {
-  BotIcon,
   CheckIcon,
   ChevronDownIcon,
   CopyIcon,
@@ -11,8 +10,9 @@ import {
   GitBranchIcon,
   KeyIcon,
   PanelRightIcon,
+  SparklesIcon,
   SquareTerminalIcon,
-} from "kubai-icons-react/line"
+} from "lucide-react"
 import { cn } from "@paneui/ui/lib/utils"
 import { ActionSwapBlurIcon } from "@paneui/ui/components/action-swap-blur"
 import { Badge } from "@paneui/ui/components/badge"
@@ -82,7 +82,7 @@ function SubagentGroup({
                   )}
                 >
                   <span className="flex min-w-0 items-center gap-2">
-                    <BotIcon className="size-3.5 shrink-0 text-muted-foreground" />
+                    <SparklesIcon className="size-3.5 shrink-0 text-muted-foreground" />
                     <span className="shrink-0 text-muted-foreground">Spawned</span>
                     <ProviderIcon provider={task.provider} className="size-3.5 shrink-0" />
                     <span className="truncate font-medium text-foreground">{task.title}</span>

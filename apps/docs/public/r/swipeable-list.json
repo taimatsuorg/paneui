@@ -5,7 +5,7 @@
   "description": "List rows with actions revealed by swiping, for touch screens.",
   "dependencies": [
     "motion",
-    "kubai-icons-react"
+    "lucide-react"
   ],
   "registryDependencies": [
     "https://paneui.dev/r/theme.json",

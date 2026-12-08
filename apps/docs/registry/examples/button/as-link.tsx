@@ -1,4 +1,4 @@
-import { ArrowRightIcon } from "kubai-icons-react/line"
+import { ArrowRightIcon } from "lucide-react"
 import { Button } from "@paneui/ui/components/button"
 
 export default function ButtonAsLink() {

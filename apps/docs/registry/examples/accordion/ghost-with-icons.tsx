@@ -1,4 +1,4 @@
-import { BellIcon, SettingsIcon, ShieldIcon, UserIcon } from "kubai-icons-react/line"
+import { BellIcon, SettingsIcon, ShieldIcon, UserIcon } from "lucide-react"
 import { Accordion, AccordionItem, AccordionPanel, AccordionTrigger } from "@paneui/ui/components/accordion"
 
 export default function AccordionGhostWithIcons() {

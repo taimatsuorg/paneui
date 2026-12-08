@@ -5,7 +5,7 @@ import { useLocale, localeLabels, type LocaleLabels } from "@paneui/ui/component
 import * as React from "react"
 import { AnimatePresence, motion } from "motion/react"
 
-import { CircleAlertIcon, CheckIcon, ChevronRightIcon, LoaderIcon } from "kubai-icons-react/line"
+import { CircleAlertIcon, CheckIcon, ChevronRightIcon, LoaderIcon } from "lucide-react"
 import { cn } from "@paneui/ui/lib/utils"
 
 export type TaskStatus = "queued" | "running" | "done" | "failed"

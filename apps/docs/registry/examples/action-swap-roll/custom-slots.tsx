@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { ArrowDownIcon, ArrowUpIcon } from "kubai-icons-react/line"
+import { ArrowDownIcon, ArrowUpIcon } from "lucide-react"
 import { Button } from "@paneui/ui/components/button"
 import { ActionSwapRollIcon, ActionSwapRollText } from "@paneui/ui/components/action-swap-roll"
 

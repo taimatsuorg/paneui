@@ -1,5 +1,5 @@
 import { DirectionProvider } from "@base-ui/react/direction-provider"
-import { ChartBarIcon, MessageCircleIcon, ListIcon } from "kubai-icons-react/line"
+import { ChartBarIcon, MessageCircleIcon, ListIcon } from "lucide-react"
 import { Tabs, TabsList, TabsPanel, TabsTab } from "@paneui/ui/components/tabs"
 
 export default function TabsRtl() {

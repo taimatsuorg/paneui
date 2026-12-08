@@ -10,6 +10,7 @@ import {
   GitBranchIcon,
   LinkIcon,
   ListIcon,
+  MessageSquareIcon,
   MonitorIcon,
   MoreHorizontalIcon,
   PanelRightIcon,
@@ -17,12 +18,11 @@ import {
   ShieldIcon,
   SidebarIcon,
   UploadIcon,
-} from "kubai-icons-react/line"
+} from "lucide-react"
 import { cn } from "@paneui/ui/lib/utils"
 import { AgentComposer } from "@paneui/ui/blocks/agent-composer/agent-composer"
 import { BrandIcon, type BrandIconSource } from "@paneui/ui/components/brand-icon"
 import { Button } from "@paneui/ui/components/button"
-import { GeneratedAvatar } from "@paneui/ui/components/generated-avatar"
 import { Menu, MenuContent, MenuGroup, MenuItem, MenuLabel, MenuSeparator, MenuTrigger } from "@paneui/ui/components/menu"
 import { MessageScroller } from "@paneui/ui/components/message-scroller"
 import { ModePicker, ThinkingModelPicker } from "@paneui/ui/components/model-picker"
@@ -42,7 +42,6 @@ import {
   SLASH_COMMANDS,
   type AccessMode,
   type AgentPreviewTab,
-  type CustomBot,
   type EditedFile,
   type PreviewKind,
   type RuntimeMode,
@@ -185,17 +184,13 @@ export function ChatStage({
   sidebarOpen,
   onShowSidebar,
   onOpenMobileNav,
-  viewMode,
-  activeBot,
   activeProject,
   thread,
   draftTitle,
   editingTitle,
   onEditingTitleChange,
-  onRenameBot,
   onRenameThread,
   onRenameDraft,
-  onTogglePinBot,
   onTogglePinThread,
   onArchiveThread,
   onChangeProjectBranch,
@@ -246,17 +241,13 @@ export function ChatStage({
   sidebarOpen: boolean
   onShowSidebar: () => void
   onOpenMobileNav?: () => void
-  viewMode: "bot" | "thread"
-  activeBot: CustomBot
   activeProject: WorkspaceProject | null
   thread: WorkspaceThread | null
   draftTitle: string
   editingTitle: boolean
   onEditingTitleChange: (editing: boolean) => void
-  onRenameBot: (botId: string, name: string) => void
   onRenameThread: (threadId: string, title: string) => void
   onRenameDraft: (title: string) => void
-  onTogglePinBot: (botId: string) => void
   onTogglePinThread: (threadId: string) => void
   onArchiveThread: (threadId: string) => void
   onChangeProjectBranch: (projectId: string, branch: string) => void
@@ -311,8 +302,7 @@ export function ChatStage({
   const titleInputRef = React.useRef<HTMLInputElement>(null)
   React.useEffect(() => () => window.clearTimeout(shareTimerRef.current), [])
 
-  const isBotView = viewMode === "bot"
-  const activeTitle = isBotView ? activeBot.name : (thread ? thread.title : draftTitle)
+  const activeTitle = thread ? thread.title : draftTitle
 
   React.useEffect(() => {
     if (editingTitle) {
@@ -327,9 +317,7 @@ export function ChatStage({
   const commitTitleRename = React.useCallback(() => {
     const trimmed = titleDraft.trim()
     if (trimmed) {
-      if (isBotView) {
-        onRenameBot(activeBot.id, trimmed)
-      } else if (thread) {
+      if (thread) {
         onRenameThread(thread.id, trimmed)
       } else {
         onRenameDraft(trimmed)
@@ -338,10 +326,7 @@ export function ChatStage({
     onEditingTitleChange(false)
   }, [
     titleDraft,
-    isBotView,
-    activeBot.id,
     thread,
-    onRenameBot,
     onRenameThread,
     onRenameDraft,
     onEditingTitleChange,
@@ -367,14 +352,12 @@ export function ChatStage({
 
   const shareUrl =
     typeof window !== "undefined"
-      ? isBotView
-        ? `${window.location.origin}/templates/agent-workspace/?bot=${encodeURIComponent(activeBot.id)}`
-        : `${window.location.origin}/templates/agent-workspace/?thread=${encodeURIComponent(thread?.id ?? "new")}`
+      ? `${window.location.origin}/templates/agent-workspace/?thread=${encodeURIComponent(thread?.id ?? "new")}`
       : ""
 
   const runtimeLabel = RUNTIMES.find((r) => r.id === runtime)?.label ?? "Local"
   const summaryToggleActive = onOpenMobileNav ? summaryOpen : summaryRailVisible
-  const renameTooltip = isBotView ? "Edit bot name" : "Edit conversation title"
+  const renameTooltip = "Edit conversation title"
 
   const enabledMcps = React.useMemo(() => mcps.filter((m) => m.enabled), [mcps])
   const enabledSkills = React.useMemo(() => skills.filter((s) => s.enabled), [skills])
@@ -396,8 +379,7 @@ export function ChatStage({
     [skills],
   )
 
-  const composerFooter =
-    !isBotView && activeProject ? (
+  const composerFooter = activeProject ? (
       <>
         <div className="flex min-w-0 items-center gap-1.5">
           <button
@@ -509,11 +491,9 @@ export function ChatStage({
           </ChromeIconButton>
         ) : null}
 
-        {/* Center breadcrumb: bot avatar + name in Bot mode, project / title in Project mode, pure title in Chat mode */}
+        {/* Center breadcrumb: project / title in Project mode, pure title in Chat mode */}
         <div className="flex min-w-0 flex-1 items-center gap-1.5 px-2">
-          {isBotView ? (
-            <GeneratedAvatar seed={activeBot.avatarSeed} variant="ghost" size="xs" />
-          ) : activeProject ? (
+          {activeProject ? (
             <>
               <span
                 title={activeProject.path}
@@ -566,26 +546,24 @@ export function ChatStage({
             )}
 
             <WorkspaceEntityMenu
-              kind={isBotView ? "bot" : "thread"}
-              pinned={isBotView ? activeBot.pinned : !!thread?.pinned}
+              pinned={!!thread?.pinned}
               align="start"
               onRename={() => onEditingTitleChange(true)}
               onTogglePin={() => {
-                if (isBotView) onTogglePinBot(activeBot.id)
-                else if (thread) onTogglePinThread(thread.id)
+                if (thread) onTogglePinThread(thread.id)
               }}
-              onArchive={!isBotView && thread ? () => onArchiveThread(thread.id) : undefined}
+              onArchive={thread ? () => onArchiveThread(thread.id) : undefined}
               onSplitRight={onSplitRight}
               onSplitDown={onSplitDown}
               onReplaceWithNew={onReplaceWithNew}
               onCopyTitle={() => copyShareText(activeTitle)}
               onCopyLink={() => copyShareText(shareUrl)}
-              onCopySummary={!isBotView ? () => copyShareText(shareSummaryText) : undefined}
+              onCopySummary={() => copyShareText(shareSummaryText)}
               trigger={
                 <button
                   type="button"
                   data-slot="stage-title-menu-btn"
-                  aria-label={isBotView ? "Bot actions" : "Conversation actions"}
+                  aria-label="Conversation actions"
                   className="relative grid size-6 shrink-0 cursor-pointer place-items-center rounded-md text-muted-foreground opacity-0 transition-[opacity,background-color,color] duration-150 outline-none after:absolute after:-inset-1 group-hover/title:opacity-100 group-focus-within/title:opacity-100 hover:bg-fill-hover hover:text-foreground focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-ring data-[popup-open]:bg-fill-active data-[popup-open]:text-foreground data-[popup-open]:opacity-100 pointer-coarse:after:-inset-2.5"
                 >
                   <MoreHorizontalIcon className="size-4" />
@@ -709,16 +687,16 @@ export function ChatStage({
             />
           ) : (
             <div className="flex flex-1 flex-col items-center justify-center gap-3 py-12 text-center">
-              <GeneratedAvatar seed={activeBot.avatarSeed} variant="ghost" size="lg" />
+              <div className="grid size-10 place-items-center rounded-2xl bg-card text-muted-foreground shadow-border">
+                <MessageSquareIcon className="size-5" />
+              </div>
               <h2 className="font-heading text-2xl font-semibold tracking-tight text-balance text-foreground">
-                What should {activeBot.name} work on?
+                Start a new chat
               </h2>
               <p className="max-w-md text-ui text-pretty text-muted-foreground">
-                {!isBotView && activeProject
+                {activeProject
                   ? `Working in ${activeProject.name} (${activeProject.path}). Mention files with @ or run /audit and /diff.`
-                  : isBotView
-                    ? `${activeBot.role}. Mention files with @ or run /audit, /preview, and /test.`
-                    : "Ask a question or switch to a project to work on repository files."}
+                  : "Ask a question, paste code, or switch to a project folder to inspect repository files."}
               </p>
             </div>
           )}

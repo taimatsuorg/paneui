@@ -4,7 +4,7 @@ import * as React from "react"
 import { NumberField as NumberFieldPrimitive } from "@base-ui/react/number-field"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 
-import { MinusIcon, PlusIcon } from "kubai-icons-react/line"
+import { MinusIcon, PlusIcon } from "lucide-react"
 import { cn } from "@paneui/ui/lib/utils"
 import { useLocale } from "@paneui/ui/components/locale-provider"
 

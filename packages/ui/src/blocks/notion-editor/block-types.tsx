@@ -13,7 +13,7 @@ import {
   QuoteIcon,
   SquareCodeIcon,
   TypeIcon,
-} from "kubai-icons-react/line"
+} from "lucide-react"
 import type { Swatch } from "@paneui/ui/components/swatch-picker"
 
 /** "Turn into" targets shared by the bubble menu and the block handle menu. */

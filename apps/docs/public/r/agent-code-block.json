@@ -6,7 +6,7 @@
   "dependencies": [
     "motion",
     "@base-ui/react",
-    "kubai-icons-react"
+    "lucide-react"
   ],
   "registryDependencies": [
     "https://paneui.dev/r/theme.json",
@@ -23,7 +23,7 @@
     }
   ],
   "meta": {
-    "category": "Agents"
+    "category": "Blocks"
   },
   "type": "registry:ui"
 }

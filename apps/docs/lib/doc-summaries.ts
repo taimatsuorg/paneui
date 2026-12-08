@@ -86,33 +86,13 @@ export const DOC_SUMMARIES: Record<string, Localized> = {
     "en": "A plain table for reference content like props and tokens.",
     "zh": "展示属性和主题变量等参考内容。"
   },
-  "saas": {
-    "en": "Pages for a product website and dashboard.",
-    "zh": "提供产品网站与工作台页面。"
-  },
-  "vscode": {
-    "en": "Edit projects and run commands in the browser.",
-    "zh": "在浏览器中编辑项目并运行命令。"
-  },
   "agent-workspace": {
-    "en": "Chat across hosts, bots, project sub-chats, previews and terminal.",
-    "zh": "跨主机在置顶智能体、项目子会话、悬浮预览与终端间协作。"
+    "en": "Chat workspace across hosts, project folders, sub-chats, previews and terminal.",
+    "zh": "跨主机在项目会话、子对话、悬浮预览与终端间协作的对话工作区。"
   },
   "docs": {
-    "en": "Documentation site layout with search, navigation and a page outline.",
-    "zh": "为文档站点提供导航和搜索。"
-  },
-  "team-chat": {
-    "en": "Team chat with channels, direct messages and threads.",
-    "zh": "带频道、私信和话题串的团队聊天。"
-  },
-  "muse-bot": {
-    "en": "Personal AI agent with continuous chat, side chats, live activity, goals, ideas and approval controls.",
-    "zh": "带持续对话、分支会话、后台任务动态、目标追踪、主动建议与权限审批的个人 AI 助手。"
-  },
-  "blog": {
-    "en": "Personal blog with a post list and an article page.",
-    "zh": "展示文章列表与正文。"
+    "en": "Showcase home and inset documentation layout with search and navigation.",
+    "zh": "包含展示首页与内嵌文档布局的站点模板。"
   },
   "button": {
     "en": "Triggers an action or submits a form.",

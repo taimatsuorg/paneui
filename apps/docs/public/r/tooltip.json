@@ -5,7 +5,7 @@
   "description": "Labels a control with a short hint on hover or focus.",
   "dependencies": [
     "@base-ui/react",
-    "kubai-icons-react"
+    "lucide-react"
   ],
   "registryDependencies": [
     "https://paneui.dev/r/theme.json",
@@ -19,7 +19,7 @@
     }
   ],
   "meta": {
-    "category": "Overlays"
+    "category": "Components"
   },
   "type": "registry:ui"
 }

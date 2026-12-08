@@ -10,7 +10,7 @@ import {
   InboxIcon,
   SettingsIcon,
   UsersIcon,
-} from "kubai-icons-react/line"
+} from "lucide-react"
 import {
   AppShell,
   AppShellMain,

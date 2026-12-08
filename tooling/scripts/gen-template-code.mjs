@@ -33,25 +33,12 @@ tool = "shell.exec"
 match = "rm -rf|git push --force"
 decision = "deny"`
 
-const NESTED = `<div className="frame-3xl frame-p-1">    {/* 16px, 4px in */}
-  <div className="rounded-inner p-4">    {/* 16 − 4 = 12px */}
-    <img className="rounded-lg" />      {/* separate surface: own token */}
-  </div>
-</div>`
-
 const FILES = {
   "apps/docs/registry/templates/docs/parts/code.ts": {
     doc: "Code samples for the docs article.",
     samples: {
-      installPnpm: { code: "pnpm add -D @tessel/cli", lang: "bash" },
-      installNpm: { code: "npm install --save-dev @tessel/cli", lang: "bash" },
-      installBun: { code: "bun add -d @tessel/cli", lang: "bash" },
       policy: { code: POLICY, lang: "toml", highlight: [15, 16, 17, 18] },
     },
-  },
-  "apps/docs/registry/templates/blog/parts/code.ts": {
-    doc: "Code sample for the blog post.",
-    samples: { nestedSurface: { code: NESTED, lang: "tsx" } },
   },
 }
 

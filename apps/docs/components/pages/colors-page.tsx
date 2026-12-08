@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { CopyIcon } from "kubai-icons-react/line"
+import { CopyIcon } from "lucide-react"
 import { Code, GuideH2, GuidePage } from "@/components/docs/guide-page"
 import { SiteRoot, type SiteProps } from "@/components/site/site-root"
 import type { DocNav } from "@/lib/doc-types"

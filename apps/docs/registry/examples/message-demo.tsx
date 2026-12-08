@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { BotIcon, CheckIcon, CopyIcon, RotateCwIcon, ThumbsDownIcon, ThumbsUpIcon } from "kubai-icons-react/line"
+import { BotIcon, CheckIcon, CopyIcon, RotateCwIcon, ThumbsDownIcon, ThumbsUpIcon } from "lucide-react"
 import {
   Message,
   MessageAction,

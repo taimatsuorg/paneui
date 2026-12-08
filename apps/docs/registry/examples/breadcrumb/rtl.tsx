@@ -1,7 +1,7 @@
 "use client"
 
 import { DirectionProvider } from "@base-ui/react/direction-provider"
-import { HomeIcon } from "kubai-icons-react/line"
+import { HomeIcon } from "lucide-react"
 import {
   Breadcrumb,
   BreadcrumbItem,

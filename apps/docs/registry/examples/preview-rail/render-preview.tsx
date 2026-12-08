@@ -1,6 +1,6 @@
 "use client"
 
-import { CalendarDaysIcon, ChartBarIcon, HomeIcon, InboxIcon, SettingsIcon } from "kubai-icons-react/line"
+import { CalendarDaysIcon, ChartBarIcon, HomeIcon, InboxIcon, SettingsIcon } from "lucide-react"
 import { PreviewRail, type PreviewRailItem } from "@paneui/ui/components/preview-rail"
 
 const items: PreviewRailItem[] = [

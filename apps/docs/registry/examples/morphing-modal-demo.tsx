@@ -1,4 +1,4 @@
-import { ChevronRightIcon, LinkIcon, MailIcon, UsersIcon } from "kubai-icons-react/line"
+import { ChevronRightIcon, LinkIcon, MailIcon, UsersIcon } from "lucide-react"
 import { Button } from "@paneui/ui/components/button"
 import { Input } from "@paneui/ui/components/input"
 import {

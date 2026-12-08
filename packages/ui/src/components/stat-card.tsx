@@ -3,7 +3,7 @@
 import * as React from "react"
 import { useLocale } from "@paneui/ui/components/locale-provider"
 
-import { ArrowDownIcon, ArrowUpIcon } from "kubai-icons-react/line"
+import { ArrowDownIcon, ArrowUpIcon } from "lucide-react"
 import { cn } from "@paneui/ui/lib/utils"
 import { Badge } from "@paneui/ui/components/badge"
 import { Sparkline, type SparklineProps } from "@paneui/ui/components/sparkline"

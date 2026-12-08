@@ -4,7 +4,7 @@ import * as React from "react"
 import { useLocale } from "@paneui/ui/components/locale-provider"
 import { Reorder, useDragControls, useReducedMotion, type DragControls } from "motion/react"
 
-import { GripVerticalIcon, UndoIcon } from "kubai-icons-react/line"
+import { GripVerticalIcon, UndoIcon } from "lucide-react"
 import { cn } from "@paneui/ui/lib/utils"
 
 type Move = -1 | 1 | "first" | "last"

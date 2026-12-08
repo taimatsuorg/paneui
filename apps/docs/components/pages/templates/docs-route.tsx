@@ -3,10 +3,10 @@
 import { DocsTemplate, type DocsLayout } from "@/registry/templates/docs/docs"
 import { SiteRoot, type SiteProps } from "@/components/site/site-root"
 
-/** `/templates/docs` is the classic layout; the others live at `/templates/docs/<layout>`. */
+/** `/templates/docs` is the inset docs layout; `/templates/docs/home` is the sidebar-free showcase home. */
 export type DocsTemplateData = { layout: DocsLayout }
 
-/** A docs template page in one of its five layouts. */
+/** A docs block page in either its inset docs layout or showcase home layout. */
 export default function DocsTemplateRoute({ site, data }: { site: SiteProps; data: DocsTemplateData }) {
   return (
     <SiteRoot {...site}>

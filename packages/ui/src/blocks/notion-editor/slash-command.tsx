@@ -22,7 +22,7 @@ import {
   SquareCodeIcon,
   TableIcon,
   TypeIcon,
-} from "kubai-icons-react/line"
+} from "lucide-react"
 import { fileToDataUrl, type ImageUploader } from "@paneui/ui/blocks/notion-editor/extensions"
 import {
   filterSuggestionItems,

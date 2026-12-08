@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { HeartIcon, ThumbsUpIcon } from "kubai-icons-react/line"
+import { HeartIcon, ThumbsUpIcon } from "lucide-react"
 import { ActionSwapBlurIcon, ActionSwapBlurText } from "@paneui/ui/components/action-swap-blur"
 import { Button } from "@paneui/ui/components/button"
 

@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { FileIcon } from "kubai-icons-react/line"
+import { FileIcon } from "lucide-react"
 import { TabStrip, TabStripItem } from "@paneui/ui/components/tab-strip"
 
 const FILES = ["page.tsx", "layout.tsx", "globals.css", "utils.ts", "button.tsx", "dialog.tsx", "menu.tsx", "tabs.tsx"]

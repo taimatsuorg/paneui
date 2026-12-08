@@ -1,4 +1,4 @@
-import { CalendarDaysIcon, FileIcon, InboxIcon, SettingsIcon, UserIcon } from "kubai-icons-react/line"
+import { CalendarDaysIcon, FileIcon, InboxIcon, SettingsIcon, UserIcon } from "lucide-react"
 import {
   Command,
   CommandEmpty,

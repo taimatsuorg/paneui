@@ -3,7 +3,7 @@
 import * as React from "react"
 import { Combobox as ComboboxPrimitive } from "@base-ui/react/combobox"
 
-import { ZapIcon, CheckIcon, ChevronDownIcon, ShieldIcon } from "kubai-icons-react/line"
+import { ZapIcon, CheckIcon, ChevronDownIcon, ShieldIcon } from "lucide-react"
 import { cn } from "@paneui/ui/lib/utils"
 import { Button } from "@paneui/ui/components/button"
 import { Kbd } from "@paneui/ui/components/kbd"

@@ -4,7 +4,7 @@ import * as React from "react"
 import { mergeProps } from "@base-ui/react/merge-props"
 import { useRender } from "@base-ui/react/use-render"
 
-import { ChevronRightIcon, ExternalLinkIcon } from "kubai-icons-react/line"
+import { ChevronRightIcon, ExternalLinkIcon } from "lucide-react"
 import { cn } from "@paneui/ui/lib/utils"
 
 /*

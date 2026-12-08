@@ -5,7 +5,7 @@ import { useLocale } from "@paneui/ui/components/locale-provider"
 import { Extension, type AnyExtension, type Editor, type JSONContent } from "@tiptap/core"
 import { EditorContent, useEditor, useEditorState } from "@tiptap/react"
 
-import { DownloadIcon, UndoIcon, UploadIcon } from "kubai-icons-react/line"
+import { DownloadIcon, UndoIcon, UploadIcon } from "lucide-react"
 import { cn } from "@paneui/ui/lib/utils"
 import { EditorBlockHandle, moveBlock, moveSelectedBlock } from "@paneui/ui/blocks/notion-editor/block-handle"
 import { EditorBubbleMenu } from "@paneui/ui/blocks/notion-editor/bubble-menu"

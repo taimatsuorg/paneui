@@ -4,7 +4,7 @@ import * as React from "react"
 
 import { BottomStackItem } from "@paneui/ui/components/bottom-stack"
 import { useLocale } from "@paneui/ui/components/locale-provider"
-import { PauseIcon, PlayIcon, SkipBackIcon, SkipForwardIcon, StopIcon } from "kubai-icons-react/line"
+import { PauseIcon, PlayIcon, SkipBackIcon, SkipForwardIcon, SquareIcon } from "lucide-react"
 import { cn } from "@paneui/ui/lib/utils"
 
 /*
@@ -112,7 +112,7 @@ function MediaBar({
       )}
       {onStop && (
         <button type="button" data-slot="media-bar-stop" aria-label={labels.stop} className={mediaButton} onClick={onStop}>
-          <StopIcon />
+          <SquareIcon />
         </button>
       )}
     </div>

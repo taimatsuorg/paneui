@@ -24,7 +24,7 @@ Each module owns its docs and index; this table only points to them (two hops to
 | --- | --- | --- |
 | `apps/docs` | Astro docs site, studio component pages, examples, templates, `/docs/*.md` | [`apps/docs/README.md`](apps/docs/README.md) |
 | `apps/desktop` | Electron shell wrapping the `vscode` template (separate install) | [`apps/desktop/README.md`](apps/desktop/README.md) |
-| `packages/ui` | Web components, blocks, utilities (icons via `kubai-icons-react/line`) | [`packages/ui/README.md`](packages/ui/README.md) |
+| `packages/ui` | Web components, blocks, utilities (icons via `lucide-react`) | [`packages/ui/README.md`](packages/ui/README.md) |
 | `packages/tokens` | Generated CSS themes (`globals.css`, `theme-accents.css`) | [`packages/tokens/README.md`](packages/tokens/README.md) |
 | `packages/core` | Platform-independent types and state (zero DOM/Native imports) | [`packages/core/README.md`](packages/core/README.md) |
 | `packages/registry` | `registry.json` manifest, import rewriting, `@paneui/upgrade-check` | [`packages/registry/README.md`](packages/registry/README.md) |

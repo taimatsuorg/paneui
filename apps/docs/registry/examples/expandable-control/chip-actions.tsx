@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { CopyIcon, SquarePenIcon } from "kubai-icons-react/line"
+import { CopyIcon, SquarePenIcon } from "lucide-react"
 import { ExpandableChip } from "@paneui/ui/components/expandable-control"
 
 export default function ExpandableControlChipActions() {

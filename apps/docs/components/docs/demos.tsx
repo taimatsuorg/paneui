@@ -5,13 +5,8 @@ import dynamic from "next/dynamic"
 
 import { TemplatePreview } from "./template-preview"
 
-const SaasPreview = () => <TemplatePreview name="saas" />
-const VsCodePreview = () => <TemplatePreview name="vscode" />
-const AgentWorkspacePreview = () => <TemplatePreview name="agent-workspace" />
-const DocsTemplatePreview = () => <TemplatePreview name="docs" />
-const BlogPreview = () => <TemplatePreview name="blog" />
-const TeamChatPreview = () => <TemplatePreview name="team-chat" />
-const MuseBotPreview = () => <TemplatePreview name="muse-bot" />
+const AgentWorkspacePreview = () => <TemplatePreview name="agent-workspace" height={420} hideFooter />
+const DocsTemplatePreview = () => <TemplatePreview name="docs" height={420} hideFooter />
 
 export const demos: Record<string, React.ComponentType> = {
   "sparkline": dynamic(() => import("@/registry/examples/sparkline-demo"), { ssr: false }),
@@ -41,14 +36,9 @@ export const demos: Record<string, React.ComponentType> = {
   "edited-files-card": dynamic(() => import("@/registry/examples/edited-files-card-demo"), { ssr: false }),
   "model-picker": dynamic(() => import("@/registry/examples/model-picker-demo"), { ssr: false }),
   "agent-composer": dynamic(() => import("@/registry/examples/agent-composer-demo"), { ssr: false }),
-  "saas": SaasPreview,
-  "vscode": VsCodePreview,
-  "team-chat": TeamChatPreview,
-  "muse-bot": MuseBotPreview,
   "terminal": dynamic(() => import("@/registry/examples/terminal-demo"), { ssr: false }),
   "agent-workspace": AgentWorkspacePreview,
   "docs": DocsTemplatePreview,
-  "blog": BlogPreview,
   "theme": dynamic(() => import("@/registry/examples/theme-demo"), { ssr: false }),
   "typeset": dynamic(() => import("@/registry/examples/typeset-demo"), { ssr: false }),
   "scroll-area": dynamic(() => import("@/registry/examples/scroll-area-demo"), { ssr: false }),

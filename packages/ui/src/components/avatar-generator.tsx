@@ -22,7 +22,7 @@ import { localeLabels, useLocale, type LocaleLabels } from "@paneui/ui/component
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@paneui/ui/components/select"
 import { Slider } from "@paneui/ui/components/slider"
 import { Tabs, TabsList, TabsTab } from "@paneui/ui/components/tabs"
-import { CheckIcon, CopyIcon, DownloadIcon, RotateCwIcon } from "kubai-icons-react/line"
+import { CheckIcon, CopyIcon, DownloadIcon, RotateCwIcon } from "lucide-react"
 import { cn } from "@paneui/ui/lib/utils"
 
 /*

@@ -4,7 +4,7 @@ import * as React from "react"
 import { Collapsible as CollapsiblePrimitive } from "@base-ui/react/collapsible"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 
-import { ChevronDownIcon, ListIcon } from "kubai-icons-react/line"
+import { ChevronDownIcon, ListIcon } from "lucide-react"
 import { cn } from "@paneui/ui/lib/utils"
 import { DigitSwap } from "@paneui/ui/components/digit-swap"
 import { useLocale, localeLabels, type LocaleLabels } from "@paneui/ui/components/locale-provider"

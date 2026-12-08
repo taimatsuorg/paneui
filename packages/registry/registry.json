@@ -436,8 +436,11 @@
           ":where(button, a, label, summary, [role=\"button\"], [role=\"tab\"], [role=\"menuitem\"], [role=\"menuitemcheckbox\"], [role=\"menuitemradio\"], [role=\"option\"], [role=\"radio\"], [role=\"switch\"], [role=\"checkbox\"], [role=\"treeitem\"]) :where(svg)": {
             "pointer-events": "none"
           },
-          ":where(svg[aria-hidden=\"true\"], svg.kubai-icon:not([tabindex])):focus": {
+          ":where(svg[aria-hidden=\"true\"], svg.lucide:not([tabindex])):focus": {
             "outline": "none"
+          },
+          ":where(svg.lucide)": {
+            "stroke-width": "calc(1.75 * var(--icon-stroke-scale, 1))"
           }
         },
         "@utility scrollbar-thin": {
@@ -598,7 +601,7 @@
         }
       },
       "meta": {
-        "category": "Foundations",
+        "category": "Components",
         "version": "3.0"
       },
       "registryDependencies": [
@@ -621,7 +624,7 @@
         }
       ],
       "meta": {
-        "category": "Foundations",
+        "category": "Components",
         "hidden": true
       }
     },
@@ -638,7 +641,7 @@
         }
       ],
       "meta": {
-        "category": "Foundations",
+        "category": "Components",
         "hidden": true
       }
     },
@@ -655,7 +658,7 @@
         }
       ],
       "meta": {
-        "category": "Foundations",
+        "category": "Components",
         "hidden": true
       }
     },
@@ -672,7 +675,7 @@
         }
       ],
       "meta": {
-        "category": "Foundations"
+        "category": "Components"
       }
     },
     {
@@ -697,7 +700,7 @@
         }
       ],
       "meta": {
-        "category": "Foundations",
+        "category": "Components",
         "hidden": true
       }
     },
@@ -714,7 +717,7 @@
         }
       ],
       "meta": {
-        "category": "Foundations",
+        "category": "Components",
         "hidden": true
       }
     },
@@ -1041,7 +1044,7 @@
         }
       ],
       "meta": {
-        "category": "Foundations",
+        "category": "Components",
         "hidden": true
       }
     },
@@ -1063,7 +1066,7 @@
         }
       ],
       "meta": {
-        "category": "Foundations"
+        "category": "Components"
       }
     },
     {
@@ -1074,7 +1077,7 @@
       "dependencies": [
         "@base-ui/react",
         "motion",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -1090,7 +1093,7 @@
         }
       ],
       "meta": {
-        "category": "Navigation"
+        "category": "Components"
       }
     },
     {
@@ -1112,7 +1115,7 @@
         }
       ],
       "meta": {
-        "category": "Display"
+        "category": "Components"
       }
     },
     {
@@ -1131,7 +1134,7 @@
         }
       ],
       "meta": {
-        "category": "Display"
+        "category": "Components"
       }
     },
     {
@@ -1156,7 +1159,7 @@
         }
       ],
       "meta": {
-        "category": "Display",
+        "category": "Blocks",
         "hidden": true
       }
     },
@@ -1177,7 +1180,7 @@
         }
       ],
       "meta": {
-        "category": "Display",
+        "category": "Blocks",
         "hidden": true
       }
     },
@@ -1189,7 +1192,7 @@
       "dependencies": [
         "@base-ui/react",
         "class-variance-authority",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -1203,7 +1206,7 @@
         }
       ],
       "meta": {
-        "category": "Navigation"
+        "category": "Components"
       }
     },
     {
@@ -1222,7 +1225,7 @@
         }
       ],
       "meta": {
-        "category": "Data"
+        "category": "Components"
       }
     },
     {
@@ -1231,7 +1234,7 @@
       "title": "Comparison Table",
       "description": "Compares features across plans with included and excluded marks.",
       "dependencies": [
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -1244,7 +1247,7 @@
         }
       ],
       "meta": {
-        "category": "Data"
+        "category": "Components"
       }
     },
     {
@@ -1253,7 +1256,7 @@
       "title": "Schema Tree",
       "description": "Lists schema properties in a table that nests objects and arrays.",
       "dependencies": [
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -1269,399 +1272,17 @@
         }
       ],
       "meta": {
-        "category": "Data"
-      }
-    },
-    {
-      "name": "saas",
-      "type": "registry:block",
-      "title": "SaaS",
-      "description": "Pages for a product website and dashboard.",
-      "dependencies": [
-        "motion",
-        "@ridemountainpig/svgl-react",
-        "kubai-icons-react"
-      ],
-      "registryDependencies": [
-        "@paneui/theme",
-        "@paneui/otp-input",
-        "@paneui/signup-form",
-        "@paneui/avatar",
-        "@paneui/button",
-        "@paneui/button-stateful",
-        "@paneui/checkbox",
-        "@paneui/field",
-        "@paneui/input",
-        "@paneui/password-input",
-        "@paneui/stat-card",
-        "@paneui/theme-toggle",
-        "@paneui/drawer",
-        "@paneui/badge",
-        "@paneui/accordion",
-        "@paneui/card",
-        "@paneui/marquee",
-        "@paneui/number-ticker",
-        "@paneui/segmented-control",
-        "@paneui/text-reveal",
-        "@paneui/trend-chart",
-        "@paneui/toast",
-        "@paneui/tooltip",
-        "@paneui/page-header",
-        "@paneui/settings-section",
-        "@paneui/data-table",
-        "@paneui/dialog",
-        "@paneui/menu",
-        "@paneui/radio",
-        "@paneui/select",
-        "@paneui/switch",
-        "@paneui/table",
-        "@paneui/textarea",
-        "@paneui/usage-meter",
-        "@paneui/bar-list",
-        "@paneui/date-range-picker",
-        "@paneui/donut-chart",
-        "@paneui/empty-state",
-        "@paneui/command-palette",
-        "@paneui/breadcrumb",
-        "@paneui/user-menu",
-        "@paneui/alert",
-        "@paneui/app-shell",
-        "@paneui/brand-icon",
-        "@paneui/input-group",
-        "@paneui/kbd"
-      ],
-      "files": [
-        {
-          "path": "apps/docs/registry/templates/saas/components/auth/auth-pages.tsx",
-          "type": "registry:component",
-          "target": "components/saas/components/auth/auth-pages.tsx"
-        },
-        {
-          "path": "apps/docs/registry/templates/saas/components/marketing/marketing-shell.tsx",
-          "type": "registry:component",
-          "target": "components/saas/components/marketing/marketing-shell.tsx"
-        },
-        {
-          "path": "apps/docs/registry/templates/saas/components/marketing/pages.tsx",
-          "type": "registry:component",
-          "target": "components/saas/components/marketing/pages.tsx"
-        },
-        {
-          "path": "apps/docs/registry/templates/saas/components/marketing/sections.tsx",
-          "type": "registry:component",
-          "target": "components/saas/components/marketing/sections.tsx"
-        },
-        {
-          "path": "apps/docs/registry/templates/saas/components/marketing/stagger.tsx",
-          "type": "registry:component",
-          "target": "components/saas/components/marketing/stagger.tsx"
-        },
-        {
-          "path": "apps/docs/registry/templates/saas/components/not-found-page.tsx",
-          "type": "registry:component",
-          "target": "components/saas/components/not-found-page.tsx"
-        },
-        {
-          "path": "apps/docs/registry/templates/saas/components/providers.tsx",
-          "type": "registry:component",
-          "target": "components/saas/components/providers.tsx"
-        },
-        {
-          "path": "apps/docs/registry/templates/saas/components/settings/settings-layout.tsx",
-          "type": "registry:component",
-          "target": "components/saas/components/settings/settings-layout.tsx"
-        },
-        {
-          "path": "apps/docs/registry/templates/saas/components/settings/settings-pages.tsx",
-          "type": "registry:component",
-          "target": "components/saas/components/settings/settings-pages.tsx"
-        },
-        {
-          "path": "apps/docs/registry/templates/saas/lib/auth.ts",
-          "type": "registry:component",
-          "target": "components/saas/lib/auth.ts"
-        },
-        {
-          "path": "apps/docs/registry/templates/saas/lib/data.ts",
-          "type": "registry:component",
-          "target": "components/saas/lib/data.ts"
-        },
-        {
-          "path": "apps/docs/registry/templates/saas/lib/routes.tsx",
-          "type": "registry:component",
-          "target": "components/saas/lib/routes.tsx"
-        },
-        {
-          "path": "apps/docs/registry/templates/saas/app/(auth)/forgot-password/page.tsx",
-          "type": "registry:page",
-          "target": "app/(auth)/forgot-password/page.tsx"
-        },
-        {
-          "path": "apps/docs/registry/templates/saas/app/(auth)/layout.tsx",
-          "type": "registry:page",
-          "target": "app/(auth)/layout.tsx"
-        },
-        {
-          "path": "apps/docs/registry/templates/saas/app/(auth)/login/page.tsx",
-          "type": "registry:page",
-          "target": "app/(auth)/login/page.tsx"
-        },
-        {
-          "path": "apps/docs/registry/templates/saas/app/(auth)/signup/page.tsx",
-          "type": "registry:page",
-          "target": "app/(auth)/signup/page.tsx"
-        },
-        {
-          "path": "apps/docs/registry/templates/saas/app/(auth)/verify/page.tsx",
-          "type": "registry:page",
-          "target": "app/(auth)/verify/page.tsx"
-        },
-        {
-          "path": "apps/docs/registry/templates/saas/app/changelog/page.tsx",
-          "type": "registry:page",
-          "target": "app/changelog/page.tsx"
-        },
-        {
-          "path": "apps/docs/registry/templates/saas/app/dashboard/analytics/page.tsx",
-          "type": "registry:page",
-          "target": "app/dashboard/analytics/page.tsx"
-        },
-        {
-          "path": "apps/docs/registry/templates/saas/app/dashboard/customers/page.tsx",
-          "type": "registry:page",
-          "target": "app/dashboard/customers/page.tsx"
-        },
-        {
-          "path": "apps/docs/registry/templates/saas/app/dashboard/layout.tsx",
-          "type": "registry:page",
-          "target": "app/dashboard/layout.tsx"
-        },
-        {
-          "path": "apps/docs/registry/templates/saas/app/dashboard/page.tsx",
-          "type": "registry:page",
-          "target": "app/dashboard/page.tsx"
-        },
-        {
-          "path": "apps/docs/registry/templates/saas/app/dashboard/settings/account/page.tsx",
-          "type": "registry:page",
-          "target": "app/dashboard/settings/account/page.tsx"
-        },
-        {
-          "path": "apps/docs/registry/templates/saas/app/dashboard/settings/appearance/page.tsx",
-          "type": "registry:page",
-          "target": "app/dashboard/settings/appearance/page.tsx"
-        },
-        {
-          "path": "apps/docs/registry/templates/saas/app/dashboard/settings/billing/page.tsx",
-          "type": "registry:page",
-          "target": "app/dashboard/settings/billing/page.tsx"
-        },
-        {
-          "path": "apps/docs/registry/templates/saas/app/dashboard/settings/layout.tsx",
-          "type": "registry:page",
-          "target": "app/dashboard/settings/layout.tsx"
-        },
-        {
-          "path": "apps/docs/registry/templates/saas/app/dashboard/settings/notifications/page.tsx",
-          "type": "registry:page",
-          "target": "app/dashboard/settings/notifications/page.tsx"
-        },
-        {
-          "path": "apps/docs/registry/templates/saas/app/dashboard/settings/page.tsx",
-          "type": "registry:page",
-          "target": "app/dashboard/settings/page.tsx"
-        },
-        {
-          "path": "apps/docs/registry/templates/saas/app/dashboard/settings/team/page.tsx",
-          "type": "registry:page",
-          "target": "app/dashboard/settings/team/page.tsx"
-        },
-        {
-          "path": "apps/docs/registry/templates/saas/app/not-found.tsx",
-          "type": "registry:page",
-          "target": "app/not-found.tsx"
-        },
-        {
-          "path": "apps/docs/registry/templates/saas/app/page.tsx",
-          "type": "registry:page",
-          "target": "app/page.tsx"
-        },
-        {
-          "path": "apps/docs/registry/templates/saas/app/pricing/page.tsx",
-          "type": "registry:page",
-          "target": "app/pricing/page.tsx"
-        },
-        {
-          "path": "apps/docs/registry/templates/saas/components/app/analytics-page.tsx",
-          "type": "registry:component",
-          "target": "components/saas/components/app/analytics-page.tsx"
-        },
-        {
-          "path": "apps/docs/registry/templates/saas/components/app/dashboard-shell.tsx",
-          "type": "registry:component",
-          "target": "components/saas/components/app/dashboard-shell.tsx"
-        },
-        {
-          "path": "apps/docs/registry/templates/saas/components/app/customers-page.tsx",
-          "type": "registry:component",
-          "target": "components/saas/components/app/customers-page.tsx"
-        },
-        {
-          "path": "apps/docs/registry/templates/saas/components/app/overview-page.tsx",
-          "type": "registry:component",
-          "target": "components/saas/components/app/overview-page.tsx"
-        },
-        {
-          "path": "apps/docs/registry/templates/saas/components/settings/integrations-page.tsx",
-          "type": "registry:component",
-          "target": "components/saas/components/settings/integrations-page.tsx"
-        },
-        {
-          "path": "apps/docs/registry/templates/saas/app/dashboard/settings/integrations/page.tsx",
-          "type": "registry:page",
-          "target": "app/dashboard/settings/integrations/page.tsx"
-        }
-      ],
-      "meta": {
-        "category": "Templates"
-      }
-    },
-    {
-      "name": "vscode",
-      "type": "registry:block",
-      "title": "Code Editor",
-      "description": "Edit projects and run commands in the browser.",
-      "dependencies": [
-        "@monaco-editor/react",
-        "motion",
-        "@ridemountainpig/svgl-react",
-        "kubai-icons-react"
-      ],
-      "registryDependencies": [
-        "@paneui/theme",
-        "@paneui/command-palette",
-        "@paneui/bottom-sheet",
-        "@paneui/breadcrumb",
-        "@paneui/button",
-        "@paneui/context-menu",
-        "@paneui/dialog",
-        "@paneui/drawer",
-        "@paneui/file-tree",
-        "@paneui/input",
-        "@paneui/loader",
-        "@paneui/menu",
-        "@paneui/resizable",
-        "@paneui/scroll-area",
-        "@paneui/switch",
-        "@paneui/tab-strip",
-        "@paneui/terminal",
-        "@paneui/textarea",
-        "@paneui/theme-toggle",
-        "@paneui/tooltip",
-        "@paneui/badge",
-        "@paneui/brand-icon",
-        "@paneui/action-swap-blur",
-        "@paneui/app-shell"
-      ],
-      "files": [
-        {
-          "path": "apps/docs/registry/templates/vscode/vscode.tsx",
-          "type": "registry:component",
-          "target": "components/vscode/vscode.tsx"
-        },
-        {
-          "path": "apps/docs/registry/templates/vscode/parts/bottom-panel.tsx",
-          "type": "registry:component",
-          "target": "components/vscode/parts/bottom-panel.tsx"
-        },
-        {
-          "path": "apps/docs/registry/templates/vscode/parts/host.ts",
-          "type": "registry:component",
-          "target": "components/vscode/parts/host.ts"
-        },
-        {
-          "path": "apps/docs/registry/templates/vscode/parts/code-editor.tsx",
-          "type": "registry:component",
-          "target": "components/vscode/parts/code-editor.tsx"
-        },
-        {
-          "path": "apps/docs/registry/templates/vscode/parts/buffers.ts",
-          "type": "registry:component",
-          "target": "components/vscode/parts/buffers.ts"
-        },
-        {
-          "path": "apps/docs/registry/templates/vscode/parts/editor-theme.ts",
-          "type": "registry:component",
-          "target": "components/vscode/parts/editor-theme.ts"
-        },
-        {
-          "path": "apps/docs/registry/templates/vscode/parts/explorer.tsx",
-          "type": "registry:component",
-          "target": "components/vscode/parts/explorer.tsx"
-        },
-        {
-          "path": "apps/docs/registry/templates/vscode/parts/extensions-view.tsx",
-          "type": "registry:component",
-          "target": "components/vscode/parts/extensions-view.tsx"
-        },
-        {
-          "path": "apps/docs/registry/templates/vscode/parts/languages.ts",
-          "type": "registry:component",
-          "target": "components/vscode/parts/languages.ts"
-        },
-        {
-          "path": "apps/docs/registry/templates/vscode/parts/scm-view.tsx",
-          "type": "registry:component",
-          "target": "components/vscode/parts/scm-view.tsx"
-        },
-        {
-          "path": "apps/docs/registry/templates/vscode/parts/search-view.tsx",
-          "type": "registry:component",
-          "target": "components/vscode/parts/search-view.tsx"
-        },
-        {
-          "path": "apps/docs/registry/templates/vscode/parts/seed.ts",
-          "type": "registry:component",
-          "target": "components/vscode/parts/seed.ts"
-        },
-        {
-          "path": "apps/docs/registry/templates/vscode/parts/sidebar-header.tsx",
-          "type": "registry:component",
-          "target": "components/vscode/parts/sidebar-header.tsx"
-        },
-        {
-          "path": "apps/docs/registry/templates/vscode/parts/status-line.tsx",
-          "type": "registry:component",
-          "target": "components/vscode/parts/status-line.tsx"
-        },
-        {
-          "path": "apps/docs/registry/templates/vscode/parts/terminals.ts",
-          "type": "registry:component",
-          "target": "components/vscode/parts/terminals.ts"
-        },
-        {
-          "path": "apps/docs/registry/templates/vscode/parts/workspace.ts",
-          "type": "registry:component",
-          "target": "components/vscode/parts/workspace.ts"
-        },
-        {
-          "path": "apps/docs/registry/templates/vscode/page.tsx",
-          "type": "registry:page",
-          "target": "app/page.tsx"
-        }
-      ],
-      "meta": {
-        "category": "Templates"
+        "category": "Components"
       }
     },
     {
       "name": "agent-workspace",
       "type": "registry:block",
-      "title": "Agent Workspace",
-      "description": "Chat across hosts, bots, project sub-chats, previews and terminal.",
+      "title": "Chat Workspace",
+      "description": "Chat workspace across hosts, project folders, sub-chats, previews and terminal.",
       "dependencies": [
         "@ridemountainpig/svgl-react",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -1670,7 +1291,6 @@
         "@paneui/action-swap-blur",
         "@paneui/agent-code-block",
         "@paneui/agent-composer",
-        "@paneui/avatar-generator",
         "@paneui/badge",
         "@paneui/bar-list",
         "@paneui/bottom-sheet",
@@ -1680,7 +1300,6 @@
         "@paneui/dialog",
         "@paneui/drawer",
         "@paneui/edited-files-card",
-        "@paneui/empty-state",
         "@paneui/file-diff",
         "@paneui/file-tree",
         "@paneui/hover-card",
@@ -1765,38 +1384,41 @@
         }
       ],
       "meta": {
-        "category": "Templates"
+        "category": "Blocks"
       }
     },
     {
       "name": "docs",
       "type": "registry:block",
       "title": "Docs Site",
-      "description": "Documentation site layout with search, navigation and a page outline.",
+      "description": "Showcase home and inset documentation layout with search and navigation.",
       "dependencies": [
         "@ridemountainpig/svgl-react",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
         "@paneui/typeset",
         "@paneui/alert",
         "@paneui/badge",
-        "@paneui/breadcrumb",
+        "@paneui/brand-icon",
         "@paneui/button",
         "@paneui/card",
+        "@paneui/checkbox",
         "@paneui/code-block",
+        "@paneui/command-copy",
         "@paneui/command-palette",
         "@paneui/drawer",
         "@paneui/kbd",
-        "@paneui/navigation-menu",
-        "@paneui/outline",
-        "@paneui/page-header",
-        "@paneui/popover",
-        "@paneui/separator",
-        "@paneui/sidebar-nav",
+        "@paneui/label",
+        "@paneui/progress",
+        "@paneui/segmented-control",
+        "@paneui/select",
+        "@paneui/slider",
+        "@paneui/switch",
+        "@paneui/tabs",
         "@paneui/theme-toggle",
-        "@paneui/brand-icon"
+        "@paneui/tooltip"
       ],
       "files": [
         {
@@ -1846,154 +1468,7 @@
         }
       ],
       "meta": {
-        "category": "Templates"
-      }
-    },
-    {
-      "name": "blog",
-      "type": "registry:block",
-      "title": "Personal Blog",
-      "description": "Personal blog with posts grouped by year.",
-      "registryDependencies": [
-        "@paneui/theme",
-        "@paneui/typeset",
-        "@paneui/button",
-        "@paneui/menu",
-        "@paneui/theme-toggle",
-        "@paneui/code-block"
-      ],
-      "files": [
-        {
-          "path": "apps/docs/registry/templates/blog/blog.tsx",
-          "type": "registry:component",
-          "target": "components/blog/blog.tsx"
-        },
-        {
-          "path": "apps/docs/registry/templates/blog/parts/chrome.tsx",
-          "type": "registry:component",
-          "target": "components/blog/parts/chrome.tsx"
-        },
-        {
-          "path": "apps/docs/registry/templates/blog/parts/data.ts",
-          "type": "registry:component",
-          "target": "components/blog/parts/data.ts"
-        },
-        {
-          "path": "apps/docs/registry/templates/blog/post.tsx",
-          "type": "registry:component",
-          "target": "components/blog/post.tsx"
-        },
-        {
-          "path": "apps/docs/registry/templates/blog/layout.tsx",
-          "type": "registry:page",
-          "target": "app/blog/layout.tsx"
-        },
-        {
-          "path": "apps/docs/registry/templates/blog/page.tsx",
-          "type": "registry:page",
-          "target": "app/blog/page.tsx"
-        },
-        {
-          "path": "apps/docs/registry/templates/blog/post/page.tsx",
-          "type": "registry:page",
-          "target": "app/blog/post/page.tsx"
-        },
-        {
-          "path": "apps/docs/registry/templates/blog/parts/code.ts",
-          "type": "registry:component",
-          "target": "components/blog/parts/code.ts"
-        }
-      ],
-      "meta": {
-        "category": "Templates"
-      },
-      "dependencies": [
-        "kubai-icons-react"
-      ]
-    },
-    {
-      "name": "team-chat",
-      "type": "registry:block",
-      "title": "Team Chat",
-      "description": "Team chat with channels, direct messages and threads.",
-      "dependencies": [
-        "motion",
-        "kubai-icons-react"
-      ],
-      "registryDependencies": [
-        "@paneui/theme",
-        "@paneui/button",
-        "@paneui/message",
-        "@paneui/message-scroller",
-        "@paneui/app-shell",
-        "@paneui/tooltip",
-        "@paneui/avatar-generator",
-        "@paneui/input-group"
-      ],
-      "files": [
-        {
-          "path": "apps/docs/registry/templates/team-chat/team-chat.tsx",
-          "type": "registry:component",
-          "target": "components/team-chat/team-chat.tsx"
-        },
-        {
-          "path": "apps/docs/registry/templates/team-chat/parts/data.ts",
-          "type": "registry:component",
-          "target": "components/team-chat/parts/data.ts"
-        },
-        {
-          "path": "apps/docs/registry/templates/team-chat/page.tsx",
-          "type": "registry:page",
-          "target": "app/page.tsx"
-        }
-      ],
-      "meta": {
-        "category": "Templates"
-      }
-    },
-    {
-      "name": "muse-bot",
-      "type": "registry:block",
-      "title": "Muse Bot",
-      "description": "Personal AI agent with continuous chat, live activity, goals and approval controls.",
-      "dependencies": [
-        "motion",
-        "kubai-icons-react"
-      ],
-      "registryDependencies": [
-        "@paneui/theme",
-        "@paneui/app-shell",
-        "@paneui/badge",
-        "@paneui/button",
-        "@paneui/card",
-        "@paneui/checkbox",
-        "@paneui/dialog",
-        "@paneui/message-scroller",
-        "@paneui/progress",
-        "@paneui/segmented-control",
-        "@paneui/switch",
-        "@paneui/theme-toggle",
-        "@paneui/tooltip"
-      ],
-      "files": [
-        {
-          "path": "apps/docs/registry/templates/muse-bot/muse-bot.tsx",
-          "type": "registry:component",
-          "target": "components/muse-bot/muse-bot.tsx"
-        },
-        {
-          "path": "apps/docs/registry/templates/muse-bot/parts/data.ts",
-          "type": "registry:component",
-          "target": "components/muse-bot/parts/data.ts"
-        },
-        {
-          "path": "apps/docs/registry/templates/muse-bot/page.tsx",
-          "type": "registry:page",
-          "target": "app/page.tsx"
-        }
-      ],
-      "meta": {
-        "category": "Templates"
+        "category": "Blocks"
       }
     },
     {
@@ -2015,7 +1490,7 @@
         }
       ],
       "meta": {
-        "category": "Forms"
+        "category": "Components"
       }
     },
     {
@@ -2037,7 +1512,7 @@
         }
       ],
       "meta": {
-        "category": "Display"
+        "category": "Components"
       }
     },
     {
@@ -2055,7 +1530,7 @@
         }
       ],
       "meta": {
-        "category": "Display"
+        "category": "Components"
       },
       "dependencies": [
         "class-variance-authority",
@@ -2070,7 +1545,7 @@
       "dependencies": [
         "@base-ui/react",
         "class-variance-authority",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -2083,7 +1558,7 @@
         }
       ],
       "meta": {
-        "category": "Forms"
+        "category": "Components"
       }
     },
     {
@@ -2102,11 +1577,11 @@
         }
       ],
       "meta": {
-        "category": "Forms"
+        "category": "Components"
       },
       "dependencies": [
         "class-variance-authority",
-        "kubai-icons-react"
+        "lucide-react"
       ]
     },
     {
@@ -2121,7 +1596,7 @@
         }
       ],
       "meta": {
-        "category": "Forms"
+        "category": "Components"
       }
     },
     {
@@ -2132,7 +1607,7 @@
       "dependencies": [
         "@base-ui/react",
         "class-variance-authority",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -2145,7 +1620,7 @@
         }
       ],
       "meta": {
-        "category": "Forms"
+        "category": "Components"
       }
     },
     {
@@ -2157,7 +1632,7 @@
         "@base-ui/react",
         "motion",
         "class-variance-authority",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -2170,7 +1645,7 @@
         }
       ],
       "meta": {
-        "category": "Forms"
+        "category": "Components"
       }
     },
     {
@@ -2181,7 +1656,7 @@
       "dependencies": [
         "@base-ui/react",
         "motion",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -2194,7 +1669,7 @@
         }
       ],
       "meta": {
-        "category": "Forms"
+        "category": "Components"
       }
     },
     {
@@ -2204,7 +1679,7 @@
       "description": "Picks a value or range by dragging.",
       "dependencies": [
         "@base-ui/react",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -2217,7 +1692,7 @@
         }
       ],
       "meta": {
-        "category": "Forms"
+        "category": "Components"
       }
     },
     {
@@ -2227,7 +1702,7 @@
       "description": "Floating panel for extra content or actions near a trigger.",
       "dependencies": [
         "@base-ui/react",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -2240,7 +1715,7 @@
         }
       ],
       "meta": {
-        "category": "Overlays"
+        "category": "Components"
       }
     },
     {
@@ -2250,7 +1725,7 @@
       "description": "Opens actions for an item on right-click or long-press.",
       "dependencies": [
         "@base-ui/react",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -2263,7 +1738,7 @@
         }
       ],
       "meta": {
-        "category": "Overlays"
+        "category": "Components"
       }
     },
     {
@@ -2274,7 +1749,7 @@
       "dependencies": [
         "@base-ui/react",
         "motion",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -2287,7 +1762,7 @@
         }
       ],
       "meta": {
-        "category": "Overlays"
+        "category": "Components"
       }
     },
     {
@@ -2310,7 +1785,7 @@
         }
       ],
       "meta": {
-        "category": "Overlays"
+        "category": "Components"
       }
     },
     {
@@ -2321,7 +1796,7 @@
       "dependencies": [
         "motion",
         "class-variance-authority",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -2334,7 +1809,7 @@
         }
       ],
       "meta": {
-        "category": "Display"
+        "category": "Components"
       }
     },
     {
@@ -2344,7 +1819,7 @@
       "description": "Announces news in a bar above the site header.",
       "dependencies": [
         "class-variance-authority",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -2357,7 +1832,7 @@
         }
       ],
       "meta": {
-        "category": "Display"
+        "category": "Components"
       }
     },
     {
@@ -2366,7 +1841,7 @@
       "title": "Locale Switcher",
       "description": "Lets readers switch the site's language from the header.",
       "dependencies": [
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -2381,7 +1856,7 @@
         }
       ],
       "meta": {
-        "category": "Navigation"
+        "category": "Components"
       }
     },
     {
@@ -2390,7 +1865,7 @@
       "title": "Version Switcher",
       "description": "Picks the docs version at the top of a sidebar.",
       "dependencies": [
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -2406,7 +1881,7 @@
         }
       ],
       "meta": {
-        "category": "Navigation"
+        "category": "Components"
       }
     },
     {
@@ -2430,7 +1905,7 @@
         }
       ],
       "meta": {
-        "category": "Display"
+        "category": "Components"
       }
     },
     {
@@ -2440,7 +1915,7 @@
       "description": "Shows and hides a section of content.",
       "dependencies": [
         "@base-ui/react",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme"
@@ -2452,7 +1927,7 @@
         }
       ],
       "meta": {
-        "category": "Display"
+        "category": "Components"
       }
     },
     {
@@ -2462,7 +1937,7 @@
       "description": "Opens sections of content on demand.",
       "dependencies": [
         "@base-ui/react",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme"
@@ -2474,7 +1949,7 @@
         }
       ],
       "meta": {
-        "category": "Display"
+        "category": "Components"
       }
     },
     {
@@ -2485,7 +1960,7 @@
       "dependencies": [
         "@base-ui/react",
         "class-variance-authority",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -2499,7 +1974,7 @@
         }
       ],
       "meta": {
-        "category": "Navigation"
+        "category": "Components"
       }
     },
     {
@@ -2520,7 +1995,7 @@
         }
       ],
       "meta": {
-        "category": "Text"
+        "category": "Components"
       }
     },
     {
@@ -2539,7 +2014,7 @@
         }
       ],
       "meta": {
-        "category": "Text"
+        "category": "Components"
       }
     },
     {
@@ -2560,7 +2035,7 @@
         }
       ],
       "meta": {
-        "category": "Text"
+        "category": "Components"
       }
     },
     {
@@ -2581,7 +2056,7 @@
         }
       ],
       "meta": {
-        "category": "Text"
+        "category": "Components"
       }
     },
     {
@@ -2602,7 +2077,7 @@
         }
       ],
       "meta": {
-        "category": "Text"
+        "category": "Components"
       }
     },
     {
@@ -2621,7 +2096,7 @@
         }
       ],
       "meta": {
-        "category": "Text"
+        "category": "Components"
       }
     },
     {
@@ -2632,7 +2107,7 @@
       "dependencies": [
         "@base-ui/react",
         "class-variance-authority",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -2646,7 +2121,7 @@
         }
       ],
       "meta": {
-        "category": "Forms"
+        "category": "Components"
       }
     },
     {
@@ -2666,7 +2141,7 @@
         }
       ],
       "meta": {
-        "category": "Display"
+        "category": "Components"
       }
     },
     {
@@ -2677,7 +2152,7 @@
       "dependencies": [
         "@base-ui/react",
         "motion",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -2692,7 +2167,7 @@
         }
       ],
       "meta": {
-        "category": "Forms"
+        "category": "Components"
       }
     },
     {
@@ -2703,7 +2178,7 @@
       "dependencies": [
         "@base-ui/react",
         "motion",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -2717,7 +2192,7 @@
         }
       ],
       "meta": {
-        "category": "Forms"
+        "category": "Components"
       }
     },
     {
@@ -2738,7 +2213,7 @@
         }
       ],
       "meta": {
-        "category": "Motion"
+        "category": "Components"
       }
     },
     {
@@ -2760,7 +2235,7 @@
         }
       ],
       "meta": {
-        "category": "Forms"
+        "category": "Components"
       }
     },
     {
@@ -2781,7 +2256,7 @@
         }
       ],
       "meta": {
-        "category": "Text"
+        "category": "Components"
       }
     },
     {
@@ -2804,7 +2279,7 @@
         }
       ],
       "meta": {
-        "category": "Forms"
+        "category": "Components"
       }
     },
     {
@@ -2826,7 +2301,7 @@
         }
       ],
       "meta": {
-        "category": "Forms"
+        "category": "Components"
       }
     },
     {
@@ -2847,7 +2322,7 @@
         }
       ],
       "meta": {
-        "category": "Text"
+        "category": "Components"
       }
     },
     {
@@ -2857,7 +2332,7 @@
       "description": "Select whose trigger unfolds into its option list.",
       "dependencies": [
         "@base-ui/react",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme"
@@ -2869,7 +2344,7 @@
         }
       ],
       "meta": {
-        "category": "Forms"
+        "category": "Components"
       }
     },
     {
@@ -2879,7 +2354,7 @@
       "description": "Popover that grows out of its trigger and folds back.",
       "dependencies": [
         "@base-ui/react",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -2892,7 +2367,7 @@
         }
       ],
       "meta": {
-        "category": "Overlays"
+        "category": "Components"
       }
     },
     {
@@ -2903,7 +2378,7 @@
       "dependencies": [
         "@base-ui/react",
         "motion",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -2916,7 +2391,7 @@
         }
       ],
       "meta": {
-        "category": "Overlays"
+        "category": "Components"
       }
     },
     {
@@ -2938,7 +2413,7 @@
         }
       ],
       "meta": {
-        "category": "Navigation"
+        "category": "Components"
       }
     },
     {
@@ -2959,7 +2434,7 @@
         }
       ],
       "meta": {
-        "category": "Display"
+        "category": "Components"
       }
     },
     {
@@ -2970,7 +2445,7 @@
       "dependencies": [
         "@base-ui/react",
         "motion",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -2984,7 +2459,7 @@
         }
       ],
       "meta": {
-        "category": "Display"
+        "category": "Components"
       }
     },
     {
@@ -2994,7 +2469,7 @@
       "description": "Frames a diagram drawn in the browser, with full-screen zoom.",
       "dependencies": [
         "@base-ui/react",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -3008,7 +2483,7 @@
         }
       ],
       "meta": {
-        "category": "Display"
+        "category": "Components"
       }
     },
     {
@@ -3031,7 +2506,7 @@
         }
       ],
       "meta": {
-        "category": "Display"
+        "category": "Components"
       }
     },
     {
@@ -3053,7 +2528,7 @@
         }
       ],
       "meta": {
-        "category": "Forms"
+        "category": "Components"
       }
     },
     {
@@ -3064,7 +2539,7 @@
       "dependencies": [
         "@base-ui/react",
         "motion",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -3078,7 +2553,7 @@
         }
       ],
       "meta": {
-        "category": "Forms"
+        "category": "Components"
       }
     },
     {
@@ -3088,7 +2563,7 @@
       "description": "List the user can reorder by dragging or keyboard.",
       "dependencies": [
         "motion",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -3101,7 +2576,7 @@
         }
       ],
       "meta": {
-        "category": "Motion"
+        "category": "Components"
       }
     },
     {
@@ -3122,7 +2597,7 @@
         }
       ],
       "meta": {
-        "category": "Forms"
+        "category": "Components"
       }
     },
     {
@@ -3133,7 +2608,7 @@
       "dependencies": [
         "motion",
         "@base-ui/react",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -3148,7 +2623,7 @@
         }
       ],
       "meta": {
-        "category": "Motion"
+        "category": "Components"
       }
     },
     {
@@ -3172,7 +2647,7 @@
         }
       ],
       "meta": {
-        "category": "Motion"
+        "category": "Components"
       }
     },
     {
@@ -3193,7 +2668,7 @@
         }
       ],
       "meta": {
-        "category": "Display"
+        "category": "Components"
       }
     },
     {
@@ -3217,7 +2692,7 @@
         }
       ],
       "meta": {
-        "category": "Motion"
+        "category": "Components"
       }
     },
     {
@@ -3242,7 +2717,7 @@
         }
       ],
       "meta": {
-        "category": "Motion"
+        "category": "Components"
       }
     },
     {
@@ -3265,7 +2740,7 @@
         }
       ],
       "meta": {
-        "category": "Motion"
+        "category": "Components"
       }
     },
     {
@@ -3288,7 +2763,7 @@
         }
       ],
       "meta": {
-        "category": "Motion"
+        "category": "Components"
       }
     },
     {
@@ -3309,7 +2784,7 @@
         }
       ],
       "meta": {
-        "category": "Charts"
+        "category": "Components"
       }
     },
     {
@@ -3320,7 +2795,7 @@
       "dependencies": [
         "class-variance-authority",
         "motion",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -3333,7 +2808,7 @@
         }
       ],
       "meta": {
-        "category": "Navigation"
+        "category": "Components"
       }
     },
     {
@@ -3355,7 +2830,7 @@
         }
       ],
       "meta": {
-        "category": "Navigation"
+        "category": "Components"
       }
     },
     {
@@ -3367,7 +2842,7 @@
         "@tanstack/react-virtual",
         "motion",
         "@base-ui/react",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -3383,7 +2858,7 @@
         }
       ],
       "meta": {
-        "category": "Data"
+        "category": "Components"
       }
     },
     {
@@ -3395,7 +2870,7 @@
         "@tanstack/react-virtual",
         "motion",
         "@base-ui/react",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -3410,7 +2885,7 @@
         }
       ],
       "meta": {
-        "category": "Data"
+        "category": "Components"
       }
     },
     {
@@ -3422,7 +2897,7 @@
         "@tanstack/react-virtual",
         "motion",
         "@base-ui/react",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -3437,7 +2912,7 @@
         }
       ],
       "meta": {
-        "category": "Data"
+        "category": "Components"
       }
     },
     {
@@ -3448,7 +2923,7 @@
       "dependencies": [
         "@base-ui/react",
         "class-variance-authority",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -3461,7 +2936,7 @@
         }
       ],
       "meta": {
-        "category": "Agents"
+        "category": "Blocks"
       }
     },
     {
@@ -3487,7 +2962,7 @@
         }
       ],
       "meta": {
-        "category": "Agents"
+        "category": "Blocks"
       }
     },
     {
@@ -3497,7 +2972,7 @@
       "description": "Follows new messages until the reader scrolls up.",
       "dependencies": [
         "motion",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -3510,7 +2985,7 @@
         }
       ],
       "meta": {
-        "category": "Agents"
+        "category": "Blocks"
       }
     },
     {
@@ -3521,7 +2996,7 @@
       "dependencies": [
         "motion",
         "@base-ui/react",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -3538,7 +3013,7 @@
         }
       ],
       "meta": {
-        "category": "Text"
+        "category": "Components"
       }
     },
     {
@@ -3549,7 +3024,7 @@
       "dependencies": [
         "class-variance-authority",
         "motion",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -3565,7 +3040,7 @@
         }
       ],
       "meta": {
-        "category": "Text"
+        "category": "Components"
       }
     },
     {
@@ -3576,7 +3051,7 @@
       "dependencies": [
         "motion",
         "@base-ui/react",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -3592,7 +3067,7 @@
         }
       ],
       "meta": {
-        "category": "Agents"
+        "category": "Blocks"
       }
     },
     {
@@ -3604,7 +3079,7 @@
         "@base-ui/react",
         "@pierre/diffs",
         "motion",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -3620,7 +3095,7 @@
         }
       ],
       "meta": {
-        "category": "Agents"
+        "category": "Blocks"
       }
     },
     {
@@ -3631,7 +3106,7 @@
       "dependencies": [
         "@base-ui/react",
         "motion",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -3646,7 +3121,7 @@
         }
       ],
       "meta": {
-        "category": "Agents"
+        "category": "Blocks"
       }
     },
     {
@@ -3657,7 +3132,7 @@
       "dependencies": [
         "@base-ui/react",
         "motion",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -3670,7 +3145,7 @@
         }
       ],
       "meta": {
-        "category": "Agents"
+        "category": "Blocks"
       }
     },
     {
@@ -3680,7 +3155,7 @@
       "description": "Shows a reply as it arrives.",
       "dependencies": [
         "motion",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -3697,7 +3172,7 @@
         }
       ],
       "meta": {
-        "category": "Agents"
+        "category": "Blocks"
       }
     },
     {
@@ -3707,7 +3182,7 @@
       "description": "Shows image generation progress and results.",
       "dependencies": [
         "motion",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -3721,7 +3196,7 @@
         }
       ],
       "meta": {
-        "category": "Agents"
+        "category": "Blocks"
       }
     },
     {
@@ -3732,7 +3207,7 @@
       "dependencies": [
         "@base-ui/react",
         "motion",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -3748,7 +3223,7 @@
         }
       ],
       "meta": {
-        "category": "Agents"
+        "category": "Blocks"
       }
     },
     {
@@ -3759,7 +3234,7 @@
       "dependencies": [
         "@base-ui/react",
         "motion",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -3775,7 +3250,7 @@
         }
       ],
       "meta": {
-        "category": "Agents"
+        "category": "Blocks"
       }
     },
     {
@@ -3800,7 +3275,7 @@
         }
       ],
       "meta": {
-        "category": "Agents"
+        "category": "Blocks"
       }
     },
     {
@@ -3822,7 +3297,7 @@
         }
       ],
       "meta": {
-        "category": "Agents"
+        "category": "Blocks"
       }
     },
     {
@@ -3833,7 +3308,7 @@
       "dependencies": [
         "@base-ui/react",
         "motion",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -3847,7 +3322,7 @@
         }
       ],
       "meta": {
-        "category": "Agents"
+        "category": "Blocks"
       }
     },
     {
@@ -3870,7 +3345,7 @@
         }
       ],
       "meta": {
-        "category": "Charts"
+        "category": "Components"
       }
     },
     {
@@ -3893,7 +3368,7 @@
         }
       ],
       "meta": {
-        "category": "Charts"
+        "category": "Components"
       }
     },
     {
@@ -3916,7 +3391,7 @@
         }
       ],
       "meta": {
-        "category": "Charts"
+        "category": "Components"
       }
     },
     {
@@ -3939,7 +3414,7 @@
         }
       ],
       "meta": {
-        "category": "Charts"
+        "category": "Components"
       }
     },
     {
@@ -3962,7 +3437,7 @@
         }
       ],
       "meta": {
-        "category": "Charts"
+        "category": "Components"
       }
     },
     {
@@ -3985,7 +3460,7 @@
         }
       ],
       "meta": {
-        "category": "Charts"
+        "category": "Components"
       }
     },
     {
@@ -4008,7 +3483,7 @@
         }
       ],
       "meta": {
-        "category": "Charts"
+        "category": "Components"
       }
     },
     {
@@ -4018,7 +3493,7 @@
       "description": "Switches the page between light and dark themes.",
       "dependencies": [
         "motion",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -4031,7 +3506,7 @@
         }
       ],
       "meta": {
-        "category": "Display"
+        "category": "Components"
       }
     },
     {
@@ -4063,7 +3538,7 @@
       "dependencies": [
         "@base-ui/react",
         "class-variance-authority",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -4076,7 +3551,7 @@
         }
       ],
       "meta": {
-        "category": "Forms"
+        "category": "Components"
       }
     },
     {
@@ -4098,7 +3573,7 @@
         }
       ],
       "meta": {
-        "category": "Navigation"
+        "category": "Components"
       }
     },
     {
@@ -4108,7 +3583,7 @@
       "description": "Asks for a decision or input in a modal window.",
       "dependencies": [
         "@base-ui/react",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -4121,7 +3596,7 @@
         }
       ],
       "meta": {
-        "category": "Overlays"
+        "category": "Components"
       }
     },
     {
@@ -4131,7 +3606,7 @@
       "description": "Dropdown of actions or options opened from a trigger.",
       "dependencies": [
         "@base-ui/react",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme"
@@ -4143,7 +3618,7 @@
         }
       ],
       "meta": {
-        "category": "Overlays"
+        "category": "Components"
       }
     },
     {
@@ -4153,7 +3628,7 @@
       "description": "Labels a control with a short hint on hover or focus.",
       "dependencies": [
         "@base-ui/react",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -4166,7 +3641,7 @@
         }
       ],
       "meta": {
-        "category": "Overlays"
+        "category": "Components"
       }
     },
     {
@@ -4177,7 +3652,7 @@
       "dependencies": [
         "@base-ui/react",
         "class-variance-authority",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -4190,7 +3665,7 @@
         }
       ],
       "meta": {
-        "category": "Forms"
+        "category": "Components"
       }
     },
     {
@@ -4200,7 +3675,7 @@
       "description": "Shows brief notifications that dismiss themselves.",
       "dependencies": [
         "@base-ui/react",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -4213,7 +3688,7 @@
         }
       ],
       "meta": {
-        "category": "Overlays"
+        "category": "Components"
       }
     },
     {
@@ -4232,7 +3707,7 @@
         }
       ],
       "meta": {
-        "category": "Overlays"
+        "category": "Components"
       }
     },
     {
@@ -4255,7 +3730,7 @@
         }
       ],
       "meta": {
-        "category": "Overlays"
+        "category": "Components"
       }
     },
     {
@@ -4264,7 +3739,7 @@
       "title": "Media Bar",
       "description": "A floating bar that controls playback or reading aloud.",
       "dependencies": [
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -4278,7 +3753,7 @@
         }
       ],
       "meta": {
-        "category": "Overlays"
+        "category": "Components"
       }
     },
     {
@@ -4288,7 +3763,7 @@
       "description": "Writes and sends prompts to an agent.",
       "dependencies": [
         "motion",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/button",
@@ -4333,7 +3808,7 @@
       "description": "Asks the user to approve or decline an agent's action.",
       "dependencies": [
         "motion",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/card",
@@ -4358,7 +3833,7 @@
       "description": "Shows the progress of one background task.",
       "dependencies": [
         "motion",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -4405,7 +3880,7 @@
       "dependencies": [
         "@base-ui/react",
         "motion",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -4429,7 +3904,7 @@
       "dependencies": [
         "motion",
         "@base-ui/react",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -4449,7 +3924,7 @@
         }
       ],
       "meta": {
-        "category": "Agents"
+        "category": "Blocks"
       }
     },
     {
@@ -4459,7 +3934,7 @@
       "description": "Groups notifications for review.",
       "dependencies": [
         "motion",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -4483,7 +3958,7 @@
       "dependencies": [
         "@base-ui/react",
         "motion",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -4531,7 +4006,7 @@
       "dependencies": [
         "@base-ui/react",
         "motion",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -4554,7 +4029,7 @@
       "description": "Search field that opens into a list of results.",
       "dependencies": [
         "motion",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -4577,7 +4052,7 @@
       "description": "Icon tab bar for switching panels in tight spaces.",
       "dependencies": [
         "motion",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -4600,7 +4075,7 @@
       "description": "Reorders tabs and switches their content.",
       "dependencies": [
         "motion",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -4623,7 +4098,7 @@
       "description": "List rows with actions revealed by swiping, for touch screens.",
       "dependencies": [
         "motion",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -4647,7 +4122,7 @@
       "dependencies": [
         "@base-ui/react",
         "motion",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -4669,7 +4144,7 @@
       "title": "Project Sidebar",
       "description": "Collapsible project folders with tree-connected sessions, sub-sessions and time badges.",
       "dependencies": [
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -4693,7 +4168,7 @@
       "description": "Shows a saved payment card and reveals its details on request.",
       "dependencies": [
         "motion",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -4717,7 +4192,7 @@
       "dependencies": [
         "@base-ui/react",
         "motion",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -4740,7 +4215,7 @@
       "description": "Upload queue for dropping files and tracking each one.",
       "dependencies": [
         "motion",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -4764,7 +4239,7 @@
       "dependencies": [
         "@base-ui/react",
         "motion",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -4792,7 +4267,7 @@
       "dependencies": [
         "@base-ui/react",
         "motion",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -4831,7 +4306,7 @@
         }
       ],
       "meta": {
-        "category": "Display"
+        "category": "Components"
       }
     },
     {
@@ -4842,7 +4317,7 @@
       "dependencies": [
         "@base-ui/react",
         "blobatar@^2.7.0",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -4865,7 +4340,7 @@
         }
       ],
       "meta": {
-        "category": "Display"
+        "category": "Components"
       }
     },
     {
@@ -4886,7 +4361,7 @@
         }
       ],
       "meta": {
-        "category": "Charts"
+        "category": "Components"
       }
     },
     {
@@ -4909,7 +4384,7 @@
         }
       ],
       "meta": {
-        "category": "Charts"
+        "category": "Components"
       }
     },
     {
@@ -4930,7 +4405,7 @@
         }
       ],
       "meta": {
-        "category": "Charts"
+        "category": "Components"
       }
     },
     {
@@ -4939,7 +4414,7 @@
       "title": "Stat Card",
       "description": "Card for a key metric and how it changed.",
       "dependencies": [
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -4954,7 +4429,7 @@
         }
       ],
       "meta": {
-        "category": "Display"
+        "category": "Components"
       }
     },
     {
@@ -4975,7 +4450,7 @@
         }
       ],
       "meta": {
-        "category": "Display"
+        "category": "Components"
       }
     },
     {
@@ -4994,7 +4469,7 @@
         }
       ],
       "meta": {
-        "category": "Display"
+        "category": "Components"
       }
     },
     {
@@ -5015,7 +4490,7 @@
         }
       ],
       "meta": {
-        "category": "Display"
+        "category": "Components"
       }
     },
     {
@@ -5025,7 +4500,7 @@
       "description": "Layout for grouped settings pages.",
       "dependencies": [
         "@base-ui/react",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme"
@@ -5037,7 +4512,7 @@
         }
       ],
       "meta": {
-        "category": "Display"
+        "category": "Components"
       }
     },
     {
@@ -5047,7 +4522,7 @@
       "description": "Lists entries in time order along a line.",
       "dependencies": [
         "@base-ui/react",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -5060,7 +4535,7 @@
         }
       ],
       "meta": {
-        "category": "Display"
+        "category": "Components"
       }
     },
     {
@@ -5071,7 +4546,7 @@
       "dependencies": [
         "@base-ui/react",
         "motion",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -5084,7 +4559,7 @@
         }
       ],
       "meta": {
-        "category": "Forms"
+        "category": "Components"
       }
     },
     {
@@ -5094,7 +4569,7 @@
       "description": "Password field with a button to show or hide it.",
       "dependencies": [
         "motion",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -5109,7 +4584,7 @@
         }
       ],
       "meta": {
-        "category": "Forms"
+        "category": "Components"
       }
     },
     {
@@ -5121,7 +4596,7 @@
         "@base-ui/react",
         "motion",
         "class-variance-authority",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -5134,7 +4609,7 @@
         }
       ],
       "meta": {
-        "category": "Forms"
+        "category": "Components"
       }
     },
     {
@@ -5143,7 +4618,7 @@
       "title": "Pagination",
       "description": "Moves through pages of results in a list or table.",
       "dependencies": [
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -5158,7 +4633,7 @@
         }
       ],
       "meta": {
-        "category": "Navigation"
+        "category": "Components"
       }
     },
     {
@@ -5167,7 +4642,7 @@
       "title": "Workspace Switcher",
       "description": "Switches between workspaces or teams from the sidebar header.",
       "dependencies": [
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -5181,7 +4656,7 @@
         }
       ],
       "meta": {
-        "category": "Navigation"
+        "category": "Components"
       }
     },
     {
@@ -5190,7 +4665,7 @@
       "title": "User Menu",
       "description": "Opens account actions for the signed-in user.",
       "dependencies": [
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -5205,7 +4680,7 @@
         }
       ],
       "meta": {
-        "category": "Navigation"
+        "category": "Components"
       }
     },
     {
@@ -5215,7 +4690,7 @@
       "description": "Browses, filters and acts on a set of rows.",
       "dependencies": [
         "motion",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -5234,7 +4709,7 @@
         }
       ],
       "meta": {
-        "category": "Data"
+        "category": "Components"
       }
     },
     {
@@ -5256,7 +4731,7 @@
         }
       ],
       "meta": {
-        "category": "Forms"
+        "category": "Components"
       }
     },
     {
@@ -5278,7 +4753,7 @@
         }
       ],
       "meta": {
-        "category": "Navigation"
+        "category": "Components"
       }
     },
     {
@@ -5299,7 +4774,7 @@
         }
       ],
       "meta": {
-        "category": "Overlays"
+        "category": "Components"
       }
     },
     {
@@ -5320,7 +4795,7 @@
         }
       ],
       "meta": {
-        "category": "Forms"
+        "category": "Components"
       }
     },
     {
@@ -5351,7 +4826,7 @@
         "remark-stringify",
         "mdast-util-mdx",
         "@base-ui/react",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "devDependencies": [
         "@types/mdast"
@@ -5439,7 +4914,7 @@
         "@react-email/components",
         "@react-email/render",
         "@base-ui/react",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -5496,7 +4971,7 @@
         }
       ],
       "meta": {
-        "category": "Display"
+        "category": "Components"
       }
     },
     {
@@ -5517,7 +4992,7 @@
         }
       ],
       "meta": {
-        "category": "Overlays"
+        "category": "Components"
       }
     },
     {
@@ -5528,7 +5003,7 @@
       "dependencies": [
         "@base-ui/react",
         "motion",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -5546,7 +5021,7 @@
         }
       ],
       "meta": {
-        "category": "Navigation"
+        "category": "Components"
       }
     },
     {
@@ -5567,7 +5042,7 @@
         }
       ],
       "meta": {
-        "category": "Display"
+        "category": "Components"
       }
     },
     {
@@ -5578,7 +5053,7 @@
       "dependencies": [
         "motion",
         "@base-ui/react",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -5592,7 +5067,7 @@
         }
       ],
       "meta": {
-        "category": "Navigation"
+        "category": "Components"
       }
     },
     {
@@ -5614,7 +5089,7 @@
         }
       ],
       "meta": {
-        "category": "Navigation"
+        "category": "Components"
       }
     },
     {
@@ -5632,7 +5107,7 @@
         }
       ],
       "meta": {
-        "category": "Foundations"
+        "category": "Components"
       }
     },
     {
@@ -5666,7 +5141,7 @@
         }
       ],
       "meta": {
-        "category": "Agents"
+        "category": "Blocks"
       }
     },
     {
@@ -5685,7 +5160,7 @@
         }
       ],
       "meta": {
-        "category": "Agents"
+        "category": "Blocks"
       }
     },
     {
@@ -5705,10 +5180,10 @@
         }
       ],
       "meta": {
-        "category": "Agents"
+        "category": "Blocks"
       },
       "dependencies": [
-        "kubai-icons-react"
+        "lucide-react"
       ]
     },
     {
@@ -5718,7 +5193,7 @@
       "description": "Summarises the steps an agent took during one turn.",
       "dependencies": [
         "motion",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -5733,7 +5208,7 @@
         }
       ],
       "meta": {
-        "category": "Agents"
+        "category": "Blocks"
       }
     },
     {
@@ -5743,7 +5218,7 @@
       "description": "Reviews and undoes an agent’s file changes.",
       "dependencies": [
         "motion",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -5758,7 +5233,7 @@
         }
       ],
       "meta": {
-        "category": "Agents"
+        "category": "Blocks"
       }
     },
     {
@@ -5780,7 +5255,7 @@
         }
       ],
       "meta": {
-        "category": "Agents"
+        "category": "Blocks"
       }
     },
     {
@@ -5804,12 +5279,12 @@
         }
       ],
       "meta": {
-        "category": "Agents"
+        "category": "Blocks"
       },
       "dependencies": [
         "@base-ui/react",
         "motion",
-        "kubai-icons-react"
+        "lucide-react"
       ]
     },
     {
@@ -5819,7 +5294,7 @@
       "description": "Prompt input for coding agents with file mentions and commands.",
       "dependencies": [
         "motion",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -5856,7 +5331,7 @@
         }
       ],
       "meta": {
-        "category": "Overlays"
+        "category": "Components"
       }
     },
     {
@@ -5866,7 +5341,7 @@
       "description": "Searchable list of actions, inline or in a dialog.",
       "dependencies": [
         "@base-ui/react",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -5879,7 +5354,7 @@
         }
       ],
       "meta": {
-        "category": "Overlays"
+        "category": "Components"
       }
     },
     {
@@ -5898,10 +5373,10 @@
         }
       ],
       "meta": {
-        "category": "Forms"
+        "category": "Components"
       },
       "dependencies": [
-        "kubai-icons-react"
+        "lucide-react"
       ]
     },
     {
@@ -5911,7 +5386,7 @@
       "description": "Field that opens a calendar to pick one date.",
       "dependencies": [
         "@base-ui/react",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -5928,7 +5403,7 @@
         }
       ],
       "meta": {
-        "category": "Forms"
+        "category": "Components"
       }
     },
     {
@@ -5950,7 +5425,7 @@
         }
       ],
       "meta": {
-        "category": "Display"
+        "category": "Components"
       }
     },
     {
@@ -5968,7 +5443,7 @@
         }
       ],
       "meta": {
-        "category": "Display"
+        "category": "Components"
       }
     },
     {
@@ -5989,7 +5464,7 @@
         }
       ],
       "meta": {
-        "category": "Display"
+        "category": "Components"
       }
     },
     {
@@ -6010,7 +5485,7 @@
         }
       ],
       "meta": {
-        "category": "Display"
+        "category": "Components"
       }
     },
     {
@@ -6021,7 +5496,7 @@
       "dependencies": [
         "@base-ui/react",
         "class-variance-authority",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -6034,7 +5509,7 @@
         }
       ],
       "meta": {
-        "category": "Forms"
+        "category": "Components"
       }
     },
     {
@@ -6057,7 +5532,7 @@
         }
       ],
       "meta": {
-        "category": "Forms"
+        "category": "Components"
       }
     },
     {
@@ -6078,7 +5553,7 @@
         }
       ],
       "meta": {
-        "category": "Forms"
+        "category": "Components"
       }
     },
     {
@@ -6088,7 +5563,7 @@
       "description": "The browser's own select, styled as a field.",
       "dependencies": [
         "class-variance-authority",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -6101,7 +5576,7 @@
         }
       ],
       "meta": {
-        "category": "Forms"
+        "category": "Components"
       }
     },
     {
@@ -6123,7 +5598,7 @@
         }
       ],
       "meta": {
-        "category": "Navigation"
+        "category": "Components"
       }
     },
     {
@@ -6133,7 +5608,7 @@
       "description": "Site navigation with panels of links.",
       "dependencies": [
         "@base-ui/react",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme"
@@ -6145,7 +5620,7 @@
         }
       ],
       "meta": {
-        "category": "Navigation"
+        "category": "Components"
       }
     },
     {
@@ -6165,10 +5640,10 @@
         }
       ],
       "meta": {
-        "category": "Display"
+        "category": "Components"
       },
       "dependencies": [
-        "kubai-icons-react"
+        "lucide-react"
       ]
     },
     {
@@ -6189,7 +5664,7 @@
         }
       ],
       "meta": {
-        "category": "Overlays"
+        "category": "Components"
       }
     },
     {
@@ -6212,7 +5687,7 @@
         }
       ],
       "meta": {
-        "category": "Foundations",
+        "category": "Components",
         "hidden": true
       }
     },
@@ -6229,7 +5704,7 @@
         }
       ],
       "meta": {
-        "category": "Foundations",
+        "category": "Components",
         "hidden": true
       }
     },
@@ -6240,7 +5715,7 @@
       "description": "Opens search from a responsive toolbar button.",
       "dependencies": [
         "class-variance-authority",
-        "kubai-icons-react"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@paneui/theme",
@@ -6255,7 +5730,7 @@
         }
       ],
       "meta": {
-        "category": "Navigation"
+        "category": "Components"
       }
     }
   ],

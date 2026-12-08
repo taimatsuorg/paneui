@@ -6,7 +6,7 @@
   "dependencies": [
     "@base-ui/react",
     "class-variance-authority",
-    "kubai-icons-react"
+    "lucide-react"
   ],
   "registryDependencies": [
     "https://paneui.dev/r/theme.json",
@@ -20,7 +20,7 @@
     }
   ],
   "meta": {
-    "category": "Forms"
+    "category": "Components"
   },
   "type": "registry:ui"
 }

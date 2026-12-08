@@ -1,4 +1,4 @@
-import { CopyIcon, SquarePenIcon, SettingsIcon, TrashIcon } from "kubai-icons-react/line"
+import { CopyIcon, SquarePenIcon, SettingsIcon, TrashIcon } from "lucide-react"
 import { Button } from "@paneui/ui/components/button"
 import { Tooltip, TooltipContent, TooltipKbd, TooltipProvider, TooltipTrigger } from "@paneui/ui/components/tooltip"
 

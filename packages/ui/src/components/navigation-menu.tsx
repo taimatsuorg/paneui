@@ -4,7 +4,7 @@ import * as React from "react"
 import { useDirection } from "@base-ui/react/direction-provider"
 import { NavigationMenu as NavigationMenuPrimitive } from "@base-ui/react/navigation-menu"
 
-import { ChevronDownIcon } from "kubai-icons-react/line"
+import { ChevronDownIcon } from "lucide-react"
 import { cn } from "@paneui/ui/lib/utils"
 
 /*

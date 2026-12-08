@@ -3,7 +3,7 @@
 import * as React from "react"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 
-import { ArrowUpIcon, FileIcon, MicIcon, PlusIcon, StopIcon, TerminalIcon, XIcon } from "kubai-icons-react/line"
+import { ArrowUpIcon, FileIcon, MicIcon, PlusIcon, SquareIcon, TerminalIcon, XIcon } from "lucide-react"
 import { cn } from "@paneui/ui/lib/utils"
 import { Button } from "@paneui/ui/components/button"
 import { useLocale } from "@paneui/ui/components/locale-provider"
@@ -344,7 +344,7 @@ const AgentComposer = React.forwardRef<HTMLTextAreaElement, AgentComposerProps>(
             render={
               busy ? (
                 <Button type="button" size="icon-sm" className="rounded-full" aria-label={t.stop} onClick={onStop}>
-                  <StopIcon />
+                  <SquareIcon />
                 </Button>
               ) : (
                 <Button type="submit" size="icon-sm" className="rounded-full" aria-label={t.send} disabled={!canSend}>

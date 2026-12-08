@@ -10,13 +10,10 @@ import { cn } from "@paneui/ui/lib/utils"
 import { Badge } from "@paneui/ui/components/badge"
 
 import {
-  COMPONENTS_TITLE,
   FOUNDATION_PAGES,
   GUIDE_PAGES,
   OVERVIEW_HREF,
   OVERVIEW_TITLE,
-  TEMPLATES_HREF,
-  TEMPLATES_TITLE,
 } from "./docs-pages"
 import { isNew } from "./whats-new"
 
@@ -28,16 +25,13 @@ export function normalizePath(pathname: string | null) {
   return pathname.replace(/\/+$/, "")
 }
 
-export type DocsSection = "docs" | "components" | "icons" | "templates"
+export type DocsSection = "docs" | "components" | "blocks"
 
 /** The header section a path belongs to. */
 export function sectionOf(pathname: string, groups: NavGroup[]): DocsSection {
   if (GUIDE_PAGES.some((g) => g.href === pathname) || FOUNDATION_PAGES.some((f) => f.href === pathname)) return "docs"
-  if (
-    pathname === TEMPLATES_HREF ||
-    groups.some((g) => g.category === "Templates" && g.items.some((i) => pathname === `/docs/${i.name}`))
-  ) {
-    return "templates"
+  if (groups.some((g) => g.category === "Blocks" && g.items.some((i) => pathname === `/docs/${i.name}`))) {
+    return "blocks"
   }
   return "components"
 }
@@ -52,7 +46,7 @@ function SectionLabel({ children }: { children: React.ReactNode }) {
 
 /**
  * Clean single-edge flat sidebar navigation:
- * Overview → Getting Started → Foundations → Components (grouped by category) → Templates.
+ * Overview → Getting Started → Foundations → Components → Blocks.
  */
 export function DocsNav({ groups, pathname }: { groups: NavGroup[]; pathname: string }) {
   const t = useT()
@@ -62,9 +56,6 @@ export function DocsNav({ groups, pathname }: { groups: NavGroup[]; pathname: st
   React.useEffect(() => {
     activeRef.current?.scrollIntoView({ block: "nearest" })
   }, [pathname])
-
-  const templates = groups.filter((g) => g.category === "Templates").flatMap((g) => g.items)
-  const components = groups.filter((g) => g.category !== "Templates")
 
   const navLink = (href: string, title: string, badge?: React.ReactNode) => {
     const active = pathname === href
@@ -103,13 +94,10 @@ export function DocsNav({ groups, pathname }: { groups: NavGroup[]; pathname: st
         {FOUNDATION_PAGES.map((p) => navLink(p.href, p.title))}
       </div>
 
-      <SectionLabel>{label(COMPONENTS_TITLE)}</SectionLabel>
-      <div className="flex flex-col gap-0.5">
-        {components.map((g) => (
-          <div key={g.category} className="mt-2 flex flex-col gap-0.5">
-            <div className="px-2.5 py-1 text-ui-xs font-medium text-fg-tertiary">
-              {label(g.category === "Foundations" ? "Primitives" : g.category)}
-            </div>
+      {groups.map((g) => (
+        <React.Fragment key={g.category}>
+          <SectionLabel>{label(g.category)}</SectionLabel>
+          <div className="flex flex-col gap-0.5">
             {g.items.map((i) =>
               navLink(
                 `/docs/${i.name}`,
@@ -122,18 +110,8 @@ export function DocsNav({ groups, pathname }: { groups: NavGroup[]; pathname: st
               )
             )}
           </div>
-        ))}
-      </div>
-
-      {templates.length > 0 && (
-        <>
-          <SectionLabel>{label(TEMPLATES_TITLE)}</SectionLabel>
-          <div className="flex flex-col gap-0.5">
-            {navLink(TEMPLATES_HREF, "All Templates")}
-            {templates.map((i) => navLink(`/docs/${i.name}`, i.title))}
-          </div>
-        </>
-      )}
+        </React.Fragment>
+      ))}
     </nav>
   )
 }

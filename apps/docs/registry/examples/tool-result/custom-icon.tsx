@@ -1,4 +1,4 @@
-import { CalendarDaysIcon, DatabaseIcon } from "kubai-icons-react/line"
+import { CalendarDaysIcon, DatabaseIcon } from "lucide-react"
 import { ToolResult, ToolResultOutput } from "@paneui/ui/components/tool-result"
 
 export default function ToolResultCustomIcon() {

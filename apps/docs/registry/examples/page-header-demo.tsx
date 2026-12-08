@@ -1,4 +1,4 @@
-import { DownloadIcon, PlusIcon } from "kubai-icons-react/line"
+import { DownloadIcon, PlusIcon } from "lucide-react"
 import { Button } from "@paneui/ui/components/button"
 import {
   PageHeader,

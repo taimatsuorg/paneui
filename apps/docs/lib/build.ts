@@ -7,7 +7,6 @@ import { highlight as highlightCode } from "@paneui/ui/lib/highlight"
 
 import type { NavGroup } from "@/components/docs/docs-nav"
 import type { ComponentsGalleryData, GalleryGroup } from "@/lib/gallery-types"
-import type { TemplateCard } from "@/components/pages/templates-overview-page"
 import type { DocNav } from "@/lib/doc-types"
 import { getGroups, getNavGroups, getPageItems, getPrevNext, lastUpdated } from "@/lib/docs"
 
@@ -67,17 +66,6 @@ export function componentsGalleryData(): ComponentsGalleryData {
     galleryCache = { groups, total: getPageItems().length }
   }
   return galleryCache
-}
-
-let templatesCache: TemplateCard[] | undefined
-/** Full-screen template cards shared by /docs/templates and the homepage. */
-export function templatesOverviewData(): TemplateCard[] {
-  templatesCache ??= (getGroups().find((g) => g.category === "Templates")?.items ?? []).map((i) => ({
-    name: i.name,
-    title: i.title,
-    description: i.summary,
-  }))
-  return templatesCache
 }
 
 /** Previous / next and last-updated date for a docs page; `sources` are repo-relative paths whose git date counts. */

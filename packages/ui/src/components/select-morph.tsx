@@ -4,7 +4,7 @@ import * as React from "react"
 import { useDirection } from "@base-ui/react/direction-provider"
 import { Select as SelectPrimitive } from "@base-ui/react/select"
 
-import { CheckIcon, ChevronDownIcon } from "kubai-icons-react/line"
+import { CheckIcon, ChevronDownIcon } from "lucide-react"
 import { cn } from "@paneui/ui/lib/utils"
 
 /*

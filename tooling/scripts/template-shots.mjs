@@ -9,8 +9,9 @@ const { chromium } = require(process.env.PLAYWRIGHT ?? "playwright")
 const base = process.argv[2] ?? "http://localhost:3123"
 const registry = require("../../packages/registry/registry.json")
 const only = process.argv.slice(3)
+const TEMPLATES = new Set(["docs", "agent-workspace"])
 const names = registry.items
-  .filter((i) => i.meta?.category === "Templates")
+  .filter((i) => TEMPLATES.has(i.name))
   .map((i) => i.name)
   .filter((n) => only.length === 0 || only.includes(n))
 const outDir = new URL("../../apps/docs/public/templates-shots/", import.meta.url)

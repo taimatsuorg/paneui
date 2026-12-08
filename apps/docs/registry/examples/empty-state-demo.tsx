@@ -1,4 +1,4 @@
-import { InboxIcon, PlusIcon } from "kubai-icons-react/line"
+import { InboxIcon, PlusIcon } from "lucide-react"
 import { Button } from "@paneui/ui/components/button"
 import {
   EmptyState,

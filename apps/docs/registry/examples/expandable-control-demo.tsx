@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { BellIcon, BookmarkIcon, PinIcon, XIcon } from "kubai-icons-react/line"
+import { BellIcon, BookmarkIcon, PinIcon, XIcon } from "lucide-react"
 import { ExpandableButton, ExpandableChip } from "@paneui/ui/components/expandable-control"
 
 export default function ExpandableControlDemo() {

@@ -8,7 +8,7 @@ import {
   SquarePenIcon,
   InboxIcon,
   PinIcon,
-} from "kubai-icons-react/line"
+} from "lucide-react"
 import { ActionSwapBlurIcon } from "@paneui/ui/components/action-swap-blur"
 import {
   Menu,
@@ -23,7 +23,6 @@ import {
 } from "@paneui/ui/components/menu"
 
 export type WorkspaceEntityMenuProps = {
-  kind: "bot" | "thread"
   pinned: boolean
   trigger: React.ReactElement
   align?: "start" | "end"
@@ -40,7 +39,6 @@ export type WorkspaceEntityMenuProps = {
 
 /** Context menu matching the top-bar `...` and sidebar thread action menus. */
 export function WorkspaceEntityMenu({
-  kind,
   pinned,
   trigger,
   align = "end",
@@ -81,7 +79,7 @@ export function WorkspaceEntityMenu({
         </MenuItem>
         <MenuItem onClick={onTogglePin}>
           <ActionSwapBlurIcon value={pinned ? "pinned" : "unpinned"}>
-            {pinned ? <PinIcon variant="fill" /> : <PinIcon />}
+            {pinned ? <PinIcon className="fill-current" /> : <PinIcon />}
           </ActionSwapBlurIcon>
           <span>{pinned ? "Unpin" : "Pin"}</span>
         </MenuItem>
@@ -123,7 +121,7 @@ export function WorkspaceEntityMenu({
           </MenuSubTrigger>
           <MenuSubContent className="w-44">
             <MenuItem onClick={onCopyTitle}>
-              <span>{kind === "bot" ? "Copy name" : "Copy title"}</span>
+              <span>Copy title</span>
             </MenuItem>
             <MenuItem onClick={onCopyLink}>
               <span>Copy link</span>

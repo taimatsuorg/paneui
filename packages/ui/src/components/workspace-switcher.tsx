@@ -3,7 +3,7 @@
 import * as React from "react"
 import { useLocale } from "@paneui/ui/components/locale-provider"
 
-import { CheckIcon, ChevronsUpDownIcon, PlusIcon } from "kubai-icons-react/line"
+import { CheckIcon, ChevronsUpDownIcon, PlusIcon } from "lucide-react"
 import { cn } from "@paneui/ui/lib/utils"
 import { Menu, MenuContent, MenuGroup, MenuItem, MenuLabel, MenuSeparator, MenuShortcut, MenuTrigger } from "@paneui/ui/components/menu"
 

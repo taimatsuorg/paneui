@@ -1,4 +1,4 @@
-import { BotIcon } from "kubai-icons-react/line"
+import { BotIcon } from "lucide-react"
 import { Message, MessageAvatar, MessageBubble, MessageContent, MessageHeader, MessageList } from "@paneui/ui/components/message"
 
 export default function MessageAvatars() {

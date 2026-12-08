@@ -1,4 +1,4 @@
-import { AlignCenterIcon, AlignLeftIcon, AlignRightIcon } from "kubai-icons-react/line"
+import { AlignCenterIcon, AlignLeftIcon, AlignRightIcon } from "lucide-react"
 import { ToggleGroup, ToggleGroupItem } from "@paneui/ui/components/toggle-group"
 
 export default function ToggleGroupSizes() {

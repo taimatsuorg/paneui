@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { RotateCwIcon } from "kubai-icons-react/line"
+import { RotateCwIcon } from "lucide-react"
 import { Button } from "@paneui/ui/components/button"
 import { DigitSwap } from "@paneui/ui/components/digit-swap"
 

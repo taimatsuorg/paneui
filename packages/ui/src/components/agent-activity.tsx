@@ -17,7 +17,7 @@ import {
   SearchIcon,
   TerminalIcon,
   XIcon,
-} from "kubai-icons-react/line"
+} from "lucide-react"
 import { cn } from "@paneui/ui/lib/utils"
 import { CitationFavicon, type CitationSource } from "@paneui/ui/components/citations"
 import { TextShimmer } from "@paneui/ui/components/text-shimmer"

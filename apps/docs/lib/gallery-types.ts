@@ -1,13 +1,8 @@
 export const WIDE_DEMOS = new Set([
   "file-diff",
   "heat-calendar",
-  "saas",
-  "vscode",
-  "team-chat",
-  "muse-bot",
   "agent-workspace",
   "docs",
-  "blog",
   "chat",
   "prompt-bar",
   "recommendation-card",

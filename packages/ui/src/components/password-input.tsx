@@ -3,7 +3,7 @@
 import * as React from "react"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 
-import { EyeIcon, EyeOffIcon } from "kubai-icons-react/line"
+import { EyeIcon, EyeOffIcon } from "lucide-react"
 import { cn } from "@paneui/ui/lib/utils"
 import { useControlSize, type ControlSize } from "@paneui/core/control-size"
 import { Input } from "@paneui/ui/components/input"

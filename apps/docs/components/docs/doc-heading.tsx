@@ -5,7 +5,7 @@ import { siteCopy } from "@/lib/site-copy"
 
 import * as React from "react"
 
-import { CheckIcon, LinkIcon } from "kubai-icons-react/line"
+import { CheckIcon, LinkIcon } from "lucide-react"
 import { cn } from "@paneui/ui/lib/utils"
 
 const sizes = {

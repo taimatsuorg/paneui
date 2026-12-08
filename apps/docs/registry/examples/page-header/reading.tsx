@@ -1,4 +1,4 @@
-import { CopyIcon } from "kubai-icons-react/line"
+import { CopyIcon } from "lucide-react"
 import { Button } from "@paneui/ui/components/button"
 import {
   PageHeader,

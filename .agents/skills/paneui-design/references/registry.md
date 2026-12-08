@@ -14,9 +14,7 @@ npx shadcn@latest add @paneui/button @paneui/menu
 npx shadcn@latest view @paneui/card        # inspect before installing
 ```
 
-Templates install whole screens (`@paneui/saas`, `@paneui/agent-workspace`, `@paneui/docs`,
-`@paneui/blog`, `@paneui/vscode`). Components list the icon set as a dependency: when the CLI asks to
-overwrite `components/icons.tsx`, answer no to keep your icon style.
+Blocks install whole screens (`@paneui/agent-workspace`, `@paneui/docs`). UI icons come from `lucide-react` via `*Icon` named imports.
 
 ## This skill
 
@@ -52,8 +50,8 @@ runs it when it is installed.
    variants with `cva`, `className` through `cn`.
 2. One demo per item, written as a consumer (tokens only, layout classes on components).
 3. The `registry.json` entry: `name`, `type`, `title`, a one-sentence `description` (12 words or fewer),
-   `dependencies`, `registryDependencies` (`@paneui/theme`, `@paneui/icons`, …),
-   `files`, `meta.category`.
+   `dependencies` (`lucide-react`, …), `registryDependencies` (`@paneui/theme`, …),
+   `files`, `meta.category` (`"Components"` or `"Blocks"`).
 4. Template parts are named for their job and never share a name with a registry item.
 5. Run the linter, the type check, this skill's check, and rebuild the registry. After changing radii or
    padding on nested surfaces, run the runtime radius audit (or `scripts/radius-probe.js` on the page).

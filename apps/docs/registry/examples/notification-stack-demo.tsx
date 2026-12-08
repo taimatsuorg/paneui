@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { CalendarIcon, CircleCheckIcon, CreditCardIcon, MailIcon, TriangleAlertIcon } from "kubai-icons-react/line"
+import { CalendarIcon, CircleCheckIcon, CreditCardIcon, MailIcon, TriangleAlertIcon } from "lucide-react"
 import {
   NotificationStack,
   type NotificationStackItem,

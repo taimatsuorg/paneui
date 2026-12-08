@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { BellIcon, ChevronRightIcon, LockIcon, UserIcon } from "kubai-icons-react/line"
+import { BellIcon, ChevronRightIcon, LockIcon, UserIcon } from "lucide-react"
 import { Button } from "@paneui/ui/components/button"
 import { Switch } from "@paneui/ui/components/switch"
 import { Label } from "@paneui/ui/components/label"

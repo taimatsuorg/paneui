@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 
-import { ArrowRightIcon } from "kubai-icons-react/line"
+import { ArrowRightIcon } from "lucide-react"
 import { categoryIcons, categorySlug } from "@/components/docs/category-icons"
 import { Code, GuideH2, GuidePage, TextLink } from "@/components/docs/guide-page"
 import { InstallCommand } from "@/components/docs/install-command"
@@ -14,18 +14,8 @@ import { SiteRoot, type SiteProps } from "@/components/site/site-root"
 import type { DocNav } from "@/lib/doc-types"
 
 const CATEGORY_ZH: Record<string, string> = {
-  Foundations: "基础",
-  Forms: "表单",
-  Overlays: "浮层",
-  Display: "展示",
-  Navigation: "导航",
-  Text: "文本",
-  Motion: "动效",
-  Data: "数据",
-  Agents: "助手",
-  Charts: "图表",
+  Components: "基础组件",
   Blocks: "组合组件",
-  Templates: "模板",
 }
 
 const PRINCIPLES: { title: { en: string; zh: string }; body: { en: string; zh: string } }[] = [
@@ -96,8 +86,8 @@ export default function DocsIntroPage({ site, data }: { site: SiteProps; data: D
         </p>
         <p>
           <T
-            en="Use it for app interfaces. Start from a template when you want the pieces already wired together."
-            zh="用它构建应用界面。如果希望各部分已经连好，可以从模板开始。"
+            en="Use it for app interfaces. Start from a block when you want the pieces already wired together."
+            zh="用它构建应用界面。如果希望各部分已经连好，可以从组合组件开始。"
           />
         </p>
       </div>
@@ -188,14 +178,14 @@ export default function DocsIntroPage({ site, data }: { site: SiteProps; data: D
             <T
               en={
                 <>
-                  The <TextLink href="https://ui.shadcn.com/docs/cli">shadcn CLI</TextLink> for distribution, and an
-                  icon set shipped as <Code>@{REGISTRY_NAME}/icons</Code>.
+                  The <TextLink href="https://ui.shadcn.com/docs/cli">shadcn CLI</TextLink> for distribution, and{" "}
+                  <Code>lucide-react</Code> for UI icons.
                 </>
               }
               zh={
                 <>
-                  通过 <TextLink href="https://ui.shadcn.com/docs/cli">shadcn CLI</TextLink> 分发，图标集以{" "}
-                  <Code>@{REGISTRY_NAME}/icons</Code> 提供。
+                  通过 <TextLink href="https://ui.shadcn.com/docs/cli">shadcn CLI</TextLink> 分发，界面图标使用{" "}
+                  <Code>lucide-react</Code>。
                 </>
               }
             />

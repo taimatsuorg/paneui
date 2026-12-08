@@ -14,7 +14,7 @@ import {
   TerminalIcon,
   TrashIcon,
   XIcon,
-} from "kubai-icons-react/line"
+} from "lucide-react"
 import { cn } from "@paneui/ui/lib/utils"
 import { Loader } from "@paneui/ui/components/loader"
 import { useLocale } from "@paneui/ui/components/locale-provider"

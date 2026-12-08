@@ -4,7 +4,7 @@ import * as React from "react"
 import { useLocale } from "@paneui/ui/components/locale-provider"
 import { animate, motion, useMotionValue, useReducedMotion, useTransform } from "motion/react"
 
-import { RotateCwIcon } from "kubai-icons-react/line"
+import { RotateCwIcon } from "lucide-react"
 import { cn } from "@paneui/ui/lib/utils"
 import { Loader } from "@paneui/ui/components/loader"
 import { ScrollArea } from "@paneui/ui/components/scroll-area"

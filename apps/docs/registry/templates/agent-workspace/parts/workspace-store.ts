@@ -1,4 +1,4 @@
-import type { BotProvider, CustomBotGlyph } from "./provider-icon"
+import type { ModelProvider } from "./provider-icon"
 
 export type RuntimeMode = "local" | "sandbox" | "cloud"
 export type AccessMode = "guard" | "ask" | "auto"
@@ -8,17 +8,6 @@ export type HostProfile = {
   id: string
   name: string
   role: string
-}
-
-export type CustomBot = {
-  id: string
-  name: string
-  role: string
-  avatarSeed: string
-  provider: BotProvider
-  glyph?: CustomBotGlyph
-  defaultModel: string
-  pinned: boolean
 }
 
 export type WorkspaceProject = {
@@ -35,7 +24,7 @@ export type AgentPreviewTab = {
   title: string
   url: string
   kind: PreviewKind
-  provider: BotProvider
+  provider: ModelProvider
   modelLabel: string
   status: "checking" | "ready" | "idle"
 }
@@ -43,7 +32,7 @@ export type AgentPreviewTab = {
 export type SubagentTask = {
   id: string
   title: string
-  provider: BotProvider
+  provider: ModelProvider
   model: string
   previewTabId?: string
   status: "running" | "done"
@@ -80,7 +69,6 @@ export type TimelineEntry =
 
 export type WorkspaceThread = {
   id: string
-  botId: string
   projectId: string | null
   parentId?: string
   title: string
@@ -107,18 +95,6 @@ export const HOSTS: HostProfile[] = [
   { id: "studio-local", name: "studio.local", role: "Primary local host" },
   { id: "build-01", name: "build-01.lan", role: "Remote build host" },
   { id: "sandbox-edge", name: "sandbox.local", role: "Ephemeral runner" },
-]
-
-export const INITIAL_BOTS: CustomBot[] = [
-  { id: "architect", name: "Architect", role: "Specs & orchestration", avatarSeed: "bot-architect-01", provider: "claude", defaultModel: "claude-opus-4", pinned: false },
-  { id: "builder", name: "Code Builder", role: "Edits & diffs", avatarSeed: "bot-builder-02", provider: "codex", defaultModel: "gpt-5.4", pinned: false },
-  { id: "researcher", name: "Web Auditor", role: "Parallel web audit", avatarSeed: "bot-auditor-03", provider: "gemini", defaultModel: "gemini-2.5", pinned: false },
-  { id: "reviewer", name: "Reviewer", role: "Security & guardrails", avatarSeed: "bot-reviewer-04", provider: "custom", glyph: "shield", defaultModel: "claude-sonnet-4", pinned: false },
-  { id: "craft", name: "UI Craft", role: "Tokens & layout", avatarSeed: "bot-craft-05", provider: "custom", glyph: "palette", defaultModel: "gpt-5.4", pinned: false },
-  { id: "runner", name: "Test Runner", role: "Tests & shell tasks", avatarSeed: "bot-runner-06", provider: "custom", glyph: "terminal", defaultModel: "claude-sonnet-4", pinned: false },
-  { id: "docs-writer", name: "Docs Writer", role: "Release guides & API notes", avatarSeed: "bot-docs-07", provider: "claude", defaultModel: "claude-sonnet-4", pinned: false },
-  { id: "schema-tuner", name: "Schema Tuner", role: "Registry & migrations", avatarSeed: "bot-schema-08", provider: "custom", glyph: "bot", defaultModel: "gpt-5.4", pinned: false },
-  { id: "browser-probe", name: "Browser Probe", role: "Contrast & RTL checks", avatarSeed: "bot-probe-09", provider: "gemini", defaultModel: "gemini-2.5", pinned: false },
 ]
 
 export const INITIAL_PROJECTS: WorkspaceProject[] = [
@@ -225,7 +201,6 @@ const now = Date.UTC(2026, 10, 30, 14, 24)
 export const INITIAL_THREADS: WorkspaceThread[] = [
   {
     id: "thread-contrast-audit",
-    botId: "architect",
     projectId: "proj-web",
     title: "Audit staging routes and patch tokens",
     updatedLabel: "12m",
@@ -336,7 +311,6 @@ export const INITIAL_THREADS: WorkspaceThread[] = [
   },
   {
     id: "thread-sub-billing",
-    botId: "architect",
     projectId: "proj-web",
     parentId: "thread-contrast-audit",
     title: "Verify dark billing contrast",
@@ -373,7 +347,6 @@ export const INITIAL_THREADS: WorkspaceThread[] = [
   },
   {
     id: "thread-sub-shadows",
-    botId: "craft",
     projectId: "proj-web",
     parentId: "thread-contrast-audit",
     title: "Patch preview card shadows",
@@ -396,7 +369,6 @@ export const INITIAL_THREADS: WorkspaceThread[] = [
   },
   {
     id: "thread-split-nav",
-    botId: "builder",
     projectId: "proj-web",
     title: "Refactor split pane keyboard navigation",
     updatedLabel: "26m",
@@ -432,7 +404,6 @@ export const INITIAL_THREADS: WorkspaceThread[] = [
   },
   {
     id: "thread-token-notes",
-    botId: "researcher",
     projectId: "proj-cli",
     title: "Prepare design token migration notes",
     updatedLabel: "1h",
@@ -468,7 +439,6 @@ export const INITIAL_THREADS: WorkspaceThread[] = [
   },
   {
     id: "thread-rtl-audit",
-    botId: "reviewer",
     projectId: "proj-docs",
     title: "Add RTL logical padding audit",
     updatedLabel: "2d",
@@ -492,6 +462,47 @@ export const INITIAL_THREADS: WorkspaceThread[] = [
         kind: "assistant",
         text: "All sidebar rows and breadcrumb chevrons now use `ps-`/`pe-` and `rtl:-scale-x-100`.",
         at: now - 1_800_000,
+      },
+    ],
+  },
+  {
+    id: "thread-chat-hairlines",
+    projectId: null,
+    pinned: true,
+    title: "Explain dark surface hairlines",
+    updatedLabel: "15m",
+    updatedAtLabel: "Updated Dec 2, 16:00",
+    entries: [
+      {
+        id: "e-chat-h-1",
+        kind: "user",
+        text: "Why do inset hairlines hold contrast better than solid 1px borders on elevated cards?",
+      },
+      {
+        id: "e-chat-h-2",
+        kind: "assistant",
+        text: "An inset hairline box-shadow sits strictly inside the card boundary without expanding layout width or muddying adjacent surface fills in dark mode.",
+        at: now - 900_000,
+      },
+    ],
+  },
+  {
+    id: "thread-chat-release",
+    projectId: null,
+    title: "Draft changelog release notes",
+    updatedLabel: "4h",
+    updatedAtLabel: "Updated Dec 2, 12:15",
+    entries: [
+      {
+        id: "e-chat-r-1",
+        kind: "user",
+        text: "Summarise the icon package switch and simplified two-group catalog.",
+      },
+      {
+        id: "e-chat-r-2",
+        kind: "assistant",
+        text: "All UI icons now import cleanly from `lucide-react`, and items organise into **Components** and **Blocks**.",
+        at: now - 3_600_000,
       },
     ],
   },
@@ -526,20 +537,20 @@ export const DEMO_FILE_CONTENTS: Record<string, string> = {
     "}",
   ].join("\n"),
   "src/components/workspace-sidebar.tsx": [
-    "// Single workspace sidebar with 3x2 pinned bots, bookmarks, chats and agent tabs.",
-    "export const PINNED_BOT_COLUMNS = 3",
+    "// Single workspace sidebar with project folders, sub-chats and standalone chats.",
+    "export const SIDEBAR_WIDTH = 252",
   ].join("\n"),
   "package.json": [
     "{",
-    '  "name": "agent-workspace",',
+    '  "name": "chat-workspace",',
     '  "private": true,',
     '  "version": "1.0.0"',
     "}",
   ].join("\n"),
   "README.md": [
-    "# Agent Workspace",
+    "# Chat Workspace",
     "",
-    "Pure frontend workspace template with pinned bots, floating previews, terminal and files.",
+    "Pure frontend chat workspace block with project folders, sub-chats, floating previews, terminal and files.",
   ].join("\n"),
 }
 

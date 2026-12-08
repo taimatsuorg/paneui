@@ -1,4 +1,4 @@
-import { CheckIcon, ClockIcon, TriangleAlertIcon } from "kubai-icons-react/line"
+import { CheckIcon, ClockIcon, TriangleAlertIcon } from "lucide-react"
 import { Badge } from "@paneui/ui/components/badge"
 
 export default function BadgeWithIcon() {

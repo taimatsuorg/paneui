@@ -5,7 +5,7 @@ import { useDirection } from "@base-ui/react/direction-provider"
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 
-import { ChevronLeftIcon, XIcon } from "kubai-icons-react/line"
+import { ChevronLeftIcon, XIcon } from "lucide-react"
 import { cn } from "@paneui/ui/lib/utils"
 import { useLocale } from "@paneui/ui/components/locale-provider"
 

@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { GitPullRequestIcon, SquareTerminalIcon } from "kubai-icons-react/line"
+import { GitPullRequestIcon, SquareTerminalIcon } from "lucide-react"
 import { ToolApproval, type ToolApprovalDecision, type ToolApprovalStatus } from "@paneui/ui/components/tool-approval"
 
 /** Approving starts the call; it finishes a moment later. */

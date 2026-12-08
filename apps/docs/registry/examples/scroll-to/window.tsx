@@ -1,4 +1,4 @@
-import { ArrowUpIcon } from "kubai-icons-react/line"
+import { ArrowUpIcon } from "lucide-react"
 import { ScrollTo } from "@paneui/ui/components/scroll-to"
 
 export default function ScrollToWindow() {

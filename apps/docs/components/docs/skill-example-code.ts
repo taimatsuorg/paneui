@@ -80,10 +80,10 @@ export const SKILL_CODE: Record<string, SkillCodeExample> = {
   },
   "name-template-parts-apart-from-registry-items": {
     lang: "text",
-    good: `components/blog/parts/author-avatar.tsx
-components/vscode/parts/buffers.ts`,
-    bad: `components/blog/parts/avatar.tsx     # same name as @paneui/avatar
-components/vscode/parts/docs.ts       # same name as @paneui/docs`,
+    good: `components/docs-template/parts/site.ts
+components/agent-workspace/parts/workspace-store.ts`,
+    bad: `components/docs-template/parts/button.tsx     # same name as @paneui/button
+components/agent-workspace/parts/chat.tsx      # same name as @paneui/chat`,
   },
   "run-the-upgrade-check-after-a-theme-update": {
     lang: "bash",

@@ -1,4 +1,4 @@
-import { BellIcon, CalendarDaysIcon, ShoppingCartIcon, SquarePenIcon, HeartIcon, StarIcon } from "kubai-icons-react/line"
+import { BellIcon, CalendarDaysIcon, ShoppingCartIcon, SquarePenIcon, HeartIcon, StarIcon } from "lucide-react"
 import { ScrollReveal } from "@paneui/ui/components/scroll-reveal"
 import { SmoothScroll } from "@paneui/ui/components/smooth-scroll"
 

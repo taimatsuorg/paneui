@@ -64,7 +64,7 @@ import {
   TrashIcon,
   UsersIcon,
   Volume2Icon,
-} from "kubai-icons-react/line"
+} from "lucide-react"
 import { cn } from "@paneui/ui/lib/utils"
 import { Badge } from "@paneui/ui/components/badge"
 import { BarList } from "@paneui/ui/components/bar-list"
@@ -78,7 +78,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@paneui/ui/components/dialog"
-import { GeneratedAvatar } from "@paneui/ui/components/generated-avatar"
 import { Input } from "@paneui/ui/components/input"
 import { Kbd } from "@paneui/ui/components/kbd"
 import { Menu, MenuContent, MenuGroup, MenuItem, MenuLabel, MenuTrigger } from "@paneui/ui/components/menu"
@@ -123,7 +122,6 @@ import {
   MODELS,
   RUNTIMES,
   type AccessMode,
-  type CustomBot,
   type HostProfile,
   type RuntimeMode,
   type WorkspaceProject,
@@ -198,7 +196,7 @@ const CHAT_POSITION_OPTIONS = [
 ]
 
 const SIDEBAR_SECTION_OPTIONS = [
-  { value: "bots-projects", label: "Bots, Projects" },
+  { value: "projects-chats", label: "Projects, Chats" },
   { value: "projects-only", label: "Projects only" },
   { value: "all", label: "All sections" },
 ]
@@ -1127,8 +1125,6 @@ export function SettingsStage({
   hosts,
   activeHost,
   onSelectHost,
-  bots,
-  onTogglePinBot,
   projects,
   onAddProject,
   skills: skillsProp,
@@ -1155,8 +1151,6 @@ export function SettingsStage({
   hosts: HostProfile[]
   activeHost: HostProfile
   onSelectHost: (id: string) => void
-  bots: CustomBot[]
-  onTogglePinBot: (botId: string) => void
   projects: WorkspaceProject[]
   onAddProject: () => void
   skills?: SkillEntry[]
@@ -1188,14 +1182,13 @@ export function SettingsStage({
   const [languageIndex, setLanguageIndex] = React.useState(0)
   const [spellCheck, setSpellCheck] = React.useState(true)
   const [importedConfig, setImportedConfig] = React.useState(false)
-  const [importedBots, setImportedBots] = React.useState(false)
   const [updateChecked, setUpdateChecked] = React.useState(false)
 
   // Appearance state
   const [zoomLevel, setZoomLevel] = React.useState("100%")
   const [tabStyle, setTabStyle] = React.useState<"compact" | "classic">("classic")
   const [newChatPosition, setNewChatPosition] = React.useState("top")
-  const [sidebarSections, setSidebarSections] = React.useState("bots-projects")
+  const [sidebarSections, setSidebarSections] = React.useState("projects-chats")
   const [recentChatsLimit, setRecentChatsLimit] = React.useState("3")
   const [previewOrder, setPreviewOrder] = React.useState("recent")
   const [inactivePreviewPolicy, setInactivePreviewPolicy] = React.useState("never")
@@ -1656,19 +1649,6 @@ export function SettingsStage({
                       <SettingsRowTitle>Import workspace config</SettingsRowTitle>
                       <SettingsRowDescription>
                         Bring hosts, MCP servers, and shortcuts from another workspace.
-                      </SettingsRowDescription>
-                    </SettingsRowText>
-                  </SettingsRow>
-                  <SettingsRow
-                    interactive
-                    chevron
-                    detail={importedBots ? "Imported" : undefined}
-                    onClick={() => setImportedBots(true)}
-                  >
-                    <SettingsRowText>
-                      <SettingsRowTitle>Import pinned bots</SettingsRowTitle>
-                      <SettingsRowDescription>
-                        Load custom bot profiles and prompt presets from JSON.
                       </SettingsRowDescription>
                     </SettingsRowText>
                   </SettingsRow>
@@ -2134,30 +2114,6 @@ export function SettingsStage({
                         >
                           Remove
                         </Button>
-                      </SettingsRowControl>
-                    </SettingsRow>
-                  ))}
-                </SettingsGroup>
-              </SettingsSubgroup>
-
-              <SettingsSubgroup label="Pinned bots">
-                <SettingsGroup>
-                  {bots.map((bot) => (
-                    <SettingsRow key={bot.id}>
-                      <div className="flex min-w-0 flex-1 items-center gap-3">
-                        <GeneratedAvatar seed={bot.avatarSeed} variant="ghost" size="sm" />
-                        <SettingsRowText>
-                          <SettingsRowTitle>{bot.name}</SettingsRowTitle>
-                          <SettingsRowDescription>{bot.role}</SettingsRowDescription>
-                        </SettingsRowText>
-                      </div>
-                      <SettingsRowControl>
-                        <Switch
-                          size="sm"
-                          checked={bot.pinned}
-                          onCheckedChange={() => onTogglePinBot(bot.id)}
-                          aria-label={`Pin ${bot.name}`}
-                        />
                       </SettingsRowControl>
                     </SettingsRow>
                   ))}

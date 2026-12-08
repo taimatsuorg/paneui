@@ -6,7 +6,7 @@ import ComponentDocPage, {
   type VariantData,
 } from "@/components/pages/component-doc-page"
 import { docNav, highlight, languageOf, siteNavGroups } from "@/lib/build"
-import { docSources, demoFile, getItem, getItems, readSource } from "@/lib/docs"
+import { docSources, demoFile, getItem, getItems, isTemplateItem, readSource } from "@/lib/docs"
 import { docsContent } from "@/content/docs/index.generated"
 import type { ComponentDoc } from "@/lib/doc-types"
 import { english } from "@/lib/site-copy"
@@ -24,7 +24,7 @@ if (!found) throw new Error(`Unknown docs page: ${name}`)
 const item = found
 
 const doc: ComponentDoc | undefined = docsContent[name]
-const isTemplate = item.category === "Templates"
+const isTemplate = isTemplateItem(item.name)
 
 const read = (file: string) => readSource(file)
 

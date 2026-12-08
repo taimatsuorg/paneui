@@ -5,7 +5,7 @@ import { mergeProps } from "@base-ui/react/merge-props"
 import { useRender } from "@base-ui/react/use-render"
 
 import { useLocale } from "@paneui/ui/components/locale-provider"
-import { LinkIcon } from "kubai-icons-react/line"
+import { LinkIcon } from "lucide-react"
 import { cn } from "@paneui/ui/lib/utils"
 
 /**

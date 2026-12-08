@@ -5,7 +5,7 @@ import { siteCopy } from "@/lib/site-copy"
 
 import * as React from "react"
 
-import { CheckIcon, ChevronDownIcon, CopyIcon } from "kubai-icons-react/line"
+import { CheckIcon, ChevronDownIcon, CopyIcon } from "lucide-react"
 import { cn } from "@paneui/ui/lib/utils"
 import { ActionSwapBlurButton, type ActionSwapItem } from "@paneui/ui/components/action-swap-blur"
 import { CommandGroup } from "@paneui/ui/components/command-copy"

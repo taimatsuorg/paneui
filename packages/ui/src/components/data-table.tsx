@@ -3,7 +3,7 @@
 import * as React from "react"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 
-import { ChevronDownIcon, FilterIcon, MoreHorizontalIcon, SearchIcon, SlidersIcon, XIcon } from "kubai-icons-react/line"
+import { ChevronDownIcon, FilterIcon, MoreHorizontalIcon, SearchIcon, SlidersIcon, XIcon } from "lucide-react"
 import { cn } from "@paneui/ui/lib/utils"
 import { Button } from "@paneui/ui/components/button"
 import {

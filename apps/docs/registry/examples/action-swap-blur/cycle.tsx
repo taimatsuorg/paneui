@@ -1,6 +1,6 @@
 "use client"
 
-import { CloudIcon, MoonIcon, SunIcon } from "kubai-icons-react/line"
+import { CloudIcon, MoonIcon, SunIcon } from "lucide-react"
 import { ActionSwapBlurButton } from "@paneui/ui/components/action-swap-blur"
 
 export default function ActionSwapBlurCycle() {

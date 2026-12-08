@@ -3,7 +3,7 @@
 import * as React from "react"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 
-import { CircleAlertIcon, RotateCwIcon, ThumbsDownIcon, ThumbsUpIcon } from "kubai-icons-react/line"
+import { CircleAlertIcon, RotateCwIcon, ThumbsDownIcon, ThumbsUpIcon } from "lucide-react"
 import { cn } from "@paneui/ui/lib/utils"
 import { Checkbox } from "@paneui/ui/components/checkbox"
 import { Citation, CitationGroup, Citations, type CitationSource } from "@paneui/ui/components/citations"

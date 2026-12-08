@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { MessageCircleIcon, SquarePenIcon, MoreHorizontalIcon } from "kubai-icons-react/line"
+import { MessageCircleIcon, SquarePenIcon, MoreHorizontalIcon } from "lucide-react"
 import { GeneratedAvatarImage } from "@paneui/ui/components/generated-avatar"
 import {
   Message,

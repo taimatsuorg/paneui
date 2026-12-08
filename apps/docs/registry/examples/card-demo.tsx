@@ -1,4 +1,4 @@
-import { MoreHorizontalIcon } from "kubai-icons-react/line";
+import { MoreHorizontalIcon } from "lucide-react";
 import { Button } from "@paneui/ui/components/button";
 import {
   Card,

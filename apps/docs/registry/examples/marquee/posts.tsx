@@ -1,4 +1,4 @@
-import { MessageCircleIcon, HeartIcon, RotateCwIcon } from "kubai-icons-react/line"
+import { MessageCircleIcon, HeartIcon, RotateCwIcon } from "lucide-react"
 import { Avatar } from "@paneui/ui/components/avatar"
 import { GeneratedAvatarImage } from "@paneui/ui/components/generated-avatar"
 import { Marquee } from "@paneui/ui/components/marquee"

@@ -6,7 +6,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { mergeProps } from "@base-ui/react/merge-props"
 import { useRender } from "@base-ui/react/use-render"
 
-import { ChevronRightIcon, SearchIcon } from "kubai-icons-react/line"
+import { ChevronRightIcon, SearchIcon } from "lucide-react"
 import { cn } from "@paneui/ui/lib/utils"
 import { Kbd } from "@paneui/ui/components/kbd"
 import { useLocale } from "@paneui/ui/components/locale-provider"

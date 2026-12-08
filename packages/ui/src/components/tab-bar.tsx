@@ -15,8 +15,8 @@ import { useLocale } from "@paneui/ui/components/locale-provider"
  * (`activeIcon`) as well as turning foreground.
  *
  *   <TabBar className="fixed inset-x-0 bottom-0">
- *     <TabBarItem icon={<InboxIcon />} activeIcon={<InboxFilledIcon />} label="Inbox" active />
- *     <TabBarItem icon={<CalendarDaysIcon />} activeIcon={<CalendarDaysFilledIcon />} label="Calendar" render={<Link href="/calendar" />} />
+ *     <TabBarItem icon={<InboxIcon />} activeIcon={<InboxIcon className="fill-current" />} label="Inbox" active />
+ *     <TabBarItem icon={<CalendarDaysIcon />} activeIcon={<CalendarDaysIcon className="fill-current" />} label="Calendar" render={<Link href="/calendar" />} />
  *   </TabBar>
  */
 function TabBar({ className, ...props }: React.ComponentProps<"nav">) {
@@ -35,7 +35,7 @@ function TabBar({ className, ...props }: React.ComponentProps<"nav">) {
 type TabBarItemProps = Omit<useRender.ComponentProps<"button">, "children"> & {
   /** Outline glyph for the resting state. */
   icon: React.ReactNode
-  /** Filled glyph shown while the item is active (`HomeFilledIcon` for `HomeIcon`). */
+  /** Filled glyph shown while the item is active (`<HomeIcon className="fill-current" />`). */
   activeIcon?: React.ReactNode
   /** Visible label under the icon; also the accessible name. */
   label: React.ReactNode

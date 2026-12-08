@@ -1,4 +1,4 @@
-import type { VsCodeHost } from "@/registry/templates/vscode/parts/host"
+import type { VsCodeHost } from "./vscode/parts/host"
 
 import type { DesktopBridge } from "../shared/bridge"
 import { createIpcTransport } from "./ipc-transport"

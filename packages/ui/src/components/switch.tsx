@@ -5,7 +5,7 @@ import { Switch as SwitchPrimitive } from "@base-ui/react/switch"
 import { cva, type VariantProps } from "class-variance-authority"
 
 import { useControlSize, type ControlSize } from "@paneui/core/control-size"
-import { CheckIcon, LoaderIcon } from "kubai-icons-react/line"
+import { CheckIcon, LoaderIcon } from "lucide-react"
 import { cn } from "@paneui/ui/lib/utils"
 
 /*

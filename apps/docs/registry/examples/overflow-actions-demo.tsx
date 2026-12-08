@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { CopyIcon, DownloadIcon, SquarePenIcon, FlagIcon, PinIcon, SendIcon, TrashIcon } from "kubai-icons-react/line"
+import { CopyIcon, DownloadIcon, SquarePenIcon, FlagIcon, PinIcon, SendIcon, TrashIcon } from "lucide-react"
 import { OverflowActions } from "@paneui/ui/blocks/overflow-actions/overflow-actions"
 
 export default function OverflowActionsDemo() {

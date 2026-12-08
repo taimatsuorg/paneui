@@ -1,4 +1,4 @@
-import { SettingsIcon } from "kubai-icons-react/line"
+import { SettingsIcon } from "lucide-react"
 import { Button } from "@paneui/ui/components/button"
 
 export default function ButtonIcon() {

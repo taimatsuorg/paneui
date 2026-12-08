@@ -1,6 +1,6 @@
 "use client"
 
-import { GitBranchIcon, GlobeIcon } from "kubai-icons-react/line"
+import { GitBranchIcon, GlobeIcon } from "lucide-react"
 import { BarList } from "@paneui/ui/components/bar-list"
 
 export default function BarListColors() {

@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { CalendarIcon, FileIcon, FolderIcon, SettingsIcon, UserIcon, UsersIcon } from "kubai-icons-react/line"
+import { CalendarIcon, FileIcon, FolderIcon, SettingsIcon, UserIcon, UsersIcon } from "lucide-react"
 import { MorphingSearch, type MorphingSearchItem } from "@paneui/ui/blocks/morphing-search/morphing-search"
 
 const items: MorphingSearchItem[] = [

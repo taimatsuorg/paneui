@@ -89,7 +89,6 @@ import d_message_scroller from "./message-scroller"
 import d_model_picker from "./model-picker"
 import d_morphing_modal from "./morphing-modal"
 import d_multi_select from "./multi-select"
-import d_muse_bot from "./muse-bot"
 import d_native_select from "./native-select"
 import d_navigation_menu from "./navigation-menu"
 import d_notion_editor from "./notion-editor"
@@ -143,7 +142,6 @@ import d_table from "./table"
 import d_table_async from "./table-async"
 import d_table_editable from "./table-editable"
 import d_tabs from "./tabs"
-import d_team_chat from "./team-chat"
 import d_terminal from "./terminal"
 import d_terminal_view from "./terminal-view"
 import d_text_cascade from "./text-cascade"
@@ -167,7 +165,6 @@ import d_typeset from "./typeset"
 import d_usage_meter from "./usage-meter"
 import d_user_menu from "./user-menu"
 import d_version_switcher from "./version-switcher"
-import d_vscode from "./vscode"
 import d_window_frame from "./window-frame"
 import d_work_summary from "./work-summary"
 import d_workspace_switcher from "./workspace-switcher"
@@ -261,7 +258,6 @@ export const docsContent: Record<string, ComponentDoc> = {
   "model-picker": d_model_picker,
   "morphing-modal": d_morphing_modal,
   "multi-select": d_multi_select,
-  "muse-bot": d_muse_bot,
   "native-select": d_native_select,
   "navigation-menu": d_navigation_menu,
   "notion-editor": d_notion_editor,
@@ -315,7 +311,6 @@ export const docsContent: Record<string, ComponentDoc> = {
   "table-async": d_table_async,
   "table-editable": d_table_editable,
   "tabs": d_tabs,
-  "team-chat": d_team_chat,
   "terminal": d_terminal,
   "terminal-view": d_terminal_view,
   "text-cascade": d_text_cascade,
@@ -339,7 +334,6 @@ export const docsContent: Record<string, ComponentDoc> = {
   "usage-meter": d_usage_meter,
   "user-menu": d_user_menu,
   "version-switcher": d_version_switcher,
-  "vscode": d_vscode,
   "window-frame": d_window_frame,
   "work-summary": d_work_summary,
   "workspace-switcher": d_workspace_switcher,

@@ -1,4 +1,4 @@
-import { FileIcon } from "kubai-icons-react/line"
+import { FileIcon } from "lucide-react"
 import { OverflowHint, OverflowHintContent, OverflowHintTrigger } from "@paneui/ui/components/overflow-hint"
 
 const files = [

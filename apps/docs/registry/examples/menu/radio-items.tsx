@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { SortIcon } from "kubai-icons-react/line"
+import { ArrowUpDownIcon } from "lucide-react"
 import { Button } from "@paneui/ui/components/button"
 import { Menu, MenuContent, MenuGroup, MenuLabel, MenuRadioGroup, MenuRadioItem, MenuTrigger } from "@paneui/ui/components/menu"
 
@@ -19,7 +19,7 @@ export default function MenuRadioItems() {
   return (
     <Menu>
       <MenuTrigger render={<Button variant="secondary" />}>
-        <SortIcon data-icon="inline-start" />
+        <ArrowUpDownIcon data-icon="inline-start" />
         {current?.label}
       </MenuTrigger>
       <MenuContent>

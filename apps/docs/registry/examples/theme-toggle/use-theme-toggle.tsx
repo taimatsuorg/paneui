@@ -1,6 +1,6 @@
 "use client"
 
-import { MonitorIcon, MoonIcon, SunIcon } from "kubai-icons-react/line"
+import { MonitorIcon, MoonIcon, SunIcon } from "lucide-react"
 import { Button } from "@paneui/ui/components/button"
 import { useThemeToggle } from "@paneui/ui/components/theme-toggle"
 

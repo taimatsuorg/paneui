@@ -1,4 +1,4 @@
-import { ArrowLeftIcon, ArrowRightIcon } from "kubai-icons-react/line"
+import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react"
 import { Card } from "@paneui/ui/components/card"
 
 export default function CardLinkCards() {

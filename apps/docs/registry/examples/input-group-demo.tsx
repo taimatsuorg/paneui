@@ -1,4 +1,4 @@
-import { ArrowUpIcon, SearchIcon } from "kubai-icons-react/line"
+import { ArrowUpIcon, SearchIcon } from "lucide-react"
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput, InputGroupText } from "@paneui/ui/components/input-group"
 import { Kbd } from "@paneui/ui/components/kbd"
 

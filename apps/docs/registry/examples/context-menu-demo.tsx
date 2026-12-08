@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { CopyIcon, SquarePenIcon, FolderIcon, LinkIcon, PinIcon, TrashIcon } from "kubai-icons-react/line"
+import { CopyIcon, SquarePenIcon, FolderIcon, LinkIcon, PinIcon, TrashIcon } from "lucide-react"
 import {
   ContextMenu,
   ContextMenuCheckboxItem,

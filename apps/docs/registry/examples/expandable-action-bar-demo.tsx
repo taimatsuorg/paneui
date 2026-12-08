@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { BookmarkIcon, MessageCircleIcon, HeartIcon, LinkIcon, SendIcon } from "kubai-icons-react/line"
+import { BookmarkIcon, MessageCircleIcon, HeartIcon, LinkIcon, SendIcon } from "lucide-react"
 import {
   ExpandableActionBar,
   type ExpandableActionBarItem,

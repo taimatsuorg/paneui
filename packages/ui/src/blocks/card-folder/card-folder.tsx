@@ -4,7 +4,7 @@ import * as React from "react"
 import { useLocale } from "@paneui/ui/components/locale-provider"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 
-import { CopyIcon, EyeIcon, EyeOffIcon, MoreHorizontalIcon } from "kubai-icons-react/line"
+import { CopyIcon, EyeIcon, EyeOffIcon, MoreHorizontalIcon } from "lucide-react"
 import { cn } from "@paneui/ui/lib/utils"
 
 export interface CardFolderProps {

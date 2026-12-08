@@ -4,7 +4,7 @@ import * as React from "react"
 import { useDirection } from "@base-ui/react/direction-provider"
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog"
 
-import { MaximizeIcon } from "kubai-icons-react/line"
+import { MaximizeIcon } from "lucide-react"
 import { cn } from "@paneui/ui/lib/utils"
 import { ZoomPan, ZoomToolbar, useZoomPan } from "@paneui/ui/components/image-zoom"
 import { useLocale } from "@paneui/ui/components/locale-provider"

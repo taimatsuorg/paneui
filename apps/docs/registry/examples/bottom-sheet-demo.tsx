@@ -1,6 +1,6 @@
 "use client"
 
-import { CalendarIcon, ClockIcon, MapPinIcon } from "kubai-icons-react/line"
+import { CalendarIcon, ClockIcon, MapPinIcon } from "lucide-react"
 import {
   BottomSheet,
   BottomSheetBody,

@@ -4,7 +4,7 @@ import * as React from "react"
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog"
 import { LayoutGroup, motion, useReducedMotion } from "motion/react"
 
-import { SearchIcon } from "kubai-icons-react/line"
+import { SearchIcon } from "lucide-react"
 import { cn } from "@paneui/ui/lib/utils"
 import { useLocale } from "@paneui/ui/components/locale-provider"
 

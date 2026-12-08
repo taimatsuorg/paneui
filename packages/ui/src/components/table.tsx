@@ -4,7 +4,7 @@ import * as React from "react"
 import { useVirtualizer } from "@tanstack/react-virtual"
 import { useReducedMotion } from "motion/react"
 
-import { ArrowDownIcon, ArrowUpIcon, ChevronsUpDownIcon } from "kubai-icons-react/line"
+import { ArrowDownIcon, ArrowUpIcon, ChevronsUpDownIcon } from "lucide-react"
 import { cn } from "@paneui/ui/lib/utils"
 import { Checkbox } from "@paneui/ui/components/checkbox"
 import { Loader } from "@paneui/ui/components/loader"

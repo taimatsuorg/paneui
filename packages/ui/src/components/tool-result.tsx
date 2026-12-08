@@ -14,10 +14,10 @@ import {
   GlobeIcon,
   LoaderIcon,
   RotateCwIcon,
-  StopIcon,
+  CircleStopIcon,
   TerminalIcon,
   CircleXIcon,
-} from "kubai-icons-react/line"
+} from "lucide-react"
 import { cn } from "@paneui/ui/lib/utils"
 import { ActionSwapRollText } from "@paneui/ui/components/action-swap-roll"
 import { useLocale, type LocaleLabels } from "@paneui/ui/components/locale-provider"
@@ -219,7 +219,7 @@ function ToolStatusIcon({ status, className }: { status: ToolResultStatus; class
   if (status === "running") return <LoaderIcon className={cn(cls, "animate-spin motion-reduce:animate-none")} />
   if (status === "success") return <CircleCheckIcon className={cls} />
   if (status === "error") return <CircleXIcon className={cls} />
-  return <StopIcon className={cls} />
+  return <CircleStopIcon className={cls} />
 }
 
 const KIND_ICON: Record<ToolResultKind, React.ComponentType<{ className?: string }>> = {

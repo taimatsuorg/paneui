@@ -23,7 +23,7 @@ test("workspace imports become registry aliases without changing item identifier
   assert.equal(publishPath("packages/ui/src/blocks/notion-editor/mdx.ts"), "registry/web/blocks/notion-editor/mdx.ts")
   assert.equal(publishPath(".agents/skills/paneui-design/SKILL.md"), "skills/paneui-design/SKILL.md")
   assert.equal(publishSource('import { Button } from "@paneui/ui/components/button"'), 'import { Button } from "@/registry/web/ui/button"')
-  assert.equal(publishSource('import { XIcon } from "kubai-icons-react/line"'), 'import { XIcon } from "kubai-icons-react/line"')
+  assert.equal(publishSource('import { XIcon } from "lucide-react"'), 'import { XIcon } from "lucide-react"')
   assert.ok(manifest.items.some((item) => item.name === "button"))
 })
 

@@ -14,7 +14,7 @@ import {
   SquareTerminalIcon,
   UserIcon,
   UsersIcon,
-} from "kubai-icons-react/line"
+} from "lucide-react"
 import { Avatar, AvatarFallback } from "@paneui/ui/components/avatar"
 import { Badge } from "@paneui/ui/components/badge"
 import { BrandIcon } from "@paneui/ui/components/brand-icon"
@@ -343,7 +343,7 @@ export const SKILL_EXAMPLES: Record<string, SkillExample> = {
     ),
     bad: (
       <Panel>
-        <NavRow icon={<InboxIcon variant="fill" />} label="Inbox" active />
+        <NavRow icon={<InboxIcon className="fill-current" />} label="Inbox" active />
         <NavRow icon={<CalendarIcon />} label="Calendar" />
         <NavRow icon={<TerminalIcon />} label="Terminal" />
       </Panel>

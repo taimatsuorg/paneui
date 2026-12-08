@@ -1,6 +1,6 @@
 "use client"
 
-import { CheckIcon, CopyIcon, LinkIcon } from "kubai-icons-react/line"
+import { CheckIcon, CopyIcon, LinkIcon } from "lucide-react"
 import { ActionSwapBlurButton } from "@paneui/ui/components/action-swap-blur"
 
 const INSTALL = "pnpm dlx shadcn@latest add @paneui/action-swap-blur"

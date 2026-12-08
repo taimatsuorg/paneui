@@ -1,4 +1,4 @@
-import { LogOutIcon } from "kubai-icons-react/line"
+import { LogOutIcon } from "lucide-react"
 import {
   AlertDialog,
   AlertDialogAction,

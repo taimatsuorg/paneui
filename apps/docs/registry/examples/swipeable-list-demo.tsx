@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { BookmarkIcon, CheckIcon, FlagIcon, MailIcon, TrashIcon } from "kubai-icons-react/line"
+import { BookmarkIcon, CheckIcon, FlagIcon, MailIcon, TrashIcon } from "lucide-react"
 import { SwipeableList, type SwipeableListItem } from "@paneui/ui/blocks/swipeable-list/swipeable-list"
 
 const avatar = (initials: string, hue: number) => (

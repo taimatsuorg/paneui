@@ -3,7 +3,7 @@
 import * as React from "react"
 import Link from "next/link"
 
-import { ArrowRightIcon, ArrowUpRightIcon, BellIcon } from "kubai-icons-react/line"
+import { ArrowRightIcon, ArrowUpRightIcon, BellIcon } from "lucide-react"
 import { GithubLogo, PaneuiLogo } from "@/components/brand/paneui-logo"
 import { categorySlug } from "@/components/docs/category-icons"
 import type { NavGroup } from "@/components/docs/docs-nav"
@@ -12,7 +12,6 @@ import { LanguageToggle } from "@/components/docs/language-toggle"
 import { LazyDemo } from "@/components/docs/lazy-demo"
 import { ThemeSegmentedControl } from "@/components/docs/theme-controls"
 import { WIDE_DEMOS, type GalleryItem } from "@/lib/gallery-types"
-import type { TemplateCard } from "@/components/pages/templates-overview-page"
 import { REGISTRY_NAME } from "@/lib/site-constants"
 import { T, useT } from "@/lib/site-locale"
 import { AvatarGroup, AvatarGroupCount } from "@paneui/ui/components/avatar"
@@ -32,21 +31,10 @@ import { cn } from "@paneui/ui/lib/utils"
 
 const GITHUB_URL = "https://github.com/taimatsuorg/paneui"
 
-const CATEGORY_EN: Record<string, string> = {
-  Foundations: "Primitives",
-}
+const CATEGORY_EN: Record<string, string> = {}
 
 const CATEGORY_ZH: Record<string, string> = {
-  Foundations: "基础组件",
-  Forms: "表单",
-  Overlays: "浮层",
-  Display: "展示",
-  Navigation: "导航",
-  Text: "文本",
-  Motion: "动效",
-  Data: "数据",
-  Agents: "助手",
-  Charts: "图表",
+  Components: "基础组件",
   Blocks: "组合组件",
 }
 
@@ -161,7 +149,6 @@ export function LandingPage({
 }: {
   groups: NavGroup[]
   gallery: { groups: { category: string; items: GalleryItem[] }[]; total: number }
-  templates: TemplateCard[]
 }) {
   const t = useT()
   const toast = useToast()
@@ -169,10 +156,7 @@ export function LandingPage({
   const [switchOn, setSwitchOn] = React.useState(true)
   const [checked, setChecked] = React.useState(true)
 
-  const streamGroups = React.useMemo(
-    () => gallery.groups.filter((g) => g.category !== "Templates"),
-    [gallery.groups]
-  )
+  const streamGroups = gallery.groups
 
   return (
     <div className="flex w-full flex-col gap-2 pb-8">

@@ -13,7 +13,7 @@ import {
   SparklesIcon,
   SquareTerminalIcon,
   TrashIcon,
-} from "kubai-icons-react/line"
+} from "lucide-react"
 import { cn } from "@paneui/ui/lib/utils"
 import {
   AppShell,

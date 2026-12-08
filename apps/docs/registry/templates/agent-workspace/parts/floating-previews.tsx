@@ -9,7 +9,7 @@ import {
   MaximizeIcon,
   PlusIcon,
   XIcon,
-} from "kubai-icons-react/line"
+} from "lucide-react"
 import { cn } from "@paneui/ui/lib/utils"
 import { Badge } from "@paneui/ui/components/badge"
 import { Button } from "@paneui/ui/components/button"
@@ -460,7 +460,7 @@ export function FloatingPreviews({
                   type="button"
                   aria-label={`Expand ${tab.title}`}
                   onClick={() => onExpandTab(tab)}
-                  className="relative inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors duration-150 outline-none hover:bg-fill-hover hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+                  className="relative inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-lg text-muted-foreground transition-colors duration-150 outline-none hover:bg-fill-hover hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <MaximizeIcon className="size-3" />
                 </button>
@@ -468,7 +468,7 @@ export function FloatingPreviews({
                   type="button"
                   aria-label={`Close ${tab.title}`}
                   onClick={() => onCloseTab(tab.id)}
-                  className="relative inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors duration-150 outline-none hover:bg-fill-hover hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+                  className="relative inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-lg text-muted-foreground transition-colors duration-150 outline-none hover:bg-fill-hover hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <XIcon className="size-3" />
                 </button>

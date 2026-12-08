@@ -178,11 +178,10 @@ so file icons line up under the folder icons at the same level.
 
 Two glyph families in one group look like two different products.
 
-Navigation, rails, docks, tab bars and palettes use the nav glyphs (`InboxIcon`, `CalendarDaysIcon`,
-`TerminalSquareIcon`), outline at rest like the controls beside them. A nav with a row fill (sidebar,
-rail) keeps the outline glyph when active; one without (a tab bar) swaps to the filled pair,
-`activeIcon={<InboxFilledIcon />}`. Icons come from `@/components/icons` only, 16px and muted in
-navigation.
+Navigation, rails, docks, tab bars and palettes use `*Icon` named imports from `lucide-react`
+(`InboxIcon`, `CalendarDaysIcon`, `SquareTerminalIcon`), outline at rest like the controls beside them.
+A nav with a row fill (sidebar, rail) keeps the outline glyph when active; one without (a tab bar) swaps to
+`<InboxIcon className="fill-current" />` via `activeIcon`, 16px and muted in navigation.
 
 ### 20. Use real brand marks for other products
 
@@ -280,7 +279,7 @@ would reach a neighbour; two targets never share pixels. Checkbox and radio alre
 An icon's side bearing adds space, so equal padding pushes the content off centre.
 
 Mark the glyph `data-icon="inline-start"` or `"inline-end"`; Button takes 2px off that side at every
-size. House icons are drawn optically centred (the play triangle sits right of centre), so don't
+size. Icons from `lucide-react` sit centred in the 24×24 viewBox, so don't
 nudge them with margins.
 
 ### 34. Outline images with a neutral hairline
@@ -329,23 +328,23 @@ controls never flip.
 A screen reader announces an unnamed icon button as "button" and nothing else.
 
 `aria-label` on the button, with the same text as its tooltip. Icons beside a label stay hidden from
-assistive tech (house icons already are).
+assistive tech (`lucide-react` sets `aria-hidden="true"` automatically when no accessible label is passed).
 
 ### 40. Match the icon stroke to the text weight
 
 A regular stroke beside semibold type looks faint, as if the icon were disabled.
 
-Line icons have two stroke tiers: regular, and bold at 1.2x (rounded 1.75 → 2.1, outline 1.6 → 1.92).
-Put `icon-bold` on semibold or bold text that holds icons (titles, Badge and section labels already
-carry it), or `weight="bold"` on a lone icon; `icon-regular` resets it inside. Medium text (buttons,
+Line icons have two stroke tiers driven by CSS (`:where(svg.lucide)` multiplies `1.75` by `var(--icon-stroke-scale, 1)`):
+regular (`1.75px`), and bold at 1.2x (`2.1px`). Put `icon-bold` on semibold or bold text that holds icons
+(titles, Badge and section labels already carry it); `icon-regular` resets it inside. Medium text (buttons,
 menu rows) stays regular.
 
 ### 41. Fill the active glyph where there's no row fill
 
 Colour alone is a weak signal for where you are, especially on a phone in sunlight.
 
-Nav glyphs are outline at rest. In a tab bar, which has no row fill, the active item shows the filled
-pair (`HomeFilledIcon` for `HomeIcon`) through `activeIcon`. Sidebars and rails mark the active row with
+Nav glyphs are outline at rest. In a tab bar, which has no row fill, the active item fills the active
+glyph (`<HomeIcon className="fill-current" />` for `HomeIcon`) through `activeIcon`. Sidebars and rails mark the active row with
 a fill, so their glyph stays outline.
 
 ### 42. Align text to the reading direction
