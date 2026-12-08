@@ -19,14 +19,15 @@ function Tabs({ className, ...props }: TabsPrimitive.Root.Props) {
 // A horizontal row that runs out of room scrolls sideways, its edges fading on the side with more.
 // A tab whose only child is an icon is square (give it an `aria-label`).
 const tabsListVariants = cva(
-  "relative z-0 inline-flex w-fit max-w-full shrink-0 items-center data-[orientation=horizontal]:overflow-x-auto data-[orientation=horizontal]:overscroll-x-contain data-[orientation=horizontal]:scrollbar-none data-[orientation=horizontal]:scroll-fade-x data-[orientation=vertical]:h-fit data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch",
+  "relative z-0 inline-flex w-fit max-w-full shrink-0 items-center [&:not([data-ready])>[data-slot=tabs-tab]]:transition-none data-[orientation=horizontal]:overflow-x-auto data-[orientation=horizontal]:overscroll-x-contain data-[orientation=horizontal]:scrollbar-none data-[orientation=horizontal]:scroll-fade-x data-[orientation=vertical]:h-fit data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch",
   {
     variants: {
       variant: {
-        default: "gap-0.5 bg-muted",
+        default:
+          "gap-0.5 bg-muted [&:has(>[data-slot=tabs-indicator][hidden])>[data-slot=tabs-tab][data-active]]:bg-background [&:has(>[data-slot=tabs-indicator][hidden])>[data-slot=tabs-tab][data-active]]:shadow-raised dark:[&:has(>[data-slot=tabs-indicator][hidden])>[data-slot=tabs-tab][data-active]]:bg-fill-active",
         underline:
-          "gap-1 shadow-[inset_0_-1px_0_var(--border)] data-[orientation=vertical]:gap-0.5 data-[orientation=vertical]:shadow-[inset_1px_0_0_var(--border)]",
-        ghost: "gap-0.5",
+          "gap-1 shadow-[inset_0_-1px_0_var(--border)] data-[orientation=vertical]:gap-0.5 data-[orientation=vertical]:shadow-[inset_1px_0_0_var(--border)] [&:has(>[data-slot=tabs-indicator][hidden])>[data-slot=tabs-tab][data-active]]:shadow-[inset_0_-2px_0_var(--foreground)]",
+        ghost: "gap-0.5 [&:has(>[data-slot=tabs-indicator][hidden])>[data-slot=tabs-tab][data-active]]:bg-secondary",
       },
       size: { xs: "", sm: "", default: "", lg: "" },
     },
@@ -91,12 +92,28 @@ function TabsList({ className, children, size = "default", variant = "default", 
   const s = size ?? "default"
   const v = variant ?? "default"
   const ctx = React.useMemo(() => ({ size: s, variant: v }), [s, v])
+  const [ready, setReady] = React.useState(false)
+
+  // Skip the mount/storage-restore slide so tabs snap synchronously, then animate user clicks.
+  React.useEffect(() => {
+    let f1 = 0
+    let f2 = 0
+    f1 = requestAnimationFrame(() => {
+      f2 = requestAnimationFrame(() => setReady(true))
+    })
+    return () => {
+      cancelAnimationFrame(f1)
+      cancelAnimationFrame(f2)
+    }
+  }, [])
+
   return (
     <TabsListContext.Provider value={ctx}>
       <TabsPrimitive.List
         data-slot="tabs-list"
         data-size={s}
         data-variant={v}
+        data-ready={ready ? "" : undefined}
         className={cn(tabsListVariants({ size: s, variant: v }), className)}
         {...props}
       >
@@ -104,7 +121,10 @@ function TabsList({ className, children, size = "default", variant = "default", 
         <TabsPrimitive.Indicator
           data-slot="tabs-indicator"
           className={cn(
-            "absolute top-0 left-0 -z-10 transition-[translate,width,height] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+            "absolute top-0 left-0 -z-10",
+            ready
+              ? "transition-[translate,width,height] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+              : "transition-none",
             v !== "underline" && "rounded-inner",
             indicatorClass[v]
           )}

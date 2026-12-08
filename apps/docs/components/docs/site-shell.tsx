@@ -147,7 +147,7 @@ export function SiteShell({ groups, children }: { groups: NavGroup[]; children: 
         {/* Content pane: unboxed Bento canvas on /, inset rounded container on /docs/* */}
         <div className="flex min-w-0 flex-1 flex-col">
           {isHome ? (
-            <main id="main" className="flex-1 p-2 md:p-3">
+            <main id="main" className="flex-1 p-1.5 md:p-2">
               {children}
             </main>
           ) : (

@@ -12,6 +12,7 @@ import { CommandGroup } from "@paneui/ui/components/command-copy"
 import { Button } from "@paneui/ui/components/button"
 import { Menu, MenuContent, MenuRadioGroup, MenuRadioItem, MenuTrigger } from "@paneui/ui/components/menu"
 import cliPackage from "@paneui/cli-metadata/package.json"
+import { PM_KEY } from "./package-manager-script"
 
 const MANAGERS = {
   pnpm: "pnpm dlx shadcn@latest",
@@ -31,8 +32,8 @@ const RUNNERS = {
   yarn: "yarn dlx",
   bun: "bunx",
 } as const satisfies Record<Manager, string>
-const PM_KEY = "package-manager"
 const isManager = (v: unknown): v is Manager => typeof v === "string" && v in MANAGERS
+const useIsomorphicLayoutEffect = typeof window !== "undefined" ? React.useLayoutEffect : React.useEffect
 
 /* One package-manager choice shared by every command block on the page (and remembered). */
 const listeners = new Set<() => void>()
@@ -43,17 +44,25 @@ function subscribe(fn: () => void) {
 }
 function setManager(pm: Manager) {
   current = pm
+  if (typeof document !== "undefined") document.documentElement.dataset.pm = pm
   try {
     localStorage.setItem(PM_KEY, pm)
   } catch {}
   listeners.forEach((fn) => fn())
 }
 export function usePackageManager() {
-  React.useEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     try {
-      const stored = localStorage.getItem(PM_KEY)
+      const stored = localStorage.getItem(PM_KEY) ?? document.documentElement.dataset.pm
       if (isManager(stored) && stored !== current) setManager(stored)
     } catch {}
+  }, [])
+  React.useEffect(() => {
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === PM_KEY && isManager(e.newValue) && e.newValue !== current) setManager(e.newValue)
+    }
+    window.addEventListener("storage", onStorage)
+    return () => window.removeEventListener("storage", onStorage)
   }, [])
   return React.useSyncExternalStore(
     subscribe,

@@ -5,6 +5,7 @@ import { T, type Localized } from "@/lib/site-locale"
 import * as React from "react"
 
 import { demos } from "@/components/docs/demos"
+import { categorySlug } from "@/components/docs/category-icons"
 import { DocHeading } from "@/components/docs/doc-heading"
 import { Inline } from "@/components/docs/doc-inline"
 import { DocFooter, DocHeader, DocLayout } from "@/components/docs/doc-layout"
@@ -225,7 +226,7 @@ export default function ComponentDocPage({ site, data }: { site: SiteProps; data
         <DocHeader
           href={`/docs/${name}`}
           eyebrow={item.category}
-          eyebrowHref={`/docs/components`}
+          eyebrowHref={`/#${categorySlug(item.category)}`}
           title={item.title}
           lede={doc?.summary ?? item.summary}
         >

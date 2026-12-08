@@ -1,194 +1,9 @@
-import type * as React from "react"
+"use client"
 
-import ApprovalCardDemo from "@/registry/examples/approval-card-demo"
-import BadgeDemo from "@/registry/examples/badge-demo"
-import ButtonDemo from "@/registry/examples/button-demo"
-import CardDemo from "@/registry/examples/card-demo"
-import ChatDemo from "@/registry/examples/chat-demo"
-import DialogDemo from "@/registry/examples/dialog-demo"
-import BrandIconDemo from "@/registry/examples/brand-icon-demo"
-import InputDemo from "@/registry/examples/input-demo"
-import LabelDemo from "@/registry/examples/label-demo"
-import MenuDemo from "@/registry/examples/menu-demo"
-import TooltipDemo from "@/registry/examples/tooltip-demo"
-import SelectDemo from "@/registry/examples/select-demo"
-import ToastDemo from "@/registry/examples/toast-demo"
-import PromptBarDemo from "@/registry/examples/prompt-bar-demo"
-import RecommendationCardDemo from "@/registry/examples/recommendation-card-demo"
-import SwitchDemo from "@/registry/examples/switch-demo"
-import TabsDemo from "@/registry/examples/tabs-demo"
-import TaskRowDemo from "@/registry/examples/task-row-demo"
-import TextareaDemo from "@/registry/examples/textarea-demo"
-import ThemeDemo from "@/registry/examples/theme-demo"
-import AppShellDemo from "@/registry/examples/app-shell-demo"
-import OverflowHintDemo from "@/registry/examples/overflow-hint-demo"
-import TerminalDemo from "@/registry/examples/terminal-demo"
-import ScrollAreaDemo from "@/registry/examples/scroll-area-demo"
-import TypesetDemo from "@/registry/examples/typeset-demo"
-import CodeBlockDemo from "@/registry/examples/code-block-demo"
-import CommandCopyDemo from "@/registry/examples/command-copy-demo"
-import WindowFrameDemo from "@/registry/examples/window-frame-demo"
-import CheckboxDemo from "@/registry/examples/checkbox-demo"
-import RadioDemo from "@/registry/examples/radio-demo"
-import StepperDemo from "@/registry/examples/stepper-demo"
-import SliderDemo from "@/registry/examples/slider-demo"
-import OtpInputDemo from "@/registry/examples/otp-input-demo"
-import PopoverDemo from "@/registry/examples/popover-demo"
-import ContextMenuDemo from "@/registry/examples/context-menu-demo"
-import DrawerDemo from "@/registry/examples/drawer-demo"
-import BottomSheetDemo from "@/registry/examples/bottom-sheet-demo"
-import CommandPaletteDemo from "@/registry/examples/command-palette-demo"
-import AlertDemo from "@/registry/examples/alert-demo"
-import CollapsibleDemo from "@/registry/examples/collapsible-demo"
-import AccordionDemo from "@/registry/examples/accordion-demo"
-import BreadcrumbDemo from "@/registry/examples/breadcrumb-demo"
-import TextRevealDemo from "@/registry/examples/text-reveal-demo"
-import TextShimmerDemo from "@/registry/examples/text-shimmer-demo"
-import TextScrambleDemo from "@/registry/examples/text-scramble-demo"
-import NumberTickerDemo from "@/registry/examples/number-ticker-demo"
-import AnimatedNumberDemo from "@/registry/examples/animated-number-demo"
-import MarqueeDemo from "@/registry/examples/marquee-demo"
-import ComboboxDemo from "@/registry/examples/combobox-demo"
-import MultiSelectDemo from "@/registry/examples/multi-select-demo"
-import LoaderDemo from "@/registry/examples/loader-demo"
-import ButtonStatefulDemo from "@/registry/examples/button-stateful-demo"
-import MagneticDemo from "@/registry/examples/magnetic-demo"
-import ExpandableControlDemo from "@/registry/examples/expandable-control-demo"
-import TextCascadeDemo from "@/registry/examples/text-cascade-demo"
-import ActionSwapBlurDemo from "@/registry/examples/action-swap-blur-demo"
-import ActionSwapRollDemo from "@/registry/examples/action-swap-roll-demo"
-import DigitSwapDemo from "@/registry/examples/digit-swap-demo"
-import SelectMorphDemo from "@/registry/examples/select-morph-demo"
-import PopoverMorphDemo from "@/registry/examples/popover-morph-demo"
-import MorphingModalDemo from "@/registry/examples/morphing-modal-demo"
-import SharedLayoutBgDemo from "@/registry/examples/shared-layout-bg-demo"
-import AspectRatioDemo from "@/registry/examples/aspect-ratio-demo"
-import ColorPickerDemo from "@/registry/examples/color-picker-demo"
-import DateRangePickerDemo from "@/registry/examples/date-range-picker-demo"
-import SortableStackDemo from "@/registry/examples/sortable-stack-demo"
-import RangeSliderInlineDemo from "@/registry/examples/range-slider-inline-demo"
-import PullToRefreshDemo from "@/registry/examples/pull-to-refresh-demo"
-import SmoothScrollDemo from "@/registry/examples/smooth-scroll-demo"
-import ScrollProgressDemo from "@/registry/examples/scroll-progress-demo"
-import ScrollToDemo from "@/registry/examples/scroll-to-demo"
-import ScrollRevealDemo from "@/registry/examples/scroll-reveal-demo"
-import ShaderBackgroundDemo from "@/registry/examples/shader-background-demo"
-import FileTreeDemo from "@/registry/examples/file-tree-demo"
-import PreviewRailDemo from "@/registry/examples/preview-rail-demo"
-import TableDemo from "@/registry/examples/table-demo"
-import TableEditableDemo from "@/registry/examples/table-editable-demo"
-import TableAsyncDemo from "@/registry/examples/table-async-demo"
-import MessageBubbleDemo from "@/registry/examples/message-bubble-demo"
-import MessageDemo from "@/registry/examples/message-demo"
-import MessageScrollerDemo from "@/registry/examples/message-scroller-demo"
-import AgentCodeBlockDemo from "@/registry/examples/agent-code-block-demo"
-import FileDiffDemo from "@/registry/examples/file-diff-demo"
-import ToolResultDemo from "@/registry/examples/tool-result-demo"
-import CitationsDemo from "@/registry/examples/citations-demo"
-import StreamingResponseDemo from "@/registry/examples/streaming-response-demo"
-import ImageGenerationDemo from "@/registry/examples/image-generation-demo"
-import ToolApprovalDemo from "@/registry/examples/tool-approval-demo"
-import AgentActivityDemo from "@/registry/examples/agent-activity-demo"
-import ReasoningTextDemo from "@/registry/examples/reasoning-text-demo"
-import AgentProgressDemo from "@/registry/examples/agent-progress-demo"
-import TodoListDemo from "@/registry/examples/todo-list-demo"
-import ChatAppDemo from "@/registry/examples/chat-app-demo"
-import TreemapDemo from "@/registry/examples/treemap-demo"
-import CandlestickChartDemo from "@/registry/examples/candlestick-chart-demo"
-import DonutChartDemo from "@/registry/examples/donut-chart-demo"
-import StatusBarDemo from "@/registry/examples/status-bar-demo"
-import CompositionChartDemo from "@/registry/examples/composition-chart-demo"
-import FunnelChartDemo from "@/registry/examples/funnel-chart-demo"
-import ChartUtilsDemo from "@/registry/examples/chart-utils-demo"
-import HeatCalendarDemo from "@/registry/examples/heat-calendar-demo"
-import NotificationStackDemo from "@/registry/examples/notification-stack-demo"
-import FeedbackWidgetDemo from "@/registry/examples/feedback-widget-demo"
-import ExpandableActionBarDemo from "@/registry/examples/expandable-action-bar-demo"
-import OverflowActionsDemo from "@/registry/examples/overflow-actions-demo"
-import MorphingSearchDemo from "@/registry/examples/morphing-search-demo"
-import ExpandableTabsDemo from "@/registry/examples/expandable-tabs-demo"
-import MorphingTabsDemo from "@/registry/examples/morphing-tabs-demo"
-import SwipeableListDemo from "@/registry/examples/swipeable-list-demo"
-import ThemeToggleDemo from "@/registry/examples/theme-toggle-demo"
-import ProjectFolderDemo from "@/registry/examples/project-folder-demo"
-import ProjectSidebarDemo from "@/registry/examples/project-sidebar-demo"
-import CardFolderDemo from "@/registry/examples/card-folder-demo"
-import AttachmentUploadDemo from "@/registry/examples/attachment-upload-demo"
-import FileUploadDemo from "@/registry/examples/file-upload-demo"
-import AvailabilitySchedulerDemo from "@/registry/examples/availability-scheduler-demo"
-import SignupFormDemo from "@/registry/examples/signup-form-demo"
-import AvatarDemo from "@/registry/examples/avatar-demo"
-import AvatarGeneratorDemo from "@/registry/examples/avatar-generator-demo"
+import type * as React from "react"
+import dynamic from "next/dynamic"
 
 import { TemplatePreview } from "./template-preview"
-import SearchButtonDemo from "@/registry/examples/search-button-demo"
-import SparklineDemo from "@/registry/examples/sparkline-demo"
-import TrendChartDemo from "@/registry/examples/trend-chart-demo"
-import BarListDemo from "@/registry/examples/bar-list-demo"
-import StatCardDemo from "@/registry/examples/stat-card-demo"
-import EmptyStateDemo from "@/registry/examples/empty-state-demo"
-import PageHeaderDemo from "@/registry/examples/page-header-demo"
-import UsageMeterDemo from "@/registry/examples/usage-meter-demo"
-import SettingsSectionDemo from "@/registry/examples/settings-section-demo"
-import FieldDemo from "@/registry/examples/field-demo"
-import PasswordInputDemo from "@/registry/examples/password-input-demo"
-import SegmentedControlDemo from "@/registry/examples/segmented-control-demo"
-import PaginationDemo from "@/registry/examples/pagination-demo"
-import WorkspaceSwitcherDemo from "@/registry/examples/workspace-switcher-demo"
-import UserMenuDemo from "@/registry/examples/user-menu-demo"
-import DataTableDemo from "@/registry/examples/data-table-demo"
-import ResizableDemo from "@/registry/examples/resizable-demo"
-import TabStripDemo from "@/registry/examples/tab-strip-demo"
-import TerminalViewDemo from "@/registry/examples/terminal-view-demo"
-import ThreadListItemDemo from "@/registry/examples/thread-list-item-demo"
-import TabBarDemo from "@/registry/examples/tab-bar-demo"
-import LocaleProviderDemo from "@/registry/examples/locale-provider-demo"
-import TimelineDemo from "@/registry/examples/timeline-demo"
-import WorkSummaryDemo from "@/registry/examples/work-summary-demo"
-import EditedFilesCardDemo from "@/registry/examples/edited-files-card-demo"
-import ModelPickerDemo from "@/registry/examples/model-picker-demo"
-import AgentComposerDemo from "@/registry/examples/agent-composer-demo"
-import ToggleGroupDemo from "@/registry/examples/toggle-group-demo"
-import ToolbarDemo from "@/registry/examples/toolbar-demo"
-import MenuListDemo from "@/registry/examples/menu-list-demo"
-import SwatchPickerDemo from "@/registry/examples/swatch-picker-demo"
-import NotionEditorDemo from "@/registry/examples/notion-editor-demo"
-import EmailEditorDemo from "@/registry/examples/email-editor-demo"
-import AlertDialogDemo from "@/registry/examples/alert-dialog-demo"
-import CommandDemo from "@/registry/examples/command-demo"
-import CalendarDemo from "@/registry/examples/calendar-demo"
-import DatePickerDemo from "@/registry/examples/date-picker-demo"
-import ProgressDemo from "@/registry/examples/progress-demo"
-import SkeletonDemo from "@/registry/examples/skeleton-demo"
-import OutlineDemo from "@/registry/examples/outline-demo"
-import CoverArtDemo from "@/registry/examples/cover-art-demo"
-import OgImageDemo from "@/registry/examples/og-image-demo"
-import SidebarNavDemo from "@/registry/examples/sidebar-nav-demo"
-import SimpleTableDemo from "@/registry/examples/simple-table-demo"
-import ComparisonTableDemo from "@/registry/examples/comparison-table-demo"
-import SchemaTreeDemo from "@/registry/examples/schema-tree-demo"
-import ImageZoomDemo from "@/registry/examples/image-zoom-demo"
-import BannerDemo from "@/registry/examples/banner-demo"
-import BottomStackDemo from "@/registry/examples/bottom-stack-demo"
-import ConsentBannerDemo from "@/registry/examples/consent-banner-demo"
-import MediaBarDemo from "@/registry/examples/media-bar-demo"
-import DiagramDemo from "@/registry/examples/diagram-demo"
-import MermaidDemo from "@/registry/examples/mermaid-demo"
-import LocaleSwitcherDemo from "@/registry/examples/locale-switcher-demo"
-import VersionSwitcherDemo from "@/registry/examples/version-switcher-demo"
-import EndpointDemo from "@/registry/examples/endpoint-demo"
-import ReasoningEffortDemo from "@/registry/examples/reasoning-effort-demo"
-import SeparatorDemo from "@/registry/examples/separator-demo"
-import KbdDemo from "@/registry/examples/kbd-demo"
-import InputOTPDemo from "@/registry/examples/input-otp-demo"
-import InputGroupDemo from "@/registry/examples/input-group-demo"
-import ButtonGroupDemo from "@/registry/examples/button-group-demo"
-import NativeSelectDemo from "@/registry/examples/native-select-demo"
-import MenubarDemo from "@/registry/examples/menubar-demo"
-import NavigationMenuDemo from "@/registry/examples/navigation-menu-demo"
-import CarouselDemo from "@/registry/examples/carousel-demo"
-import HoverCardDemo from "@/registry/examples/hover-card-demo"
-
 
 const SaasPreview = () => <TemplatePreview name="saas" />
 const VsCodePreview = () => <TemplatePreview name="vscode" />
@@ -199,197 +14,197 @@ const TeamChatPreview = () => <TemplatePreview name="team-chat" />
 const MuseBotPreview = () => <TemplatePreview name="muse-bot" />
 
 export const demos: Record<string, React.ComponentType> = {
-  "sparkline": SparklineDemo,
-  "search-button": SearchButtonDemo,
-  "trend-chart": TrendChartDemo,
-  "bar-list": BarListDemo,
-  "stat-card": StatCardDemo,
-  "empty-state": EmptyStateDemo,
-  "page-header": PageHeaderDemo,
-  "usage-meter": UsageMeterDemo,
-  "settings-section": SettingsSectionDemo,
-  "field": FieldDemo,
-  "password-input": PasswordInputDemo,
-  "segmented-control": SegmentedControlDemo,
-  "pagination": PaginationDemo,
-  "workspace-switcher": WorkspaceSwitcherDemo,
-  "user-menu": UserMenuDemo,
-  "data-table": DataTableDemo,
-  "resizable": ResizableDemo,
-  "tab-strip": TabStripDemo,
-  "terminal-view": TerminalViewDemo,
-  "thread-list-item": ThreadListItemDemo,
-  "tab-bar": TabBarDemo,
-  "locale-provider": LocaleProviderDemo,
-  "timeline": TimelineDemo,
-  "work-summary": WorkSummaryDemo,
-  "edited-files-card": EditedFilesCardDemo,
-  "model-picker": ModelPickerDemo,
-  "agent-composer": AgentComposerDemo,
-  saas: SaasPreview,
-  vscode: VsCodePreview,
+  "sparkline": dynamic(() => import("@/registry/examples/sparkline-demo"), { ssr: false }),
+  "search-button": dynamic(() => import("@/registry/examples/search-button-demo"), { ssr: false }),
+  "trend-chart": dynamic(() => import("@/registry/examples/trend-chart-demo"), { ssr: false }),
+  "bar-list": dynamic(() => import("@/registry/examples/bar-list-demo"), { ssr: false }),
+  "stat-card": dynamic(() => import("@/registry/examples/stat-card-demo"), { ssr: false }),
+  "empty-state": dynamic(() => import("@/registry/examples/empty-state-demo"), { ssr: false }),
+  "page-header": dynamic(() => import("@/registry/examples/page-header-demo"), { ssr: false }),
+  "usage-meter": dynamic(() => import("@/registry/examples/usage-meter-demo"), { ssr: false }),
+  "settings-section": dynamic(() => import("@/registry/examples/settings-section-demo"), { ssr: false }),
+  "field": dynamic(() => import("@/registry/examples/field-demo"), { ssr: false }),
+  "password-input": dynamic(() => import("@/registry/examples/password-input-demo"), { ssr: false }),
+  "segmented-control": dynamic(() => import("@/registry/examples/segmented-control-demo"), { ssr: false }),
+  "pagination": dynamic(() => import("@/registry/examples/pagination-demo"), { ssr: false }),
+  "workspace-switcher": dynamic(() => import("@/registry/examples/workspace-switcher-demo"), { ssr: false }),
+  "user-menu": dynamic(() => import("@/registry/examples/user-menu-demo"), { ssr: false }),
+  "data-table": dynamic(() => import("@/registry/examples/data-table-demo"), { ssr: false }),
+  "resizable": dynamic(() => import("@/registry/examples/resizable-demo"), { ssr: false }),
+  "tab-strip": dynamic(() => import("@/registry/examples/tab-strip-demo"), { ssr: false }),
+  "terminal-view": dynamic(() => import("@/registry/examples/terminal-view-demo"), { ssr: false }),
+  "thread-list-item": dynamic(() => import("@/registry/examples/thread-list-item-demo"), { ssr: false }),
+  "tab-bar": dynamic(() => import("@/registry/examples/tab-bar-demo"), { ssr: false }),
+  "locale-provider": dynamic(() => import("@/registry/examples/locale-provider-demo"), { ssr: false }),
+  "timeline": dynamic(() => import("@/registry/examples/timeline-demo"), { ssr: false }),
+  "work-summary": dynamic(() => import("@/registry/examples/work-summary-demo"), { ssr: false }),
+  "edited-files-card": dynamic(() => import("@/registry/examples/edited-files-card-demo"), { ssr: false }),
+  "model-picker": dynamic(() => import("@/registry/examples/model-picker-demo"), { ssr: false }),
+  "agent-composer": dynamic(() => import("@/registry/examples/agent-composer-demo"), { ssr: false }),
+  "saas": SaasPreview,
+  "vscode": VsCodePreview,
   "team-chat": TeamChatPreview,
   "muse-bot": MuseBotPreview,
-  terminal: TerminalDemo,
+  "terminal": dynamic(() => import("@/registry/examples/terminal-demo"), { ssr: false }),
   "agent-workspace": AgentWorkspacePreview,
-  docs: DocsTemplatePreview,
-  blog: BlogPreview,
-  theme: ThemeDemo,
-  typeset: TypesetDemo,
-  "scroll-area": ScrollAreaDemo,
-  "app-shell": AppShellDemo,
-  "window-frame": WindowFrameDemo,
-  "overflow-hint": OverflowHintDemo,
-  "brand-icon": BrandIconDemo,
-  button: ButtonDemo,
-  badge: BadgeDemo,
-  card: CardDemo,
-  input: InputDemo,
-  textarea: TextareaDemo,
-  label: LabelDemo,
-  switch: SwitchDemo,
-  tabs: TabsDemo,
-  dialog: DialogDemo,
-  menu: MenuDemo,
-  tooltip: TooltipDemo,
-  select: SelectDemo,
-  toast: ToastDemo,
-  "prompt-bar": PromptBarDemo,
-  chat: ChatDemo,
-  "approval-card": ApprovalCardDemo,
-  "task-row": TaskRowDemo,
-  "recommendation-card": RecommendationCardDemo,
-  "checkbox": CheckboxDemo,
-  "radio": RadioDemo,
-  "stepper": StepperDemo,
-  "slider": SliderDemo,
-  "otp-input": OtpInputDemo,
-  "popover": PopoverDemo,
-  "context-menu": ContextMenuDemo,
-  "drawer": DrawerDemo,
-  "bottom-sheet": BottomSheetDemo,
-  "command-palette": CommandPaletteDemo,
-  "alert": AlertDemo,
-  "collapsible": CollapsibleDemo,
-  "accordion": AccordionDemo,
-  "breadcrumb": BreadcrumbDemo,
-  "text-reveal": TextRevealDemo,
-  "text-shimmer": TextShimmerDemo,
-  "text-scramble": TextScrambleDemo,
-  "number-ticker": NumberTickerDemo,
-  "animated-number": AnimatedNumberDemo,
-  "marquee": MarqueeDemo,
-  "combobox": ComboboxDemo,
-  "multi-select": MultiSelectDemo,
-  "loader": LoaderDemo,
-  "button-stateful": ButtonStatefulDemo,
-  "magnetic": MagneticDemo,
-  "expandable-control": ExpandableControlDemo,
-  "text-cascade": TextCascadeDemo,
-  "action-swap-blur": ActionSwapBlurDemo,
-  "action-swap-roll": ActionSwapRollDemo,
-  "digit-swap": DigitSwapDemo,
-  "select-morph": SelectMorphDemo,
-  "popover-morph": PopoverMorphDemo,
-  "morphing-modal": MorphingModalDemo,
-  "shared-layout-bg": SharedLayoutBgDemo,
-  "aspect-ratio": AspectRatioDemo,
-  "color-picker": ColorPickerDemo,
-  "date-range-picker": DateRangePickerDemo,
-  "sortable-stack": SortableStackDemo,
-  "range-slider-inline": RangeSliderInlineDemo,
-  "pull-to-refresh": PullToRefreshDemo,
-  "smooth-scroll": SmoothScrollDemo,
-  "scroll-progress": ScrollProgressDemo,
-  "scroll-to": ScrollToDemo,
-  "scroll-reveal": ScrollRevealDemo,
-  "shader-background": ShaderBackgroundDemo,
-  "file-tree": FileTreeDemo,
-  "preview-rail": PreviewRailDemo,
-  "table": TableDemo,
-  "table-editable": TableEditableDemo,
-  "table-async": TableAsyncDemo,
-  "message-bubble": MessageBubbleDemo,
-  "message": MessageDemo,
-  "message-scroller": MessageScrollerDemo,
-  "agent-code-block": AgentCodeBlockDemo,
-  "code-block": CodeBlockDemo,
-  "command-copy": CommandCopyDemo,
-  "file-diff": FileDiffDemo,
-  "tool-result": ToolResultDemo,
-  "citations": CitationsDemo,
-  "streaming-response": StreamingResponseDemo,
-  "image-generation": ImageGenerationDemo,
-  "tool-approval": ToolApprovalDemo,
-  "agent-activity": AgentActivityDemo,
-  "reasoning-text": ReasoningTextDemo,
-  "agent-progress": AgentProgressDemo,
-  "todo-list": TodoListDemo,
-  "chat-app": ChatAppDemo,
-  "treemap": TreemapDemo,
-  "candlestick-chart": CandlestickChartDemo,
-  "donut-chart": DonutChartDemo,
-  "status-bar": StatusBarDemo,
-  "composition-chart": CompositionChartDemo,
-  "funnel-chart": FunnelChartDemo,
-  "chart-utils": ChartUtilsDemo,
-  "heat-calendar": HeatCalendarDemo,
-  "notification-stack": NotificationStackDemo,
-  "feedback-widget": FeedbackWidgetDemo,
-  "expandable-action-bar": ExpandableActionBarDemo,
-  "overflow-actions": OverflowActionsDemo,
-  "morphing-search": MorphingSearchDemo,
-  "expandable-tabs": ExpandableTabsDemo,
-  "morphing-tabs": MorphingTabsDemo,
-  "swipeable-list": SwipeableListDemo,
-  "theme-toggle": ThemeToggleDemo,
-  "project-folder": ProjectFolderDemo,
-  "project-sidebar": ProjectSidebarDemo,
-  "card-folder": CardFolderDemo,
-  "attachment-upload": AttachmentUploadDemo,
-  "file-upload": FileUploadDemo,
-  "availability-scheduler": AvailabilitySchedulerDemo,
-  "signup-form": SignupFormDemo,
-  avatar: AvatarDemo,
-  "avatar-generator": AvatarGeneratorDemo,
-  "toggle-group": ToggleGroupDemo,
-  "toolbar": ToolbarDemo,
-  "menu-list": MenuListDemo,
-  "swatch-picker": SwatchPickerDemo,
-  "notion-editor": NotionEditorDemo,
-  "email-editor": EmailEditorDemo,
-  "alert-dialog": AlertDialogDemo,
-  "command": CommandDemo,
-  "calendar": CalendarDemo,
-  "date-picker": DatePickerDemo,
-  "progress": ProgressDemo,
-  "skeleton": SkeletonDemo,
-  "separator": SeparatorDemo,
-  "outline": OutlineDemo,
-  "cover-art": CoverArtDemo,
-  "og-image": OgImageDemo,
-  "sidebar-nav": SidebarNavDemo,
-  "simple-table": SimpleTableDemo,
-  "comparison-table": ComparisonTableDemo,
-  "schema-tree": SchemaTreeDemo,
-  "image-zoom": ImageZoomDemo,
-  "banner": BannerDemo,
-  "bottom-stack": BottomStackDemo,
-  "consent-banner": ConsentBannerDemo,
-  "media-bar": MediaBarDemo,
-  "diagram": DiagramDemo,
-  "mermaid": MermaidDemo,
-  "locale-switcher": LocaleSwitcherDemo,
-  "version-switcher": VersionSwitcherDemo,
-  "endpoint": EndpointDemo,
-  "reasoning-effort": ReasoningEffortDemo,
-  "kbd": KbdDemo,
-  "input-otp": InputOTPDemo,
-  "input-group": InputGroupDemo,
-  "button-group": ButtonGroupDemo,
-  "native-select": NativeSelectDemo,
-  "menubar": MenubarDemo,
-  "navigation-menu": NavigationMenuDemo,
-  "carousel": CarouselDemo,
-  "hover-card": HoverCardDemo,
+  "docs": DocsTemplatePreview,
+  "blog": BlogPreview,
+  "theme": dynamic(() => import("@/registry/examples/theme-demo"), { ssr: false }),
+  "typeset": dynamic(() => import("@/registry/examples/typeset-demo"), { ssr: false }),
+  "scroll-area": dynamic(() => import("@/registry/examples/scroll-area-demo"), { ssr: false }),
+  "app-shell": dynamic(() => import("@/registry/examples/app-shell-demo"), { ssr: false }),
+  "window-frame": dynamic(() => import("@/registry/examples/window-frame-demo"), { ssr: false }),
+  "overflow-hint": dynamic(() => import("@/registry/examples/overflow-hint-demo"), { ssr: false }),
+  "brand-icon": dynamic(() => import("@/registry/examples/brand-icon-demo"), { ssr: false }),
+  "button": dynamic(() => import("@/registry/examples/button-demo"), { ssr: false }),
+  "badge": dynamic(() => import("@/registry/examples/badge-demo"), { ssr: false }),
+  "card": dynamic(() => import("@/registry/examples/card-demo"), { ssr: false }),
+  "input": dynamic(() => import("@/registry/examples/input-demo"), { ssr: false }),
+  "textarea": dynamic(() => import("@/registry/examples/textarea-demo"), { ssr: false }),
+  "label": dynamic(() => import("@/registry/examples/label-demo"), { ssr: false }),
+  "switch": dynamic(() => import("@/registry/examples/switch-demo"), { ssr: false }),
+  "tabs": dynamic(() => import("@/registry/examples/tabs-demo"), { ssr: false }),
+  "dialog": dynamic(() => import("@/registry/examples/dialog-demo"), { ssr: false }),
+  "menu": dynamic(() => import("@/registry/examples/menu-demo"), { ssr: false }),
+  "tooltip": dynamic(() => import("@/registry/examples/tooltip-demo"), { ssr: false }),
+  "select": dynamic(() => import("@/registry/examples/select-demo"), { ssr: false }),
+  "toast": dynamic(() => import("@/registry/examples/toast-demo"), { ssr: false }),
+  "prompt-bar": dynamic(() => import("@/registry/examples/prompt-bar-demo"), { ssr: false }),
+  "chat": dynamic(() => import("@/registry/examples/chat-demo"), { ssr: false }),
+  "approval-card": dynamic(() => import("@/registry/examples/approval-card-demo"), { ssr: false }),
+  "task-row": dynamic(() => import("@/registry/examples/task-row-demo"), { ssr: false }),
+  "recommendation-card": dynamic(() => import("@/registry/examples/recommendation-card-demo"), { ssr: false }),
+  "checkbox": dynamic(() => import("@/registry/examples/checkbox-demo"), { ssr: false }),
+  "radio": dynamic(() => import("@/registry/examples/radio-demo"), { ssr: false }),
+  "stepper": dynamic(() => import("@/registry/examples/stepper-demo"), { ssr: false }),
+  "slider": dynamic(() => import("@/registry/examples/slider-demo"), { ssr: false }),
+  "otp-input": dynamic(() => import("@/registry/examples/otp-input-demo"), { ssr: false }),
+  "popover": dynamic(() => import("@/registry/examples/popover-demo"), { ssr: false }),
+  "context-menu": dynamic(() => import("@/registry/examples/context-menu-demo"), { ssr: false }),
+  "drawer": dynamic(() => import("@/registry/examples/drawer-demo"), { ssr: false }),
+  "bottom-sheet": dynamic(() => import("@/registry/examples/bottom-sheet-demo"), { ssr: false }),
+  "command-palette": dynamic(() => import("@/registry/examples/command-palette-demo"), { ssr: false }),
+  "alert": dynamic(() => import("@/registry/examples/alert-demo"), { ssr: false }),
+  "collapsible": dynamic(() => import("@/registry/examples/collapsible-demo"), { ssr: false }),
+  "accordion": dynamic(() => import("@/registry/examples/accordion-demo"), { ssr: false }),
+  "breadcrumb": dynamic(() => import("@/registry/examples/breadcrumb-demo"), { ssr: false }),
+  "text-reveal": dynamic(() => import("@/registry/examples/text-reveal-demo"), { ssr: false }),
+  "text-shimmer": dynamic(() => import("@/registry/examples/text-shimmer-demo"), { ssr: false }),
+  "text-scramble": dynamic(() => import("@/registry/examples/text-scramble-demo"), { ssr: false }),
+  "number-ticker": dynamic(() => import("@/registry/examples/number-ticker-demo"), { ssr: false }),
+  "animated-number": dynamic(() => import("@/registry/examples/animated-number-demo"), { ssr: false }),
+  "marquee": dynamic(() => import("@/registry/examples/marquee-demo"), { ssr: false }),
+  "combobox": dynamic(() => import("@/registry/examples/combobox-demo"), { ssr: false }),
+  "multi-select": dynamic(() => import("@/registry/examples/multi-select-demo"), { ssr: false }),
+  "loader": dynamic(() => import("@/registry/examples/loader-demo"), { ssr: false }),
+  "button-stateful": dynamic(() => import("@/registry/examples/button-stateful-demo"), { ssr: false }),
+  "magnetic": dynamic(() => import("@/registry/examples/magnetic-demo"), { ssr: false }),
+  "expandable-control": dynamic(() => import("@/registry/examples/expandable-control-demo"), { ssr: false }),
+  "text-cascade": dynamic(() => import("@/registry/examples/text-cascade-demo"), { ssr: false }),
+  "action-swap-blur": dynamic(() => import("@/registry/examples/action-swap-blur-demo"), { ssr: false }),
+  "action-swap-roll": dynamic(() => import("@/registry/examples/action-swap-roll-demo"), { ssr: false }),
+  "digit-swap": dynamic(() => import("@/registry/examples/digit-swap-demo"), { ssr: false }),
+  "select-morph": dynamic(() => import("@/registry/examples/select-morph-demo"), { ssr: false }),
+  "popover-morph": dynamic(() => import("@/registry/examples/popover-morph-demo"), { ssr: false }),
+  "morphing-modal": dynamic(() => import("@/registry/examples/morphing-modal-demo"), { ssr: false }),
+  "shared-layout-bg": dynamic(() => import("@/registry/examples/shared-layout-bg-demo"), { ssr: false }),
+  "aspect-ratio": dynamic(() => import("@/registry/examples/aspect-ratio-demo"), { ssr: false }),
+  "color-picker": dynamic(() => import("@/registry/examples/color-picker-demo"), { ssr: false }),
+  "date-range-picker": dynamic(() => import("@/registry/examples/date-range-picker-demo"), { ssr: false }),
+  "sortable-stack": dynamic(() => import("@/registry/examples/sortable-stack-demo"), { ssr: false }),
+  "range-slider-inline": dynamic(() => import("@/registry/examples/range-slider-inline-demo"), { ssr: false }),
+  "pull-to-refresh": dynamic(() => import("@/registry/examples/pull-to-refresh-demo"), { ssr: false }),
+  "smooth-scroll": dynamic(() => import("@/registry/examples/smooth-scroll-demo"), { ssr: false }),
+  "scroll-progress": dynamic(() => import("@/registry/examples/scroll-progress-demo"), { ssr: false }),
+  "scroll-to": dynamic(() => import("@/registry/examples/scroll-to-demo"), { ssr: false }),
+  "scroll-reveal": dynamic(() => import("@/registry/examples/scroll-reveal-demo"), { ssr: false }),
+  "shader-background": dynamic(() => import("@/registry/examples/shader-background-demo"), { ssr: false }),
+  "file-tree": dynamic(() => import("@/registry/examples/file-tree-demo"), { ssr: false }),
+  "preview-rail": dynamic(() => import("@/registry/examples/preview-rail-demo"), { ssr: false }),
+  "table": dynamic(() => import("@/registry/examples/table-demo"), { ssr: false }),
+  "table-editable": dynamic(() => import("@/registry/examples/table-editable-demo"), { ssr: false }),
+  "table-async": dynamic(() => import("@/registry/examples/table-async-demo"), { ssr: false }),
+  "message-bubble": dynamic(() => import("@/registry/examples/message-bubble-demo"), { ssr: false }),
+  "message": dynamic(() => import("@/registry/examples/message-demo"), { ssr: false }),
+  "message-scroller": dynamic(() => import("@/registry/examples/message-scroller-demo"), { ssr: false }),
+  "agent-code-block": dynamic(() => import("@/registry/examples/agent-code-block-demo"), { ssr: false }),
+  "code-block": dynamic(() => import("@/registry/examples/code-block-demo"), { ssr: false }),
+  "command-copy": dynamic(() => import("@/registry/examples/command-copy-demo"), { ssr: false }),
+  "file-diff": dynamic(() => import("@/registry/examples/file-diff-demo"), { ssr: false }),
+  "tool-result": dynamic(() => import("@/registry/examples/tool-result-demo"), { ssr: false }),
+  "citations": dynamic(() => import("@/registry/examples/citations-demo"), { ssr: false }),
+  "streaming-response": dynamic(() => import("@/registry/examples/streaming-response-demo"), { ssr: false }),
+  "image-generation": dynamic(() => import("@/registry/examples/image-generation-demo"), { ssr: false }),
+  "tool-approval": dynamic(() => import("@/registry/examples/tool-approval-demo"), { ssr: false }),
+  "agent-activity": dynamic(() => import("@/registry/examples/agent-activity-demo"), { ssr: false }),
+  "reasoning-text": dynamic(() => import("@/registry/examples/reasoning-text-demo"), { ssr: false }),
+  "agent-progress": dynamic(() => import("@/registry/examples/agent-progress-demo"), { ssr: false }),
+  "todo-list": dynamic(() => import("@/registry/examples/todo-list-demo"), { ssr: false }),
+  "chat-app": dynamic(() => import("@/registry/examples/chat-app-demo"), { ssr: false }),
+  "treemap": dynamic(() => import("@/registry/examples/treemap-demo"), { ssr: false }),
+  "candlestick-chart": dynamic(() => import("@/registry/examples/candlestick-chart-demo"), { ssr: false }),
+  "donut-chart": dynamic(() => import("@/registry/examples/donut-chart-demo"), { ssr: false }),
+  "status-bar": dynamic(() => import("@/registry/examples/status-bar-demo"), { ssr: false }),
+  "composition-chart": dynamic(() => import("@/registry/examples/composition-chart-demo"), { ssr: false }),
+  "funnel-chart": dynamic(() => import("@/registry/examples/funnel-chart-demo"), { ssr: false }),
+  "chart-utils": dynamic(() => import("@/registry/examples/chart-utils-demo"), { ssr: false }),
+  "heat-calendar": dynamic(() => import("@/registry/examples/heat-calendar-demo"), { ssr: false }),
+  "notification-stack": dynamic(() => import("@/registry/examples/notification-stack-demo"), { ssr: false }),
+  "feedback-widget": dynamic(() => import("@/registry/examples/feedback-widget-demo"), { ssr: false }),
+  "expandable-action-bar": dynamic(() => import("@/registry/examples/expandable-action-bar-demo"), { ssr: false }),
+  "overflow-actions": dynamic(() => import("@/registry/examples/overflow-actions-demo"), { ssr: false }),
+  "morphing-search": dynamic(() => import("@/registry/examples/morphing-search-demo"), { ssr: false }),
+  "expandable-tabs": dynamic(() => import("@/registry/examples/expandable-tabs-demo"), { ssr: false }),
+  "morphing-tabs": dynamic(() => import("@/registry/examples/morphing-tabs-demo"), { ssr: false }),
+  "swipeable-list": dynamic(() => import("@/registry/examples/swipeable-list-demo"), { ssr: false }),
+  "theme-toggle": dynamic(() => import("@/registry/examples/theme-toggle-demo"), { ssr: false }),
+  "project-folder": dynamic(() => import("@/registry/examples/project-folder-demo"), { ssr: false }),
+  "project-sidebar": dynamic(() => import("@/registry/examples/project-sidebar-demo"), { ssr: false }),
+  "card-folder": dynamic(() => import("@/registry/examples/card-folder-demo"), { ssr: false }),
+  "attachment-upload": dynamic(() => import("@/registry/examples/attachment-upload-demo"), { ssr: false }),
+  "file-upload": dynamic(() => import("@/registry/examples/file-upload-demo"), { ssr: false }),
+  "availability-scheduler": dynamic(() => import("@/registry/examples/availability-scheduler-demo"), { ssr: false }),
+  "signup-form": dynamic(() => import("@/registry/examples/signup-form-demo"), { ssr: false }),
+  "avatar": dynamic(() => import("@/registry/examples/avatar-demo"), { ssr: false }),
+  "avatar-generator": dynamic(() => import("@/registry/examples/avatar-generator-demo"), { ssr: false }),
+  "toggle-group": dynamic(() => import("@/registry/examples/toggle-group-demo"), { ssr: false }),
+  "toolbar": dynamic(() => import("@/registry/examples/toolbar-demo"), { ssr: false }),
+  "menu-list": dynamic(() => import("@/registry/examples/menu-list-demo"), { ssr: false }),
+  "swatch-picker": dynamic(() => import("@/registry/examples/swatch-picker-demo"), { ssr: false }),
+  "notion-editor": dynamic(() => import("@/registry/examples/notion-editor-demo"), { ssr: false }),
+  "email-editor": dynamic(() => import("@/registry/examples/email-editor-demo"), { ssr: false }),
+  "alert-dialog": dynamic(() => import("@/registry/examples/alert-dialog-demo"), { ssr: false }),
+  "command": dynamic(() => import("@/registry/examples/command-demo"), { ssr: false }),
+  "calendar": dynamic(() => import("@/registry/examples/calendar-demo"), { ssr: false }),
+  "date-picker": dynamic(() => import("@/registry/examples/date-picker-demo"), { ssr: false }),
+  "progress": dynamic(() => import("@/registry/examples/progress-demo"), { ssr: false }),
+  "skeleton": dynamic(() => import("@/registry/examples/skeleton-demo"), { ssr: false }),
+  "separator": dynamic(() => import("@/registry/examples/separator-demo"), { ssr: false }),
+  "outline": dynamic(() => import("@/registry/examples/outline-demo"), { ssr: false }),
+  "cover-art": dynamic(() => import("@/registry/examples/cover-art-demo"), { ssr: false }),
+  "og-image": dynamic(() => import("@/registry/examples/og-image-demo"), { ssr: false }),
+  "sidebar-nav": dynamic(() => import("@/registry/examples/sidebar-nav-demo"), { ssr: false }),
+  "simple-table": dynamic(() => import("@/registry/examples/simple-table-demo"), { ssr: false }),
+  "comparison-table": dynamic(() => import("@/registry/examples/comparison-table-demo"), { ssr: false }),
+  "schema-tree": dynamic(() => import("@/registry/examples/schema-tree-demo"), { ssr: false }),
+  "image-zoom": dynamic(() => import("@/registry/examples/image-zoom-demo"), { ssr: false }),
+  "banner": dynamic(() => import("@/registry/examples/banner-demo"), { ssr: false }),
+  "bottom-stack": dynamic(() => import("@/registry/examples/bottom-stack-demo"), { ssr: false }),
+  "consent-banner": dynamic(() => import("@/registry/examples/consent-banner-demo"), { ssr: false }),
+  "media-bar": dynamic(() => import("@/registry/examples/media-bar-demo"), { ssr: false }),
+  "diagram": dynamic(() => import("@/registry/examples/diagram-demo"), { ssr: false }),
+  "mermaid": dynamic(() => import("@/registry/examples/mermaid-demo"), { ssr: false }),
+  "locale-switcher": dynamic(() => import("@/registry/examples/locale-switcher-demo"), { ssr: false }),
+  "version-switcher": dynamic(() => import("@/registry/examples/version-switcher-demo"), { ssr: false }),
+  "endpoint": dynamic(() => import("@/registry/examples/endpoint-demo"), { ssr: false }),
+  "reasoning-effort": dynamic(() => import("@/registry/examples/reasoning-effort-demo"), { ssr: false }),
+  "kbd": dynamic(() => import("@/registry/examples/kbd-demo"), { ssr: false }),
+  "input-otp": dynamic(() => import("@/registry/examples/input-otp-demo"), { ssr: false }),
+  "input-group": dynamic(() => import("@/registry/examples/input-group-demo"), { ssr: false }),
+  "button-group": dynamic(() => import("@/registry/examples/button-group-demo"), { ssr: false }),
+  "native-select": dynamic(() => import("@/registry/examples/native-select-demo"), { ssr: false }),
+  "menubar": dynamic(() => import("@/registry/examples/menubar-demo"), { ssr: false }),
+  "navigation-menu": dynamic(() => import("@/registry/examples/navigation-menu-demo"), { ssr: false }),
+  "carousel": dynamic(() => import("@/registry/examples/carousel-demo"), { ssr: false }),
+  "hover-card": dynamic(() => import("@/registry/examples/hover-card-demo"), { ssr: false }),
 }

@@ -6,7 +6,7 @@
 import { highlight as highlightCode } from "@paneui/ui/lib/highlight"
 
 import type { NavGroup } from "@/components/docs/docs-nav"
-import type { ComponentsGalleryData, GalleryGroup } from "@/components/pages/components-gallery-page"
+import type { ComponentsGalleryData, GalleryGroup } from "@/lib/gallery-types"
 import type { TemplateCard } from "@/components/pages/templates-overview-page"
 import type { DocNav } from "@/lib/doc-types"
 import { getGroups, getNavGroups, getPageItems, getPrevNext, lastUpdated } from "@/lib/docs"

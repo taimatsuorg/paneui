@@ -7,6 +7,7 @@ import "@/styles/fonts.css"
 import "@/styles/globals.css"
 
 import { siteLocaleScript } from "@/lib/site-locale-script"
+import { packageManagerScript } from "@/components/docs/package-manager-script"
 import { themeScript } from "@/components/docs/theme-script"
 import { ogImageSize } from "@paneui/ui/components/og-image"
 
@@ -46,6 +47,7 @@ const ogUrl = `${site}${base}/og.png`
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={ogUrl} />
     <script is:inline set:html={siteLocaleScript} />
+    <script is:inline set:html={packageManagerScript} />
     <script is:inline set:html={themeScript} />
   </head>
   <body class="antialiased">

@@ -6,376 +6,471 @@ import Link from "next/link"
 import {
   ArrowRightIcon,
   ArrowUpRightIcon,
-  BellIcon,
-  LayersIcon,
-  PaletteIcon,
-  ScanIcon,
-  TypeIcon,
+  CheckIcon,
+  CircleCheckIcon,
+  CircleDotIcon,
+  CircleXIcon,
+  InfoIcon,
+  SparklesIcon,
+  TriangleAlertIcon,
 } from "kubai-icons-react/line"
+import { categorySlug } from "@/components/docs/category-icons"
 import type { NavGroup } from "@/components/docs/docs-nav"
-import { InstallCommand } from "@/components/docs/install-command"
-import type { ComponentsGalleryData } from "@/components/pages/components-gallery-page"
+import { LazyDemo } from "@/components/docs/lazy-demo"
+import { WIDE_DEMOS, type GalleryItem } from "@/lib/gallery-types"
 import type { TemplateCard } from "@/components/pages/templates-overview-page"
-import { REGISTRY_NAME } from "@/lib/site-constants"
-import { T } from "@/lib/site-locale"
-import { Badge } from "@paneui/ui/components/badge"
+import { T, useT } from "@/lib/site-locale"
+import { AvatarGroup, AvatarGroupCount } from "@paneui/ui/components/avatar"
 import { Button } from "@paneui/ui/components/button"
 import { Checkbox } from "@paneui/ui/components/checkbox"
-import {
-  Dialog,
-  DialogClose,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@paneui/ui/components/dialog"
+import { GeneratedAvatar } from "@paneui/ui/components/generated-avatar"
 import { Input } from "@paneui/ui/components/input"
-import { Kbd } from "@paneui/ui/components/kbd"
 import { Label } from "@paneui/ui/components/label"
-import { Menu, MenuContent, MenuItem, MenuTrigger } from "@paneui/ui/components/menu"
-import { Progress } from "@paneui/ui/components/progress"
-import { SegmentedControl, SegmentedControlItem } from "@paneui/ui/components/segmented-control"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@paneui/ui/components/select"
-import {
-  SimpleTable,
-  SimpleTableBody,
-  SimpleTableCell,
-  SimpleTableHead,
-  SimpleTableHeader,
-  SimpleTableRow,
-} from "@paneui/ui/components/simple-table"
-import { Slider } from "@paneui/ui/components/slider"
 import { Switch } from "@paneui/ui/components/switch"
-import { Tabs, TabsList, TabsPanel, TabsTab } from "@paneui/ui/components/tabs"
-import { useToast } from "@paneui/ui/components/toast"
+import { TextShimmer } from "@paneui/ui/components/text-shimmer"
+import { cn } from "@paneui/ui/lib/utils"
 
+const CATEGORY_EN: Record<string, string> = {
+  Foundations: "Primitives",
+}
+
+const CATEGORY_ZH: Record<string, string> = {
+  Foundations: "基础组件",
+  Forms: "表单",
+  Overlays: "浮层",
+  Display: "展示",
+  Navigation: "导航",
+  Text: "文本",
+  Motion: "动效",
+  Data: "数据",
+  Agents: "助手",
+  Charts: "图表",
+  Blocks: "组合组件",
+}
+
+type BentoSpan = 4 | 6 | 8 | 12
+
+const COL_SPAN_CLASS: Record<BentoSpan, string> = {
+  4: "sm:col-span-1 lg:col-span-4",
+  6: "sm:col-span-1 lg:col-span-6",
+  8: "sm:col-span-2 lg:col-span-8",
+  12: "sm:col-span-2 lg:col-span-12",
+}
+
+const CHECKER_CELLS = [
+  { key: "0-0", solid: false, outlined: true },
+  { key: "0-1", solid: true, outlined: false },
+  { key: "0-2", solid: false, outlined: false },
+  { key: "0-3", solid: true, outlined: false },
+  { key: "0-4", solid: true, outlined: false },
+  { key: "0-5", solid: false, outlined: true },
+  { key: "1-0", solid: true, outlined: false },
+  { key: "1-1", solid: false, outlined: false },
+  { key: "1-2", solid: true, outlined: false },
+  { key: "1-3", solid: false, outlined: false },
+  { key: "1-4", solid: true, outlined: false },
+  { key: "1-5", solid: true, outlined: false },
+  { key: "2-0", solid: false, outlined: false },
+  { key: "2-1", solid: true, outlined: false },
+  { key: "2-2", solid: false, outlined: false },
+  { key: "2-3", solid: true, outlined: false },
+  { key: "2-4", solid: false, outlined: true },
+  { key: "2-5", solid: true, outlined: false },
+  { key: "3-0", solid: true, outlined: false },
+  { key: "3-1", solid: false, outlined: false },
+  { key: "3-2", solid: true, outlined: false },
+  { key: "3-3", solid: false, outlined: false },
+  { key: "3-4", solid: true, outlined: false },
+  { key: "3-5", solid: false, outlined: true },
+] as const
+
+const TEAM_SEEDS = ["aria", "leo", "maya", "sora"] as const
+
+const MENU_VIEWS = [
+  { id: "day", labelEn: "Day", labelZh: "日", shortcut: "D" },
+  { id: "week", labelEn: "Week", labelZh: "周", shortcut: "W" },
+  { id: "monthly", labelEn: "Monthly", labelZh: "月", shortcut: "M" },
+] as const
+
+const VERTICAL_STEPS = Array.from({ length: 9 }, (_, i) => i)
+
+function computeBentoSpans(items: readonly GalleryItem[]): BentoSpan[] {
+  const spans: BentoSpan[] = []
+  let i = 0
+  let row = 0
+
+  while (i < items.length) {
+    const remaining = items.length - i
+    const curWide = WIDE_DEMOS.has(items[i].name)
+    const nextWide = i + 1 < items.length && WIDE_DEMOS.has(items[i + 1].name)
+
+    if (remaining === 1) {
+      spans.push(12)
+      i += 1
+    } else if (curWide && nextWide) {
+      spans.push(6, 6)
+      i += 2
+    } else if (curWide) {
+      spans.push(8, 4)
+      i += 2
+    } else if (nextWide) {
+      spans.push(4, 8)
+      i += 2
+    } else if (remaining === 2 || remaining === 4) {
+      spans.push(6, 6)
+      i += 2
+    } else if (row % 2 === 1 && remaining >= 4) {
+      spans.push(6, 6)
+      i += 2
+    } else {
+      spans.push(4, 4, 4)
+      i += 3
+    }
+    row += 1
+  }
+
+  return spans
+}
+
+/**
+ * Clean Bento showcase card on bg-card with subtle hover elevation and optional corner docs link.
+ */
 function BentoTile({
-  title,
   href,
+  label,
   children,
   className = "",
 }: {
-  title?: React.ReactNode
   href?: string
+  label?: React.ReactNode
   children: React.ReactNode
   className?: string
 }) {
   return (
     <section
-      className={`flex flex-col justify-between gap-4 rounded-3xl bg-surface-recessed p-5 shadow-raised ${className}`}
+      className={cn(
+        "group/tile relative flex min-w-0 flex-col items-center justify-center overflow-hidden rounded-3xl bg-card p-6 shadow-raised transition-shadow duration-150 hover:shadow-raised-hover",
+        className
+      )}
     >
-      {(title || href) && (
-        <header className="flex items-center justify-between gap-2">
-          {title ? <h2 className="text-ui font-medium text-muted-foreground text-balance">{title}</h2> : <span />}
-          {href && (
-            <Link
-              href={href}
-              className="inline-flex items-center gap-1 rounded-control-sm px-1.5 py-0.5 text-ui-xs font-medium text-muted-foreground transition-colors outline-none hover:bg-fill-hover hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              <T en="Docs" zh="文档" />
-              <ArrowUpRightIcon className="size-3 rtl:-scale-x-100" />
-            </Link>
-          )}
-        </header>
+      {href && (
+        <Link
+          href={href}
+          aria-label={typeof label === "string" ? label : undefined}
+          className="absolute top-3 end-3 z-10 inline-flex items-center gap-1 rounded-control-sm px-2 py-1 text-ui-xs font-medium text-muted-foreground opacity-0 transition-opacity duration-150 outline-none group-hover/tile:opacity-100 group-focus-within/tile:opacity-100 pointer-coarse:opacity-100 hover:bg-fill-hover hover:text-foreground focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          {label}
+          <ArrowUpRightIcon className="size-3 rtl:-scale-x-100" />
+        </Link>
       )}
       {children}
     </section>
   )
 }
 
-const MODELS = [
-  { value: "balanced", label: "Balanced" },
-  { value: "fast", label: "Fast" },
-  { value: "deep", label: "Deep reasoning" },
-]
-
-const TABLE_ROWS = [
-  { token: "--shell", light: "97.3% L", dark: "0% L", role: "App frame" },
-  { token: "--surface-recessed", light: "99.1% L", dark: "17.8% L", role: "Content panel" },
-  { token: "--card", light: "100% L", dark: "21.3% L", role: "Elevated surface" },
-  { token: "--primary", light: "14% L", dark: "96% L", role: "Primary action" },
-]
-
-const SWATCHES: { name: string; swatchClass: string }[] = [
-  { name: "Shell", swatchClass: "bg-shell" },
-  { name: "Recessed", swatchClass: "bg-surface-recessed" },
-  { name: "Card", swatchClass: "bg-card" },
-  { name: "Primary", swatchClass: "bg-primary" },
-  { name: "Info", swatchClass: "bg-info" },
-  { name: "Success", swatchClass: "bg-success" },
-  { name: "Warning", swatchClass: "bg-warning" },
-  { name: "Destructive", swatchClass: "bg-destructive" },
-]
-
-const FOUNDATIONS_LINKS = [
-  { href: "/docs/colors", title: "Colors", icon: PaletteIcon },
-  { href: "/docs/typography", title: "Typography", icon: TypeIcon },
-  { href: "/docs/radius", title: "Radius", icon: ScanIcon },
-  { href: "/docs/shadows", title: "Shadows", icon: LayersIcon },
-] as const
-
 /**
- * Interactive Bento overview rendered inside SiteShell on bg-shell.
+ * Downward-scrolling Bento showcase: iconic 3-band design system matrix above the fold followed
+ * by a categorized component Bento card stream on the unboxed bg-shell canvas.
  */
 export function LandingPage({
   gallery,
-  templates,
 }: {
   groups: NavGroup[]
-  gallery: ComponentsGalleryData
+  gallery: { groups: { category: string; items: GalleryItem[] }[]; total: number }
   templates: TemplateCard[]
 }) {
-  const toast = useToast()
-  const [period, setPeriod] = React.useState("monthly")
-  const [enabled, setEnabled] = React.useState(true)
-  const [checked, setChecked] = React.useState(true)
-  const [sliderValue, setSliderValue] = React.useState(64)
+  const t = useT()
+  const [activeStep, setActiveStep] = React.useState(4)
+  const [checkOne, setCheckOne] = React.useState(false)
+  const [checkTwo, setCheckTwo] = React.useState(true)
+  const [menuView, setMenuView] = React.useState<(typeof MENU_VIEWS)[number]["id"]>("monthly")
+  const [showWeekends, setShowWeekends] = React.useState(false)
+  const [showWeekNumbers, setShowWeekNumbers] = React.useState(false)
 
-  const componentTotal = gallery.total - (gallery.groups.find((g) => g.category === "Templates")?.items.length ?? 0)
+  const streamGroups = React.useMemo(
+    () => gallery.groups.filter((g) => g.category !== "Templates"),
+    [gallery.groups]
+  )
 
   return (
-    <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-2 md:grid-cols-6 xl:grid-cols-12">
-      {/* 1. Intro / Quick start */}
-      <BentoTile className="md:col-span-6 xl:col-span-7">
-        <div className="flex flex-col gap-3">
-          <div className="flex items-center gap-2">
-            <Badge variant="primary" size="sm">
-              v3.0
-            </Badge>
-            <span className="text-ui-xs font-medium text-muted-foreground tabular-nums">
-              <T en={`${componentTotal} components · ${templates.length} templates`} zh={`${componentTotal} 个组件 · ${templates.length} 个模板`} />
-            </span>
+    <div className="flex w-full flex-col gap-2 pb-8">
+      {/* Above-the-fold 3-band Bento hero matrix */}
+      <div className="grid grid-cols-1 gap-2 md:grid-cols-12">
+        {/* Band 1 */}
+        <BentoTile href="/docs/input" label="Input" className="min-h-60 md:col-span-6 lg:col-span-5">
+          <div className="flex w-full max-w-60 flex-col gap-2">
+            <Label htmlFor="bento-workspace">
+              <T en="Workspace name" zh="工作区名称" />
+            </Label>
+            <Input id="bento-workspace" placeholder="Acme Inc." />
           </div>
-          <h1 className="font-heading text-2xl font-semibold tracking-tight text-balance sm:text-3xl">
-            <T en="React components tuned for desktop density." zh="面向高密度应用界面的 React 组件库。" />
-          </h1>
-          <p className="max-w-xl text-ui-lg text-pretty text-muted-foreground">
-            <T
-              en="Accessible headless primitives, semantic tokens, inset hairline shadows, and source installed cleanly into your app."
-              zh="基于无障碍原语与语义化变量构建，源码直接安装到你的项目中，开箱即可修改。"
-            />
-          </p>
-        </div>
-        <div className="flex flex-col gap-3 pt-2">
-          <InstallCommand args={`add @${REGISTRY_NAME}/theme @${REGISTRY_NAME}/button`} />
-          <div className="flex flex-wrap items-center gap-2">
-            <Button size="sm" nativeButton={false} render={<Link href="/docs" />}>
-              <T en="Get started" zh="开始使用" />
-              <ArrowRightIcon data-icon="inline-end" className="rtl:-scale-x-100" />
-            </Button>
-            <Button variant="outline" size="sm" nativeButton={false} render={<Link href="/docs/components" />}>
-              <T en="Browse components" zh="浏览组件" />
-            </Button>
-          </div>
-        </div>
-      </BentoTile>
+        </BentoTile>
 
-      {/* 2. Surface Palette & Semantic Colors */}
-      <BentoTile title={<T en="Colors" zh="颜色系统" />} href="/docs/colors" className="md:col-span-6 xl:col-span-5">
-        <div className="grid grid-cols-4 gap-2">
-          {SWATCHES.map((s) => (
-            <div key={s.name} className="frame-lg frame-p-0.5 flex flex-col gap-1.5 bg-card shadow-raised">
-              <div className={`h-11 w-full rounded-inner ${s.swatchClass} shadow-border`} />
-              <span className="truncate px-1 pb-0.5 text-ui-xs font-medium text-muted-foreground">{s.name}</span>
+        <BentoTile href="/docs/button" label="Button" className="min-h-60 md:col-span-6 lg:col-span-3">
+          <Button variant="outline" size="sm" nativeButton={false} render={<Link href="/docs/button" />}>
+            <T en="Button" zh="按钮" />
+            <ArrowRightIcon data-icon="inline-end" className="rtl:-scale-x-100" />
+          </Button>
+        </BentoTile>
+
+        <div className="flex flex-col gap-2 md:col-span-12 lg:col-span-4">
+          <BentoTile href="/docs/typography" label="Typography" className="min-h-29 flex-1 py-4">
+            <div className="flex flex-col items-center gap-2 text-center">
+              <span className="inline-flex items-center gap-1 rounded-control-sm bg-foreground px-2 py-0.5 text-ui-xs font-medium text-background">
+                <T en="Font family Newsreader" zh="字体 Newsreader" />
+              </span>
+              <p className="font-serif text-ui-lg text-foreground text-pretty">
+                <T
+                  en={
+                    <>
+                      The quick brown fox{" "}
+                      <mark className="rounded-xs bg-info-subtle px-0.5 text-foreground shadow-[inset_0_0_0_1px_var(--info-border)]">
+                        jumps
+                      </mark>{" "}
+                      over the lazy dog
+                    </>
+                  }
+                  zh={
+                    <>
+                      字体排版与
+                      <mark className="rounded-xs bg-info-subtle px-0.5 text-foreground shadow-[inset_0_0_0_1px_var(--info-border)]">
+                        高亮标注
+                      </mark>
+                      呈现
+                    </>
+                  }
+                />
+              </p>
             </div>
-          ))}
-        </div>
-        <div className="flex flex-wrap items-center gap-1.5 pt-1">
-          <Badge variant="primary" size="sm">Primary</Badge>
-          <Badge variant="success" size="sm">Success</Badge>
-          <Badge variant="warning" size="sm">Warning</Badge>
-          <Badge variant="destructive" size="sm">Destructive</Badge>
-        </div>
-      </BentoTile>
+          </BentoTile>
 
-      {/* 3. Actions & Selection Controls */}
-      <BentoTile title={<T en="Button & Controls" zh="按钮与开关" />} href="/docs/button" className="md:col-span-3 xl:col-span-4">
-        <div className="flex flex-wrap items-center gap-2">
-          <Button size="sm">Primary</Button>
-          <Button variant="outline" size="sm">Outline</Button>
-          <Button variant="secondary" size="sm">Secondary</Button>
-          <Button variant="destructive" size="sm">Delete</Button>
-        </div>
-        <div className="flex items-center justify-between gap-4 rounded-xl bg-card px-3.5 py-2.5 shadow-raised">
-          <Label htmlFor="bento-switch" className="cursor-pointer text-ui font-medium">
-            <T en="Instant sync" zh="实时同步" />
-          </Label>
-          <Switch id="bento-switch" checked={enabled} onCheckedChange={setEnabled} />
-        </div>
-        <div className="flex items-center justify-between gap-4 rounded-xl bg-card px-3.5 py-2.5 shadow-raised">
-          <label htmlFor="bento-check" className="flex cursor-pointer items-center gap-2.5 text-ui">
-            <Checkbox id="bento-check" checked={checked} onCheckedChange={(v) => setChecked(Boolean(v))} />
-            <span><T en="Enable keyboard shortcuts" zh="启用键盘快捷键" /></span>
-          </label>
-          <Kbd size="sm">⌘K</Kbd>
-        </div>
-      </BentoTile>
-
-      {/* 4. Inputs & Select */}
-      <BentoTile title={<T en="Forms & Select" zh="表单与选择" />} href="/docs/input" className="md:col-span-3 xl:col-span-4">
-        <div className="flex flex-col gap-3">
-          <div className="flex flex-col gap-1.5">
-            <Label htmlFor="bento-project"><T en="Workspace name" zh="工作区名称" /></Label>
-            <Input id="bento-project" defaultValue="paneui-desktop" />
-          </div>
-          <div className="flex flex-col gap-1.5">
-            <Label><T en="Model" zh="模型" /></Label>
-            <Select items={MODELS} defaultValue="balanced">
-              <SelectTrigger>
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {MODELS.map((m) => (
-                  <SelectItem key={m.value} value={m.value}>
-                    {m.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-        </div>
-      </BentoTile>
-
-      {/* 5. Segmented Control, Tabs & Progress */}
-      <BentoTile title={<T en="Navigation & Feedback" zh="切换与进度" />} href="/docs/segmented-control" className="md:col-span-6 xl:col-span-4">
-        <div className="flex flex-col gap-3">
-          <SegmentedControl size="sm" value={period} onValueChange={setPeriod} aria-label="Billing interval">
-            <SegmentedControlItem value="monthly"><T en="Monthly" zh="按月" /></SegmentedControlItem>
-            <SegmentedControlItem value="yearly"><T en="Yearly" zh="按年" /></SegmentedControlItem>
-          </SegmentedControl>
-          <Tabs defaultValue="preview">
-            <TabsList>
-              <TabsTab value="preview"><T en="Preview" zh="预览" /></TabsTab>
-              <TabsTab value="tokens"><T en="Tokens" zh="变量" /></TabsTab>
-            </TabsList>
-            <TabsPanel value="preview" className="pt-2 text-ui text-muted-foreground">
-              <T en="Concentric corners and balanced optical weight." zh="同心圆角与紧凑的视觉密度。" />
-            </TabsPanel>
-            <TabsPanel value="tokens" className="pt-2 text-ui text-muted-foreground">
-              <T en="103 semantic roles calibrated for light and dark." zh="103 个语义色与阴影变量适配浅深双模式。" />
-            </TabsPanel>
-          </Tabs>
-          <div className="flex flex-col gap-2 pt-1">
-            <div className="flex items-center justify-between text-ui-xs text-muted-foreground tabular-nums">
-              <span><T en="Density slider" zh="密度滑块" /></span>
-              <span>{sliderValue}%</span>
+          <BentoTile href="/docs/text-shimmer" label="Text Shimmer" className="min-h-29 flex-1 py-4">
+            <div className="inline-flex items-center gap-2.5 rounded-full bg-linear-to-r from-surface-recessed via-info-subtle/70 to-primary/10 px-4 py-1.5 shadow-raised">
+              <span className="text-ui-xs font-medium">
+                <TextShimmer duration={2.4}>
+                  {t({ en: "Investigating the root cause", zh: "正在排查根本原因" })}
+                </TextShimmer>
+              </span>
+              <span className="text-ui-xs text-muted-foreground tabular-nums">1m 36s</span>
             </div>
-            <Slider value={sliderValue} onValueChange={(v) => setSliderValue(Array.isArray(v) ? v[0] : v)} aria-label="Density" />
-            <Progress value={sliderValue} size="sm" aria-label="Completion" />
-          </div>
+          </BentoTile>
         </div>
-      </BentoTile>
 
-      {/* 6. Overlays: Dialog, Menu & Toast */}
-      <BentoTile title={<T en="Overlays & Toasts" zh="弹窗与通知" />} href="/docs/dialog" className="md:col-span-3 xl:col-span-4">
-        <p className="text-ui text-pretty text-muted-foreground">
-          <T en="Test live modal dialogs, contextual menus, and transient toast alerts." zh="直接体验对话框、菜单及轻提示的交互效果。" />
-        </p>
-        <div className="flex flex-wrap items-center gap-2 pt-1">
-          <Dialog>
-            <DialogTrigger render={<Button variant="outline" size="sm" />}>
-              <T en="Open dialog" zh="打开弹窗" />
-            </DialogTrigger>
-            <DialogContent>
-              <DialogHeader>
-                <DialogTitle><T en="Publish changes?" zh="发布当前更改？" /></DialogTitle>
-                <DialogDescription>
-                  <T en="Updated design tokens apply immediately across light and dark mode." zh="更新后的设计变量将同步生效于浅色与深色模式。" />
-                </DialogDescription>
-              </DialogHeader>
-              <DialogFooter>
-                <DialogClose render={<Button variant="secondary" />}><T en="Cancel" zh="取消" /></DialogClose>
-                <DialogClose render={<Button />}><T en="Publish" zh="发布" /></DialogClose>
-              </DialogFooter>
-            </DialogContent>
-          </Dialog>
+        {/* Band 2 */}
+        <BentoTile href="/docs/slider" label="Slider" className="min-h-72 md:col-span-4 lg:col-span-3">
+          <div role="group" aria-label={t({ en: "Progress steps", zh: "进度节点" })} className="flex flex-col items-center gap-2">
+            {VERTICAL_STEPS.map((step) => {
+              const selected = step === activeStep
+              const endpoint = step === 0 || step === VERTICAL_STEPS.length - 1
+              return (
+                <button
+                  key={step}
+                  type="button"
+                  aria-label={t({ en: `Step ${step + 1}`, zh: `步骤 ${step + 1}` })}
+                  aria-pressed={selected}
+                  onClick={() => setActiveStep(step)}
+                  className="relative flex size-3.5 cursor-pointer items-center justify-center rounded-full outline-none after:absolute after:-inset-1.5 focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  {selected ? (
+                    <span className="size-2.5 rounded-full bg-info ring-4 ring-info/20" />
+                  ) : endpoint ? (
+                    <span className="size-3 rounded-full bg-surface-recessed shadow-border flex items-center justify-center">
+                      <span className="size-1 rounded-full bg-muted-foreground/60" />
+                    </span>
+                  ) : (
+                    <span className="size-1 rounded-full bg-muted-foreground/45" />
+                  )}
+                </button>
+              )
+            })}
+          </div>
+        </BentoTile>
 
-          <Menu>
-            <MenuTrigger render={<Button variant="secondary" size="sm" />}>
-              <T en="Actions" zh="操作菜单" />
-            </MenuTrigger>
-            <MenuContent align="start">
-              <MenuItem onClick={() => toast.add({ title: "Copied install command", type: "success" })}>
-                <T en="Copy CLI command" zh="复制安装命令" />
-              </MenuItem>
-              <MenuItem onClick={() => toast.add({ title: "Opened documentation" })}>
-                <T en="View API reference" zh="查看 API 参考" />
-              </MenuItem>
-            </MenuContent>
-          </Menu>
-
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={() =>
-              toast.add({
-                title: "Build succeeded",
-                description: "All contrast and radius gates passed.",
-                type: "success",
-              })
-            }
+        <BentoTile className="min-h-72 md:col-span-8 lg:col-span-6">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-x-0 top-1/2 flex -translate-y-1/2 flex-col gap-3"
           >
-            <BellIcon data-icon="inline-start" />
-            <T en="Show toast" zh="触发提示" />
-          </Button>
-        </div>
-      </BentoTile>
-
-      {/* 7. Tokens Table */}
-      <BentoTile title={<T en="Token Architecture" zh="令牌结构" />} href="/docs/shadows" className="md:col-span-3 xl:col-span-4">
-        <div className="overflow-x-auto rounded-xl bg-card shadow-raised">
-          <SimpleTable>
-            <SimpleTableHeader>
-              <SimpleTableRow>
-                <SimpleTableHead>Token</SimpleTableHead>
-                <SimpleTableHead>Light</SimpleTableHead>
-                <SimpleTableHead>Dark</SimpleTableHead>
-              </SimpleTableRow>
-            </SimpleTableHeader>
-            <SimpleTableBody>
-              {TABLE_ROWS.map((r) => (
-                <SimpleTableRow key={r.token}>
-                  <SimpleTableCell variant="code">{r.token}</SimpleTableCell>
-                  <SimpleTableCell variant="code-muted">{r.light}</SimpleTableCell>
-                  <SimpleTableCell variant="code-muted">{r.dark}</SimpleTableCell>
-                </SimpleTableRow>
-              ))}
-            </SimpleTableBody>
-          </SimpleTable>
-        </div>
-      </BentoTile>
-
-      {/* 8. Foundations & Templates Quick Grid */}
-      <BentoTile title={<T en="Foundations & Templates" zh="设计基础与模板" />} href="/docs/templates" className="md:col-span-6 xl:col-span-4">
-        <div className="grid grid-cols-2 gap-2">
-          {FOUNDATIONS_LINKS.map((item) => {
-            const Icon = item.icon
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="flex items-center gap-2.5 rounded-xl bg-card px-3 py-2.5 text-ui font-medium shadow-raised transition-colors outline-none hover:bg-fill-hover focus-visible:ring-2 focus-visible:ring-ring"
-              >
-                <Icon className="size-4 shrink-0 text-muted-foreground" />
-                <span>{item.title}</span>
-              </Link>
-            )
-          })}
-        </div>
-        <div className="flex items-center justify-between rounded-xl bg-card px-3.5 py-2.5 shadow-raised">
-          <div className="flex min-w-0 flex-col">
-            <span className="text-ui font-medium"><T en="Full-page templates" zh="整页应用模板" /></span>
-            <span className="truncate text-ui-xs text-muted-foreground">
-              {templates.slice(0, 4).map((tpl) => tpl.title).join(", ")}
-            </span>
+            <div className="h-6 w-full bg-linear-to-r from-transparent via-info-subtle/65 to-transparent" />
+            <div className="h-6 w-full bg-linear-to-r from-transparent via-info-subtle/65 to-transparent" />
           </div>
-          <Button variant="secondary" size="xs" nativeButton={false} render={<Link href="/docs/templates" />}>
-            <T en="Explore" zh="查看" />
-          </Button>
+          <h1 className="relative z-10 text-center font-heading text-4xl leading-[1.08] font-semibold tracking-tight text-balance text-foreground sm:text-5xl">
+            PaneUI
+            <br />
+            <T en="Design System" zh="设计系统" />
+          </h1>
+        </BentoTile>
+
+        <div className="flex flex-col gap-2 sm:flex-row md:col-span-12 lg:col-span-3 lg:flex-col">
+          <BentoTile href="/docs/checkbox" label="Checkbox" className="min-h-24 flex-1 py-4 lg:flex-none">
+            <div className="flex items-center gap-3">
+              <Checkbox
+                aria-label={t({ en: "First option", zh: "第一项" })}
+                checked={checkOne}
+                onCheckedChange={(v) => setCheckOne(Boolean(v))}
+              />
+              <Checkbox
+                aria-label={t({ en: "Second option", zh: "第二项" })}
+                checked={checkTwo}
+                onCheckedChange={(v) => setCheckTwo(Boolean(v))}
+              />
+            </div>
+          </BentoTile>
+
+          <BentoTile href="/docs/avatar" label="Avatar" className="min-h-44 flex-1">
+            <AvatarGroup size="md">
+              {TEAM_SEEDS.map((seed) => (
+                <GeneratedAvatar key={seed} seed={seed} background="circle" />
+              ))}
+              <AvatarGroupCount>+5</AvatarGroupCount>
+            </AvatarGroup>
+          </BentoTile>
         </div>
-      </BentoTile>
+
+        {/* Band 3 */}
+        <BentoTile href="/docs/colors" label="Colors" className="min-h-60 md:col-span-4 lg:col-span-3">
+          <div className="flex flex-col items-center gap-3">
+            <SparklesIcon size={18} className="text-primary-text" />
+            <InfoIcon size={18} className="text-info-text" />
+            <CircleXIcon size={18} className="text-destructive-text" />
+            <TriangleAlertIcon size={18} className="text-warning-text" />
+            <CircleCheckIcon size={18} className="text-success-text" />
+            <CircleDotIcon size={18} className="text-muted-foreground" />
+          </div>
+        </BentoTile>
+
+        <BentoTile href="/docs/menu" label="Menu" className="min-h-60 md:col-span-8 lg:col-span-5">
+          <div className="frame-xl frame-p-1 flex w-56 flex-col bg-popover text-popover-foreground shadow-surface">
+            {MENU_VIEWS.map((view) => {
+              const active = menuView === view.id
+              return (
+                <button
+                  key={view.id}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setMenuView(view.id)}
+                  className={cn(
+                    "flex h-7 w-full cursor-pointer items-center gap-2 rounded-inner px-2 text-ui transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                    active ? "bg-fill-hover font-medium text-foreground" : "text-foreground hover:bg-fill-hover"
+                  )}
+                >
+                  <span className="flex size-3.5 items-center justify-center">
+                    {active && <CheckIcon size={14} />}
+                  </span>
+                  <span className="flex-1 text-start">
+                    <T en={view.labelEn} zh={view.labelZh} />
+                  </span>
+                  <span className="font-mono text-ui-xs text-muted-foreground">{view.shortcut}</span>
+                </button>
+              )
+            })}
+            <div role="separator" className="my-1 border-t border-border" />
+            <label
+              htmlFor="bento-menu-weekends"
+              className="flex h-7 w-full cursor-pointer items-center justify-between gap-2 rounded-inner ps-7 pe-2 text-ui text-foreground hover:bg-fill-hover"
+            >
+              <span><T en="Weekends" zh="周末" /></span>
+              <Switch
+                id="bento-menu-weekends"
+                size="sm"
+                checked={showWeekends}
+                onCheckedChange={(v) => setShowWeekends(Boolean(v))}
+              />
+            </label>
+            <label
+              htmlFor="bento-menu-numbers"
+              className="flex h-7 w-full cursor-pointer items-center justify-between gap-2 rounded-inner ps-7 pe-2 text-ui text-foreground hover:bg-fill-hover"
+            >
+              <span><T en="Week numbers" zh="周数" /></span>
+              <Switch
+                id="bento-menu-numbers"
+                size="sm"
+                checked={showWeekNumbers}
+                onCheckedChange={(v) => setShowWeekNumbers(Boolean(v))}
+              />
+            </label>
+          </div>
+        </BentoTile>
+
+        <BentoTile href="/docs/radius" label="Radius" className="min-h-60 md:col-span-12 lg:col-span-4">
+          <div className="flex items-center gap-2.5">
+            <div className="grid grid-cols-6 gap-0.5">
+              {CHECKER_CELLS.map((cell) => (
+                <span
+                  key={cell.key}
+                  className={cn(
+                    "size-4",
+                    cell.solid
+                      ? "bg-foreground"
+                      : cell.outlined
+                        ? "bg-surface-recessed shadow-[inset_0_0_0_1px_var(--info-border)]"
+                        : "bg-transparent"
+                  )}
+                />
+              ))}
+            </div>
+            <div className="flex items-center gap-1.5">
+              <span aria-hidden className="h-4 w-px bg-info-border" />
+              <span className="font-mono text-ui-2xs text-info-text tabular-nums">16px</span>
+            </div>
+          </div>
+        </BentoTile>
+      </div>
+
+      {/* Downward-scrolling Bento card stream of PaneUI components */}
+      {streamGroups.map((g, gi) => {
+        const slug = categorySlug(g.category)
+        const spans = computeBentoSpans(g.items)
+        return (
+          <section
+            key={g.category}
+            id={slug}
+            aria-labelledby={`${slug}-stream-title`}
+            className="flex scroll-mt-4 flex-col gap-2 pt-3"
+          >
+            <div className="flex items-baseline gap-2 px-2">
+              <h2
+                id={`${slug}-stream-title`}
+                className="text-ui-xs font-medium text-fg-tertiary text-balance"
+              >
+                <T en={CATEGORY_EN[g.category] ?? g.category} zh={CATEGORY_ZH[g.category] ?? g.category} />
+              </h2>
+              <span className="text-ui-xs text-muted-foreground tabular-nums">{g.items.length}</span>
+            </div>
+
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-12">
+              {g.items.map((item, idx) => {
+                const span = spans[idx]
+                return (
+                  <article
+                    key={item.name}
+                    className={cn(
+                      "group/bento relative flex min-w-0 flex-col overflow-hidden rounded-3xl bg-card shadow-raised transition-shadow duration-150 hover:shadow-raised-hover",
+                      COL_SPAN_CLASS[span]
+                    )}
+                  >
+                    <LazyDemo
+                      name={item.name}
+                      fit={span >= 6 ? 760 : 420}
+                      eager={gi === 0 && idx < 4}
+                      className="h-64 w-full"
+                    />
+                    <div className="flex items-center justify-between gap-2 px-4 pt-1 pb-4">
+                      <Link
+                        href={`/docs/${item.name}`}
+                        className="flex min-w-0 flex-1 items-center justify-between gap-2 rounded-control px-1.5 py-1 text-ui-sm font-medium text-muted-foreground transition-colors duration-150 outline-none group-hover/bento:text-foreground hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+                      >
+                        <span className="truncate">{item.title}</span>
+                        <ArrowUpRightIcon size={14} className="shrink-0 rtl:-scale-x-100" />
+                      </Link>
+                    </div>
+                  </article>
+                )
+              })}
+            </div>
+          </section>
+        )
+      })}
     </div>
   )
 }

@@ -9,7 +9,7 @@ import fs from "node:fs"
 import { REPO_ROOT, repoPath } from "./repo-path"
 import { publishSource } from "@paneui/registry/source"
 
-import { COMPONENTS_HREF, COMPONENTS_TITLE, FOUNDATION_PAGES, GUIDE_PAGES } from "@/components/docs/docs-pages"
+import { FOUNDATION_PAGES, GUIDE_PAGES } from "@/components/docs/docs-pages"
 import registry from "@paneui/registry/manifest.json"
 
 export type Category = (typeof ORDER)[number]
@@ -109,7 +109,6 @@ export function getDocsSequence(): DocsPageRef[] {
   return [
     ...GUIDE_PAGES.map((p) => ({ href: p.href, title: p.title, section: "Getting started" })),
     ...FOUNDATION_PAGES.map((p) => ({ href: p.href, title: p.title, section: "Foundations" })),
-    { href: COMPONENTS_HREF, title: COMPONENTS_TITLE, section: "Components" },
     ...getNavGroups().flatMap((g) => g.items.map((i) => ({ href: `/docs/${i.name}`, title: i.title, section: g.category }))),
   ]
 }

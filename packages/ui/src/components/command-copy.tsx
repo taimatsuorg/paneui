@@ -127,6 +127,7 @@ type CommandGroupProps = Omit<React.ComponentProps<"div">, "onChange" | "default
 }
 
 const STORAGE_EVENT = "command-group-change"
+const useIsomorphicLayoutEffect = typeof window !== "undefined" ? React.useLayoutEffect : React.useEffect
 
 /** Same-tab broadcast so every group with one storageKey switches together. */
 function readStored(key: string, values: readonly string[]) {
@@ -175,12 +176,17 @@ function CommandGroup({
     [onValueChange, storageKey]
   )
 
-  // Restore the remembered tab and follow other groups that share the key.
-  React.useEffect(() => {
-    if (!storageKey) return
+  // Restore the remembered tab synchronously before paint, then follow storage broadcasts.
+  useIsomorphicLayoutEffect(() => {
+    if (!storageKey || valueProp !== undefined) return
     const known = valuesKey.split("\u0000")
     const stored = readStored(storageKey, known)
     if (stored) setInternal(stored)
+  }, [storageKey, valuesKey, valueProp])
+
+  React.useEffect(() => {
+    if (!storageKey || valueProp !== undefined) return
+    const known = valuesKey.split("\u0000")
     const onCustom = (e: Event) => {
       const detail = (e as CustomEvent<{ storageKey: string; value: string }>).detail
       if (detail?.storageKey === storageKey && known.includes(detail.value)) setInternal(detail.value)
@@ -194,13 +200,14 @@ function CommandGroup({
       window.removeEventListener(STORAGE_EVENT, onCustom)
       window.removeEventListener("storage", onStorage)
     }
-  }, [storageKey, valuesKey])
+  }, [storageKey, valuesKey, valueProp])
 
   if (!active) return null
 
   return (
     <div
       data-slot="command-group"
+      data-storage-key={storageKey}
       className={cn("frame-2xl frame-p-1 overflow-hidden bg-surface-sunken text-ui text-card-foreground shadow-border", className)}
       {...props}
     >
@@ -209,10 +216,10 @@ function CommandGroup({
           <TabsList
             variant="ghost"
             size="sm"
-            className="-mx-0.5 -my-0.5 min-w-0 shrink px-0.5 py-0.5 scrollbar-none [&_[data-slot=tabs-indicator]]:bg-card [&_[data-slot=tabs-indicator]]:shadow-raised"
+            className="-mx-0.5 -my-0.5 min-w-0 shrink px-0.5 py-0.5 scrollbar-none [&_[data-slot=tabs-indicator]]:bg-card [&_[data-slot=tabs-indicator]]:shadow-raised [&:has(>[data-slot=tabs-indicator][hidden])>[data-slot=tabs-tab][data-active]]:bg-card [&:has(>[data-slot=tabs-indicator][hidden])>[data-slot=tabs-tab][data-active]]:shadow-raised"
           >
             {items.map((item) => (
-              <TabsTab key={item.value} value={item.value} className="font-mono font-normal">
+              <TabsTab key={item.value} value={item.value} data-value={item.value} className="font-mono font-normal">
                 {item.label ?? item.value}
               </TabsTab>
             ))}
@@ -234,7 +241,7 @@ function CommandGroup({
           </span>
         </div>
         {items.map((item) => (
-          <TabsPanel key={item.value} value={item.value}>
+          <TabsPanel key={item.value} value={item.value} data-value={item.value} keepMounted>
             <div className="flex min-h-11 items-center rounded-inner bg-card px-3.5 py-2 shadow-raised">
               <code
                 data-slot="command-copy-command"

@@ -1,6 +1,6 @@
 "use client"
 
-import type { ComponentsGalleryData } from "@/components/pages/components-gallery-page"
+import type { ComponentsGalleryData } from "@/lib/gallery-types"
 import type { TemplateCard } from "@/components/pages/templates-overview-page"
 import { LandingPage } from "@/components/landing/landing-page"
 import { SiteRoot, type SiteProps } from "@/components/site/site-root"

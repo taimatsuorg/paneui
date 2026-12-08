@@ -7,13 +7,13 @@ import type { CommandPaletteItem } from "@paneui/ui/blocks/command-palette/comma
 import { siteCopy } from "@/lib/site-copy"
 import { useT } from "@/lib/site-locale"
 
-import { categoryIcons, ComponentsIcon, guideIcons } from "./category-icons"
+import { categoryIcons, guideIcons } from "./category-icons"
 import type { DocsSection, NavGroup } from "./docs-nav"
-import { COMPONENTS_HREF, FOUNDATION_PAGES, GUIDE_PAGES, ICONS_HREF, OVERVIEW_HREF, OVERVIEW_TITLE, TEMPLATES_HREF } from "./docs-pages"
+import { FOUNDATION_PAGES, GUIDE_PAGES, ICONS_HREF, OVERVIEW_HREF, OVERVIEW_TITLE, TEMPLATES_HREF } from "./docs-pages"
 
 export const HEADER_LINKS: readonly { id: DocsSection; label: string; href: string }[] = [
   { id: "docs", label: "Docs", href: "/docs" },
-  { id: "components", label: "Components", href: COMPONENTS_HREF },
+  { id: "components", label: "Components", href: OVERVIEW_HREF },
   { id: "icons", label: "Icons", href: ICONS_HREF },
   { id: "templates", label: "Templates", href: TEMPLATES_HREF },
 ]
@@ -38,7 +38,7 @@ export function useSiteSearchItems(groups: NavGroup[]): CommandPaletteItem[] {
         label: label(OVERVIEW_TITLE),
         group: label("Getting started"),
         icon: guideIcons["/docs"],
-        keywords: ["overview", "home", "bento", "showcase"],
+        keywords: ["overview", "home", "bento", "showcase", "components", "gallery", "previews"],
         onSelect: go(OVERVIEW_HREF),
       },
       ...GUIDE_PAGES.map((p) => ({
@@ -57,14 +57,6 @@ export function useSiteSearchItems(groups: NavGroup[]): CommandPaletteItem[] {
         keywords: [...p.keywords, t(p.description)],
         onSelect: go(p.href),
       })),
-      {
-        id: COMPONENTS_HREF,
-        label: label("Components overview"),
-        group: label("Components"),
-        icon: ComponentsIcon,
-        keywords: ["components", "all", "gallery", "previews"],
-        onSelect: go(COMPONENTS_HREF),
-      },
       {
         id: TEMPLATES_HREF,
         label: label("All templates"),
