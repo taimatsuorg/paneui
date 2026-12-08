@@ -1,12 +1,16 @@
----
-import Base from "@/src/layouts/Base.astro"
-import ComponentsGalleryPage from "@/components/pages/components-gallery-page"
-import { componentsGalleryData, siteNavGroups } from "@/lib/build"
-
-const data = componentsGalleryData()
-const site = { pathname: Astro.url.pathname, groups: siteNavGroups() }
----
-
-<Base title="Components">
-  <ComponentsGalleryPage client:load site={site} data={data} />
-</Base>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Redirecting to: /</title>
+    <meta http-equiv="refresh" content="0;url=/" />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href="https://paneui.dev/" />
+    <script>
+      window.location.replace("/")
+    </script>
+  </head>
+  <body>
+    <a href="/">Redirecting from <code>/docs/components/</code> to <code>/</code></a>
+  </body>
+</html>

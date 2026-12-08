@@ -73,14 +73,6 @@ export default {
       reason: "Decorative folder illustration: tab/flap shapes and paper sheets are drawn shapes, not nested surfaces.",
     },
     {
-      page: "components",
-      selector: "a.flex.min-w-0 > span.flex.size-7",
-      level: "should",
-      reason:
-        "Gallery card open button: a control chip on the control radius inside the card's footer link, which paints no fill " +
-        "(only a focus ring), so the link's square top corners never show next to it.",
-    },
-    {
       slot: "segmented-control",
       minInset: 9,
       level: "should",
@@ -108,7 +100,12 @@ export default {
         "because of the scroll position, not a padding; the rows are concentric with the frame's 8px inset.",
     },
     {
-      page: "email-editor",
+      slot: "smooth-scroll-content",
+      selector: "div.rounded-2xl.bg-card",
+      reason:
+        "Rows of a capped scrolling list: the last visible card rests near the viewport bottom edge because of scroll position, not padding.",
+    },
+    {
       selector: "node-section > div.frame-xl.frame-p-1",
       reason:
         "An email section dropped inside a Show-if block is a third frame level (show-if → content → section); " +

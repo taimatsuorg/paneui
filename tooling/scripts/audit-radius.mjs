@@ -76,8 +76,8 @@ function docNames() {
 let pages
 if (opt("--url")) pages = opt("--url").split(",").map((s) => s.trim()).filter(Boolean)
 else if (opt("--pages")) pages = opt("--pages").split(",").map((s) => s.trim()).filter(Boolean)
-else if (flag("--all")) pages = [...new Set(["components", ...fs.readdirSync(path.join(ROOT, "apps/docs/out/docs")).filter((d) => !d.includes("."))])]
-else pages = ["components", ...docNames()]
+else if (flag("--all")) pages = [...new Set(["/", ...fs.readdirSync(path.join(ROOT, "apps/docs/out/docs")).filter((d) => !d.includes("."))])]
+else pages = ["/", ...docNames()]
 const urlFor = (p) => (/^(https?|file):/.test(p) ? p : p === "/" ? `${BASE}/` : `${BASE}/docs/${p}/`)
 
 // ── in-page measurement ─────────────────────────────────────────────────────
@@ -215,11 +215,16 @@ function measure({ tol, maxInset, phase }) {
     const elRounded = rr.tl + rr.tr + rr.br + rr.bl > 0
     const sx = anc.offsetWidth > 0 && ar.width > 0 ? ar.width / anc.offsetWidth : 1
     const sy = anc.offsetHeight > 0 && ar.height > 0 ? ar.height / anc.offsetHeight : 1
+    const scaled = Math.abs(sx - 1) > 0.01 || Math.abs(sy - 1) > 0.01
+    const unscale = (delta, s) => {
+      const v = delta / s
+      return scaled ? Math.round(v * 2) / 2 : v
+    }
     const corners = [
-      ["tl", (r.left - ar.left) / sx, (r.top - ar.top) / sy],
-      ["tr", (ar.right - r.right) / sx, (r.top - ar.top) / sy],
-      ["br", (ar.right - r.right) / sx, (ar.bottom - r.bottom) / sy],
-      ["bl", (r.left - ar.left) / sx, (ar.bottom - r.bottom) / sy],
+      ["tl", unscale(r.left - ar.left, sx), unscale(r.top - ar.top, sy)],
+      ["tr", unscale(ar.right - r.right, sx), unscale(r.top - ar.top, sy)],
+      ["br", unscale(ar.right - r.right, sx), unscale(ar.bottom - r.bottom, sy)],
+      ["bl", unscale(r.left - ar.left, sx), unscale(ar.bottom - r.bottom, sy)],
     ]
     const clips = acs.overflow !== "visible" || acs.overflowX !== "visible" || acs.overflowY !== "visible"
     const bad = []
@@ -400,7 +405,7 @@ await browser.close()
 const seen = new Set()
 // The home gallery renders the same demos as the docs pages: report a gallery finding only when
 // no docs page already showed the same nesting.
-const shell = (slot) => (slot === "gallery-preview" || slot === "tabs-panel" ? "" : slot)
+const shell = (slot) => (slot === "gallery-preview" || slot === "tabs-panel" || slot === "preview-code-card" ? "" : slot)
 const sig = (f) => [shell(f.slot), f.classes, shell(f.ancestorSlot), f.ancestorClasses, f.corners.map((c) => c.corner + c.r + ">" + c.expected).join()].join("|")
 const docSigs = new Set(results.filter((r) => r.name !== "/").flatMap((r) => r.findings.filter((f) => f.corners).map(sig)))
 const report = { base: BASE, theme: THEME, style: STYLE || "default", radius: RADIUS || "default", tolerance: TOL, maxInset: MAX_INSET, generated: new Date().toISOString(), pages: [] }

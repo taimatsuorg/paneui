@@ -10,7 +10,6 @@ import { cn } from "@paneui/ui/lib/utils"
 import { Badge } from "@paneui/ui/components/badge"
 
 import {
-  COMPONENTS_HREF,
   COMPONENTS_TITLE,
   FOUNDATION_PAGES,
   GUIDE_PAGES,
@@ -106,7 +105,6 @@ export function DocsNav({ groups, pathname }: { groups: NavGroup[]; pathname: st
 
       <SectionLabel>{label(COMPONENTS_TITLE)}</SectionLabel>
       <div className="flex flex-col gap-0.5">
-        {navLink(COMPONENTS_HREF, "All Components")}
         {components.map((g) => (
           <div key={g.category} className="mt-2 flex flex-col gap-0.5">
             <div className="px-2.5 py-1 text-ui-xs font-medium text-fg-tertiary">

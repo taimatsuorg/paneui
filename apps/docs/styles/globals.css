@@ -47,3 +47,37 @@
   line-height: 1;
   padding: 0.1em 0.3em;
 }
+
+/*
+ * Pre-hydration CommandGroup package-manager paint: while TabsIndicator is still hidden before React
+ * hydrates, highlight the remembered tab and show its panel immediately at t = 0ms.
+ */
+html[data-pm="npm"] [data-slot="command-group"][data-storage-key="package-manager"]:has([data-slot="tabs-indicator"][hidden]) [data-slot="tabs-tab"][data-active],
+html[data-pm="yarn"] [data-slot="command-group"][data-storage-key="package-manager"]:has([data-slot="tabs-indicator"][hidden]) [data-slot="tabs-tab"][data-active],
+html[data-pm="bun"] [data-slot="command-group"][data-storage-key="package-manager"]:has([data-slot="tabs-indicator"][hidden]) [data-slot="tabs-tab"][data-active] {
+  color: var(--muted-foreground);
+  background-color: transparent;
+  box-shadow: none;
+}
+
+html[data-pm="npm"] [data-slot="command-group"][data-storage-key="package-manager"]:has([data-slot="tabs-indicator"][hidden]) [data-slot="tabs-tab"][data-value="npm"],
+html[data-pm="yarn"] [data-slot="command-group"][data-storage-key="package-manager"]:has([data-slot="tabs-indicator"][hidden]) [data-slot="tabs-tab"][data-value="yarn"],
+html[data-pm="bun"] [data-slot="command-group"][data-storage-key="package-manager"]:has([data-slot="tabs-indicator"][hidden]) [data-slot="tabs-tab"][data-value="bun"] {
+  color: var(--foreground);
+  background-color: var(--card);
+  box-shadow: var(--shadow-raised);
+}
+
+@layer base {
+  html[data-pm="npm"] [data-slot="command-group"][data-storage-key="package-manager"]:has([data-slot="tabs-indicator"][hidden]) [data-slot="tabs-panel"]:not([hidden]),
+  html[data-pm="yarn"] [data-slot="command-group"][data-storage-key="package-manager"]:has([data-slot="tabs-indicator"][hidden]) [data-slot="tabs-panel"]:not([hidden]),
+  html[data-pm="bun"] [data-slot="command-group"][data-storage-key="package-manager"]:has([data-slot="tabs-indicator"][hidden]) [data-slot="tabs-panel"]:not([hidden]) {
+    display: none !important;
+  }
+
+  html[data-pm="npm"] [data-slot="command-group"][data-storage-key="package-manager"]:has([data-slot="tabs-indicator"][hidden]) [data-slot="tabs-panel"][data-value="npm"],
+  html[data-pm="yarn"] [data-slot="command-group"][data-storage-key="package-manager"]:has([data-slot="tabs-indicator"][hidden]) [data-slot="tabs-panel"][data-value="yarn"],
+  html[data-pm="bun"] [data-slot="command-group"][data-storage-key="package-manager"]:has([data-slot="tabs-indicator"][hidden]) [data-slot="tabs-panel"][data-value="bun"] {
+    display: block !important;
+  }
+}

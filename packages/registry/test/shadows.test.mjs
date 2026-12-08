@@ -483,11 +483,12 @@ test("global elevation tokens define all four shadow levels with inset hairlines
   }
 })
 
-test("refactored docs shell uses unified search, Bento overview homepage, Foundations routes, and single-column PreviewCodeCard pages", () => {
+test("refactored docs shell uses unified search, downward Bento stream homepage, Foundations routes, and single-column PreviewCodeCard pages", () => {
   const siteSearch = fs.readFileSync(path.join(root, "apps/docs/components/docs/site-search.ts"), "utf8")
-  for (const label of ["OVERVIEW_TITLE", "FOUNDATION_PAGES", "COMPONENTS_HREF", "TEMPLATES_HREF"]) {
+  for (const label of ["OVERVIEW_TITLE", "FOUNDATION_PAGES", "TEMPLATES_HREF"]) {
     assert.match(siteSearch, new RegExp(label))
   }
+  assert.doesNotMatch(siteSearch, /\bCOMPONENTS_HREF\b/)
 
   const siteShell = fs.readFileSync(path.join(root, "apps/docs/components/docs/site-shell.tsx"), "utf8")
   assert.match(siteShell, /\bThemeSegmentedControl\b/)
@@ -496,32 +497,29 @@ test("refactored docs shell uses unified search, Bento overview homepage, Founda
 
   const landingPage = fs.readFileSync(path.join(root, "apps/docs/components/landing/landing-page.tsx"), "utf8")
   assert.match(landingPage, /\bBentoTile\b/)
+  assert.match(landingPage, /\bLazyDemo\b/)
+  assert.match(landingPage, /Design System/)
 
-  const gallery = fs.readFileSync(path.join(root, "apps/docs/components/pages/components-gallery-page.tsx"), "utf8")
-  assert.match(gallery, /\bGalleryCard\b/)
-  assert.match(gallery, /\baddCommand\b/)
-  assert.match(gallery, /\bEmptyState\b/)
-  assert.match(gallery, /Filter components/)
-  assert.match(gallery, /sticky top-12[^"\n]*md:top-0/)
-  assert.match(gallery, /bg-surface-recessed/)
-  assert.match(gallery, /\bscroll-fade-x\b/)
-  assert.doesNotMatch(gallery, /bg-background\/95/)
-  assert.doesNotMatch(gallery, /-mx-10/)
+  assert.equal(fs.existsSync(path.join(root, "apps/docs/components/pages/components-gallery-page.tsx")), false)
+  const componentsRedirect = fs.readFileSync(path.join(root, "apps/docs/src/pages/docs/components.astro"), "utf8")
+  assert.match(componentsRedirect, /window\.location\.replace\("\/"\)/)
 
   const componentPage = fs.readFileSync(path.join(root, "apps/docs/components/pages/component-doc-page.tsx"), "utf8")
   assert.match(componentPage, /\bPreviewCodeCard\b/)
   assert.equal(fs.existsSync(path.join(root, "apps/docs/components/docs/component-studio.tsx")), false)
 })
 
-test("docs tile utility uses unified rounded-3xl shape without squircle and docs nav renders flat sidebar links", () => {
+test("docs tile utility uses unified rounded-3xl shape without squircle and docs nav omits All Components", () => {
   const docsCss = fs.readFileSync(path.join(root, "apps/docs/styles/globals.css"), "utf8")
   assert.match(docsCss, /@utility tile \{[\s\S]*?--radius-3xl/)
   assert.doesNotMatch(docsCss, /corner-shape:\s*squircle/)
 
   const docsNav = fs.readFileSync(path.join(root, "apps/docs/components/docs/docs-nav.tsx"), "utf8")
-  for (const token of ["OVERVIEW_HREF", "GUIDE_PAGES", "FOUNDATION_PAGES", "COMPONENTS_HREF", "TEMPLATES_HREF"]) {
+  for (const token of ["OVERVIEW_HREF", "GUIDE_PAGES", "FOUNDATION_PAGES", "TEMPLATES_HREF"]) {
     assert.match(docsNav, new RegExp(`\\b${token}\\b`))
   }
+  assert.doesNotMatch(docsNav, /\bCOMPONENTS_HREF\b/)
+  assert.doesNotMatch(docsNav, /All Components/)
   assert.match(docsNav, /h-8 w-full[^\n"]*rounded-control/)
   assert.match(docsNav, /\bbg-fill-active\b/)
   assert.doesNotMatch(docsNav, /bg-card font-medium text-foreground shadow-raised/)
@@ -596,4 +594,29 @@ test("template doc page omits Open template button and SaaS homepage renders red
   for (const section of ["PillarOverview", "QuoteBanner", "DeepDiveSections", "SecurityStrip", "LatestReleases"]) {
     assert.match(saasPages, new RegExp(`\\b${section}\\b`))
   }
+})
+
+test("command group tab bar loads lazily-isolated demos, paints before hydration, and snaps without initial slide", () => {
+  const demos = fs.readFileSync(path.join(root, "apps/docs/components/docs/demos.tsx"), "utf8")
+  assert.match(demos, /dynamic\(\(\) => import\(/)
+  assert.doesNotMatch(demos, /^import\s+\w+Demo\s+from\s+["']@\/registry\/examples\//m)
+
+  const tabs = fs.readFileSync(path.join(root, "packages/ui/src/components/tabs.tsx"), "utf8")
+  assert.match(tabs, /\[&:has\(>\[data-slot=tabs-indicator\]\[hidden\]\)>\[data-slot=tabs-tab\]\[data-active\]\]/)
+  assert.match(tabs, /data-ready=\{ready \? "" : undefined\}/)
+
+  const cmdCopy = fs.readFileSync(path.join(root, "packages/ui/src/components/command-copy.tsx"), "utf8")
+  assert.match(cmdCopy, /data-storage-key=\{storageKey\}/)
+  assert.match(cmdCopy, /data-value=\{item\.value\}/)
+  assert.match(cmdCopy, /<TabsPanel[^>]*\bkeepMounted\b/)
+  assert.match(cmdCopy, /\buseLayoutEffect\b/)
+
+  const baseAstro = fs.readFileSync(path.join(root, "apps/docs/src/layouts/Base.astro"), "utf8")
+  assert.match(baseAstro, /\bpackageManagerScript\b/)
+
+  const installCmd = fs.readFileSync(path.join(root, "apps/docs/components/docs/install-command.tsx"), "utf8")
+  assert.match(installCmd, /\buseLayoutEffect\b/)
+
+  const docsCss = fs.readFileSync(path.join(root, "apps/docs/styles/globals.css"), "utf8")
+  assert.match(docsCss, /@layer base \{[\s\S]*?\[data-slot="tabs-panel"\]\[data-value="bun"\][\s\S]*?display:\s*block !important;/)
 })
