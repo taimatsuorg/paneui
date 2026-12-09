@@ -30,7 +30,7 @@ export type DocItem = {
 /** Three groups: base Components, composite Blocks, and full-page Screens. */
 export const ORDER = ["Components", "Blocks", "Screens"] as const
 
-export const TEMPLATE_NAMES = new Set(["docs", "agent-workspace"])
+export const TEMPLATE_NAMES = new Set(["docs", "agent-workspace", "web-analytics"])
 export const isTemplateItem = (name: string) => TEMPLATE_NAMES.has(name)
 
 /**

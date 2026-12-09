@@ -30,6 +30,7 @@ export default function CliPage({ site, data }: { site: SiteProps; data: CliData
   const templates: { name: string; what: { en: string; zh: string }; routes: string[] }[] = [
     { name: "agent-workspace", what: { en: "A chat workspace with hosts, projects, sub-chats, previews and dock", zh: "带主机切换、项目子会话、悬浮预览与工具停靠栏的对话工作区" }, routes: ["app/page.tsx"] },
     { name: "docs", what: { en: "Showcase home and inset docs layout", zh: "包含展示首页与内嵌文档布局的文档站点" }, routes: ["app/docs/page.tsx"] },
+    { name: "web-analytics", what: { en: "Website traffic dashboard, visitors table, funnels and project settings", zh: "网站流量看板、访客表、漏斗分析与项目设置" }, routes: ["app/analytics/page.tsx"] },
   ]
   const migrations: { version: string; changed: React.ReactNode; todo: React.ReactNode }[] = [
     {

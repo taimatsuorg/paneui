@@ -1472,6 +1472,112 @@
       }
     },
     {
+      "name": "web-analytics",
+      "type": "registry:block",
+      "title": "Web Analytics",
+      "description": "Website traffic dashboard with visitors table, funnels and project settings.",
+      "dependencies": [
+        "@ridemountainpig/svgl-react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://paneui.dev/r/theme.json",
+        "https://paneui.dev/r/action-swap-blur.json",
+        "https://paneui.dev/r/alert-dialog.json",
+        "https://paneui.dev/r/app-shell.json",
+        "https://paneui.dev/r/avatar.json",
+        "https://paneui.dev/r/badge.json",
+        "https://paneui.dev/r/bar-list.json",
+        "https://paneui.dev/r/brand-icon.json",
+        "https://paneui.dev/r/button.json",
+        "https://paneui.dev/r/button-group.json",
+        "https://paneui.dev/r/card.json",
+        "https://paneui.dev/r/collapsible.json",
+        "https://paneui.dev/r/dialog.json",
+        "https://paneui.dev/r/drawer.json",
+        "https://paneui.dev/r/empty-state.json",
+        "https://paneui.dev/r/field.json",
+        "https://paneui.dev/r/file-upload.json",
+        "https://paneui.dev/r/funnel-chart.json",
+        "https://paneui.dev/r/input.json",
+        "https://paneui.dev/r/input-group.json",
+        "https://paneui.dev/r/kbd.json",
+        "https://paneui.dev/r/multi-select.json",
+        "https://paneui.dev/r/page-header.json",
+        "https://paneui.dev/r/pagination.json",
+        "https://paneui.dev/r/password-input.json",
+        "https://paneui.dev/r/popover.json",
+        "https://paneui.dev/r/prompt-bar.json",
+        "https://paneui.dev/r/segmented-control.json",
+        "https://paneui.dev/r/select.json",
+        "https://paneui.dev/r/separator.json",
+        "https://paneui.dev/r/settings-section.json",
+        "https://paneui.dev/r/simple-table.json",
+        "https://paneui.dev/r/slider.json",
+        "https://paneui.dev/r/stat-card.json",
+        "https://paneui.dev/r/switch.json",
+        "https://paneui.dev/r/tabs.json",
+        "https://paneui.dev/r/textarea.json",
+        "https://paneui.dev/r/theme-toggle.json",
+        "https://paneui.dev/r/timeline.json",
+        "https://paneui.dev/r/toast.json",
+        "https://paneui.dev/r/tooltip.json",
+        "https://paneui.dev/r/trend-chart.json",
+        "https://paneui.dev/r/usage-meter.json",
+        "https://paneui.dev/r/workspace-switcher.json"
+      ],
+      "files": [
+        {
+          "path": "registry/web/templates/web-analytics/web-analytics.tsx",
+          "type": "registry:component",
+          "target": "components/web-analytics/web-analytics.tsx"
+        },
+        {
+          "path": "registry/web/templates/web-analytics/page.tsx",
+          "type": "registry:page",
+          "target": "app/analytics/page.tsx"
+        },
+        {
+          "path": "registry/web/templates/web-analytics/parts/analytics-data.ts",
+          "type": "registry:component",
+          "target": "components/web-analytics/parts/analytics-data.ts"
+        },
+        {
+          "path": "registry/web/templates/web-analytics/parts/analytics-sidebar.tsx",
+          "type": "registry:component",
+          "target": "components/web-analytics/parts/analytics-sidebar.tsx"
+        },
+        {
+          "path": "registry/web/templates/web-analytics/parts/assistant-dock.tsx",
+          "type": "registry:component",
+          "target": "components/web-analytics/parts/assistant-dock.tsx"
+        },
+        {
+          "path": "registry/web/templates/web-analytics/parts/dashboard-view.tsx",
+          "type": "registry:component",
+          "target": "components/web-analytics/parts/dashboard-view.tsx"
+        },
+        {
+          "path": "registry/web/templates/web-analytics/parts/funnels-view.tsx",
+          "type": "registry:component",
+          "target": "components/web-analytics/parts/funnels-view.tsx"
+        },
+        {
+          "path": "registry/web/templates/web-analytics/parts/settings-view.tsx",
+          "type": "registry:component",
+          "target": "components/web-analytics/parts/settings-view.tsx"
+        },
+        {
+          "path": "registry/web/templates/web-analytics/parts/visitors-view.tsx",
+          "type": "registry:component",
+          "target": "components/web-analytics/parts/visitors-view.tsx"
+        }
+      ],
+      "meta": {
+        "category": "Screens"
+      }
+    },
+    {
       "name": "button",
       "type": "registry:ui",
       "title": "Button",

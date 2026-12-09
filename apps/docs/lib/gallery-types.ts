@@ -3,6 +3,7 @@ export const WIDE_DEMOS = new Set([
   "heat-calendar",
   "agent-workspace",
   "docs",
+  "web-analytics",
   "chat",
   "prompt-bar",
   "recommendation-card",

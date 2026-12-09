@@ -3,7 +3,7 @@
 import * as React from "react"
 import { useLocale } from "@paneui/ui/components/locale-provider"
 
-import { ArrowDownIcon, ArrowUpIcon } from "lucide-react"
+import { ArrowDownIcon, ArrowUpIcon, TrendingDownIcon, TrendingUpIcon } from "lucide-react"
 import { cn } from "@paneui/ui/lib/utils"
 import { Badge } from "@paneui/ui/components/badge"
 import { Sparkline, type SparklineProps } from "@paneui/ui/components/sparkline"
@@ -30,7 +30,24 @@ import { Sparkline, type SparklineProps } from "@paneui/ui/components/sparkline"
 type Tone = "positive" | "negative" | "neutral"
 const StatCardContext = React.createContext<{ tone: Tone; setTone: (t: Tone) => void }>({ tone: "neutral", setTone: () => {} })
 
-function StatCard({ className, children, ...props }: React.ComponentProps<"div">) {
+function StatCardGroup({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="stat-card-group"
+      className={cn(
+        "grid grid-cols-1 divide-y divide-border overflow-hidden rounded-xl bg-card shadow-border sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+type StatCardProps = React.ComponentProps<"div"> & {
+  size?: "sm" | "default"
+}
+
+function StatCard({ size = "default", className, children, ...props }: StatCardProps) {
   const [tone, setTone] = React.useState<Tone>("neutral")
   const ctx = React.useMemo(() => ({ tone, setTone }), [tone])
   return (
@@ -38,7 +55,13 @@ function StatCard({ className, children, ...props }: React.ComponentProps<"div">
       <div
         data-slot="stat-card"
         data-tone={tone}
-        className={cn("flex min-w-0 flex-col gap-2 rounded-xl bg-card p-4 text-ui text-card-foreground shadow-raised", className)}
+        data-size={size}
+        className={cn(
+          "group/stat flex min-w-0 flex-col gap-2 rounded-xl bg-card p-4 text-ui text-card-foreground shadow-raised",
+          size === "sm" && "gap-1.5 p-3.5",
+          "in-data-[slot=stat-card-group]:rounded-none in-data-[slot=stat-card-group]:bg-transparent in-data-[slot=stat-card-group]:shadow-none",
+          className
+        )}
         {...props}
       >
         {children}
@@ -55,11 +78,18 @@ function StatCardLabel({ className, ...props }: React.ComponentProps<"div">) {
   return <div data-slot="stat-card-label" className={cn("flex min-w-0 items-center gap-1.5 truncate text-ui text-muted-foreground [&_svg]:size-4 [&_svg]:shrink-0", className)} {...props} />
 }
 
+function StatCardRow({ className, ...props }: React.ComponentProps<"div">) {
+  return <div data-slot="stat-card-row" className={cn("flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-1", className)} {...props} />
+}
+
 function StatCardValue({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="stat-card-value"
-      className={cn("truncate text-2xl leading-tight font-semibold tracking-tight tabular-nums", className)}
+      className={cn(
+        "truncate text-2xl leading-tight font-semibold tracking-tight tabular-nums group-data-[size=sm]/stat:text-xl",
+        className
+      )}
       {...props}
     />
   )
@@ -74,14 +104,55 @@ type StatCardDeltaProps = Omit<React.ComponentProps<typeof Badge>, "children" | 
   invert?: boolean
   /** Decimal places. Default 1. */
   precision?: number
+  /** Badge pill (default) or compact inline trend readout. */
+  variant?: "badge" | "inline"
+  /** Prefix negative values with `-` (automatically enabled when `variant="inline"`). */
+  signed?: boolean
 }
 
-function StatCardDelta({ value, unit = "%", invert = false, precision = 1, className, ...props }: StatCardDeltaProps) {
+function StatCardDelta({
+  value,
+  unit = "%",
+  invert = false,
+  precision = 1,
+  variant = "badge",
+  signed = false,
+  className,
+  ...props
+}: StatCardDeltaProps) {
   const l10n = useLocale().labels
 
   const { setTone } = React.useContext(StatCardContext)
   const tone: Tone = value === 0 ? "neutral" : value > 0 !== invert ? "positive" : "negative"
   React.useLayoutEffect(() => setTone(tone), [tone, setTone])
+  const ariaLabel = props["aria-label"] ?? `${value >= 0 ? l10n.up : l10n.down} ${Math.abs(value).toFixed(precision)}${unit}`
+  const sign = (signed || variant === "inline") && value < 0 ? "-" : ""
+
+  if (variant === "inline") {
+    const Trend = value >= 0 ? TrendingUpIcon : TrendingDownIcon
+    const spanProps = { ...props } as Record<string, unknown>
+    delete spanProps.size
+    delete spanProps.render
+    return (
+      <span
+        data-slot="stat-card-delta"
+        data-variant="inline"
+        className={cn(
+          "inline-flex shrink-0 items-center gap-1 text-ui-xs font-medium tabular-nums",
+          tone === "positive" ? "text-success-text" : tone === "negative" ? "text-destructive-text" : "text-muted-foreground",
+          className
+        )}
+        {...(spanProps as React.ComponentProps<"span">)}
+        aria-label={ariaLabel}
+      >
+        {value !== 0 && <Trend className="size-3.5 shrink-0" />}
+        {sign}
+        {Math.abs(value).toFixed(precision)}
+        {unit}
+      </span>
+    )
+  }
+
   const Arrow = value >= 0 ? ArrowUpIcon : ArrowDownIcon
   const toneClass =
     tone === "positive"
@@ -96,9 +167,10 @@ function StatCardDelta({ value, unit = "%", invert = false, precision = 1, class
       variant={tone === "neutral" ? "outline" : "chip"}
       className={cn("tabular-nums", toneClass, className)}
       {...props}
-      aria-label={props["aria-label"] ?? `${value >= 0 ? l10n.up : l10n.down} ${Math.abs(value).toFixed(precision)}${unit}`}
+      aria-label={ariaLabel}
     >
       {value !== 0 && <Arrow />}
+      {sign}
       {Math.abs(value).toFixed(precision)}
       {unit}
     </Badge>
@@ -129,5 +201,5 @@ function StatCardSparkline({ className, ...props }: SparklineProps) {
   )
 }
 
-export { StatCard, StatCardHeader, StatCardLabel, StatCardValue, StatCardDelta, StatCardFooter, StatCardHint, StatCardSparkline }
-export type { StatCardDeltaProps }
+export { StatCard, StatCardGroup, StatCardHeader, StatCardLabel, StatCardRow, StatCardValue, StatCardDelta, StatCardFooter, StatCardHint, StatCardSparkline }
+export type { StatCardDeltaProps, StatCardProps }

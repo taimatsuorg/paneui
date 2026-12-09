@@ -63,6 +63,7 @@ import d_feedback_widget from "./feedback-widget"
 import d_field from "./field"
 import d_file_diff from "./file-diff"
 import d_file_tree from "./file-tree"
+import d_file_upload from "./file-upload"
 import d_funnel_chart from "./funnel-chart"
 import d_heat_calendar from "./heat-calendar"
 import d_hover_card from "./hover-card"
@@ -104,6 +105,7 @@ import d_popover_morph from "./popover-morph"
 import d_preview_rail from "./preview-rail"
 import d_progress from "./progress"
 import d_project_sidebar from "./project-sidebar"
+import d_prompt_bar from "./prompt-bar"
 import d_pull_to_refresh from "./pull-to-refresh"
 import d_radio from "./radio"
 import d_range_slider_inline from "./range-slider-inline"
@@ -165,6 +167,7 @@ import d_typeset from "./typeset"
 import d_usage_meter from "./usage-meter"
 import d_user_menu from "./user-menu"
 import d_version_switcher from "./version-switcher"
+import d_web_analytics from "./web-analytics"
 import d_window_frame from "./window-frame"
 import d_work_summary from "./work-summary"
 import d_workspace_switcher from "./workspace-switcher"
@@ -232,6 +235,7 @@ export const docsContent: Record<string, ComponentDoc> = {
   "field": d_field,
   "file-diff": d_file_diff,
   "file-tree": d_file_tree,
+  "file-upload": d_file_upload,
   "funnel-chart": d_funnel_chart,
   "heat-calendar": d_heat_calendar,
   "hover-card": d_hover_card,
@@ -273,6 +277,7 @@ export const docsContent: Record<string, ComponentDoc> = {
   "preview-rail": d_preview_rail,
   "progress": d_progress,
   "project-sidebar": d_project_sidebar,
+  "prompt-bar": d_prompt_bar,
   "pull-to-refresh": d_pull_to_refresh,
   "radio": d_radio,
   "range-slider-inline": d_range_slider_inline,
@@ -334,6 +339,7 @@ export const docsContent: Record<string, ComponentDoc> = {
   "usage-meter": d_usage_meter,
   "user-menu": d_user_menu,
   "version-switcher": d_version_switcher,
+  "web-analytics": d_web_analytics,
   "window-frame": d_window_frame,
   "work-summary": d_work_summary,
   "workspace-switcher": d_workspace_switcher,

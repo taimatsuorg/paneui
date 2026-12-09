@@ -702,3 +702,45 @@ test("docs chunk names sanitize filter-list tokens and next/dynamic shim isolate
   assert.match(dynShim, /\bDynamicErrorBoundary\b/)
   assert.match(dynShim, /catch\s*\{/)
 })
+
+test("upgraded UI primitives expose analytics screen props and web-analytics is registered as a Screen", () => {
+  const appShell = fs.readFileSync(path.join(root, "packages/ui/src/components/app-shell.tsx"), "utf8")
+  assert.match(appShell, /surface\?:\s*"background"\s*\|\s*"recessed"\s*\|\s*"shell"/)
+  assert.match(appShell, /\{shortcut && <Kbd size="sm">\{shortcut\}<\/Kbd>\}/)
+
+  const statCard = fs.readFileSync(path.join(root, "packages/ui/src/components/stat-card.tsx"), "utf8")
+  assert.match(statCard, /\bStatCardGroup\b/)
+  assert.match(statCard, /\bStatCardRow\b/)
+  assert.match(statCard, /variant\?:\s*"badge"\s*\|\s*"inline"/)
+
+  const trendChart = fs.readFileSync(path.join(root, "packages/ui/src/components/trend-chart.tsx"), "utf8")
+  assert.match(trendChart, /showGrid\?:\s*boolean/)
+
+  const barList = fs.readFileSync(path.join(root, "packages/ui/src/components/bar-list.tsx"), "utf8")
+  assert.match(barList, /size\?:\s*"sm"\s*\|\s*"default"/)
+  assert.match(barList, /onSelect\?:/)
+
+  const pagination = fs.readFileSync(path.join(root, "packages/ui/src/components/pagination.tsx"), "utf8")
+  assert.match(pagination, /align\?:\s*"center"\s*\|\s*"start"/)
+
+  const simpleTable = fs.readFileSync(path.join(root, "packages/ui/src/components/simple-table.tsx"), "utf8")
+  assert.match(simpleTable, /interactive\?:\s*boolean/)
+
+  const settingsSection = fs.readFileSync(path.join(root, "packages/ui/src/components/settings-section.tsx"), "utf8")
+  assert.match(settingsSection, /variant\?:\s*"default"\s*\|\s*"eyebrow"/)
+
+  const promptBar = fs.readFileSync(path.join(root, "packages/ui/src/blocks/prompt-bar/prompt-bar.tsx"), "utf8")
+  assert.match(promptBar, /variant\?:\s*"default"\s*\|\s*"compact"/)
+
+  const fileUpload = fs.readFileSync(path.join(root, "packages/ui/src/blocks/file-upload/file-upload.tsx"), "utf8")
+  assert.match(fileUpload, /size\?:\s*"default"\s*\|\s*"sm"/)
+
+  const manifest = JSON.parse(fs.readFileSync(path.join(root, "packages/registry/registry.json"), "utf8"))
+  const entry = manifest.items.find((i) => i.name === "web-analytics")
+  assert.ok(entry, "web-analytics should be registered in registry.json")
+  assert.equal(entry.meta?.category, "Screens")
+
+  const libDocs = fs.readFileSync(path.join(root, "apps/docs/lib/docs.ts"), "utf8")
+  assert.match(libDocs, /TEMPLATE_NAMES = new Set\(\["docs", "agent-workspace", "web-analytics"\]\)/)
+  assert.equal(fs.existsSync(path.join(root, "apps/docs/src/pages/templates/web-analytics.astro")), true)
+})
