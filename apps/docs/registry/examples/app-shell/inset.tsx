@@ -30,7 +30,6 @@ import {
   AppShellTrigger,
 } from "@paneui/ui/components/app-shell"
 import { Button } from "@paneui/ui/components/button"
-import { Kbd } from "@paneui/ui/components/kbd"
 import { MenuItem } from "@paneui/ui/components/menu"
 
 const MAILBOXES = [
@@ -72,7 +71,6 @@ export default function AppShellInsetDemo() {
               icon={<SquarePenIcon />}
               label="Compose"
               shortcut="C"
-              meta={<Kbd>C</Kbd>}
               variant="outline"
             />
           </AppShellSidebarHeader>

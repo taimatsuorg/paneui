@@ -3,258 +3,370 @@
 import * as React from "react"
 
 import {
-  BlocksIcon,
-  ZapIcon,
-  CloudIcon,
+  CircleDashedIcon,
+  CircleDotIcon,
+  CircleIcon,
+  GitBranchIcon,
+  KeyboardIcon,
+  LayersIcon,
+  LayoutGridIcon,
+  Link2Icon,
+  LogOutIcon,
+  MessageSquareIcon,
   PlusIcon,
-  RotateCwIcon,
-  ServerIcon,
-  SettingsIcon,
-  SparklesIcon,
-  SquareTerminalIcon,
-  TrashIcon,
+  RefreshCwIcon,
+  SearchIcon,
+  ShoppingCartIcon,
+  SignalHighIcon,
+  SignalMediumIcon,
+  SmartphoneIcon,
+  UserCheckIcon,
+  BoxIcon,
 } from "lucide-react"
 import { cn } from "@paneui/ui/lib/utils"
 import {
   AppShell,
-  AppShellHeader,
   AppShellMain,
+  AppShellMainHeader,
   AppShellSidebar,
   AppShellSidebarContent,
   AppShellSidebarFooter,
   AppShellSidebarGroup,
   AppShellSidebarGroupLabel,
-  AppShellSidebarHeader,
   AppShellSidebarItem,
   AppShellSidebarMenu,
   AppShellSidebarSearch,
-  AppShellSidebarTile,
-  AppShellSidebarTiles,
+  AppShellSidebarUser,
+  AppShellSidebarWidget,
+  AppShellSwitcher,
+  AppShellSwitcherItem,
   AppShellTrigger,
-  AppShellWindowControls,
 } from "@paneui/ui/components/app-shell"
+import { Badge } from "@paneui/ui/components/badge"
+import { Button } from "@paneui/ui/components/button"
+import { GeneratedAvatar } from "@paneui/ui/components/generated-avatar"
+import { InputGroup, InputGroupAddon, InputGroupInput } from "@paneui/ui/components/input-group"
+import { Kbd } from "@paneui/ui/components/kbd"
+import { MenuItem, MenuSeparator, MenuShortcut } from "@paneui/ui/components/menu"
+import { Progress } from "@paneui/ui/components/progress"
+import { SegmentedControl, SegmentedControlItem } from "@paneui/ui/components/segmented-control"
+import { Separator } from "@paneui/ui/components/separator"
 
-const TILES = [
-  { id: "northwind", name: "northwind-studio", mark: "N", tone: "bg-tag-gray-bg text-tag-gray-text", icon: null, status: "success" as const },
-  { id: "auth", name: "auth-service", mark: null, tone: "bg-tag-blue-bg text-tag-blue-text", icon: <CloudIcon />, status: "success" as const },
-  { id: "playground", name: "playground", mark: null, tone: "bg-tag-purple-bg text-tag-purple-text", icon: <ZapIcon />, status: undefined },
+const WORKSPACES = [
+  { id: "larkspur", name: "Larkspur", description: "Product team · 8 members", icon: <LayersIcon /> },
+  { id: "quarry", name: "Quarry", description: "Side project · 2 members", icon: <BoxIcon /> },
+] as const
+
+const PRIMARY_NAV = [
+  { id: "my-issues", label: "My issues", icon: <UserCheckIcon />, badge: 4 },
+  { id: "current-cycle", label: "Current cycle", icon: <RefreshCwIcon />, badge: 21 },
+  { id: "all-issues", label: "All issues", icon: <LayersIcon /> },
+] as const
+
+const PROJECTS = [
+  { id: "checkout", label: "Checkout v3", badge: 16, icon: <ShoppingCartIcon className="text-success-text" /> },
+  { id: "ios", label: "iOS 4.2", badge: 5, icon: <SmartphoneIcon className="text-info-text" /> },
+  { id: "payments", label: "Payments API", badge: 4, icon: <GitBranchIcon className="text-primary-text" /> },
+  { id: "design", label: "Design system", badge: 3, icon: <LayoutGridIcon className="text-warning-text" /> },
+] as const
+
+type ColumnId = "backlog" | "todo" | "progress"
+
+const COLUMNS: readonly {
+  id: ColumnId
+  label: string
+  count: string
+  icon: React.ReactNode
+  issues: readonly {
+    id: string
+    title: string
+    tag: string
+    assignee: string
+    priority: "high" | "medium"
+    meta?: string
+    comments?: number
+  }[]
+}[] = [
+  {
+    id: "backlog",
+    label: "Backlog",
+    count: "4",
+    icon: <CircleDashedIcon className="size-3.5 text-muted-foreground" />,
+    issues: [
+      { id: "CHK-231", title: "Save cards for later with network tokens", tag: "Backend", assignee: "maya@larkspur.shop", priority: "medium" },
+      { id: "CHK-236", title: "Address autocomplete for UK postcodes", tag: "Frontend", assignee: "dana@larkspur.shop", priority: "medium", comments: 2 },
+      { id: "CHK-240", title: "One page checkout for returning buyers", tag: "Growth", assignee: "jonas@larkspur.shop", priority: "high" },
+    ],
+  },
+  {
+    id: "todo",
+    label: "Todo",
+    count: "5",
+    icon: <CircleIcon className="size-3.5 text-muted-foreground" />,
+    issues: [
+      { id: "CHK-219", title: "Express sheet on product pages", tag: "Frontend", assignee: "priya@larkspur.shop", priority: "high", meta: "Nov 18" },
+      { id: "CHK-221", title: "Retry 3DS challenge on timeout", tag: "Bug", assignee: "emma@larkspur.shop", priority: "high", meta: "Nov 14", comments: 5 },
+      { id: "CHK-224", title: "Order summary skeleton while totals load", tag: "Design", assignee: "leo@larkspur.shop", priority: "medium" },
+    ],
+  },
+  {
+    id: "progress",
+    label: "In progress",
+    count: "4/4",
+    icon: <CircleDotIcon className="size-3.5 text-warning-text" />,
+    issues: [
+      { id: "CHK-208", title: "Split shipping and billing steps", tag: "Frontend", assignee: "emma@larkspur.shop", priority: "high", meta: "3/5", comments: 6 },
+      { id: "CHK-211", title: "Idempotency keys for payment intents", tag: "Backend", assignee: "maya@larkspur.shop", priority: "high", meta: "1/2" },
+      { id: "CHK-214", title: "New payment method picker", tag: "Design", assignee: "dana@larkspur.shop", priority: "medium", comments: 4 },
+    ],
+  },
 ]
-
-const SERVICES = [
-  { id: "web", name: "web", command: "pnpm dev" },
-  { id: "emails", name: "emails", command: "pnpm email" },
-]
-
-const LOG_LINES = [
-  "10:56:02  web     GET / 200 in 41ms",
-  "10:56:02  web     GET /pricing 200 in 63ms",
-  "10:56:04  emails  Rendered welcome.tsx in 12ms",
-  "10:56:09  web     Compiled /pricing in 312ms",
-  "10:56:10  web     GET /api/plans 200 in 18ms",
-  "10:56:15  emails  Preview ready on :3001",
-  "10:56:31  web     GET /checkout 200 in 522ms",
-  "10:56:44  web     GET /api/session 200 in 9ms",
-]
-
-const UPTIME_BARS = [24, 30, 36, 44, 52, 68, 88]
-const CPU_BARS = [18, 28, 22, 34, 42, 30, 56]
 
 export default function AppShellDemo() {
-  const [query, setQuery] = React.useState("")
-  const [activeId, setActiveId] = React.useState("northwind")
-  const activeTile = TILES.find((t) => t.id === activeId) ?? TILES[0]
-  const q = query.trim().toLowerCase()
+  const [workspaceId, setWorkspaceId] = React.useState<string>("larkspur")
+  const [activeNav, setActiveNav] = React.useState<string>("checkout")
+  const [sidebarQuery, setSidebarQuery] = React.useState("")
+  const [issueQuery, setIssueQuery] = React.useState("")
+  const [groupBy, setGroupBy] = React.useState("status")
+
+  const workspace = WORKSPACES.find((w) => w.id === workspaceId) ?? WORKSPACES[0]
+  const activeProject = PROJECTS.find((p) => p.id === activeNav) ?? PRIMARY_NAV.find((n) => n.id === activeNav) ?? PROJECTS[0]
+  const sq = sidebarQuery.trim().toLowerCase()
+  const iq = issueQuery.trim().toLowerCase()
 
   return (
-    <div className="w-full max-w-3xl">
-      <AppShell variant="window" layout="floating" className="h-120 w-full">
-        <AppShellHeader
-          leading={
-            <>
-              <AppShellWindowControls tone="color" />
-              <AppShellTrigger />
-            </>
-          }
-        >
-          <span className="flex min-w-0 items-center gap-2">
-            <span className={cn("grid size-6 shrink-0 place-items-center rounded-md text-ui-xs font-semibold icon-bold [&_svg]:size-3.5", activeTile.tone)}>
-              {activeTile.icon ?? activeTile.mark}
-            </span>
-            <span className="truncate text-ui font-semibold">{activeTile.name}</span>
-          </span>
-        </AppShellHeader>
-
+    <div className="w-full max-w-4xl">
+      <AppShell variant="window" layout="inset" className="h-132 w-full">
         <AppShellSidebar collapsible="icon">
-          <AppShellSidebarHeader>
-            <AppShellSidebarSearch value={query} onValueChange={setQuery} shortcut="⌥⌘F" />
-          </AppShellSidebarHeader>
+          <div className="flex shrink-0 flex-col gap-2">
+            <AppShellSwitcher
+              name={workspace.name}
+              avatar={
+                <span className="grid size-5 place-items-center rounded-sm bg-foreground text-background [&_svg]:size-3">
+                  {workspace.icon}
+                </span>
+              }
+              trailing={<AppShellTrigger />}
+            >
+              {WORKSPACES.map((ws) => (
+                <AppShellSwitcherItem
+                  key={ws.id}
+                  name={ws.name}
+                  description={ws.description}
+                  avatar={
+                    <span className="grid size-7 place-items-center rounded-md bg-foreground text-background [&_svg]:size-4">
+                      {ws.icon}
+                    </span>
+                  }
+                  selected={ws.id === workspaceId}
+                  onClick={() => setWorkspaceId(ws.id)}
+                />
+              ))}
+            </AppShellSwitcher>
+
+            <AppShellSidebarSearch value={sidebarQuery} onValueChange={setSidebarQuery} shortcut="⌘K" />
+          </div>
 
           <AppShellSidebarContent>
             <AppShellSidebarGroup>
               <AppShellSidebarMenu>
-                <AppShellSidebarItem
-                  icon={<SparklesIcon />}
-                  label="Agents"
-                  meta="3 live"
-                  statusDot="success"
-                  active={activeId === "agents"}
-                  onClick={() => setActiveId("agents")}
-                />
-                <AppShellSidebarItem
-                  icon={<TrashIcon />}
-                  label="Clean up"
-                  meta="16.6 GB"
-                  active={activeId === "cleanup"}
-                  onClick={() => setActiveId("cleanup")}
-                />
+                {PRIMARY_NAV.filter((item) => !sq || item.label.toLowerCase().includes(sq)).map((item) => (
+                  <AppShellSidebarItem
+                    key={item.id}
+                    icon={item.icon}
+                    label={item.label}
+                    badge={"badge" in item ? item.badge : undefined}
+                    active={activeNav === item.id}
+                    onClick={() => setActiveNav(item.id)}
+                  />
+                ))}
               </AppShellSidebarMenu>
             </AppShellSidebarGroup>
 
-            <AppShellSidebarTiles columns={3} aria-label="Pinned workspaces">
-              {TILES.map((tile) => (
-                <AppShellSidebarTile
-                  key={tile.id}
-                  label={tile.name}
-                  icon={
-                    <span className={cn("grid size-5 place-items-center rounded-xs text-ui-2xs font-semibold icon-bold [&_svg]:size-3.5", tile.tone)}>
-                      {tile.icon ?? tile.mark}
-                    </span>
-                  }
-                  status={tile.status}
-                  active={activeId === tile.id}
-                  onClick={() => setActiveId(tile.id)}
-                />
-              ))}
-            </AppShellSidebarTiles>
-
-            <AppShellSidebarGroup>
+            <AppShellSidebarGroup hideWhenCollapsed>
               <AppShellSidebarGroupLabel
                 action={
                   <button
                     type="button"
-                    aria-label="New workspace"
+                    aria-label="New project"
                     className="relative grid size-6 cursor-pointer place-items-center rounded-sm text-muted-foreground outline-none after:absolute after:-inset-1 hover:bg-fill-hover hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:after:-inset-2.5"
                   >
                     <PlusIcon className="size-3.5" />
                   </button>
                 }
               >
-                Workspaces
+                Projects
               </AppShellSidebarGroupLabel>
               <AppShellSidebarMenu>
-                {[
-                  { id: "northwind", label: "northwind-studio", icon: <span className="text-ui-2xs font-semibold">N</span> },
-                  { id: "auth", label: "auth-service", icon: <CloudIcon className="text-tag-orange-text" /> },
-                ]
-                  .filter((row) => !q || row.label.includes(q))
-                  .map((row) => (
-                    <AppShellSidebarItem
-                      key={row.id}
-                      icon={row.icon}
-                      label={row.label}
-                      active={activeId === row.id}
-                      onClick={() => setActiveId(row.id)}
-                    />
-                  ))}
-              </AppShellSidebarMenu>
-            </AppShellSidebarGroup>
-
-            <AppShellSidebarGroup>
-              <AppShellSidebarGroupLabel>Servers</AppShellSidebarGroupLabel>
-              <AppShellSidebarMenu>
-                {[
-                  { id: "playground", label: "playground", meta: ":5173", icon: <ZapIcon className="text-tag-purple-text" /> },
-                  { id: "ui-kit", label: "ui-kit", meta: ":6006", icon: <BlocksIcon className="text-tag-red-text" /> },
-                ]
-                  .filter((row) => !q || row.label.includes(q))
-                  .map((row) => (
-                    <AppShellSidebarItem
-                      key={row.id}
-                      icon={row.icon}
-                      label={row.label}
-                      meta={row.meta}
-                      active={activeId === row.id}
-                      onClick={() => setActiveId(row.id)}
-                    />
-                  ))}
+                {PROJECTS.filter((project) => !sq || project.label.toLowerCase().includes(sq)).map((project) => (
+                  <AppShellSidebarItem
+                    key={project.id}
+                    icon={project.icon}
+                    label={project.label}
+                    badge={project.badge}
+                    active={activeNav === project.id}
+                    onClick={() => setActiveNav(project.id)}
+                  />
+                ))}
               </AppShellSidebarMenu>
             </AppShellSidebarGroup>
           </AppShellSidebarContent>
 
-          <AppShellSidebarFooter>
-            <AppShellSidebarMenu>
-              <AppShellSidebarItem icon={<SettingsIcon />} label="Settings" active={activeId === "settings"} onClick={() => setActiveId("settings")} />
-            </AppShellSidebarMenu>
+          <AppShellSidebarFooter bordered={false}>
+            <AppShellSidebarWidget>
+              <div className="flex flex-col gap-1.5 px-1.5">
+                <div className="flex items-center justify-between gap-2 text-ui-xs">
+                  <span className="inline-flex items-center gap-1.5 font-medium text-foreground">
+                    <RefreshCwIcon className="size-3.5 text-muted-foreground" />
+                    <span>Cycle 24</span>
+                  </span>
+                  <span className="text-muted-foreground tabular-nums">10 days left</span>
+                </div>
+                <Progress size="sm" value={31} max={101} aria-label="Cycle 24 progress" />
+                <div className="flex items-center justify-between gap-2 text-ui-xs text-muted-foreground tabular-nums">
+                  <span>31 of 101 points</span>
+                  <span>Day 4 of 14</span>
+                </div>
+              </div>
+              <Separator />
+            </AppShellSidebarWidget>
+
+            <AppShellSidebarUser
+              name="Emma Collins"
+              email="emma@larkspur.shop"
+              avatar={<GeneratedAvatar seed="emma@larkspur.shop" size="sm" />}
+            >
+              <MenuItem>
+                <KeyboardIcon />
+                <span>Keyboard shortcuts</span>
+                <MenuShortcut>?</MenuShortcut>
+              </MenuItem>
+              <MenuSeparator />
+              <MenuItem variant="destructive">
+                <LogOutIcon className="rtl:-scale-x-100" />
+                <span>Sign out</span>
+              </MenuItem>
+            </AppShellSidebarUser>
           </AppShellSidebarFooter>
         </AppShellSidebar>
 
         <AppShellMain>
-          <div className="flex min-h-0 flex-1 flex-col gap-2">
-          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-            <div className="frame-inner frame-p-3 flex flex-col gap-2 bg-card shadow-raised">
-              <div className="flex items-center gap-1.5 text-ui-xs font-medium text-muted-foreground">
-                <RotateCwIcon className="size-3.5" />
-                <span>Uptime</span>
-              </div>
-              <p className="font-heading text-xl font-semibold tracking-tight tabular-nums">
-                42 <span className="text-ui-sm font-normal text-muted-foreground">min</span>
-              </p>
-              <div aria-hidden className="flex h-3 items-end gap-1">
-                {UPTIME_BARS.map((h, i) => (
-                  <span
-                    key={i}
-                    style={{ height: `${h}%` }}
-                    className={cn("flex-1 rounded-2xs", i === UPTIME_BARS.length - 1 ? "bg-foreground" : "bg-fill-active")}
-                  />
-                ))}
-              </div>
-              <p className="text-ui-xs text-muted-foreground tabular-nums">Since 10:14</p>
+          <AppShellMainHeader className="justify-between">
+            <div className="flex min-w-0 flex-1 items-center gap-1.5 text-ui whitespace-nowrap">
+              <span className="text-muted-foreground">{workspace.name}</span>
+              <span aria-hidden className="text-muted-foreground/60">&rsaquo;</span>
+              <span className="truncate font-semibold text-foreground">{activeProject.label}</span>
+              <span className="ms-1 hidden shrink-0 text-ui-xs text-muted-foreground tabular-nums sm:inline">21 issues</span>
+            </div>
+            <div className="flex shrink-0 items-center gap-1.5">
+              <Button variant="outline" size="xs">
+                <Link2Icon data-icon="inline-start" />
+                <span>Share</span>
+              </Button>
+              <Button size="xs">
+                <PlusIcon data-icon="inline-start" />
+                <span>New issue</span>
+              </Button>
+            </div>
+          </AppShellMainHeader>
+
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/60 px-3 py-2">
+            <div className="flex min-w-0 flex-1 items-center gap-1.5">
+              <InputGroup size="sm" className="w-40">
+                <InputGroupAddon>
+                  <SearchIcon />
+                </InputGroupAddon>
+                <InputGroupInput
+                  value={issueQuery}
+                  onChange={(e) => setIssueQuery(e.target.value)}
+                  placeholder="Filter issues"
+                  aria-label="Filter issues"
+                />
+                <InputGroupAddon align="inline-end">
+                  <Kbd size="sm">/</Kbd>
+                </InputGroupAddon>
+              </InputGroup>
+              <Button variant="outline" size="xs">
+                <SignalHighIcon data-icon="inline-start" />
+                <span>Priority</span>
+              </Button>
             </div>
 
-            <div className="frame-inner frame-p-3 flex flex-col gap-2 bg-card shadow-raised">
-              <div className="flex items-center gap-1.5 text-ui-xs font-medium text-muted-foreground">
-                <ServerIcon className="size-3.5" />
-                <span>CPU</span>
-              </div>
-              <p className="font-heading text-xl font-semibold tracking-tight tabular-nums">
-                12<span className="text-ui-sm font-normal text-muted-foreground">%</span>
-              </p>
-              <div aria-hidden className="flex h-3 items-end gap-1">
-                {CPU_BARS.map((h, i) => (
-                  <span key={i} style={{ height: `${h}%` }} className="flex-1 rounded-2xs bg-fill-active" />
-                ))}
-              </div>
-              <p className="text-ui-xs text-muted-foreground tabular-nums">Peak 38% · 5 min</p>
-            </div>
+            <SegmentedControl size="xs" value={groupBy} onValueChange={setGroupBy} aria-label="Group issues">
+              <SegmentedControlItem value="status">Status</SegmentedControlItem>
+              <SegmentedControlItem value="assignee">Assignee</SegmentedControlItem>
+            </SegmentedControl>
           </div>
 
-          <div className="frame-inner frame-p-3 flex flex-col gap-2 bg-card shadow-raised">
-            <div className="flex items-center justify-between text-ui-xs">
-              <span className="font-medium text-muted-foreground">Services</span>
-              <span className="text-muted-foreground tabular-nums">2 running</span>
-            </div>
-            <div className="flex flex-col gap-1">
-              {SERVICES.map((svc) => (
-                <div key={svc.id} className="flex items-center gap-2.5 rounded-inner bg-secondary/60 px-2.5 py-2">
-                  <span aria-hidden className="size-2 shrink-0 rounded-full bg-success" />
-                  <div className="min-w-0 flex-1 leading-tight">
-                    <div className="text-ui font-medium">{svc.name}</div>
-                    <div className="font-mono text-ui-xs text-muted-foreground">{svc.command}</div>
+          <div className="min-h-0 flex-1 overflow-auto p-3">
+            <div className="grid min-w-145 grid-cols-3 gap-2.5">
+              {COLUMNS.map((col) => {
+                const items = col.issues.filter(
+                  (issue) =>
+                    !iq ||
+                    issue.title.toLowerCase().includes(iq) ||
+                    issue.id.toLowerCase().includes(iq) ||
+                    issue.tag.toLowerCase().includes(iq)
+                )
+                return (
+                  <div key={col.id} className="frame-lg frame-p-1 flex flex-col gap-1 bg-surface-recessed">
+                    <div className="flex items-center justify-between gap-2 px-1.5 py-1">
+                      <span className="flex min-w-0 items-center gap-1.5 text-ui-sm font-medium whitespace-nowrap text-foreground">
+                        {col.icon}
+                        <span>{col.label}</span>
+                        <span className="text-muted-foreground tabular-nums">{col.count}</span>
+                      </span>
+                      <button
+                        type="button"
+                        aria-label={`Add issue to ${col.label}`}
+                        className="relative grid size-6 shrink-0 cursor-pointer place-items-center rounded-sm text-muted-foreground outline-none after:absolute after:-inset-0.5 hover:bg-fill-hover hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+                      >
+                        <PlusIcon className="size-3.5" />
+                      </button>
+                    </div>
+
+                    <div className="flex flex-col gap-1.5">
+                      {items.map((issue) => (
+                        <div
+                          key={issue.id}
+                          className={cn(
+                            "flex flex-col gap-2 rounded-inner bg-card p-2.5 shadow-border transition-colors duration-150",
+                            groupBy === "assignee" && "bg-surface-recessed"
+                          )}
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="font-mono text-ui-xs text-muted-foreground tabular-nums">{issue.id}</span>
+                            <GeneratedAvatar seed={issue.assignee} size="xs" />
+                          </div>
+                          <p className="text-ui leading-snug font-medium text-foreground">{issue.title}</p>
+                          <div className="flex items-center justify-between gap-2">
+                            <div className="flex items-center gap-1.5">
+                              {issue.priority === "high" ? (
+                                <SignalHighIcon className="size-3.5 text-destructive-text" />
+                              ) : (
+                                <SignalMediumIcon className="size-3.5 text-muted-foreground" />
+                              )}
+                              <Badge variant="chip" size="sm">{issue.tag}</Badge>
+                            </div>
+                            {(issue.meta || issue.comments) && (
+                              <span className="inline-flex shrink-0 items-center gap-1.5 text-ui-xs whitespace-nowrap text-muted-foreground tabular-nums">
+                                {issue.comments && (
+                                  <span className="inline-flex items-center gap-0.5">
+                                    <MessageSquareIcon className="size-3" />
+                                    <span>{issue.comments}</span>
+                                  </span>
+                                )}
+                                {issue.meta && <span>{issue.meta}</span>}
+                              </span>
+                            )}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
                   </div>
-                </div>
-              ))}
+                )
+              })}
             </div>
-          </div>
-
-          <div className="frame-inner frame-p-3 flex min-h-0 flex-1 flex-col gap-2 bg-card shadow-raised">
-            <div className="flex items-center gap-1.5 text-ui-xs font-medium text-muted-foreground">
-              <SquareTerminalIcon className="size-3.5" />
-              <span>Logs</span>
-            </div>
-            <pre className="scrollbar-hover min-h-0 flex-1 overflow-y-auto rounded-inner bg-surface-sunken p-2.5 font-mono text-ui-xs leading-relaxed text-muted-foreground tabular-nums">
-              {LOG_LINES.join("\n")}
-            </pre>
-          </div>
           </div>
         </AppShellMain>
       </AppShell>
