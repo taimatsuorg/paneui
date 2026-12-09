@@ -206,12 +206,28 @@ function SimpleTableFooter({ className, ...props }: React.ComponentProps<"tfoot"
   )
 }
 
-function SimpleTableRow({ className, ...props }: React.ComponentProps<"tr">) {
+type SimpleTableRowProps = React.ComponentProps<"tr"> & {
+  interactive?: boolean
+}
+
+function SimpleTableRow({ className, interactive = false, tabIndex, onKeyDown, onClick, ...props }: SimpleTableRowProps) {
   return (
     <tr
       data-slot="simple-table-row"
+      data-interactive={interactive || undefined}
+      tabIndex={interactive ? (tabIndex ?? 0) : tabIndex}
+      onClick={onClick}
+      onKeyDown={(e) => {
+        onKeyDown?.(e)
+        if (!interactive || e.defaultPrevented || e.target !== e.currentTarget) return
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault()
+          onClick?.(e as unknown as React.MouseEvent<HTMLTableRowElement>)
+        }
+      }}
       className={cn(
         "group/table-row align-middle bg-(--table-bg) transition-colors duration-150 hover:bg-(--table-hover) data-[state=selected]:bg-(--table-selected)",
+        interactive && "cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
         className
       )}
       {...props}
@@ -351,4 +367,4 @@ export {
   SimpleTableCell,
   SimpleTableCaption,
 }
-export type { SimpleTableProps, SimpleTableHeadProps, SimpleTableCellProps, SimpleTableAlign, SimpleTableVariant, SimpleTableSize }
+export type { SimpleTableProps, SimpleTableRowProps, SimpleTableHeadProps, SimpleTableCellProps, SimpleTableAlign, SimpleTableVariant, SimpleTableSize }

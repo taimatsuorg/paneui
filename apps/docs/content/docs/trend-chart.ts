@@ -32,6 +32,7 @@ export default {
         { name: "maxXLabels", type: "number", default: "6", description: { en: "Most x labels shown.", zh: "最多显示的 x 轴标签数。" } },
         { name: "showLegend", type: "boolean", default: "true", description: { en: "Legend toggles (only with 2+ series).", zh: "图例切换（仅 2 个及以上系列时）。" } },
         { name: "showYAxis", type: "boolean", default: "true", description: { en: "Value axis labels.", zh: "数值轴标签。" } },
+        { name: "showGrid", type: "boolean", default: "true", description: { en: "Dashed horizontal reference gridlines above zero.", zh: "零基线之上的水平虚线参考线。" } },
         { name: "label", type: "string", description: { en: "Accessible name.", zh: "无障碍名称。" } },
       ],
     },

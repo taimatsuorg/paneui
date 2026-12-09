@@ -39,8 +39,25 @@ function SettingsSectionHeader({ className, ...props }: React.ComponentProps<"di
   return <div data-slot="settings-section-header" className={cn("flex flex-col gap-1 px-1", className)} {...props} />
 }
 
-function SettingsSectionTitle({ className, ...props }: React.ComponentProps<"h2">) {
-  return <h2 data-slot="settings-section-title" className={cn("font-heading text-balance text-ui-lg font-semibold icon-bold", className)} {...props} />
+function SettingsSectionTitle({
+  variant = "default",
+  className,
+  ...props
+}: React.ComponentProps<"h2"> & { variant?: "default" | "eyebrow" }) {
+  return (
+    <h2
+      data-slot="settings-section-title"
+      data-variant={variant}
+      className={cn(
+        "font-heading text-balance",
+        variant === "eyebrow"
+          ? "text-ui-xs font-medium tracking-wider uppercase text-muted-foreground"
+          : "text-ui-lg font-semibold icon-bold",
+        className
+      )}
+      {...props}
+    />
+  )
 }
 
 function SettingsSectionDescription({ className, ...props }: React.ComponentProps<"p">) {

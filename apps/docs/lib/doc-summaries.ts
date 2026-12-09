@@ -94,6 +94,10 @@ export const DOC_SUMMARIES: Record<string, Localized> = {
     "en": "Showcase home and inset documentation layout with search and navigation.",
     "zh": "包含展示首页与内嵌文档布局的站点模板。"
   },
+  "web-analytics": {
+    "en": "Website traffic dashboard with visitors table, funnels and project settings.",
+    "zh": "包含流量看板、访客列表、漏斗与项目设置的网站分析页面。"
+  },
   "button": {
     "en": "Triggers an action or submits a form.",
     "zh": "触发操作或提交表单。"

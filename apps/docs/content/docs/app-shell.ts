@@ -179,10 +179,22 @@ export default {
         { name: "icon", type: "ReactNode", description: { en: "Leading glyph.", zh: "前置图标。" } },
         { name: "label", type: "ReactNode", required: true, description: { en: "Row label (shown in tooltip when collapsed).", zh: "行文本（折叠时在提示中展示）。" } },
         { name: "meta", type: "ReactNode", description: { en: "Muted trailing value (e.g. port, size, live count).", zh: "右侧弱化元数据（如端口、容量或数量）。" } },
+        { name: "shortcut", type: "string", description: { en: "Trailing keyboard shortcut badge when expanded or in collapsed tooltip.", zh: "展开时显示于右侧、折叠时显示在提示中的快捷键徽章。" } },
         { name: "statusDot", type: `"success" | "warning" | "destructive" | "info" | "primary"`, description: { en: "Semantic status dot; moves onto icon corner when collapsed.", zh: "语义状态点，折叠时附着在图标角标处。" } },
         { name: "active", type: "boolean", default: "false", description: { en: "Marks active item.", zh: "标记当前激活项。" } },
         { name: "render", type: "ReactElement", description: { en: "Custom element such as a router link.", zh: "自定义渲染元素（如路由链接）。" } },
         { name: "actions", type: "ReactNode", description: { en: "Sibling hover actions outside the main button.", zh: "悬浮展示的附加操作。" } },
+      ],
+    },
+    {
+      name: "AppShellMain",
+      description: {
+        en: "Primary workspace surface beside the sidebar.",
+        zh: "侧栏旁的主工作区容器。",
+      },
+      extends: "main",
+      props: [
+        { name: "surface", type: `"background" | "recessed" | "shell"`, default: `"background"`, description: { en: "Surface token applied in inset and split layouts.", zh: "内嵌与双栏布局下的主区域表面色调。" } },
       ],
     },
     {

@@ -217,3 +217,4 @@ Every docs page has a Markdown twin at the same path with `.md` (`/docs/button.m
 
 - [Chat Workspace](https://paneui.dev/docs/agent-workspace.md): Chat workspace across hosts, project folders, sub-chats, previews and terminal. JSON: https://paneui.dev/r/agent-workspace.json
 - [Docs Site](https://paneui.dev/docs/docs.md): Showcase home and inset documentation layout with search and navigation. JSON: https://paneui.dev/r/docs.json
+- [Web Analytics](https://paneui.dev/docs/web-analytics.md): Website traffic dashboard with visitors table, funnels and project settings. JSON: https://paneui.dev/r/web-analytics.json

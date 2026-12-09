@@ -7,6 +7,7 @@ import { TemplatePreview } from "./template-preview"
 
 const AgentWorkspacePreview = () => <TemplatePreview name="agent-workspace" height={420} hideFooter />
 const DocsTemplatePreview = () => <TemplatePreview name="docs" height={420} hideFooter />
+const WebAnalyticsPreview = () => <TemplatePreview name="web-analytics" height={420} hideFooter />
 
 export const demos: Record<string, React.ComponentType> = {
   "sparkline": dynamic(() => import("@/registry/examples/sparkline-demo"), { ssr: false }),
@@ -39,6 +40,7 @@ export const demos: Record<string, React.ComponentType> = {
   "terminal": dynamic(() => import("@/registry/examples/terminal-demo"), { ssr: false }),
   "agent-workspace": AgentWorkspacePreview,
   "docs": DocsTemplatePreview,
+  "web-analytics": WebAnalyticsPreview,
   "theme": dynamic(() => import("@/registry/examples/theme-demo"), { ssr: false }),
   "typeset": dynamic(() => import("@/registry/examples/typeset-demo"), { ssr: false }),
   "scroll-area": dynamic(() => import("@/registry/examples/scroll-area-demo"), { ssr: false }),

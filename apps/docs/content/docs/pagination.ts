@@ -26,6 +26,7 @@ export default {
         { name: "onPageChange", type: "(page: number) => void", required: true, description: { en: "Called with the page to show (clamped).", zh: "传入要显示的页码（会被限制在有效范围内）。" } },
         { name: "siblings", type: "number", default: "1", description: { en: "Pages either side of the current one before an ellipsis.", zh: "在当前页两侧各显示几页后才出现省略号。" } },
         { name: "compact", type: "boolean", default: "false", description: { en: "Prev / next and a \"Page x of y\" label only.", zh: "仅显示上一页/下一页和一个“第 x 页，共 y 页”标签。" } },
+        { name: "align", type: `"center" | "start"`, default: `"center"`, description: { en: "Places the compact page readout between buttons or after them.", zh: "紧凑模式下页码标签放在按钮中间或右侧。" } },
       ],
     },
     { name: "PaginationSummary", extends: "p", props: [{ name: "page", type: "number", required: true, description: { en: "Current page.", zh: "当前页。" } }, { name: "pageSize", type: "number", required: true, description: { en: "Rows per page.", zh: "每页行数。" } }, { name: "total", type: "number", required: true, description: { en: "Total rows.", zh: "总行数。" } }, { name: "noun", type: "string", default: "the locale's", description: { en: "What is being counted.", zh: "统计对象。" } }] },

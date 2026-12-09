@@ -52,6 +52,7 @@ export interface FileUploadProps {
   /** Bytes. Larger files are added in the error state. */
   maxFileSize?: number
   disabled?: boolean
+  size?: "default" | "sm"
   title?: string
   description?: string
   browseLabel?: string
@@ -287,6 +288,7 @@ export function FileUpload({
   maxFiles,
   maxFileSize,
   disabled = false,
+  size = "default",
   title,
   description = "or browse from your computer",
   browseLabel,
@@ -402,6 +404,102 @@ export function FileUpload({
   const full = maxFiles !== undefined && items.length >= maxFiles
   const inactive = disabled || full
   const doneCount = items.filter((i) => i.status === "success").length
+
+  const handlePaste = (e: React.ClipboardEvent) => {
+    if (inactive) return
+    const files: File[] = []
+    if (e.clipboardData.files.length > 0) {
+      files.push(...Array.from(e.clipboardData.files))
+    } else {
+      for (const item of Array.from(e.clipboardData.items)) {
+        const f = item.getAsFile()
+        if (f) files.push(f)
+      }
+    }
+    if (files.length > 0) {
+      e.preventDefault()
+      addFiles(files)
+    }
+  }
+
+  if (size === "sm") {
+    return (
+      <div data-slot="file-upload" data-size="sm" className={cn("flex w-full flex-col gap-2", className)}>
+        <div
+          data-slot="file-upload-dropzone"
+          data-dragging={dragging || undefined}
+          data-disabled={inactive || undefined}
+          onPaste={handlePaste}
+          onDragEnter={(e) => {
+            e.preventDefault()
+            if (inactive) return
+            dragDepth.current += 1
+            setDragging(true)
+          }}
+          onDragOver={(e) => {
+            e.preventDefault()
+            e.dataTransfer.dropEffect = inactive ? "none" : "copy"
+          }}
+          onDragLeave={(e) => {
+            e.preventDefault()
+            dragDepth.current = Math.max(0, dragDepth.current - 1)
+            if (dragDepth.current === 0) setDragging(false)
+          }}
+          onDrop={(e) => {
+            e.preventDefault()
+            dragDepth.current = 0
+            setDragging(false)
+            if (!inactive) addFiles(e.dataTransfer.files)
+          }}
+          className="relative"
+        >
+          <input
+            ref={inputRef}
+            id={inputId}
+            type="file"
+            className="sr-only"
+            tabIndex={-1}
+            accept={accept}
+            multiple={multiple}
+            disabled={inactive}
+            onChange={(e) => {
+              addFiles(e.currentTarget.files)
+              e.currentTarget.value = ""
+            }}
+          />
+          <button
+            type="button"
+            disabled={inactive}
+            onClick={() => inputRef.current?.click()}
+            className={cn(
+              "flex w-full cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-border-strong bg-background px-4 py-4 text-center transition-colors duration-150 outline-none hover:bg-secondary/60 focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-60 dark:bg-input/32",
+              dragging && "border-primary/60 bg-primary/8"
+            )}
+          >
+            <span className="inline-flex items-center gap-1.5 text-ui font-medium text-foreground">
+              <ImageIcon className="size-4 shrink-0 text-muted-foreground" />
+              <span>{dragging ? l10n.releaseToAdd : title}</span>
+            </span>
+            {description && <span className="text-ui-xs text-muted-foreground">{description}</span>}
+          </button>
+        </div>
+
+        {items.length > 0 && (
+          <ul data-slot="file-upload-queue" aria-label={l10n.uploadQueue} className="flex flex-col gap-2">
+            <AnimatePresence initial={false} mode="popLayout">
+              {items.map((item) => (
+                <FileUploadRow key={item.id} item={item} onRemove={handleRemove} onRetry={handleRetry} disabled={disabled} />
+              ))}
+            </AnimatePresence>
+          </ul>
+        )}
+
+        <span aria-live="polite" className="sr-only">
+          {announcement}
+        </span>
+      </div>
+    )
+  }
 
   return (
     <div data-slot="file-upload" className={cn("flex w-full flex-col gap-3", className)}>
