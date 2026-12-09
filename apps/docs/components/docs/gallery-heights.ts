@@ -81,7 +81,7 @@ export const galleryHeights: Record<string, number> = {
   "timeline": 276,
   "outline": 582,
   "sidebar-nav": 448,
-  "app-shell": 560,
+  "app-shell": 580,
   "tab-bar": 448,
   "simple-table": 279,
   "data-table": 460,
