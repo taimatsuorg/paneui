@@ -31,11 +31,13 @@
     "test:highlight": "node --experimental-strip-types --test tooling/scripts/highlight.test.mjs"
   },
   "devDependencies": {
-    "@commitlint/cli": "^21.2.4",
-    "@commitlint/config-conventional": "^21.2.4",
     "@eslint/eslintrc": "^3.3.1",
+    "@paneui/core": "workspace:*",
+    "@paneui/ui": "workspace:*",
     "@shadcn/lint": "^0.2.1",
     "@tailwindcss/postcss": "^4.1.11",
+    "@tiptap/core": "^3.32.0",
+    "@tiptap/pm": "^3.32.0",
     "@types/mdast": "^4.0.4",
     "@types/node": "^20.19.9",
     "@types/react": "19.1.2",
@@ -45,14 +47,10 @@
     "eslint-config-next": "15.3.1",
     "jiti": "2.5.1",
     "mdast-util-mdx": "^3.0.0",
-    "tailwindcss": "^4.1.11",
-    "typescript": "^5.9.2",
-    "@paneui/ui": "workspace:*",
-    "@paneui/core": "workspace:*",
     "react": "19.1.0",
     "react-dom": "19.1.0",
-    "@tiptap/core": "^3.32.0",
-    "@tiptap/pm": "^3.32.0",
-    "shadcn": "^4.21.4"
+    "shadcn": "^4.21.4",
+    "tailwindcss": "^4.1.11",
+    "typescript": "^5.9.2"
   }
 }
