@@ -20,7 +20,7 @@ Every row below traces to a settled decision (`D-###` in [`DECISIONS.md`](DECISI
 | Input zoom protection uses the global iOS `@supports (-webkit-touch-callout: none)` rule in CSS tokens rather than an exported `IosZoomLock` wrapper, with `WheelPicker`, `Button` `shape="pill"`/`ButtonArrow`, and `Accordion` default trigger `IconChip` removed. | `← D-016` |
 | Desktop/app sidebars and shells compose self-contained `@paneui/app-shell` primitives (`floating` / `inset` / `split`, `AppShellSidebar*`, `AppShellRail*`) with `@paneui/animated-sidebar` and `@paneui/ai-sidebar` removed. | `← D-017` |
 | Interactive controls account for active/dragged bounds (fills, shadows, focus rings) and leave overlay/margin wrappers non-blocking (`pointer-events-none`). | `← P-005` |
-| Change targets `dev` (or `hotfix/*` on `main`), uses scoped Conventional Commits, and updated touched module docs alongside code. | `← D-010` |
+| Change targets `dev` (or `hotfix/*` on `main`), follows Conventional Commits, and updated touched module docs alongside code. | `← D-010, D-021` |
 
 ## By kind
 

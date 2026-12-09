@@ -49,13 +49,13 @@ One branch, one kind. Do not commit or push directly to `main`; merge only from 
 
 ## Commit
 
-Enforced on pull requests by `.github/workflows/commitlint.yml` (`commitlint.config.mjs`):
+Follow Conventional Commits:
 
 ```
 <type>(<scope>): <subject>
 ```
 
-- Required non-empty `(<scope>)`: component/item name (e.g. `brand-icon`, `reasoning-effort`) or `site|cli|registry|docs|ci|theme`.
+- Optional `(<scope>)`: component/item name (e.g. `brand-icon`, `reasoning-effort`) or `site|cli|registry|docs|ci|theme`.
 - Types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`.
 - Subject in imperative mood without a trailing period.
 
