@@ -553,11 +553,17 @@ function AppShellSidebar({
 
 /* ───────────────────────── Main Surface & Headers ───────────────────────── */
 
+type AppShellMainProps = React.ComponentProps<"main"> & {
+  /** Surface tone for the main panel (`inset` / `split` layouts). */
+  surface?: "background" | "recessed" | "shell"
+}
+
 /**
  * Primary workspace surface beside the sidebar.
  */
-function AppShellMain({ className, children, ...props }: React.ComponentProps<"main">) {
+function AppShellMain({ surface = "background", className, children, ...props }: AppShellMainProps) {
   const { variant, layout } = useAppShell()
+  const surfaceClass = surface === "recessed" ? "bg-surface-recessed" : surface === "shell" ? "bg-shell" : undefined
 
   if (variant === "window") {
     return (
@@ -567,8 +573,8 @@ function AppShellMain({ className, children, ...props }: React.ComponentProps<"m
           "relative col-start-2 row-span-2 row-start-1 flex min-h-0 min-w-0 flex-col overflow-y-auto overscroll-contain",
           layout === "floating" && "pt-(--app-shell-band-top) pe-2 pb-2 ps-2",
           layout === "inset" &&
-            "frame-inner frame-border mt-(--app-shell-band-top) me-2 mb-2 border border-border bg-background",
-          layout === "split" && "bg-background",
+            cn("frame-inner frame-border mt-(--app-shell-band-top) me-2 mb-2 border border-border bg-background", surfaceClass),
+          layout === "split" && cn("bg-background", surfaceClass),
           className
         )}
         {...props}
@@ -584,6 +590,7 @@ function AppShellMain({ className, children, ...props }: React.ComponentProps<"m
       data-slot="app-shell-main"
       className={cn(
         "relative col-start-2 row-span-2 row-start-1 flex min-w-0 flex-col bg-background",
+        layout !== "floating" && surfaceClass,
         insetPage &&
           "mt-(--app-shell-gap) me-1.5 mb-1.5 rounded-shell shadow-border max-lg:ms-1.5",
         layout === "floating" && "min-w-0 bg-shell p-2",
@@ -597,7 +604,7 @@ function AppShellMain({ className, children, ...props }: React.ComponentProps<"m
         <div aria-hidden data-slot="app-shell-cap" className="pointer-events-none sticky top-[calc(var(--app-shell-top)+var(--app-shell-gap))] z-30 h-0">
           {/* eslint-disable-next-line shadcn/no-arbitrary-values -- band corner fill above rounded panel */}
           <div className="absolute inset-x-0 -top-(--app-shell-gap) h-[calc(1rem+var(--app-shell-gap))] overflow-hidden bg-shell">
-            <div className="mt-(--app-shell-gap) h-8 rounded-t-shell bg-background shadow-border" />
+            <div className={cn("mt-(--app-shell-gap) h-8 rounded-t-shell bg-background shadow-border", surfaceClass)} />
           </div>
         </div>
       )}
@@ -1034,7 +1041,7 @@ function AppShellSidebarItem({
 
   const trailingMeta = !collapsed && (
     <>
-      {(statusDot || meta !== undefined || badge !== undefined) && (
+      {(statusDot || meta !== undefined || badge !== undefined || shortcut) && (
         <span className="ms-auto flex shrink-0 items-center gap-1.5">
           {badge !== undefined && badge !== false && (
             <span className="text-ui-xs font-medium text-muted-foreground tabular-nums">{badge}</span>
@@ -1052,6 +1059,7 @@ function AppShellSidebarItem({
           {statusDot && meta === undefined && badge === undefined && (
             <span aria-hidden className={cn("size-1.5 rounded-full", STATUS_DOT_CLASSES[statusDot])} />
           )}
+          {shortcut && <Kbd size="sm">{shortcut}</Kbd>}
         </span>
       )}
       {hasChildren && (
@@ -1575,6 +1583,7 @@ export type {
   AppShellHeaderProps,
   AppShellLayout,
   AppShellMainHeaderProps,
+  AppShellMainProps,
   AppShellProps,
   AppShellRailAvatarProps,
   AppShellRailItemProps,

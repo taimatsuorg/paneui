@@ -49,6 +49,13 @@ SettingsSection
   ],
   notes: [{ title: "Rows", body: { en: "A row wraps its control under the text on narrow screens. Render it as a `<label>` (`render={<label />}`) so clicking anywhere toggles its switch.", zh: "在窄屏幕上，行会将控件换行到文本下方。将其渲染为 `<label>`（`render={<label />}`），以便点击任意位置都能切换其开关。" } }, { title: "Nav", body: { en: "Below `md` the settings nav becomes a horizontally scrolling strip.", zh: "低于 `md` 时，设置导航变为水平滚动条。" } }, { title: "Interactive rows", body: { en: "An `interactive` row is one `<button>` (or the element `render` gives): it takes the hover and press fill, an inset focus ring and a trailing chevron that flips in right-to-left layouts. Keep other controls out of it.", zh: "`interactive` 行是一个 `<button>`（或 `render` 给出的元素）：它具有悬停和按下填充、内嵌焦点环，以及一个在从右到左布局中翻转的尾部 chevron。不要在其中放置其他控件。" } }],
   api: [
+    {
+      name: "SettingsSectionTitle",
+      extends: "h2",
+      props: [
+        { name: "variant", type: `"default" | "eyebrow"`, default: `"default"`, description: { en: "Heading weight or muted uppercase section caption.", zh: "标题样式或浅色大写分节标签样式。" } },
+      ],
+    },
     { name: "SettingsGroup", extends: "div", props: [{ name: "tone", type: `"default" | "destructive"`, default: `"default"`, description: { en: "Destructive ring for a danger zone.", zh: "用于危险区域的破坏性环。" } }] },
     {
       name: "SettingsRow",

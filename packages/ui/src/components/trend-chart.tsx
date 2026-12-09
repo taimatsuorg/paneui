@@ -59,6 +59,7 @@ type TrendChartProps = Omit<React.ComponentProps<"figure">, "children"> & {
   maxXLabels?: number
   showLegend?: boolean
   showYAxis?: boolean
+  showGrid?: boolean
   /** Accessible name (also the hidden data table's caption). */
   label?: string
   defaultHidden?: readonly string[]
@@ -77,6 +78,7 @@ function TrendChart({
   maxXLabels = 6,
   showLegend = true,
   showYAxis = true,
+  showGrid = true,
   label: labelProp,
   defaultHidden = [],
   className,
@@ -97,7 +99,7 @@ function TrendChart({
     return Number.isFinite(v) ? v : 0
   }
 
-  const left = showYAxis ? M.left : 8
+  const left = showYAxis ? M.left : showGrid ? 8 : 4
   const w = Math.max(0, size.width - left - M.right)
   const h = Math.max(0, height - M.top - M.bottom)
 
@@ -178,7 +180,9 @@ function TrendChart({
               {/* grid + y axis */}
               {ticks.map((t) => (
                 <g key={t}>
-                  <line x1={0} x2={w} y1={y(t)} y2={y(t)} className="stroke-border" strokeDasharray={t === 0 ? undefined : "2 3"} />
+                  {(showGrid || t === 0) && (
+                    <line x1={0} x2={w} y1={y(t)} y2={y(t)} className="stroke-border" strokeDasharray={t === 0 ? undefined : "2 3"} />
+                  )}
                   {showYAxis && (
                     <text x={-8} y={y(t)} dy="0.32em" textAnchor="end" className="fill-muted-foreground text-ui-xs tabular-nums">
                       {formatAxis(t)}

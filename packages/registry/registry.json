@@ -1472,6 +1472,112 @@
       }
     },
     {
+      "name": "web-analytics",
+      "type": "registry:block",
+      "title": "Web Analytics",
+      "description": "Website traffic dashboard with visitors table, funnels and project settings.",
+      "dependencies": [
+        "@ridemountainpig/svgl-react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@paneui/theme",
+        "@paneui/action-swap-blur",
+        "@paneui/alert-dialog",
+        "@paneui/app-shell",
+        "@paneui/avatar",
+        "@paneui/badge",
+        "@paneui/bar-list",
+        "@paneui/brand-icon",
+        "@paneui/button",
+        "@paneui/button-group",
+        "@paneui/card",
+        "@paneui/collapsible",
+        "@paneui/dialog",
+        "@paneui/drawer",
+        "@paneui/empty-state",
+        "@paneui/field",
+        "@paneui/file-upload",
+        "@paneui/funnel-chart",
+        "@paneui/input",
+        "@paneui/input-group",
+        "@paneui/kbd",
+        "@paneui/multi-select",
+        "@paneui/page-header",
+        "@paneui/pagination",
+        "@paneui/password-input",
+        "@paneui/popover",
+        "@paneui/prompt-bar",
+        "@paneui/segmented-control",
+        "@paneui/select",
+        "@paneui/separator",
+        "@paneui/settings-section",
+        "@paneui/simple-table",
+        "@paneui/slider",
+        "@paneui/stat-card",
+        "@paneui/switch",
+        "@paneui/tabs",
+        "@paneui/textarea",
+        "@paneui/theme-toggle",
+        "@paneui/timeline",
+        "@paneui/toast",
+        "@paneui/tooltip",
+        "@paneui/trend-chart",
+        "@paneui/usage-meter",
+        "@paneui/workspace-switcher"
+      ],
+      "files": [
+        {
+          "path": "apps/docs/registry/templates/web-analytics/web-analytics.tsx",
+          "type": "registry:component",
+          "target": "components/web-analytics/web-analytics.tsx"
+        },
+        {
+          "path": "apps/docs/registry/templates/web-analytics/page.tsx",
+          "type": "registry:page",
+          "target": "app/analytics/page.tsx"
+        },
+        {
+          "path": "apps/docs/registry/templates/web-analytics/parts/analytics-data.ts",
+          "type": "registry:component",
+          "target": "components/web-analytics/parts/analytics-data.ts"
+        },
+        {
+          "path": "apps/docs/registry/templates/web-analytics/parts/analytics-sidebar.tsx",
+          "type": "registry:component",
+          "target": "components/web-analytics/parts/analytics-sidebar.tsx"
+        },
+        {
+          "path": "apps/docs/registry/templates/web-analytics/parts/assistant-dock.tsx",
+          "type": "registry:component",
+          "target": "components/web-analytics/parts/assistant-dock.tsx"
+        },
+        {
+          "path": "apps/docs/registry/templates/web-analytics/parts/dashboard-view.tsx",
+          "type": "registry:component",
+          "target": "components/web-analytics/parts/dashboard-view.tsx"
+        },
+        {
+          "path": "apps/docs/registry/templates/web-analytics/parts/funnels-view.tsx",
+          "type": "registry:component",
+          "target": "components/web-analytics/parts/funnels-view.tsx"
+        },
+        {
+          "path": "apps/docs/registry/templates/web-analytics/parts/settings-view.tsx",
+          "type": "registry:component",
+          "target": "components/web-analytics/parts/settings-view.tsx"
+        },
+        {
+          "path": "apps/docs/registry/templates/web-analytics/parts/visitors-view.tsx",
+          "type": "registry:component",
+          "target": "components/web-analytics/parts/visitors-view.tsx"
+        }
+      ],
+      "meta": {
+        "category": "Screens"
+      }
+    },
+    {
       "name": "button",
       "type": "registry:ui",
       "title": "Button",

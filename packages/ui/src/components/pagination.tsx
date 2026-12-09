@@ -57,24 +57,29 @@ type PaginationProps = Omit<React.ComponentProps<"nav">, "children"> & {
   siblings?: number
   /** Hide the number buttons (prev / next and "Page 2 of 9" only), e.g. on phones. */
   compact?: boolean
+  /** Compact readout placement: `"center"` between buttons (default), or `"start"` after buttons. */
+  align?: "center" | "start"
   size?: PaginationSize
 }
 
-function Pagination({ page, pageCount, onPageChange, siblings = 1, compact = false, size = "default", className, ...props }: PaginationProps) {
+function Pagination({ page, pageCount, onPageChange, siblings = 1, compact = false, align = "center", size = "default", className, ...props }: PaginationProps) {
   const { labels } = useLocale()
   const dims = paginationSizes[size]
   const count = Math.max(1, pageCount)
   const current = Math.min(Math.max(1, page), count)
   const go = (p: number) => onPageChange(Math.min(Math.max(1, p), count))
+  const compactLabel = (
+    <span className={cn("px-2 whitespace-nowrap text-muted-foreground tabular-nums", size === "sm" ? "text-ui-xs" : "text-ui")} aria-live="polite">
+      {labels.pageOf(current, count)}
+    </span>
+  )
   return (
     <nav data-slot="pagination" data-size={size} className={cn("flex min-w-0 max-w-full items-center gap-1", className)} {...props} aria-label={props["aria-label"] ?? labels.pagination}>
       <Button variant="ghost" size={dims.button} aria-label={labels.previousPage} disabled={current <= 1} onClick={() => go(current - 1)}>
         <ChevronLeftIcon className="rtl:rotate-180" />
       </Button>
       {compact ? (
-        <span className={cn("px-2 whitespace-nowrap text-muted-foreground tabular-nums", size === "sm" ? "text-ui-xs" : "text-ui")} aria-live="polite">
-          {labels.pageOf(current, count)}
-        </span>
+        align === "center" ? compactLabel : null
       ) : (
         <ul className="flex min-w-0 flex-wrap items-center justify-center gap-0.5">
           {getPageRange(current, count, siblings).map((p, i) =>
@@ -106,6 +111,7 @@ function Pagination({ page, pageCount, onPageChange, siblings = 1, compact = fal
       <Button variant="ghost" size={dims.button} aria-label={labels.nextPage} disabled={current >= count} onClick={() => go(current + 1)}>
         <ChevronRightIcon className="rtl:rotate-180" />
       </Button>
+      {compact && align === "start" && compactLabel}
     </nav>
   )
 }

@@ -11,12 +11,14 @@ import { Button } from "@paneui/ui/components/button"
 export function PromptBar({
   placeholder,
   busy = false,
+  variant = "default",
   onSubmit,
   onStop,
   className,
 }: {
   placeholder?: string
   busy?: boolean
+  variant?: "default" | "compact"
   onSubmit?: (value: string) => void
   onStop?: () => void
   className?: string
@@ -31,6 +33,47 @@ export function PromptBar({
     if (!canSend || busy) return
     onSubmit?.(value.trim())
     setValue("")
+  }
+
+  if (variant === "compact") {
+    return (
+      <form
+        data-slot="prompt-bar"
+        data-variant="compact"
+        onSubmit={(e) => {
+          e.preventDefault()
+          submit()
+        }}
+        className={cn(
+          "frame-xl frame-p-1.5 flex w-full items-center gap-1.5 bg-card shadow-surface transition-shadow focus-within:ring-2 focus-within:ring-ring",
+          className
+        )}
+      >
+        <input
+          data-slot="prompt-bar-input"
+          type="text"
+          value={value}
+          placeholder={placeholder}
+          onChange={(e) => setValue(e.target.value)}
+          className="h-7 min-w-0 flex-1 bg-transparent ps-2.5 pe-1 text-ui text-foreground outline-none placeholder:text-muted-foreground"
+        />
+        <AnimatePresence mode="popLayout" initial={false}>
+          {busy ? (
+            <motion.span key="stop" initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.6, opacity: 0 }}>
+              <Button type="button" variant="secondary" size="icon-sm" className="rounded-inner" aria-label={l10n.stop} onClick={onStop}>
+                <SquareIcon size={14} />
+              </Button>
+            </motion.span>
+          ) : (
+            <motion.span key="send" initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.6, opacity: 0 }}>
+              <Button type="submit" size="icon-sm" className="rounded-inner" aria-label={l10n.send} disabled={!canSend}>
+                <ArrowUpIcon />
+              </Button>
+            </motion.span>
+          )}
+        </AnimatePresence>
+      </form>
+    )
   }
 
   return (

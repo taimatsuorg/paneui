@@ -87,7 +87,13 @@ export default {
     { name: "SimpleTableHeader", extends: "thead", props: [] },
     { name: "SimpleTableBody", extends: "tbody", props: [] },
     { name: "SimpleTableFooter", extends: "tfoot", props: [] },
-    { name: "SimpleTableRow", extends: "tr", props: [] },
+    {
+      name: "SimpleTableRow",
+      extends: "tr",
+      props: [
+        { name: "interactive", type: "boolean", default: "false", description: { en: "Adds pointer affordance and Enter/Space keyboard activation.", zh: "添加手型光标与 Enter/Space 键盘触发支持。" } },
+      ],
+    },
     {
       name: "SimpleTableHead",
       extends: "th",
