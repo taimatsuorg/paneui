@@ -54,6 +54,7 @@ export const examples: Record<string, React.ComponentType> = {
   "app-shell/agent-workspace": dynamic(() => import("@/registry/examples/app-shell/agent-workspace"), { ssr: false }),
   "app-shell/ai-workspace": dynamic(() => import("@/registry/examples/app-shell/ai-workspace"), { ssr: false }),
   "app-shell/collapsed": dynamic(() => import("@/registry/examples/app-shell/collapsed"), { ssr: false }),
+  "app-shell/floating": dynamic(() => import("@/registry/examples/app-shell/floating"), { ssr: false }),
   "app-shell/inset": dynamic(() => import("@/registry/examples/app-shell/inset"), { ssr: false }),
   "aspect-ratio/not-animated": dynamic(() => import("@/registry/examples/aspect-ratio/not-animated"), { ssr: false }),
   "aspect-ratio/radius": dynamic(() => import("@/registry/examples/aspect-ratio/radius"), { ssr: false }),
