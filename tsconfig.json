@@ -4,6 +4,18 @@
     "paths": {
       "@/*": [
         "./apps/docs/*"
+      ],
+      "@paneui/ui/*": [
+        "./packages/ui/src/*"
+      ],
+      "next/link": [
+        "./apps/docs/shims/next-link.tsx"
+      ],
+      "next/navigation": [
+        "./apps/docs/shims/next-navigation.tsx"
+      ],
+      "next/dynamic": [
+        "./apps/docs/shims/next-dynamic.tsx"
       ]
     }
   },
@@ -23,6 +35,7 @@
     "apps/docs/node_modules",
     "apps/docs/.next/cache",
     "apps/docs/out",
-    "tooling/scripts/fixtures"
+    "tooling/scripts/fixtures",
+    "tooling/scripts/icon-sheet.tsx"
   ]
 }

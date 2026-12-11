@@ -12,21 +12,23 @@ import type { DocsSection, NavGroup } from "./docs-nav"
 import {
   BLOCKS_HREF,
   BLOCKS_TITLE,
+  CHARTS_HREF,
+  CHARTS_TITLE,
   COMPONENTS_HREF,
   COMPONENTS_TITLE,
-  FOUNDATION_PAGES,
   GUIDE_PAGES,
-  OVERVIEW_HREF,
-  OVERVIEW_TITLE,
-  SCREENS_HREF,
-  SCREENS_TITLE,
+  HOME_HREF,
+  HOME_TITLE,
+  TEMPLATES_HREF,
+  TEMPLATES_TITLE,
 } from "./docs-pages"
 
 export const HEADER_LINKS: readonly { id: DocsSection; label: string; href: string }[] = [
   { id: "docs", label: "Docs", href: "/docs" },
   { id: "components", label: "Components", href: COMPONENTS_HREF },
   { id: "blocks", label: "Blocks", href: BLOCKS_HREF },
-  { id: "screens", label: "Screens", href: SCREENS_HREF },
+  { id: "charts", label: "Charts", href: CHARTS_HREF },
+  { id: "templates", label: "Templates", href: TEMPLATES_HREF },
 ]
 
 export function useIsMac() {
@@ -45,12 +47,12 @@ export function useSiteSearchItems(groups: NavGroup[]): CommandPaletteItem[] {
     const go = (href: string) => () => router.push(href)
     return [
       {
-        id: OVERVIEW_HREF,
-        label: label(OVERVIEW_TITLE),
+        id: HOME_HREF,
+        label: label(HOME_TITLE),
         group: label("Getting started"),
-        icon: guideIcons["/docs"],
+        icon: guideIcons[HOME_HREF],
         keywords: ["overview", "home", "hero"],
-        onSelect: go(OVERVIEW_HREF),
+        onSelect: go(HOME_HREF),
       },
       {
         id: COMPONENTS_HREF,
@@ -69,26 +71,26 @@ export function useSiteSearchItems(groups: NavGroup[]): CommandPaletteItem[] {
         onSelect: go(BLOCKS_HREF),
       },
       {
-        id: SCREENS_HREF,
-        label: label(SCREENS_TITLE),
+        id: CHARTS_HREF,
+        label: label(CHARTS_TITLE),
         group: label("Getting started"),
-        icon: guideIcons[SCREENS_HREF],
-        keywords: ["screens", "bento", "docs", "workspace", "templates"],
-        onSelect: go(SCREENS_HREF),
+        icon: guideIcons[CHARTS_HREF],
+        keywords: ["charts", "bento", "gallery", "data", "visualization"],
+        onSelect: go(CHARTS_HREF),
+      },
+      {
+        id: TEMPLATES_HREF,
+        label: label(TEMPLATES_TITLE),
+        group: label("Getting started"),
+        icon: guideIcons[TEMPLATES_HREF],
+        keywords: ["templates", "screens", "bento", "docs", "workspace", "analytics"],
+        onSelect: go(TEMPLATES_HREF),
       },
       ...GUIDE_PAGES.map((p) => ({
         id: p.href,
         label: label(p.title),
         group: label("Getting started"),
         icon: guideIcons[p.href],
-        keywords: [...p.keywords, t(p.description)],
-        onSelect: go(p.href),
-      })),
-      ...FOUNDATION_PAGES.map((p) => ({
-        id: p.href,
-        label: label(p.title),
-        group: label("Foundations"),
-        icon: guideIcons[p.href] ?? categoryIcons.Components,
         keywords: [...p.keywords, t(p.description)],
         onSelect: go(p.href),
       })),

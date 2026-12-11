@@ -293,15 +293,29 @@ test("global iOS input font-size rule replaces ios-zoom-lock and removed exports
   assert.match(accordion, /\bps-9\.5\b/)
   assert.doesNotMatch(accordion, /size-7[^"\n]*shadow-raised/)
 
-  const endpoint = fs.readFileSync(path.join(root, "packages/ui/src/components/endpoint.tsx"), "utf8")
-  assert.match(endpoint, /frame-lg frame-p-1\.5/)
-  assert.match(endpoint, /rounded-inner/)
-
   const fileTree = fs.readFileSync(path.join(root, "packages/ui/src/components/file-tree.tsx"), "utf8")
   assert.match(fileTree, /data-slot="file-tree-elbow"/)
 
-  const coverArt = fs.readFileSync(path.join(root, "packages/ui/src/components/cover-art.tsx"), "utf8")
-  assert.match(coverArt, /"ascii"/)
+  for (const removed of [
+    "cover-art",
+    "og-image",
+    "og-image-route",
+    "og-image-post-route",
+    "version-switcher",
+    "endpoint",
+    "text-shimmer",
+    "text-scramble",
+    "magnetic",
+    "text-cascade",
+    "image-zoom",
+    "smooth-scroll",
+    "scroll-to",
+    "scroll-progress",
+    "scroll-reveal",
+    "shader-background",
+  ]) {
+    assert.equal(names.has(removed), false, `${removed} should be removed from registry`)
+  }
 })
 
 test("app-shell consolidates sidebar and rail primitives after animated-sidebar and ai-sidebar removal", () => {
@@ -327,11 +341,11 @@ test("app-shell consolidates sidebar and rail primitives after animated-sidebar 
   }
 })
 
-test("scaled text-cascade measurement, inset frame hairline overlays, and button action-swap doc merges hold", () => {
-  const cascade = fs.readFileSync(path.join(root, "packages/ui/src/components/text-cascade.tsx"), "utf8")
-  assert.match(cascade, /borderBoxSize/)
-  assert.match(cascade, /el\.offsetWidth/)
-  assert.doesNotMatch(cascade, /getBoundingClientRect\(\)\.width/)
+test("scaled action-swap width measurement, inset frame hairline overlays, and button action-swap doc merges hold", () => {
+  const swap = fs.readFileSync(path.join(root, "packages/ui/src/components/action-swap-blur.tsx"), "utf8")
+  assert.match(swap, /borderBoxSize/)
+  assert.match(swap, /el\.offsetWidth/)
+  assert.doesNotMatch(swap, /getBoundingClientRect\(\)\.width/)
 
   for (const relPath of [
     "packages/ui/src/components/file-diff.tsx",
@@ -481,40 +495,50 @@ test("global elevation tokens define all four shadow levels with inset hairlines
   }
 })
 
-test("refactored docs shell uses unified search, 2/3 Hero + 3-card home, Bento gallery routes, and three-category Components/Blocks/Screens nav", () => {
+test("refactored docs shell uses unified search, scrolling Bento hero home, in-shell catalog showcase routes, and 5-tab QuickTabs sidebar", () => {
   const libDocs = fs.readFileSync(path.join(root, "apps/docs/lib/docs.ts"), "utf8")
-  assert.match(libDocs, /export const ORDER = \["Components", "Blocks", "Screens"\] as const/)
+  assert.match(libDocs, /export const ORDER = \["Components", "Blocks", "Charts", "Templates"\] as const/)
 
   const docsPages = fs.readFileSync(path.join(root, "apps/docs/components/docs/docs-pages.ts"), "utf8")
-  for (const symbol of ["COMPONENTS_HREF", "BLOCKS_HREF", "SCREENS_HREF"]) {
+  for (const symbol of ["COMPONENTS_HREF", "BLOCKS_HREF", "CHARTS_HREF", "TEMPLATES_HREF"]) {
     assert.match(docsPages, new RegExp(`\\b${symbol}\\b`))
   }
 
   const siteSearch = fs.readFileSync(path.join(root, "apps/docs/components/docs/site-search.ts"), "utf8")
-  for (const label of ["OVERVIEW_TITLE", "FOUNDATION_PAGES", "COMPONENTS_HREF", "BLOCKS_HREF", "SCREENS_HREF"]) {
+  for (const label of ["HOME_TITLE", "GUIDE_PAGES", "COMPONENTS_HREF", "BLOCKS_HREF", "CHARTS_HREF", "TEMPLATES_HREF"]) {
     assert.match(siteSearch, new RegExp(label))
   }
+
+  const routeShell = fs.readFileSync(path.join(root, "apps/docs/components/site/route-shell.tsx"), "utf8")
+  assert.doesNotMatch(routeShell, /pathname === "\/templates"/)
+  assert.match(routeShell, /pathname\.startsWith\("\/templates\/"\)/)
 
   const siteShell = fs.readFileSync(path.join(root, "apps/docs/components/docs/site-shell.tsx"), "utf8")
   assert.match(siteShell, /\bThemeSegmentedControl\b/)
   assert.match(siteShell, /\bCommandPalette\b/)
+  assert.match(siteShell, /\bDocsQuickTabs\b/)
+  assert.match(siteShell, /\btabHref\b/)
+  assert.match(siteShell, /\bprefetchRoute\b/)
+  assert.match(siteShell, /window\.history\.pushState/)
   assert.match(siteShell, /\bbg-surface-recessed\b/)
-  assert.match(siteShell, /\{!isCanvas && \(/)
-  for (const route of ['"/"', '"/components"', '"/blocks"', '"/screens"']) {
-    assert.ok(siteShell.includes(route), `siteShell BENTO_PATHS should include ${route}`)
-  }
+  assert.match(siteShell, /const isHome = pathname === "\/"/)
+  assert.match(siteShell, /\{!isHome && \(/)
 
   const landingPage = fs.readFileSync(path.join(root, "apps/docs/components/landing/landing-page.tsx"), "utf8")
-  for (const token of ["PaneuiLogo", "InstallCommand", "Get started", "home-category-card"]) {
+  for (const token of ["PaneuiLogo", "InstallCommand", "Get started", "home-bento-backdrop", "home-hero-controls", "data-bento-dir"]) {
     assert.match(landingPage, new RegExp(token))
   }
   assert.doesNotMatch(landingPage, /\bLazyDemo\b/)
+  assert.doesNotMatch(landingPage, /home-category-card/)
 
-  const galleryPage = fs.readFileSync(path.join(root, "apps/docs/components/pages/bento-gallery-page.tsx"), "utf8")
-  for (const token of ["LazyDemo", "TemplatePreview", "computeBentoSpans", "screen-bento-card", "bento-item-card"]) {
-    assert.match(galleryPage, new RegExp(token))
+  const showcasePage = fs.readFileSync(path.join(root, "apps/docs/components/pages/catalog-showcase-page.tsx"), "utf8")
+  for (const token of ["LazyDemo", "TemplatePreview", "catalog-showcase-card", 'role="tablist"']) {
+    assert.match(showcasePage, new RegExp(token))
   }
-  for (const astroRoute of ["components.astro", "blocks.astro", "screens.astro"]) {
+  assert.doesNotMatch(showcasePage, /View docs/)
+  assert.equal(fs.existsSync(path.join(root, "apps/docs/components/pages/bento-gallery-page.tsx")), false)
+  assert.equal(fs.existsSync(path.join(root, "apps/docs/components/pages/bento-gallery-route.tsx")), false)
+  for (const astroRoute of ["components.astro", "blocks.astro", "charts.astro", "templates.astro"]) {
     assert.equal(fs.existsSync(path.join(root, "apps/docs/src/pages", astroRoute)), true, `missing src/pages/${astroRoute}`)
   }
 
@@ -523,7 +547,9 @@ test("refactored docs shell uses unified search, 2/3 Hero + 3-card home, Bento g
   const componentsRedirect = fs.readFileSync(path.join(root, "apps/docs/src/pages/docs/components.astro"), "utf8")
   assert.match(componentsRedirect, /window\.location\.replace\("\/components\/"\)/)
   const templatesRedirect = fs.readFileSync(path.join(root, "apps/docs/src/pages/docs/templates.astro"), "utf8")
-  assert.match(templatesRedirect, /window\.location\.replace\("\/screens\/"\)/)
+  assert.match(templatesRedirect, /window\.location\.replace\("\/templates\/"\)/)
+  const screensRedirect = fs.readFileSync(path.join(root, "apps/docs/src/pages/screens.astro"), "utf8")
+  assert.match(screensRedirect, /window\.location\.replace\("\/templates\/"\)/)
 
   const componentPage = fs.readFileSync(path.join(root, "apps/docs/components/pages/component-doc-page.tsx"), "utf8")
   assert.match(componentPage, /\bPreviewCodeCard\b/)
@@ -546,10 +572,10 @@ test("docs tile utility uses unified rounded-3xl shape without squircle and docs
   assert.doesNotMatch(docsCss, /corner-shape:\s*squircle/)
 
   const docsNav = fs.readFileSync(path.join(root, "apps/docs/components/docs/docs-nav.tsx"), "utf8")
-  for (const token of ["OVERVIEW_HREF", "GUIDE_PAGES", "FOUNDATION_PAGES"]) {
+  for (const token of ["AppShellSidebarQuickTabs", "AppShellSidebarQuickTab", "GUIDE_PAGES"]) {
     assert.match(docsNav, new RegExp(`\\b${token}\\b`))
   }
-  assert.doesNotMatch(docsNav, /\bCOMPONENTS_HREF\b|\bTEMPLATES_HREF\b/)
+  assert.doesNotMatch(docsNav, /\bOVERVIEW_HREF\b|\bCOMPONENTS_HREF\b|\bTEMPLATES_HREF\b/)
   assert.doesNotMatch(docsNav, /All Components|All Templates/)
   assert.match(docsNav, /h-8 w-full[^\n"]*rounded-control/)
   assert.match(docsNav, /\bbg-fill-active\b/)
@@ -631,8 +657,8 @@ test("template doc page omits Open template button, docs block uses showcase/ins
   assert.doesNotMatch(docsLayouts, /\bClassicLayout\b/)
 
   const manifest = JSON.parse(fs.readFileSync(path.join(root, "packages/registry/registry.json"), "utf8"))
-  const categories = [...new Set(manifest.items.map((i) => i.meta?.category))]
-  assert.deepEqual(new Set(categories), new Set(["Components", "Blocks", "Screens"]))
+  const categories = [...new Set(manifest.items.filter((i) => !i.meta?.hidden).map((i) => i.meta?.category))]
+  assert.deepEqual(new Set(categories), new Set(["Components", "Blocks", "Charts", "Templates"]))
   for (const item of manifest.items) {
     assert.ok(!(item.dependencies ?? []).includes("kubai-icons-react"))
   }
@@ -677,11 +703,20 @@ test("outline renders deterministic SSR rail geometry and docs pages populate st
   assert.match(componentPage, /outline=\{outlineItems\}/)
 })
 
-test("skill example cards use sunken outer frame and segmented/theme controls share uniform frame-control radii", () => {
+test("styling page merges colors/radius/typography/shadows, skill drops checker scripts, and segmented/theme controls share uniform frame-control radii", () => {
+  assert.equal(fs.existsSync(path.join(root, "apps/docs/src/pages/docs/styling.astro")), true)
+  assert.equal(fs.existsSync(path.join(root, ".agents/skills/paneui-design/scripts")), false)
+  assert.equal(fs.existsSync(path.join(root, ".agents/skills/paneui-design/examples")), false)
+  for (const oldRoute of ["colors.astro", "typography.astro", "radius.astro", "shadows.astro", "theming.astro"]) {
+    const src = fs.readFileSync(path.join(root, "apps/docs/src/pages/docs", oldRoute), "utf8")
+    assert.match(src, /window\.location\.replace\("\/docs\/styling\//, `${oldRoute} should redirect to /docs/styling/`)
+  }
+
   const skillPage = fs.readFileSync(path.join(root, "apps/docs/components/pages/skill-page.tsx"), "utf8")
-  assert.match(skillPage, /data-slot="skill-example-card"/)
-  assert.match(skillPage, /frame-2xl frame-p-1[^\n"]*bg-surface-sunken shadow-border/)
-  assert.match(skillPage, /rounded-inner bg-card p-6 shadow-raised/)
+  assert.match(skillPage, /Creating components/)
+  assert.match(skillPage, /Composing blocks/)
+  assert.match(skillPage, /Building layouts/)
+  assert.match(skillPage, /Building pages/)
 
   const seg = fs.readFileSync(path.join(root, "packages/ui/src/components/segmented-control.tsx"), "utf8")
   assert.match(seg, /sm:\s*"frame-control frame-p-0\.5"/)
@@ -738,7 +773,7 @@ test("upgraded UI primitives expose analytics screen props and web-analytics is 
   const manifest = JSON.parse(fs.readFileSync(path.join(root, "packages/registry/registry.json"), "utf8"))
   const entry = manifest.items.find((i) => i.name === "web-analytics")
   assert.ok(entry, "web-analytics should be registered in registry.json")
-  assert.equal(entry.meta?.category, "Screens")
+  assert.equal(entry.meta?.category, "Templates")
 
   const libDocs = fs.readFileSync(path.join(root, "apps/docs/lib/docs.ts"), "utf8")
   assert.match(libDocs, /TEMPLATE_NAMES = new Set\(\["docs", "agent-workspace", "web-analytics"\]\)/)
@@ -758,5 +793,6 @@ test("app-shell uses calm inset framing, flat active navigation, elevated search
   assert.match(appShell, /hideWhenCollapsed = false/)
   assert.match(appShell, /bordered = true/)
 
-  assert.equal(fs.existsSync(path.join(root, "apps/docs/registry/examples/app-shell/floating.tsx")), true)
+  assert.equal(fs.existsSync(path.join(root, "apps/docs/registry/examples/app-shell/floating.tsx")), false)
+  assert.doesNotMatch(appShell, /"floating"/)
 })

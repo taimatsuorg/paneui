@@ -16,9 +16,9 @@ export const WIDE_DEMOS = new Set([
   "candlestick-chart",
 ])
 
-/** One gallery card: the demo's name and its live preview. */
-export type GalleryItem = { name: string; title: string }
-/** One gallery section: the category and its cards, in registry order. */
+/** One gallery card: the demo's name, title, and subgroup. */
+export type GalleryItem = { name: string; title: string; group: string }
+/** One gallery section: the category and its cards. */
 export type GalleryGroup = { category: string; items: GalleryItem[] }
 
 /** Everything the Bento component stream needs, computed at build time in src/pages/index.astro. */

@@ -15,7 +15,8 @@
     }
   ],
   "meta": {
-    "category": "Components"
+    "category": "Components",
+    "group": "Text & Motion"
   },
   "type": "registry:ui"
 }

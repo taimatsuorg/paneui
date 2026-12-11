@@ -20,7 +20,8 @@
     }
   ],
   "meta": {
-    "category": "Blocks"
+    "category": "Blocks",
+    "group": "Interactive"
   },
   "type": "registry:block"
 }
