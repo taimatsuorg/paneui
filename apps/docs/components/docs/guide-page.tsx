@@ -9,7 +9,7 @@ import { cn } from "@paneui/ui/lib/utils"
 import { DocHeading } from "./doc-heading"
 import { codeContent, INLINE_CODE_CLS } from "./doc-inline"
 import { DocFooter, DocHeader, DocLayout } from "./doc-layout"
-import { FOUNDATION_PAGES, GUIDE_PAGES } from "./docs-pages"
+import { GUIDE_PAGES } from "./docs-pages"
 import { LocalizedText } from "./localized"
 import { TextLink } from "./text-link"
 
@@ -100,15 +100,14 @@ export function GuidePage({
   outline?: readonly OutlineItem[]
   children: React.ReactNode
 }) {
-  const page = [...GUIDE_PAGES, ...FOUNDATION_PAGES].find((p) => p.href === href)!
-  const isFoundation = FOUNDATION_PAGES.some((p) => p.href === href)
+  const page = GUIDE_PAGES.find((p) => p.href === href)!
 
   return (
     <DocLayout outline={outline}>
       <DocHeader
         href={href}
-        eyebrow={eyebrow ?? (isFoundation ? "Foundations" : "Getting started")}
-        eyebrowHref={isFoundation ? "/docs/colors" : "/docs"}
+        eyebrow={eyebrow ?? "Getting started"}
+        eyebrowHref="/docs"
         title={page.title}
         lede={lede ?? page.description}
       />

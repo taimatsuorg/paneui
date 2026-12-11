@@ -18,10 +18,7 @@
       "next/dynamic": [
         "./shims/next-dynamic.tsx"
       ]
-    },
-    "types": [
-      "astro/client"
-    ]
+    }
   },
   "include": [
     "**/*.ts",

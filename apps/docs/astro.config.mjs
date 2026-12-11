@@ -43,6 +43,10 @@ export default defineConfig({
   base: basePath || "/",
   outDir: "./out",
   trailingSlash: "always",
+  prefetch: {
+    prefetchAll: true,
+    defaultStrategy: "hover",
+  },
   build: { format: "directory", concurrency: 4 },
   integrations: [react()],
   devToolbar: { enabled: false },

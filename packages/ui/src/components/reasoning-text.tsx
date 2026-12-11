@@ -6,9 +6,36 @@ import * as React from "react"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 
 import { cn } from "@paneui/ui/lib/utils"
-import { TextCascade } from "@paneui/ui/components/text-cascade"
-import { TextScramble } from "@paneui/ui/components/text-scramble"
-import { TextShimmer } from "@paneui/ui/components/text-shimmer"
+
+const SHIMMER_CSS =
+  "@keyframes qy-text-shimmer{from{background-position:100% 0}to{background-position:0% 0}}" +
+  "@media (prefers-reduced-motion: reduce){[data-slot=shimmer-text]{animation:none!important;background-position:50% 0!important}}"
+
+function ShimmerText({ duration = 1.8, className, style, ...props }: React.HTMLAttributes<HTMLSpanElement> & { duration?: number }) {
+  return (
+    <>
+      <style href="qy-text-shimmer" precedence="default">
+        {SHIMMER_CSS}
+      </style>
+      <span
+        data-slot="shimmer-text"
+        className={cn(
+          "inline-block bg-clip-text bg-no-repeat text-transparent [-webkit-background-clip:text]",
+          "[--shimmer-base:color-mix(in_oklch,var(--muted-foreground)_78%,transparent)] [--shimmer-highlight:var(--foreground)]",
+          className
+        )}
+        style={{
+          backgroundImage:
+            "linear-gradient(100deg, var(--shimmer-base) 40.91%, var(--shimmer-highlight) 46.82%, var(--shimmer-highlight) 53.18%, var(--shimmer-base) 59.09%)",
+          backgroundSize: "256.7% 100%",
+          animation: `qy-text-shimmer ${duration}s cubic-bezier(0.4,0.1,0.6,0.9) infinite`,
+          ...style,
+        }}
+        {...props}
+      />
+    </>
+  )
+}
 
 /** Terminal frame sets, the spinners CLI agents tick through. */
 const SPINNER_FRAMES = {
@@ -60,13 +87,9 @@ function getDefaultPhrases(l10n: LocaleLabels = localeLabels.en) {
 }
 
 
-type ReasoningTextMode = "swap" | "cascade" | "scramble"
-
 type ReasoningTextProps = Omit<React.HTMLAttributes<HTMLSpanElement>, "children"> & {
   /** Phrases cycled while the agent works. A single phrase never changes. */
   phrases?: string[]
-  /** Transition used when the phrase changes. */
-  mode?: ReasoningTextMode
   /** Milliseconds each phrase stays up. */
   interval?: number
   /** Controlled phrase index; when set, the component stops cycling on its own. */
@@ -81,19 +104,14 @@ type ReasoningTextProps = Omit<React.HTMLAttributes<HTMLSpanElement>, "children"
   ellipsis?: boolean
 }
 
-const MASK_CSS =
-  "@keyframes qy-reasoning-mask{from{mask-position:100% 0;-webkit-mask-position:100% 0}to{mask-position:0% 0;-webkit-mask-position:0% 0}}" +
-  "@media (prefers-reduced-motion: reduce){[data-slot=reasoning-text-mask]{animation:none!important;mask-position:50% 0!important}}"
-
 const SWAP_TRANSITION = { type: "spring", stiffness: 460, damping: 34, mass: 0.6 } as const
 
 /**
  * Shimmering "the agent is reasoning" copy: an ASCII spinner and a phrase that
- * trades places by swap (blur roll), cascade (letter roll) or scramble.
+ * swaps smoothly as each step advances.
  */
 function ReasoningText({
   phrases,
-  mode = "swap",
   interval = 2400,
   index,
   shimmerDuration = 1.8,
@@ -120,62 +138,29 @@ function ReasoningText({
   const active = count ? ((controlled ? index! : internal) % count + count) % count : 0
   const phrase = (phrases[active] ?? "") + (ellipsis ? "…" : "")
 
-  let body: React.ReactNode
-  if (mode === "cascade") {
-    // Letters are transformed layers, which background-clip:text cannot reach,
-    // so the cascade shimmers through a moving mask instead.
-    body = (
-      <>
-        <style href="qy-reasoning-mask" precedence="default">
-          {MASK_CSS}
-        </style>
-        <span
-          data-slot="reasoning-text-mask"
-          className="inline-block text-foreground"
-          style={{
-            maskImage: "linear-gradient(100deg, rgb(0 0 0/0.5) 36%, #000 50%, rgb(0 0 0/0.5) 64%)",
-            WebkitMaskImage: "linear-gradient(100deg, rgb(0 0 0/0.5) 36%, #000 50%, rgb(0 0 0/0.5) 64%)",
-            maskSize: "250% 100%",
-            WebkitMaskSize: "250% 100%",
-            animation: `qy-reasoning-mask ${shimmerDuration}s cubic-bezier(0.45,0,0.55,1) infinite`,
-          }}
+  const body = (
+    <span className="relative inline-grid overflow-hidden align-bottom">
+      <AnimatePresence initial={false} mode="popLayout">
+        {/* design-check-ignore exit-subtle -- the status line rolls up out of its one-line slot; the travel is the effect */}
+        <motion.span
+          key={phrase}
+          className="col-start-1 row-start-1 whitespace-pre"
+          initial={reduce ? { opacity: 0 } : { opacity: 0, y: "70%", filter: "blur(4px)" }}
+          animate={{ opacity: 1, y: "0%", filter: "blur(0px)" }}
+          exit={reduce ? { opacity: 0 } : { opacity: 0, y: "-70%", filter: "blur(4px)" }}
+          transition={reduce ? { duration: 0.15 } : SWAP_TRANSITION}
         >
-          <TextCascade text={phrase} />
-        </span>
-      </>
-    )
-  } else if (mode === "scramble") {
-    body = (
-      <TextShimmer duration={shimmerDuration}>
-        <TextScramble value={phrase} />
-      </TextShimmer>
-    )
-  } else {
-    body = (
-      <span className="relative inline-grid overflow-hidden align-bottom">
-        <AnimatePresence initial={false} mode="popLayout">
-          {/* design-check-ignore exit-subtle -- the status line rolls up out of its one-line slot; the travel is the effect */}
-          <motion.span
-            key={phrase}
-            className="col-start-1 row-start-1 whitespace-pre"
-            initial={reduce ? { opacity: 0 } : { opacity: 0, y: "70%", filter: "blur(4px)" }}
-            animate={{ opacity: 1, y: "0%", filter: "blur(0px)" }}
-            exit={reduce ? { opacity: 0 } : { opacity: 0, y: "-70%", filter: "blur(4px)" }}
-            transition={reduce ? { duration: 0.15 } : SWAP_TRANSITION}
-          >
-            <TextShimmer duration={shimmerDuration}>{phrase}</TextShimmer>
-          </motion.span>
-        </AnimatePresence>
-      </span>
-    )
-  }
+          <ShimmerText duration={shimmerDuration}>{phrase}</ShimmerText>
+        </motion.span>
+      </AnimatePresence>
+    </span>
+  )
 
   return (
     <span
       role="status"
       aria-live="polite"
       data-slot="reasoning-text"
-      data-mode={mode}
       className={cn("inline-flex items-center gap-2 text-ui font-medium text-muted-foreground", className)}
       {...props}
     >
@@ -188,4 +173,4 @@ function ReasoningText({
   )
 }
 
-export { ReasoningText, AsciiSpinner, type ReasoningTextProps, type ReasoningTextMode, type AsciiSpinnerProps, type AsciiSpinnerKind }
+export { ReasoningText, AsciiSpinner, type ReasoningTextProps, type AsciiSpinnerProps, type AsciiSpinnerKind }

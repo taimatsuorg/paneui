@@ -6,19 +6,22 @@ import { siteCopy } from "@/lib/site-copy"
 import * as React from "react"
 import Link from "next/link"
 
+import {
+  AppWindowIcon,
+  BlocksIcon,
+  BookOpenIcon,
+  ChartColumnIcon,
+  ShapesIcon,
+} from "lucide-react"
 import { cn } from "@paneui/ui/lib/utils"
+import { AppShellSidebarQuickTab, AppShellSidebarQuickTabs } from "@paneui/ui/components/app-shell"
 import { Badge } from "@paneui/ui/components/badge"
 
-import { categorySlug } from "./category-icons"
-import {
-  FOUNDATION_PAGES,
-  GUIDE_PAGES,
-  OVERVIEW_HREF,
-  OVERVIEW_TITLE,
-} from "./docs-pages"
+import { GUIDE_PAGES } from "./docs-pages"
 import { isNew } from "./whats-new"
 
-export type NavGroup = { category: string; items: { name: string; title: string; description: Localized }[] }
+export type NavItem = { name: string; title: string; description: Localized; group?: string }
+export type NavGroup = { category: string; items: NavItem[] }
 
 /** Strip trailing slash so "/docs/button/" and "/docs/button" match identically. */
 export function normalizePath(pathname: string | null) {
@@ -26,13 +29,44 @@ export function normalizePath(pathname: string | null) {
   return pathname.replace(/\/+$/, "")
 }
 
-export type DocsSection = "docs" | "components" | "blocks" | "screens"
+export type DocsSection = "docs" | "components" | "blocks" | "charts" | "templates"
 
-/** The header section a path belongs to. */
+const SECTION_TO_CATEGORY: Record<Exclude<DocsSection, "docs">, string> = {
+  components: "Components",
+  blocks: "Blocks",
+  charts: "Charts",
+  templates: "Templates",
+}
+
+export const SIDEBAR_TABS: readonly {
+  id: DocsSection
+  label: string
+  href: string
+  icon: React.ComponentType<{ className?: string }>
+}[] = [
+  { id: "docs", label: "Docs", href: "/docs", icon: BookOpenIcon },
+  { id: "components", label: "Components", href: "/components", icon: ShapesIcon },
+  { id: "blocks", label: "Blocks", href: "/blocks", icon: BlocksIcon },
+  { id: "charts", label: "Charts", href: "/charts", icon: ChartColumnIcon },
+  { id: "templates", label: "Templates", href: "/templates", icon: AppWindowIcon },
+]
+
+export function tabHref(section: DocsSection): string {
+  return SIDEBAR_TABS.find((t) => t.id === section)?.href ?? "/docs"
+}
+
+/** The sidebar tab section a path belongs to. */
 export function sectionOf(pathname: string, groups: NavGroup[]): DocsSection {
-  if (GUIDE_PAGES.some((g) => g.href === pathname) || FOUNDATION_PAGES.some((f) => f.href === pathname)) return "docs"
-  if (groups.some((g) => g.category === "Screens" && g.items.some((i) => pathname === `/docs/${i.name}`))) {
-    return "screens"
+  if (pathname === "/components") return "components"
+  if (pathname === "/blocks") return "blocks"
+  if (pathname === "/charts") return "charts"
+  if (pathname === "/templates") return "templates"
+  if (GUIDE_PAGES.some((g) => g.href === pathname)) return "docs"
+  if (groups.some((g) => g.category === "Templates" && g.items.some((i) => pathname === `/docs/${i.name}`))) {
+    return "templates"
+  }
+  if (groups.some((g) => g.category === "Charts" && g.items.some((i) => pathname === `/docs/${i.name}`))) {
+    return "charts"
   }
   if (groups.some((g) => g.category === "Blocks" && g.items.some((i) => pathname === `/docs/${i.name}`))) {
     return "blocks"
@@ -40,36 +74,88 @@ export function sectionOf(pathname: string, groups: NavGroup[]): DocsSection {
   return "components"
 }
 
-function SectionLabel({ href, children }: { href?: string; children: React.ReactNode }) {
-  if (href) {
-    return (
-      <Link
-        href={href}
-        className="rounded-control px-2.5 pt-4 pb-1 text-ui-xs font-medium text-fg-tertiary transition-colors outline-none select-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
-      >
-        {children}
-      </Link>
-    )
-  }
+/** AI Workspace-style compact icon tabs switching the sidebar between Docs, Components, Blocks, Charts, and Templates. */
+export function DocsQuickTabs({
+  activeTab,
+  onTabChange,
+  onTabHover,
+}: {
+  activeTab: DocsSection
+  onTabChange: (tab: DocsSection) => void
+  onTabHover?: (tab: DocsSection) => void
+}) {
+  const t = useT()
+  const label = (text: string) => t(siteCopy(text))
+
   return (
-    <div className="px-2.5 pt-4 pb-1 text-ui-xs font-medium text-fg-tertiary select-none">
+    <AppShellSidebarQuickTabs aria-label={label("Sections")} className="w-full justify-between">
+      {SIDEBAR_TABS.map((tab) => {
+        const Icon = tab.icon
+        return (
+          <AppShellSidebarQuickTab
+            key={tab.id}
+            icon={<Icon />}
+            label={label(tab.label)}
+            active={activeTab === tab.id}
+            onClick={() => onTabChange(tab.id)}
+            onMouseEnter={() => onTabHover?.(tab.id)}
+            onFocus={() => onTabHover?.(tab.id)}
+          />
+        )
+      })}
+    </AppShellSidebarQuickTabs>
+  )
+}
+
+function SectionLabel({ children, first = false }: { children: React.ReactNode; first?: boolean }) {
+  return (
+    <div
+      className={cn(
+        "px-2.5 pb-1 text-ui-xs font-medium text-fg-tertiary select-none",
+        first ? "pt-1" : "pt-4"
+      )}
+    >
       {children}
     </div>
   )
 }
 
+function groupBySubgroup(items: NavItem[], fallback: string): { label: string; items: NavItem[] }[] {
+  const result: { label: string; items: NavItem[] }[] = []
+  const byLabel = new Map<string, NavItem[]>()
+  for (const item of items) {
+    const key = item.group || fallback
+    let bucket = byLabel.get(key)
+    if (!bucket) {
+      bucket = []
+      byLabel.set(key, bucket)
+      result.push({ label: key, items: bucket })
+    }
+    bucket.push(item)
+  }
+  return result
+}
+
 /**
- * Clean single-edge flat sidebar navigation:
- * Overview → Getting Started → Foundations → Components → Blocks → Screens.
+ * Tab-scoped single-edge sidebar navigation: renders only the sections and items belonging to the
+ * active Quick Tab (Docs, Components, Blocks, Charts, or Templates).
  */
-export function DocsNav({ groups, pathname }: { groups: NavGroup[]; pathname: string }) {
+export function DocsNav({
+  groups,
+  pathname,
+  activeTab,
+}: {
+  groups: NavGroup[]
+  pathname: string
+  activeTab: DocsSection
+}) {
   const t = useT()
   const label = (text: string) => t(siteCopy(text))
   const activeRef = React.useRef<HTMLAnchorElement>(null)
 
   React.useEffect(() => {
     activeRef.current?.scrollIntoView({ block: "nearest" })
-  }, [pathname])
+  }, [pathname, activeTab])
 
   const navLink = (href: string, title: string, badge?: React.ReactNode) => {
     const active = pathname === href
@@ -92,27 +178,28 @@ export function DocsNav({ groups, pathname }: { groups: NavGroup[]; pathname: st
     )
   }
 
+  if (activeTab === "docs") {
+    return (
+      <nav aria-label={label("Docs")} className="flex flex-col pb-4">
+        <SectionLabel first>{label("Getting Started")}</SectionLabel>
+        <div className="flex flex-col gap-0.5">
+          {GUIDE_PAGES.map((p) => navLink(p.href, p.title))}
+        </div>
+      </nav>
+    )
+  }
+
+  const category = SECTION_TO_CATEGORY[activeTab]
+  const group = groups.find((g) => g.category === category)
+  const subgroups = group ? groupBySubgroup(group.items, category) : []
+
   return (
-    <nav aria-label={label("Docs")} className="flex flex-col pb-4">
-      <div className="flex flex-col gap-0.5 pt-1">
-        {navLink(OVERVIEW_HREF, OVERVIEW_TITLE)}
-      </div>
-
-      <SectionLabel>{label("Getting Started")}</SectionLabel>
-      <div className="flex flex-col gap-0.5">
-        {GUIDE_PAGES.map((p) => navLink(p.href, p.title))}
-      </div>
-
-      <SectionLabel>{label("Foundations")}</SectionLabel>
-      <div className="flex flex-col gap-0.5">
-        {FOUNDATION_PAGES.map((p) => navLink(p.href, p.title))}
-      </div>
-
-      {groups.map((g) => (
-        <React.Fragment key={g.category}>
-          <SectionLabel href={`/${categorySlug(g.category)}`}>{label(g.category)}</SectionLabel>
+    <nav aria-label={label(category)} className="flex flex-col pb-4">
+      {subgroups.map((sub, idx) => (
+        <React.Fragment key={sub.label}>
+          <SectionLabel first={idx === 0}>{label(sub.label)}</SectionLabel>
           <div className="flex flex-col gap-0.5">
-            {g.items.map((i) =>
+            {sub.items.map((i) =>
               navLink(
                 `/docs/${i.name}`,
                 i.title,

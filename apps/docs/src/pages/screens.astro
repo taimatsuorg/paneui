@@ -1,17 +1,16 @@
----
-import Base from "@/src/layouts/Base.astro"
-import BentoGalleryRoute from "@/components/pages/bento-gallery-route"
-import { componentsGalleryData, siteNavGroups } from "@/lib/build"
-
-const site = { pathname: Astro.url.pathname, groups: siteNavGroups() }
-const gallery = componentsGalleryData()
-const categories = gallery.groups.map((g) => ({ category: g.category, count: g.items.length }))
-const items = gallery.groups.find((g) => g.category === "Screens")?.items ?? []
----
-
-<Base
-  title="Screens"
-  description="Full-page documentation and chat workspace screens."
->
-  <BentoGalleryRoute client:load site={site} category="Screens" items={items} categories={categories} />
-</Base>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Redirecting to: /templates/</title>
+    <meta http-equiv="refresh" content="0;url=/templates/" />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href="https://paneui.dev/templates/" />
+    <script>
+      window.location.replace("/templates/")
+    </script>
+  </head>
+  <body>
+    <a href="/templates/">Redirecting from <code>/screens/</code> to <code>/templates/</code></a>
+  </body>
+</html>

@@ -20,8 +20,37 @@ import {
 } from "lucide-react"
 import { cn } from "@paneui/ui/lib/utils"
 import { CitationFavicon, type CitationSource } from "@paneui/ui/components/citations"
-import { TextShimmer } from "@paneui/ui/components/text-shimmer"
 import { AGENT_EASE, formatDuration, useControllableOpen, useElapsed } from "@paneui/ui/components/tool-result"
+
+const SHIMMER_CSS =
+  "@keyframes qy-text-shimmer{from{background-position:100% 0}to{background-position:0% 0}}" +
+  "@media (prefers-reduced-motion: reduce){[data-slot=shimmer-text]{animation:none!important;background-position:50% 0!important}}"
+
+function ShimmerText({ className, style, ...props }: React.HTMLAttributes<HTMLSpanElement>) {
+  return (
+    <>
+      <style href="qy-text-shimmer" precedence="default">
+        {SHIMMER_CSS}
+      </style>
+      <span
+        data-slot="shimmer-text"
+        className={cn(
+          "inline-block bg-clip-text bg-no-repeat text-transparent [-webkit-background-clip:text]",
+          "[--shimmer-base:color-mix(in_oklch,var(--muted-foreground)_78%,transparent)] [--shimmer-highlight:var(--foreground)]",
+          className
+        )}
+        style={{
+          backgroundImage:
+            "linear-gradient(100deg, var(--shimmer-base) 40.91%, var(--shimmer-highlight) 46.82%, var(--shimmer-highlight) 53.18%, var(--shimmer-base) 59.09%)",
+          backgroundSize: "256.7% 100%",
+          animation: "qy-text-shimmer 2.2s cubic-bezier(0.4,0.1,0.6,0.9) infinite",
+          ...style,
+        }}
+        {...props}
+      />
+    </>
+  )
+}
 
 /* -------------------------------------------------------------------------- */
 /* Types                                                                       */
@@ -151,7 +180,7 @@ function ActivityRow({ item }: { item: AgentActivityItem }) {
         <div className="flex min-w-0 items-center gap-1.5 text-ui">
           <SearchIcon className="size-3.5 shrink-0 text-muted-foreground" />
           {item.status === "active" ? (
-            <TextShimmer className="min-w-0 truncate">{item.query}</TextShimmer>
+            <ShimmerText className="min-w-0 truncate">{item.query}</ShimmerText>
           ) : (
             <span className="min-w-0 truncate text-foreground/85">{item.query}</span>
           )}
@@ -226,7 +255,7 @@ function ActivityRow({ item }: { item: AgentActivityItem }) {
           {item.status === "complete" ? <CheckIcon /> : item.status === "active" ? <span className="size-1.5 animate-pulse rounded-full bg-current" /> : null}
         </span>
         {item.status === "active" ? (
-          <TextShimmer>{item.label}</TextShimmer>
+          <ShimmerText>{item.label}</ShimmerText>
         ) : (
           <span className={cn(item.status ? "text-foreground/85" : "text-muted-foreground")}>{item.label}</span>
         )}
@@ -292,7 +321,7 @@ function ActivityGroupView({
           {group.active ? <PulseRing /> : null}
         </span>
         {group.active ? (
-          <TextShimmer className="truncate font-medium">{label}</TextShimmer>
+          <ShimmerText className="truncate font-medium">{label}</ShimmerText>
         ) : (
           <span className="truncate font-medium text-muted-foreground group-hover/activity-group:text-foreground">{label}</span>
         )}
@@ -402,7 +431,7 @@ function AgentActivity({
       >
         <span role="status" className="flex min-w-0 items-center gap-2">
           {working ? (
-            <TextShimmer className="truncate font-medium">{headerLabel}</TextShimmer>
+            <ShimmerText className="truncate font-medium">{headerLabel}</ShimmerText>
           ) : (
             <span className="truncate font-medium text-foreground/85">
               {summary ?? (

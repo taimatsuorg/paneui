@@ -24,7 +24,8 @@
     }
   ],
   "meta": {
-    "category": "Blocks"
+    "category": "Blocks",
+    "group": "Agents"
   },
   "type": "registry:ui"
 }

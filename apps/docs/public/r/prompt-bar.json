@@ -19,7 +19,8 @@
     }
   ],
   "meta": {
-    "category": "Blocks"
+    "category": "Blocks",
+    "group": "Agents"
   },
   "type": "registry:block"
 }

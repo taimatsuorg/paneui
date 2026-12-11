@@ -51,8 +51,8 @@ export const DOC_SUMMARIES: Record<string, Localized> = {
     "zh": "查找旧版主题遗留的样式。"
   },
   "design-skill": {
-    "en": "Design rules and checks for coding agents.",
-    "zh": "为编码助手提供设计规则与检查。"
+    "en": "Guide for creating PaneUI components and composing blocks, layouts, and pages.",
+    "zh": "创建组件以及组合区块、布局与页面的设计技能指南。"
   },
   "brand-icon": {
     "en": "Shows brand logos.",
@@ -61,22 +61,6 @@ export const DOC_SUMMARIES: Record<string, Localized> = {
   "outline": {
     "en": "Follows your reading position in the page outline.",
     "zh": "跟随阅读位置显示页面目录。"
-  },
-  "cover-art": {
-    "en": "Generated cover images for posts and cards, drawn in theme colours.",
-    "zh": "为文章和卡片生成封面。"
-  },
-  "og-image": {
-    "en": "Creates page share images.",
-    "zh": "生成页面分享图片。"
-  },
-  "og-image-route": {
-    "en": "Adds a site share image route.",
-    "zh": "为站点添加分享图片路由。"
-  },
-  "og-image-post-route": {
-    "en": "Creates a share image for each post.",
-    "zh": "为每篇文章生成分享图片。"
   },
   "sidebar-nav": {
     "en": "Compact text navigation for docs and settings sidebars.",
@@ -174,14 +158,6 @@ export const DOC_SUMMARIES: Record<string, Localized> = {
     "en": "Reveals a headline in sequence.",
     "zh": "逐步显示标题。"
   },
-  "text-shimmer": {
-    "en": "Highlights text while work is in progress.",
-    "zh": "通过文字高亮提示正在处理。"
-  },
-  "text-scramble": {
-    "en": "Scrambles text into its new value when it changes.",
-    "zh": "以字符变化呈现新文本。"
-  },
   "number-ticker": {
     "en": "Number whose digits roll to each new value.",
     "zh": "滚动显示数值变化。"
@@ -210,17 +186,9 @@ export const DOC_SUMMARIES: Record<string, Localized> = {
     "en": "Shows an action’s progress and result.",
     "zh": "显示操作的进度与结果。"
   },
-  "magnetic": {
-    "en": "Makes any element lean toward a nearby cursor.",
-    "zh": "让元素响应附近的指针。"
-  },
   "expandable-control": {
     "en": "Button or chip that expands on click to reveal a label.",
     "zh": "点击展开控件的标签。"
-  },
-  "text-cascade": {
-    "en": "Rolls text letter by letter whenever its value changes.",
-    "zh": "逐字切换文本。"
   },
   "action-swap-blur": {
     "en": "Blurs between button states.",
@@ -274,29 +242,9 @@ export const DOC_SUMMARIES: Record<string, Localized> = {
     "en": "Refreshes a scrolling list when the user pulls it down.",
     "zh": "下拉刷新列表。"
   },
-  "smooth-scroll": {
-    "en": "Eases scrolling for a page or a scroll container.",
-    "zh": "让页面或容器平滑滚动。"
-  },
   "scroll-area": {
     "en": "Scroll container with thin scrollbars that stay inside its frame.",
     "zh": "为容器提供滚动区域。"
-  },
-  "scroll-progress": {
-    "en": "Shows how far the reader has scrolled.",
-    "zh": "显示阅读进度。"
-  },
-  "scroll-to": {
-    "en": "Button that scrolls to a section or position.",
-    "zh": "滚动到指定位置。"
-  },
-  "scroll-reveal": {
-    "en": "Brings content into view as it scrolls onscreen.",
-    "zh": "在内容进入视野时显示。"
-  },
-  "shader-background": {
-    "en": "Animated backdrop for hero sections and empty states.",
-    "zh": "为页面提供动态背景。"
   },
   "chart-utils": {
     "en": "Shared helpers for building and styling your own charts.",
@@ -377,6 +325,10 @@ export const DOC_SUMMARIES: Record<string, Localized> = {
   "agent-progress": {
     "en": "Shows how long an agent has been working.",
     "zh": "显示助手的运行时间。"
+  },
+  "agent-context": {
+    "en": "Shows how much of the model's context window is used, with a token and cost breakdown.",
+    "zh": "显示模型上下文窗口的使用比例，以及 token 与费用明细。"
   },
   "todo-list": {
     "en": "Shows an agent's step-by-step plan and its progress.",
@@ -640,8 +592,8 @@ export const DOC_SUMMARIES: Record<string, Localized> = {
     "zh": "显示被截断的完整文本。"
   },
   "app-shell": {
-    "en": "Application shell with floating, inset, and split collapsible sidebars.",
-    "zh": "支持浮动、内嵌与双栏可折叠侧栏的应用框架。"
+    "en": "Application shell with inset and split collapsible sidebars.",
+    "zh": "支持内嵌与双栏可折叠侧栏的应用框架。"
   },
   "tab-strip": {
     "en": "Switches, closes and reorders document tabs.",

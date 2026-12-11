@@ -105,15 +105,15 @@ export default {
     },
     {
       name: "ActionSwapButton",
-      description: { en: "The shared engine behind the blur, roll and cascade presets.", zh: "模糊、滚动和级联预设背后的共享引擎。" },
+      description: { en: "The shared engine behind the blur and roll presets.", zh: "模糊和滚动预设背后的共享引擎。" },
       extends: "Button",
       extendsHref: "/docs/button",
       props: [
         {
           name: "animation",
-          type: `"blur" | "roll" | "cascade"`,
+          type: `"blur" | "roll"`,
           default: `"blur"`,
-          description: { en: "Swap style. `cascade` splits plain-string labels letter by letter and rolls anything else.", zh: "切换样式。`cascade` 将纯字符串标签逐字母拆分，其他内容则滚动。" },
+          description: { en: "Swap style between blur and roll.", zh: "在模糊与滚动之间选择切换样式。" },
         },
         { name: "…", type: "same as ActionSwapBlurButton", description: "" },
       ],
@@ -122,7 +122,7 @@ export default {
       name: "ActionSwapText / ActionSwapIcon",
       description: { en: "Engine slots; the preset slots are these with `animation` fixed.", zh: "引擎槽；预设槽即这些槽固定了 `animation`。" },
       props: [
-        { name: "animation", type: `"blur" | "roll" | "cascade"`, default: `"blur"`, description: { en: "Swap style.", zh: "切换样式。" } },
+        { name: "animation", type: `"blur" | "roll"`, default: `"blur"`, description: { en: "Swap style.", zh: "切换样式。" } },
       ],
     },
   ],

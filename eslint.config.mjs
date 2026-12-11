@@ -247,7 +247,7 @@ const designSystemRules = [
               allow: ["layout", "size-*", "text-color", "opacity", "motion", "fill-current"],
               message:
                 '"{{className}}": icons take size, layout, fill-current, and a token text color only (16px text-muted-foreground in nav, text-foreground when active). ' +
-                "See .agents/skills/paneui-design/references/icons.md.",
+                "See .agents/skills/paneui-design/references/components.md.",
             },
             { pattern: re(TEXT_COMPONENTS), allow: ["layout", "typography", "text-color"] },
             {

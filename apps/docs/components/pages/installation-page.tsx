@@ -66,16 +66,12 @@ export default function InstallationPage({ site, data }: { site: SiteProps; data
           <T
             en={
               <>
-                See <TextLink href="/docs/colors">Colors</TextLink>, <TextLink href="/docs/radius">Radius</TextLink>,{" "}
-                <TextLink href="/docs/typography">Typography</TextLink>, and{" "}
-                <TextLink href="/docs/shadows">Shadows</TextLink> for the design tokens that shape the unified theme.
+                See <TextLink href="/docs/styling">Styling</TextLink> for the color, shadow, radius, and typography tokens that shape every component.
               </>
             }
             zh={
               <>
-                关于统一主题的设计变量，见 <TextLink href="/docs/colors">颜色</TextLink>、
-                <TextLink href="/docs/radius">圆角</TextLink>、<TextLink href="/docs/typography">文字排版</TextLink> 和{" "}
-                <TextLink href="/docs/shadows">阴影</TextLink>。
+                关于颜色、阴影、圆角与排版变量及适用组件，见 <TextLink href="/docs/styling">样式与变量</TextLink>。
               </>
             }
           />

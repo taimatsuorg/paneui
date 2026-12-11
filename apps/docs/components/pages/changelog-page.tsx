@@ -58,13 +58,13 @@ const ENTRIES: Entry[] = [
     tag: "Breaking",
     changes: [
       <>
-        <TextLink href="/docs/cover-art">Cover Art</TextLink> draws an <Code>image</Code> or a shader in a custom or seeded
+        Cover Art draws an <Code>image</Code> or a shader in a custom or seeded
         random <Code>palette</Code>. The sky, the eight compositions and <Code>variant</Code>, <Code>mirror</Code>,{" "}
         <Code>ramp</Code>, <Code>coverArtStyle</Code> and <Code>coverArtVariant</Code> are removed; pass{" "}
         <Code>seed</Code> for a stable cover per post.
       </>,
       <>
-        <TextLink href="/docs/og-image">OG Image</TextLink> drops <Code>pattern</Code>: the backdrop is a shader frame in the
+        OG Image drops <Code>pattern</Code>: the backdrop is a shader frame in the
         accent or a <Code>palette</Code>, or an <Code>image</Code>. <Code>OgCoverArt</Code> takes the same{" "}
         <Code>image</Code>, <Code>palette</Code> and <Code>seed</Code>.
       </>,
@@ -77,7 +77,7 @@ const ENTRIES: Entry[] = [
     tag: "Components",
     changes: [
       <>
-        <TextLink href="/docs/og-image">OG Image</TextLink> renders straight from an <Code>opengraph-image.tsx</Code>{" "}
+        OG Image renders straight from an <Code>opengraph-image.tsx</Code>{" "}
         route with <Code>ImageResponse</Code>. It exports <Code>ogImageSize</Code> and <Code>ogImageContentType</Code> for
         the route&apos;s <Code>size</Code> and <Code>contentType</Code>, and has a new look: title at the bottom, an optional
         URL, a faint grid or dot backdrop and an accent glow.
@@ -89,7 +89,7 @@ const ENTRIES: Entry[] = [
         image; the OG Image notes show how.
       </>,
       <>
-        New: <Code>OgCoverArt</Code>, the <TextLink href="/docs/cover-art">Cover Art</TextLink> compositions drawn for share
+        New: <Code>OgCoverArt</Code>, the Cover Art compositions drawn for share
         images. A slug picks the same art in both. The file now installs as a ui component, at{" "}
         <Code>components/ui/og-image.tsx</Code>.
       </>,
@@ -305,7 +305,7 @@ const ENTRIES: Entry[] = [
     tag: "Components",
     changes: [
       <>
-        <TextLink href="/docs/og-image">OG Image</TextLink> titles and descriptions no longer cut off the bottom of g, y and
+        OG Image titles and descriptions no longer cut off the bottom of g, y and
         p on their last line.
       </>,
       <>
@@ -321,7 +321,7 @@ const ENTRIES: Entry[] = [
     tag: "Components",
     changes: [
       <>
-        <TextLink href="/docs/og-image">OG Image</TextLink> is a 1200 × 630 share card you render to PNG at build time. Its
+        OG Image is a 1200 × 630 share card you render to PNG at build time. Its
         colours come from <Code>OG_IMAGE_TOKENS</Code>, generated from the theme for every accent in both modes.
       </>,
       <>
@@ -372,7 +372,7 @@ const ENTRIES: Entry[] = [
     tag: "Components",
     changes: [
       <>
-        <TextLink href="/docs/cover-art">Cover Art</TextLink> has eight compositions, and a <Code>seed</Code> now also sets a
+        Cover Art has eight compositions, and a <Code>seed</Code> now also sets a
         mirror, a tone offset and a pattern, so posts next to each other no longer share a cover. Seeded covers change once;{" "}
         <Code>variant</Code> <Code>0</Code> to <Code>3</Code> look as before. <Code>coverArtStyle(seed)</Code> returns
         everything a seed decides.
@@ -451,7 +451,7 @@ const ENTRIES: Entry[] = [
       <>
         New items: <TextLink href="/docs/outline">Outline</TextLink> (the On this page rail and its popover),{" "}
         <TextLink href="/docs/sidebar-nav">Sidebar Nav</TextLink>, <TextLink href="/docs/simple-table">Simple Table</TextLink> and{" "}
-        <TextLink href="/docs/cover-art">Cover Art</TextLink>. The docs site, the docs template and the blog template now use them
+        Cover Art. The docs site, the docs template and the blog template now use them
         instead of their own copies.
       </>,
       <>

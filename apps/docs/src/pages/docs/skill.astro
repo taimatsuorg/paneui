@@ -2,62 +2,145 @@
 import fs from "node:fs"
 
 import Base from "@/src/layouts/Base.astro"
-import SkillPage, { type SkillData, type SkillRule } from "@/components/pages/skill-page"
-import { docNav, highlight, siteNavGroups } from "@/lib/build"
+import SkillPage, { type SkillData } from "@/components/pages/skill-page"
+import { docNav, highlight, highlightAll, siteNavGroups } from "@/lib/build"
 import { repoPath } from "@/lib/repo-path"
-import { ruleSlug, SKILL_CODE, SKILL_EXAMPLE_FILES } from "@/components/docs/skill-example-code"
 
-const CHECK = `node .agents/skills/paneui-design/scripts/check.mjs
-node .agents/skills/paneui-design/scripts/check.mjs app components --strict
-node .agents/skills/paneui-design/scripts/check.mjs --list`
-
-/**
- * Rules straight from .agents/skills/paneui-design/SKILL.md: "### N. Title" and the sentence under it.
- * Every rule needs an example, either as short code (SKILL_CODE) or as the good/bad pair the skill
- * ships in examples/<dir>/ (SKILL_EXAMPLE_FILES); a gap is reported in the build log.
- */
 const skill = fs.readFileSync(repoPath(".agents/skills/paneui-design/SKILL.md"), "utf8")
-const body = skill.slice(skill.indexOf("\n## Rules"), skill.indexOf("\n## References"))
-const rules: SkillRule[] = []
-for (const block of body.split(/\n### /).slice(1)) {
-  const [head, ...rest] = block.split("\n")
-  const m = head.match(/^(\d+)\.\s+(.+)$/)
-  if (!m) continue
-  const why = rest.join("\n").trim().split(/\n\s*\n/)[0].replace(/\s+/g, " ")
-  rules.push({ n: Number(m[1]), title: m[2], why, id: ruleSlug(m[2]) })
-}
-const missing = rules.filter((r) => !SKILL_CODE[r.id] && !SKILL_EXAMPLE_FILES[r.id]).map((r) => r.id)
-if (missing.length) console.warn(`[docs/skill] rules without an example in skill-example-code.ts: ${missing.join(", ")}`)
 
-/** Rules shown as code: the inline snippets, then the good/bad pair each example directory ships. */
-const code: SkillData["code"] = {}
-for (const [id, example] of Object.entries(SKILL_CODE)) {
-  code[id] = {
-    lang: example.lang,
-    good: await highlight(example.good, example.lang),
-    bad: await highlight(example.bad, example.lang),
+const SNIPPETS = {
+  component: `"use client"
+
+import * as React from "react"
+import { cva, type VariantProps } from "class-variance-authority"
+
+import { cn } from "@/lib/utils"
+
+const pillVariants = cva(
+  "inline-flex items-center gap-1.5 rounded-control font-medium transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-ring",
+  {
+    variants: {
+      variant: {
+        default: "bg-primary text-primary-foreground hover:bg-primary-hover",
+        outline: "bg-card text-foreground shadow-raised hover:shadow-raised-hover",
+        ghost: "text-muted-foreground hover:bg-fill-hover hover:text-foreground",
+      },
+      size: {
+        sm: "h-7 px-2.5 text-ui-sm rounded-control-md",
+        default: "h-8 px-3 text-ui",
+      },
+    },
+    defaultVariants: { variant: "default", size: "default" },
   }
-}
-for (const [id, dir] of Object.entries(SKILL_EXAMPLE_FILES)) {
-  const read = (kind: string) => fs.readFileSync(repoPath(".agents/skills/paneui-design/examples", dir, `${kind}.tsx`), "utf8").trim()
-  code[id] = {
-    lang: "tsx",
-    good: await highlight(read("good"), "tsx"),
-    bad: await highlight(read("bad"), "tsx"),
-  }
-}
+)
+
+export function StatusPill({
+  className,
+  variant,
+  size,
+  ...props
+}: React.ComponentProps<"button"> & VariantProps<typeof pillVariants>) {
+  return (
+    <button
+      type="button"
+      data-slot="status-pill"
+      className={cn(pillVariants({ variant, size }), className)}
+      {...props}
+    />
+  )
+}`,
+  block: `import { PlusIcon, SearchIcon } from "lucide-react"
+import { Button } from "@/components/ui/button"
+import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group"
+import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
+
+export function IssuesToolbar({ query, onQueryChange, view, onViewChange }: Props) {
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-2">
+      <InputGroup size="sm" className="w-56">
+        <InputGroupAddon><SearchIcon /></InputGroupAddon>
+        <InputGroupInput value={query} onChange={(e) => onQueryChange(e.target.value)} placeholder="Filter issues" />
+      </InputGroup>
+      <div className="flex items-center gap-2">
+        <SegmentedControl size="sm" value={view} onValueChange={onViewChange} aria-label="View">
+          <SegmentedControlItem value="list">List</SegmentedControlItem>
+          <SegmentedControlItem value="board">Board</SegmentedControlItem>
+        </SegmentedControl>
+        <Button size="sm">
+          <PlusIcon data-icon="inline-start" />
+          New issue
+        </Button>
+      </div>
+    </div>
+  )
+}`,
+  layout: `<AppShell variant="page" layout="inset">
+  <AppShellSidebar collapsible="icon">
+    <AppShellSidebarHeader>
+      <AppShellSwitcher name="Acme" avatar={…} trailing={<AppShellTrigger />}>
+        <AppShellSwitcherItem name="Acme" description="Workspace" selected />
+      </AppShellSwitcher>
+      <AppShellSidebarSearch shortcut="⌘K" />
+      <AppShellSidebarQuickTabs aria-label="Views">
+        <AppShellSidebarQuickTab icon={<HomeIcon />} label="Home" active />
+        <AppShellSidebarQuickTab icon={<InboxIcon />} label="Inbox" />
+      </AppShellSidebarQuickTabs>
+    </AppShellSidebarHeader>
+    <AppShellSidebarContent>
+      <AppShellSidebarGroup>
+        <AppShellSidebarGroupLabel>Workspace</AppShellSidebarGroupLabel>
+        <AppShellSidebarMenu>
+          <AppShellSidebarItem icon={<LayersIcon />} label="Issues" badge={12} active />
+        </AppShellSidebarMenu>
+      </AppShellSidebarGroup>
+    </AppShellSidebarContent>
+  </AppShellSidebar>
+  <AppShellMain surface="recessed">
+    <AppShellMainHeader>…</AppShellMainHeader>
+    {children}
+  </AppShellMain>
+</AppShell>`,
+  page: `<div className="flex flex-col gap-6 p-6">
+  <PageHeader>
+    <PageHeaderContent>
+      <PageHeaderTitle>Analytics</PageHeaderTitle>
+      <PageHeaderDescription>Traffic and conversion across your projects.</PageHeaderDescription>
+    </PageHeaderContent>
+    <PageHeaderActions>
+      <Button variant="outline" size="sm">Export</Button>
+      <Button size="sm">New report</Button>
+    </PageHeaderActions>
+  </PageHeader>
+
+  <StatCardGroup>
+    <StatCard label="Visitors" value="48,290" delta="+12.4%" />
+    <StatCard label="Conversion" value="4.8%" delta="+0.6%" />
+    <StatCard label="Avg. session" value="3m 42s" delta="+18s" />
+  </StatCardGroup>
+
+  <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+    <Card className="lg:col-span-8">
+      <TrendChart data={series} />
+    </Card>
+    <Card className="lg:col-span-4">
+      <BarList items={topPages} />
+    </Card>
+  </div>
+</div>`,
+} as const
 
 const data: SkillData = {
-  nav: docNav("/docs/skill", ["components/pages/skill-page.tsx", "components/docs/skill-example-code.ts", ".agents/skills/paneui-design", "components/docs/skill-examples.tsx"]),
+  nav: docNav("/docs/skill", ["components/pages/skill-page.tsx", ".agents/skills/paneui-design"]),
   skill,
   skillHtml: await highlight(skill, "markdown"),
-  rules,
-  code,
-  checkHtml: await highlight(CHECK, "bash"),
+  code: await highlightAll(SNIPPETS, "tsx"),
 }
 const site = { pathname: Astro.url.pathname, groups: siteNavGroups() }
 ---
 
-<Base title="Design skill">
+<Base
+  title="Design skill"
+  description="Guide for creating PaneUI components and composing blocks, layouts, and pages."
+>
   <SkillPage client:load site={site} data={data} />
 </Base>

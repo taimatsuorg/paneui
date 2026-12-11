@@ -1,0 +1,15 @@
+---
+import Base from "@/src/layouts/Base.astro"
+import CatalogShowcasePage from "@/components/pages/catalog-showcase-page"
+import { componentsGalleryData, siteNavGroups } from "@/lib/build"
+
+const site = { pathname: Astro.url.pathname, groups: siteNavGroups() }
+const items = componentsGalleryData().groups.find((g) => g.category === "Charts")?.items ?? []
+---
+
+<Base
+  title="Charts"
+  description="Data visualization charts and trend components on the PaneUI chart palette."
+>
+  <CatalogShowcasePage client:load site={site} category="Charts" items={items} />
+</Base>

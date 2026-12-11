@@ -545,8 +545,8 @@ export default function CliPage({ site, data }: { site: SiteProps; data: CliData
           </li>
           <li>
             <T
-              en={<><Code>registry:theme</Code> is the theme, which writes CSS variables rather than files (see{" "}<TextLink href="/docs/colors">Colors</TextLink>).</>}
-              zh={<><Code>registry:theme</Code> 是主题，它写入 CSS 变量而不是文件（参见<TextLink href="/docs/colors">颜色</TextLink>）。</>}
+              en={<><Code>registry:theme</Code> is the theme, which writes CSS variables rather than files (see{" "}<TextLink href="/docs/styling">Styling</TextLink>).</>}
+              zh={<><Code>registry:theme</Code> 是主题，它写入 CSS 变量而不是文件（参见<TextLink href="/docs/styling">样式与变量</TextLink>）。</>}
             />
           </li>
           <li>

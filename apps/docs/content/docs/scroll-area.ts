@@ -39,7 +39,7 @@ export default {
     },
     {
       title: "Overlays",
-      body: { en: "The root publishes `--scroll-area-inset`, `--scroll-area-radius-top` and `--scroll-area-radius-bottom`, so content inside can follow the frame's edge. [Scroll Progress](/docs/scroll-progress) uses them for its sticky bar.", zh: "根节点发布 `--scroll-area-inset`、`--scroll-area-radius-top` 和 `--scroll-area-radius-bottom`，使内部内容可沿框架边缘对齐。[Scroll Progress](/docs/scroll-progress) 用它们实现其粘性条。" },
+      body: { en: "The root publishes `--scroll-area-inset`, `--scroll-area-radius-top` and `--scroll-area-radius-bottom`, so content inside can follow the frame's edge.", zh: "根节点发布 `--scroll-area-inset`、`--scroll-area-radius-top` 和 `--scroll-area-radius-bottom`，使内部内容可沿框架边缘对齐。" },
     },
   ],
   api: [

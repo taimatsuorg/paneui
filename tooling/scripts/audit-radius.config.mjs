@@ -100,12 +100,6 @@ export default {
         "because of the scroll position, not a padding; the rows are concentric with the frame's 8px inset.",
     },
     {
-      slot: "smooth-scroll-content",
-      selector: "div.rounded-2xl.bg-card",
-      reason:
-        "Rows of a capped scrolling list: the last visible card rests near the viewport bottom edge because of scroll position, not padding.",
-    },
-    {
       selector: "node-section > div.frame-xl.frame-p-1",
       reason:
         "An email section dropped inside a Show-if block is a third frame level (show-if → content → section); " +

@@ -231,7 +231,7 @@ function AssistantTurn({ turn }: { turn: Extract<Turn, { role: "assistant" }> })
         <AnimatePresence mode="popLayout" initial={false}>
           {turn.phase === "thinking" ? (
             <motion.span key="think" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-              <ReasoningText phrases={turn.thinking} mode="cascade" interval={1400} />
+              <ReasoningText phrases={turn.thinking} interval={1400} />
             </motion.span>
           ) : live ? (
             <motion.span key="work" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>

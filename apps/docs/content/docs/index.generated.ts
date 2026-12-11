@@ -7,6 +7,7 @@ import d_action_swap_roll from "./action-swap-roll"
 import d_agent_activity from "./agent-activity"
 import d_agent_code_block from "./agent-code-block"
 import d_agent_composer from "./agent-composer"
+import d_agent_context from "./agent-context"
 import d_agent_progress from "./agent-progress"
 import d_agent_workspace from "./agent-workspace"
 import d_alert from "./alert"
@@ -44,7 +45,6 @@ import d_comparison_table from "./comparison-table"
 import d_composition_chart from "./composition-chart"
 import d_consent_banner from "./consent-banner"
 import d_context_menu from "./context-menu"
-import d_cover_art from "./cover-art"
 import d_data_table from "./data-table"
 import d_date_picker from "./date-picker"
 import d_date_range_picker from "./date-range-picker"
@@ -57,7 +57,6 @@ import d_drawer from "./drawer"
 import d_edited_files_card from "./edited-files-card"
 import d_email_editor from "./email-editor"
 import d_empty_state from "./empty-state"
-import d_endpoint from "./endpoint"
 import d_expandable_control from "./expandable-control"
 import d_feedback_widget from "./feedback-widget"
 import d_field from "./field"
@@ -68,7 +67,6 @@ import d_funnel_chart from "./funnel-chart"
 import d_heat_calendar from "./heat-calendar"
 import d_hover_card from "./hover-card"
 import d_image_generation from "./image-generation"
-import d_image_zoom from "./image-zoom"
 import d_input from "./input"
 import d_input_group from "./input-group"
 import d_input_otp from "./input-otp"
@@ -77,7 +75,6 @@ import d_label from "./label"
 import d_loader from "./loader"
 import d_locale_provider from "./locale-provider"
 import d_locale_switcher from "./locale-switcher"
-import d_magnetic from "./magnetic"
 import d_marquee from "./marquee"
 import d_media_bar from "./media-bar"
 import d_menu from "./menu"
@@ -94,7 +91,6 @@ import d_native_select from "./native-select"
 import d_navigation_menu from "./navigation-menu"
 import d_notion_editor from "./notion-editor"
 import d_number_ticker from "./number-ticker"
-import d_og_image from "./og-image"
 import d_outline from "./outline"
 import d_overflow_hint from "./overflow-hint"
 import d_page_header from "./page-header"
@@ -114,22 +110,17 @@ import d_reasoning_text from "./reasoning-text"
 import d_resizable from "./resizable"
 import d_schema_tree from "./schema-tree"
 import d_scroll_area from "./scroll-area"
-import d_scroll_progress from "./scroll-progress"
-import d_scroll_reveal from "./scroll-reveal"
-import d_scroll_to from "./scroll-to"
 import d_search_button from "./search-button"
 import d_segmented_control from "./segmented-control"
 import d_select from "./select"
 import d_select_morph from "./select-morph"
 import d_separator from "./separator"
 import d_settings_section from "./settings-section"
-import d_shader_background from "./shader-background"
 import d_shared_layout_bg from "./shared-layout-bg"
 import d_sidebar_nav from "./sidebar-nav"
 import d_simple_table from "./simple-table"
 import d_skeleton from "./skeleton"
 import d_slider from "./slider"
-import d_smooth_scroll from "./smooth-scroll"
 import d_sortable_stack from "./sortable-stack"
 import d_sparkline from "./sparkline"
 import d_stat_card from "./stat-card"
@@ -146,10 +137,7 @@ import d_table_editable from "./table-editable"
 import d_tabs from "./tabs"
 import d_terminal from "./terminal"
 import d_terminal_view from "./terminal-view"
-import d_text_cascade from "./text-cascade"
 import d_text_reveal from "./text-reveal"
-import d_text_scramble from "./text-scramble"
-import d_text_shimmer from "./text-shimmer"
 import d_textarea from "./textarea"
 import d_theme_toggle from "./theme-toggle"
 import d_thread_list_item from "./thread-list-item"
@@ -166,7 +154,6 @@ import d_trend_chart from "./trend-chart"
 import d_typeset from "./typeset"
 import d_usage_meter from "./usage-meter"
 import d_user_menu from "./user-menu"
-import d_version_switcher from "./version-switcher"
 import d_web_analytics from "./web-analytics"
 import d_window_frame from "./window-frame"
 import d_work_summary from "./work-summary"
@@ -179,6 +166,7 @@ export const docsContent: Record<string, ComponentDoc> = {
   "agent-activity": d_agent_activity,
   "agent-code-block": d_agent_code_block,
   "agent-composer": d_agent_composer,
+  "agent-context": d_agent_context,
   "agent-progress": d_agent_progress,
   "agent-workspace": d_agent_workspace,
   "alert": d_alert,
@@ -216,7 +204,6 @@ export const docsContent: Record<string, ComponentDoc> = {
   "composition-chart": d_composition_chart,
   "consent-banner": d_consent_banner,
   "context-menu": d_context_menu,
-  "cover-art": d_cover_art,
   "data-table": d_data_table,
   "date-picker": d_date_picker,
   "date-range-picker": d_date_range_picker,
@@ -229,7 +216,6 @@ export const docsContent: Record<string, ComponentDoc> = {
   "edited-files-card": d_edited_files_card,
   "email-editor": d_email_editor,
   "empty-state": d_empty_state,
-  "endpoint": d_endpoint,
   "expandable-control": d_expandable_control,
   "feedback-widget": d_feedback_widget,
   "field": d_field,
@@ -240,7 +226,6 @@ export const docsContent: Record<string, ComponentDoc> = {
   "heat-calendar": d_heat_calendar,
   "hover-card": d_hover_card,
   "image-generation": d_image_generation,
-  "image-zoom": d_image_zoom,
   "input": d_input,
   "input-group": d_input_group,
   "input-otp": d_input_otp,
@@ -249,7 +234,6 @@ export const docsContent: Record<string, ComponentDoc> = {
   "loader": d_loader,
   "locale-provider": d_locale_provider,
   "locale-switcher": d_locale_switcher,
-  "magnetic": d_magnetic,
   "marquee": d_marquee,
   "media-bar": d_media_bar,
   "menu": d_menu,
@@ -266,7 +250,6 @@ export const docsContent: Record<string, ComponentDoc> = {
   "navigation-menu": d_navigation_menu,
   "notion-editor": d_notion_editor,
   "number-ticker": d_number_ticker,
-  "og-image": d_og_image,
   "outline": d_outline,
   "overflow-hint": d_overflow_hint,
   "page-header": d_page_header,
@@ -286,22 +269,17 @@ export const docsContent: Record<string, ComponentDoc> = {
   "resizable": d_resizable,
   "schema-tree": d_schema_tree,
   "scroll-area": d_scroll_area,
-  "scroll-progress": d_scroll_progress,
-  "scroll-reveal": d_scroll_reveal,
-  "scroll-to": d_scroll_to,
   "search-button": d_search_button,
   "segmented-control": d_segmented_control,
   "select": d_select,
   "select-morph": d_select_morph,
   "separator": d_separator,
   "settings-section": d_settings_section,
-  "shader-background": d_shader_background,
   "shared-layout-bg": d_shared_layout_bg,
   "sidebar-nav": d_sidebar_nav,
   "simple-table": d_simple_table,
   "skeleton": d_skeleton,
   "slider": d_slider,
-  "smooth-scroll": d_smooth_scroll,
   "sortable-stack": d_sortable_stack,
   "sparkline": d_sparkline,
   "stat-card": d_stat_card,
@@ -318,10 +296,7 @@ export const docsContent: Record<string, ComponentDoc> = {
   "tabs": d_tabs,
   "terminal": d_terminal,
   "terminal-view": d_terminal_view,
-  "text-cascade": d_text_cascade,
   "text-reveal": d_text_reveal,
-  "text-scramble": d_text_scramble,
-  "text-shimmer": d_text_shimmer,
   "textarea": d_textarea,
   "theme-toggle": d_theme_toggle,
   "thread-list-item": d_thread_list_item,
@@ -338,7 +313,6 @@ export const docsContent: Record<string, ComponentDoc> = {
   "typeset": d_typeset,
   "usage-meter": d_usage_meter,
   "user-menu": d_user_menu,
-  "version-switcher": d_version_switcher,
   "web-analytics": d_web_analytics,
   "window-frame": d_window_frame,
   "work-summary": d_work_summary,

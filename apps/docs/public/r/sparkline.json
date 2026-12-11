@@ -17,7 +17,8 @@
     }
   ],
   "meta": {
-    "category": "Components"
+    "category": "Charts",
+    "group": "Trends"
   },
   "type": "registry:ui"
 }

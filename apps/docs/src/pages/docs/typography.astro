@@ -1,12 +1,16 @@
----
-import Base from "@/src/layouts/Base.astro"
-import TypographyPage from "@/components/pages/typography-page"
-import { docNav, siteNavGroups } from "@/lib/build"
-
-const nav = docNav("/docs/typography", ["components/pages/typography-page.tsx"])
-const site = { pathname: Astro.url.pathname, groups: siteNavGroups() }
----
-
-<Base title="Typography" description="Type scale, font stacks and readable rhythm.">
-  <TypographyPage client:load site={site} nav={nav} />
-</Base>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Redirecting to: /docs/styling/#typography</title>
+    <meta http-equiv="refresh" content="0;url=/docs/styling/#typography" />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href="https://paneui.dev/docs/styling/" />
+    <script>
+      window.location.replace("/docs/styling/#typography")
+    </script>
+  </head>
+  <body>
+    <a href="/docs/styling/#typography">Redirecting from <code>/docs/typography/</code> to <code>/docs/styling/#typography</code></a>
+  </body>
+</html>

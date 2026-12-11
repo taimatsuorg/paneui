@@ -61,7 +61,8 @@
     }
   ],
   "meta": {
-    "category": "Blocks"
+    "category": "Blocks",
+    "group": "Editors & Terminal"
   },
   "type": "registry:block"
 }

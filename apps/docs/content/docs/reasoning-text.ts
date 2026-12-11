@@ -35,7 +35,7 @@ export default {
   notes: [
     {
       title: "Motion",
-      body: { en: "Under reduced motion the swap mode cross-fades instead of blurring and rolling, the cascade mask stops sweeping, and `AsciiSpinner` holds its first frame with a soft pulse.", zh: "开启减少动态效果时，交换模式改为交叉淡入淡出而非模糊滚动，级联遮罩停止扫过，`AsciiSpinner` 停在第一帧并轻柔脉动。" },
+      body: { en: "Under reduced motion the phrase swap cross-fades instead of blurring and rolling, and `AsciiSpinner` holds its first frame with a soft pulse.", zh: "开启减少动态效果时，短语切换改为交叉淡入淡出而非模糊滚动，`AsciiSpinner` 停在第一帧并轻柔脉动。" },
     },
     {
       title: "Accessibility",
@@ -54,7 +54,6 @@ export default {
           default: `["Thinking", "Reading the context", "Weighing the options", "Drafting a reply"]`,
           description: { en: "Phrases cycled while the agent works. A single phrase never changes.", zh: "智能体工作时循环的短语。单个短语不会变化。" },
         },
-        { name: "mode", type: `"swap" | "cascade" | "scramble"`, default: `"swap"`, description: { en: "Transition between phrases. `swap` blurs and rolls, `cascade` rolls letter by letter, `scramble` scrambles the letters.", zh: "短语之间的过渡。`swap` 模糊并滚动，`cascade` 逐字母滚动，`scramble` 打乱字母。" } },
         { name: "interval", type: "number", default: "2400", description: { en: "Milliseconds each phrase stays up.", zh: "每条短语停留的毫秒数。" } },
         { name: "index", type: "number", description: { en: "Controlled phrase index; when set, the component stops cycling on its own.", zh: "受控的短语索引；设置后组件停止自行循环。" } },
         { name: "shimmerDuration", type: "number", default: "1.8", description: { en: "Seconds per shimmer sweep.", zh: "每次闪烁扫过的秒数。" } },
@@ -62,7 +61,6 @@ export default {
         { name: "spinner", type: `"braille" | "dots" | "line" | "star"`, default: `"braille"`, description: { en: "Frame set used by the default indicator.", zh: "默认指示器使用的帧集。" } },
         { name: "ellipsis", type: "boolean", default: "true", description: { en: "Append an ellipsis to every phrase.", zh: "为每条短语追加省略号。" } },
       ],
-      dataAttributes: [{ name: "data-mode", description: { en: "The current `mode`.", zh: "当前的 `mode`。" } }],
     },
     {
       name: "AsciiSpinner",

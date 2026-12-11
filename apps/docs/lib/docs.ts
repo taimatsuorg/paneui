@@ -9,7 +9,7 @@ import fs from "node:fs"
 import { REPO_ROOT, repoPath } from "./repo-path"
 import { publishSource } from "@paneui/registry/source"
 
-import { FOUNDATION_PAGES, GUIDE_PAGES } from "@/components/docs/docs-pages"
+import { GUIDE_PAGES } from "@/components/docs/docs-pages"
 import registry from "@paneui/registry/manifest.json"
 
 export type Category = (typeof ORDER)[number]
@@ -21,14 +21,22 @@ export type DocItem = {
   /** One-line description for cards, nav and page ledes; falls back to description. */
   summary: Localized
   category: Category
+  group: string
   type: string
   dependencies: string[]
   registryDependencies: string[]
   files: string[]
 }
 
-/** Three groups: base Components, composite Blocks, and full-page Screens. */
-export const ORDER = ["Components", "Blocks", "Screens"] as const
+/** Four catalog categories: base Components, composite Blocks, data-viz Charts, and full-page Templates. */
+export const ORDER = ["Components", "Blocks", "Charts", "Templates"] as const
+
+export const SUBGROUP_ORDER: Record<Category, readonly string[]> = {
+  Components: ["Foundations", "Forms", "Layout & Navigation", "Overlays", "Display", "Data", "Text & Motion"],
+  Blocks: ["Agents", "Chat & Messaging", "Editors & Terminal", "Workspace & Files", "Interactive"],
+  Charts: ["Trends", "Distribution", "Utilities"],
+  Templates: ["Templates"],
+}
 
 export const TEMPLATE_NAMES = new Set(["docs", "agent-workspace", "web-analytics"])
 export const isTemplateItem = (name: string) => TEMPLATE_NAMES.has(name)
@@ -54,14 +62,21 @@ export function getItems(): DocItem[] {
     // Accent presets (theme-blue, …) are installable but documented on the Installation page, not as their own pages.
     .filter((item) => !(item as { meta?: { hidden?: boolean } }).meta?.hidden)
     .map((item) => {
-      const i = item as typeof item & { dependencies?: string[]; registryDependencies?: string[]; files?: { path: string }[] }
+      const i = item as typeof item & {
+        dependencies?: string[]
+        registryDependencies?: string[]
+        files?: { path: string }[]
+        meta?: { category?: string; group?: string }
+      }
+      const category = categoryOf(i.type, i.meta)
       return {
         name: i.name,
         title: HOST_TITLES[i.name] ?? i.title ?? i.name,
         description: i.description ?? "",
         summary: SUMMARIES[i.name] ?? i.description ?? "",
         type: i.type,
-        category: categoryOf(i.type, (i as { meta?: { category?: string } }).meta),
+        category,
+        group: i.meta?.group ?? category,
         dependencies: i.dependencies ?? [],
         registryDependencies: i.registryDependencies ?? [],
         files: i.name === "theme" ? ["packages/tokens/styles/globals.css"] : (i.files ?? []).map((f) => f.path),
@@ -81,11 +96,21 @@ export function getGroups() {
 }
 
 /**
- * Sidebar order: categories in ORDER, items A–Z inside each (
- * component list). The gallery keeps the curated registry order instead.
+ * Sidebar order: categories in ORDER, subgroups in SUBGROUP_ORDER, items A–Z inside each subgroup.
+ * The gallery keeps the curated registry order instead.
  */
 export function getNavGroups() {
-  return getGroups().map((g) => ({ ...g, items: [...g.items].sort((a, b) => a.title.localeCompare(b.title)) }))
+  return getGroups().map((g) => {
+    const order = SUBGROUP_ORDER[g.category] ?? []
+    const rank = (group: string) => {
+      const idx = order.indexOf(group)
+      return idx === -1 ? order.length : idx
+    }
+    return {
+      ...g,
+      items: [...g.items].sort((a, b) => rank(a.group) - rank(b.group) || a.title.localeCompare(b.title)),
+    }
+  })
 }
 
 export function getItem(name: string) {
@@ -110,7 +135,6 @@ export type DocsPageRef = { href: string; title: string; section: string }
 export function getDocsSequence(): DocsPageRef[] {
   return [
     ...GUIDE_PAGES.map((p) => ({ href: p.href, title: p.title, section: "Getting started" })),
-    ...FOUNDATION_PAGES.map((p) => ({ href: p.href, title: p.title, section: "Foundations" })),
     ...getNavGroups().flatMap((g) => g.items.map((i) => ({ href: `/docs/${i.name}`, title: i.title, section: g.category }))),
   ]
 }

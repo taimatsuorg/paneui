@@ -1,350 +1,216 @@
 "use client"
 
-import type * as React from "react"
-
-import { CircleCheckIcon, CircleXIcon } from "lucide-react"
 import { AgentSkill } from "@/components/docs/agent-skill"
-import { DocHeading } from "@/components/docs/doc-heading"
-import { Code, GuideH2, GuidePage } from "@/components/docs/guide-page"
+import { Code, GuideH2, GuidePage, TextLink } from "@/components/docs/guide-page"
 import { InstallCommand } from "@/components/docs/install-command"
-import { SKILL_EXAMPLES } from "@/components/docs/skill-examples"
-import { REGISTRY_NAME } from "@/lib/site-constants"
-import { T } from "@/lib/site-locale"
-import { StaticCode } from "@/components/site/static-code"
 import { SiteRoot, type SiteProps } from "@/components/site/site-root"
+import { StaticCode } from "@/components/site/static-code"
 import type { DocNav } from "@/lib/doc-types"
-
-/** One rule from .agents/skills/paneui-design/SKILL.md, parsed at build time. */
-export type SkillRule = { n: number; title: string; why: string; id: string }
-
-/**
- * A rule's Recommended / Avoid pair as pre-highlighted html (done in the page frontmatter).
- * Rules without an entry here show the live previews from skill-examples.tsx instead.
- */
-export type SkillCodeExampleHtml = { lang: string; good: string; bad: string }
+import { REGISTRY_NAME } from "@/lib/site-constants"
+import { T, useT } from "@/lib/site-locale"
+import {
+  SimpleTable,
+  SimpleTableBody,
+  SimpleTableCell,
+  SimpleTableHead,
+  SimpleTableHeader,
+  SimpleTableRow,
+} from "@paneui/ui/components/simple-table"
 
 export type SkillData = {
   nav: DocNav
-  /** The SKILL.md source, for the card's copy and download. */
+  /** The SKILL.md source, for copy and download. */
   skill: string
   skillHtml: string
-  rules: SkillRule[]
-  /** Highlighted html for the examples that show code, keyed by rule slug. */
-  code: Record<string, SkillCodeExampleHtml>
-  checkHtml: string
+  code: {
+    component: string
+    block: string
+    layout: string
+    page: string
+  }
 }
 
-/** Chinese copy for the rule titles and their summary sentence in SKILL.md, keyed by rule number. */
-const RULE_ZH: Record<number, { title: string; why: string }> = {
-  1: {
-    title: "颜色使用主题变量",
-    why: "变量会跟随主题、主题色预设和深色模式；调色板类名和十六进制值不会。",
+const REFERENCE_FILES = [
+  {
+    file: "references/components.md",
+    covers: {
+      en: "Component anatomy (`data-slot`, `cva`, Base UI), icons, accessibility, and registry registration.",
+      zh: "组件结构（`data-slot`、`cva`、Base UI）、图标、无障碍与注册流程。",
+    },
   },
-  2: {
-    title: "实心背景上的文字用对应的前景变量",
-    why: "中性主题色的实心背景在深色模式下接近白色，因此 `text-white` 会消失在上面。",
+  {
+    file: "references/blocks.md",
+    covers: {
+      en: "Composing primitives into domain blocks (agent flows, toolbars, forms, workspaces) without restyling internals.",
+      zh: "用基础组件组合业务区块（Agent 流、工具栏、表单、工作区）而不覆写内部样式。",
+    },
   },
-  3: {
-    title: "状态用填充，面板用表面",
-    why: "`secondary`、`muted` 和 `accent` 是半透明填充；任何浮起或承载内容的部分都需要不透明的表面。",
+  {
+    file: "references/layouts-pages.md",
+    covers: {
+      en: "`AppShell` layouts (`inset`, `split`, rail), `Resizable` panes, docs chrome, and page blueprints.",
+      zh: "`AppShell` 布局（`inset`、`split`、活动栏）、分栏面板与完整页面蓝图。",
+    },
   },
-  4: {
-    title: "用阴影变量提升层级，而不是边框加阴影",
-    why: "每个阴影层级本身已带有细线，再叠加 CSS 边框会让边缘变粗一倍。",
+  {
+    file: "references/styling.md",
+    covers: {
+      en: "Compact token cheat sheet matching `/docs/styling` (surfaces, fills, shadows, radii, type, charts).",
+      zh: "与 `/docs/styling` 一致的样式速查表（表面、填充、阴影、圆角、排版、图表）。",
+    },
   },
-  5: {
-    title: "数据系列使用图表配色",
-    why: "八个固定色相在浅色与深色模式下表现一致，并让相邻系列保持区分。",
-  },
-  6: {
-    title: "嵌套圆角保持同心",
-    why: "子元素的圆角不跟随容器的曲线时，基于 `--radius` 就会显得不协调。",
-  },
-  7: {
-    title: "圆角不超过 16px",
-    why: "超过上限后容器会变成一团，嵌套部分也无法保持同心（圆角上限 `1rem` / `16px`）。",
-  },
-  8: {
-    title: "所有圆角都从基础圆角推导",
-    why: "基于 `--radius`（基准 `0.5rem`）推导的变量让圆角保持统一，而不是写死的像素圆角。",
-  },
-  9: {
-    title: "使用界面文字层级",
-    why: "一套紧凑的字号让密集界面保持整齐；随意指定字号会逐渐走样。",
-  },
-  10: {
-    title: "标题用 semibold，标签用 medium",
-    why: "两级字重就能表达层级；更粗的字在密集布局里会显得吵闹。",
-  },
-  11: {
-    title: "保留字体原有字距",
-    why: "字体已按字号设置好间距；收紧小字会更难阅读。",
-  },
-  12: {
-    title: "会变化或需要对齐的数字用等宽数字",
-    why: "比例数字会让列和计数器跳动。",
-  },
-  13: {
-    title: "按桌面密度设置控件尺寸",
-    why: "桌面屏幕一屏能放更多内容；触屏尺寸的控件会浪费空间。",
-  },
-  14: {
-    title: "相关内容靠得更近",
-    why: "在任何边框之前，间距先完成内容分组。",
-  },
-  15: {
-    title: "导航文字从同一条左边缘开始",
-    why: "缩进和引导线会加宽侧栏，并打断视线跟随的那一列。",
-  },
-  16: {
-    title: "组合组件库，不要重设样式",
-    why: "组件的变体和尺寸就是它的设计；在每个页面覆盖它们会让样式分叉。",
-  },
-  17: {
-    title: "菜单标签保持在分组内",
-    why: "标签为辅助技术命名分组，而基础组件的标签在分组外会抛错。",
-  },
-  18: {
-    title: "文件夹用箭头，文件用类型图标",
-    why: "箭头旁再放文件夹图标重复表达了同一件事，还把名称推开。",
-  },
-  19: {
-    title: "同一分组只用一套图标",
-    why: "一个分组里出现两套字形，看起来像两个不同的产品。",
-  },
-  20: {
-    title: "其他产品使用真实品牌图标",
-    why: "重绘或近似的标志在熟悉品牌的人看来就是错的。",
-  },
-  21: {
-    title: "人和工作区用头像表示",
-    why: "头像表达“谁”；那个位置的通用图标什么也没说。",
-  },
-  22: {
-    title: "按下时用填充回应",
-    why: "原生控件按下时不会缩小；让每个按钮都缩放会让界面感觉弹来弹去。",
-  },
-  23: {
-    title: "过渡明确的属性，时长要短",
-    why: "`transition-all` 会动画你没打算动的布局，慢速悬停会显得卡顿。",
-  },
-  24: {
-    title: "根据减少动态效果限制位移",
-    why: "位移、缩放和模糊会让部分读者不适；透明度渐变也能表达同样的变化。",
-  },
-  25: {
-    title: "键盘聚焦时显示焦点环",
-    why: "键盘用户需要看到自己在哪；悬停样式帮不到他们。",
-  },
-  26: {
-    title: "让预览自己说明",
-    why: "实时预览已经展示了外观、布局和状态；重复描述的文案只是噪音。",
-  },
-  27: {
-    title: "描述只用一句朴素的话",
-    why: "组件库描述同时是页面导语、搜索文本和 meta 标签。",
-  },
-  28: {
-    title: "不要写冒号列表或堆叠形容词",
-    why: "“X：a、b、c 和 d”和“强大、无缝”读起来都像填充内容。",
-  },
-  29: {
-    title: "描述它做什么，而不是它来自哪里",
-    why: "“区块编辑器”、“语法高亮器”、“桌面密度”。注释、文案和文档里不写来源说明，也不写模仿某项目风格的措辞；许可声明只放在一个声明文件里。包名只在需要处保留：导入、依赖和安装命令。",
-  },
-  30: {
-    title: "模板片段不要与组件库条目同名",
-    why: "片段文件与条目同名（`parts/avatar.tsx` 紧邻 `avatar` 条目）会在安装和导入时冲突。",
-  },
-  31: {
-    title: "主题更新后运行升级检查",
-    why: "CLI 会新增并更新主题变量，但从不删除，因此移除的变量会残留。",
-  },
-  32: {
-    title: "每个点击目标都留出 24px",
-    why: "16px 的复选框或关闭按钮用触控板都难命中，用手指更难。",
-  },
-  33: {
-    title: "收窄按钮图标一侧的内边距",
-    why: "图标的侧边空白会额外占位，等量的内边距会把内容推离中心。",
-  },
-  34: {
-    title: "用中性细线给图片描边",
-    why: "没有边缘时浅色照片会融进白色卡片；灰色边框会带上表面的色调。",
-  },
-  35: {
-    title: "图标切换用交叉淡入淡出",
-    why: "从复制直接切成对勾的字形很容易被忽略；就地变化才读作新的状态。",
-  },
-  36: {
-    title: "状态用过渡，一次性动画用关键帧",
-    why: "状态中途翻转时过渡会重新定目标；关键帧会重新开始并跳变。",
-  },
-  37: {
-    title: "离场比入场更安静",
-    why: "视线已经移向接下来的内容；过大的退场会把它拉回来。",
-  },
-  38: {
-    title: "用 CSS 改变图标颜色，保留描边和网格",
-    why: "更粗的描边、偏离网格的尺寸或写死的填充，会让一个字形看起来像另一套图标。",
-  },
-  39: {
-    title: "每个纯图标按钮都要有名称",
-    why: "屏幕阅读器对未命名的图标按钮只会读作“按钮”，别的一无所有。",
-  },
-  40: {
-    title: "图标描边与文字字重匹配",
-    why: "半粗文字旁的常规描边会显得发虚，像是图标被禁用了。",
-  },
-  41: {
-    title: "没有行填充时用实心图标表示选中",
-    why: "仅靠颜色很难说明自己在哪，尤其是在阳光下的手机上。",
-  },
-  42: {
-    title: "文字按阅读方向对齐",
-    why: "在阿拉伯语和希伯来语中文字从右侧开始，`text-left` 仍然靠左。",
-  },
-}
-
-/**
- * The rules in reading groups, each starting at a rule number (SKILL.md numbers them in this order).
- * A rule belongs to the last group that starts at or before it.
- */
-const GROUPS: { from: number; id: string; title: { en: string; zh: string } }[] = [
-  { from: 1, id: "rules-colour", title: { en: "Colour and elevation", zh: "颜色与层级" } },
-  { from: 6, id: "rules-radius", title: { en: "Radius", zh: "圆角" } },
-  { from: 9, id: "rules-type", title: { en: "Type", zh: "文字" } },
-  { from: 13, id: "rules-layout", title: { en: "Density and layout", zh: "密度与布局" } },
-  { from: 16, id: "rules-components", title: { en: "Components and icons", zh: "组件与图标" } },
-  { from: 22, id: "rules-motion", title: { en: "Motion and focus", zh: "动效与焦点" } },
-  { from: 26, id: "rules-copy", title: { en: "Copy and upkeep", zh: "文案与维护" } },
-  { from: 32, id: "rules-polish", title: { en: "Polish", zh: "细节打磨" } },
-]
-
-function groupRules(rules: SkillRule[]) {
-  return GROUPS.map((g, i) => ({
-    ...g,
-    rules: rules.filter((r) => r.n >= g.from && (i === GROUPS.length - 1 || r.n < GROUPS[i + 1].from)),
-  })).filter((g) => g.rules.length > 0)
-}
-
-const LABEL = {
-  good: { text: { en: "Recommended", zh: "推荐" }, icon: <CircleCheckIcon className="size-4 text-success-text" /> },
-  bad: { text: { en: "Avoid", zh: "避免" }, icon: <CircleXIcon className="size-4 text-destructive-text" /> },
-} as const
-
-/** `code` spans in a line of markdown as inline code. */
-function Md({ text }: { text: string }) {
-  return (
-    <>
-      {text.split(/(`[^`]+`)/).map((part, i) => (part.startsWith("`") ? <Code key={i}>{part.slice(1, -1)}</Code> : part))}
-    </>
-  )
-}
-
-function LiveExample({ tone, children }: { tone: keyof typeof LABEL; children: React.ReactNode }) {
-  return (
-    <figure
-      data-slot="skill-example-card"
-      className="frame-2xl frame-p-1 flex min-w-0 flex-col gap-1 bg-surface-sunken shadow-border"
-    >
-      <figcaption className="flex h-8 items-center gap-2 px-2.5 text-ui-sm font-medium text-foreground">
-        {LABEL[tone].icon}
-        <T en={LABEL[tone].text.en} zh={LABEL[tone].text.zh} />
-      </figcaption>
-      <div className="grid min-h-40 flex-1 place-items-center rounded-inner bg-card p-6 shadow-raised">{children}</div>
-    </figure>
-  )
-}
-
-function RuleExamples({ id, code }: { id: string; code: SkillData["code"] }) {
-  const example = code[id]
-  if (example)
-    return (
-      <div className="grid gap-3">
-        <StaticCode
-          html={example.good}
-          language={example.lang}
-          title={<T en={LABEL.good.text.en} zh={LABEL.good.text.zh} />}
-          icon={LABEL.good.icon}
-        />
-        <StaticCode
-          html={example.bad}
-          language={example.lang}
-          title={<T en={LABEL.bad.text.en} zh={LABEL.bad.text.zh} />}
-          icon={LABEL.bad.icon}
-        />
-      </div>
-    )
-  const live = SKILL_EXAMPLES[id]
-  if (live?.kind !== "live") return null
-  return (
-    <div className="grid gap-3 sm:grid-cols-2">
-      <LiveExample tone="good">{live.good}</LiveExample>
-      <LiveExample tone="bad">{live.bad}</LiveExample>
-    </div>
-  )
-}
+] as const
 
 export default function SkillPage({ site, data }: { site: SiteProps; data: SkillData }) {
-  const groups = groupRules(data.rules)
+  const t = useT()
+
   return (
     <SiteRoot {...site}>
-    <GuidePage href="/docs/skill" nav={data.nav}>
-      <section className="flex flex-col gap-4">
-        <GuideH2 id="installation">Installation</GuideH2>
-        <AgentSkill name="paneui-design" skill={data.skill} html={data.skillHtml} />
-        <p className="text-muted-foreground">
-          <T
-            en={<>Or through the shadcn CLI, into <Code>.agents/skills</Code>:</>}
-            zh={<>或通过 shadcn CLI 安装到 <Code>.agents/skills</Code>：</>}
-          />
-        </p>
-        <InstallCommand args={`add @${REGISTRY_NAME}/design-skill`} />
-      </section>
+      <GuidePage href="/docs/skill" nav={data.nav}>
+        <section className="flex flex-col gap-4">
+          <GuideH2 id="installation">
+            <T en="Installation" zh="安装" />
+          </GuideH2>
+          <AgentSkill name="paneui-design" skill={data.skill} html={data.skillHtml} />
+          <p className="text-muted-foreground">
+            <T
+              en={<>Or install through the shadcn CLI into <Code>.agents/skills/paneui-design</Code>:</>}
+              zh={<>或通过 shadcn CLI 安装到 <Code>.agents/skills/paneui-design</Code>：</>}
+            />
+          </p>
+          <InstallCommand args={`add @${REGISTRY_NAME}/design-skill`} />
+        </section>
 
-      <section className="flex flex-col gap-4">
-        <GuideH2 id="check">
-          <T en="Check" zh="检查" />
-        </GuideH2>
-        <p className="text-muted-foreground">
-          <T
-            en={<>Run it before you commit. It exits with an error when a rule breaks; allow-list a deliberate exception in{" "}<Code>paneui-design.config.json</Code> with its reason.</>}
-            zh={<>提交前运行。规则被违反时会报错退出；如果是有意保留的例外，在 <Code>paneui-design.config.json</Code> 中加白名单并写明原因。</>}
-          />
-        </p>
-        <StaticCode html={data.checkHtml} language="bash" />
-        <p className="text-muted-foreground">
-          <T
-            en={<>For what only the rendered page shows, open the screen and paste <Code>scripts/radius-probe.js</Code> (nested corners) or <Code>scripts/polish-probe.js</Code> (hit areas, image edges, live numbers) into the browser console.</>}
-            zh={<>对于只有渲染后的页面才能看到的问题，打开对应页面，把 <Code>scripts/radius-probe.js</Code>（嵌套圆角）或 <Code>scripts/polish-probe.js</Code>（点击区域、图片边缘、实时数字）粘贴到浏览器控制台。</>}
-          />
-        </p>
-      </section>
+        <section className="flex flex-col gap-4">
+          <GuideH2 id="creating-components">
+            <T en="1. Creating components" zh="1. 创建组件" />
+          </GuideH2>
+          <p className="text-muted-foreground">
+            <T
+              en={
+                <>
+                  Every component exports named parts with <Code>data-slot</Code>, defines variants with <Code>cva</Code>,
+                  forwards <Code>className</Code> through <Code>cn</Code>, and reads semantic tokens documented in{" "}
+                  <TextLink href="/docs/styling">Styling</TextLink>. Wrap <Code>@base-ui/react/*</Code> primitives for
+                  interactive widgets so keyboard navigation and ARIA work out of the box.
+                </>
+              }
+              zh={
+                <>
+                  每个组件导出带 <Code>data-slot</Code> 的具名部件，使用 <Code>cva</Code> 管理变体并通过 <Code>cn</Code>{" "}
+                  透传 <Code>className</Code>，所有颜色、阴影、圆角均使用 <TextLink href="/docs/styling">样式与变量</TextLink>{" "}
+                  中的语义令牌。交互控件统一基于 <Code>@base-ui/react/*</Code> 封装。
+                </>
+              }
+            />
+          </p>
+          <StaticCode html={data.code.component} filename="status-pill.tsx" language="tsx" />
+        </section>
 
-      {/* `#rules` still lands on the first group. */}
-      <div id="rules" className="flex scroll-mt-24 flex-col gap-16 xl:scroll-mt-20">
-        {groups.map((g) => (
-          <section key={g.id} className="flex flex-col gap-10">
-            <GuideH2 id={g.id}>
-              <T en={g.title.en} zh={g.title.zh} />
-            </GuideH2>
-            {g.rules.map((r) => (
-              <section key={r.id} className="flex flex-col gap-3">
-                <DocHeading as="h3" id={r.id} className="text-balance">
-                  <span className="me-2 text-muted-foreground tabular-nums">{r.n}.</span>
-                  <T en={<Md text={r.title} />} zh={<Md text={RULE_ZH[r.n]?.title ?? r.title} />} />
-                </DocHeading>
-                <p className="text-pretty text-muted-foreground">
-                  <T en={<Md text={r.why} />} zh={<Md text={RULE_ZH[r.n]?.why ?? r.why} />} />
-                </p>
-                <RuleExamples id={r.id} code={data.code} />
-              </section>
-            ))}
-          </section>
-        ))}
-      </div>
-    </GuidePage>
+        <section className="flex flex-col gap-4">
+          <GuideH2 id="composing-blocks">
+            <T en="2. Composing blocks" zh="2. 使用组件创建 Block" />
+          </GuideH2>
+          <p className="text-muted-foreground">
+            <T
+              en={
+                <>
+                  Combine PaneUI primitives using their <Code>variant</Code> and <Code>size</Code> props instead of
+                  overriding internal colors or corners. Keep <Code>className</Code> on library components focused on
+                  layout (<Code>w-full</Code>, <Code>flex-1</Code>, grid placement, margins) and style a plain wrapper
+                  when you need custom framing.
+                </>
+              }
+              zh={
+                <>
+                  组合区块时优先使用组件的 <Code>variant</Code> 与 <Code>size</Code> 属性，避免覆写组件内部颜色和圆角；传给库组件的{" "}
+                  <Code>className</Code> 仅用于布局约束（如 <Code>w-full</Code>、<Code>flex-1</Code>、网格定位与外边距）。
+                </>
+              }
+            />
+          </p>
+          <StaticCode html={data.code.block} filename="issues-toolbar.tsx" language="tsx" />
+        </section>
+
+        <section className="flex flex-col gap-4">
+          <GuideH2 id="building-layouts">
+            <T en="3. Building layouts" zh="3. 创建 Layout" />
+          </GuideH2>
+          <p className="text-muted-foreground">
+            <T
+              en={
+                <>
+                  Start from <TextLink href="/docs/app-shell">App Shell</TextLink>: use <Code>layout=&quot;inset&quot;</Code>{" "}
+                  for SaaS consoles, dashboards, and docs sites, or <Code>layout=&quot;split&quot;</Code> for dense AI
+                  workspaces and editors. Pair with <Code>AppShellSidebarQuickTabs</Code>, <Code>AppShellRail</Code>, or{" "}
+                  <TextLink href="/docs/resizable">Resizable</TextLink> panes as complexity grows.
+                </>
+              }
+              zh={
+                <>
+                  从 <TextLink href="/docs/app-shell">App Shell</TextLink> 开始构建应用框架：控制台、看板和文档站使用{" "}
+                  <Code>layout=&quot;inset&quot;</Code>，AI 工作区和编辑器使用 <Code>layout=&quot;split&quot;</Code>，按需组合{" "}
+                  <Code>AppShellSidebarQuickTabs</Code>、<Code>AppShellRail</Code> 或{" "}
+                  <TextLink href="/docs/resizable">Resizable</TextLink> 分栏。
+                </>
+              }
+            />
+          </p>
+          <StaticCode html={data.code.layout} filename="workspace-layout.tsx" language="tsx" />
+        </section>
+
+        <section className="flex flex-col gap-4">
+          <GuideH2 id="building-pages">
+            <T en="4. Building pages" zh="4. 创建 Page" />
+          </GuideH2>
+          <p className="text-muted-foreground">
+            <T
+              en={
+                <>
+                  Assemble pages top-to-bottom with <TextLink href="/docs/page-header">Page Header</TextLink>,{" "}
+                  <TextLink href="/docs/stat-card">Stat Card</TextLink>, <TextLink href="/docs/card">Card</TextLink>,{" "}
+                  <TextLink href="/docs/data-table">Data Table</TextLink>,{" "}
+                  <TextLink href="/docs/settings-section">Settings Section</TextLink>, and chart components on the{" "}
+                  <Code>--chart-1</Code>…<Code>--chart-8</Code> palette. Keep template helper files under{" "}
+                  <Code>parts/</Code> named for their role so they never collide with registry items.
+                </>
+              }
+              zh={
+                <>
+                  页面自上而下由 <TextLink href="/docs/page-header">Page Header</TextLink>、
+                  <TextLink href="/docs/stat-card">Stat Card</TextLink>、<TextLink href="/docs/card">Card</TextLink>、
+                  <TextLink href="/docs/data-table">Data Table</TextLink>、
+                  <TextLink href="/docs/settings-section">Settings Section</TextLink> 及图表组件拼装而成。完整页面模板中的局部文件放入{" "}
+                  <Code>parts/</Code> 并按职责命名，避免与组件库条目重名。
+                </>
+              }
+            />
+          </p>
+          <StaticCode html={data.code.page} filename="analytics-page.tsx" language="tsx" />
+        </section>
+
+        <section className="flex flex-col gap-4">
+          <GuideH2 id="included-references">
+            <T en="Included references" zh="包含的参考文档" />
+          </GuideH2>
+          <SimpleTable>
+            <SimpleTableHeader>
+              <SimpleTableRow>
+                <SimpleTableHead>File</SimpleTableHead>
+                <SimpleTableHead>Covers</SimpleTableHead>
+              </SimpleTableRow>
+            </SimpleTableHeader>
+            <SimpleTableBody>
+              {REFERENCE_FILES.map((ref) => (
+                <SimpleTableRow key={ref.file}>
+                  <SimpleTableCell variant="code">{ref.file}</SimpleTableCell>
+                  <SimpleTableCell>{t(ref.covers)}</SimpleTableCell>
+                </SimpleTableRow>
+              ))}
+            </SimpleTableBody>
+          </SimpleTable>
+        </section>
+      </GuidePage>
     </SiteRoot>
   )
 }

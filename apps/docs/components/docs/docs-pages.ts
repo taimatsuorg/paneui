@@ -7,8 +7,8 @@ import type { Localized } from "@/lib/site-locale"
  */
 export type GuidePage = { href: string; title: string; description: Localized; keywords: string[] }
 
-export const OVERVIEW_HREF = "/"
-export const OVERVIEW_TITLE = "Overview"
+export const HOME_HREF = "/"
+export const HOME_TITLE = "Home"
 
 export const GUIDE_PAGES = [
   {
@@ -24,6 +24,12 @@ export const GUIDE_PAGES = [
     keywords: ["setup", "install", "components.json", "registry"],
   },
   {
+    href: "/docs/styling",
+    title: "Styling",
+    description: { en: "CSS tokens, surfaces, shadows, radii, and typography.", zh: "CSS 变量、表面、阴影、圆角与文字排版规范。" },
+    keywords: ["styling", "theming", "colors", "typography", "radius", "shadows", "tokens", "dark mode", "css variables"],
+  },
+  {
     href: "/docs/cli",
     title: "CLI & registry",
     description: { en: "Find, inspect and install components from the command line.", zh: "在命令行查找、查看和安装组件。" },
@@ -32,8 +38,8 @@ export const GUIDE_PAGES = [
   {
     href: "/docs/skill",
     title: "Design skill",
-    description: { en: "Design rules and checks for consistent interfaces.", zh: "让界面遵循统一设计规则。" },
-    keywords: ["design", "skill", "agent", "rules", "guidelines", "lint", "check", "review", "best practices"],
+    description: { en: "Guide for creating components and composing blocks, layouts, and pages.", zh: "创建组件以及组合区块、布局与页面的设计技能指南。" },
+    keywords: ["design", "skill", "agent", "components", "blocks", "layouts", "pages", "guide"],
   },
   {
     href: "/docs/changelog",
@@ -43,37 +49,12 @@ export const GUIDE_PAGES = [
   },
 ] as const satisfies readonly GuidePage[]
 
-export const FOUNDATION_PAGES = [
-  {
-    href: "/docs/colors",
-    title: "Colors",
-    description: { en: "Semantic surface, ink, border and status tokens.", zh: "语义化表面、文字、边框与状态色令牌。" },
-    keywords: ["colors", "theming", "tokens", "dark mode", "surfaces", "css variables"],
-  },
-  {
-    href: "/docs/typography",
-    title: "Typography",
-    description: { en: "Type scale, font stacks and readable rhythm.", zh: "字号层级、字体栈与排版节奏。" },
-    keywords: ["typography", "fonts", "inter", "jetbrains mono", "newsreader", "scale"],
-  },
-  {
-    href: "/docs/radius",
-    title: "Radius",
-    description: { en: "Compact corner scale from 2px to 16px and concentric nesting.", zh: "2px 到 16px 紧凑圆角尺度与同心嵌套。" },
-    keywords: ["radius", "corners", "concentric", "frame", "rounded-inner"],
-  },
-  {
-    href: "/docs/shadows",
-    title: "Shadows",
-    description: { en: "Four elevation levels with inset hairlines in light and dark modes.", zh: "四级阴影层级与浅深色内描边。" },
-    keywords: ["shadows", "elevation", "hairline", "inset", "depth"],
-  },
-] as const satisfies readonly GuidePage[]
-
 export const COMPONENTS_HREF = "/components"
 export const BLOCKS_HREF = "/blocks"
-export const SCREENS_HREF = "/screens"
+export const CHARTS_HREF = "/charts"
+export const TEMPLATES_HREF = "/templates"
 
 export const COMPONENTS_TITLE = "Components"
 export const BLOCKS_TITLE = "Blocks"
-export const SCREENS_TITLE = "Screens"
+export const CHARTS_TITLE = "Charts"
+export const TEMPLATES_TITLE = "Templates"

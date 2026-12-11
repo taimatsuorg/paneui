@@ -81,3 +81,36 @@ html[data-pm="bun"] [data-slot="command-group"][data-storage-key="package-manage
     display: block !important;
   }
 }
+
+@keyframes bento-scroll-up {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+@keyframes bento-scroll-down {
+  from {
+    transform: translate3d(0, -50%, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+[data-bento-dir="up"] {
+  animation: bento-scroll-up var(--bento-duration, 42s) linear infinite;
+}
+
+[data-bento-dir="down"] {
+  animation: bento-scroll-down var(--bento-duration, 46s) linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-bento-dir="up"],
+  [data-bento-dir="down"] {
+    animation: none;
+  }
+}

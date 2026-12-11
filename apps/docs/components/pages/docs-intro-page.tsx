@@ -16,7 +16,8 @@ import type { DocNav } from "@/lib/doc-types"
 const CATEGORY_ZH: Record<string, string> = {
   Components: "基础组件",
   Blocks: "组合组件",
-  Screens: "页面",
+  Charts: "图表",
+  Templates: "模板",
 }
 
 const PRINCIPLES: { title: { en: string; zh: string }; body: { en: string; zh: string } }[] = [
@@ -116,7 +117,7 @@ export default function DocsIntroPage({ site, data }: { site: SiteProps; data: D
         <GuideH2 id="whats-inside">
           <T en="What's inside" zh="包含内容" />
         </GuideH2>
-        <div data-md="links" className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+        <div data-md="links" className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {data.groups.map((g) => {
             const Icon = categoryIcons[g.category]
             return (

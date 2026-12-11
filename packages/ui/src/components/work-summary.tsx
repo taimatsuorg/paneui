@@ -18,7 +18,36 @@ import {
 import { cn } from "@paneui/ui/lib/utils"
 import { Loader } from "@paneui/ui/components/loader"
 import { useLocale } from "@paneui/ui/components/locale-provider"
-import { TextShimmer } from "@paneui/ui/components/text-shimmer"
+
+const SHIMMER_CSS =
+  "@keyframes qy-text-shimmer{from{background-position:100% 0}to{background-position:0% 0}}" +
+  "@media (prefers-reduced-motion: reduce){[data-slot=shimmer-text]{animation:none!important;background-position:50% 0!important}}"
+
+function ShimmerText({ className, style, ...props }: React.HTMLAttributes<HTMLSpanElement>) {
+  return (
+    <>
+      <style href="qy-text-shimmer" precedence="default">
+        {SHIMMER_CSS}
+      </style>
+      <span
+        data-slot="shimmer-text"
+        className={cn(
+          "inline-block bg-clip-text bg-no-repeat text-transparent [-webkit-background-clip:text]",
+          "[--shimmer-base:color-mix(in_oklch,var(--muted-foreground)_78%,transparent)] [--shimmer-highlight:var(--foreground)]",
+          className
+        )}
+        style={{
+          backgroundImage:
+            "linear-gradient(100deg, var(--shimmer-base) 40.91%, var(--shimmer-highlight) 46.82%, var(--shimmer-highlight) 53.18%, var(--shimmer-base) 59.09%)",
+          backgroundSize: "256.7% 100%",
+          animation: "qy-text-shimmer 2.2s cubic-bezier(0.4,0.1,0.6,0.9) infinite",
+          ...style,
+        }}
+        {...props}
+      />
+    </>
+  )
+}
 
 const EASE = [0.22, 1, 0.36, 1] as const
 
@@ -120,7 +149,7 @@ function WorkSummary({
         onClick={() => setOpen(!open)}
         className="group/ws -mx-1 flex h-6 w-fit cursor-pointer items-center gap-1 rounded-md px-1 text-ui text-muted-foreground outline-none transition-colors duration-150 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-default"
       >
-        {running ? <TextShimmer className="tabular-nums">{text}</TextShimmer> : <span className="tabular-nums">{text}</span>}
+        {running ? <ShimmerText className="tabular-nums">{text}</ShimmerText> : <span className="tabular-nums">{text}</span>}
         {hasSteps && (
           <ChevronRightIcon
             className={cn(

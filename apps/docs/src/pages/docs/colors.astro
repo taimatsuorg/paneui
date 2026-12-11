@@ -1,12 +1,16 @@
----
-import Base from "@/src/layouts/Base.astro"
-import ColorsPage from "@/components/pages/colors-page"
-import { docNav, siteNavGroups } from "@/lib/build"
-
-const nav = docNav("/docs/colors", ["components/pages/colors-page.tsx"])
-const site = { pathname: Astro.url.pathname, groups: siteNavGroups() }
----
-
-<Base title="Colors" description="Semantic surface, ink, border and status tokens.">
-  <ColorsPage client:load site={site} nav={nav} />
-</Base>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Redirecting to: /docs/styling/#colors</title>
+    <meta http-equiv="refresh" content="0;url=/docs/styling/#colors" />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href="https://paneui.dev/docs/styling/" />
+    <script>
+      window.location.replace("/docs/styling/#colors")
+    </script>
+  </head>
+  <body>
+    <a href="/docs/styling/#colors">Redirecting from <code>/docs/colors/</code> to <code>/docs/styling/#colors</code></a>
+  </body>
+</html>

@@ -2,8 +2,8 @@ import type { ComponentDoc } from "@/lib/doc-types"
 
 export default {
   summary: {
-    en: "Application shell with inset, floating, and split collapsible sidebars.",
-    zh: "支持内嵌、浮动与双栏可折叠侧栏的应用框架。",
+    en: "Application shell with inset and split collapsible sidebars.",
+    zh: "支持内嵌与双栏可折叠侧栏的应用框架。",
   },
   usage: {
     imports: `import {
@@ -61,7 +61,7 @@ export default {
   </AppShellMain>
 </AppShell>`,
   },
-  composition: `AppShell (layout: inset | floating | split)
+  composition: `AppShell (layout: inset | split)
 ├── AppShellHeader (optional full-width top bar)
 │   └── AppShellWindowControls + AppShellTrigger
 ├── AppShellSidebar (or AppShellRail + secondary sidebar)
@@ -85,14 +85,6 @@ export default {
       description: {
         en: "Sidebar controls sit directly on the shell band beside an elevated rounded workspace surface.",
         zh: "侧栏落在外壳底色上，右侧主区域为独立圆角内嵌面板。",
-      },
-    },
-    {
-      id: "floating",
-      title: { en: "Floating Card", zh: "浮动卡片" },
-      description: {
-        en: "Raises the sidebar inside a rounded concentric card over the muted shell band.",
-        zh: "将侧栏放入悬浮圆角卡片中，适用于拥有快捷瓷砖网格的工具控制台。",
       },
     },
     {
@@ -124,8 +116,8 @@ export default {
     {
       title: "Layouts",
       body: {
-        en: "`layout=\"inset\"` places navigation directly on the shell surface beside an elevated rounded main sheet; `floating` raises the sidebar inside its own concentric card; `split` joins both panes with crisp hairlines.",
-        zh: "`layout=\"inset\"` 让侧栏直接落在外壳底面上，右侧主体为独立圆角白底面板；`floating` 将侧栏抬升为独立圆角卡片；`split` 为双栏贴合细线分隔。",
+        en: "`layout=\"inset\"` places navigation directly on the shell surface beside an elevated rounded main sheet; `split` joins both panes with crisp hairlines.",
+        zh: "`layout=\"inset\"` 让侧栏直接落在外壳底面上，右侧主体为独立圆角白底面板；`split` 为双栏贴合细线分隔。",
       },
     },
     {
@@ -159,7 +151,7 @@ export default {
       },
       extends: "div",
       props: [
-        { name: "layout", type: `"inset" | "floating" | "split"`, default: `"inset"`, description: { en: "Visual framing mode for sidebar and main surfaces.", zh: "侧栏与主区域的视觉框架模式。" } },
+        { name: "layout", type: `"inset" | "split"`, default: `"inset"`, description: { en: "Visual framing mode for sidebar and main surfaces.", zh: "侧栏与主区域的视觉框架模式。" } },
         { name: "variant", type: `"page" | "window"`, default: `"page"`, description: { en: "Full-viewport sticky layout (`page`) or bounded rounded window frame (`window`).", zh: "全屏粘性布局（`page`）或固定尺寸圆角桌面窗体（`window`）。" } },
         { name: "open", type: "boolean", description: { en: "Controlled expanded state.", zh: "受控展开状态。" } },
         { name: "defaultOpen", type: "boolean", default: "true", description: { en: "Initial expanded state.", zh: "初始展开状态。" } },
@@ -167,7 +159,7 @@ export default {
         { name: "shortcut", type: "string | null", default: `"b"`, description: { en: "⌘/Ctrl key that toggles the sidebar.", zh: "⌘/Ctrl 快捷键字母，传 `null` 禁用。" } },
       ],
       dataAttributes: [
-        { name: "data-layout", description: { en: "`inset`, `floating`, or `split`.", zh: "`inset`、`floating` 或 `split`。" } },
+        { name: "data-layout", description: { en: "`inset` or `split`.", zh: "`inset` 或 `split`。" } },
         { name: "data-variant", description: { en: "`page` or `window`.", zh: "`page` 或 `window`。" } },
         { name: "data-state", description: { en: "`expanded` or `collapsed`.", zh: "`expanded` 或 `collapsed`。" } },
       ],

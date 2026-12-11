@@ -118,7 +118,8 @@
     }
   ],
   "meta": {
-    "category": "Screens"
+    "category": "Templates",
+    "group": "Templates"
   },
   "type": "registry:block"
 }

@@ -11,7 +11,7 @@
 import { publishSource } from "../../packages/registry/src/source.mjs"
 import fs from "node:fs"
 import path from "node:path"
-import { fileURLToPath } from "node:url"
+import { fileURLToPath, pathToFileURL } from "node:url"
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
 const outDir = path.join(root, process.argv[2] ?? "apps/docs/out")
@@ -46,7 +46,7 @@ for (const item of visible) {
   const name = item.name
   const pageDir = path.join(outDir, "docs", name)
   if (!fs.existsSync(pageDir)) continue
-  const doc = exists(`apps/docs/content/docs/${name}.ts`) ? (await import(path.join(root, `apps/docs/content/docs/${name}.ts`))).default : undefined
+  const doc = exists(`apps/docs/content/docs/${name}.ts`) ? (await import(pathToFileURL(path.join(root, `apps/docs/content/docs/${name}.ts`)).href)).default : undefined
   const title = item.title ?? name
   const md = [`# ${title}`, ""]
   if (item.description) md.push(`> ${item.description}`, "")
@@ -344,7 +344,7 @@ function annotateLanguages(node, lang = "") {
 
 const GUIDES = [
   { href: "/docs", file: "docs/index.html", md: "docs/index.md" },
-  ...["installation", "cli", "skill", "changelog", "colors", "typography", "radius", "shadows"].map((s) => ({ href: `/docs/${s}`, file: `docs/${s}/index.html`, md: `docs/${s}.md` })),
+  ...["installation", "styling", "cli", "skill", "changelog"].map((s) => ({ href: `/docs/${s}`, file: `docs/${s}/index.html`, md: `docs/${s}.md` })),
 ]
 
 for (const g of GUIDES) {

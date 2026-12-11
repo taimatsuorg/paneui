@@ -25,7 +25,7 @@ import { Separator } from "@paneui/ui/components/separator"
 import { Tooltip, TooltipContent, TooltipKbd, TooltipTrigger } from "@paneui/ui/components/tooltip"
 
 /*
- * Desktop-grade application shell combining three shell layouts (`floating`, `inset`, `split`),
+ * Desktop-grade application shell combining two shell layouts (`inset`, `split`),
  * two framing variants (`window`, `page`), an animated collapsible sidebar with adaptive icon-rail
  * cards, quick tabs, search, a narrow activity rail, and mobile drawer handoff below lg.
  */
@@ -97,7 +97,7 @@ function useShellHotkey(key: string | null | undefined, run: () => void) {
 
 /* ───────────────────────── Contexts ───────────────────────── */
 
-type AppShellLayout = "floating" | "inset" | "split"
+type AppShellLayout = "inset" | "split"
 type AppShellVariant = "window" | "page"
 type AppShellCollapsible = "icon" | "offcanvas" | "none"
 type StatusTone = "success" | "warning" | "destructive" | "info" | "primary"
@@ -154,7 +154,6 @@ function useSidebarPanel() {
 
 type AppShellProps = React.ComponentProps<"div"> & {
   /**
-   * `floating`: sidebar sits inside a raised floating rounded card over the shell surface.
    * `inset`: sidebar sits on the shell surface; main content sits inside an elevated inset panel.
    * `split`: flush two-column split separated by a hairline rule.
    */
@@ -398,7 +397,7 @@ type AppShellSidebarProps = Omit<React.ComponentProps<typeof motion.aside>, "chi
 }
 
 /**
- * Collapsible workspace sidebar. Adapts automatically to `floating`, `inset`, or `split` shell layouts.
+ * Collapsible workspace sidebar. Adapts automatically to `inset` or `split` shell layouts.
  */
 function AppShellSidebar({
   side = "left",
@@ -419,7 +418,6 @@ function AppShellSidebar({
   const hasRail = rail != null
   const collapsed = collapsible !== "none" && !open
   const drawerEnabled = mobileDrawer ?? variant === "page"
-  const floating = layout === "floating"
 
   const desktopWidth = hasRail
     ? collapsed
@@ -428,14 +426,10 @@ function AppShellSidebar({
     : collapsed
       ? collapsible === "offcanvas"
         ? "0px"
-        : floating
-          ? "calc(var(--app-shell-sidebar-icon-width) + 0.5rem)"
-          : "var(--app-shell-sidebar-icon-width)"
-      : floating
-        ? "calc(var(--app-shell-sidebar-width) + 0.5rem)"
-        : "var(--app-shell-sidebar-width)"
+        : "var(--app-shell-sidebar-icon-width)"
+      : "var(--app-shell-sidebar-width)"
 
-  const panelSurface: "card" | "shell" = floating ? "card" : "shell"
+  const panelSurface: "card" | "shell" = "shell"
 
   return (
     <>
@@ -454,11 +448,7 @@ function AppShellSidebar({
           "group/sidebar peer relative row-span-2 row-start-1 shrink-0 self-stretch",
           side === "right" ? "col-start-3 order-last" : "col-start-1",
           drawerEnabled && "max-lg:hidden",
-          floating &&
-            (collapsed && collapsible === "offcanvas"
-              ? "overflow-hidden p-0"
-              : "pt-(--app-shell-band-top) pb-2 ps-2"),
-          layout !== "floating" && collapsed && collapsible === "offcanvas" && "overflow-hidden",
+          collapsed && collapsible === "offcanvas" && "overflow-hidden",
           variant === "page" &&
             // eslint-disable-next-line shadcn/no-arbitrary-values -- sticks inside page shells below optional header
             "sticky top-(--app-shell-top) h-[calc(100svh-var(--app-shell-top))] self-start",
@@ -472,17 +462,10 @@ function AppShellSidebar({
           className={cn(
             "flex h-full w-full overflow-hidden text-foreground",
             hasRail ? (side === "right" ? "flex-row-reverse" : "flex-row") : "flex-col",
-            floating
-              ? cn(
-                  hasRail ? "gap-0 bg-card shadow-border" : "frame-p-2 gap-1.5 bg-card shadow-border",
-                  variant === "window" ? "frame-inner" : "frame-xl"
-                )
-              : cn(
-                  hasRail ? "gap-0 bg-shell p-0" : "gap-2 bg-shell p-2",
-                  layout === "split" &&
-                    !(collapsed && collapsible === "offcanvas") &&
-                    (side === "left" ? "border-e border-border" : "border-s border-border")
-                ),
+            hasRail ? "gap-0 bg-shell p-0" : "gap-2 bg-shell p-2",
+            layout === "split" &&
+              !(collapsed && collapsible === "offcanvas") &&
+              (side === "left" ? "border-e border-border" : "border-s border-border"),
             panelClassName
           )}
         >
@@ -500,8 +483,7 @@ function AppShellSidebar({
                     ? "pointer-events-none border-transparent px-0 opacity-0"
                     : side === "left"
                       ? "border-s border-border/70 ps-1.5"
-                      : "border-e border-border/70 pe-1.5",
-                  floating && !collapsed && "py-2 pe-2"
+                      : "border-e border-border/70 pe-1.5"
                 )}
               >
                 <SidebarPanelContext.Provider value={{ collapsed: false, collapsible, side, surface: panelSurface }}>
@@ -572,7 +554,6 @@ function AppShellMain({ surface = "background", className, children, ...props }:
         data-slot="app-shell-main"
         className={cn(
           "relative col-start-2 row-span-2 row-start-1 flex min-h-0 min-w-0 flex-col overflow-y-auto overscroll-contain",
-          layout === "floating" && "pt-(--app-shell-band-top) pe-2 pb-2 ps-2",
           layout === "inset" &&
             cn("frame-inner frame-border mt-(--app-shell-band-top) me-2 mb-2 border border-border bg-background", surfaceClass),
           layout === "split" && cn("bg-background", surfaceClass),
@@ -591,10 +572,9 @@ function AppShellMain({ surface = "background", className, children, ...props }:
       data-slot="app-shell-main"
       className={cn(
         "relative col-start-2 row-span-2 row-start-1 flex min-w-0 flex-col bg-background",
-        layout !== "floating" && surfaceClass,
+        surfaceClass,
         insetPage &&
           "mt-(--app-shell-gap) me-1.5 mb-1.5 rounded-shell shadow-border max-lg:ms-1.5",
-        layout === "floating" && "min-w-0 bg-shell p-2",
         "[&:has(>[data-slot=app-shell-inset-header])>[data-slot=app-shell-cap]]:hidden",
         className
       )}

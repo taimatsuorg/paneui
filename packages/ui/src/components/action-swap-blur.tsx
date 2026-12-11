@@ -5,17 +5,34 @@ import { AnimatePresence, motion, useReducedMotion, type Variants } from "motion
 
 import { cn } from "@paneui/ui/lib/utils"
 import { Button } from "@paneui/ui/components/button"
-import {
-  EASE_OUT,
-  SWAP_SPRING,
-  TextCascade,
-  useContentWidth,
-  WIDTH_SPRING,
-} from "@paneui/ui/components/text-cascade"
 
-/* Shared engine for the action-swap family (blur, roll, cascade). */
+const useIsoLayoutEffect = typeof window === "undefined" ? React.useEffect : React.useLayoutEffect
 
-type ActionSwapAnimation = "blur" | "roll" | "cascade"
+const SWAP_SPRING = { type: "spring", stiffness: 460, damping: 32, mass: 0.55 } as const
+const WIDTH_SPRING = { type: "spring", stiffness: 520, damping: 42, mass: 0.6 } as const
+const EASE_OUT = [0.22, 1, 0.36, 1] as const
+
+function useContentWidth<T extends HTMLElement>() {
+  const ref = React.useRef<T>(null)
+  const [width, setWidth] = React.useState<number | null>(null)
+  useIsoLayoutEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const measure = (entries?: ResizeObserverEntry[]) => {
+      const inline = entries?.[0]?.borderBoxSize?.[0]?.inlineSize
+      setWidth(inline && inline > 0 ? inline : el.offsetWidth)
+    }
+    measure()
+    const observer = new ResizeObserver((entries) => measure(entries))
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
+  return [ref, width] as const
+}
+
+/* Shared engine for the action-swap family (blur, roll). */
+
+type ActionSwapAnimation = "blur" | "roll"
 
 type ActionSwapItem = {
   /** Stable id of the state. */
@@ -80,16 +97,10 @@ type ActionSwapTextProps = {
   className?: string
 }
 
-/** Label slot that swaps its content with blur, roll or a letter cascade. */
+/** Label slot that swaps its content with blur or roll. */
 function ActionSwapText({ value, children, animation = "blur", className }: ActionSwapTextProps) {
   const reduce = useReducedMotion()
   const [sizer, width] = useContentWidth<HTMLSpanElement>()
-
-  // Cascade needs plain text to split; anything else rolls as one piece.
-  if (animation === "cascade" && typeof children === "string") {
-    return <TextCascade data-slot="action-swap-text" text={children} className={className} />
-  }
-  const core = animation === "cascade" ? "roll" : animation
 
   return (
     <motion.span
@@ -106,7 +117,7 @@ function ActionSwapText({ value, children, animation = "blur", className }: Acti
       <AnimatePresence initial={false}>
         <motion.span
           key={value}
-          variants={reduce ? REDUCED_VARIANTS : TEXT_VARIANTS[core]}
+          variants={reduce ? REDUCED_VARIANTS : TEXT_VARIANTS[animation]}
           initial="initial"
           animate="animate"
           exit="exit"
@@ -124,21 +135,20 @@ type ActionSwapIconProps = ActionSwapTextProps
 /** Icon slot: the old glyph leaves as the new one arrives, stacked in one cell. */
 function ActionSwapIcon({ value, children, animation = "blur", className }: ActionSwapIconProps) {
   const reduce = useReducedMotion()
-  const core = animation === "cascade" ? "roll" : animation
   return (
     <span
       data-slot="action-swap-icon"
       aria-hidden
       className={cn(
         "relative inline-grid size-4 shrink-0 place-items-center [&_svg]:size-full",
-        core === "roll" && "[clip-path:inset(-2px)]",
+        animation === "roll" && "[clip-path:inset(-2px)]",
         className
       )}
     >
       <AnimatePresence initial={false}>
         <motion.span
           key={value}
-          variants={reduce ? REDUCED_VARIANTS : ICON_VARIANTS[core]}
+          variants={reduce ? REDUCED_VARIANTS : ICON_VARIANTS[animation]}
           initial="initial"
           animate="animate"
           exit="exit"

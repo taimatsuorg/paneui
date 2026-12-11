@@ -18,7 +18,8 @@
     }
   ],
   "meta": {
-    "category": "Components"
+    "category": "Components",
+    "group": "Layout & Navigation"
   },
   "type": "registry:ui"
 }

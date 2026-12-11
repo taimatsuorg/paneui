@@ -1,0 +1,38 @@
+---
+import Base from "@/src/layouts/Base.astro"
+import StylingPage, { type StylingData } from "@/components/pages/styling-page"
+import { docNav, highlightAll, siteNavGroups } from "@/lib/build"
+
+const SNIPPETS = {
+  override: `:root {
+  --radius: 0.5rem;
+  --primary: oklch(48% 0.18 254);
+  --primary-hover: oklch(43% 0.18 254);
+  --primary-foreground: oklch(100% 0 0);
+}
+
+.dark {
+  --primary: oklch(68% 0.17 254);
+  --primary-hover: oklch(72% 0.17 254);
+  --primary-foreground: oklch(15% 0 0);
+}`,
+  fonts: `:root {
+  --font-sans: "Inter", system-ui, sans-serif;
+  --heading-font: var(--font-sans);
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+}`,
+} as const
+
+const data: StylingData = {
+  nav: docNav("/docs/styling", ["components/pages/styling-page.tsx", "packages/tokens/styles/globals.css"]),
+  code: await highlightAll(SNIPPETS, "css"),
+}
+const site = { pathname: Astro.url.pathname, groups: siteNavGroups() }
+---
+
+<Base
+  title="Styling"
+  description="CSS tokens, surfaces, shadows, radii, typography, and which components use each."
+>
+  <StylingPage client:load site={site} data={data} />
+</Base>

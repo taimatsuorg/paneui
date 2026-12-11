@@ -7,7 +7,6 @@
  * a small one-time shift.
  */
 export const galleryHeights: Record<string, number> = {
-  "cover-art": 402,
   "command": 333,
   "calendar": 348,
   "carousel": 284,
@@ -53,12 +52,7 @@ export const galleryHeights: Record<string, number> = {
   "project-folder": 344,
   "project-sidebar": 436,
   "pull-to-refresh": 384,
-  "scroll-progress": 384,
-  "scroll-reveal": 384,
-  "scroll-to": 384,
-  "shader-background": 360,
   "signup-form": 534,
-  "smooth-scroll": 384,
   "sortable-stack": 376,
   "status-bar": 320,
   "swipeable-list": 328,
@@ -73,7 +67,6 @@ export const galleryHeights: Record<string, number> = {
   "typeset": 305,
   "brand-icon": 884,
   "locale-provider": 282,
-  "og-image": 266,
   "scroll-area": 352,
   "empty-state": 292,
   "usage-meter": 272,

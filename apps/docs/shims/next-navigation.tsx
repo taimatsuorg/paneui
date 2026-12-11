@@ -17,11 +17,21 @@ export function stripBase(pathname: string) {
   return p || "/"
 }
 
-/** Adds the base path to a root-relative href (`/docs/x` → `/base/docs/x`). */
+function ensureTrailingSlash(href: string) {
+  const match = /^([^?#]*)(.*)$/.exec(href)
+  if (!match) return href
+  const [, pathname, suffix] = match
+  if (!pathname || pathname.endsWith("/") || /\/[^/]+\.[^/]+$/.test(pathname)) return href
+  return `${pathname}/${suffix}`
+}
+
+/** Adds the base path and trailing slash to a root-relative href (`/docs/x` → `/base/docs/x/`). */
 export function withBase(href: string) {
-  if (!BASE || !href.startsWith("/") || href.startsWith("//")) return href
-  if (href === BASE || href.startsWith(`${BASE}/`)) return href
-  return `${BASE}${href}`
+  if (!href.startsWith("/") || href.startsWith("//")) return href
+  const normalized = ensureTrailingSlash(href)
+  if (!BASE) return normalized
+  if (normalized === BASE || normalized.startsWith(`${BASE}/`)) return normalized
+  return `${BASE}${normalized}`
 }
 
 const PathnameContext = React.createContext<string | null>(null)

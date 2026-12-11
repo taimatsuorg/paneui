@@ -602,7 +602,8 @@
       },
       "meta": {
         "category": "Components",
-        "version": "3.0"
+        "version": "3.0",
+        "group": "Foundations"
       },
       "registryDependencies": [
         "@paneui/utils"
@@ -620,23 +621,6 @@
       "files": [
         {
           "path": "packages/ui/src/lib/utils.ts",
-          "type": "registry:lib"
-        }
-      ],
-      "meta": {
-        "category": "Components",
-        "hidden": true
-      }
-    },
-    {
-      "name": "seed-palette",
-      "type": "registry:lib",
-      "title": "Seed palette",
-      "description": "Stable colour palettes and mesh gradients from a seed.",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "packages/ui/src/lib/seed-palette.ts",
           "type": "registry:lib"
         }
       ],
@@ -675,7 +659,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Foundations"
       }
     },
     {
@@ -725,7 +710,7 @@
       "name": "design-skill",
       "type": "registry:file",
       "title": "Design Skill",
-      "description": "Design rules and checks for coding agents.",
+      "description": "Guide for creating PaneUI components and composing blocks, layouts, and pages.",
       "files": [
         {
           "path": ".agents/skills/paneui-design/SKILL.md",
@@ -733,314 +718,24 @@
           "target": "~/.agents/skills/paneui-design/SKILL.md"
         },
         {
-          "path": ".agents/skills/paneui-design/references/charts.md",
-          "type": "registry:file",
-          "target": "~/.agents/skills/paneui-design/references/charts.md"
-        },
-        {
           "path": ".agents/skills/paneui-design/references/components.md",
           "type": "registry:file",
           "target": "~/.agents/skills/paneui-design/references/components.md"
         },
         {
-          "path": ".agents/skills/paneui-design/references/copy.md",
+          "path": ".agents/skills/paneui-design/references/blocks.md",
           "type": "registry:file",
-          "target": "~/.agents/skills/paneui-design/references/copy.md"
+          "target": "~/.agents/skills/paneui-design/references/blocks.md"
         },
         {
-          "path": ".agents/skills/paneui-design/references/foundations.md",
+          "path": ".agents/skills/paneui-design/references/layouts-pages.md",
           "type": "registry:file",
-          "target": "~/.agents/skills/paneui-design/references/foundations.md"
+          "target": "~/.agents/skills/paneui-design/references/layouts-pages.md"
         },
         {
-          "path": ".agents/skills/paneui-design/references/icons.md",
+          "path": ".agents/skills/paneui-design/references/styling.md",
           "type": "registry:file",
-          "target": "~/.agents/skills/paneui-design/references/icons.md"
-        },
-        {
-          "path": ".agents/skills/paneui-design/references/layout.md",
-          "type": "registry:file",
-          "target": "~/.agents/skills/paneui-design/references/layout.md"
-        },
-        {
-          "path": ".agents/skills/paneui-design/references/motion-a11y.md",
-          "type": "registry:file",
-          "target": "~/.agents/skills/paneui-design/references/motion-a11y.md"
-        },
-        {
-          "path": ".agents/skills/paneui-design/references/polish.md",
-          "type": "registry:file",
-          "target": "~/.agents/skills/paneui-design/references/polish.md"
-        },
-        {
-          "path": ".agents/skills/paneui-design/references/registry.md",
-          "type": "registry:file",
-          "target": "~/.agents/skills/paneui-design/references/registry.md"
-        },
-        {
-          "path": ".agents/skills/paneui-design/scripts/check.mjs",
-          "type": "registry:file",
-          "target": "~/.agents/skills/paneui-design/scripts/check.mjs"
-        },
-        {
-          "path": ".agents/skills/paneui-design/scripts/polish-probe.js",
-          "type": "registry:file",
-          "target": "~/.agents/skills/paneui-design/scripts/polish-probe.js"
-        },
-        {
-          "path": ".agents/skills/paneui-design/scripts/radius-probe.js",
-          "type": "registry:file",
-          "target": "~/.agents/skills/paneui-design/scripts/radius-probe.js"
-        },
-        {
-          "path": ".agents/skills/paneui-design/examples/border-and-shadow/bad.tsx",
-          "type": "registry:file",
-          "target": "~/.agents/skills/paneui-design/examples/border-and-shadow/bad.tsx"
-        },
-        {
-          "path": ".agents/skills/paneui-design/examples/border-and-shadow/good.tsx",
-          "type": "registry:file",
-          "target": "~/.agents/skills/paneui-design/examples/border-and-shadow/good.tsx"
-        },
-        {
-          "path": ".agents/skills/paneui-design/examples/exit-subtle/bad.tsx",
-          "type": "registry:file",
-          "target": "~/.agents/skills/paneui-design/examples/exit-subtle/bad.tsx"
-        },
-        {
-          "path": ".agents/skills/paneui-design/examples/exit-subtle/good.tsx",
-          "type": "registry:file",
-          "target": "~/.agents/skills/paneui-design/examples/exit-subtle/good.tsx"
-        },
-        {
-          "path": ".agents/skills/paneui-design/examples/font-smoothing/bad.tsx",
-          "type": "registry:file",
-          "target": "~/.agents/skills/paneui-design/examples/font-smoothing/bad.tsx"
-        },
-        {
-          "path": ".agents/skills/paneui-design/examples/font-smoothing/good.tsx",
-          "type": "registry:file",
-          "target": "~/.agents/skills/paneui-design/examples/font-smoothing/good.tsx"
-        },
-        {
-          "path": ".agents/skills/paneui-design/examples/hit-area/bad.tsx",
-          "type": "registry:file",
-          "target": "~/.agents/skills/paneui-design/examples/hit-area/bad.tsx"
-        },
-        {
-          "path": ".agents/skills/paneui-design/examples/hit-area/good.tsx",
-          "type": "registry:file",
-          "target": "~/.agents/skills/paneui-design/examples/hit-area/good.tsx"
-        },
-        {
-          "path": ".agents/skills/paneui-design/examples/icon-button-label/bad.tsx",
-          "type": "registry:file",
-          "target": "~/.agents/skills/paneui-design/examples/icon-button-label/bad.tsx"
-        },
-        {
-          "path": ".agents/skills/paneui-design/examples/icon-button-label/good.tsx",
-          "type": "registry:file",
-          "target": "~/.agents/skills/paneui-design/examples/icon-button-label/good.tsx"
-        },
-        {
-          "path": ".agents/skills/paneui-design/examples/icon-color/bad.tsx",
-          "type": "registry:file",
-          "target": "~/.agents/skills/paneui-design/examples/icon-color/bad.tsx"
-        },
-        {
-          "path": ".agents/skills/paneui-design/examples/icon-color/good.tsx",
-          "type": "registry:file",
-          "target": "~/.agents/skills/paneui-design/examples/icon-color/good.tsx"
-        },
-        {
-          "path": ".agents/skills/paneui-design/examples/icon-rtl/bad.tsx",
-          "type": "registry:file",
-          "target": "~/.agents/skills/paneui-design/examples/icon-rtl/bad.tsx"
-        },
-        {
-          "path": ".agents/skills/paneui-design/examples/icon-rtl/good.tsx",
-          "type": "registry:file",
-          "target": "~/.agents/skills/paneui-design/examples/icon-rtl/good.tsx"
-        },
-        {
-          "path": ".agents/skills/paneui-design/examples/icon-size/bad.tsx",
-          "type": "registry:file",
-          "target": "~/.agents/skills/paneui-design/examples/icon-size/bad.tsx"
-        },
-        {
-          "path": ".agents/skills/paneui-design/examples/icon-size/good.tsx",
-          "type": "registry:file",
-          "target": "~/.agents/skills/paneui-design/examples/icon-size/good.tsx"
-        },
-        {
-          "path": ".agents/skills/paneui-design/examples/icon-stroke/bad.tsx",
-          "type": "registry:file",
-          "target": "~/.agents/skills/paneui-design/examples/icon-stroke/bad.tsx"
-        },
-        {
-          "path": ".agents/skills/paneui-design/examples/icon-stroke/good.tsx",
-          "type": "registry:file",
-          "target": "~/.agents/skills/paneui-design/examples/icon-stroke/good.tsx"
-        },
-        {
-          "path": ".agents/skills/paneui-design/examples/icon-weight/bad.tsx",
-          "type": "registry:file",
-          "target": "~/.agents/skills/paneui-design/examples/icon-weight/bad.tsx"
-        },
-        {
-          "path": ".agents/skills/paneui-design/examples/icon-weight/good.tsx",
-          "type": "registry:file",
-          "target": "~/.agents/skills/paneui-design/examples/icon-weight/good.tsx"
-        },
-        {
-          "path": ".agents/skills/paneui-design/examples/nav-active-icon/bad.tsx",
-          "type": "registry:file",
-          "target": "~/.agents/skills/paneui-design/examples/nav-active-icon/bad.tsx"
-        },
-        {
-          "path": ".agents/skills/paneui-design/examples/nav-active-icon/good.tsx",
-          "type": "registry:file",
-          "target": "~/.agents/skills/paneui-design/examples/nav-active-icon/good.tsx"
-        },
-        {
-          "path": ".agents/skills/paneui-design/examples/text-align-logical/bad.tsx",
-          "type": "registry:file",
-          "target": "~/.agents/skills/paneui-design/examples/text-align-logical/bad.tsx"
-        },
-        {
-          "path": ".agents/skills/paneui-design/examples/text-align-logical/good.tsx",
-          "type": "registry:file",
-          "target": "~/.agents/skills/paneui-design/examples/text-align-logical/good.tsx"
-        },
-        {
-          "path": ".agents/skills/paneui-design/examples/icon-swap/bad.tsx",
-          "type": "registry:file",
-          "target": "~/.agents/skills/paneui-design/examples/icon-swap/bad.tsx"
-        },
-        {
-          "path": ".agents/skills/paneui-design/examples/icon-swap/good.tsx",
-          "type": "registry:file",
-          "target": "~/.agents/skills/paneui-design/examples/icon-swap/good.tsx"
-        },
-        {
-          "path": ".agents/skills/paneui-design/examples/keyframes-on-state/bad.tsx",
-          "type": "registry:file",
-          "target": "~/.agents/skills/paneui-design/examples/keyframes-on-state/bad.tsx"
-        },
-        {
-          "path": ".agents/skills/paneui-design/examples/keyframes-on-state/good.tsx",
-          "type": "registry:file",
-          "target": "~/.agents/skills/paneui-design/examples/keyframes-on-state/good.tsx"
-        },
-        {
-          "path": ".agents/skills/paneui-design/examples/media-outline/bad.tsx",
-          "type": "registry:file",
-          "target": "~/.agents/skills/paneui-design/examples/media-outline/bad.tsx"
-        },
-        {
-          "path": ".agents/skills/paneui-design/examples/media-outline/good.tsx",
-          "type": "registry:file",
-          "target": "~/.agents/skills/paneui-design/examples/media-outline/good.tsx"
-        },
-        {
-          "path": ".agents/skills/paneui-design/examples/motion-restraint/bad.tsx",
-          "type": "registry:file",
-          "target": "~/.agents/skills/paneui-design/examples/motion-restraint/bad.tsx"
-        },
-        {
-          "path": ".agents/skills/paneui-design/examples/motion-restraint/good.tsx",
-          "type": "registry:file",
-          "target": "~/.agents/skills/paneui-design/examples/motion-restraint/good.tsx"
-        },
-        {
-          "path": ".agents/skills/paneui-design/examples/optical-icon-padding/bad.tsx",
-          "type": "registry:file",
-          "target": "~/.agents/skills/paneui-design/examples/optical-icon-padding/bad.tsx"
-        },
-        {
-          "path": ".agents/skills/paneui-design/examples/optical-icon-padding/good.tsx",
-          "type": "registry:file",
-          "target": "~/.agents/skills/paneui-design/examples/optical-icon-padding/good.tsx"
-        },
-        {
-          "path": ".agents/skills/paneui-design/examples/presence-initial/bad.tsx",
-          "type": "registry:file",
-          "target": "~/.agents/skills/paneui-design/examples/presence-initial/bad.tsx"
-        },
-        {
-          "path": ".agents/skills/paneui-design/examples/presence-initial/good.tsx",
-          "type": "registry:file",
-          "target": "~/.agents/skills/paneui-design/examples/presence-initial/good.tsx"
-        },
-        {
-          "path": ".agents/skills/paneui-design/examples/press-scale-floor/bad.tsx",
-          "type": "registry:file",
-          "target": "~/.agents/skills/paneui-design/examples/press-scale-floor/bad.tsx"
-        },
-        {
-          "path": ".agents/skills/paneui-design/examples/press-scale-floor/good.tsx",
-          "type": "registry:file",
-          "target": "~/.agents/skills/paneui-design/examples/press-scale-floor/good.tsx"
-        },
-        {
-          "path": ".agents/skills/paneui-design/examples/spring-bounce/bad.tsx",
-          "type": "registry:file",
-          "target": "~/.agents/skills/paneui-design/examples/spring-bounce/bad.tsx"
-        },
-        {
-          "path": ".agents/skills/paneui-design/examples/spring-bounce/good.tsx",
-          "type": "registry:file",
-          "target": "~/.agents/skills/paneui-design/examples/spring-bounce/good.tsx"
-        },
-        {
-          "path": ".agents/skills/paneui-design/examples/spring-damping/bad.tsx",
-          "type": "registry:file",
-          "target": "~/.agents/skills/paneui-design/examples/spring-damping/bad.tsx"
-        },
-        {
-          "path": ".agents/skills/paneui-design/examples/spring-damping/good.tsx",
-          "type": "registry:file",
-          "target": "~/.agents/skills/paneui-design/examples/spring-damping/good.tsx"
-        },
-        {
-          "path": ".agents/skills/paneui-design/examples/tabular-nums/bad.tsx",
-          "type": "registry:file",
-          "target": "~/.agents/skills/paneui-design/examples/tabular-nums/bad.tsx"
-        },
-        {
-          "path": ".agents/skills/paneui-design/examples/tabular-nums/good.tsx",
-          "type": "registry:file",
-          "target": "~/.agents/skills/paneui-design/examples/tabular-nums/good.tsx"
-        },
-        {
-          "path": ".agents/skills/paneui-design/examples/text-wrap/bad.tsx",
-          "type": "registry:file",
-          "target": "~/.agents/skills/paneui-design/examples/text-wrap/bad.tsx"
-        },
-        {
-          "path": ".agents/skills/paneui-design/examples/text-wrap/good.tsx",
-          "type": "registry:file",
-          "target": "~/.agents/skills/paneui-design/examples/text-wrap/good.tsx"
-        },
-        {
-          "path": ".agents/skills/paneui-design/examples/will-change/bad.tsx",
-          "type": "registry:file",
-          "target": "~/.agents/skills/paneui-design/examples/will-change/bad.tsx"
-        },
-        {
-          "path": ".agents/skills/paneui-design/examples/will-change/good.tsx",
-          "type": "registry:file",
-          "target": "~/.agents/skills/paneui-design/examples/will-change/good.tsx"
-        },
-        {
-          "path": ".agents/skills/paneui-design/examples/viewport-zoom/bad.tsx",
-          "type": "registry:file",
-          "target": "~/.agents/skills/paneui-design/examples/viewport-zoom/bad.tsx"
-        },
-        {
-          "path": ".agents/skills/paneui-design/examples/viewport-zoom/good.tsx",
-          "type": "registry:file",
-          "target": "~/.agents/skills/paneui-design/examples/viewport-zoom/good.tsx"
+          "target": "~/.agents/skills/paneui-design/references/styling.md"
         }
       ],
       "meta": {
@@ -1066,7 +761,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Foundations"
       }
     },
     {
@@ -1093,95 +789,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
-      }
-    },
-    {
-      "name": "cover-art",
-      "type": "registry:ui",
-      "title": "Cover Art",
-      "description": "Cover images for posts and cards.",
-      "dependencies": [],
-      "registryDependencies": [
-        "@paneui/theme",
-        "@paneui/locale-provider",
-        "@paneui/shader-background",
-        "@paneui/seed-palette"
-      ],
-      "files": [
-        {
-          "path": "packages/ui/src/components/cover-art.tsx",
-          "type": "registry:ui"
-        }
-      ],
-      "meta": {
-        "category": "Components"
-      }
-    },
-    {
-      "name": "og-image",
-      "type": "registry:ui",
-      "title": "OG Image",
-      "description": "Creates page share images.",
-      "dependencies": [],
-      "registryDependencies": [
-        "@paneui/seed-palette"
-      ],
-      "files": [
-        {
-          "path": "packages/ui/src/components/og-image.tsx",
-          "type": "registry:ui"
-        }
-      ],
-      "meta": {
-        "category": "Components"
-      }
-    },
-    {
-      "name": "og-image-route",
-      "type": "registry:block",
-      "title": "OG Image Route",
-      "description": "Adds a site share image route.",
-      "dependencies": [],
-      "registryDependencies": [
-        "@paneui/og-image"
-      ],
-      "files": [
-        {
-          "path": "apps/docs/registry/templates/next-og/opengraph-image.tsx",
-          "type": "registry:file",
-          "target": "app/opengraph-image.tsx"
-        },
-        {
-          "path": "apps/docs/registry/templates/next-og/twitter-image.tsx",
-          "type": "registry:file",
-          "target": "app/twitter-image.tsx"
-        }
-      ],
-      "meta": {
-        "category": "Blocks",
-        "hidden": true
-      }
-    },
-    {
-      "name": "og-image-post-route",
-      "type": "registry:block",
-      "title": "OG Image Post Route",
-      "description": "Creates a share image for each post.",
-      "dependencies": [],
-      "registryDependencies": [
-        "@paneui/og-image"
-      ],
-      "files": [
-        {
-          "path": "apps/docs/registry/templates/next-og/opengraph-image-post.tsx",
-          "type": "registry:file",
-          "target": "app/blog/[slug]/opengraph-image.tsx"
-        }
-      ],
-      "meta": {
-        "category": "Blocks",
-        "hidden": true
+        "category": "Components",
+        "group": "Layout & Navigation"
       }
     },
     {
@@ -1206,7 +815,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Layout & Navigation"
       }
     },
     {
@@ -1225,7 +835,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Data"
       }
     },
     {
@@ -1247,7 +858,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Data"
       }
     },
     {
@@ -1272,7 +884,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Data"
       }
     },
     {
@@ -1384,7 +997,8 @@
         }
       ],
       "meta": {
-        "category": "Screens"
+        "category": "Templates",
+        "group": "Templates"
       }
     },
     {
@@ -1468,7 +1082,8 @@
         }
       ],
       "meta": {
-        "category": "Screens"
+        "category": "Templates",
+        "group": "Templates"
       }
     },
     {
@@ -1574,7 +1189,8 @@
         }
       ],
       "meta": {
-        "category": "Screens"
+        "category": "Templates",
+        "group": "Templates"
       }
     },
     {
@@ -1596,7 +1212,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Forms"
       }
     },
     {
@@ -1618,7 +1235,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Display"
       }
     },
     {
@@ -1636,7 +1254,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Display"
       },
       "dependencies": [
         "class-variance-authority",
@@ -1664,7 +1283,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Forms"
       }
     },
     {
@@ -1683,7 +1303,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Forms"
       },
       "dependencies": [
         "class-variance-authority",
@@ -1702,7 +1323,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Forms"
       }
     },
     {
@@ -1726,7 +1348,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Forms"
       }
     },
     {
@@ -1751,7 +1374,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Forms"
       }
     },
     {
@@ -1775,7 +1399,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Forms"
       }
     },
     {
@@ -1798,7 +1423,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Forms"
       }
     },
     {
@@ -1821,7 +1447,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Overlays"
       }
     },
     {
@@ -1844,7 +1471,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Overlays"
       }
     },
     {
@@ -1868,7 +1496,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Overlays"
       }
     },
     {
@@ -1891,7 +1520,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Overlays"
       }
     },
     {
@@ -1915,7 +1545,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Display"
       }
     },
     {
@@ -1938,7 +1569,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Display"
       }
     },
     {
@@ -1962,56 +1594,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
-      }
-    },
-    {
-      "name": "version-switcher",
-      "type": "registry:ui",
-      "title": "Version Switcher",
-      "description": "Picks the docs version at the top of a sidebar.",
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "@paneui/theme",
-        "@paneui/badge",
-        "@paneui/button",
-        "@paneui/menu",
-        "@paneui/locale-provider"
-      ],
-      "files": [
-        {
-          "path": "packages/ui/src/components/version-switcher.tsx",
-          "type": "registry:ui"
-        }
-      ],
-      "meta": {
-        "category": "Components"
-      }
-    },
-    {
-      "name": "endpoint",
-      "type": "registry:ui",
-      "title": "Endpoint",
-      "description": "Shows an API endpoint's method and path, ready to copy.",
-      "dependencies": [
-        "class-variance-authority"
-      ],
-      "registryDependencies": [
-        "@paneui/theme",
-        "@paneui/badge",
-        "@paneui/code-block",
-        "@paneui/locale-provider"
-      ],
-      "files": [
-        {
-          "path": "packages/ui/src/components/endpoint.tsx",
-          "type": "registry:ui"
-        }
-      ],
-      "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Layout & Navigation"
       }
     },
     {
@@ -2033,7 +1617,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Display"
       }
     },
     {
@@ -2055,7 +1640,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Display"
       }
     },
     {
@@ -2080,7 +1666,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Layout & Navigation"
       }
     },
     {
@@ -2101,47 +1688,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
-      }
-    },
-    {
-      "name": "text-shimmer",
-      "type": "registry:ui",
-      "title": "Text Shimmer",
-      "description": "Highlights text while work is in progress.",
-      "dependencies": [],
-      "registryDependencies": [
-        "@paneui/theme"
-      ],
-      "files": [
-        {
-          "path": "packages/ui/src/components/text-shimmer.tsx",
-          "type": "registry:ui"
-        }
-      ],
-      "meta": {
-        "category": "Components"
-      }
-    },
-    {
-      "name": "text-scramble",
-      "type": "registry:ui",
-      "title": "Text Scramble",
-      "description": "Scrambles text into its new value when it changes.",
-      "dependencies": [
-        "motion"
-      ],
-      "registryDependencies": [
-        "@paneui/theme"
-      ],
-      "files": [
-        {
-          "path": "packages/ui/src/components/text-scramble.tsx",
-          "type": "registry:ui"
-        }
-      ],
-      "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Text & Motion"
       }
     },
     {
@@ -2162,7 +1710,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Text & Motion"
       }
     },
     {
@@ -2183,7 +1732,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Text & Motion"
       }
     },
     {
@@ -2202,7 +1752,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Text & Motion"
       }
     },
     {
@@ -2227,7 +1778,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Forms"
       }
     },
     {
@@ -2247,7 +1799,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Display"
       }
     },
     {
@@ -2273,7 +1826,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Forms"
       }
     },
     {
@@ -2298,28 +1852,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
-      }
-    },
-    {
-      "name": "magnetic",
-      "type": "registry:ui",
-      "title": "Magnetic",
-      "description": "Makes any element lean toward a nearby cursor.",
-      "dependencies": [
-        "motion"
-      ],
-      "registryDependencies": [
-        "@paneui/theme"
-      ],
-      "files": [
-        {
-          "path": "packages/ui/src/components/magnetic.tsx",
-          "type": "registry:ui"
-        }
-      ],
-      "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Forms"
       }
     },
     {
@@ -2341,28 +1875,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
-      }
-    },
-    {
-      "name": "text-cascade",
-      "type": "registry:ui",
-      "title": "Text Cascade",
-      "description": "Rolls text letter by letter whenever its value changes.",
-      "dependencies": [
-        "motion"
-      ],
-      "registryDependencies": [
-        "@paneui/theme"
-      ],
-      "files": [
-        {
-          "path": "packages/ui/src/components/text-cascade.tsx",
-          "type": "registry:ui"
-        }
-      ],
-      "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Forms"
       }
     },
     {
@@ -2375,8 +1889,7 @@
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/button",
-        "@paneui/text-cascade"
+        "@paneui/button"
       ],
       "files": [
         {
@@ -2385,7 +1898,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Forms"
       }
     },
     {
@@ -2407,7 +1921,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Forms"
       }
     },
     {
@@ -2428,7 +1943,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Text & Motion"
       }
     },
     {
@@ -2450,7 +1966,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Forms"
       }
     },
     {
@@ -2473,7 +1990,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Overlays"
       }
     },
     {
@@ -2497,7 +2015,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Overlays"
       }
     },
     {
@@ -2519,7 +2038,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Layout & Navigation"
       }
     },
     {
@@ -2540,32 +2060,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
-      }
-    },
-    {
-      "name": "image-zoom",
-      "type": "registry:ui",
-      "title": "Image Zoom",
-      "description": "Opens an image full size to zoom and pan.",
-      "dependencies": [
-        "@base-ui/react",
-        "motion",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "@paneui/theme",
-        "@paneui/button",
-        "@paneui/locale-provider"
-      ],
-      "files": [
-        {
-          "path": "packages/ui/src/components/image-zoom.tsx",
-          "type": "registry:ui"
-        }
-      ],
-      "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Display"
       }
     },
     {
@@ -2579,8 +2075,8 @@
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/image-zoom",
-        "@paneui/locale-provider"
+        "@paneui/locale-provider",
+        "@paneui/button"
       ],
       "files": [
         {
@@ -2589,7 +2085,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Display"
       }
     },
     {
@@ -2612,7 +2109,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Display"
       }
     },
     {
@@ -2634,7 +2132,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Forms"
       }
     },
     {
@@ -2659,7 +2158,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Forms"
       }
     },
     {
@@ -2682,7 +2182,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Text & Motion"
       }
     },
     {
@@ -2703,7 +2204,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Forms"
       }
     },
     {
@@ -2729,31 +2231,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
-      }
-    },
-    {
-      "name": "smooth-scroll",
-      "type": "registry:ui",
-      "title": "Smooth Scroll",
-      "description": "Eases scrolling for a page or a scroll container.",
-      "dependencies": [
-        "lenis",
-        "motion",
-        "@base-ui/react"
-      ],
-      "registryDependencies": [
-        "@paneui/theme",
-        "@paneui/scroll-area"
-      ],
-      "files": [
-        {
-          "path": "packages/ui/src/components/smooth-scroll.tsx",
-          "type": "registry:ui"
-        }
-      ],
-      "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Text & Motion"
       }
     },
     {
@@ -2774,102 +2253,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
-      }
-    },
-    {
-      "name": "scroll-progress",
-      "type": "registry:ui",
-      "title": "Scroll Progress",
-      "description": "Shows how far the reader has scrolled.",
-      "dependencies": [
-        "motion",
-        "lenis"
-      ],
-      "registryDependencies": [
-        "@paneui/theme",
-        "@paneui/smooth-scroll",
-        "@paneui/locale-provider"
-      ],
-      "files": [
-        {
-          "path": "packages/ui/src/components/scroll-progress.tsx",
-          "type": "registry:ui"
-        }
-      ],
-      "meta": {
-        "category": "Components"
-      }
-    },
-    {
-      "name": "scroll-to",
-      "type": "registry:ui",
-      "title": "Scroll To",
-      "description": "Button that scrolls to a section or position.",
-      "dependencies": [
-        "@base-ui/react",
-        "lenis",
-        "motion"
-      ],
-      "registryDependencies": [
-        "@paneui/theme",
-        "@paneui/button",
-        "@paneui/smooth-scroll"
-      ],
-      "files": [
-        {
-          "path": "packages/ui/src/components/scroll-to.tsx",
-          "type": "registry:ui"
-        }
-      ],
-      "meta": {
-        "category": "Components"
-      }
-    },
-    {
-      "name": "scroll-reveal",
-      "type": "registry:ui",
-      "title": "Scroll Reveal",
-      "description": "Brings content into view as it scrolls onscreen.",
-      "dependencies": [
-        "motion",
-        "lenis"
-      ],
-      "registryDependencies": [
-        "@paneui/theme",
-        "@paneui/smooth-scroll"
-      ],
-      "files": [
-        {
-          "path": "packages/ui/src/components/scroll-reveal.tsx",
-          "type": "registry:ui"
-        }
-      ],
-      "meta": {
-        "category": "Components"
-      }
-    },
-    {
-      "name": "shader-background",
-      "type": "registry:ui",
-      "title": "Shader Background",
-      "description": "Animated backdrop for hero sections and empty states.",
-      "dependencies": [
-        "@paper-design/shaders-react",
-        "motion"
-      ],
-      "registryDependencies": [
-        "@paneui/theme",
-        "@paneui/seed-palette"
-      ],
-      "files": [
-        {
-          "path": "packages/ui/src/components/shader-background.tsx",
-          "type": "registry:ui"
-        }
-      ],
-      "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Layout & Navigation"
       }
     },
     {
@@ -2890,7 +2275,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Charts",
+        "group": "Utilities"
       }
     },
     {
@@ -2914,7 +2300,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Layout & Navigation"
       }
     },
     {
@@ -2936,7 +2323,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Layout & Navigation"
       }
     },
     {
@@ -2964,7 +2352,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Data"
       }
     },
     {
@@ -2991,7 +2380,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Data"
       }
     },
     {
@@ -3018,7 +2408,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Data"
       }
     },
     {
@@ -3042,7 +2433,8 @@
         }
       ],
       "meta": {
-        "category": "Blocks"
+        "category": "Blocks",
+        "group": "Chat & Messaging"
       }
     },
     {
@@ -3068,7 +2460,8 @@
         }
       ],
       "meta": {
-        "category": "Blocks"
+        "category": "Blocks",
+        "group": "Chat & Messaging"
       }
     },
     {
@@ -3091,7 +2484,8 @@
         }
       ],
       "meta": {
-        "category": "Blocks"
+        "category": "Blocks",
+        "group": "Chat & Messaging"
       }
     },
     {
@@ -3119,7 +2513,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Text & Motion"
       }
     },
     {
@@ -3146,7 +2541,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Text & Motion"
       }
     },
     {
@@ -3173,7 +2569,8 @@
         }
       ],
       "meta": {
-        "category": "Blocks"
+        "category": "Blocks",
+        "group": "Agents"
       }
     },
     {
@@ -3201,7 +2598,8 @@
         }
       ],
       "meta": {
-        "category": "Blocks"
+        "category": "Blocks",
+        "group": "Agents"
       }
     },
     {
@@ -3227,7 +2625,8 @@
         }
       ],
       "meta": {
-        "category": "Blocks"
+        "category": "Blocks",
+        "group": "Agents"
       }
     },
     {
@@ -3251,7 +2650,8 @@
         }
       ],
       "meta": {
-        "category": "Blocks"
+        "category": "Blocks",
+        "group": "Agents"
       }
     },
     {
@@ -3278,7 +2678,8 @@
         }
       ],
       "meta": {
-        "category": "Blocks"
+        "category": "Blocks",
+        "group": "Chat & Messaging"
       }
     },
     {
@@ -3302,7 +2703,8 @@
         }
       ],
       "meta": {
-        "category": "Blocks"
+        "category": "Blocks",
+        "group": "Agents"
       }
     },
     {
@@ -3329,7 +2731,8 @@
         }
       ],
       "meta": {
-        "category": "Blocks"
+        "category": "Blocks",
+        "group": "Agents"
       }
     },
     {
@@ -3344,7 +2747,6 @@
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/text-shimmer",
         "@paneui/citations",
         "@paneui/tool-result",
         "@paneui/locale-provider"
@@ -3356,7 +2758,8 @@
         }
       ],
       "meta": {
-        "category": "Blocks"
+        "category": "Blocks",
+        "group": "Agents"
       }
     },
     {
@@ -3369,9 +2772,6 @@
       ],
       "registryDependencies": [
         "@paneui/theme",
-        "@paneui/text-shimmer",
-        "@paneui/text-cascade",
-        "@paneui/text-scramble",
         "@paneui/locale-provider"
       ],
       "files": [
@@ -3381,7 +2781,8 @@
         }
       ],
       "meta": {
-        "category": "Blocks"
+        "category": "Blocks",
+        "group": "Agents"
       }
     },
     {
@@ -3403,7 +2804,34 @@
         }
       ],
       "meta": {
-        "category": "Blocks"
+        "category": "Blocks",
+        "group": "Agents"
+      }
+    },
+    {
+      "name": "agent-context",
+      "type": "registry:ui",
+      "title": "Agent Context",
+      "description": "Shows how much of the model's context window is used, with a token and cost breakdown.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@paneui/theme",
+        "@paneui/button",
+        "@paneui/popover",
+        "@paneui/progress",
+        "@paneui/locale-provider"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/agent-context.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "category": "Blocks",
+        "group": "Agents"
       }
     },
     {
@@ -3428,7 +2856,8 @@
         }
       ],
       "meta": {
-        "category": "Blocks"
+        "category": "Blocks",
+        "group": "Agents"
       }
     },
     {
@@ -3451,7 +2880,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Charts",
+        "group": "Distribution"
       }
     },
     {
@@ -3474,7 +2904,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Charts",
+        "group": "Trends"
       }
     },
     {
@@ -3497,7 +2928,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Charts",
+        "group": "Distribution"
       }
     },
     {
@@ -3520,7 +2952,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Charts",
+        "group": "Distribution"
       }
     },
     {
@@ -3543,7 +2976,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Charts",
+        "group": "Distribution"
       }
     },
     {
@@ -3566,7 +3000,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Charts",
+        "group": "Distribution"
       }
     },
     {
@@ -3589,7 +3024,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Charts",
+        "group": "Trends"
       }
     },
     {
@@ -3612,7 +3048,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Display"
       }
     },
     {
@@ -3633,7 +3070,8 @@
         }
       ],
       "meta": {
-        "category": "Blocks"
+        "category": "Blocks",
+        "group": "Agents"
       }
     },
     {
@@ -3657,7 +3095,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Forms"
       }
     },
     {
@@ -3679,7 +3118,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Layout & Navigation"
       }
     },
     {
@@ -3702,7 +3142,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Overlays"
       }
     },
     {
@@ -3724,7 +3165,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Overlays"
       }
     },
     {
@@ -3747,7 +3189,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Overlays"
       }
     },
     {
@@ -3771,7 +3214,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Forms"
       }
     },
     {
@@ -3794,7 +3238,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Overlays"
       }
     },
     {
@@ -3813,7 +3258,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Overlays"
       }
     },
     {
@@ -3836,7 +3282,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Overlays"
       }
     },
     {
@@ -3859,7 +3306,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Overlays"
       }
     },
     {
@@ -3882,7 +3330,8 @@
         }
       ],
       "meta": {
-        "category": "Blocks"
+        "category": "Blocks",
+        "group": "Agents"
       }
     },
     {
@@ -3904,7 +3353,8 @@
         }
       ],
       "meta": {
-        "category": "Blocks"
+        "category": "Blocks",
+        "group": "Chat & Messaging"
       }
     },
     {
@@ -3929,7 +3379,8 @@
         }
       ],
       "meta": {
-        "category": "Blocks"
+        "category": "Blocks",
+        "group": "Agents"
       }
     },
     {
@@ -3952,7 +3403,8 @@
         }
       ],
       "meta": {
-        "category": "Blocks"
+        "category": "Blocks",
+        "group": "Interactive"
       }
     },
     {
@@ -3975,7 +3427,8 @@
         }
       ],
       "meta": {
-        "category": "Blocks"
+        "category": "Blocks",
+        "group": "Interactive"
       }
     },
     {
@@ -3999,7 +3452,8 @@
         }
       ],
       "meta": {
-        "category": "Blocks"
+        "category": "Blocks",
+        "group": "Workspace & Files"
       }
     },
     {
@@ -4030,7 +3484,8 @@
         }
       ],
       "meta": {
-        "category": "Blocks"
+        "category": "Blocks",
+        "group": "Chat & Messaging"
       }
     },
     {
@@ -4053,7 +3508,8 @@
         }
       ],
       "meta": {
-        "category": "Blocks"
+        "category": "Blocks",
+        "group": "Interactive"
       }
     },
     {
@@ -4078,7 +3534,8 @@
         }
       ],
       "meta": {
-        "category": "Blocks"
+        "category": "Blocks",
+        "group": "Interactive"
       }
     },
     {
@@ -4101,7 +3558,8 @@
         }
       ],
       "meta": {
-        "category": "Blocks"
+        "category": "Blocks",
+        "group": "Interactive"
       }
     },
     {
@@ -4125,7 +3583,8 @@
         }
       ],
       "meta": {
-        "category": "Blocks"
+        "category": "Blocks",
+        "group": "Interactive"
       }
     },
     {
@@ -4148,7 +3607,8 @@
         }
       ],
       "meta": {
-        "category": "Blocks"
+        "category": "Blocks",
+        "group": "Interactive"
       }
     },
     {
@@ -4171,7 +3631,8 @@
         }
       ],
       "meta": {
-        "category": "Blocks"
+        "category": "Blocks",
+        "group": "Interactive"
       }
     },
     {
@@ -4194,7 +3655,8 @@
         }
       ],
       "meta": {
-        "category": "Blocks"
+        "category": "Blocks",
+        "group": "Interactive"
       }
     },
     {
@@ -4217,7 +3679,8 @@
         }
       ],
       "meta": {
-        "category": "Blocks"
+        "category": "Blocks",
+        "group": "Interactive"
       }
     },
     {
@@ -4241,7 +3704,8 @@
         }
       ],
       "meta": {
-        "category": "Blocks"
+        "category": "Blocks",
+        "group": "Workspace & Files"
       }
     },
     {
@@ -4264,7 +3728,8 @@
         }
       ],
       "meta": {
-        "category": "Blocks"
+        "category": "Blocks",
+        "group": "Workspace & Files"
       }
     },
     {
@@ -4287,7 +3752,8 @@
         }
       ],
       "meta": {
-        "category": "Blocks"
+        "category": "Blocks",
+        "group": "Workspace & Files"
       }
     },
     {
@@ -4311,7 +3777,8 @@
         }
       ],
       "meta": {
-        "category": "Blocks"
+        "category": "Blocks",
+        "group": "Workspace & Files"
       }
     },
     {
@@ -4334,7 +3801,8 @@
         }
       ],
       "meta": {
-        "category": "Blocks"
+        "category": "Blocks",
+        "group": "Workspace & Files"
       }
     },
     {
@@ -4362,7 +3830,8 @@
         }
       ],
       "meta": {
-        "category": "Blocks"
+        "category": "Blocks",
+        "group": "Interactive"
       }
     },
     {
@@ -4390,7 +3859,8 @@
         }
       ],
       "meta": {
-        "category": "Blocks"
+        "category": "Blocks",
+        "group": "Interactive"
       }
     },
     {
@@ -4412,7 +3882,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Display"
       }
     },
     {
@@ -4446,7 +3917,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Display"
       }
     },
     {
@@ -4467,7 +3939,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Charts",
+        "group": "Trends"
       }
     },
     {
@@ -4490,7 +3963,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Charts",
+        "group": "Trends"
       }
     },
     {
@@ -4511,7 +3985,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Charts",
+        "group": "Distribution"
       }
     },
     {
@@ -4535,7 +4010,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Display"
       }
     },
     {
@@ -4556,7 +4032,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Display"
       }
     },
     {
@@ -4575,7 +4052,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Display"
       }
     },
     {
@@ -4596,7 +4074,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Display"
       }
     },
     {
@@ -4618,7 +4097,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Display"
       }
     },
     {
@@ -4641,7 +4121,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Display"
       }
     },
     {
@@ -4665,7 +4146,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Forms"
       }
     },
     {
@@ -4690,7 +4172,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Forms"
       }
     },
     {
@@ -4715,7 +4198,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Forms"
       }
     },
     {
@@ -4739,7 +4223,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Layout & Navigation"
       }
     },
     {
@@ -4762,7 +4247,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Layout & Navigation"
       }
     },
     {
@@ -4786,7 +4272,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Layout & Navigation"
       }
     },
     {
@@ -4815,7 +4302,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Data"
       }
     },
     {
@@ -4837,7 +4325,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Forms"
       }
     },
     {
@@ -4859,7 +4348,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Layout & Navigation"
       }
     },
     {
@@ -4880,7 +4370,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Overlays"
       }
     },
     {
@@ -4901,7 +4392,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Forms"
       }
     },
     {
@@ -4997,7 +4489,8 @@
         }
       ],
       "meta": {
-        "category": "Blocks"
+        "category": "Blocks",
+        "group": "Editors & Terminal"
       }
     },
     {
@@ -5059,7 +4552,8 @@
         }
       ],
       "meta": {
-        "category": "Blocks"
+        "category": "Blocks",
+        "group": "Editors & Terminal"
       }
     },
     {
@@ -5077,7 +4571,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Layout & Navigation"
       }
     },
     {
@@ -5098,14 +4593,15 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Overlays"
       }
     },
     {
       "name": "app-shell",
       "type": "registry:ui",
       "title": "App Shell",
-      "description": "App frame with floating, inset, or split collapsible sidebars.",
+      "description": "Application shell with inset and split collapsible sidebars.",
       "dependencies": [
         "@base-ui/react",
         "motion",
@@ -5127,7 +4623,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Layout & Navigation"
       }
     },
     {
@@ -5148,7 +4645,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Layout & Navigation"
       }
     },
     {
@@ -5173,7 +4671,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Layout & Navigation"
       }
     },
     {
@@ -5195,7 +4694,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Layout & Navigation"
       }
     },
     {
@@ -5213,7 +4713,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Foundations"
       }
     },
     {
@@ -5247,7 +4748,8 @@
         }
       ],
       "meta": {
-        "category": "Blocks"
+        "category": "Blocks",
+        "group": "Editors & Terminal"
       }
     },
     {
@@ -5266,7 +4768,8 @@
         }
       ],
       "meta": {
-        "category": "Blocks"
+        "category": "Blocks",
+        "group": "Editors & Terminal"
       }
     },
     {
@@ -5286,7 +4789,8 @@
         }
       ],
       "meta": {
-        "category": "Blocks"
+        "category": "Blocks",
+        "group": "Chat & Messaging"
       },
       "dependencies": [
         "lucide-react"
@@ -5304,7 +4808,6 @@
       "registryDependencies": [
         "@paneui/theme",
         "@paneui/loader",
-        "@paneui/text-shimmer",
         "@paneui/locale-provider"
       ],
       "files": [
@@ -5314,7 +4817,8 @@
         }
       ],
       "meta": {
-        "category": "Blocks"
+        "category": "Blocks",
+        "group": "Agents"
       }
     },
     {
@@ -5339,7 +4843,8 @@
         }
       ],
       "meta": {
-        "category": "Blocks"
+        "category": "Blocks",
+        "group": "Agents"
       }
     },
     {
@@ -5361,7 +4866,8 @@
         }
       ],
       "meta": {
-        "category": "Blocks"
+        "category": "Blocks",
+        "group": "Agents"
       }
     },
     {
@@ -5385,7 +4891,8 @@
         }
       ],
       "meta": {
-        "category": "Blocks"
+        "category": "Blocks",
+        "group": "Agents"
       },
       "dependencies": [
         "@base-ui/react",
@@ -5415,7 +4922,8 @@
         }
       ],
       "meta": {
-        "category": "Blocks"
+        "category": "Blocks",
+        "group": "Agents"
       }
     },
     {
@@ -5437,7 +4945,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Overlays"
       }
     },
     {
@@ -5460,7 +4969,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Overlays"
       }
     },
     {
@@ -5479,7 +4989,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Forms"
       },
       "dependencies": [
         "lucide-react"
@@ -5509,7 +5020,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Forms"
       }
     },
     {
@@ -5531,7 +5043,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Display"
       }
     },
     {
@@ -5549,7 +5062,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Display"
       }
     },
     {
@@ -5570,7 +5084,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Display"
       }
     },
     {
@@ -5591,7 +5106,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Display"
       }
     },
     {
@@ -5615,7 +5131,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Forms"
       }
     },
     {
@@ -5638,7 +5155,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Forms"
       }
     },
     {
@@ -5659,7 +5177,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Forms"
       }
     },
     {
@@ -5682,7 +5201,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Forms"
       }
     },
     {
@@ -5704,7 +5224,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Layout & Navigation"
       }
     },
     {
@@ -5726,7 +5247,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Layout & Navigation"
       }
     },
     {
@@ -5746,7 +5268,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Display"
       },
       "dependencies": [
         "lucide-react"
@@ -5770,7 +5293,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Overlays"
       }
     },
     {
@@ -5836,7 +5360,8 @@
         }
       ],
       "meta": {
-        "category": "Components"
+        "category": "Components",
+        "group": "Layout & Navigation"
       }
     }
   ],

@@ -4,10 +4,272 @@ import * as React from "react"
 import { useDirection } from "@base-ui/react/direction-provider"
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog"
 
-import { MaximizeIcon } from "lucide-react"
+import { MaximizeIcon, MinusIcon, PlusIcon, XIcon } from "lucide-react"
 import { cn } from "@paneui/ui/lib/utils"
-import { ZoomPan, ZoomToolbar, useZoomPan } from "@paneui/ui/components/image-zoom"
+import { Button } from "@paneui/ui/components/button"
 import { useLocale } from "@paneui/ui/components/locale-provider"
+
+/* ───────────────────────── Pan and zoom ───────────────────────── */
+
+type ZoomView = { scale: number; x: number; y: number }
+
+const ZOOM_IDENTITY: ZoomView = { scale: 1, x: 0, y: 0 }
+
+type ZoomInternals = {
+  setView: (v: ZoomView) => void
+  scaled: (from: ZoomView, scale: number, p: { x: number; y: number }, q?: { x: number; y: number }) => ZoomView
+  setGesture: (on: boolean) => void
+  viewRef: React.RefObject<ZoomView>
+}
+
+type ZoomPanController = {
+  surfaceRef: React.RefObject<HTMLDivElement | null>
+  view: ZoomView
+  gesture: boolean
+  maxZoom: number
+  zoomBy: (factor: number, clientX?: number, clientY?: number) => void
+  zoomIn: () => void
+  zoomOut: () => void
+  reset: () => void
+  internals: ZoomInternals
+}
+
+function useZoomPan({ maxZoom = 4 }: { maxZoom?: number } = {}): ZoomPanController {
+  const surfaceRef = React.useRef<HTMLDivElement | null>(null)
+  const [view, setViewState] = React.useState<ZoomView>(ZOOM_IDENTITY)
+  const viewRef = React.useRef(view)
+  const [gesture, setGesture] = React.useState(false)
+
+  const clamp = React.useCallback(
+    (v: ZoomView): ZoomView => {
+      const el = surfaceRef.current
+      const scale = Math.min(maxZoom, Math.max(1, v.scale))
+      if (!el || scale <= 1.001) return ZOOM_IDENTITY
+      const r = el.getBoundingClientRect()
+      const axis = (t: number, lo: number, hi: number, center: number, size: number) => {
+        const half = (size * scale) / 2
+        const a = hi - center - half
+        const c = lo - center + half
+        return Math.min(Math.max(t, Math.min(a, c)), Math.max(a, c))
+      }
+      return {
+        scale,
+        x: axis(v.x, r.left, r.right, r.left + r.width / 2, r.width),
+        y: axis(v.y, r.top, r.bottom, r.top + r.height / 2, r.height),
+      }
+    },
+    [maxZoom]
+  )
+
+  const setView = React.useCallback(
+    (v: ZoomView) => {
+      const next = clamp(v)
+      viewRef.current = next
+      setViewState(next)
+    },
+    [clamp]
+  )
+
+  const scaled = React.useCallback(
+    (from: ZoomView, scale: number, p: { x: number; y: number }, q = p): ZoomView => {
+      const el = surfaceRef.current
+      if (!el) return from
+      const r = el.getBoundingClientRect()
+      const cx = r.left + r.width / 2
+      const cy = r.top + r.height / 2
+      const s = Math.min(maxZoom, Math.max(1, scale))
+      const k = s / from.scale
+      return { scale: s, x: q.x - cx - k * (p.x - cx - from.x), y: q.y - cy - k * (p.y - cy - from.y) }
+    },
+    [maxZoom]
+  )
+
+  const zoomBy = React.useCallback(
+    (factor: number, clientX?: number, clientY?: number) => {
+      const el = surfaceRef.current
+      if (!el) return
+      const r = el.getBoundingClientRect()
+      const p = { x: clientX ?? r.left + r.width / 2, y: clientY ?? r.top + r.height / 2 }
+      const from = viewRef.current
+      setView(scaled(from, from.scale * factor, p))
+    },
+    [scaled, setView]
+  )
+
+  React.useEffect(() => {
+    const el = surfaceRef.current
+    if (!el) return
+    const onWheel = (e: WheelEvent) => {
+      e.preventDefault()
+      const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 400 : 1
+      const rate = e.ctrlKey ? 0.01 : 0.0015
+      zoomBy(Math.exp(-e.deltaY * unit * rate), e.clientX, e.clientY)
+    }
+    let gestureStart = 1
+    const onGestureStart = (e: Event) => {
+      e.preventDefault()
+      gestureStart = viewRef.current.scale
+    }
+    const onGestureChange = (e: Event) => {
+      e.preventDefault()
+      const g = e as Event & { scale: number; clientX: number; clientY: number }
+      const from = viewRef.current
+      setView(scaled(from, gestureStart * g.scale, { x: g.clientX, y: g.clientY }))
+    }
+    el.addEventListener("wheel", onWheel, { passive: false })
+    el.addEventListener("gesturestart", onGestureStart)
+    el.addEventListener("gesturechange", onGestureChange)
+    return () => {
+      el.removeEventListener("wheel", onWheel)
+      el.removeEventListener("gesturestart", onGestureStart)
+      el.removeEventListener("gesturechange", onGestureChange)
+    }
+  })
+
+  return {
+    surfaceRef,
+    view,
+    gesture,
+    maxZoom,
+    zoomBy,
+    zoomIn: () => zoomBy(1.5),
+    zoomOut: () => zoomBy(1 / 1.5),
+    reset: () => setView(ZOOM_IDENTITY),
+    internals: { setView, scaled, setGesture, viewRef },
+  }
+}
+
+type ZoomPanProps = Omit<React.ComponentProps<"div">, "onPointerDown" | "onPointerMove" | "onPointerUp" | "onPointerCancel"> & {
+  zoom: ZoomPanController
+  contentClassName?: string
+}
+
+function ZoomPan({ zoom, className, contentClassName, children, onKeyDown, ...props }: ZoomPanProps) {
+  const z = { ...zoom.internals, reset: zoom.reset, zoomIn: zoom.zoomIn, zoomOut: zoom.zoomOut }
+  const pointers = React.useRef(new Map<number, { x: number; y: number }>())
+  const start = React.useRef<{ view: ZoomView; x: number; y: number; dist: number; moved: boolean } | null>(null)
+
+  const snapshot = () => {
+    const pts = [...pointers.current.values()]
+    const mid = pts.reduce((a, p) => ({ x: a.x + p.x / pts.length, y: a.y + p.y / pts.length }), { x: 0, y: 0 })
+    const dist = pts.length > 1 ? Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y) : 0
+    return { mid, dist }
+  }
+
+  const begin = (moved: boolean) => {
+    const { mid, dist } = snapshot()
+    start.current = { view: z.viewRef.current, x: mid.x, y: mid.y, dist, moved }
+  }
+
+  const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === "mouse" && e.button !== 0) return
+    e.currentTarget.setPointerCapture(e.pointerId)
+    pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY })
+    begin(pointers.current.size > 1)
+  }
+
+  const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!pointers.current.has(e.pointerId) || !start.current) return
+    pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY })
+    const s = start.current
+    const { mid, dist } = snapshot()
+    if (!s.moved && Math.hypot(mid.x - s.x, mid.y - s.y) < 4 && pointers.current.size < 2) return
+    if (!s.moved) {
+      s.moved = true
+      z.setGesture(true)
+    }
+    if (pointers.current.size > 1 && s.dist > 0) {
+      z.setView(z.scaled(s.view, s.view.scale * (dist / s.dist), { x: s.x, y: s.y }, mid))
+    } else if (s.view.scale > 1) {
+      z.setView({ ...s.view, x: s.view.x + mid.x - s.x, y: s.view.y + mid.y - s.y })
+    }
+  }
+
+  const onPointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!pointers.current.has(e.pointerId)) return
+    pointers.current.delete(e.pointerId)
+    const s = start.current
+    if (pointers.current.size > 0) {
+      begin(true)
+      return
+    }
+    start.current = null
+    z.setGesture(false)
+    if (!s || s.moved || e.type === "pointercancel") return
+    if (z.viewRef.current.scale > 1) z.reset()
+    else z.setView(z.scaled(z.viewRef.current, 2, { x: e.clientX, y: e.clientY }))
+  }
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    onKeyDown?.(e)
+    if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return
+    const v = z.viewRef.current
+    const step = 48
+    const pan: Record<string, [number, number]> = {
+      ArrowLeft: [step, 0],
+      ArrowRight: [-step, 0],
+      ArrowUp: [0, step],
+      ArrowDown: [0, -step],
+    }
+    if (e.key === "+" || e.key === "=") z.zoomIn()
+    else if (e.key === "-" || e.key === "_") z.zoomOut()
+    else if (e.key === "0") z.reset()
+    else if (pan[e.key] && v.scale > 1) z.setView({ ...v, x: v.x + pan[e.key][0], y: v.y + pan[e.key][1] })
+    else return
+    e.preventDefault()
+  }
+
+  const zoomed = zoom.view.scale > 1
+  return (
+    <div
+      ref={zoom.surfaceRef}
+      data-slot="zoom-pan"
+      data-zoomed={zoomed ? "" : undefined}
+      data-gesture={zoom.gesture ? "" : undefined}
+      role="group"
+      tabIndex={0}
+      className={cn(
+        "relative cursor-zoom-in touch-none outline-none select-none focus-visible:ring-2 focus-visible:ring-ring data-gesture:cursor-grabbing data-zoomed:cursor-grab",
+        className
+      )}
+      onPointerDown={onPointerDown}
+      onPointerMove={onPointerMove}
+      onPointerUp={onPointerUp}
+      onPointerCancel={onPointerUp}
+      onKeyDown={handleKeyDown}
+      {...props}
+    >
+      <div
+        data-slot="zoom-pan-content"
+        className={cn(
+          "size-full origin-center",
+          !zoom.gesture && "transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+          contentClassName
+        )}
+        style={{ transform: `translate3d(${zoom.view.x}px, ${zoom.view.y}px, 0) scale(${zoom.view.scale})` }}
+      >
+        {children}
+      </div>
+    </div>
+  )
+}
+
+function ZoomToolbar({ zoom, className, ...props }: React.ComponentProps<"div"> & { zoom: ZoomPanController }) {
+  const { labels } = useLocale()
+  return (
+    <div data-slot="zoom-toolbar" className={cn("flex items-center gap-1", className)} {...props}>
+      <Button variant="glass" size="icon-sm" aria-label={labels.zoomOut} disabled={zoom.view.scale <= 1} onClick={zoom.zoomOut}>
+        <MinusIcon />
+      </Button>
+      <Button variant="glass" size="icon-sm" aria-label={labels.zoomIn} disabled={zoom.view.scale >= zoom.maxZoom} onClick={zoom.zoomIn}>
+        <PlusIcon />
+      </Button>
+      <DialogPrimitive.Close render={<Button variant="glass" size="icon-sm" aria-label={labels.close} />}>
+        <XIcon />
+      </DialogPrimitive.Close>
+    </div>
+  )
+}
 
 /*
  * A frame for SVG diagrams drawn in the browser. It is renderer-agnostic: pass `source` and an

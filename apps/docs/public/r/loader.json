@@ -16,7 +16,8 @@
     }
   ],
   "meta": {
-    "category": "Components"
+    "category": "Components",
+    "group": "Display"
   },
   "type": "registry:ui"
 }
