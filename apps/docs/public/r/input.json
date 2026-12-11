@@ -20,7 +20,8 @@
     }
   ],
   "meta": {
-    "category": "Components"
+    "category": "Components",
+    "group": "Forms"
   },
   "type": "registry:ui"
 }

@@ -3,7 +3,7 @@
 import { CheckIcon, CopyIcon } from "lucide-react"
 import { ActionSwapButton, type ActionSwapAnimation } from "@paneui/ui/components/action-swap-blur"
 
-const ANIMATIONS: ActionSwapAnimation[] = ["blur", "roll", "cascade"]
+const ANIMATIONS: ActionSwapAnimation[] = ["blur", "roll"]
 
 export default function ActionSwapBlurAnimations() {
   return (

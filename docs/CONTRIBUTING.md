@@ -40,12 +40,10 @@ One branch, one kind. Do not commit or push directly to `main`; merge only from 
    - `pnpm templates:code` after editing template code samples.
    - `pnpm registry:build && pnpm registry:test` after changing registry items, components, or icons.
 4. Run verification from the repository root:
-   - Passing suite: `pnpm design:check`, `pnpm design:test`, `pnpm registry:test`, `pnpm cli:test`, `pnpm test:locales`, `pnpm test:labels`, `pnpm test:highlight`, `pnpm tokens:contrast`.
-   - Workspace packages typecheck: `pnpm --filter @paneui/core typecheck`, `pnpm --filter @paneui/ui typecheck`, `pnpm cli:build`.
-   - Full site build & audit: `pnpm build && pnpm docs:md:audit` (and `pnpm audit:radius` when changing nested radii or padding).
-   - Known baseline reds (pre-existing on `dev`):
-     - `pnpm lint` fails on untouched `apps/docs/.astro/*` and `packages/ui/src/icons/*`; run `pnpm exec eslint <changed-files>` and expect 0 errors on touched files.
-     - `pnpm typecheck` exits 2 on `@paneui/docs` due to 19 pre-existing `TS2307` errors (`next`/`next/og` template files under `apps/docs/registry/templates/{next-og,saas}`); expect 0 errors in non-template files. `pnpm exec tsc --noEmit -p .` at the root fails with pre-existing `error TS2688: Cannot find type definition file for 'astro/client'`.
+   - Passing suite: `pnpm registry:test`, `pnpm cli:test`, `pnpm test:locales`, `pnpm test:labels`, `pnpm test:highlight`, `pnpm tokens:contrast`.
+   - Typecheck & CLI build: `pnpm typecheck`, `pnpm cli:build`.
+   - Full site build & audit: `pnpm build && pnpm docs:md:audit`.
+   - Lint: run `pnpm exec eslint <changed-files>` and expect 0 errors on touched files.
 
 ## Commit
 

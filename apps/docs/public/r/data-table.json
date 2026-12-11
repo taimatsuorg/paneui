@@ -25,7 +25,8 @@
     }
   ],
   "meta": {
-    "category": "Components"
+    "category": "Components",
+    "group": "Data"
   },
   "type": "registry:ui"
 }

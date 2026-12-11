@@ -20,7 +20,8 @@
     }
   ],
   "meta": {
-    "category": "Blocks"
+    "category": "Blocks",
+    "group": "Workspace & Files"
   },
   "type": "registry:block"
 }

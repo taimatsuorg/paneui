@@ -36,10 +36,6 @@ export default {
       title: "Accessibility",
       body: { en: "The element gets the full text as its `aria-label` and the animated pieces are `aria-hidden`, so screen readers read it once, whole.", zh: "元素将完整文本作为其 `aria-label`，动画部分为 `aria-hidden`，因此屏幕阅读器会完整读取一次。" },
     },
-    {
-      title: "Related",
-      body: { en: "[Text Shimmer](/docs/text-shimmer), [Text Scramble](/docs/text-scramble), [Text Cascade](/docs/text-cascade).", zh: "[Text Shimmer](/docs/text-shimmer)、[Text Scramble](/docs/text-scramble)、[Text Cascade](/docs/text-cascade)。" },
-    },
   ],
   api: [
     {

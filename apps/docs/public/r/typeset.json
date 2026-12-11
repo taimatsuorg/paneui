@@ -12,7 +12,8 @@
     }
   ],
   "meta": {
-    "category": "Components"
+    "category": "Components",
+    "group": "Foundations"
   },
   "type": "registry:file"
 }

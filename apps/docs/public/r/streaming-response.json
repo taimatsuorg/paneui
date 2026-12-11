@@ -23,7 +23,8 @@
     }
   ],
   "meta": {
-    "category": "Blocks"
+    "category": "Blocks",
+    "group": "Chat & Messaging"
   },
   "type": "registry:ui"
 }

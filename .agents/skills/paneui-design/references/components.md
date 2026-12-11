@@ -1,49 +1,82 @@
-# Components and composition
+# Creating components
 
-## Composing
+## Standard component template
 
-- Import from the installed files (`@/components/ui/<name>` or wherever `components.json` points).
-- Library files own their look. In screens, a component's `className` is for layout only: margins,
-  `w-full`, flex/grid placement, position. Card parts take spacing, titles take typography, buttons take
-  margins and `w-full`.
-- If a style is missing, use a `variant` or `size`, or style a plain wrapper `<div>`. Add a variant to the
-  component only when the design needs a new treatment, in its own change.
-- Writing a component: named parts with `data-slot`, variants with `cva`, `className` forwarded through
-  `cn`, tokens only, radii from `--radius`, `frame-*` on its own root when children use `rounded-inner`.
+```tsx
+"use client"
 
-## Surfaces
+import * as React from "react"
+import { cva, type VariantProps } from "class-variance-authority"
 
-- Cards: `rounded-xl bg-card shadow-raised`. Two-layer cards (`<Card variant="inset">` + `<CardPanel>`: a
-  tinted `p-1` frame around a raised panel) only for presented content such as demos, media, code and
-  featured plans; dashboards keep the plain card. Never stack two-layer cards.
-- Popups (menu, context menu, select, combobox): `rounded-2xl p-1 bg-popover shadow-surface`, rows
-  `min-h-6.5 px-2 rounded-lg` (inner), separators `mx-2 my-1`. Popovers stay opaque.
-- Dialogs, drawers and sheets: `rounded-3xl shadow-xl`, a plain dim backdrop (no blur), `overscroll-contain`
-  on anything that scrolls. Keep a dialog mounted and drive it with `open`, so it can animate out.
-- Bars and cards pinned to the bottom (consent card, media bar, a save bar): put them in the bottom stack
-  (`BottomStackItem`, or `ConsentBanner` / `MediaBar`, which join it themselves) so they stack instead of
-  covering each other. Other fixed overlays lift above it with `bottom: calc(var(--bottom-overlay-offset, 0px) + 1rem)`.
-- Code: static code is `CodeBlock` / `CodeGroup` with markup highlighted at build time. The streaming code
-  block is only for code an agent writes or opens live.
+import { cn } from "@paneui/ui/lib/utils"
 
-## Menus and lists
+const pillVariants = cva(
+  "inline-flex items-center justify-center gap-1.5 rounded-control font-medium transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-64",
+  {
+    variants: {
+      variant: {
+        default: "bg-primary text-primary-foreground hover:bg-primary-hover active:bg-primary-active",
+        outline: "bg-card text-foreground shadow-raised hover:shadow-raised-hover active:bg-fill-active",
+        ghost: "text-muted-foreground hover:bg-fill-hover hover:text-foreground active:bg-fill-active",
+      },
+      size: {
+        xs: "h-6 px-2 text-ui-xs rounded-control-sm",
+        sm: "h-7 px-2.5 text-ui-sm rounded-control-md",
+        default: "h-8 px-3 text-ui",
+        lg: "h-9 px-3.5 text-ui-lg",
+      },
+    },
+    defaultVariants: {
+      variant: "default",
+      size: "default",
+    },
+  }
+)
 
-- A label sits inside its group: `<MenuGroup><MenuLabel>…</MenuLabel>…</MenuGroup>`. The same for
-  `SelectLabel` and `ComboboxLabel`. Outside a group the primitive label throws.
-- File trees: folders show only the expand chevron, files show their file-type icon in the same column, so
-  names at one level align. Indent per level stays narrow (a code-editor sidebar, not a document outline).
-- Breadcrumbs end in plain text, no frame on the current page.
-- Truncated tab or row labels show the full text in a tooltip.
+type StatusPillProps = React.ComponentProps<"button"> & VariantProps<typeof pillVariants>
 
-## People and things
+function StatusPill({ className, variant, size, ...props }: StatusPillProps) {
+  return (
+    <button
+      type="button"
+      data-slot="status-pill"
+      className={cn(pillVariants({ variant, size }), className)}
+      {...props}
+    />
+  )
+}
 
-- People and workspaces are avatars (`Avatar`, image or initials, or `GeneratedAvatar` in the deterministic geometric
-  style), round for people, `shape="rounded"` for workspaces and teams. Never a generic icon in an avatar slot.
-- Other products' logos come from `BrandIcon` (see `icons.md`).
+export { StatusPill, pillVariants, type StatusPillProps }
+```
 
-## Not in the library
+## Component guidelines
 
-Removed on purpose and not to be added back: novelty buttons (magnetic, metallic), decorative range
-sliders, 3D carousels and tilt cards, glitch, spotlight or terminal 404 pages, prediction-market and trading
-widgets, the dock, returns calendar, bracket and wheel visualisations, voice orb, thinking shimmer and
-the other effect-only pieces. Prefer a plain component plus a token over a showcase effect.
+- **Headless primitives**: build overlays, menus, selects, tabs, dialogs, and switches on `@base-ui/react/*`. Keep menu/select/combobox labels inside their `*Group` (`<MenuGroup><MenuLabel>…</MenuLabel></MenuGroup>`). For glanceable popups that also need touch/keyboard click access or interactive footer actions, prefer `PopoverTrigger` with `openOnHover` + `delay`/`closeDelay` over `HoverCard`.
+- **Composing `<Button>` inside Base UI `render`**: ESLint (`shadcn/require-static-classes`) requires static `className` strings on composed PaneUI components like `<Button>`. Put `data-tone={tone}` (or similar data attributes) and caller `className` on the Base UI trigger (`<PopoverTrigger data-tone={tone} className={className} render={<Button className="data-[tone=warning]:text-warning-text ..." />} />`) instead of passing `cn(...)` directly to `<Button>`.
+- **Concentric geometry**: any container with padding and rounded children puts `frame-{size} frame-p-{n}` on the root and `rounded-inner` on the child (`frame-inner` when the child itself pads another layer). Never combine `frame-inner` and `rounded-inner` on the same element.
+- **Elevation**: use `shadow-border` for resting cards/code/tables, `shadow-raised` for outline controls/triggers, `shadow-surface` for popovers/menus, `shadow-xl` for modals/drawers, and `shadow-well` for inputs/tracks. Never pair `border` with a shadow token on the same box.
+- **Icons & inline SVGs**: use `*Icon` named imports from `lucide-react`. Mark leading/trailing glyphs in buttons with `data-icon="inline-start"` / `"inline-end"` for optical padding. Give every icon-only button an `aria-label`. Use `BrandIcon` with named exports from `@ridemountainpig/svgl-react` for third-party logos. Note that `Button` applies `opacity-80` to child `<svg>` elements unless an explicit `opacity-*` class (e.g. `opacity-100`) is set — add `opacity-100` to custom progress rings or charts placed inside a button.
+- **Motion & accessibility**: transition named properties (`transition-colors`, `transition-[box-shadow,background-color]`) at `duration-150`/`200`; keep springs bounce-free (`bounce: 0`); fall back to an opacity fade under `useReducedMotion()` / `motion-reduce:`.
+- **Localization**: read `locale` from `useLocale()` for `Intl` formatting and provide optional label override props for component-specific strings. Only add shared UI strings to `packages/ui/src/components/locale-provider.tsx` (keep `en` and `zh-CN` keys identical).
+- **Logical alignment**: prefer `text-start`/`text-end`, `ps-*`/`pe-*`, `ms-*`/`me-*`, and `rtl:-scale-x-100` on directional chevrons and arrows.
+- **Hit targets**: keep compact icons/checkboxes visually crisp while extending hit area to at least 24px via `relative after:absolute after:-inset-1` when needed.
+
+## Registering a component in PaneUI
+
+1. Add the source under `packages/ui/src/components/<name>.tsx` (LF line endings) and export it in `packages/ui/package.json`.
+2. Add the item entry in `packages/registry/registry.json` with:
+   - `dependencies` (npm packages like `class-variance-authority`, `lucide-react`)
+   - `registryDependencies` (`@paneui/theme` plus any composed sibling items such as `@paneui/button`, `@paneui/popover`, `@paneui/progress`, `@paneui/locale-provider`)
+   - `meta: { category, group }` matching the 4 catalog categories (`Components`, `Blocks`, `Charts`, `Templates`) and their sidebar subgroup.
+3. Add documentation and demos:
+   - Main demo at `apps/docs/registry/examples/<name>-demo.tsx`, registered in `apps/docs/components/docs/demos.tsx`.
+   - Optional named examples under `apps/docs/registry/examples/<name>/<id>.tsx` (auto-discovered by `pnpm docs:gen`).
+   - Page definition at `apps/docs/content/docs/<name>.ts` matching `ComponentDoc` (`apps/docs/lib/doc-types.ts`) with bilingual `{ en, zh }` copy and consumer-facing `@/components/ui/<name>` imports in `usage.imports`.
+   - One-line localized summary in `apps/docs/lib/doc-summaries.ts`.
+4. Regenerate and verify:
+   ```bash
+   pnpm docs:gen && pnpm registry:build
+   pnpm exec eslint <changed-files>
+   pnpm typecheck && pnpm registry:test && pnpm test:locales && pnpm test:labels
+   pnpm build && pnpm docs:md:audit
+   ```

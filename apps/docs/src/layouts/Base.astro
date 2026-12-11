@@ -9,7 +9,8 @@ import "@/styles/globals.css"
 import { siteLocaleScript } from "@/lib/site-locale-script"
 import { packageManagerScript } from "@/components/docs/package-manager-script"
 import { themeScript } from "@/components/docs/theme-script"
-import { ogImageSize } from "@paneui/ui/components/og-image"
+
+const OG_IMAGE_SIZE = { width: 1200, height: 630 }
 
 type Props = {
   /** Page title; rendered as "Title · PaneUI" unless `absoluteTitle`. */
@@ -40,8 +41,8 @@ const ogUrl = `${site}${base}/og.png`
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogUrl} />
-    <meta property="og:image:width" content={String(ogImageSize.width)} />
-    <meta property="og:image:height" content={String(ogImageSize.height)} />
+    <meta property="og:image:width" content={String(OG_IMAGE_SIZE.width)} />
+    <meta property="og:image:height" content={String(OG_IMAGE_SIZE.height)} />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:alt" content="PaneUI — React components" />
     <meta name="twitter:card" content="summary_large_image" />
