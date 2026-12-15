@@ -5,8 +5,8 @@ import ComponentDocPage, {
   type DocExampleData,
   type VariantData,
 } from "@/components/pages/component-doc-page"
-import { docNav, highlight, languageOf, siteNavGroups } from "@/lib/build"
-import { docSources, demoFile, getItem, getItems, isTemplateItem, readSource } from "@/lib/docs"
+import { docNav, languageOf } from "@/lib/build"
+import { demoFile, docSources, getItem, getItems, isTemplateItem } from "@/lib/docs"
 import { docsContent } from "@/content/docs/index.generated"
 import type { ComponentDoc } from "@/lib/doc-types"
 import { english } from "@/lib/site-copy"
@@ -26,49 +26,40 @@ const item = found
 const doc: ComponentDoc | undefined = docsContent[name]
 const isTemplate = isTemplateItem(item.name)
 
-const read = (file: string) => readSource(file)
-
 const usageFile = demoFile(name)
-const usageSource = read(usageFile)
 const demoLanguage = languageOf(usageFile)
 
-const examples: DocExampleData[] = await Promise.all(
-  (doc?.examples ?? []).map(async (ex) => {
-    const source = read(`apps/docs/registry/examples/${name}/${ex.id}.tsx`)
-    return { id: ex.id, title: ex.title, description: ex.description, html: await highlight(source, "tsx") }
-  })
-)
+const examples: DocExampleData[] = (doc?.examples ?? []).map((ex) => ({
+  id: ex.id,
+  title: ex.title,
+  description: ex.description,
+}))
 
-const variants: VariantData[] = await Promise.all(
-  variantsOf(name).map(async ({ name: vName, label }) => {
-    const vItem = getItem(vName)
-    if (!vItem) throw new Error(`Unknown variant: ${vName}`)
-    const vDoc: ComponentDoc | undefined = docsContent[vName]
-    const vDemoFile = demoFile(vName)
-    const vDemoLanguage = languageOf(vDemoFile)
-    return {
-      item: {
-        name: vItem.name,
-        title: vItem.title,
-        summary: vItem.summary,
-        category: vItem.category,
-        dependencies: vItem.dependencies,
-        registryDependencies: vItem.registryDependencies,
-      },
-      label,
-      doc: vDoc,
-      examples: await Promise.all(
-        (vDoc?.examples ?? []).map(async (ex) => ({
-          id: ex.id,
-          title: ex.title,
-          description: ex.description,
-          html: await highlight(read(`apps/docs/registry/examples/${vName}/${ex.id}.tsx`), "tsx"),
-        }))
-      ),
-      demo: { html: await highlight(read(vDemoFile), vDemoLanguage), filename: `${vName}-demo.tsx`, language: vDemoLanguage },
-    }
-  })
-)
+const variants: VariantData[] = variantsOf(name).map(({ name: vName, label }) => {
+  const vItem = getItem(vName)
+  if (!vItem) throw new Error(`Unknown variant: ${vName}`)
+  const vDoc: ComponentDoc | undefined = docsContent[vName]
+  const vDemoFile = demoFile(vName)
+  const vDemoLanguage = languageOf(vDemoFile)
+  return {
+    item: {
+      name: vItem.name,
+      title: vItem.title,
+      summary: vItem.summary,
+      category: vItem.category,
+      dependencies: vItem.dependencies,
+      registryDependencies: vItem.registryDependencies,
+    },
+    label,
+    doc: vDoc,
+    examples: (vDoc?.examples ?? []).map((ex) => ({
+      id: ex.id,
+      title: ex.title,
+      description: ex.description,
+    })),
+    demo: { filename: `${vName}-demo.tsx`, language: vDemoLanguage },
+  }
+})
 
 const data: ComponentDocData = {
   item: {
@@ -84,9 +75,9 @@ const data: ComponentDocData = {
   doc,
   examples,
   variants,
-  demo: { html: await highlight(usageSource, demoLanguage), filename: `${name}-demo.tsx`, language: demoLanguage },
+  demo: { filename: `${name}-demo.tsx`, language: demoLanguage },
 }
-const site = { pathname: Astro.url.pathname, groups: siteNavGroups() }
+const site = { pathname: Astro.url.pathname }
 ---
 
 <Base title={item.title} description={english(item.summary)}>

@@ -1,12 +1,11 @@
 ---
 import Base from "@/src/layouts/Base.astro"
 import DocsTemplateRoute, { type DocsTemplateData } from "@/components/pages/templates/docs-route"
-import { siteNavGroups } from "@/lib/build"
 
 const data: DocsTemplateData = { layout: "docs" }
-const site = { pathname: Astro.url.pathname, groups: siteNavGroups() }
+const site = { pathname: Astro.url.pathname }
 ---
 
-<Base title="Docs template">
+<Base chrome="bare" title="Docs template">
   <DocsTemplateRoute client:load site={site} data={data} />
 </Base>

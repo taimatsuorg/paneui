@@ -1,7 +1,7 @@
 ---
 import Base from "@/src/layouts/Base.astro"
 import CliPage, { type CliData } from "@/components/pages/cli-page"
-import { docNav, highlight, siteNavGroups } from "@/lib/build"
+import { docNav, highlight } from "@/lib/build"
 import { REGISTRY_NAME, REGISTRY_URL } from "@/lib/site-constants"
 
 const ns = `@${REGISTRY_NAME}`
@@ -27,7 +27,7 @@ const data: CliData = {
   },
   itemFilename: itemUrl.replace(/^https?:\/\//, ""),
 }
-const site = { pathname: Astro.url.pathname, groups: siteNavGroups() }
+const site = { pathname: Astro.url.pathname }
 ---
 
 <Base title="CLI & registry">

@@ -1,6 +1,9 @@
 "use client"
 
 import * as React from "react"
+import { navigate, transitionEnabledOnThisPage } from "astro:transitions/client"
+
+import { prefetchPage } from "@/lib/client-nav"
 
 /*
  * Minimal next/navigation for the Astro site. Each page island is wrapped in <PathnameProvider>
@@ -40,20 +43,28 @@ export function PathnameProvider({ pathname, children }: { pathname: string; chi
   return <PathnameContext.Provider value={stripBase(pathname)}>{children}</PathnameContext.Provider>
 }
 
-export function usePathname(): string {
-  const ctx = React.useContext(PathnameContext)
-  if (ctx != null) return ctx
-  return typeof window === "undefined" ? "/" : stripBase(window.location.pathname)
+function subscribeLocation(cb: () => void) {
+  window.addEventListener("popstate", cb)
+  document.addEventListener("astro:after-swap", cb)
+  return () => {
+    window.removeEventListener("popstate", cb)
+    document.removeEventListener("astro:after-swap", cb)
+  }
 }
 
-function subscribe(cb: () => void) {
-  window.addEventListener("popstate", cb)
-  return () => window.removeEventListener("popstate", cb)
+export function usePathname(): string {
+  const ctx = React.useContext(PathnameContext)
+  const live = React.useSyncExternalStore(
+    subscribeLocation,
+    () => stripBase(window.location.pathname),
+    () => ctx ?? "/"
+  )
+  return ctx ?? live
 }
 
 export function useSearchParams(): URLSearchParams {
   const search = React.useSyncExternalStore(
-    subscribe,
+    subscribeLocation,
     () => window.location.search,
     () => ""
   )
@@ -66,15 +77,27 @@ export function useParams<T extends Record<string, string>>(): T {
 
 type NavigateOptions = { scroll?: boolean }
 
+function go(href: string, history: "push" | "replace") {
+  const target = withBase(href)
+  if (typeof window === "undefined") return
+  if (transitionEnabledOnThisPage()) {
+    void navigate(target, { history })
+  } else if (history === "replace") {
+    window.location.replace(target)
+  } else {
+    window.location.assign(target)
+  }
+}
+
 export function useRouter() {
   return React.useMemo(
     () => ({
-      push: (href: string, ...[]: [NavigateOptions?]) => window.location.assign(withBase(href)),
-      replace: (href: string, ...[]: [NavigateOptions?]) => window.location.replace(withBase(href)),
+      push: (href: string, ...[]: [NavigateOptions?]) => go(href, "push"),
+      replace: (href: string, ...[]: [NavigateOptions?]) => go(href, "replace"),
       back: () => window.history.back(),
       forward: () => window.history.forward(),
       refresh: () => window.location.reload(),
-      prefetch: (...[]: [string]) => {},
+      prefetch: (href: string) => prefetchPage(href),
     }),
     []
   )
@@ -85,6 +108,6 @@ export function notFound(): never {
 }
 
 export function redirect(href: string): never {
-  if (typeof window !== "undefined") window.location.replace(withBase(href))
+  if (typeof window !== "undefined") go(href, "replace")
   throw new Error(`NEXT_REDIRECT ${href}`)
 }

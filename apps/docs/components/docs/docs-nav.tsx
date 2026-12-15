@@ -20,7 +20,7 @@ import { Badge } from "@paneui/ui/components/badge"
 import { GUIDE_PAGES } from "./docs-pages"
 import { isNew } from "./whats-new"
 
-export type NavItem = { name: string; title: string; description: Localized; group?: string }
+export type NavItem = { name: string; title: string; description?: Localized; group?: string }
 export type NavGroup = { category: string; items: NavItem[] }
 
 /** Strip trailing slash so "/docs/button/" and "/docs/button" match identically. */
@@ -154,7 +154,15 @@ export function DocsNav({
   const activeRef = React.useRef<HTMLAnchorElement>(null)
 
   React.useEffect(() => {
-    activeRef.current?.scrollIntoView({ block: "nearest" })
+    const el = activeRef.current
+    if (!el) return
+    const scroller = el.closest('[data-slot="docs-sidebar-scroll"]')
+    if (scroller) {
+      const elRect = el.getBoundingClientRect()
+      const scRect = scroller.getBoundingClientRect()
+      if (elRect.top >= scRect.top && elRect.bottom <= scRect.bottom) return
+    }
+    el.scrollIntoView({ block: "nearest" })
   }, [pathname, activeTab])
 
   const navLink = (href: string, title: string, badge?: React.ReactNode) => {

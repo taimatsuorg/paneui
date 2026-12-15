@@ -1,11 +1,10 @@
 ---
 import Base from "@/src/layouts/Base.astro"
 import AgentWorkspaceTemplateRoute from "@/components/pages/templates/agent-workspace-route"
-import { siteNavGroups } from "@/lib/build"
 
-const site = { pathname: Astro.url.pathname, groups: siteNavGroups() }
+const site = { pathname: Astro.url.pathname }
 ---
 
-<Base fullscreen title="Agent Workspace template">
+<Base chrome="bare" fullscreen title="Agent Workspace template">
   <AgentWorkspaceTemplateRoute client:load site={site} />
 </Base>

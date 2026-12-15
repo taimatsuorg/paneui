@@ -1,12 +1,12 @@
 ---
 import Base from "@/src/layouts/Base.astro"
 import LandingRoute from "@/components/pages/landing-route"
-import { siteNavGroups } from "@/lib/build"
 
-const site = { pathname: Astro.url.pathname, groups: siteNavGroups() }
+const site = { pathname: Astro.url.pathname }
 ---
 
 <Base
+  chrome="home"
   title="PaneUI — React components for app interfaces"
   absoluteTitle
   description="React components for app interfaces. The source lands in your app."

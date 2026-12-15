@@ -1,7 +1,7 @@
 ---
 import Base from "@/src/layouts/Base.astro"
 import StylingPage, { type StylingData } from "@/components/pages/styling-page"
-import { docNav, highlightAll, siteNavGroups } from "@/lib/build"
+import { docNav, highlightAll } from "@/lib/build"
 
 const SNIPPETS = {
   override: `:root {
@@ -27,7 +27,7 @@ const data: StylingData = {
   nav: docNav("/docs/styling", ["components/pages/styling-page.tsx", "packages/tokens/styles/globals.css"]),
   code: await highlightAll(SNIPPETS, "css"),
 }
-const site = { pathname: Astro.url.pathname, groups: siteNavGroups() }
+const site = { pathname: Astro.url.pathname }
 ---
 
 <Base
