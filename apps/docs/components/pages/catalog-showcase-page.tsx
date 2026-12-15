@@ -5,7 +5,6 @@ import Link from "next/link"
 
 import { CheckIcon, CopyIcon, Maximize2Icon } from "lucide-react"
 import { LazyDemo } from "@/components/docs/lazy-demo"
-import { useCatalogRoute } from "@/components/docs/site-shell"
 import { TemplatePreview } from "@/components/docs/template-preview"
 import { isNew } from "@/components/docs/whats-new"
 import { SiteRoot, type SiteProps } from "@/components/site/site-root"
@@ -144,23 +143,14 @@ function CatalogCard({
 }
 
 function CatalogShowcaseContent({
-  initialCategory,
-  initialItems,
+  category,
+  items,
 }: {
-  initialCategory: CatalogCategory
-  initialItems: GalleryItem[]
+  category: CatalogCategory
+  items: GalleryItem[]
 }) {
   const t = useT()
   const label = (text: string) => t(siteCopy(text))
-  const routeCtx = useCatalogRoute()
-  const category = routeCtx?.category ?? initialCategory
-
-  const items = React.useMemo<GalleryItem[]>(() => {
-    if (category === initialCategory) return initialItems
-    const match = routeCtx?.groups.find((g) => g.category === category)
-    return match ? match.items.map((i) => ({ name: i.name, title: i.title, group: i.group ?? category })) : initialItems
-  }, [category, initialCategory, initialItems, routeCtx?.groups])
-
   const [selectedGroup, setSelectedGroup] = React.useState<string>("All")
 
   React.useEffect(() => {
@@ -246,7 +236,7 @@ export default function CatalogShowcasePage({
 }) {
   return (
     <SiteRoot {...site}>
-      <CatalogShowcaseContent initialCategory={category} initialItems={items} />
+      <CatalogShowcaseContent category={category} items={items} />
     </SiteRoot>
   )
 }

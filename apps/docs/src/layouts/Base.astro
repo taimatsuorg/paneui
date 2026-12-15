@@ -1,14 +1,19 @@
 ---
 /*
- * Document shell for every page (the Next root layout's <html>, <head> and metadata).
- * The page body is one React island rendered into the default slot.
+ * Document shell for every page.
+ * Docs and catalog routes mount a persistent <DocsChrome transition:persist="docs-chrome" />
+ * beside `<main>` and use Astro's <ClientRouter /> so navigations swap only `<main>` without
+ * full reloads, sidebar remounts, or scroll resets.
  */
 import "@/styles/fonts.css"
 import "@/styles/globals.css"
 
-import { siteLocaleScript } from "@/lib/site-locale-script"
+import { ClientRouter } from "astro:transitions"
+
+import { DocsChrome, HomeChrome } from "@/components/docs/site-shell"
 import { packageManagerScript } from "@/components/docs/package-manager-script"
 import { themeScript } from "@/components/docs/theme-script"
+import { siteLocaleScript } from "@/lib/site-locale-script"
 
 const OG_IMAGE_SIZE = { width: 1200, height: 630 }
 
@@ -20,17 +25,31 @@ type Props = {
   noindex?: boolean
   /** A full-viewport app page (a template shell) that never scrolls the document: no reserved scrollbar gutter. */
   fullscreen?: boolean
+  /** Layout chrome: persistent docs sidebar (`docs`), full-bleed home (`home`), or bare (`bare`). */
+  chrome?: "docs" | "home" | "bare"
 }
 
-const { title, absoluteTitle = false, description = "React components you own and edit.", noindex = false, fullscreen = false } = Astro.props
+const {
+  title,
+  absoluteTitle = false,
+  description = "React components you own and edit.",
+  noindex = false,
+  fullscreen = false,
+  chrome = "docs",
+} = Astro.props
 const fullTitle = !title ? "PaneUI" : absoluteTitle ? title : `${title} · PaneUI`
 const base = import.meta.env.BASE_URL.replace(/\/+$/, "")
 const site = new URL(import.meta.env.SITE ?? "https://paneui.dev").origin
 const ogUrl = `${site}${base}/og.png`
+const useClientRouter = chrome !== "bare"
 ---
 
 <!doctype html>
-<html lang="en" data-fullscreen={fullscreen ? "" : undefined}>
+<html
+  lang="en"
+  data-fullscreen={fullscreen ? "" : undefined}
+  transition:animate={useClientRouter ? "none" : undefined}
+>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -47,11 +66,41 @@ const ogUrl = `${site}${base}/og.png`
     <meta property="og:image:alt" content="PaneUI — React components" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={ogUrl} />
+    {useClientRouter && <ClientRouter fallback="swap" />}
     <script is:inline set:html={siteLocaleScript} />
     <script is:inline set:html={packageManagerScript} />
     <script is:inline set:html={themeScript} />
+    {useClientRouter && (
+      <script>
+        import { initClientNav } from "@/lib/client-nav"
+        initClientNav()
+      </script>
+    )}
   </head>
   <body class="antialiased">
-    <slot />
+    {chrome === "docs" ? (
+      <div data-slot="docs-shell" class="flex min-h-dvh flex-col bg-shell text-foreground md:flex-row">
+        <DocsChrome client:load transition:persist="docs-chrome" initialPathname={Astro.url.pathname} />
+        <div class="flex min-w-0 flex-1 flex-col">
+          <main
+            id="main"
+            class="flex-1 overflow-x-clip bg-surface-recessed shadow-raised md:my-1.5 md:me-1.5 md:rounded-3xl"
+          >
+            <slot />
+          </main>
+        </div>
+      </div>
+    ) : chrome === "home" ? (
+      <div data-slot="docs-shell" class="flex min-h-dvh flex-col bg-shell text-foreground md:flex-row">
+        <HomeChrome client:idle />
+        <div class="flex min-w-0 flex-1 flex-col">
+          <main id="main" class="min-h-dvh w-full">
+            <slot />
+          </main>
+        </div>
+      </div>
+    ) : (
+      <slot />
+    )}
   </body>
 </html>

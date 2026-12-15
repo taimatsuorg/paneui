@@ -1,7 +1,7 @@
 ---
 import Base from "@/src/layouts/Base.astro"
 import InstallationPage, { type InstallationData } from "@/components/pages/installation-page"
-import { docNav, highlight, siteNavGroups } from "@/lib/build"
+import { docNav, highlight } from "@/lib/build"
 import { REGISTRY_NAME, REGISTRY_URL } from "@/lib/site-constants"
 
 const USAGE = `import { Button } from "@/components/ui/button"
@@ -15,7 +15,7 @@ const data: InstallationData = {
   nav: docNav("/docs/installation", ["components/pages/installation-page.tsx"]),
   code: { config: await highlight(config, "json"), usage: await highlight(USAGE, "tsx") },
 }
-const site = { pathname: Astro.url.pathname, groups: siteNavGroups() }
+const site = { pathname: Astro.url.pathname }
 ---
 
 <Base title="Installation">

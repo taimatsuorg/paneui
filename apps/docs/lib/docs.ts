@@ -57,8 +57,17 @@ export const REGISTRY_NAME = registry.name
 export const SITE_URL = process.env.SITE_URL || registry.homepage
 export const REGISTRY_URL = `${SITE_URL}/r/{name}.json`
 
+let itemsCache: DocItem[] | undefined
+let itemsByNameCache: Map<string, DocItem> | undefined
+let pageItemsCache: DocItem[] | undefined
+let groupsCache: { category: Category; items: DocItem[] }[] | undefined
+let navGroupsCache: { category: Category; items: DocItem[] }[] | undefined
+let sequenceCache: DocsPageRef[] | undefined
+const lastUpdatedCache = new Map<string, Date | undefined>()
+
 export function getItems(): DocItem[] {
-  return registry.items
+  if (itemsCache) return itemsCache
+  itemsCache = registry.items
     // Accent presets (theme-blue, …) are installable but documented on the Installation page, not as their own pages.
     .filter((item) => !(item as { meta?: { hidden?: boolean } }).meta?.hidden)
     .map((item) => {
@@ -83,16 +92,21 @@ export function getItems(): DocItem[] {
       }
     })
     .sort((a, b) => ORDER.indexOf(a.category) - ORDER.indexOf(b.category))
+  itemsByNameCache = new Map(itemsCache.map((item) => [item.name, item]))
+  return itemsCache
 }
 
 /** Items that have their own page: every item but the variants documented on a host page (lib/doc-merges.ts). */
 export function getPageItems() {
-  return getItems().filter((i) => !(i.name in MERGES))
+  pageItemsCache ??= getItems().filter((i) => !(i.name in MERGES))
+  return pageItemsCache
 }
 
 export function getGroups() {
+  if (groupsCache) return groupsCache
   const items = getPageItems()
-  return ORDER.map((category) => ({ category, items: items.filter((i) => i.category === category) })).filter((g) => g.items.length > 0)
+  groupsCache = ORDER.map((category) => ({ category, items: items.filter((i) => i.category === category) })).filter((g) => g.items.length > 0)
+  return groupsCache
 }
 
 /**
@@ -100,7 +114,7 @@ export function getGroups() {
  * The gallery keeps the curated registry order instead.
  */
 export function getNavGroups() {
-  return getGroups().map((g) => {
+  navGroupsCache ??= getGroups().map((g) => {
     const order = SUBGROUP_ORDER[g.category] ?? []
     const rank = (group: string) => {
       const idx = order.indexOf(group)
@@ -111,10 +125,12 @@ export function getNavGroups() {
       items: [...g.items].sort((a, b) => rank(a.group) - rank(b.group) || a.title.localeCompare(b.title)),
     }
   })
+  return navGroupsCache
 }
 
 export function getItem(name: string) {
-  return getItems().find((i) => i.name === name)
+  if (!itemsByNameCache) getItems()
+  return itemsByNameCache!.get(name)
 }
 
 export function readSource(file: string) {
@@ -133,10 +149,11 @@ export type DocsPageRef = { href: string; title: string; section: string }
  * Blocks (A–Z inside each). Drives the prev/next cards.
  */
 export function getDocsSequence(): DocsPageRef[] {
-  return [
+  sequenceCache ??= [
     ...GUIDE_PAGES.map((p) => ({ href: p.href, title: p.title, section: "Getting started" })),
     ...getNavGroups().flatMap((g) => g.items.map((i) => ({ href: `/docs/${i.name}`, title: i.title, section: g.category }))),
   ]
+  return sequenceCache
 }
 
 export function getPrevNext(href: string) {
@@ -151,8 +168,13 @@ export function getPrevNext(href: string) {
  * leaves the date out.
  */
 export function lastUpdated(paths: string[]): Date | undefined {
+  const key = paths.join("\u0000")
+  if (lastUpdatedCache.has(key)) return lastUpdatedCache.get(key)
   const existing = paths.filter((p) => fs.existsSync(repoPath(p)))
-  if (existing.length === 0) return undefined
+  if (existing.length === 0) {
+    lastUpdatedCache.set(key, undefined)
+    return undefined
+  }
   try {
     const out = execFileSync("git", ["log", "-1", "--format=%ct", "--", ...existing], {
       cwd: REPO_ROOT,
@@ -161,8 +183,11 @@ export function lastUpdated(paths: string[]): Date | undefined {
       timeout: 5000,
     }).trim()
     const seconds = Number(out)
-    return out && Number.isFinite(seconds) ? new Date(seconds * 1000) : undefined
+    const date = out && Number.isFinite(seconds) ? new Date(seconds * 1000) : undefined
+    lastUpdatedCache.set(key, date)
+    return date
   } catch {
+    lastUpdatedCache.set(key, undefined)
     return undefined
   }
 }

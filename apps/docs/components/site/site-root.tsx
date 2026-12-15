@@ -1,29 +1,37 @@
 "use client"
 
-import type * as React from "react"
-
+import * as React from "react"
 import { PathnameProvider } from "next/navigation"
-import type { NavGroup } from "@/components/docs/docs-nav"
-import { RouteShell } from "@/components/site/route-shell"
+
+import { ThemeSync } from "@/components/docs/theme-sync"
+import { useSiteLocale } from "@/lib/site-locale"
+import { LocaleProvider } from "@paneui/ui/components/locale-provider"
 import { ToastProvider } from "@paneui/ui/components/toast"
 import { TooltipProvider } from "@paneui/ui/components/tooltip"
 
-export type SiteProps = { pathname: string; groups: NavGroup[] }
+export type SiteProps = { pathname: string }
 
 /**
- * Root of every page island: the providers the Next root layout used to give, plus the route
- * chrome (docs shell, or bare for the landing page, templates and /preview).
- * Each Astro page renders exactly one island: `<XxxPage client:load site={site} data={data} />`,
- * and XxxPage wraps its content in <SiteRoot {...site}>.
+ * Lightweight provider root for each page content island. The outer docs shell and persistent
+ * sidebar live in Base.astro (`<DocsChrome transition:persist="docs-chrome" />`) so navigations
+ * swap only `<main>` without remounting the sidebar or re-serializing nav groups into HTML.
  */
-export function SiteRoot({ pathname, groups, children }: SiteProps & { children: React.ReactNode }) {
+export function SiteRoot({ pathname, children }: SiteProps & { children: React.ReactNode }) {
+  const locale = useSiteLocale()
+  React.useEffect(() => {
+    document.documentElement.lang = locale === "zh" ? "zh-CN" : "en"
+  }, [locale])
+
   return (
     <PathnameProvider pathname={pathname}>
-      <ToastProvider>
-        <TooltipProvider>
-          <RouteShell groups={groups}>{children}</RouteShell>
-        </TooltipProvider>
-      </ToastProvider>
+      <LocaleProvider locale={locale}>
+        <ToastProvider>
+          <TooltipProvider>
+            <ThemeSync />
+            {children}
+          </TooltipProvider>
+        </ToastProvider>
+      </LocaleProvider>
     </PathnameProvider>
   )
 }

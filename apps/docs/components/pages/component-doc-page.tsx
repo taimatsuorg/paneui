@@ -4,12 +4,11 @@ import { T, type Localized } from "@/lib/site-locale"
 
 import * as React from "react"
 
-import { demos } from "@/components/docs/demos"
+import { getDemo, getExample } from "@/components/docs/demos"
 import { categorySlug } from "@/components/docs/category-icons"
 import { DocHeading } from "@/components/docs/doc-heading"
 import { Inline } from "@/components/docs/doc-inline"
 import { DocFooter, DocHeader, DocLayout } from "@/components/docs/doc-layout"
-import { examples as exampleComponents } from "@/components/docs/examples.generated"
 import { InstallCommand } from "@/components/docs/install-command"
 import { LocalizedText } from "@/components/docs/localized"
 import { PreviewCodeCard } from "@/components/docs/preview-code-card"
@@ -18,6 +17,7 @@ import { SiteRoot, type SiteProps } from "@/components/site/site-root"
 import { variantAnchor } from "@/lib/doc-merges"
 import type { ComponentDoc, DocNav, PartDoc } from "@/lib/doc-types"
 import { REGISTRY_NAME } from "@/lib/site-constants"
+import { withBase } from "@/shims/next-navigation"
 import type { OutlineItem } from "@paneui/ui/components/outline"
 import { Card } from "@paneui/ui/components/card"
 import {
@@ -41,8 +41,8 @@ export type DocItemData = {
   registryDependencies: string[]
 }
 
-/** One docs example: its id, localized title and optional description, and highlighted source. */
-export type DocExampleData = { id: string; title: Localized; description?: Localized; html: string }
+/** One docs example: its id and localized title and optional description. */
+export type DocExampleData = { id: string; title: Localized; description?: Localized; html?: string }
 
 /** A variant documented on its host component page. */
 export type VariantData = {
@@ -50,7 +50,7 @@ export type VariantData = {
   label: Localized
   doc?: ComponentDoc
   examples: DocExampleData[]
-  demo: { html: string; filename: string; language: string }
+  demo: { html?: string; filename: string; language: string }
 }
 
 /** Everything built in src/pages/docs/[name].astro. */
@@ -61,7 +61,26 @@ export type ComponentDocData = {
   doc?: ComponentDoc
   examples: DocExampleData[]
   variants: VariantData[]
-  demo: { html: string; filename: string; language: string }
+  demo: { html?: string; filename: string; language: string }
+}
+
+type CodeBundle = {
+  demo: string
+  examples: Record<string, string>
+  variants: Record<string, { demo: string; examples: Record<string, string> }>
+}
+
+const codeBundleCache = new Map<string, Promise<CodeBundle | null>>()
+
+function loadCodeBundle(name: string): Promise<CodeBundle | null> {
+  let pending = codeBundleCache.get(name)
+  if (!pending) {
+    pending = fetch(withBase(`/code/${name}.json`))
+      .then((res) => (res.ok ? (res.json() as Promise<CodeBundle>) : null))
+      .catch(() => null)
+    codeBundleCache.set(name, pending)
+  }
+  return pending
 }
 
 function templateRoute(name: string, id: string) {
@@ -215,7 +234,8 @@ function ApiSection({ doc, parts }: { doc?: ComponentDoc; parts: PartDoc[] }) {
 export default function ComponentDocPage({ site, data }: { site: SiteProps; data: ComponentDocData }) {
   const { item, doc, isTemplate } = data
   const name = item.name
-  const Demo = demos[name]
+  const Demo = getDemo(name)
+  const getBundle = React.useCallback(() => loadCodeBundle(name), [name])
 
   const variantApis = data.variants.filter((v) => (v.doc?.api.length ?? 0) > 0 || Boolean(v.doc?.baseUi))
   const hasHostApi = (doc?.api.length ?? 0) > 0 || Boolean(doc?.baseUi)
@@ -272,11 +292,12 @@ export default function ComponentDocPage({ site, data }: { site: SiteProps; data
           }
           previewClassName={isTemplate ? "min-h-0 p-2 md:p-3" : undefined}
           codeHtml={data.demo.html}
+          loadCodeHtml={data.demo.html ? undefined : () => getBundle().then((b) => b?.demo ?? "")}
           templateHref={isTemplate ? `${BASE_PATH}/templates/${name}/` : undefined}
         />
 
-        {data.examples.map((ex) => {
-          const ExDemo = exampleComponents[`${name}/${ex.id}`]
+        {data.examples.map((ex, idx) => {
+          const ExDemo = getExample(`${name}/${ex.id}`)
           const tplRoute = isTemplate ? templateRoute(name, ex.id) : undefined
           return (
             <section key={ex.id} className="flex flex-col gap-3">
@@ -289,6 +310,7 @@ export default function ComponentDocPage({ site, data }: { site: SiteProps; data
                 </p>
               )}
               <PreviewCodeCard
+                lazy={idx >= 1}
                 preview={
                   tplRoute ? (
                     <TemplatePreview name={`${name}/${ex.id}`} path={tplRoute} height={460} hideFooter />
@@ -298,6 +320,7 @@ export default function ComponentDocPage({ site, data }: { site: SiteProps; data
                 }
                 previewClassName={isTemplate ? "min-h-0 p-2 md:p-3" : undefined}
                 codeHtml={ex.html}
+                loadCodeHtml={ex.html ? undefined : () => getBundle().then((b) => b?.examples[ex.id] ?? "")}
                 templateHref={tplRoute ? `${BASE_PATH}${tplRoute}` : undefined}
               />
             </section>
@@ -305,7 +328,7 @@ export default function ComponentDocPage({ site, data }: { site: SiteProps; data
         })}
 
         {data.variants.map((v) => {
-          const VDemo = demos[v.item.name]
+          const VDemo = getDemo(v.item.name)
           const vSummary = v.doc?.summary ?? v.item.summary
           return (
             <section key={v.item.name} className="flex flex-col gap-5">
@@ -319,10 +342,15 @@ export default function ComponentDocPage({ site, data }: { site: SiteProps; data
                 <InstallCommand args={`add @${REGISTRY_NAME}/${v.item.name}`} />
               </div>
 
-              <PreviewCodeCard preview={VDemo ? <VDemo /> : null} codeHtml={v.demo.html} />
+              <PreviewCodeCard
+                lazy
+                preview={VDemo ? <VDemo /> : null}
+                codeHtml={v.demo.html}
+                loadCodeHtml={v.demo.html ? undefined : () => getBundle().then((b) => b?.variants[v.item.name]?.demo ?? "")}
+              />
 
               {v.examples.map((ex) => {
-                const VExDemo = exampleComponents[`${v.item.name}/${ex.id}`]
+                const VExDemo = getExample(`${v.item.name}/${ex.id}`)
                 return (
                   <div key={ex.id} className="flex flex-col gap-3 pt-2">
                     <DocHeading as="h3" id={`example-${v.item.name}-${ex.id}`}>
@@ -333,7 +361,14 @@ export default function ComponentDocPage({ site, data }: { site: SiteProps; data
                         <Inline text={ex.description} />
                       </p>
                     )}
-                    <PreviewCodeCard preview={VExDemo ? <VExDemo /> : null} codeHtml={ex.html} />
+                    <PreviewCodeCard
+                      lazy
+                      preview={VExDemo ? <VExDemo /> : null}
+                      codeHtml={ex.html}
+                      loadCodeHtml={
+                        ex.html ? undefined : () => getBundle().then((b) => b?.variants[v.item.name]?.examples[ex.id] ?? "")
+                      }
+                    />
                   </div>
                 )
               })}

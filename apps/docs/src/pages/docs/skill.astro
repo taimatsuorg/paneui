@@ -3,7 +3,7 @@ import fs from "node:fs"
 
 import Base from "@/src/layouts/Base.astro"
 import SkillPage, { type SkillData } from "@/components/pages/skill-page"
-import { docNav, highlight, highlightAll, siteNavGroups } from "@/lib/build"
+import { docNav, highlight, highlightAll } from "@/lib/build"
 import { repoPath } from "@/lib/repo-path"
 
 const skill = fs.readFileSync(repoPath(".agents/skills/paneui-design/SKILL.md"), "utf8")
@@ -135,7 +135,7 @@ const data: SkillData = {
   skillHtml: await highlight(skill, "markdown"),
   code: await highlightAll(SNIPPETS, "tsx"),
 }
-const site = { pathname: Astro.url.pathname, groups: siteNavGroups() }
+const site = { pathname: Astro.url.pathname }
 ---
 
 <Base

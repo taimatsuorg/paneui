@@ -4,7 +4,7 @@ import * as React from "react"
 
 import { cn } from "@paneui/ui/lib/utils"
 
-import { demos } from "./demos"
+import { getDemo } from "./demos"
 import { galleryHeights } from "./gallery-heights"
 
 /** Mount a little before the card scrolls in… */
@@ -35,7 +35,7 @@ export function LazyDemo({
   fit?: number
   className?: string
 }) {
-  const Demo = demos[name]
+  const Demo = getDemo(name)
   const ref = React.useRef<HTMLDivElement>(null)
   const [mounted, setMounted] = React.useState(eager)
   const [held, setHeld] = React.useState<number | null>(null)

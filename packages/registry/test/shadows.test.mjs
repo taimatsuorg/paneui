@@ -509,20 +509,26 @@ test("refactored docs shell uses unified search, scrolling Bento hero home, in-s
     assert.match(siteSearch, new RegExp(label))
   }
 
-  const routeShell = fs.readFileSync(path.join(root, "apps/docs/components/site/route-shell.tsx"), "utf8")
-  assert.doesNotMatch(routeShell, /pathname === "\/templates"/)
-  assert.match(routeShell, /pathname\.startsWith\("\/templates\/"\)/)
+  const baseAstro = fs.readFileSync(path.join(root, "apps/docs/src/layouts/Base.astro"), "utf8")
+  assert.match(baseAstro, /\bClientRouter\b/)
+  assert.match(baseAstro, /transition:persist="docs-chrome"/)
+  assert.match(baseAstro, /\bbg-surface-recessed\b/)
+  assert.match(baseAstro, /chrome === "home"/)
+
+  const previewPage = fs.readFileSync(path.join(root, "apps/docs/src/pages/preview.astro"), "utf8")
+  assert.match(previewPage, /chrome="bare"/)
+  const templatePage = fs.readFileSync(path.join(root, "apps/docs/src/pages/templates/agent-workspace.astro"), "utf8")
+  assert.match(templatePage, /chrome="bare"/)
+  const templatesCatalog = fs.readFileSync(path.join(root, "apps/docs/src/pages/templates.astro"), "utf8")
+  assert.doesNotMatch(templatesCatalog, /chrome="bare"/)
 
   const siteShell = fs.readFileSync(path.join(root, "apps/docs/components/docs/site-shell.tsx"), "utf8")
   assert.match(siteShell, /\bThemeSegmentedControl\b/)
-  assert.match(siteShell, /\bCommandPalette\b/)
+  assert.match(siteShell, /\bSiteCommandPalette\b/)
   assert.match(siteShell, /\bDocsQuickTabs\b/)
   assert.match(siteShell, /\btabHref\b/)
-  assert.match(siteShell, /\bprefetchRoute\b/)
-  assert.match(siteShell, /window\.history\.pushState/)
-  assert.match(siteShell, /\bbg-surface-recessed\b/)
-  assert.match(siteShell, /const isHome = pathname === "\/"/)
-  assert.match(siteShell, /\{!isHome && \(/)
+  assert.match(siteShell, /\bprefetchPage\b/)
+  assert.match(siteShell, /\bHomeChrome\b/)
 
   const landingPage = fs.readFileSync(path.join(root, "apps/docs/components/landing/landing-page.tsx"), "utf8")
   for (const token of ["PaneuiLogo", "InstallCommand", "Get started", "home-bento-backdrop", "home-hero-controls", "data-bento-dir"]) {
@@ -666,7 +672,8 @@ test("template doc page omits Open template button, docs block uses showcase/ins
 
 test("command group tab bar loads lazily-isolated demos, paints before hydration, and snaps without initial slide", () => {
   const demos = fs.readFileSync(path.join(root, "apps/docs/components/docs/demos.tsx"), "utf8")
-  assert.match(demos, /dynamic\(\(\) => import\(/)
+  assert.match(demos, /dynamic\(async \(\) =>/)
+  assert.match(demos, /virtual:docs-demos/)
   assert.doesNotMatch(demos, /^import\s+\w+Demo\s+from\s+["']@\/registry\/examples\//m)
 
   const tabs = fs.readFileSync(path.join(root, "packages/ui/src/components/tabs.tsx"), "utf8")
