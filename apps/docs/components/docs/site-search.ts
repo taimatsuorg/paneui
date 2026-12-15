@@ -100,7 +100,7 @@ export function useSiteSearchItems(groups: NavGroup[]): CommandPaletteItem[] {
           label: i.title,
           group: label(g.category),
           icon: categoryIcons[g.category],
-          keywords: [i.name, t(i.description)],
+          keywords: i.description ? [i.name, t(i.description)] : [i.name],
           onSelect: go(`/docs/${i.name}`),
         }))
       ),

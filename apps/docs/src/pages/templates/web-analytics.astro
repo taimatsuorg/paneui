@@ -1,11 +1,10 @@
 ---
 import Base from "@/src/layouts/Base.astro"
 import WebAnalyticsTemplateRoute from "@/components/pages/templates/web-analytics-route"
-import { siteNavGroups } from "@/lib/build"
 
-const site = { pathname: Astro.url.pathname, groups: siteNavGroups() }
+const site = { pathname: Astro.url.pathname }
 ---
 
-<Base fullscreen title="Web Analytics screen">
+<Base chrome="bare" fullscreen title="Web Analytics screen">
   <WebAnalyticsTemplateRoute client:load site={site} />
 </Base>

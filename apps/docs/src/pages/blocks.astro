@@ -1,9 +1,9 @@
 ---
 import Base from "@/src/layouts/Base.astro"
 import CatalogShowcasePage from "@/components/pages/catalog-showcase-page"
-import { componentsGalleryData, siteNavGroups } from "@/lib/build"
+import { componentsGalleryData } from "@/lib/build"
 
-const site = { pathname: Astro.url.pathname, groups: siteNavGroups() }
+const site = { pathname: Astro.url.pathname }
 const items = componentsGalleryData().groups.find((g) => g.category === "Blocks")?.items ?? []
 ---
 
