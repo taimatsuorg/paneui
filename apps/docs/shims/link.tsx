@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { withBase } from "./navigation"
+import { withBase } from "./navigation-path"
 
 type LinkProps = React.ComponentProps<"a">
 

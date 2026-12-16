@@ -208,7 +208,7 @@ function CommandGroup({
     <div
       data-slot="command-group"
       data-storage-key={storageKey}
-      className={cn("frame-2xl frame-p-1 overflow-hidden bg-surface-sunken text-ui text-card-foreground shadow-border", className)}
+      className={cn("frame-tab-track frame-p-1 overflow-hidden bg-surface-sunken text-ui text-card-foreground shadow-border", className)}
       {...props}
     >
       <Tabs value={active.value} onValueChange={(v) => select(String(v))} className="gap-1">

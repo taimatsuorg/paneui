@@ -1302,7 +1302,7 @@ function AppShellSidebarQuickTab({ icon, label, active = false, className, ...pr
       data-slot="app-shell-sidebar-quick-tab"
       data-active={active || undefined}
       className={cn(
-        "flex shrink-0 cursor-pointer items-center justify-center rounded-inner-or-sm text-ui font-medium transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-ring [&_svg]:size-4 [&_svg]:shrink-0",
+        "flex shrink-0 cursor-pointer items-center justify-center rounded-tab text-ui font-medium transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-ring [&_svg]:size-4 [&_svg]:shrink-0",
         showLabel ? "h-8 gap-1.5 px-2.5" : "size-8",
         active ? activeBg : "text-muted-foreground hover:bg-fill-hover hover:text-foreground",
         className

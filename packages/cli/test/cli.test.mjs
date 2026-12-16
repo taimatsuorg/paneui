@@ -204,13 +204,24 @@ describe("commands", () => {
     assert.equal(r.code, 0, r.stderr)
     assert.equal(r.calls.length, 0, "dry run must not call shadcn")
     assert.match(r.stdout, /Found 3 more in the project: button, card, blog/)
-    assert.match(r.stderr, /Templates skipped.*blog/)
+    assert.doesNotMatch(r.stderr, /Templates skipped/)
     assert.match(r.stdout, /~ button\n\s+~ components\/ui\/button\.tsx \+1 -1/)
     assert.match(r.stdout, /= card up to date/)
+    assert.match(r.stdout, /= blog up to date/)
     assert.doesNotMatch(r.stdout, /donut-chart/)
     const cmds = r.stdout.split("Would run")[1]
-    assert.match(cmds, /add \S+\/theme\.json \S+\/button\.json \S+\/card\.json --overwrite --yes/)
+    assert.match(cmds, /add \S+\/theme\.json \S+\/button\.json \S+\/card\.json \S+\/blog\.json --overwrite --yes/)
     assert.match(cmds, /add \S+\/icons-custom\.json --overwrite --yes/)
+  })
+
+  test("update --no-templates leaves installed templates and their routes untouched", async () => {
+    const cwd = project({ files: { "app/blog/page.tsx": "export default function Page() {\n  return <main>Blog</main>\n}\n" } })
+    const r = await run(["update", "--dry-run", "--no-templates", "-r", registry.base], { cwd })
+    assert.equal(r.code, 0, r.stderr)
+    assert.equal(r.calls.length, 0)
+    assert.match(r.stderr, /Templates skipped by --no-templates: blog/)
+    const cmds = r.stdout.split("Would run")[1]
+    assert.doesNotMatch(cmds, /\/blog\.json/)
   })
 
   test("update --yes reinstalls recorded items in order and ignores legacy accent entries", async () => {

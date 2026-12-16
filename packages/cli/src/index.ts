@@ -87,22 +87,30 @@ const commands: Record<string, Command> = {
   },
   update: {
     usage: "update",
-    summary: "Reinstall the theme and every installed item with --overwrite",
+    summary: "Reinstall the theme, every installed item and template with --overwrite",
     options: {
       "theme-only": { type: "boolean" },
       "dry-run": { type: "boolean" },
       yes: { type: "boolean", short: "y" },
       templates: { type: "boolean" },
+      "no-templates": { type: "boolean" },
       "no-detect": { type: "boolean" },
     },
     help: [
       "    --dry-run         Show what would change and the commands, write nothing",
       "    --theme-only      Only reinstall the theme",
       "-y, --yes             Skip the confirmation",
-      "    --templates       Also reinstall page templates (replaces their routes)",
+      "    --no-templates    Leave installed page templates and their routes untouched",
       `    --no-detect       Only items recorded in ${LOCKFILE}`,
     ],
-    run: (_p, v) => update({ ...v, themeOnly: v["theme-only"], dryRun: v["dry-run"], detect: !v["no-detect"] } as never),
+    run: (_p, v) =>
+      update({
+        ...v,
+        themeOnly: v["theme-only"],
+        dryRun: v["dry-run"],
+        templates: !v["no-templates"],
+        detect: !v["no-detect"],
+      } as never),
   },
   theme: {
     usage: "theme",

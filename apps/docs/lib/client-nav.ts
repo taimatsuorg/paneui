@@ -1,4 +1,4 @@
-import { withBase } from "@/shims/navigation"
+import { withBase } from "@/shims/navigation-path"
 
 type CachedPage = {
   promise: Promise<FetchedPage | null>
@@ -73,23 +73,17 @@ function preloadIslandScripts(html: string) {
   }
 }
 
-function fetchPageHtml(key: string, highPriority: boolean): Promise<FetchedPage | null> {
-  const existing = getFreshEntry(key)
-  if (existing) return existing.promise
-
-  const init: RequestInit & { priority?: "high" | "low" } = highPriority ? { priority: "high" } : { priority: "low" }
-  const promise = fetch(key, init)
+function requestPage(key: string, highPriority: boolean, cache?: RequestCache): Promise<FetchedPage | null> {
+  const init: RequestInit & { priority?: "high" | "low" } = {
+    ...(highPriority ? { priority: "high" } : { priority: "low" }),
+    ...(cache ? { cache } : {}),
+  }
+  return fetch(key, init)
     .then(async (res) => {
-      if (!res.ok) {
-        pageCache.delete(key)
-        return null
-      }
+      if (!res.ok) return null
       const contentType = res.headers.get("content-type") ?? ""
       const mediaType = contentType.split(";", 1)[0].trim()
-      if (mediaType !== "text/html" && mediaType !== "application/xhtml+xml") {
-        pageCache.delete(key)
-        return null
-      }
+      if (mediaType !== "text/html" && mediaType !== "application/xhtml+xml") return null
       const html = await res.text()
       preloadIslandScripts(html)
       return {
@@ -98,10 +92,20 @@ function fetchPageHtml(key: string, highPriority: boolean): Promise<FetchedPage 
         mediaType,
       }
     })
-    .catch(() => {
-      pageCache.delete(key)
-      return null
-    })
+    .catch(() => null)
+}
+
+function fetchPageHtml(key: string, highPriority: boolean): Promise<FetchedPage | null> {
+  // Never cache HTML in dev: a transformed source/HMR edit must show on the next navigation.
+  if (import.meta.env.DEV) return requestPage(key, highPriority, "no-store")
+
+  const existing = getFreshEntry(key)
+  if (existing) return existing.promise
+
+  const promise = requestPage(key, highPriority).then((page) => {
+    if (!page) pageCache.delete(key)
+    return page
+  })
 
   pageCache.set(key, { promise, ts: Date.now() })
   evictIfNeeded()
@@ -114,6 +118,8 @@ function fetchPageHtml(key: string, highPriority: boolean): Promise<FetchedPage 
  */
 export function prefetchPage(href: string, opts?: { highPriority?: boolean }) {
   if (typeof window === "undefined" || !navigator.onLine) return
+  // Dev always fetches live HTML on navigation; warming pages would only create stale snapshots.
+  if (import.meta.env.DEV) return
   const highPriority = opts?.highPriority ?? false
   if (!highPriority && isSlowConnection()) return
   const resolved = href.startsWith("/") ? withBase(href) : href
