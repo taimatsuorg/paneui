@@ -735,12 +735,12 @@ test("styling page merges colors/radius/typography/shadows, skill drops checker 
   assert.match(themeToggle, /layoutId=\{thumbId\}[\s\S]{0,200}\brounded-inner\b/)
 })
 
-test("docs chunk names sanitize filter-list tokens and next/dynamic shim isolates failed module loads", () => {
+test("docs chunk names sanitize filter-list tokens and dynamic shim isolates failed module loads", () => {
   const astroCfg = fs.readFileSync(path.join(root, "apps/docs/astro.config.mjs"), "utf8")
   assert.match(astroCfg, /\bsanitizeChunkNames\b/)
   assert.match(astroCfg, /consent/)
 
-  const dynShim = fs.readFileSync(path.join(root, "apps/docs/shims/next-dynamic.tsx"), "utf8")
+  const dynShim = fs.readFileSync(path.join(root, "apps/docs/shims/dynamic.tsx"), "utf8")
   assert.match(dynShim, /\bDynamicErrorBoundary\b/)
   assert.match(dynShim, /catch\s*\{/)
 })

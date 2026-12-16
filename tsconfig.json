@@ -7,22 +7,12 @@
       ],
       "@paneui/ui/*": [
         "./packages/ui/src/*"
-      ],
-      "next/link": [
-        "./apps/docs/shims/next-link.tsx"
-      ],
-      "next/navigation": [
-        "./apps/docs/shims/next-navigation.tsx"
-      ],
-      "next/dynamic": [
-        "./apps/docs/shims/next-dynamic.tsx"
       ]
     }
   },
   "include": [
     "apps/docs/**/*.ts",
     "apps/docs/**/*.tsx",
-    "apps/docs/.next/types/**/*.ts",
     "packages/ui/src/**/*.ts",
     "packages/ui/src/**/*.tsx",
     "packages/core/src/**/*.ts",
@@ -33,7 +23,6 @@
   "exclude": [
     "node_modules",
     "apps/docs/node_modules",
-    "apps/docs/.next/cache",
     "apps/docs/out",
     "tooling/scripts/fixtures",
     "tooling/scripts/icon-sheet.tsx"

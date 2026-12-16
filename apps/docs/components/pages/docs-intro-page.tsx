@@ -1,6 +1,6 @@
 "use client"
 
-import Link from "next/link"
+import Link from "@/shims/link"
 
 import { ArrowRightIcon } from "lucide-react"
 import { categoryIcons, categorySlug } from "@/components/docs/category-icons"

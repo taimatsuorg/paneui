@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import Link from "next/link"
+import Link from "@/shims/link"
 
 import { ArrowRightIcon, CheckIcon, ChevronRightIcon, FileCode2Icon, FolderIcon, SearchIcon, SparklesIcon } from "lucide-react"
 import { GithubLogo, PaneuiLogo } from "@/components/brand/paneui-logo"

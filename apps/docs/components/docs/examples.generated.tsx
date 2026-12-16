@@ -2,7 +2,7 @@
 "use client"
 
 import type * as React from "react"
-import dynamic from "next/dynamic"
+import dynamic from "@/shims/dynamic"
 
 export const examples: Record<string, React.ComponentType> = {
   "accordion/basic": dynamic(() => import("@/registry/examples/accordion/basic"), { ssr: false }),

@@ -1,6 +1,7 @@
 import { dirname } from "path";
 import { fileURLToPath } from "url";
 import { FlatCompat } from "@eslint/eslintrc";
+import jsxA11y from "eslint-plugin-jsx-a11y";
 import { plugin as shadcn } from "@shadcn/lint";
 
 const __filename = fileURLToPath(import.meta.url);
@@ -146,7 +147,6 @@ const designSystemRules = [
   {
     files: ["**/*.{ts,tsx}"],
     settings: {
-      next: { rootDir: fileURLToPath(new URL("./apps/docs/", import.meta.url)) },
       shadcn: {
         ui: ["@paneui/ui/components", "@paneui/ui/blocks"],
         componentImports: ["^lucide-react$"],
@@ -345,13 +345,11 @@ const paneuiPlugin = { rules: { "concentric-radius": concentricRadius } };
 
 const eslintConfig = [
   {
-    // `next lint` ignored these implicitly; `eslint .` needs them spelled out.
     ignores: [
-      "**/.next/**",
+      "**/.astro/**",
       "**/out/**",
       "**/public/**",
       "**/node_modules/**",
-      "**/next-env.d.ts",
       // The desktop example: its own install and toolchain.
       "apps/desktop/**",
       // Build output of the workspace packages.
@@ -362,13 +360,30 @@ const eslintConfig = [
       "agent/**",
     ],
   },
-  ...compat.extends("next/core-web-vitals", "next/typescript"),
+  ...compat.extends(
+    "plugin:react/recommended",
+    "plugin:react-hooks/recommended",
+    "plugin:@typescript-eslint/recommended"
+  ),
   {
-    // @shadcn/lint: register the plugin. eslint-config-next already sets up
-    // the TypeScript/JSX parser for these files, so no parser override here.
     files: ["**/*.{js,jsx,ts,tsx,mjs,cjs}"],
-    settings: { next: { rootDir: fileURLToPath(new URL("./apps/docs/", import.meta.url)) } },
-    plugins: { shadcn: shadcnPlugin, paneui: paneuiPlugin },
+    languageOptions: {
+      parserOptions: { ecmaFeatures: { jsx: true } },
+    },
+    settings: { react: { version: "detect" } },
+    plugins: { "jsx-a11y": jsxA11y, shadcn: shadcnPlugin, paneui: paneuiPlugin },
+    rules: {
+      "react/no-unknown-property": "off",
+      "react/react-in-jsx-scope": "off",
+      "react/prop-types": "off",
+      "react/jsx-no-target-blank": "off",
+      "jsx-a11y/alt-text": ["warn", { elements: ["img"], img: ["Image"] }],
+      "jsx-a11y/aria-props": "warn",
+      "jsx-a11y/aria-proptypes": "warn",
+      "jsx-a11y/aria-unsupported-elements": "warn",
+      "jsx-a11y/role-has-required-aria-props": "warn",
+      "jsx-a11y/role-supports-aria-props": "warn",
+    },
   },
   ...designSystemRules,
   {
@@ -379,11 +394,6 @@ const eslintConfig = [
     // The docs site's own utilities live in apps/docs/styles/globals.css, outside the theme the rule reads.
     files: ["apps/docs/components/**/*.{ts,tsx}"],
     rules: { "shadcn/no-unknown-classes": ["error", { message: messages.unknown, allow: ["tile", "tile-label", "signal-lamp", "doc-code"] }] },
-  },
-  {
-    // The share card is rendered to SVG at build time, never served as a page image.
-    files: ["packages/ui/src/components/og-image.tsx"],
-    rules: { "@next/next/no-img-element": "off" },
   },
 ];
 

@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import Link from "next/link"
+import Link from "@/shims/link"
 import { navGroups } from "virtual:docs-nav"
 
 import { SearchIcon } from "lucide-react"

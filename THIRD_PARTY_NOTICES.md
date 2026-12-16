@@ -89,23 +89,6 @@ licensed under the Apache License, Version 2.0 (https://www.apache.org/licenses/
 It is installed from npm as a dependency and not vendored or modified; the package ships no
 NOTICE file. Its full license text is in `node_modules/@pierre/diffs/LICENSE.md`.
 
-## @paper-design/shaders and @paper-design/shaders-react (runtime dependencies of `shader-background`)
-
-The `shader-background` item draws its animated backgrounds with `@paper-design/shaders-react`,
-which builds on `@paper-design/shaders` (https://shaders.paper.design). `cover-art` loads
-`shader-background` on demand for `renderer="shader"`; `og-image` does not use either package.
-Both are installed from npm as dependencies and not vendored or modified. They are licensed
-under the Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0); the full
-license text is in each package's `LICENSE` file. Both packages ship this NOTICE file:
-
-```
-Paper Shaders
-Copyright 2026 Paper
-
-Powered by Paper Shaders:
-https://shaders.paper.design
-```
-
 ## Blobatar (generated avatars)
 
 `registry/base-nova/ui/generated-avatar.tsx` (and the `avatar-generator` registry item) draws its
@@ -214,14 +197,6 @@ Pinca and contributors) and a PTY binding that users install themselves: `node-p
 (c) 2016 Daniel Imms, (c) 2018-present Microsoft Corporation) or its prebuilt fork
 `@homebridge/node-pty-prebuilt-multiarch` (MIT, same notices). Neither binding is a dependency of
 this repository and no code from them is vendored.
-
-
-## @monaco-editor/react and the editor it loads (used by the `vscode` template)
-
-The `vscode` template depends on `@monaco-editor/react` (https://github.com/suren-atoyan/monaco-react,
-MIT; Copyright (c) 2018 Suren Atoyan), which loads `monaco-editor` (https://github.com/microsoft/monaco-editor,
-MIT; Copyright (c) 2016 - present Microsoft Corporation) from the jsDelivr CDN at runtime. No code from
-either is vendored in this repository.
 
 ## SVGL and @ridemountainpig/svgl-react (brand logos)
 

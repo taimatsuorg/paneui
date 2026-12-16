@@ -32,7 +32,7 @@ function ClaudeMark() {
   )
 }
 
-const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? ""
+const BASE_PATH = import.meta.env.BASE_URL.replace(/\/+$/, "")
 
 /** Absolute URL of a site path on the host the page is served from. */
 const absolute = (p: string) => new URL(`${BASE_PATH}${p}`, window.location.origin).toString()

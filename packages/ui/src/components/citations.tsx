@@ -169,7 +169,7 @@ function CitationFavicon({
       {source.icon ? (
         source.icon
       ) : showImg ? (
-        // eslint-disable-next-line @next/next/no-img-element -- remote favicon; design-check-ignore media-outline -- favicons are transparent marks, a frame would box them
+        // design-check-ignore media-outline -- favicons are transparent marks, a frame would box them
         <img
           src={src}
           alt=""

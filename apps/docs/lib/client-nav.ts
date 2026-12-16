@@ -1,4 +1,4 @@
-import { withBase } from "@/shims/next-navigation"
+import { withBase } from "@/shims/navigation"
 
 type CachedPage = {
   promise: Promise<FetchedPage | null>

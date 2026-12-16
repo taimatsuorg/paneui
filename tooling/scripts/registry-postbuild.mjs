@@ -89,7 +89,7 @@ console.log(`registry-postbuild: ${changed} items rewritten (dependencies → ${
     "",
     "## Getting started",
     "",
-    // Written after `next build` by scripts/gen-docs-md.mjs.
+    // Written after the site build by scripts/gen-docs-md.mjs.
     ...guides.map((g) => `- [${g.title}](${base}${mdOf(g.href)}): ${g.description}`),
     "",
   ]

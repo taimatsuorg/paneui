@@ -34,4 +34,3 @@ Static documentation site, single-column component pages, Bento overview, Markdo
 
 `pnpm build` runs the static build followed by `tooling/scripts/gen-docs-md.mjs` to emit Markdown copies under `out/docs/*.md`. Guide and Foundation pages are converted from HTML using markup hooks (`data-md-skip`, `data-md-text`, `data-md-only`, `data-md-after`, `data-md="links"`). Always verify zero issues with `pnpm docs:md:audit`.
 
-Note that `pnpm --filter @paneui/docs typecheck` reports pre-existing `TS2307` errors on `next`/`next/og` template routes under `registry/templates/next-og`; all docs shell and component files are expected to have zero TypeScript errors.

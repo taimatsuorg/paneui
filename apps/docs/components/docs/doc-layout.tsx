@@ -4,8 +4,8 @@ import { LocalizedDate, LocalizedText } from "./localized"
 import { useSiteLocale, type Localized } from "@/lib/site-locale"
 
 import * as React from "react"
-import Link from "next/link"
-import { useRouter } from "next/navigation"
+import Link from "@/shims/link"
+import { useRouter } from "@/shims/navigation"
 
 import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react"
 import { Outline, type OutlineItem } from "@paneui/ui/components/outline"

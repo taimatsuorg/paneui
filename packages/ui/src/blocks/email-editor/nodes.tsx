@@ -154,7 +154,6 @@ function ImageView({ node, selected }: ReactNodeViewProps) {
   return (
     <NodeViewWrapper data-type="email-image" className={cn("my-3 flex", alignClass[align])}>
       {src ? (
-        // eslint-disable-next-line @next/next/no-img-element -- user content inside the editor
         <img
           data-drag-handle
           src={src}
@@ -213,7 +212,6 @@ function LogoView({ node, selected }: ReactNodeViewProps) {
   return (
     <NodeViewWrapper data-type="email-logo" className={cn("my-2 flex", alignClass[align])}>
       {src ? (
-        // eslint-disable-next-line @next/next/no-img-element -- user content inside the editor
         <img
           data-drag-handle
           src={src}

@@ -1,7 +1,7 @@
 "use client"
 
 import type * as React from "react"
-import dynamic from "next/dynamic"
+import dynamic from "@/shims/dynamic"
 import { demoBucketLoaders } from "virtual:docs-demos"
 import { exampleGroupLoaders } from "virtual:docs-examples"
 

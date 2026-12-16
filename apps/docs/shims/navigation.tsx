@@ -6,9 +6,9 @@ import { navigate, transitionEnabledOnThisPage } from "astro:transitions/client"
 import { prefetchPage } from "@/lib/client-nav"
 
 /*
- * Minimal next/navigation for the Astro site. Each page island is wrapped in <PathnameProvider>
- * with the path Astro rendered, so usePathname() is identical on the server and in the browser.
- * Paths are returned without the base path and without the trailing slash (like Next).
+ * Lightweight navigation helpers for the Astro site. Each page island is wrapped in
+ * <PathnameProvider> with the path Astro rendered, so usePathname() is identical on the
+ * server and in the browser. Paths are returned without the base path or trailing slash.
  */
 
 const BASE = (import.meta.env.BASE_URL ?? "/").replace(/\/+$/, "")

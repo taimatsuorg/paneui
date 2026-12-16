@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { useRouter } from "next/navigation"
+import { useRouter } from "@/shims/navigation"
 
 import type { CommandPaletteItem } from "@paneui/ui/blocks/command-palette/command-palette"
 import { siteCopy } from "@/lib/site-copy"
