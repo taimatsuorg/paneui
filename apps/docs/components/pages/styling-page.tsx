@@ -231,6 +231,27 @@ const RADIUS_ROWS: { utility: string; token: string; computed: string; usedBy: L
   { utility: "rounded-3xl / rounded-shell", token: "--radius-3xl (--radius-max)", computed: "16px cap", usedBy: { en: "Dialog, Drawer, BottomSheet, CommandPalette, AppShell inset panel, Bento tiles", zh: "Dialog、Drawer、BottomSheet、CommandPalette、AppShell 主面板、Bento 卡片" } },
 ]
 
+const COMPONENT_TOKEN_ROWS: { token: string; utility: string; computed: string; usedBy: LocalizedCopy }[] = [
+  {
+    token: "--radius-tab",
+    utility: "rounded-tab",
+    computed: "8px (var(--radius))",
+    usedBy: { en: "Tabs default chips, CommandGroup tabs, AppShellSidebarQuickTab", zh: "Tabs 默认标签、CommandGroup 标签、AppShellSidebarQuickTab" },
+  },
+  {
+    token: "--radius-tab-track / --radius-tab-track-xs",
+    utility: "frame-tab-track / frame-tab-track-xs",
+    computed: "12px / 10px",
+    usedBy: { en: "Tabs default track and CommandGroup frame (tab radius + 4px / 2px inset)", zh: "Tabs 默认轨道与 CommandGroup 外框（标签圆角 + 4px / 2px 内缩）" },
+  },
+  {
+    token: "--select-item-gap",
+    utility: "not-first:mt-(--select-item-gap)",
+    computed: "2px (--spacing × 0.5)",
+    usedBy: { en: "Vertical gap between adjacent Select items", zh: "相邻 Select 项的垂直间距" },
+  },
+]
+
 const FONT_ROWS: { token: string; utility: string; family: string; usedBy: LocalizedCopy }[] = [
   {
     token: "--font-sans",
@@ -686,6 +707,30 @@ function StylingContent({ data }: { data: StylingData }) {
               <SimpleTableRow key={row.token}>
                 <SimpleTableCell variant="code">{row.utility}</SimpleTableCell>
                 <SimpleTableCell variant="code-muted">{row.token}</SimpleTableCell>
+                <SimpleTableCell variant="code-muted">{row.computed}</SimpleTableCell>
+                <SimpleTableCell>{t(row.usedBy)}</SimpleTableCell>
+              </SimpleTableRow>
+            ))}
+          </SimpleTableBody>
+        </SimpleTable>
+
+        <GuideH3 id="component-tokens">
+          <T en="Component geometry tokens" zh="组件几何变量" />
+        </GuideH3>
+        <SimpleTable>
+          <SimpleTableHeader>
+            <SimpleTableRow>
+              <SimpleTableHead>Token</SimpleTableHead>
+              <SimpleTableHead>Utility</SimpleTableHead>
+              <SimpleTableHead>Computed</SimpleTableHead>
+              <SimpleTableHead>Used by</SimpleTableHead>
+            </SimpleTableRow>
+          </SimpleTableHeader>
+          <SimpleTableBody>
+            {COMPONENT_TOKEN_ROWS.map((row) => (
+              <SimpleTableRow key={row.token}>
+                <SimpleTableCell variant="code">{row.token}</SimpleTableCell>
+                <SimpleTableCell variant="code">{row.utility}</SimpleTableCell>
                 <SimpleTableCell variant="code-muted">{row.computed}</SimpleTableCell>
                 <SimpleTableCell>{t(row.usedBy)}</SimpleTableCell>
               </SimpleTableRow>

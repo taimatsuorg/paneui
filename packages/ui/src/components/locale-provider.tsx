@@ -621,7 +621,6 @@ type LocaleLabels = {
   themeSystem: string
   themeCycle: (current: string, next: string) => string
   /* Art */
-  coverArt: string
   /* Editable table */
   columnN: (n: number) => string
   columnName: string
@@ -1390,7 +1389,6 @@ const en: LocaleLabels = {
   themeDark: "Dark",
   themeSystem: "System",
   themeCycle: (current, next) => `Theme: ${current}. Switch to ${next.toLowerCase()}`,
-  coverArt: "Abstract cover illustration",
   columnN: (n) => `Column ${n}`,
   columnName: "Column name",
   columnHeaderHint: "Enter renames, Alt plus arrow keys moves the column",
@@ -2149,7 +2147,6 @@ const zhCN: LocaleLabels = {
   themeDark: "深色",
   themeSystem: "跟随系统",
   themeCycle: (current, next) => `主题：${current}，切换到${next}`,
-  coverArt: "抽象封面插图",
   columnN: (n) => `第 ${n} 列`,
   columnName: "列名",
   columnHeaderHint: "按回车重命名，按 Alt 加方向键移动列",
@@ -2908,7 +2905,6 @@ const ja: LocaleLabels = {
   themeDark: "ダーク",
   themeSystem: "システム",
   themeCycle: (current, next) => `テーマ：${current}。${next}に切り替え`,
-  coverArt: "抽象的なカバーイラスト",
   columnN: (n) => `列 ${n}`,
   columnName: "列名",
   columnHeaderHint: "Enter で名前を変更、Alt＋矢印キーで列を移動",

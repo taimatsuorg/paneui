@@ -18,30 +18,6 @@ export const DOC_SUMMARIES: Record<string, Localized> = {
     "en": "Styles long-form text in docs, articles and chat messages.",
     "zh": "为长篇正文设置排版。"
   },
-  "theme-neutral": {
-    "en": "Accent preset that makes the primary colour black or white.",
-    "zh": "将主题色设为黑色或白色。"
-  },
-  "theme-blue": {
-    "en": "Accent preset that sets the primary colour to blue, the default.",
-    "zh": "将主题色设为蓝色。"
-  },
-  "theme-green": {
-    "en": "Accent preset that sets the primary colour to green.",
-    "zh": "将主题色设为绿色。"
-  },
-  "theme-orange": {
-    "en": "Accent preset that sets the primary colour to orange.",
-    "zh": "将主题色设为橙色。"
-  },
-  "theme-rose": {
-    "en": "Accent preset that sets the primary colour to rose.",
-    "zh": "将主题色设为玫瑰色。"
-  },
-  "theme-violet": {
-    "en": "Accent preset that sets the primary colour to violet.",
-    "zh": "将主题色设为紫色。"
-  },
   "fonts": {
     "en": "Fonts for interfaces, code and reading.",
     "zh": "为界面、代码和正文提供字体。"

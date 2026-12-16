@@ -13,7 +13,7 @@ export default {
 />`,
   },
   examples: [],
-  notes: [{ title: "In a sidebar", body: { en: "Put it in `SidebarHeader` and pass `collapsed={useSidebar().state === \"collapsed\"}` so it shrinks to the mark in the icon rail.", zh: "将其放在 `SidebarHeader` 中并传入 `collapsed={useSidebar().state === \"collapsed\"}`，以便它在图标栏中缩为标记。" } }],
+  notes: [{ title: "In a sidebar", body: { en: "Put it in `AppShellSidebarHeader` and pass `collapsed={useAppShell().state === \"collapsed\"}` so it shrinks to the mark in the icon rail.", zh: "将其放在 `AppShellSidebarHeader` 中并传入 `collapsed={useAppShell().state === \"collapsed\"}`，以便它在图标栏中缩为标记。" } }],
   api: [
     {
       name: "WorkspaceSwitcher",

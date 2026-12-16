@@ -40,11 +40,11 @@ export default {
     },
     {
       title: "Full screen",
-      body: { en: "A click opens the diagram in a dialog that fills the window. The wheel and a pinch zoom around the pointer, a drag pans, a click toggles 2x, and with the surface focused `+`, `-`, `0` and the arrow keys do the same. It shares its pan and zoom with Image Zoom.", zh: "点击后在铺满窗口的对话框中打开示意图。滚轮和双指以指针为中心缩放，拖动平移，单击切换 2 倍；表面获得焦点时，`+`、`-`、`0` 和方向键可完成同样操作。平移缩放与 Image Zoom 共用。" },
+      body: { en: "A click opens the diagram in a dialog that fills the window. The wheel and a pinch zoom around the pointer, a drag pans, a click toggles 2x, and with the surface focused `+`, `-`, `0` and the arrow keys do the same.", zh: "点击后在铺满窗口的对话框中打开示意图。滚轮和双指以指针为中心缩放，拖动平移，单击切换 2 倍；表面获得焦点时，`+`、`-`、`0` 和方向键可完成同样操作。" },
     },
     {
       title: "resolveThemeColors",
-      body: { en: "`resolveThemeColors(names, { element, background })` reads each token through the cascade (so accent presets and scoped themes apply), paints it over the background on a 1×1 canvas to flatten alpha, and returns `#rrggbb`. Names can be `primary`, `--primary` or any CSS colour. It returns an empty record on the server; call it again when the theme changes.", zh: "`resolveThemeColors(names, { element, background })` 通过层叠读取每个令牌（因此强调色预设和局部主题都会生效），在 1×1 画布上叠加到背景色以消除透明度，并返回 `#rrggbb`。名称可写作 `primary`、`--primary` 或任意 CSS 颜色。在服务端返回空对象；主题变化后需重新调用。" },
+      body: { en: "`resolveThemeColors(names, { element, background })` reads each token through the cascade (so custom accent overrides and scoped themes apply), paints it over the background on a 1×1 canvas to flatten alpha, and returns `#rrggbb`. Names can be `primary`, `--primary` or any CSS colour. It returns an empty record on the server; call it again when the theme changes.", zh: "`resolveThemeColors(names, { element, background })` 通过层叠读取每个令牌（因此自定义强调色和局部主题都会生效），在 1×1 画布上叠加到背景色以消除透明度，并返回 `#rrggbb`。名称可写作 `primary`、`--primary` 或任意 CSS 颜色。在服务端返回空对象；主题变化后需重新调用。" },
     },
     {
       title: "Mermaid",

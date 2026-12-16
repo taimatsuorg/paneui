@@ -34,8 +34,8 @@ export default {
     {
       title: "Placement and shape",
       body: {
-        en: "The bar joins the bottom stack, centred and above a consent card. Its corners follow the control radius and the buttons inside stay concentric, so radius presets reshape it with every other control. `placement=\"inline\"` renders it in place.",
-        zh: "横条加入底部堆叠，居中并位于同意卡片上方。其圆角跟随控件圆角，内部按钮保持同心，因此圆角预设会与其他控件一起改变它。`placement=\"inline\"` 则在原位置渲染。",
+        en: "The bar joins the bottom stack, centred and above a consent card. Its corners follow the control radius and the buttons inside stay concentric, so changing `--radius` reshapes it with every other control. `placement=\"inline\"` renders it in place.",
+        zh: "横条加入底部堆叠，居中并位于同意卡片上方。其圆角跟随控件圆角，内部按钮保持同心，因此更改 `--radius` 时会与其他控件一起改变它。`placement=\"inline\"` 则在原位置渲染。",
       },
     },
     {

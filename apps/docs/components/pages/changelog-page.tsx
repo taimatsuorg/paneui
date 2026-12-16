@@ -882,7 +882,7 @@ const ENTRIES: Entry[] = [
         are desktop only). On tablets it opens with the dock collapsed.
       </>,
       <>
-        <TextLink href="/docs/icon-rail">icon-rail</TextLink> gains <Code>orientation=&quot;horizontal&quot;</Code>;{" "}
+        <Code>icon-rail</Code> gains <Code>orientation=&quot;horizontal&quot;</Code>;{" "}
         <TextLink href="/docs/tab-strip">tab-strip</TextLink> scrolls instead of reordering on touch screens, with larger
         targets; the mode and effort pickers show only their glyph in a composer narrower than 28rem;{" "}
         <TextLink href="/docs/edited-files-card">edited-files-card</TextLink> no longer overlaps its buttons when narrow.
