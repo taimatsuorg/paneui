@@ -57,11 +57,11 @@ export default function InstallationPage({ site, data }: { site: SiteProps; data
       <GuideStep as="h2" n={2} id="install-the-theme" title="Install the theme">
         <p className="text-muted-foreground">
           <T
-            en="Every component reads the theme's tokens, so install it first, together with the icon set."
-            zh="每个组件都会读取主题的变量，所以请先安装主题，并一并安装图标集。"
+            en="Every component reads the theme's tokens, so install it first. Icons come from lucide-react with each component."
+            zh="每个组件都会读取主题的变量，所以请先安装主题。图标由各组件依赖的 lucide-react 提供。"
           />
         </p>
-        <InstallCommand args={`add @${REGISTRY_NAME}/theme @${REGISTRY_NAME}/icons`} />
+        <InstallCommand args={`add @${REGISTRY_NAME}/theme`} />
         <p className="text-muted-foreground">
           <T
             en={

@@ -35,7 +35,7 @@ export default {
     },
     {
       title: "Radius and surface",
-      body: { en: "The track follows the control radius and the thumb stays concentric inside it, so every radius preset applies. In a popover or menu, set `--reasoning-effort-surface: var(--popover)` so the track and tab sit on the same surface as their container. [Model Picker](/docs/model-picker)'s `ThinkingModelPicker` uses it under its list.", zh: "轨道跟随控件圆角，滑块在其中保持同心，所有圆角预设都适用。放在弹出层或菜单中时，设置 `--reasoning-effort-surface: var(--popover)`，让轨道和标签与容器同一底色。[Model Picker](/docs/model-picker) 的 `ThinkingModelPicker` 在列表下方使用它。" },
+      body: { en: "The track follows the control radius and the thumb stays concentric inside it, so custom `--radius` values apply. In a popover or menu, set `--reasoning-effort-surface: var(--popover)` so the track and tab sit on the same surface as their container. [Model Picker](/docs/model-picker)'s `ThinkingModelPicker` uses it under its list.", zh: "轨道跟随控件圆角，滑块在其中保持同心，所有自定义 `--radius` 值都适用。放在弹出层或菜单中时，设置 `--reasoning-effort-surface: var(--popover)`，让轨道和标签与容器同一底色。[Model Picker](/docs/model-picker) 的 `ThinkingModelPicker` 在列表下方使用它。" },
     },
   ],
   api: [

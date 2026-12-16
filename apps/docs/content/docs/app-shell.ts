@@ -180,10 +180,10 @@ export default {
       ],
     },
     {
-      name: "AppShellSwitcher / AppShellSwitcherItem",
+      name: "AppShellSwitcher",
       description: {
-        en: "Sidebar header workspace switcher with compact inline mode, trailing trigger slot, and two-line menu items.",
-        zh: "侧栏顶部工作区切换器，支持紧凑行内样式、右侧附带触发器插槽与双行下拉菜单项。",
+        en: "Sidebar header workspace switcher with compact inline mode and a trailing trigger slot.",
+        zh: "侧栏顶部工作区切换器，支持紧凑行内样式与右侧附带触发器插槽。",
       },
       extends: "button",
       props: [
@@ -192,6 +192,21 @@ export default {
         { name: "avatar", type: "ReactNode", required: true, description: { en: "Workspace logo mark.", zh: "工作区标志图标。" } },
         { name: "trailing", type: "ReactNode", description: { en: "Element aligned at the opposite edge of the expanded header row.", zh: "展开时显示在行末的附加操作（如折叠按钮）。" } },
         { name: "expandOnCollapsedClick", type: "boolean", default: "`trailing != null`", description: { en: "Clicking the collapsed mark expands the sidebar instead of opening the menu.", zh: "折叠态下点击标志时是否展开侧栏。" } },
+        { name: "side / align", type: "Menu side / align", default: `"bottom" / "start"`, description: { en: "Menu position relative to the trigger.", zh: "菜单相对触发器的位置。" } },
+      ],
+    },
+    {
+      name: "AppShellSwitcherItem",
+      description: {
+        en: "Two-line workspace option row inside an `AppShellSwitcher` menu, with an optional avatar and selected checkmark.",
+        zh: "`AppShellSwitcher` 菜单中的双行工作区选项，支持可选头像与选中勾选。",
+      },
+      extends: "MenuItem",
+      props: [
+        { name: "name", type: "ReactNode", required: true, description: { en: "Workspace title.", zh: "工作区名称。" } },
+        { name: "description", type: "ReactNode", description: { en: "Optional muted second line.", zh: "可选的弱化次行说明。" } },
+        { name: "avatar", type: "ReactNode", description: { en: "Optional workspace mark.", zh: "可选的工作区标志。" } },
+        { name: "selected", type: "boolean", default: "false", description: { en: "Shows the checkmark for the current workspace.", zh: "显示当前工作区的勾选标记。" } },
       ],
     },
     {
@@ -214,16 +229,35 @@ export default {
       ],
     },
     {
-      name: "AppShellSidebarGroup / AppShellSidebarFooter / AppShellSidebarWidget",
+      name: "AppShellSidebarGroup",
       description: {
-        en: "Navigation groups (`hideWhenCollapsed`), optional footer divider (`bordered`), and auto-hiding footer widgets.",
-        zh: "支持折叠隐藏的分组容器、可选分割线的底部区域与自动隐匿的底部小组件槽位。",
+        en: "Navigation group that can omit itself in collapsed icon-rail mode.",
+        zh: "支持在折叠图标栏模式下自动隐藏的导航分组。",
+      },
+      extends: "section",
+      props: [
+        { name: "hideWhenCollapsed", type: "boolean", default: "false", description: { en: "Omit this group when the sidebar is collapsed.", zh: "收起侧栏时自动隐藏该分组。" } },
+      ],
+    },
+    {
+      name: "AppShellSidebarFooter",
+      description: {
+        en: "Bottom sidebar stack with an optional expanded top divider.",
+        zh: "侧栏底部堆叠区域，展开时可选顶部分隔线。",
       },
       extends: "div",
       props: [
-        { name: "hideWhenCollapsed", type: "boolean", default: "false", description: { en: "Omit this `AppShellSidebarGroup` when the sidebar is collapsed.", zh: "收起侧栏时自动隐藏该分组。" } },
-        { name: "bordered", type: "boolean", default: "true", description: { en: "Draw the top separator rule on an expanded `AppShellSidebarFooter`.", zh: "展开态下是否在底部容器上方显示分隔线。" } },
+        { name: "bordered", type: "boolean", default: "true", description: { en: "Draw the top separator rule when expanded.", zh: "展开态下是否显示顶部分隔线。" } },
       ],
+    },
+    {
+      name: "AppShellSidebarWidget",
+      description: {
+        en: "Auxiliary footer block that hides automatically in collapsed icon-rail mode.",
+        zh: "辅助底部区块，折叠图标栏模式下自动隐藏。",
+      },
+      extends: "div",
+      props: [],
     },
     {
       name: "AppShellSidebarUser",

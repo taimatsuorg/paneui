@@ -12,7 +12,7 @@ export default {
 </UserMenu>`,
   },
   examples: [{ id: "compact", title: { en: "Compact", zh: "紧凑" },  }],
-  notes: [{ title: "In a sidebar", body: { en: "Put it in `SidebarFooter`; `collapsed` shows only the avatar in the icon rail. The menu opens upward by default (`side=\"top\"`).", zh: "将其放入 `SidebarFooter`；`collapsed` 时在图标栏中只显示头像。菜单默认向上打开（`side=\"top\"`）。" } }],
+  notes: [{ title: "In a sidebar", body: { en: "Put it in `AppShellSidebarFooter`; `collapsed` shows only the avatar in the icon rail. The menu opens upward by default (`side=\"top\"`).", zh: "将其放入 `AppShellSidebarFooter`；`collapsed` 时在图标栏中只显示头像。菜单默认向上打开（`side=\"top\"`）。" } }],
   api: [
     {
       name: "UserMenu",

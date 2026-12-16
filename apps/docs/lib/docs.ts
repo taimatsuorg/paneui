@@ -68,7 +68,6 @@ const lastUpdatedCache = new Map<string, Date | undefined>()
 export function getItems(): DocItem[] {
   if (itemsCache) return itemsCache
   itemsCache = registry.items
-    // Accent presets (theme-blue, …) are installable but documented on the Installation page, not as their own pages.
     .filter((item) => !(item as { meta?: { hidden?: boolean } }).meta?.hidden)
     .map((item) => {
       const i = item as typeof item & {
