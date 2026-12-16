@@ -198,15 +198,8 @@ export default defineConfig({
   devToolbar: { enabled: false },
   vite: {
     plugins: [tailwindcss(), docsVirtualModules(), sanitizeChunkNames()],
-    define: {
-      "process.env.NEXT_PUBLIC_BASE_PATH": JSON.stringify(basePath),
-    },
     resolve: {
       alias: [
-        // Registry templates are written for Next apps; on this site their Next imports map to small shims.
-        { find: /^next\/link$/, replacement: r("./shims/next-link.tsx") },
-        { find: /^next\/navigation$/, replacement: r("./shims/next-navigation.tsx") },
-        { find: /^next\/dynamic$/, replacement: r("./shims/next-dynamic.tsx") },
         { find: /^server-only$/, replacement: r("./shims/server-only.ts") },
         { find: /^@paneui\/ui\//, replacement: r("../../packages/ui/src/") },
         { find: /^@\//, replacement: r("./") },

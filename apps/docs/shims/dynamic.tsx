@@ -24,7 +24,7 @@ class DynamicErrorBoundary extends React.Component<
   }
 }
 
-/** next/dynamic on the Astro site. `ssr: false` renders `loading` (or nothing) until mounted in the browser. */
+/** Lazy client-only component loader. `ssr: false` renders `loading` (or nothing) until mounted in the browser. */
 export default function dynamic<P extends object>(loader: Loader<P>, options: Options = {}) {
   const Lazy = React.lazy(async () => {
     try {

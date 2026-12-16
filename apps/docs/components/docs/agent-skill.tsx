@@ -11,7 +11,7 @@ import { Button } from "@paneui/ui/components/button"
 import { CodeBlock } from "@paneui/ui/components/code-block"
 import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "@paneui/ui/components/collapsible"
 
-const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? ""
+const BASE_PATH = import.meta.env.BASE_URL.replace(/\/+$/, "")
 /**
  * Install command, copy/download and a collapsible preview of one of the repo's agent
  * skills. `SKILL.md` is served by src/pages/skills/<name>/SKILL.md.ts from .agents/skills/<name>/SKILL.md;

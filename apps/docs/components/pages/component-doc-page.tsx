@@ -17,7 +17,7 @@ import { SiteRoot, type SiteProps } from "@/components/site/site-root"
 import { variantAnchor } from "@/lib/doc-merges"
 import type { ComponentDoc, DocNav, PartDoc } from "@/lib/doc-types"
 import { REGISTRY_NAME } from "@/lib/site-constants"
-import { withBase } from "@/shims/next-navigation"
+import { withBase } from "@/shims/navigation"
 import type { OutlineItem } from "@paneui/ui/components/outline"
 import { Card } from "@paneui/ui/components/card"
 import {
@@ -29,7 +29,7 @@ import {
   SimpleTableRow,
 } from "@paneui/ui/components/simple-table"
 
-const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? ""
+const BASE_PATH = import.meta.env.BASE_URL.replace(/\/+$/, "")
 
 /** Subset of DocItem required by the client island. */
 export type DocItemData = {

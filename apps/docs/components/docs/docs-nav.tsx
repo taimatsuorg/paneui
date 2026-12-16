@@ -4,7 +4,7 @@ import { useT, type Localized } from "@/lib/site-locale"
 import { siteCopy } from "@/lib/site-copy"
 
 import * as React from "react"
-import Link from "next/link"
+import Link from "@/shims/link"
 
 import {
   AppWindowIcon,

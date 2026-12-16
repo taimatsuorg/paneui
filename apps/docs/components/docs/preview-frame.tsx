@@ -4,7 +4,7 @@ import { useT } from "@/lib/site-locale"
 import { siteCopy } from "@/lib/site-copy"
 
 import * as React from "react"
-import { useSearchParams } from "next/navigation"
+import { useSearchParams } from "@/shims/navigation"
 
 import { getDemo, getExample } from "./demos"
 import { ThemeSync } from "./theme-sync"

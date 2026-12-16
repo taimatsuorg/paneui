@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import Link from "next/link"
+import Link from "@/shims/link"
 
 import { CheckIcon, CopyIcon, Maximize2Icon } from "lucide-react"
 import { LazyDemo } from "@/components/docs/lazy-demo"

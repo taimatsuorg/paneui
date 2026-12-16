@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { PathnameProvider } from "next/navigation"
+import { PathnameProvider } from "@/shims/navigation"
 
 import { ThemeSync } from "@/components/docs/theme-sync"
 import { useSiteLocale } from "@/lib/site-locale"

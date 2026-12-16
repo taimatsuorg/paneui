@@ -9,7 +9,7 @@ import { Button } from "@paneui/ui/components/button"
 
 import { useFrameThemeSync } from "./theme-sync"
 
-const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? ""
+const BASE_PATH = import.meta.env.BASE_URL.replace(/\/+$/, "")
 /** Templates are previewed at a desktop viewport and scaled down to fit the card. */
 const VIEWPORT = 1440
 

@@ -8,7 +8,7 @@
 
 ## Checklist
 
-- [ ] Workspace `typecheck` passes (`@paneui/docs` has 19 pre-existing `next`/`next/og` template errors; see `docs/CONTRIBUTING.md`)
+- [ ] Workspace `typecheck` passes (`pnpm typecheck`)
 - [ ] `pnpm exec eslint <changed-files>` passes without errors or new warnings
 - [ ] `pnpm design:check` passes
 - [ ] `pnpm registry:build` run when registry items or icons changed
