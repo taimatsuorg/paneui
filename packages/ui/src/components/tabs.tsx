@@ -11,8 +11,8 @@ function Tabs({ className, ...props }: TabsPrimitive.Root.Props) {
 }
 
 // `default`: a flat grey track with one raised chip that slides to the active tab and resizes;
-// outer heights match Button (xs 24, sm 28, default 32, lg 36). The track is a frame on the control
-// radius with a 4px inset (2px at xs), so the chip stays concentric with it at every radius preset.
+// outer heights match Button (xs 24, sm 28, default 32, lg 36). Tracks derive their radius from
+// `--radius-tab-track` (tab radius + inset), so chips keep the default tab radius and stay concentric.
 // `underline`: tabs on a hairline with a sliding 2px bar; tabs take the full height.
 // `ghost`: no well and no line; the active tab gets a soft fill. For tab rows inside another
 // frame (a card header), where the parent supplies the edge.
@@ -32,9 +32,9 @@ const tabsListVariants = cva(
       size: { xs: "", sm: "", default: "", lg: "" },
     },
     compoundVariants: [
-      { variant: "default", size: "xs", className: "frame-control-sm frame-p-0.5" },
-      { variant: "default", size: "sm", className: "frame-control-md frame-p-1" },
-      { variant: "default", size: ["default", "lg"], className: "frame-control frame-p-1" },
+      { variant: "default", size: "xs", className: "frame-tab-track-xs frame-p-0.5" },
+      { variant: "default", size: "sm", className: "frame-tab-track frame-p-1" },
+      { variant: "default", size: ["default", "lg"], className: "frame-tab-track frame-p-1" },
     ],
     defaultVariants: { variant: "default", size: "default" },
   }

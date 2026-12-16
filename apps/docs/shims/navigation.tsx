@@ -5,37 +5,13 @@ import { navigate, transitionEnabledOnThisPage } from "astro:transitions/client"
 
 import { prefetchPage } from "@/lib/client-nav"
 
+import { stripBase, withBase } from "./navigation-path"
+
 /*
- * Lightweight navigation helpers for the Astro site. Each page island is wrapped in
+ * Lightweight navigation hooks for the Astro site. Each page island is wrapped in
  * <PathnameProvider> with the path Astro rendered, so usePathname() is identical on the
  * server and in the browser. Paths are returned without the base path or trailing slash.
  */
-
-const BASE = (import.meta.env.BASE_URL ?? "/").replace(/\/+$/, "")
-
-export function stripBase(pathname: string) {
-  let p = pathname
-  if (BASE && (p === BASE || p.startsWith(`${BASE}/`))) p = p.slice(BASE.length) || "/"
-  if (p.length > 1) p = p.replace(/\/+$/, "")
-  return p || "/"
-}
-
-function ensureTrailingSlash(href: string) {
-  const match = /^([^?#]*)(.*)$/.exec(href)
-  if (!match) return href
-  const [, pathname, suffix] = match
-  if (!pathname || pathname.endsWith("/") || /\/[^/]+\.[^/]+$/.test(pathname)) return href
-  return `${pathname}/${suffix}`
-}
-
-/** Adds the base path and trailing slash to a root-relative href (`/docs/x` → `/base/docs/x/`). */
-export function withBase(href: string) {
-  if (!href.startsWith("/") || href.startsWith("//")) return href
-  const normalized = ensureTrailingSlash(href)
-  if (!BASE) return normalized
-  if (normalized === BASE || normalized.startsWith(`${BASE}/`)) return normalized
-  return `${BASE}${normalized}`
-}
 
 const PathnameContext = React.createContext<string | null>(null)
 
@@ -71,10 +47,6 @@ export function useSearchParams(): URLSearchParams {
   return React.useMemo(() => new URLSearchParams(search), [search])
 }
 
-export function useParams<T extends Record<string, string>>(): T {
-  return {} as T
-}
-
 type NavigateOptions = { scroll?: boolean }
 
 function go(href: string, history: "push" | "replace") {
@@ -101,13 +73,4 @@ export function useRouter() {
     }),
     []
   )
-}
-
-export function notFound(): never {
-  throw new Error("NEXT_NOT_FOUND")
-}
-
-export function redirect(href: string): never {
-  if (typeof window !== "undefined") go(href, "replace")
-  throw new Error(`NEXT_REDIRECT ${href}`)
 }

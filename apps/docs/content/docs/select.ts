@@ -58,7 +58,7 @@ export default {
   notes: [
     {
       title: "Positioning",
-      body: { en: "By default the popup opens over the trigger with the selected item aligned to it (`alignItemWithTrigger`), like a native select. Set it to `false` to drop the list below instead.", zh: "默认情况下，弹出层在触发器上方打开，选中项与触发器对齐（`alignItemWithTrigger`），类似原生 select。将其设为 `false` 可将列表放在下方。" },
+      body: { en: "By default the popup drops below the trigger. Set `alignItemWithTrigger` to `true` to open over the trigger with the selected item aligned to it, like a native select.", zh: "默认情况下，弹出层向下展开。将 `alignItemWithTrigger` 设为 `true` 可让弹出层覆盖在触发器上，并使选中项与触发器对齐，类似原生 select。" },
     },
     {
       title: "Keyboard",
@@ -128,7 +128,7 @@ export default {
         {
           name: "alignItemWithTrigger",
           type: "boolean",
-          default: "true",
+          default: "false",
           description: { en: "Overlay the trigger so the selected item sits on top of it.", zh: "将弹出层覆盖在触发器上，使选中项位于其上方。" },
         },
       ],

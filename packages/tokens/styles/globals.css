@@ -164,6 +164,13 @@
   --radius-control-md: var(--control-radius-md, min(calc(var(--radius) * 0.75), 0.5rem));
   --radius-control-sm: var(--control-radius-sm, min(calc(var(--radius) * 0.5), 0.375rem));
 
+  /* Component geometry: default tab chips use the base radius; their tracks add the inset so the chips stay concentric. */
+  --radius-tab: var(--radius);
+  --radius-tab-track: calc(var(--radius-tab) + var(--spacing));
+  --radius-tab-track-xs: calc(var(--radius-tab) + var(--spacing) * 0.5);
+  /* Vertical gap between adjacent Select items, so selected and highlighted fills never touch. */
+  --select-item-gap: calc(var(--spacing) * 0.5);
+
   /* Shadow scale: xs a 1px ring, sm resting controls, md/lg floating menus, xl dialogs. */
   --shadow-xs: var(--shadow-border);
   --shadow-sm: var(--shadow-default);

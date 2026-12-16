@@ -184,7 +184,7 @@ export default function CliPage({ site, data }: { site: SiteProps; data: CliData
     { usage: "add <items...>", what: <T en={<>Adds items and records them in <Code>paneui.json</Code>.</>} zh={<>添加条目并记录在 <Code>paneui.json</Code> 中。</>} /> },
     { usage: "search [query]", what: <T en={<>Finds items by name, title, description or category. <Code>list</Code> shows them all.</>} zh={<>按名称、标题、描述或分类查找条目。<Code>list</Code> 会显示全部。</>} /> },
     { usage: "info <item>", what: <T en="Lists an item's dependencies and files, and where the files go." zh="列出条目的依赖和文件，以及文件的写入位置。" /> },
-    { usage: "update", what: <T en="Reinstalls the theme and every installed item." zh="重新安装主题和所有已安装条目。" /> },
+    { usage: "update", what: <T en="Reinstalls the theme, every installed item and template." zh="重新安装主题、所有已安装条目和模板。" /> },
     { usage: "theme", what: <T en={<>Reinstalls the unified theme. <Code>--list</Code> shows theme info.</>} zh={<>重新安装统一主题。<Code>--list</Code> 显示主题信息。</>} /> },
   ]
   return (
@@ -340,8 +340,8 @@ export default function CliPage({ site, data }: { site: SiteProps; data: CliData
         </SimpleTable>
         <p className="text-muted-foreground">
           <T
-            en={<><Code>update</Code> replaces files whole, so commit first and preview with <Code>--dry-run</Code>. It also finds items you added with the shadcn CLI. Templates are skipped unless you pass <Code>--templates</Code>, because reinstalling one replaces its routes.</>}
-            zh={<><Code>update</Code> 会整体替换文件，所以请先提交，并用 <Code>--dry-run</Code> 预览。它也会找到你用 shadcn CLI 添加的条目。模板默认跳过，除非传入 <Code>--templates</Code>，因为重新安装模板会替换其路由。</>}
+            en={<><Code>update</Code> replaces files whole, so commit first and preview with <Code>--dry-run</Code>. It also finds items you added with the shadcn CLI. Installed templates are updated too; pass <Code>--no-templates</Code> to leave their routes untouched.</>}
+            zh={<><Code>update</Code> 会整体替换文件，所以请先提交，并用 <Code>--dry-run</Code> 预览。它也会找到你用 shadcn CLI 添加的条目。已安装的模板也会一并更新；传入 <Code>--no-templates</Code> 可保持其路由不变。</>}
           />
         </p>
         <InstallCommand cli="paneui" args="update --dry-run" />

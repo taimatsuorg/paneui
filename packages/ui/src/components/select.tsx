@@ -27,7 +27,7 @@ const selectTriggerVariants = cva(
 )
 
 const selectItemVariants = cva(
-  "relative flex cursor-default items-center gap-2 rounded-inner py-px outline-none select-none data-disabled:pointer-events-none data-disabled:opacity-64 data-selected:bg-secondary data-highlighted:bg-accent [&_svg]:shrink-0",
+  "relative not-first:mt-(--select-item-gap) flex cursor-default items-center gap-2 rounded-inner py-px outline-none select-none data-disabled:pointer-events-none data-disabled:opacity-64 data-selected:bg-secondary data-highlighted:bg-accent [&_svg]:shrink-0",
   {
     variants: {
       size: {
@@ -93,7 +93,7 @@ function SelectContent({
   side = "bottom",
   sideOffset = 6,
   align = "center",
-  alignItemWithTrigger = true,
+  alignItemWithTrigger = false,
   ...props
 }: SelectPrimitive.Popup.Props &
   Pick<SelectPrimitive.Positioner.Props, "side" | "sideOffset" | "align" | "alignItemWithTrigger">) {

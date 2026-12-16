@@ -17,7 +17,7 @@ import { SiteRoot, type SiteProps } from "@/components/site/site-root"
 import { variantAnchor } from "@/lib/doc-merges"
 import type { ComponentDoc, DocNav, PartDoc } from "@/lib/doc-types"
 import { REGISTRY_NAME } from "@/lib/site-constants"
-import { withBase } from "@/shims/navigation"
+import { withBase } from "@/shims/navigation-path"
 import type { OutlineItem } from "@paneui/ui/components/outline"
 import { Card } from "@paneui/ui/components/card"
 import {

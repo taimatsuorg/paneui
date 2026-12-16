@@ -56,8 +56,11 @@ export async function update(opts: UpdateOptions) {
   const byName = new Map(index.items.map((i) => [i.name, i]))
   const all = [...new Set([...recorded, ...(found?.items ?? []), ...(found?.templates ?? [])])].filter((n) => classify(index, n) === "item")
   const tpl = all.filter((n) => isTemplate(byName.get(n)!))
-  const items = opts.themeOnly ? [] : all.filter((n) => opts.templates || !tpl.includes(n))
-  const skippedTemplates = opts.themeOnly || opts.templates ? [] : tpl
+  // Reinstall installed templates with the rest unless explicitly skipped: their routes are part
+  // of the app's UI and need the same one-command style and component refresh as every other item.
+  const includeTemplates = opts.templates !== false
+  const items = opts.themeOnly ? [] : all.filter((n) => includeTemplates || !tpl.includes(n))
+  const skippedTemplates = opts.themeOnly || includeTemplates ? [] : tpl
 
   const icons = opts.themeOnly ? undefined : (lock?.icons ?? found?.icons)
 
@@ -67,7 +70,7 @@ export async function update(opts: UpdateOptions) {
   else log.info(c.dim(`  No ${LOCKFILE}; using items found in the project`))
   if (detectedOnly.length) log.info(c.dim(`  Found ${detectedOnly.length} more in the project: ${detectedOnly.join(", ")}`))
   if (gone.length) log.warn(`No longer in the registry, skipped: ${gone.join(", ")}`)
-  if (skippedTemplates.length) log.warn(`Templates skipped, they would replace your routes (add --templates to include): ${skippedTemplates.join(", ")}`)
+  if (skippedTemplates.length) log.warn(`Templates skipped by --no-templates: ${skippedTemplates.join(", ")}`)
 
   const steps: string[][] = [["theme", ...items.filter((n) => n !== "theme")]]
   if (icons) steps.push([icons])

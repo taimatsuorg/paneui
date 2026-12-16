@@ -187,6 +187,32 @@ function sanitizeChunkNames() {
   }
 }
 
+/**
+ * Tailwind's Vite HMR invalidates the CSS module in the client graph, but Astro's SSR graph
+ * keeps the old transform and inlines stale utilities into the next page HTML (so a newly
+ * added utility class looks like it reverted after a ClientRouter navigation). Drop CSS
+ * transforms in every non-client environment whenever a scanned source changes.
+ */
+function syncDevStylesAcrossEnvironments() {
+  return {
+    name: "paneui:dev-style-env-sync",
+    apply: "serve",
+    configureServer(server) {
+      const invalidate = (file) => {
+        if (!/\.(?:[cm]?[jt]sx?|css|astro|mdx?)$/.test(file)) return
+        for (const env of Object.values(server.environments ?? {})) {
+          if (env.name === "client" || !env.moduleGraph) continue
+          for (const mod of env.moduleGraph.idToModuleMap.values()) {
+            if (mod.id && /\.css(?:\?|$)/.test(mod.id)) env.moduleGraph.invalidateModule(mod)
+          }
+        }
+      }
+      server.watcher.on("change", invalidate)
+      server.watcher.on("add", invalidate)
+    },
+  }
+}
+
 export default defineConfig({
   site: process.env.SITE_URL || "https://paneui.dev",
   base: basePath || "/",
@@ -197,7 +223,7 @@ export default defineConfig({
   integrations: [react()],
   devToolbar: { enabled: false },
   vite: {
-    plugins: [tailwindcss(), docsVirtualModules(), sanitizeChunkNames()],
+    plugins: [tailwindcss(), docsVirtualModules(), sanitizeChunkNames(), syncDevStylesAcrossEnvironments()],
     resolve: {
       alias: [
         { find: /^server-only$/, replacement: r("./shims/server-only.ts") },
