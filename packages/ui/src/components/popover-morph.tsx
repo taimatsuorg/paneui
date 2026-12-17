@@ -11,7 +11,7 @@ import { cn } from "@paneui/ui/lib/utils"
 /*
  * A popover whose panel grows out of the trigger's own shape. It is anchored like
  * Popover (8px side offset, centred by default); while it opens, a surface layer
- * starts as an exact copy of the trigger (its box, rounded-lg radius, card colour
+ * starts as an exact copy of the trigger (its box, --radius-control radius, card colour
  * and hairline) and expands across the gap into the popover surface, with the
  * content clipped to it. Closing folds it back into the button.
  * The surface is a sibling of the popup so its hairline ring and shadow are never
@@ -26,7 +26,7 @@ function MorphPopoverTrigger({ className, ...props }: PopoverPrimitive.Trigger.P
     <PopoverPrimitive.Trigger
       data-slot="morph-popover-trigger"
       className={cn(
-        "inline-flex h-8 cursor-pointer items-center gap-2 rounded-lg bg-card px-3 text-ui font-medium text-secondary-foreground shadow-raised transition-[box-shadow,background-color,scale] duration-150 ease-out outline-none select-none hover:bg-accent hover:shadow-raised-hover focus-visible:ring-2 focus-visible:ring-ring data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0",
+        "inline-flex h-8 cursor-pointer items-center gap-2 rounded-control bg-card px-3 text-ui font-medium text-secondary-foreground shadow-raised transition-[box-shadow,background-color,scale] duration-150 ease-out outline-none select-none hover:bg-accent hover:shadow-raised-hover focus-visible:ring-2 focus-visible:ring-ring data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0",
         className
       )}
       {...props}
@@ -41,7 +41,7 @@ function MorphPopoverContent({
   align = "center",
   sideOffset = 8,
   collisionPadding = 8,
-  triggerRadius = "var(--radius-lg)",
+  triggerRadius = "var(--radius-control)",
   ...props
 }: PopoverPrimitive.Popup.Props & {
   /** Which side of the trigger the panel opens on (and grows towards). */
@@ -52,7 +52,7 @@ function MorphPopoverContent({
   sideOffset?: number
   /** Viewport margin kept when the panel flips or shifts. */
   collisionPadding?: number
-  /** Corner radius of the trigger shape the panel starts from (CSS length). Defaults to `var(--radius-lg)`, the radius of `MorphPopoverTrigger`. */
+  /** Corner radius of the trigger shape the panel starts from (CSS length). Defaults to `var(--radius-control)`, the radius of `MorphPopoverTrigger`. */
   triggerRadius?: string
 }) {
   // Portaled popups leave the DOM subtree that sets `dir`; carry the provider direction over.

@@ -239,7 +239,7 @@ function SettingsNavItem({ isActive = false, icon, render, className, children, 
       {
         "aria-current": isActive ? "page" : undefined,
         className: cn(
-          "flex h-8 shrink-0 cursor-pointer items-center gap-2 rounded-lg px-2.5 text-ui whitespace-nowrap text-foreground/80 outline-none hover:bg-secondary hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring [&_svg]:size-4 [&_svg]:shrink-0",
+          "flex h-8 shrink-0 cursor-pointer items-center gap-2 rounded-control px-2.5 text-ui whitespace-nowrap text-foreground/80 outline-none hover:bg-secondary hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring [&_svg]:size-4 [&_svg]:shrink-0",
           isActive && "bg-foreground/6 text-foreground hover:bg-foreground/6",
           className
         ),

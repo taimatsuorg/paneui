@@ -572,7 +572,7 @@ export function FileUpload({
           type="button"
           disabled={inactive}
           onClick={() => inputRef.current?.click()}
-          className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg bg-card px-3.5 text-ui-sm font-medium text-secondary-foreground shadow-raised transition-[box-shadow,background-color,scale] duration-150 ease-out outline-none hover:bg-accent hover:shadow-raised-hover focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none"
+          className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-control bg-card px-3.5 text-ui-sm font-medium text-secondary-foreground shadow-raised transition-[box-shadow,background-color,scale] duration-150 ease-out outline-none hover:bg-accent hover:shadow-raised-hover focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none"
         >
           {browseLabel}
         </button>

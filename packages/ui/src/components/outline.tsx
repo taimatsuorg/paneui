@@ -456,7 +456,7 @@ function OutlineList({
           "aria-current": active === item.id ? "location" : undefined,
           onClick: (e) => scrollTarget(e, item.id),
           className: cn(
-            "block rounded-sm py-1.5 ps-6 pe-2 text-start text-ui leading-5 text-muted-foreground transition-colors duration-150 outline-none hover:text-foreground focus-visible:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset aria-[current=location]:font-medium aria-[current=location]:text-foreground",
+            "block rounded-control-sm py-1.5 ps-6 pe-2 text-start text-ui leading-5 text-muted-foreground transition-colors duration-150 outline-none hover:text-foreground focus-visible:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset aria-[current=location]:font-medium aria-[current=location]:text-foreground",
             item.depth === 3 && "ps-9.5 text-ui-sm"
           ),
           children: <span className="block break-words">{item.title}</span>,
@@ -505,7 +505,7 @@ function BackToTop({ visible, onClick, className }: { visible: boolean; onClick:
       aria-hidden={!visible}
       onClick={onClick}
       className={cn(
-        "flex w-fit items-center gap-1 rounded-sm text-ui-sm text-muted-foreground transition-colors duration-150 outline-none hover:text-foreground focus-visible:text-foreground focus-visible:ring-2 focus-visible:ring-ring",
+        "flex w-fit items-center gap-1 rounded-control-sm text-ui-sm text-muted-foreground transition-colors duration-150 outline-none hover:text-foreground focus-visible:text-foreground focus-visible:ring-2 focus-visible:ring-ring",
         className
       )}
     >

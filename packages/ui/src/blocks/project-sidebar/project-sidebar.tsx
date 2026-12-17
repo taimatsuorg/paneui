@@ -318,7 +318,7 @@ function ProjectSidebarGroup({
     >
       <div
         className={cn(
-          "group/proj flex h-8.5 items-center gap-1 rounded-xl ps-2.5 pe-1 transition-colors duration-150",
+          "group/proj flex h-8.5 items-center gap-1 rounded-control ps-2.5 pe-1 transition-colors duration-150",
           active ? "bg-fill-active text-foreground" : "hover:bg-fill-hover",
         )}
       >
@@ -423,7 +423,7 @@ function ProjectSidebarItem({
       aria-current={active ? "page" : undefined}
       onClick={onSelect}
       className={cn(
-        "flex min-h-8 min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-lg px-2 text-start text-ui outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        "flex min-h-8 min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-control px-2 text-start text-ui outline-none focus-visible:ring-2 focus-visible:ring-ring",
         active ? "font-medium text-foreground" : "text-foreground/85 group-hover/thread:text-foreground",
       )}
     >
@@ -524,7 +524,7 @@ function ProjectSidebarItem({
           data-thread-id={itemId}
           data-active={active || undefined}
           className={cn(
-            "group/thread relative flex min-h-8 w-full items-center rounded-lg transition-[background-color,box-shadow,color] duration-150",
+            "group/thread relative flex min-h-8 w-full items-center rounded-control transition-[background-color,box-shadow,color] duration-150",
             active ? "bg-card shadow-raised" : "hover:bg-fill-hover has-[[data-popup-open]]:bg-fill-hover",
           )}
         >
@@ -557,7 +557,7 @@ function ProjectSidebarItem({
               aria-expanded={subOpen}
               aria-label={`Toggle ${count} sub-sessions`}
               onClick={onToggleSub}
-              className="inline-flex w-fit cursor-pointer items-center gap-1 rounded-md px-2 py-0.5 text-ui-xs text-muted-foreground transition-colors duration-150 outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+              className="inline-flex w-fit cursor-pointer items-center gap-1 rounded-control-sm px-2 py-0.5 text-ui-xs text-muted-foreground transition-colors duration-150 outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
             >
               <ChevronDownIcon
                 className={cn(

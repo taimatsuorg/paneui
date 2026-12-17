@@ -241,7 +241,7 @@ function skeletonWidth(row: number, col: number) {
 /* -------------------------------------------------------------------------- */
 
 const headerLabelBase =
-  "group/label flex h-full min-w-0 flex-1 items-center gap-1.5 rounded-lg px-3 font-medium outline-none select-none focus-visible:ring-2 focus-visible:ring-ring data-[reorderable=true]:cursor-grab data-[dragging=true]:cursor-grabbing"
+  "group/label flex h-full min-w-0 flex-1 items-center gap-1.5 rounded-control px-3 font-medium outline-none select-none focus-visible:ring-2 focus-visible:ring-ring data-[reorderable=true]:cursor-grab data-[dragging=true]:cursor-grabbing"
 /** Header label for framed tables: sentence case at body size. */
 const headerLabelClass = cn(headerLabelBase, "text-ui text-muted-foreground hover:text-foreground")
 /** Header label for plain tables: matches the clean sentence-case header typography. */

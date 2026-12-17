@@ -317,7 +317,7 @@ function MorphingModalLink({
         if (!e.defaultPrevented) push(to)
       }}
       className={cn(
-        "flex w-full cursor-pointer items-center gap-3 rounded-2xl px-3 py-2.5 text-start text-ui font-medium transition-[background-color,box-shadow] duration-150 outline-none hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring [&_svg]:size-4 [&_svg]:shrink-0",
+        "flex w-full cursor-pointer items-center gap-3 rounded-control px-3 py-2.5 text-start text-ui font-medium transition-[background-color,box-shadow] duration-150 outline-none hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring [&_svg]:size-4 [&_svg]:shrink-0",
         className
       )}
       {...props}

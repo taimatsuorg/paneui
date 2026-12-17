@@ -282,7 +282,7 @@ function DateRangePickerTrigger({
       data-slot="date-range-picker-trigger"
       data-placeholder={!text || undefined}
       className={cn(
-        "inline-flex h-8 min-w-56 cursor-pointer items-center gap-2 rounded-lg bg-card px-2.5 text-ui text-secondary-foreground shadow-raised transition-[box-shadow,background-color,scale] duration-150 ease-out outline-none hover:bg-accent hover:shadow-raised-hover focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 data-popup-open:bg-accent",
+        "inline-flex h-8 min-w-56 cursor-pointer items-center gap-2 rounded-control bg-card px-2.5 text-ui text-secondary-foreground shadow-raised transition-[box-shadow,background-color,scale] duration-150 ease-out outline-none hover:bg-accent hover:shadow-raised-hover focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 data-popup-open:bg-accent",
         className
       )}
       {...props}
@@ -619,7 +619,7 @@ function DateRangePickerClear({ className, children: childrenProp, onClick, ...p
         if (!e.defaultPrevented) clear()
       }}
       className={cn(
-        "inline-flex h-8 cursor-pointer items-center rounded-lg px-3 text-ui-sm font-medium text-muted-foreground outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-40",
+        "inline-flex h-8 cursor-pointer items-center rounded-control px-3 text-ui-sm font-medium text-muted-foreground outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-40",
         className
       )}
       {...props}
@@ -670,7 +670,7 @@ function DateRangePickerPreset({
         }
       }}
       className={cn(
-        "inline-flex h-8 cursor-pointer items-center rounded-lg px-3 text-start text-ui-sm font-medium whitespace-nowrap text-muted-foreground transition-[background-color,color,box-shadow] outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring",
+        "inline-flex h-8 cursor-pointer items-center rounded-control px-3 text-start text-ui-sm font-medium whitespace-nowrap text-muted-foreground transition-[background-color,color,box-shadow] outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring",
         "aria-pressed:bg-card aria-pressed:text-foreground aria-pressed:shadow-raised",
         className
       )}

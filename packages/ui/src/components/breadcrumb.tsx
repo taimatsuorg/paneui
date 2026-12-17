@@ -24,9 +24,9 @@ const breadcrumbCrumbVariants = cva(
   {
     variants: {
       size: {
-        sm: "h-6 rounded-sm px-1.5 text-ui-sm [&_svg]:size-3",
-        default: "h-7 rounded-md px-2 [&_svg]:size-3.5",
-        lg: "h-8 rounded-lg px-2.5 text-ui-lg [&_svg]:size-4",
+        sm: "h-6 rounded-control-sm px-1.5 text-ui-sm [&_svg]:size-3",
+        default: "h-7 rounded-control-md px-2 [&_svg]:size-3.5",
+        lg: "h-8 rounded-control px-2.5 text-ui-lg [&_svg]:size-4",
       },
     },
     defaultVariants: { size: "default" },
@@ -135,7 +135,7 @@ function BreadcrumbEllipsis({
   const size = React.useContext(BreadcrumbSizeContext)
   const iconBox = cn(
     "inline-flex items-center justify-center",
-    size === "sm" ? "size-6 rounded-sm [&_svg]:size-3.5" : size === "lg" ? "size-8 rounded-lg [&_svg]:size-4" : "size-7 rounded-md [&_svg]:size-4",
+    size === "sm" ? "size-6 rounded-control-sm [&_svg]:size-3.5" : size === "lg" ? "size-8 rounded-control [&_svg]:size-4" : "size-7 rounded-control-md [&_svg]:size-4",
     className
   )
 

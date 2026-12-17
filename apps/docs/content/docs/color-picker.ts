@@ -101,7 +101,7 @@ export default {
         {
           name: "triggerRadius",
           type: "string",
-          default: `"var(--radius-lg)"`,
+          default: `"var(--radius-control)"`,
           description: { en: "Corner radius (CSS length) of the trigger shape the panel morphs from. The default matches `ColorPickerTrigger`; change it only if you reshape the trigger.", zh: "面板从其变形而来的触发器形状的圆角半径（CSS 长度）。默认与 `ColorPickerTrigger` 匹配；仅当你重塑触发器时才更改。" },
         },
       ],

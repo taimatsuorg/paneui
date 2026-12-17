@@ -51,8 +51,8 @@ const comboboxTriggerVariants = cva(
       size: {
         xs: "h-6 gap-1.5 rounded-control-sm pe-1.5 ps-2 text-ui-xs [&_svg]:size-3",
         sm: "h-7 rounded-control-md pe-2 ps-2.5 text-ui-sm [&_svg]:size-3.5",
-        default: "h-8 rounded-lg pe-2 ps-2.5 text-ui [&_svg]:size-3.5",
-        lg: "h-9 rounded-lg pe-2.5 ps-3 text-ui-lg [&_svg]:size-4",
+        default: "h-8 rounded-control pe-2 ps-2.5 text-ui [&_svg]:size-3.5",
+        lg: "h-9 rounded-control pe-2.5 ps-3 text-ui-lg [&_svg]:size-4",
       },
     },
     defaultVariants: { size: "default" },

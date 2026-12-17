@@ -15,8 +15,8 @@ const textareaVariants = cva(
       size: {
         xs: "min-h-12 rounded-control-sm px-2 py-1 text-ui-xs",
         sm: "min-h-14 rounded-control-md px-2.5 py-1 text-ui",
-        default: "min-h-16 rounded-lg px-2.5 py-1.5 text-ui",
-        lg: "min-h-20 rounded-lg px-3 py-2 text-ui-lg",
+        default: "min-h-16 rounded-control px-2.5 py-1.5 text-ui",
+        lg: "min-h-20 rounded-control px-3 py-2 text-ui-lg",
       },
     },
     defaultVariants: { size: "default" },

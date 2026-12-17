@@ -70,7 +70,7 @@ function ToastList() {
           <ToastPrimitive.Title className="text-ui font-medium" />
           <ToastPrimitive.Description className="text-ui text-muted-foreground" />
           {toast.actionProps && (
-            <ToastPrimitive.Action className="mt-2 inline-flex h-7 w-fit cursor-pointer items-center rounded-md bg-card px-2.5 text-ui-sm font-medium shadow-raised transition-[box-shadow,background-color,scale] duration-150 ease-out hover:bg-accent hover:shadow-raised-hover" />
+            <ToastPrimitive.Action className="mt-2 inline-flex h-7 w-fit cursor-pointer items-center rounded-control-md bg-card px-2.5 text-ui-sm font-medium shadow-raised transition-[box-shadow,background-color,scale] duration-150 ease-out hover:bg-accent hover:shadow-raised-hover" />
           )}
         </div>
         <ToastPrimitive.Close

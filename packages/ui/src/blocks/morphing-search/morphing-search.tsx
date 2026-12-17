@@ -368,7 +368,7 @@ function MorphingSearch({
                                 <motion.span
                                   layoutId={`${surfaceId}-highlight`}
                                   transition={reduceMotion ? { duration: 0 } : { type: "spring", duration: 0.3, bounce: 0 }}
-                                  className="absolute inset-0 rounded-lg bg-secondary"
+                                  className="absolute inset-0 rounded-[inherit] bg-secondary"
                                 />
                               )}
                               {item.icon && <span className="relative flex text-muted-foreground">{item.icon}</span>}

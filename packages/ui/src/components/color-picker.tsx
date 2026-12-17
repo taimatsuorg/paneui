@@ -190,7 +190,7 @@ function ColorPickerTrigger({
       data-slot="color-picker-trigger"
       disabled={disabled}
       className={cn(
-        "inline-flex h-8 cursor-pointer items-center gap-2 rounded-lg bg-card py-1 pr-3 pl-1.5 text-ui font-medium text-secondary-foreground shadow-raised transition-[box-shadow,background-color,opacity,scale] duration-150 ease-out outline-none hover:bg-accent hover:shadow-raised-hover focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50",
+        "inline-flex h-8 cursor-pointer items-center gap-2 rounded-control bg-card py-1 pr-3 pl-1.5 text-ui font-medium text-secondary-foreground shadow-raised transition-[box-shadow,background-color,opacity,scale] duration-150 ease-out outline-none hover:bg-accent hover:shadow-raised-hover focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50",
         !showHex && "pr-1.5",
         className
       )}
@@ -218,11 +218,11 @@ function ColorPickerContent({
   align = "start",
   sideOffset = 8,
   collisionPadding = 8,
-  triggerRadius = "var(--radius-lg)",
+  triggerRadius = "var(--radius-control)",
   ...props
 }: PopoverPrimitive.Popup.Props &
   Pick<PopoverPrimitive.Positioner.Props, "align" | "sideOffset" | "collisionPadding"> & {
-    /** Corner radius of the trigger shape the panel starts from (CSS length). Defaults to `var(--radius-lg)`, the radius of `ColorPickerTrigger`. */
+    /** Corner radius of the trigger shape the panel starts from (CSS length). Defaults to `var(--radius-control)`, the radius of `ColorPickerTrigger`. */
     triggerRadius?: string
   }) {
   // Portaled popups leave the DOM subtree that sets `dir`; carry the provider direction over.

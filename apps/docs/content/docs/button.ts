@@ -49,7 +49,7 @@ export default {
           name: "size",
           type: `"default" | "xs" | "sm" | "lg" | "xl" | "icon" | "icon-xs" | "icon-sm" | "icon-lg"`,
           default: `"default"`,
-          description: { en: "Height and padding. `xs` is 24px, `sm` 28px, `default` 32px, `lg` 36px and `xl` 44px (hero calls to action). Corners follow `--radius-control`, half of it at `xs`. `icon*` sizes are square.", zh: "高度和内边距。`xs` 为 24px，`sm` 为 28px，`default` 为 32px，`lg` 为 36px，`xl` 为 44px（主视觉行动号召）。圆角遵循 `--radius-control`，`xs` 时为其一半。`icon*` 尺寸为正方形。" },
+          description: { en: "Height and padding. `xs` is 24px, `sm` 28px, `default` 32px, `lg` 36px and `xl` 44px (hero calls to action). Corners follow `--radius-control`: 75% at `sm`, half at `xs`. `icon*` sizes are square.", zh: "高度和内边距。`xs` 为 24px，`sm` 为 28px，`default` 为 32px，`lg` 为 36px，`xl` 为 44px（主视觉行动号召）。圆角遵循 `--radius-control`：`sm` 为其 75%，`xs` 为其一半。`icon*` 尺寸为正方形。" },
         },
         {
           name: "render",

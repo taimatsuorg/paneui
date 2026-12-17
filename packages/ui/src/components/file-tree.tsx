@@ -386,7 +386,7 @@ function FileTree({
             style={{ paddingInlineStart: rowPadStart }}
             className={cn(
               "relative flex shrink-0 cursor-pointer items-center gap-2 pe-2.5 outline-none select-none",
-              size === "sm" ? "h-6" : "h-8 rounded-lg",
+              size === "sm" ? "h-6 rounded-control-sm" : "h-8 rounded-control",
               "group-data-[variant=card]/file-tree:rounded-inner-or-sm",
               "hover:bg-secondary",
               "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",

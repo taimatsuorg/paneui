@@ -81,8 +81,8 @@ export default {
         {
           name: "triggerRadius",
           type: "string",
-          default: `"var(--radius-lg)"`,
-          description: { en: "Corner radius (CSS length) of the trigger shape the panel starts from. The default matches `MorphPopoverTrigger`'s `rounded-lg`; change it only if you reshape the trigger.", zh: "面板起始形状的圆角半径（CSS 长度），与触发器一致。默认值与 `MorphPopoverTrigger` 的 `rounded-lg` 匹配；仅在重塑触发器时修改。" },
+          default: `"var(--radius-control)"`,
+          description: { en: "Corner radius (CSS length) of the trigger shape the panel starts from. The default matches `MorphPopoverTrigger`'s `rounded-control`; change it only if you reshape the trigger.", zh: "面板起始形状的圆角半径（CSS 长度），与触发器一致。默认值与 `MorphPopoverTrigger` 的 `rounded-control` 匹配；仅在重塑触发器时修改。" },
         },
       ],
       dataAttributes: [

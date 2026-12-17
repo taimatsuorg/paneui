@@ -361,13 +361,13 @@ function CommandPalette({
                             onPointerDown={(e) => e.preventDefault()}
                             onClick={() => choose(match)}
                             data-excerpt={item.excerpt ? "" : undefined}
-                            className="relative flex h-8 cursor-default items-center gap-2.5 rounded-lg px-2.5 text-ui select-none aria-disabled:opacity-45 data-excerpt:h-auto data-excerpt:items-start data-excerpt:py-1.5"
+                            className="relative flex h-8 cursor-default items-center gap-2.5 rounded-control px-2.5 text-ui select-none aria-disabled:opacity-45 data-excerpt:h-auto data-excerpt:items-start data-excerpt:py-1.5"
                           >
                             {isActive && (
                               <motion.span
                                 layoutId="command-palette-active"
                                 aria-hidden
-                                className="absolute inset-0 rounded-lg bg-secondary"
+                                className="absolute inset-0 rounded-control bg-secondary"
                                 transition={
                                   reduce ? { duration: 0 } : { type: "spring", stiffness: 600, damping: 42, mass: 0.6 }
                                 }

@@ -13,10 +13,10 @@ const nativeSelectVariants = cva(
   {
     variants: {
       size: {
-        xs: "h-6 rounded-sm ps-2 pe-6 text-ui-xs",
-        sm: "h-7 rounded-lg ps-2.5 pe-7 text-ui",
-        default: "h-8 rounded-lg ps-2.5 pe-8 text-ui",
-        lg: "h-9 rounded-lg ps-3 pe-8 text-ui-lg",
+        xs: "h-6 rounded-control-sm ps-2 pe-6 text-ui-xs",
+        sm: "h-7 rounded-control-md ps-2.5 pe-7 text-ui",
+        default: "h-8 rounded-control ps-2.5 pe-8 text-ui",
+        lg: "h-9 rounded-control ps-3 pe-8 text-ui-lg",
       },
     },
     defaultVariants: { size: "default" },

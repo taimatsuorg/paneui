@@ -334,7 +334,7 @@ function ThemeToggle({
       className={cn(
         "relative inline-flex shrink-0 cursor-pointer items-center justify-center overflow-hidden transition-[box-shadow,background-color,scale] duration-150 ease-out outline-none select-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50",
         variant === "ghost"
-          ? "size-7 rounded-lg text-foreground hover:bg-secondary [&_svg]:opacity-80"
+          ? "size-7 rounded-control-md text-foreground hover:bg-secondary [&_svg]:opacity-80"
           : "size-8 rounded-control bg-card text-secondary-foreground shadow-raised hover:bg-accent hover:shadow-raised-hover",
         className
       )}
