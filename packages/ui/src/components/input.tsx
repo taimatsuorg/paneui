@@ -16,8 +16,8 @@ const inputVariants = cva(
       size: {
         xs: "h-6 rounded-control-sm px-2 py-0.5 text-ui-xs file:h-5 file:text-ui-xs",
         sm: "h-7 rounded-control-md px-2.5 py-0.5 text-ui file:h-5 file:text-ui-sm",
-        default: "h-8 rounded-lg px-2.5 py-1 text-ui file:h-6 file:text-ui-sm",
-        lg: "h-9 rounded-lg px-3 py-1 text-ui-lg file:h-7 file:text-ui",
+        default: "h-8 rounded-control px-2.5 py-1 text-ui file:h-6 file:text-ui-sm",
+        lg: "h-9 rounded-control px-3 py-1 text-ui-lg file:h-7 file:text-ui",
       },
     },
     defaultVariants: { size: "default" },
@@ -31,8 +31,8 @@ const fileWrapperVariants = cva(
       size: {
         xs: "h-6 gap-1.5 rounded-control-sm px-2 text-ui-xs",
         sm: "h-7 gap-2 rounded-control-md px-2.5 text-ui-sm",
-        default: "h-8 gap-2 rounded-lg px-2.5 text-ui-sm",
-        lg: "h-9 gap-2 rounded-lg px-3 text-ui",
+        default: "h-8 gap-2 rounded-control px-2.5 text-ui-sm",
+        lg: "h-9 gap-2 rounded-control px-3 text-ui",
       },
     },
     defaultVariants: { size: "default" },

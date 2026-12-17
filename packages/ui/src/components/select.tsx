@@ -18,8 +18,8 @@ const selectTriggerVariants = cva(
       size: {
         xs: "[--select-value-inset:--spacing(2)] h-6 gap-1.5 rounded-control-sm pe-1.5 ps-2 text-ui-xs [&_svg]:size-3",
         sm: "[--select-value-inset:--spacing(2.5)] h-7 rounded-control-md pe-2 ps-2.5 text-ui-sm [&_svg]:size-3.5",
-        default: "[--select-value-inset:--spacing(2.5)] h-8 rounded-lg pe-2 ps-2.5 text-ui [&_svg]:size-3.5",
-        lg: "[--select-value-inset:--spacing(3)] h-9 rounded-lg pe-2.5 ps-3 text-ui-lg [&_svg]:size-4",
+        default: "[--select-value-inset:--spacing(2.5)] h-8 rounded-control pe-2 ps-2.5 text-ui [&_svg]:size-3.5",
+        lg: "[--select-value-inset:--spacing(3)] h-9 rounded-control pe-2.5 ps-3 text-ui-lg [&_svg]:size-4",
       },
     },
     defaultVariants: { size: "default" },

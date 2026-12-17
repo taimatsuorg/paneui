@@ -8,7 +8,7 @@ import { cn } from "@paneui/ui/lib/utils"
 // An icon marked data-icon="inline-start" / "inline-end" takes 2px off that side's padding, so the
 // label and glyph look centred (the glyph's side bearing already adds space).
 // A key cap inside a button sits about 6px from its corner, so it follows the button's radius.
-// Corners read --radius-control (rounded-lg by default). `inverse` and `glass` are for calls to
+// Corners read --radius-control (8px by default), with compact sizes at 75% and 50%. `inverse` and `glass` are for calls to
 // action on pictures and tinted sections; `xl` is the hero size.
 const buttonVariants = cva(
   "group/button relative inline-flex shrink-0 cursor-pointer items-center justify-center rounded-control text-ui font-medium whitespace-nowrap transition-[box-shadow,background-color,color,opacity] duration-150 ease-out outline-none select-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-64 aria-invalid:ring-2 aria-invalid:ring-destructive/30 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='opacity-'])]:opacity-80 [&_[data-slot=kbd]]:rounded-[max(calc(var(--radius-control)-var(--spacing)*1.5),min(var(--radius-2xs),var(--radius-sm)))]",
@@ -22,7 +22,7 @@ const buttonVariants = cva(
           "bg-card text-foreground shadow-raised hover:bg-secondary aria-expanded:bg-secondary dark:bg-fill-hover dark:hover:bg-fill-active",
         ghost: "text-foreground hover:bg-secondary aria-expanded:bg-secondary",
         destructive: "bg-destructive text-destructive-foreground hover:bg-destructive-hover",
-        link: "rounded-md text-primary-text underline-offset-4 hover:underline",
+        link: "rounded-control text-primary-text underline-offset-4 hover:underline",
         inverse: "bg-foreground text-background hover:bg-foreground/85",
         glass: "bg-card/70 text-foreground shadow-raised backdrop-blur-xl hover:bg-card aria-expanded:bg-card",
       },

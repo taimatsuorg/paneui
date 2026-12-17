@@ -267,7 +267,7 @@ function SpacerView({ node, selected }: ReactNodeViewProps) {
         data-drag-handle
         style={{ height }}
         className={cn(
-          "flex items-center justify-center rounded-md text-ui-xs text-muted-foreground opacity-0 transition-opacity duration-150 group-hover/spacer:opacity-100 group-hover/spacer:bg-secondary",
+          "flex items-center justify-center rounded-control-md text-ui-xs text-muted-foreground opacity-0 transition-opacity duration-150 group-hover/spacer:opacity-100 group-hover/spacer:bg-secondary",
           selected && "bg-primary/8 opacity-100"
         )}
       >
@@ -431,7 +431,7 @@ function SectionView({ node, updateAttributes, editor }: ReactNodeViewProps) {
                 type="button"
                 aria-pressed={background === b}
                 onClick={() => updateAttributes({ background: b })}
-                className="h-5 cursor-pointer rounded-md px-1.5 capitalize outline-none hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring aria-pressed:bg-foreground/8 aria-pressed:text-foreground"
+                className="h-5 cursor-pointer rounded-control-sm px-1.5 capitalize outline-none hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring aria-pressed:bg-foreground/8 aria-pressed:text-foreground"
               >
                 {b === "none" ? l10n.plain : b === "muted" ? l10n.sectionMuted : l10n.sectionBrand}
               </button>

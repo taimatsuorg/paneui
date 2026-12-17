@@ -57,7 +57,7 @@ export const editorContentClass = cn(
   "[&_td>p]:my-0 [&_th>p]:my-0 [&_.selectedCell]:bg-primary/8",
   // toggle (details)
   "[&_[data-type=details]]:my-1 [&_[data-type=details]]:flex [&_[data-type=details]]:items-start [&_[data-type=details]]:gap-1",
-  "[&_[data-type=details]>button]:mt-1 [&_[data-type=details]>button]:flex [&_[data-type=details]>button]:size-5 [&_[data-type=details]>button]:shrink-0 [&_[data-type=details]>button]:cursor-pointer [&_[data-type=details]>button]:items-center [&_[data-type=details]>button]:justify-center [&_[data-type=details]>button]:rounded-md [&_[data-type=details]>button]:text-muted-foreground [&_[data-type=details]>button]:transition-[background-color,rotate] [&_[data-type=details]>button]:duration-200 [&_[data-type=details]>button:hover]:bg-secondary",
+  "[&_[data-type=details]>button]:mt-1 [&_[data-type=details]>button]:flex [&_[data-type=details]>button]:size-5 [&_[data-type=details]>button]:shrink-0 [&_[data-type=details]>button]:cursor-pointer [&_[data-type=details]>button]:items-center [&_[data-type=details]>button]:justify-center [&_[data-type=details]>button]:rounded-control-sm [&_[data-type=details]>button]:text-muted-foreground [&_[data-type=details]>button]:transition-[background-color,rotate] [&_[data-type=details]>button]:duration-200 [&_[data-type=details]>button:hover]:bg-secondary",
   "[&_[data-type=details].is-open>button]:rotate-90 [&_[data-type=details]>div]:min-w-0 [&_[data-type=details]>div]:flex-1",
   "[&_summary]:list-none [&_summary]:font-medium [&_summary::-webkit-details-marker]:hidden [&_[data-type=detailsContent]>*:first-child]:mt-0",
   // inline

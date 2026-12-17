@@ -75,6 +75,7 @@ function BarList({
           const share = item.value / max
           const itemKey = item.key ?? item.name
           const active = activeKey != null && activeKey === itemKey
+          const rowRadius = size === "sm" ? "rounded-control-md" : "rounded-control"
           const label = (
             <>
               {item.icon && <span className="flex shrink-0 text-muted-foreground [&_svg]:size-4">{item.icon}</span>}
@@ -85,7 +86,7 @@ function BarList({
             <div className={cn("relative flex min-w-0 flex-1 items-center", size === "sm" ? "h-7" : "h-8")}>
               <motion.span
                 aria-hidden
-                className={cn("absolute inset-y-0 start-0 rounded-md", WASH[color])}
+                className={cn("absolute inset-y-0 start-0", rowRadius, WASH[color])}
                 initial={reduce ? false : { width: 0 }}
                 animate={{ width: `${Math.max(share * 100, 1.5)}%` }}
                 transition={{ type: "spring", stiffness: 380, damping: 40, mass: 0.7, delay: reduce ? 0 : i * 0.04 }}
@@ -93,7 +94,7 @@ function BarList({
               {item.href ? (
                 <a
                   href={item.href}
-                  className="relative flex min-w-0 items-center gap-2 rounded-md px-2 text-ui outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring"
+                  className={cn("relative flex min-w-0 items-center gap-2 px-2 text-ui outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring", rowRadius)}
                 >
                   {label}
                 </a>
@@ -115,7 +116,7 @@ function BarList({
                   onClick={() => onSelect(item)}
                   aria-pressed={active}
                   data-active={active || undefined}
-                  className="flex w-full cursor-pointer items-center gap-3 rounded-md text-start outline-none transition-colors duration-150 hover:bg-secondary/60 focus-visible:ring-2 focus-visible:ring-ring data-active:bg-secondary"
+                  className={cn("flex w-full cursor-pointer items-center gap-3 text-start outline-none transition-colors duration-150 hover:bg-secondary/60 focus-visible:ring-2 focus-visible:ring-ring data-active:bg-secondary", rowRadius)}
                 >
                   {track}
                   {valueNode}

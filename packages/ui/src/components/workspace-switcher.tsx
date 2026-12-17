@@ -48,7 +48,7 @@ function WorkspaceMark({ workspace, className }: { workspace: Workspace; classNa
       data-slot="workspace-mark"
       className={cn(
         "grid size-6 shrink-0 place-items-center overflow-hidden bg-primary text-ui-xs font-semibold icon-bold text-primary-foreground shadow-primary [&_svg]:size-3.5",
-        className ?? "rounded-md"
+        className ?? "rounded-control-md"
       )}
     >
       {workspace.logo ?? workspace.name.slice(0, 1).toUpperCase()}
@@ -102,7 +102,7 @@ function WorkspaceSwitcher({
           <MenuLabel>{l10n.workspaces}</MenuLabel>
           {workspaces.map((w, i) => (
             <MenuItem key={w.id} onClick={() => onValueChange(w.id)} className="min-h-8">
-              <WorkspaceMark workspace={w} className="size-5 rounded-sm" />
+              <WorkspaceMark workspace={w} className="size-5 rounded-control-sm" />
               <span className="min-w-0 flex-1 truncate">{w.name}</span>
               {w.id === current.id ? <CheckIcon className="text-foreground!" /> : i < 9 && <MenuShortcut>⌘{i + 1}</MenuShortcut>}
             </MenuItem>

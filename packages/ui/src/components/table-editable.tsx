@@ -373,7 +373,7 @@ function EditableTable({
             if (e.key === "Enter") commitRename()
             if (e.key === "Escape") setRenaming(null)
           }}
-          className="mx-1 h-7 min-w-0 flex-1 rounded-lg bg-background px-2 text-ui-sm font-medium text-foreground shadow-well ring-2 ring-primary/45 outline-none"
+          className="mx-1 h-7 min-w-0 flex-1 rounded-control-md bg-background px-2 text-ui-sm font-medium text-foreground shadow-well ring-2 ring-primary/45 outline-none"
         />
       )
     }
@@ -410,7 +410,7 @@ function EditableTable({
             data-no-drag
             aria-label={labels.columnOptions(String(ctx.column.header))}
             className={cn(
-              "absolute end-2 flex size-6 cursor-pointer items-center justify-center rounded-lg text-muted-foreground outline-none",
+              "absolute end-2 flex size-6 cursor-pointer items-center justify-center rounded-control-sm text-muted-foreground outline-none",
               "opacity-0 transition-[opacity,background-color,box-shadow] duration-150 group-hover/header:opacity-100 hover:bg-secondary",
               "focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-ring data-popup-open:bg-secondary data-popup-open:opacity-100"
             )}
@@ -461,7 +461,7 @@ function EditableTable({
               <MenuTrigger
                 aria-label={labels.rowOptions(dataIndex + 1)}
                 className={cn(
-                  "flex h-6 w-4 cursor-pointer items-center justify-center rounded-md text-muted-foreground outline-none",
+                  "flex h-6 w-4 cursor-pointer items-center justify-center rounded-control-sm text-muted-foreground outline-none",
                   "opacity-0 transition-[opacity,background-color,box-shadow] duration-150 group-hover/row:opacity-100 hover:bg-secondary",
                   "focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-ring data-popup-open:bg-secondary data-popup-open:opacity-100"
                 )}
@@ -519,7 +519,7 @@ function EditableTable({
           <button
             type="button"
             onClick={() => insertRow(0)}
-            className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg bg-card px-2.5 text-ui-sm font-medium text-secondary-foreground shadow-raised transition-[box-shadow,background-color,scale] duration-150 ease-out outline-none hover:bg-accent hover:shadow-raised-hover focus-visible:ring-2 focus-visible:ring-ring"
+            className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-control bg-card px-2.5 text-ui-sm font-medium text-secondary-foreground shadow-raised transition-[box-shadow,background-color,scale] duration-150 ease-out outline-none hover:bg-accent hover:shadow-raised-hover focus-visible:ring-2 focus-visible:ring-ring"
           >
             <PlusIcon className="size-3.5" />
             {labels.addFirstRow}

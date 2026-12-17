@@ -273,7 +273,7 @@ function SidebarNavFoldSection({
       "aria-current": active ? "page" : undefined,
       "data-slot": "sidebar-nav-section-link",
       className: cn(
-        "group/nav relative flex min-w-0 items-center rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
+        "group/nav relative flex min-w-0 items-center rounded-control-md outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
         fill
           ? "flex-1 gap-2 transition-colors duration-150"
           : cn(
@@ -309,13 +309,13 @@ function SidebarNavFoldSection({
       <div
         data-slot="sidebar-nav-section-label"
         data-active={active ? "" : undefined}
-        className="flex h-8 items-center gap-0.5 rounded-md pe-1.5 transition-colors duration-150 hover:bg-foreground/5 data-active:bg-foreground/7"
+        className="flex h-8 items-center gap-0.5 rounded-control-md pe-1.5 transition-colors duration-150 hover:bg-foreground/5 data-active:bg-foreground/7"
       >
         {labelLink}
         {collapsible && (
           <CollapsiblePrimitive.Trigger
             aria-label={toggleName}
-            className="group/trigger grid size-5 shrink-0 cursor-pointer place-items-center rounded-sm text-muted-foreground/80 outline-none hover:bg-foreground/8 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+            className="group/trigger grid size-5 shrink-0 cursor-pointer place-items-center rounded-control-sm text-muted-foreground/80 outline-none hover:bg-foreground/8 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
           >
             {chevron}
           </CollapsiblePrimitive.Trigger>
@@ -330,7 +330,7 @@ function SidebarNavFoldSection({
         {collapsible && (
           <CollapsiblePrimitive.Trigger
             aria-label={toggleName}
-            className="group/trigger grid size-5 shrink-0 cursor-pointer place-items-center rounded-sm text-muted-foreground/80 outline-none hover:bg-foreground/8 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+            className="group/trigger grid size-5 shrink-0 cursor-pointer place-items-center rounded-control-sm text-muted-foreground/80 outline-none hover:bg-foreground/8 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
           >
             {chevron}
           </CollapsiblePrimitive.Trigger>
@@ -344,7 +344,7 @@ function SidebarNavFoldSection({
         {collapsible && (
           <CollapsiblePrimitive.Trigger
             aria-label={toggleName}
-            className="group/trigger absolute start-1 top-0 z-10 grid h-7 w-6 cursor-pointer place-items-center rounded-md outline-none hover:bg-foreground/6 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
+            className="group/trigger absolute start-1 top-0 z-10 grid h-7 w-6 cursor-pointer place-items-center rounded-control-md outline-none hover:bg-foreground/6 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
           >
             {chevron}
           </CollapsiblePrimitive.Trigger>
@@ -358,7 +358,7 @@ function SidebarNavFoldSection({
         {collapsible && (
           <CollapsiblePrimitive.Trigger
             aria-label={toggleName}
-            className="group/trigger grid h-7 w-6 shrink-0 cursor-pointer place-items-center rounded-md outline-none hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
+            className="group/trigger grid h-7 w-6 shrink-0 cursor-pointer place-items-center rounded-control-md outline-none hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
           >
             {chevron}
           </CollapsiblePrimitive.Trigger>
@@ -370,7 +370,7 @@ function SidebarNavFoldSection({
       <CollapsiblePrimitive.Trigger
         data-slot="sidebar-nav-section-label"
         className={cn(
-          "group/trigger flex w-full cursor-pointer items-center rounded-md text-start outline-none transition-colors duration-150 hover:bg-foreground/5 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
+          "group/trigger flex w-full cursor-pointer items-center rounded-control-md text-start outline-none transition-colors duration-150 hover:bg-foreground/5 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
           pad,
           labelClass
         )}
@@ -386,7 +386,7 @@ function SidebarNavFoldSection({
     heading = (
       <CollapsiblePrimitive.Trigger
         className={cn(
-          "group/trigger flex w-full cursor-pointer items-center rounded-md text-start outline-none hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
+          "group/trigger flex w-full cursor-pointer items-center rounded-control-md text-start outline-none hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
           pad,
           labelClass
         )}
@@ -472,7 +472,7 @@ function SidebarNavLink({ active = false, badge, icon, className, children, rend
       {
         "aria-current": active ? "page" : undefined,
         className: cn(
-          "group/nav relative flex h-7 min-w-0 items-center gap-2 rounded-md text-ui text-muted-foreground outline-none transition-colors duration-150",
+          "group/nav relative flex h-7 min-w-0 items-center gap-2 rounded-control-md text-ui text-muted-foreground outline-none transition-colors duration-150",
           icon ? "px-2" : insetStart,
           "hover:bg-secondary hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
           "aria-[current=page]:bg-secondary aria-[current=page]:font-medium aria-[current=page]:text-foreground",

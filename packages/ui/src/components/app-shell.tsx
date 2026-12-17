@@ -367,7 +367,7 @@ function AppShellTrigger({ className, onClick, ...props }: React.ComponentProps<
         else toggle()
       }}
       className={cn(
-        "inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-control-sm text-muted-foreground transition-colors duration-150 outline-none group-data-[state=collapsed]/sidebar:size-8 group-data-[state=collapsed]/sidebar:rounded-inner-or-sm",
+        "inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-control-md text-muted-foreground transition-colors duration-150 outline-none group-data-[state=collapsed]/sidebar:size-8 group-data-[state=collapsed]/sidebar:rounded-control",
         "hover:bg-fill-hover hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring [&_svg]:size-4",
         className
       )}
@@ -810,7 +810,7 @@ function AppShellSidebarSearch({
             type="button"
             aria-label={labels.clearSearch}
             onClick={() => onValueChange?.("")}
-            className="relative grid size-6 shrink-0 cursor-pointer place-items-center rounded-sm text-muted-foreground outline-none after:absolute after:-inset-1 hover:bg-fill-hover hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:after:-inset-2.5"
+            className="relative grid size-6 shrink-0 cursor-pointer place-items-center rounded-control-sm text-muted-foreground outline-none after:absolute after:-inset-1 hover:bg-fill-hover hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:after:-inset-2.5"
           >
             <XIcon className="size-3" />
           </button>
@@ -907,7 +907,7 @@ function AppShellSidebarGroupLabel({
           type="button"
           aria-expanded={open}
           onClick={onToggle}
-          className="flex min-w-0 cursor-pointer items-center gap-1 rounded-sm py-0.5 text-start outline-none transition-colors duration-150 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+          className="flex min-w-0 cursor-pointer items-center gap-1 rounded-control-sm py-0.5 text-start outline-none transition-colors duration-150 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
         >
           <span className="truncate">{children}</span>
           <ChevronDownIcon
@@ -1230,7 +1230,8 @@ function AppShellSidebarTile({ label, description, icon, active = false, status,
             aria-label={description ? `${label} — ${description}` : label}
             aria-pressed={active}
             className={cn(
-              "relative flex shrink-0 cursor-pointer items-center justify-center rounded-inner-or-sm transition-[background-color,box-shadow] duration-150 outline-none focus-visible:ring-2 focus-visible:ring-ring",
+              "relative flex shrink-0 cursor-pointer items-center justify-center transition-[background-color,box-shadow] duration-150 outline-none focus-visible:ring-2 focus-visible:ring-ring",
+              surface === "card" ? "rounded-inner-or-sm" : "rounded-control",
               collapsed ? "size-8" : "h-10 w-full",
               surface === "card"
                 ? active
@@ -1625,7 +1626,7 @@ function AppShellRailItem({ label, icon, shortcut, active = false, badge, render
   const { labels } = useLocale()
   const { side } = React.useContext(RailContext)
   const classes = cn(
-    "relative flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-inner-or-sm text-muted-foreground outline-none hover:bg-fill-hover hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring data-active:bg-foreground/6 data-active:text-foreground [&_svg]:size-4 [&_svg]:shrink-0",
+    "relative flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-control text-muted-foreground outline-none hover:bg-fill-hover hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring data-active:bg-foreground/6 data-active:text-foreground [&_svg]:size-4 [&_svg]:shrink-0",
     className
   )
   const content = (

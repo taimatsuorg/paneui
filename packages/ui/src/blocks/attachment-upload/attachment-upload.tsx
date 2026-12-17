@@ -607,7 +607,7 @@ export function AttachmentUpload({
             className={cn(
               "inline-flex shrink-0 cursor-pointer items-center gap-1 pr-3 pl-2 text-ui font-medium text-foreground transition-colors duration-150 ease-out outline-none hover:bg-foreground/6 focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none",
               // empty state: a quiet secondary fill, still no ring of its own
-              compact ? "h-8 rounded-inner" : "mt-1 h-8 rounded-lg bg-foreground/6 hover:bg-foreground/10"
+              compact ? "h-8 rounded-inner" : "mt-1 h-8 rounded-control bg-foreground/6 hover:bg-foreground/10"
             )}
           >
             <PlusIcon size={14} />

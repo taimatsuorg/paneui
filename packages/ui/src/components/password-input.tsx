@@ -18,9 +18,9 @@ import { useLocale } from "@paneui/ui/components/locale-provider"
 // The reveal button stays a square inset 2-4px from the field edge at every size.
 const revealClass: Record<ControlSize, string> = {
   xs: "right-0.5 size-5 rounded-xs [&_svg]:size-3.5",
-  sm: "right-0.5 size-6 rounded-md [&_svg]:size-4",
-  default: "right-1 size-6 rounded-md [&_svg]:size-4",
-  lg: "right-1 size-7 rounded-md [&_svg]:size-4",
+  sm: "right-0.5 size-6 rounded-control-sm [&_svg]:size-4",
+  default: "right-1 size-6 rounded-control-sm [&_svg]:size-4",
+  lg: "right-1 size-7 rounded-control-sm [&_svg]:size-4",
 }
 
 type PasswordInputProps = Omit<React.ComponentProps<typeof Input>, "type"> & {

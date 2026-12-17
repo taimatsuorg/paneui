@@ -289,7 +289,7 @@ function SchemaRow({ name, schema, depth, path, required }: { name: string; sche
               aria-controls={open ? groupId : undefined}
               onClick={() => setOpen((o) => !o)}
               className={cn(
-                "relative -ms-5 inline-flex cursor-pointer items-center rounded-sm ps-5 pe-1 outline-none transition-colors duration-150",
+                "relative -ms-5 inline-flex cursor-pointer items-center rounded-control-sm ps-5 pe-1 outline-none transition-colors duration-150",
                 "after:absolute after:-inset-y-1 after:inset-x-0 hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring"
               )}
             >

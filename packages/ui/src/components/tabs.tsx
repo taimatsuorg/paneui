@@ -44,7 +44,7 @@ const tabsTabVariants = cva(
   "inline-flex shrink-0 cursor-pointer items-center justify-center data-[orientation=vertical]:justify-start gap-1.5 font-medium whitespace-nowrap text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring data-active:text-foreground data-disabled:pointer-events-none data-disabled:opacity-64 data-icon-only:aspect-square data-icon-only:px-0 [&_svg]:size-3.5 [&_svg]:shrink-0",
   {
     variants: {
-      variant: { default: "", underline: "rounded-md focus-visible:ring-inset", ghost: "rounded-inner focus-visible:ring-inset" },
+      variant: { default: "", underline: "rounded-control focus-visible:ring-inset", ghost: "rounded-inner focus-visible:ring-inset" },
       size: {
         xs: "px-2 text-ui-xs [&_svg]:size-3",
         sm: "px-2.5 text-ui-sm",
@@ -57,8 +57,8 @@ const tabsTabVariants = cva(
       { variant: "default", size: "sm", className: "h-5 rounded-inner" },
       { variant: "default", size: "default", className: "h-6 rounded-inner" },
       { variant: "default", size: "lg", className: "h-7 rounded-inner" },
-      { variant: "underline", size: "xs", className: "h-6 px-1.5" },
-      { variant: "underline", size: "sm", className: "h-7 px-2" },
+      { variant: "underline", size: "xs", className: "h-6 rounded-control-sm px-1.5" },
+      { variant: "underline", size: "sm", className: "h-7 rounded-control-md px-2" },
       { variant: "underline", size: "default", className: "h-8 px-2.5" },
       { variant: "underline", size: "lg", className: "h-9 px-3" },
       { variant: "ghost", size: "xs", className: "h-6 px-2" },

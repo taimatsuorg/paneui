@@ -43,10 +43,10 @@ const slotVariants = cva(
   {
     variants: {
       size: {
-        xs: "size-6 rounded-sm text-ui-xs",
-        sm: "size-7 rounded-lg text-ui",
-        default: "size-8 rounded-lg text-ui-lg",
-        lg: "size-9 rounded-lg text-base",
+        xs: "size-6 rounded-control-sm text-ui-xs",
+        sm: "size-7 rounded-control-md text-ui",
+        default: "size-8 rounded-control text-ui-lg",
+        lg: "size-9 rounded-control text-base",
       },
     },
     defaultVariants: { size: "default" },

@@ -95,7 +95,7 @@ function useControllable<T>(value: T | undefined, defaultValue: T, onChange?: (v
 }
 
 const navButton =
-  "inline-flex size-7 cursor-pointer items-center justify-center rounded-lg text-muted-foreground outline-none hover:bg-secondary hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-40 [&_svg]:size-4"
+  "inline-flex size-7 cursor-pointer items-center justify-center rounded-control-md text-muted-foreground outline-none hover:bg-secondary hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-40 [&_svg]:size-4"
 
 function Calendar(props: CalendarProps) {
   const { labels } = useLocale()
@@ -266,7 +266,7 @@ function Calendar(props: CalendarProps) {
                         data-in-range={inRange || undefined}
                         data-range-start={bandStart || undefined}
                         data-range-end={bandEnd || undefined}
-                        className="relative flex size-8 items-center justify-center data-in-range:bg-primary/12 data-range-start:rounded-s-lg data-range-start:bg-primary/12 data-range-end:rounded-e-lg data-range-end:bg-primary/12"
+                        className="relative flex size-8 items-center justify-center data-in-range:bg-primary/12 data-range-start:rounded-s-control data-range-start:bg-primary/12 data-range-end:rounded-e-control data-range-end:bg-primary/12"
                       >
                         <button
                           type="button"
@@ -286,7 +286,7 @@ function Calendar(props: CalendarProps) {
                           onPointerEnter={() => isRange && range.from && !range.to && setHovered(d)}
                           onKeyDown={(e) => onKeyDown(e, d)}
                           className={cn(
-                            "relative inline-flex size-8 cursor-pointer items-center justify-center rounded-lg tabular-nums outline-none transition-colors duration-150",
+                            "relative inline-flex size-8 cursor-pointer items-center justify-center rounded-control tabular-nums outline-none transition-colors duration-150",
                             "hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring",
                             "data-outside:text-muted-foreground/60",
                             "data-preview:shadow-[inset_0_0_0_1.5px_var(--primary)]",
