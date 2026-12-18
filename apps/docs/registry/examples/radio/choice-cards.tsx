@@ -12,7 +12,7 @@ export default function RadioChoiceCards() {
       {seats.map((seat) => (
         <div
           key={seat.value}
-          className="rounded-xl bg-card shadow-raised transition-shadow duration-200 has-data-checked:ring-2 has-data-checked:ring-primary"
+          className="rounded-compact bg-card shadow-raised transition-shadow duration-200 has-data-checked:ring-2 has-data-checked:ring-primary"
         >
           <Label className="w-full gap-3 p-3">
             <Radio value={seat.value} />

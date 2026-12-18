@@ -226,12 +226,30 @@ const RADIUS_ROWS: { utility: string; token: string; computed: string; usedBy: L
   { utility: "rounded-sm / rounded-control-sm", token: "--radius-sm", computed: "4px", usedBy: { en: "Checkbox, Kbd, xs Button, compact Badge, Tag", zh: "Checkbox、Kbd、xs 按钮、小号徽章、标签" } },
   { utility: "rounded-md / rounded-control-md", token: "--radius-md", computed: "6px", usedBy: { en: "sm Button, sm Input, Sidebar links, MenuItem rows", zh: "sm 按钮、sm 输入框、侧栏行、菜单项" } },
   { utility: "rounded-lg / rounded-control", token: "--radius-lg (--radius)", computed: "8px", usedBy: { en: "Default Button, Input, Select, Tabs, SegmentedControl, Sidebar rows", zh: "默认 Button、Input、Select、Tabs、SegmentedControl、侧栏导航" } },
-  { utility: "rounded-xl", token: "--radius-xl", computed: "10px", usedBy: { en: "Compact Card, Alert, Banner, Toolbar", zh: "紧凑 Card、Alert、Banner、Toolbar" } },
-  { utility: "rounded-2xl", token: "--radius-2xl", computed: "12px", usedBy: { en: "Standard Card, Popover, Menu, CodeBlock, DataTable, Diagram", zh: "标准 Card、Popover、Menu、CodeBlock、DataTable、Diagram" } },
+  { utility: "rounded-compact / rounded-xl", token: "--radius-xl (--radius-compact)", computed: "10px", usedBy: { en: "Compact Card, Alert, Banner, Toolbar", zh: "紧凑 Card、Alert、Banner、Toolbar" } },
+  { utility: "rounded-panel / rounded-2xl", token: "--radius-2xl (--radius-panel)", computed: "12px", usedBy: { en: "Standard Card, Popover, Menu, CodeBlock, DataTable, Diagram", zh: "标准 Card、Popover、Menu、CodeBlock、DataTable、Diagram" } },
   { utility: "rounded-3xl / rounded-shell", token: "--radius-3xl (--radius-max)", computed: "16px cap", usedBy: { en: "Dialog, Drawer, BottomSheet, CommandPalette, AppShell inset panel, Bento tiles", zh: "Dialog、Drawer、BottomSheet、CommandPalette、AppShell 主面板、Bento 卡片" } },
 ]
 
 const COMPONENT_TOKEN_ROWS: { token: string; utility: string; computed: string; usedBy: LocalizedCopy }[] = [
+  {
+    token: "--radius-checkbox / --radius-checkbox-sm / --radius-checkbox-lg",
+    utility: "rounded-checkbox / rounded-checkbox-sm / rounded-checkbox-lg",
+    computed: "4px / 3px / 4.8px",
+    usedBy: { en: "Checkbox and MultiSelect check marks", zh: "Checkbox 与 MultiSelect 勾选项" },
+  },
+  {
+    token: "--radius-control-kbd / --radius-control-well",
+    utility: "rounded-control-kbd / rounded-control-well",
+    computed: "2px / 6px",
+    usedBy: { en: "Key caps inside controls, Slider track well", zh: "控件内键帽、Slider 轨道槽" },
+  },
+  {
+    token: "--radius-folder / --radius-folder-inner",
+    utility: "rounded-folder / rounded-folder-inner",
+    computed: "16px cap / 8px",
+    usedBy: { en: "CardFolder pocket and its dashed inner outline", zh: "CardFolder 卡包与内侧虚线框" },
+  },
   {
     token: "--radius-tab",
     utility: "rounded-tab",

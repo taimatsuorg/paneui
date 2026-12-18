@@ -7,6 +7,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 
 import { CircleAlertIcon, ArrowRightIcon, EyeIcon, EyeOffIcon } from "lucide-react"
 import { cn } from "@paneui/ui/lib/utils"
+import { Button } from "@paneui/ui/components/button"
 import { StatefulButton, type ButtonState } from "@paneui/ui/components/button-stateful"
 import { Checkbox } from "@paneui/ui/components/checkbox"
 import { Input } from "@paneui/ui/components/input"
@@ -180,7 +181,7 @@ function SignupForm({
       data-variant={variant}
       className={cn(
         "flex w-full flex-col gap-5",
-        variant === "card" && "max-w-sm rounded-2xl bg-card p-5 shadow-raised",
+        variant === "card" && "max-w-sm rounded-panel bg-card p-5 shadow-raised",
         className
       )}
       {...props}
@@ -209,13 +210,15 @@ function SignupForm({
               autoComplete="new-password"
               className="pr-10"
             />
-            <button
+            <Button
               type="button"
+              variant="ghost"
+              size="icon-sm"
               onClick={() => setReveal((r) => !r)}
               aria-label={reveal ? l10n.hidePassword : l10n.showPassword}
               aria-pressed={reveal}
               disabled={done}
-              className="absolute top-1/2 right-1.5 flex size-7 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full text-muted-foreground outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring [&_svg]:size-4"
+              className="absolute top-1/2 right-1.5 -translate-y-1/2"
             >
               <AnimatePresence initial={false} mode="popLayout">
                 <motion.span
@@ -229,7 +232,7 @@ function SignupForm({
                   {reveal ? <EyeOffIcon /> : <EyeIcon />}
                 </motion.span>
               </AnimatePresence>
-            </button>
+            </Button>
           </div>
           <div id={`${uid}-password-hint`} className="flex items-center gap-2" aria-live="polite">
             <div className="flex flex-1 gap-1" aria-hidden>
@@ -280,7 +283,7 @@ function SignupForm({
               exit={{ opacity: 0, height: 0 }}
               className="overflow-hidden"
             >
-              <span className="flex items-center gap-2 rounded-xl bg-destructive/10 px-3 py-2 text-ui-sm text-destructive-text [&_svg]:size-4">
+              <span className="flex items-center gap-2 rounded-compact bg-destructive/10 px-3 py-2 text-ui-sm text-destructive-text [&_svg]:size-4">
                 <CircleAlertIcon />
                 {formError}
               </span>

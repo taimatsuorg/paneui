@@ -15,7 +15,7 @@ export default function SidebarNavFill() {
   const t = useT()
   const labels: Record<string, string> = { Overview: "概览", Inbox: "收件箱", Calendar: "日历", Reports: "报告" }
   return (
-    <div className="flex h-72 w-60 flex-col overflow-hidden rounded-xl bg-background shadow-raised">
+    <div className="flex h-72 w-60 flex-col overflow-hidden rounded-compact bg-background shadow-raised">
       <SidebarNav variant="fill">
         <SidebarNavContent aria-label={t({ en: "Workspace", zh: "工作区" })} className="pt-3">
           <SidebarNavSection label={t({ en: "Workspace", zh: "工作区" })} collapsible={false}>

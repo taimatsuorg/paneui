@@ -8,7 +8,7 @@ import {
 
 export default function DateRangePickerInline() {
   return (
-    <div className="rounded-2xl bg-card p-3 shadow-raised">
+    <div className="rounded-panel bg-card p-3 shadow-raised">
       <DateRangePicker>
         <DateRangePickerCalendar />
         <DateRangePickerFooter>

@@ -736,7 +736,7 @@ function PluginRowGlyph({
 }) {
   if (brandIcon) {
     return (
-      <span className="inline-grid size-8 shrink-0 place-items-center rounded-lg bg-card shadow-raised">
+      <span className="inline-grid size-8 shrink-0 place-items-center rounded-control bg-card shadow-raised">
         <BrandIcon icon={brandIcon} size={18} title={title} />
       </span>
     )
@@ -776,9 +776,9 @@ function ModelProviderCard({
       data-slot="model-provider-card"
       data-provider-id={provider.id}
       data-configured={provider.configured ? "true" : "false"}
-      className="flex min-w-0 items-center gap-3 rounded-xl bg-card px-3.5 py-3 shadow-raised transition-colors duration-150 hover:bg-fill-hover"
+      className="flex min-w-0 items-center gap-3 rounded-compact bg-card px-3.5 py-3 shadow-raised transition-colors duration-150 hover:bg-fill-hover"
     >
-      <span className="inline-grid size-9 shrink-0 place-items-center rounded-lg bg-muted text-foreground/80">
+      <span className="inline-grid size-9 shrink-0 place-items-center rounded-control bg-muted text-foreground/80">
         {provider.brandIcon ? (
           <BrandIcon icon={provider.brandIcon} size={18} title={provider.name} />
         ) : provider.iconGlyph === "server" ? (
@@ -940,12 +940,12 @@ function TabStylePreviewButton({
       type="button"
       onClick={onClick}
       aria-pressed={selected}
-      className="group flex cursor-pointer flex-col items-center gap-1.5 rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      className="group flex cursor-pointer flex-col items-center gap-1.5 rounded-control outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
       <span
         aria-hidden="true"
         className={cn(
-          "flex h-12 w-18 flex-col overflow-hidden rounded-lg p-1.5 transition-[box-shadow,background-color] duration-150",
+          "flex h-12 w-18 flex-col overflow-hidden rounded-control p-1.5 transition-[box-shadow,background-color] duration-150",
           isClassic ? "bg-foreground/90" : "bg-muted",
           selected ? "ring-2 ring-primary ring-offset-2 ring-offset-card" : "ring-1 ring-border group-hover:ring-foreground/30",
         )}
@@ -978,7 +978,7 @@ function SettingsBackButton({
       type="button"
       data-slot="settings-back-btn"
       className={cn(
-        "flex h-8 w-full cursor-pointer items-center gap-2.5 rounded-lg px-2 text-start text-ui font-medium text-muted-foreground transition-colors duration-150 outline-none hover:bg-fill-hover hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring",
+        "flex h-8 w-full cursor-pointer items-center gap-2.5 rounded-control px-2 text-start text-ui font-medium text-muted-foreground transition-colors duration-150 outline-none hover:bg-fill-hover hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring",
         className,
       )}
       {...props}
@@ -1042,7 +1042,7 @@ export function SettingsSidebar({
 
       {/* Search settings */}
       <div className="shrink-0 px-3 pb-2.5">
-        <div className="flex h-8 items-center gap-2 rounded-lg bg-card px-2.5 shadow-raised focus-within:ring-2 focus-within:ring-ring">
+        <div className="flex h-8 items-center gap-2 rounded-control bg-card px-2.5 shadow-raised focus-within:ring-2 focus-within:ring-ring">
           <SearchIcon className="size-3.5 shrink-0 text-muted-foreground" />
           <input
             type="search"
@@ -1079,7 +1079,7 @@ export function SettingsSidebar({
                       aria-current={active ? "page" : undefined}
                       onClick={() => onSelectSection(item.id)}
                       className={cn(
-                        "flex h-8 w-full cursor-pointer items-center gap-2.5 rounded-lg px-2 text-start text-ui transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                        "flex h-8 w-full cursor-pointer items-center gap-2.5 rounded-control px-2 text-start text-ui transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-ring",
                         active
                           ? "bg-fill-active font-medium text-foreground"
                           : "text-foreground/80 hover:bg-fill-hover hover:text-foreground",
@@ -1103,7 +1103,7 @@ export function SettingsSidebar({
                 window.clearTimeout(feedbackTimerRef.current)
                 feedbackTimerRef.current = window.setTimeout(() => setFeedbackSent(false), 1800)
               }}
-              className="flex h-8 w-full cursor-pointer items-center gap-2.5 rounded-lg px-2 text-start text-ui text-foreground/80 transition-colors duration-150 outline-none hover:bg-fill-hover hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+              className="flex h-8 w-full cursor-pointer items-center gap-2.5 rounded-control px-2 text-start text-ui text-foreground/80 transition-colors duration-150 outline-none hover:bg-fill-hover hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
             >
               <MessageSquareIcon className="size-4 shrink-0 text-muted-foreground" />
               <span className="min-w-0 flex-1 truncate">
@@ -1490,7 +1490,7 @@ export function SettingsStage({
                     </span>
                   </div>
 
-                  <div className="relative overflow-hidden rounded-2xl bg-card shadow-raised">
+                  <div className="relative overflow-hidden rounded-panel bg-card shadow-raised">
                     <div className="flex flex-col divide-y divide-border">
                       {skills.map((skill) => (
                         <div
@@ -1519,7 +1519,7 @@ export function SettingsStage({
                     </div>
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-inset ring-foreground/10"
+                      className="pointer-events-none absolute inset-0 rounded-panel ring-1 ring-inset ring-foreground/10"
                     />
                   </div>
                 </div>
@@ -1532,7 +1532,7 @@ export function SettingsStage({
                     </span>
                   </div>
 
-                  <div className="relative overflow-hidden rounded-2xl bg-card shadow-raised">
+                  <div className="relative overflow-hidden rounded-panel bg-card shadow-raised">
                     <div className="flex flex-col divide-y divide-border">
                       {mcps.map((server) => (
                         <div
@@ -1566,7 +1566,7 @@ export function SettingsStage({
                     </div>
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-inset ring-foreground/10"
+                      className="pointer-events-none absolute inset-0 rounded-panel ring-1 ring-inset ring-foreground/10"
                     />
                   </div>
                 </div>
@@ -1902,7 +1902,7 @@ export function SettingsStage({
               </div>
 
               <SettingsSubgroup label="Token activity">
-                <div className="min-w-0 rounded-xl bg-card p-4 shadow-raised">
+                <div className="min-w-0 rounded-compact bg-card p-4 shadow-raised">
                   <TrendChart
                     series={USAGE_SERIES}
                     data={activeUsage.trend}
@@ -1950,7 +1950,7 @@ export function SettingsStage({
 
               <SettingsSubgroup label="Breakdown">
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  <div className="min-w-0 rounded-xl bg-card p-4 shadow-raised">
+                  <div className="min-w-0 rounded-compact bg-card p-4 shadow-raised">
                     <BarList
                       labels={["By model", "Tokens"]}
                       color={1}
@@ -1963,7 +1963,7 @@ export function SettingsStage({
                       }))}
                     />
                   </div>
-                  <div className="min-w-0 rounded-xl bg-card p-4 shadow-raised">
+                  <div className="min-w-0 rounded-compact bg-card p-4 shadow-raised">
                     <BarList
                       labels={["By project", "Runs"]}
                       color={2}
@@ -2157,7 +2157,7 @@ export function SettingsStage({
                   </span>
                 </div>
                 {configuredProviders.length === 0 ? (
-                  <div className="rounded-xl bg-card px-4 py-3 text-ui-sm text-pretty text-muted-foreground shadow-raised">
+                  <div className="rounded-compact bg-card px-4 py-3 text-ui-sm text-pretty text-muted-foreground shadow-raised">
                     No providers configured yet. Select one below to connect an API key or local server.
                   </div>
                 ) : (
@@ -2233,7 +2233,7 @@ export function SettingsStage({
                   </SettingsRow>
                   <SettingsRow>
                     <div className="flex min-w-0 flex-1 items-center gap-3">
-                      <span className="inline-grid size-8 shrink-0 place-items-center rounded-lg bg-card shadow-raised">
+                      <span className="inline-grid size-8 shrink-0 place-items-center rounded-control bg-card shadow-raised">
                         <BrandIcon icon={{ light: GitHubLight, dark: GitHubDark }} size={18} title="GitHub" />
                       </span>
                       <SettingsRowText>
@@ -2279,7 +2279,7 @@ export function SettingsStage({
                 <SettingsGroup>
                   <SettingsRow>
                     <div className="flex min-w-0 flex-1 items-center gap-3">
-                      <span className="inline-grid size-8 shrink-0 place-items-center rounded-lg bg-card shadow-raised">
+                      <span className="inline-grid size-8 shrink-0 place-items-center rounded-control bg-card shadow-raised">
                         <BrandIcon icon={Slack} size={18} title="Slack" />
                       </span>
                       <SettingsRowText>
@@ -2297,7 +2297,7 @@ export function SettingsStage({
                   </SettingsRow>
                   <SettingsRow>
                     <div className="flex min-w-0 flex-1 items-center gap-3">
-                      <span className="inline-grid size-8 shrink-0 place-items-center rounded-lg bg-card shadow-raised">
+                      <span className="inline-grid size-8 shrink-0 place-items-center rounded-control bg-card shadow-raised">
                         <BrandIcon icon={{ light: GitHubLight, dark: GitHubDark }} size={18} title="GitHub" />
                       </span>
                       <SettingsRowText>

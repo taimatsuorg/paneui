@@ -49,11 +49,11 @@ export default function BrandIconIntegrationsExample() {
   )
 
   return (
-    <div className="flex w-full max-w-md flex-col divide-y rounded-lg border bg-card">
+    <div className="flex w-full max-w-md flex-col divide-y rounded-control border bg-card">
       {INTEGRATIONS.map((item) => (
         <div key={item.id} className="flex items-center justify-between gap-3 px-3.5 py-2.5">
           <div className="flex items-center gap-3">
-            <div className="flex size-8 shrink-0 items-center justify-center rounded-md border bg-background">
+            <div className="flex size-8 shrink-0 items-center justify-center rounded-control-md border bg-background">
               <BrandIcon icon={item.icon} name={item.name} size={18} />
             </div>
             <div className="flex flex-col">

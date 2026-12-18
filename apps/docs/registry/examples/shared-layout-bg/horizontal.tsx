@@ -12,7 +12,7 @@ export default function SharedLayoutBgHorizontal() {
           <SharedLayoutBgItem
             key={tab}
             render={<a href="#" />}
-            className="h-8 rounded-lg px-3 text-sm font-medium text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:text-foreground"
+            className="h-8 rounded-control px-3 text-sm font-medium text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:text-foreground"
           >
             {tab}
           </SharedLayoutBgItem>

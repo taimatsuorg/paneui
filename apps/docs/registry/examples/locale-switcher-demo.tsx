@@ -9,7 +9,7 @@ const locales = [
 
 export default function LocaleSwitcherDemo() {
   return (
-    <div className="flex h-12 w-full max-w-xl items-center gap-4 rounded-xl bg-background px-4 shadow-raised">
+    <div className="flex h-12 w-full max-w-xl items-center gap-4 rounded-compact bg-background px-4 shadow-raised">
       <span className="text-ui font-semibold">Acme Docs</span>
       <span className="ms-auto flex items-center gap-1">
         <LocaleSwitcher locales={locales} value="en" />

@@ -8,7 +8,7 @@ import { cn } from "@paneui/ui/lib/utils"
  * dots, then an inset body that follows the frame's corner (frame + frame-inner). `glass` lets a
  * picture behind it through; `solid` sits on plain pages.
  */
-const windowFrameVariants = cva("frame-3xl frame-p-1.5 flex flex-col rounded-3xl shadow-xl", {
+const windowFrameVariants = cva("frame-3xl frame-p-1.5 flex flex-col rounded-shell shadow-xl", {
   variants: {
     variant: {
       solid: "bg-shell",
@@ -83,7 +83,7 @@ function WindowFrameTitle({
       data-align={align}
       className={cn(
         align === "center"
-          ? "absolute start-1/2 max-w-1/2 -translate-x-1/2 truncate rounded-md bg-foreground/5 px-3 py-0.5 text-ui-sm text-muted-foreground rtl:translate-x-1/2"
+          ? "absolute start-1/2 max-w-1/2 -translate-x-1/2 truncate rounded-control-md bg-foreground/5 px-3 py-0.5 text-ui-sm text-muted-foreground rtl:translate-x-1/2"
           : "min-w-0 truncate text-ui font-medium text-muted-foreground",
         className
       )}

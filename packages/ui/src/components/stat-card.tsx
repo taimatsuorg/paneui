@@ -35,7 +35,7 @@ function StatCardGroup({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="stat-card-group"
       className={cn(
-        "grid grid-cols-1 divide-y divide-border overflow-hidden rounded-xl bg-card shadow-border sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x",
+        "grid grid-cols-1 divide-y divide-border overflow-hidden rounded-compact bg-card shadow-border sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x",
         className
       )}
       {...props}
@@ -57,7 +57,7 @@ function StatCard({ size = "default", className, children, ...props }: StatCardP
         data-tone={tone}
         data-size={size}
         className={cn(
-          "group/stat flex min-w-0 flex-col gap-2 rounded-xl bg-card p-4 text-ui text-card-foreground shadow-raised",
+          "group/stat flex min-w-0 flex-col gap-2 rounded-compact bg-card p-4 text-ui text-card-foreground shadow-raised",
           size === "sm" && "gap-1.5 p-3.5",
           "in-data-[slot=stat-card-group]:rounded-none in-data-[slot=stat-card-group]:bg-transparent in-data-[slot=stat-card-group]:shadow-none",
           className

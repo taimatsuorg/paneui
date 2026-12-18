@@ -2,6 +2,9 @@
 
 import * as React from "react"
 import { useLocale } from "@paneui/ui/components/locale-provider"
+import { Button } from "@paneui/ui/components/button"
+import { Input } from "@paneui/ui/components/input"
+import { Kbd } from "@paneui/ui/components/kbd"
 import { AnimatePresence, LayoutGroup, motion, useReducedMotion, type Transition } from "motion/react"
 
 import { SearchIcon, XIcon } from "lucide-react"
@@ -266,11 +269,7 @@ function MorphingSearch({
             {!iconOnly && (
               <>
                 <span className="flex-1 truncate text-start">{placeholder}</span>
-                {shortcutLabel && (
-                  <kbd className="rounded-md bg-card px-1.5 py-0.5 font-sans text-ui-xs text-muted-foreground shadow-chip">
-                    {shortcutLabel}
-                  </kbd>
-                )}
+                {shortcutLabel && <Kbd>{shortcutLabel}</Kbd>}
               </>
             )}
           </motion.button>
@@ -294,7 +293,7 @@ function MorphingSearch({
                 <motion.span layoutId={`${surfaceId}-icon`} transition={transition} className="flex shrink-0 text-muted-foreground">
                   <SearchIcon size={16} />
                 </motion.span>
-                <input
+                <Input
                   ref={inputRef}
                   role="combobox"
                   aria-expanded
@@ -308,16 +307,17 @@ function MorphingSearch({
                   placeholder={placeholder}
                   autoComplete="off"
                   spellCheck={false}
-                  className="h-full min-w-0 flex-1 bg-transparent text-ui text-foreground outline-none placeholder:text-muted-foreground"
+                  className="h-full min-w-0 flex-1 rounded-control bg-transparent px-0 shadow-none focus-visible:ring-0 dark:bg-transparent"
                 />
-                <button
+                <Button
                   type="button"
+                  variant="ghost"
+                  size="icon-xs"
                   aria-label={query ? l10n.clearSearch : l10n.closeSearch}
                   onClick={() => (query ? (setQuery(""), inputRef.current?.focus()) : close())}
-                  className="flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-colors outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <XIcon size={13} />
-                </button>
+                </Button>
               </div>
 
               <motion.div
@@ -360,7 +360,7 @@ function MorphingSearch({
                               onPointerDown={(event) => event.preventDefault()}
                               onClick={() => choose(item)}
                               className={cn(
-                                "relative flex cursor-pointer items-center gap-2.5 rounded-xl px-2.5 py-2 text-ui aria-disabled:cursor-default aria-disabled:opacity-50",
+                                "relative flex cursor-pointer items-center gap-2.5 rounded-compact px-2.5 py-2 text-ui aria-disabled:cursor-default aria-disabled:opacity-50",
                                 "[&_svg]:size-4 [&_svg]:shrink-0"
                               )}
                             >
@@ -388,14 +388,14 @@ function MorphingSearch({
                   )}
                 </div>
                 <div className="flex items-center gap-3 border-t border-border/60 px-3.5 py-2 text-ui-xs text-muted-foreground">
-                  <span>
-                    <kbd className="font-sans">↑↓</kbd> navigate
+                  <span className="inline-flex items-center gap-1">
+                    <Kbd size="sm">↑↓</Kbd> navigate
                   </span>
-                  <span>
-                    <kbd className="font-sans">↵</kbd> open
+                  <span className="inline-flex items-center gap-1">
+                    <Kbd size="sm">↵</Kbd> open
                   </span>
-                  <span>
-                    <kbd className="font-sans">esc</kbd> {l10n.close.toLowerCase()}
+                  <span className="inline-flex items-center gap-1">
+                    <Kbd size="sm">esc</Kbd> {l10n.close.toLowerCase()}
                   </span>
                   <span className="ml-auto tabular-nums" aria-live="polite">
                     {flat.length} {flat.length === 1 ? "result" : l10n.results}

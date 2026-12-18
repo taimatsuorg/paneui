@@ -14,7 +14,7 @@ export default function BottomStackDemo() {
 
   return (
     <div className="flex w-full max-w-xl flex-col items-center gap-3">
-      <div className="relative h-96 w-full overflow-hidden rounded-2xl bg-background shadow-raised">
+      <div className="relative h-96 w-full overflow-hidden rounded-panel bg-background shadow-raised">
         <div className="flex flex-col gap-2.5 p-5" aria-hidden>
           <div className="h-5 w-48 rounded-full bg-foreground/15" />
           <div className="h-3 w-full rounded-full bg-foreground/8" />

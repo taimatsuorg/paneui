@@ -56,7 +56,7 @@ export default {
       props: [
         { name: "code", type: "string", required: true, description: { en: "Source text.", zh: "源文本。" } },
         { name: "language", type: "string", description: { en: "Syntax language id. Inferred from `filename` when omitted; unknown ids render as plain text.", zh: "语法语言 id。省略时从 `filename` 推断；未知 id 以纯文本渲染。" } },
-        { name: "filename", type: "ReactNode", description: { en: "Shown in a header with the language chip and copy button. Without it the copy button floats.", zh: "在标题中显示语言标签和复制按钮。未提供时复制按钮浮动。" } },
+        { name: "filename", type: "ReactNode", description: { en: "Shown in a header with a file icon and the copy button. Without it the copy button floats.", zh: "在标题中显示文件图标和复制按钮。未提供时复制按钮浮动。" } },
         { name: "showLineNumbers", type: "boolean", default: "true", description: { en: "Show the sticky line-number gutter.", zh: "显示粘性行号栏。" } },
         { name: "startLine", type: "number", default: "1", description: { en: "First line number, for excerpts.", zh: "首行行号，用于摘录。" } },
         { name: "highlightLines", type: "(number | [start: number, end: number])[]", description: { en: "Line numbers or `[start, end]` ranges, as displayed, to emphasise.", zh: "要高亮的行号或 `[start, end]` 范围（按显示行号）。" } },

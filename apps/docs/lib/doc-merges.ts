@@ -12,7 +12,6 @@ export const MERGES: Record<string, { host: string; label: Localized }> = {
   "native-select": { host: "select", label: { en: "Native", zh: "原生" } },
   "select-morph": { host: "select", label: { en: "Morph", zh: "形变" } },
   "popover-morph": { host: "popover", label: { en: "Morph", zh: "形变" } },
-  "range-slider-inline": { host: "slider", label: { en: "Inline label", zh: "轨道内标签" } },
   "password-input": { host: "input", label: { en: "Password", zh: "密码" } },
   "date-range-picker": { host: "date-picker", label: { en: "Range", zh: "日期范围" } },
   "table-editable": { host: "table", label: { en: "Editable", zh: "可编辑" } },

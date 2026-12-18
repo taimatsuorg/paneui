@@ -6,6 +6,7 @@ import { AnimatePresence, motion, useReducedMotion, type Transition } from "moti
 
 import { ArrowUpRightIcon, BellIcon, ChevronDownIcon, XIcon } from "lucide-react"
 import { cn } from "@paneui/ui/lib/utils"
+import { Button } from "@paneui/ui/components/button"
 
 export type NotificationTone = "default" | "primary" | "success" | "warning" | "destructive"
 
@@ -180,12 +181,14 @@ export function NotificationStack({
       }}
     >
       <div className="mb-2.5 flex h-8 items-center justify-between gap-2 px-1">
-        <button
+        <Button
           type="button"
+          variant="ghost"
+          size="sm"
           aria-expanded={expanded}
           aria-controls={listId}
           onClick={() => setExpanded(!expanded)}
-          className="-ml-1 inline-flex h-8 items-center gap-2 rounded-control px-2 text-ui font-medium transition-colors outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring"
+          className="-ml-1 h-8 gap-2 px-2 text-ui font-medium"
         >
           <BellIcon size={16} className="text-muted-foreground" />
           {label}
@@ -199,7 +202,7 @@ export function NotificationStack({
               expanded && "rotate-180"
             )}
           />
-        </button>
+        </Button>
         <AnimatePresence initial={false}>
           {expanded && onViewAll && (
             <motion.button
@@ -219,7 +222,7 @@ export function NotificationStack({
       </div>
 
       {items.length === 0 ? (
-        <div className="flex h-16 items-center justify-center rounded-2xl bg-background dark:bg-input/32 text-ui text-muted-foreground shadow-well">
+        <div className="flex h-16 items-center justify-center rounded-panel bg-background dark:bg-input/32 text-ui text-muted-foreground shadow-well">
           {emptyLabel}
         </div>
       ) : (
@@ -249,7 +252,7 @@ export function NotificationStack({
                   transition={transition}
                   style={{ zIndex: visible.length - i, transformOrigin: "50% 100%" }}
                   className={cn(
-                    "absolute inset-x-0 top-0 overflow-hidden rounded-2xl bg-card text-card-foreground shadow-raised",
+                    "absolute inset-x-0 top-0 overflow-hidden rounded-panel bg-card text-card-foreground shadow-raised",
                     behind && "bg-card"
                   )}
                 >
@@ -285,14 +288,16 @@ export function NotificationStack({
                       )}
                     </span>
                     {onDismiss && expanded && (
-                      <button
+                      <Button
                         type="button"
+                        variant="ghost"
+                        size="icon-xs"
                         aria-label={l10n.dismissNotification}
                         onClick={() => onDismiss(item.id)}
-                        className="-mt-0.5 -mr-1 inline-flex size-6 shrink-0 items-center justify-center rounded-full text-muted-foreground outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+                        className="-mt-0.5 -mr-1"
                       >
                         <XIcon size={13} />
-                      </button>
+                      </Button>
                     )}
                   </motion.div>
                 </motion.li>
@@ -311,14 +316,16 @@ export function NotificationStack({
             transition={transition}
             className="overflow-hidden"
           >
-            <button
+            <Button
               type="button"
+              variant="ghost"
+              size="sm"
               onClick={onViewAll}
               disabled={!onViewAll}
-              className="mt-2 flex h-8 w-full items-center justify-center rounded-control text-ui-sm font-medium text-muted-foreground outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none"
+              className="mt-2 w-full text-muted-foreground"
             >
               +{overflow} more
-            </button>
+            </Button>
           </motion.div>
         )}
       </AnimatePresence>

@@ -6,6 +6,7 @@ import { ChevronDownIcon, FolderIcon, FolderOpenIcon, PinIcon } from "lucide-rea
 import { cn } from "@paneui/ui/lib/utils"
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "@paneui/ui/components/hover-card"
 import { Loader } from "@paneui/ui/components/loader"
+import { Button } from "@paneui/ui/components/button"
 
 const RAIL_CORNER = 6
 const RAIL_ELBOW_PATH = "M0.5 0a6 6 0 0 0 6 6H14"
@@ -317,16 +318,15 @@ function ProjectSidebarGroup({
       {...props}
     >
       <div
-        className={cn(
-          "group/proj flex h-8.5 items-center gap-1 rounded-control ps-2.5 pe-1 transition-colors duration-150",
-          active ? "bg-fill-active text-foreground" : "hover:bg-fill-hover",
-        )}
+        data-active={active || undefined}
+        className="group/proj flex h-8.5 items-center gap-1 rounded-control ps-2.5 pe-1 transition-colors duration-150 hover:bg-fill-hover"
       >
-        <button
+        <Button
           type="button"
+          variant="ghost"
           aria-expanded={open}
           onClick={() => setOpen(!open)}
-          className="flex min-w-0 flex-1 cursor-pointer items-center gap-2 text-start text-ui font-medium text-foreground/90 outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="h-auto min-w-0 flex-1 justify-start gap-2 px-0 text-start text-ui font-medium text-foreground/90 hover:bg-transparent aria-expanded:bg-transparent"
         >
           {open ? (
             <FolderOpenIcon className="size-4 shrink-0 text-muted-foreground" />
@@ -334,7 +334,7 @@ function ProjectSidebarGroup({
             <FolderIcon className="size-4 shrink-0 text-muted-foreground" />
           )}
           <span className="min-w-0 flex-1 truncate">{title}</span>
-        </button>
+        </Button>
         {actions && <div className="flex shrink-0 items-center gap-0.5">{actions}</div>}
       </div>
 
@@ -418,12 +418,13 @@ function ProjectSidebarItem({
   const hasChildren = count > 0 && React.Children.count(children) > 0
 
   const rowButton = (
-    <button
+    <Button
       type="button"
+      variant="ghost"
       aria-current={active ? "page" : undefined}
       onClick={onSelect}
       className={cn(
-        "flex min-h-8 min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-control px-2 text-start text-ui outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        "h-auto min-h-8 min-w-0 flex-1 justify-start gap-2 px-2 text-start text-ui font-normal hover:bg-transparent",
         active ? "font-medium text-foreground" : "text-foreground/85 group-hover/thread:text-foreground",
       )}
     >
@@ -454,7 +455,7 @@ function ProjectSidebarItem({
       {timestamp && (
         <span
           className={cn(
-            "shrink-0 rounded-md px-1.5 py-0.5 font-mono text-ui-2xs leading-none tabular-nums",
+            "shrink-0 rounded-control-md px-1.5 py-0.5 font-mono text-ui-2xs leading-none tabular-nums",
             active ? "bg-secondary text-foreground/80" : "bg-muted text-muted-foreground",
             actions && "group-hover/thread:hidden group-focus-within/thread:hidden group-has-[[data-popup-open]]/thread:hidden",
           )}
@@ -462,7 +463,7 @@ function ProjectSidebarItem({
           {timestamp}
         </span>
       )}
-    </button>
+    </Button>
   )
 
   const elbowMaskId = `${branchId}-elbow`
@@ -524,8 +525,8 @@ function ProjectSidebarItem({
           data-thread-id={itemId}
           data-active={active || undefined}
           className={cn(
-            "group/thread relative flex min-h-8 w-full items-center rounded-control transition-[background-color,box-shadow,color] duration-150",
-            active ? "bg-card shadow-raised" : "hover:bg-fill-hover has-[[data-popup-open]]:bg-fill-hover",
+            "group/thread relative flex min-h-8 w-full items-center rounded-control transition-[background-color,color] duration-150",
+            active ? "bg-fill-active" : "hover:bg-fill-hover has-[[data-popup-open]]:bg-fill-hover",
           )}
         >
           {preview ? (
@@ -552,12 +553,14 @@ function ProjectSidebarItem({
       {hasChildren && (
         <div className="flex flex-col pb-0.5">
           {onToggleSub && (
-            <button
+            <Button
               type="button"
+              variant="ghost"
+              size="xs"
               aria-expanded={subOpen}
               aria-label={`Toggle ${count} sub-sessions`}
               onClick={onToggleSub}
-              className="inline-flex w-fit cursor-pointer items-center gap-1 rounded-control-sm px-2 py-0.5 text-ui-xs text-muted-foreground transition-colors duration-150 outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+              className="w-fit gap-1 px-2 text-muted-foreground aria-expanded:bg-transparent"
             >
               <ChevronDownIcon
                 className={cn(
@@ -566,7 +569,7 @@ function ProjectSidebarItem({
                 )}
               />
               <span className="tabular-nums">{subLabel(count)}</span>
-            </button>
+            </Button>
           )}
           {subOpen && (
             <TreeBranchList

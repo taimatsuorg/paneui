@@ -16,6 +16,7 @@ import {
   type SuggestionMenuItem,
 } from "@paneui/ui/blocks/notion-editor/suggestion-menu"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@paneui/ui/components/select"
+import { Button } from "@paneui/ui/components/button"
 
 /**
  * Email blocks. Every attribute is plain data (strings / numbers), so the
@@ -97,7 +98,7 @@ function ButtonView({ node, selected }: ReactNodeViewProps) {
         data-drag-handle
         className={cn(
           "inline-flex h-10 cursor-pointer items-center px-5 text-ui-lg font-medium transition-[box-shadow] duration-150 select-none",
-          radius === "pill" ? "rounded-full" : radius === "square" ? "rounded-[calc(var(--radius)*0.2)]" : "rounded-lg",
+          radius === "pill" ? "rounded-full" : radius === "square" ? "rounded-xs" : "rounded-control",
           variant === "filled" && "text-white",
           variant === "outline" && "border-2 bg-transparent",
           variant === "link" && "h-auto px-0 underline underline-offset-4",
@@ -159,13 +160,13 @@ function ImageView({ node, selected }: ReactNodeViewProps) {
           src={src}
           alt={alt}
           style={{ width: `${width}%` }}
-          className={cn("block max-w-full rounded-lg media-outline", selected && "ring-2 ring-ring")}
+          className={cn("block max-w-full rounded-control media-outline", selected && "ring-2 ring-ring")}
         />
       ) : (
         <div
           data-drag-handle
           className={cn(
-            "flex h-32 w-full flex-col items-center justify-center gap-1.5 rounded-lg bg-muted text-ui text-muted-foreground shadow-well",
+            "flex h-32 w-full flex-col items-center justify-center gap-1.5 rounded-control bg-muted text-ui text-muted-foreground shadow-well",
             selected && "ring-2 ring-ring"
           )}
         >
@@ -217,13 +218,13 @@ function LogoView({ node, selected }: ReactNodeViewProps) {
           src={src}
           alt={l10n.logo}
           style={{ height: size }}
-          className={cn("block w-auto rounded-md media-outline", selected && "ring-2 ring-ring")}
+          className={cn("block w-auto rounded-control-md media-outline", selected && "ring-2 ring-ring")}
         />
       ) : (
         <div
           data-drag-handle
           style={{ width: size, height: size }}
-          className={cn("flex items-center justify-center rounded-lg bg-muted text-muted-foreground shadow-well", selected && "ring-2 ring-ring")}
+          className={cn("flex items-center justify-center rounded-control bg-muted text-muted-foreground shadow-well", selected && "ring-2 ring-ring")}
         >
           <ImageIcon className="size-4" />
         </div>
@@ -426,15 +427,17 @@ function SectionView({ node, updateAttributes, editor }: ReactNodeViewProps) {
         {editor.isEditable && (
           <span className="ml-auto flex gap-0.5">
             {(["none", "muted", "brand"] as SectionBackground[]).map((b) => (
-              <button
+              <Button
                 key={b}
                 type="button"
+                variant="ghost"
+                size="xs"
                 aria-pressed={background === b}
                 onClick={() => updateAttributes({ background: b })}
-                className="h-5 cursor-pointer rounded-control-sm px-1.5 capitalize outline-none hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring aria-pressed:bg-foreground/8 aria-pressed:text-foreground"
+                className="px-1.5 capitalize"
               >
                 {b === "none" ? l10n.plain : b === "muted" ? l10n.sectionMuted : l10n.sectionBrand}
-              </button>
+              </Button>
             ))}
           </span>
         )}
@@ -602,7 +605,7 @@ function VariableView({ node }: ReactNodeViewProps) {
     <NodeViewWrapper
       as="span"
       data-type="email-variable"
-      className="mx-px inline-flex items-center gap-0.5 rounded-md bg-primary-subtle px-1 align-baseline font-mono text-[0.85em] leading-normal text-foreground [&_svg]:text-primary-text"
+      className="mx-px inline-flex items-center gap-0.5 rounded-control-md bg-primary-subtle px-1 align-baseline font-mono text-[0.85em] leading-normal text-foreground [&_svg]:text-primary-text"
     >
       <BracesIcon className="size-3" />
       {id}

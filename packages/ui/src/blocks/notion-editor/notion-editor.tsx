@@ -40,10 +40,10 @@ export const editorContentClass = cn(
   // quote, divider, image
   "[&_blockquote]:my-2 [&_blockquote]:border-l-3 [&_blockquote]:border-foreground/80 [&_blockquote]:pl-4",
   "[&_hr]:my-4 [&_hr]:border-border [&_hr.ProseMirror-selectednode]:border-primary",
-  "[&_img]:my-2 [&_img]:max-w-full [&_img]:rounded-xl [&_img]:shadow-raised [&_img.ProseMirror-selectednode]:ring-2 [&_img.ProseMirror-selectednode]:ring-ring",
+  "[&_img]:my-2 [&_img]:max-w-full [&_img]:rounded-compact [&_img]:shadow-raised [&_img.ProseMirror-selectednode]:ring-2 [&_img.ProseMirror-selectednode]:ring-ring",
   // code
-  "[&_pre]:my-2 [&_pre]:overflow-x-auto [&_pre]:rounded-xl [&_pre]:bg-code [&_pre]:px-4 [&_pre]:py-3 [&_pre]:font-mono [&_pre]:text-ui-sm [&_pre]:leading-relaxed [&_pre]:whitespace-pre [&_pre]:shadow-raised",
-  "[&_:not(pre)>code]:rounded-md [&_:not(pre)>code]:bg-muted [&_:not(pre)>code]:px-1.5 [&_:not(pre)>code]:py-0.5 [&_:not(pre)>code]:font-mono [&_:not(pre)>code]:text-[0.85em] [&_:not(pre)>code]:text-destructive-text",
+  "[&_pre]:my-2 [&_pre]:overflow-x-auto [&_pre]:rounded-compact [&_pre]:bg-code [&_pre]:px-4 [&_pre]:py-3 [&_pre]:font-mono [&_pre]:text-ui-sm [&_pre]:leading-relaxed [&_pre]:whitespace-pre [&_pre]:shadow-raised",
+  "[&_:not(pre)>code]:rounded-control-md [&_:not(pre)>code]:bg-muted [&_:not(pre)>code]:px-1.5 [&_:not(pre)>code]:py-0.5 [&_:not(pre)>code]:font-mono [&_:not(pre)>code]:text-[0.85em] [&_:not(pre)>code]:text-destructive-text",
   "[&_.hljs-comment]:text-muted-foreground [&_.hljs-comment]:italic [&_.hljs-quote]:text-muted-foreground",
   "[&_.hljs-keyword]:text-destructive-text [&_.hljs-selector-tag]:text-destructive-text [&_.hljs-meta]:text-destructive-text",
   "[&_.hljs-string]:text-success-text [&_.hljs-regexp]:text-success-text [&_.hljs-addition]:text-success-text",
@@ -62,7 +62,7 @@ export const editorContentClass = cn(
   "[&_summary]:list-none [&_summary]:font-medium [&_summary::-webkit-details-marker]:hidden [&_[data-type=detailsContent]>*:first-child]:mt-0",
   // inline
   "[&_a]:text-primary-text [&_a]:underline [&_a]:decoration-primary/40 [&_a]:underline-offset-4 [&_a:hover]:decoration-primary",
-  "[&_mark]:rounded-sm [&_mark]:bg-chart-6/30 [&_mark]:box-decoration-clone [&_mark]:px-0.5 [&_mark]:text-inherit",
+  "[&_mark]:rounded-control-sm [&_mark]:bg-chart-6/30 [&_mark]:box-decoration-clone [&_mark]:px-0.5 [&_mark]:text-inherit",
   "[&_code[data-type=mdx-inline]]:text-chart-3",
   // states
   "[&_.ProseMirror-selectednode]:outline-none [&_[data-type=callout].ProseMirror-selectednode]:ring-2 [&_[data-type=callout].ProseMirror-selectednode]:ring-ring",

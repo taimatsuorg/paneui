@@ -6,6 +6,7 @@ import { Toolbar } from "@base-ui/react/toolbar"
 import { LayoutGroup, motion, useReducedMotion, type Transition } from "motion/react"
 
 import { cn } from "@paneui/ui/lib/utils"
+import { Kbd } from "@paneui/ui/components/kbd"
 
 export type ExpandableActionBarItem = {
   id: string
@@ -222,9 +223,9 @@ export function ExpandableActionBar({
               >
                 {item.label}
                 {item.shortcut && (
-                  <kbd className="mr-px inline-flex h-4.5 min-w-4.5 items-center justify-center rounded-md bg-background px-1 font-sans text-ui-2xs text-muted-foreground shadow-chip">
+                  <Kbd size="sm" className="mr-px bg-background">
                     {item.shortcut}
-                  </kbd>
+                  </Kbd>
                 )}
               </motion.span>
             </Toolbar.Button>

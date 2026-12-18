@@ -13,7 +13,7 @@ export default function MarqueeVertical() {
       {(["up", "down"] as const).map((direction) => (
         <Marquee key={direction} direction={direction} duration={22} gap="0.75rem">
           {QUOTES.map((q) => (
-            <figure key={q.name} className="flex flex-col gap-2 rounded-xl bg-card p-4 text-sm shadow-raised">
+            <figure key={q.name} className="flex flex-col gap-2 rounded-compact bg-card p-4 text-sm shadow-raised">
               <blockquote className="text-pretty">“{q.text}”</blockquote>
               <figcaption className="text-xs text-muted-foreground">{q.name}</figcaption>
             </figure>

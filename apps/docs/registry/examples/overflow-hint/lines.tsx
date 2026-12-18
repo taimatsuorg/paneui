@@ -5,7 +5,7 @@ const summary =
 
 export default function OverflowHintLines() {
   return (
-    <div className="flex w-72 flex-col gap-1 rounded-xl bg-card p-3 shadow-raised">
+    <div className="flex w-72 flex-col gap-1 rounded-compact bg-card p-3 shadow-raised">
       <p className="text-ui font-medium">Refactor session store</p>
       <div className="text-ui text-muted-foreground">
         <OverflowHintText lines={2}>{summary}</OverflowHintText>

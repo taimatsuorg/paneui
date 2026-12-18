@@ -210,10 +210,6 @@ export const DOC_SUMMARIES: Record<string, Localized> = {
     "en": "List the user can reorder by dragging or keyboard.",
     "zh": "通过拖动或键盘调整列表顺序。"
   },
-  "range-slider-inline": {
-    "en": "Slider that shows its label and value on the track.",
-    "zh": "在滑轨上显示标签与数值。"
-  },
   "pull-to-refresh": {
     "en": "Refreshes a scrolling list when the user pulls it down.",
     "zh": "下拉刷新列表。"
@@ -425,10 +421,6 @@ export const DOC_SUMMARIES: Record<string, Localized> = {
   "expandable-tabs": {
     "en": "Icon tab bar for switching panels in tight spaces.",
     "zh": "在紧凑空间内切换面板。"
-  },
-  "morphing-tabs": {
-    "en": "Reorders tabs and switches their content.",
-    "zh": "调整标签顺序并切换内容。"
   },
   "swipeable-list": {
     "en": "List rows with actions revealed by swiping, for touch screens.",

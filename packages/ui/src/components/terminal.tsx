@@ -162,7 +162,7 @@ function readTheme(root: HTMLElement): ITheme {
  * Terminal emulator bound to a transport. Loads the emulator in the browser only,
  * fits its container and follows the theme tokens live.
  */
-export function Terminal({ transport, className, fontSize = 12, autoFocus, onTitleChange, ref }: TerminalProps) {
+export function Terminal({ transport, className, fontSize = 13, autoFocus, onTitleChange, ref }: TerminalProps) {
   const rootRef = React.useRef<HTMLDivElement>(null)
   const hostRef = React.useRef<HTMLDivElement>(null)
   const termRef = React.useRef<Emulator | null>(null)
@@ -205,7 +205,7 @@ export function Terminal({ transport, className, fontSize = 12, autoFocus, onTit
       const term = new EmulatorClass({
         fontSize: sizeRef.current,
         fontFamily: getComputedStyle(root).fontFamily,
-        lineHeight: 1.2,
+        lineHeight: 1.35,
         cursorBlink: true,
         cursorStyle: "block",
         cursorInactiveStyle: "outline",
@@ -306,7 +306,10 @@ export function Terminal({ transport, className, fontSize = 12, autoFocus, onTit
           termRef.current?.focus()
         }
       }}
-      className={cn("flex min-h-0 min-w-0 flex-col overflow-hidden py-2 pr-1 pl-3 font-mono text-foreground", className)}
+      className={cn(
+        "group/terminal relative flex min-h-0 min-w-0 flex-col overflow-hidden rounded-control bg-code py-2 pr-1.5 pl-3.5 font-mono text-ui leading-normal text-foreground shadow-well",
+        className
+      )}
     >
       <div ref={hostRef} data-slot="terminal-viewport" className="min-h-0 min-w-0 flex-1" />
     </div>

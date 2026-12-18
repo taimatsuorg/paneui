@@ -340,7 +340,7 @@ function ChartTooltip({
           }
           style={{ position: "absolute", ...style }}
           className={cn(
-            "pointer-events-none z-20 min-w-32 max-w-64 origin-center rounded-2xl bg-popover px-3 py-2.5 text-ui-sm text-popover-foreground shadow-surface",
+            "pointer-events-none z-20 min-w-32 max-w-64 origin-center rounded-panel bg-popover px-3 py-2.5 text-ui-sm text-popover-foreground shadow-surface",
             className
           )}
           {...props}

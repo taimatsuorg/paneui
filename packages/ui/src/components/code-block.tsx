@@ -115,6 +115,28 @@ function titleIcon(title: React.ReactNode, language?: string) {
   )
 }
 
+/** File-name pill in the title bar, shared by CodeBlock and AgentCodeBlock. */
+function CodeBlockTitle({
+  title,
+  language,
+  icon,
+}: {
+  title: React.ReactNode
+  language?: string
+  icon?: React.ReactNode | false
+}) {
+  const shownIcon = icon === false ? null : (icon ?? titleIcon(title, language))
+  return (
+    <span
+      data-slot="code-block-title"
+      className="inline-flex h-7 min-w-0 items-center gap-1.5 rounded-inner bg-card px-3 font-mono text-ui-sm font-medium text-foreground shadow-raised"
+    >
+      {shownIcon}
+      <span className="truncate">{title}</span>
+    </span>
+  )
+}
+
 /* -------------------------------------------------------------------------- */
 /*  CodeBlock                                                                  */
 /* -------------------------------------------------------------------------- */
@@ -207,17 +229,9 @@ function CodeBlockContent({
   )
 }
 
-function CodeBlockLanguage({ language }: { language: string }) {
-  return (
-    <span className="rounded-control-sm bg-muted px-2 py-0.5 font-mono text-ui-2xs text-muted-foreground shadow-chip">
-      {language}
-    </span>
-  )
-}
-
 /**
- * Frame for pre-highlighted code: optional title bar with file icon, language label and
- * copy button; without a title or language the copy button floats on hover.
+ * Frame for pre-highlighted code: optional title bar with file icon and copy button;
+ * without a title or language the copy button floats on hover.
  */
 function CodeBlock({
   title,
@@ -250,13 +264,13 @@ function CodeBlock({
   // Inside a CodeGroup the group owns the frame, tabs and copy button.
   if (grouped) return content
 
-  const shownIcon = icon === false ? null : (icon ?? titleIcon(title, language))
   const copyButton = copyable ? <CodeCopyButton className="rounded-inner" value={() => codeText(contentRef.current)} /> : null
 
   if (!header) {
     return (
       <div
         data-slot="code-block"
+        data-language={language}
         className={cn(
           "group/code relative frame-2xl frame-inset-1.5 overflow-hidden bg-code text-ui text-foreground shadow-raised",
           // Touch screens always show the floating copy button, so the code scrolls in the space
@@ -279,6 +293,7 @@ function CodeBlock({
   return (
     <div
       data-slot="code-block"
+      data-language={language}
       className={cn(
         "group/code relative flex flex-col gap-1 frame-2xl frame-p-1 overflow-hidden bg-surface-sunken text-ui text-foreground shadow-border",
         className
@@ -286,14 +301,8 @@ function CodeBlock({
       {...props}
     >
       <div data-slot="code-block-header" className="flex h-7 items-center justify-between gap-2">
-        <span className="inline-flex h-7 min-w-0 items-center gap-1.5 rounded-inner bg-card px-3 font-mono text-ui-sm font-medium text-foreground shadow-raised">
-          {shownIcon}
-          <span className="truncate">{title ?? language}</span>
-        </span>
-        <div className="flex shrink-0 items-center gap-1.5">
-          {language !== undefined && title !== undefined && <CodeBlockLanguage language={language} />}
-          {copyButton}
-        </div>
+        <CodeBlockTitle title={title ?? language} language={language} icon={icon} />
+        <div className="flex shrink-0 items-center gap-1.5">{copyButton}</div>
       </div>
       <div className="min-w-0 overflow-hidden rounded-inner bg-card shadow-raised">{content}</div>
     </div>
@@ -436,6 +445,7 @@ function CodeGroup({
 export {
   CODE_GROUP_EVENT,
   CodeBlock,
+  CodeBlockTitle,
   CodeCopyButton,
   CodeGroup,
   useCopy,

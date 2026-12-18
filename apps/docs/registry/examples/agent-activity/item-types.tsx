@@ -7,8 +7,8 @@ const ITEMS: AgentActivityItem[] = [
     type: "search",
     query: "quiet japanese restaurant central hong kong",
     results: [
-      { id: "a", title: "Best kaiseki in Central", domain: "timeout.com" },
-      { id: "b", title: "Kaiseki Mori", domain: "openrice.com" },
+      { id: "a", title: "Best kaiseki in Central", url: "https://www.timeout.com/hong-kong/restaurants/best-kaiseki", domain: "timeout.com" },
+      { id: "b", title: "Kaiseki Mori", url: "https://www.openrice.com/en/hongkong/restaurant/kaiseki-mori", domain: "openrice.com" },
     ],
   },
   { id: "t1", type: "tool", action: "run", target: "tables.availability", detail: "Found 3 slots tonight", status: "complete" },

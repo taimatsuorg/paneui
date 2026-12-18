@@ -2,6 +2,7 @@
 
 import * as React from "react"
 
+import { SquareTerminalIcon } from "lucide-react"
 import { Terminal, createLocalShell, createMemoryFs } from "@paneui/ui/components/terminal"
 
 const SEED = {
@@ -16,9 +17,12 @@ export default function TerminalDemo() {
   const [shell] = React.useState(() => createLocalShell({ fs: createMemoryFs(SEED), user: "you", host: "notes-app" }))
   const [title, setTitle] = React.useState("")
   return (
-    <div className="flex h-80 w-full max-w-xl flex-col overflow-hidden rounded-xl bg-background shadow-raised">
-      <div className="flex h-8 shrink-0 items-center justify-center border-b border-border px-3">
-        <span className="truncate text-ui-xs text-muted-foreground">{title || "Terminal"}</span>
+    <div className="flex h-80 w-full max-w-xl flex-col gap-1 frame-2xl frame-p-1 overflow-hidden bg-surface-sunken shadow-border">
+      <div className="flex h-7 shrink-0 items-center justify-between gap-2">
+        <span className="inline-flex h-7 min-w-0 items-center gap-1.5 rounded-inner bg-card px-2.5 font-mono text-ui-xs font-medium text-foreground shadow-raised">
+          <SquareTerminalIcon aria-hidden className="size-3.5 shrink-0 text-muted-foreground" />
+          <span className="truncate">{title || "Terminal"}</span>
+        </span>
       </div>
       <Terminal transport={shell} onTitleChange={setTitle} className="min-h-0 flex-1" />
     </div>

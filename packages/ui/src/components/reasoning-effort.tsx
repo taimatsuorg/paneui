@@ -1,46 +1,24 @@
 "use client"
 
 import * as React from "react"
-import {
-  animate,
-  AnimatePresence,
-  motion,
-  useMotionValue,
-  useMotionValueEvent,
-  useReducedMotion,
-  useTransform,
-  type MotionValue,
-} from "motion/react"
+import { animate, motion, useMotionValue, useReducedMotion, useTransform } from "motion/react"
 
 import { cn } from "@paneui/ui/lib/utils"
 import { useLocale } from "@paneui/ui/components/locale-provider"
 
 /*
- * A stepped track for how hard a model thinks. The fill runs to the thumb, and the tick at each
- * stop grows taller with the level, so the track reads as a meter. While the thumb is dragged a
- * tab rises out of the track's top edge above it, naming the model and the level under the
- * pointer, and sinks back on release.
+ * Inline reasoning effort slider: an elastic well with the label and current level printed
+ * inside the track, a hash mark for every gap between levels, and pixel sparkles in the fill.
+ * Drag, click or use the keyboard; the fill springs between levels and rubber-bands past the ends.
  *
- *   <ReasoningEffort model="4.7" value={effort} onValueChange={setEffort} />
- *
- * Levels default to low / medium / high / extra high; pass `levels` for your provider's set.
- * Inside a popover or menu, set `--reasoning-effort-surface: var(--popover)` so the track and the
- * tab are painted on the surface they sit on.
+ *   <ReasoningEffort value={effort} onValueChange={setEffort} />
  */
 
-type ReasoningEffortLevel = { value: string; label: string }
+type ReasoningEffortValue = "off" | "low" | "medium" | "high" | "xhigh" | "max" | (string & {})
+
+type ReasoningEffortLevel = { value: ReasoningEffortValue; label: string }
 
 type ReasoningEffortSize = "sm" | "default"
-
-// Track height, thumb at rest and while dragged, tab height and the width of its shoulders.
-const SIZES: Record<ReasoningEffortSize, { track: number; thumb: number; drag: number; tab: number; shoulder: number }> = {
-  sm: { track: 24, thumb: 20, drag: 26, tab: 16, shoulder: 11 },
-  default: { track: 32, thumb: 28, drag: 36, tab: 20, shoulder: 14 },
-}
-const INSET = 2
-const LABEL_PAD = 7
-const SPRING = { type: "spring", stiffness: 520, damping: 38, mass: 0.7 } as const
-const DRAG_THRESHOLD = 3
 
 type ReasoningEffortProps = Omit<React.ComponentProps<"div">, "defaultValue" | "onChange"> & {
   /** Levels, lowest first. */
@@ -48,51 +26,434 @@ type ReasoningEffortProps = Omit<React.ComponentProps<"div">, "defaultValue" | "
   value?: string
   defaultValue?: string
   onValueChange?: (value: string) => void
-  /** Shown before the level in the tab, e.g. a model version. */
-  model?: React.ReactNode
-  /** When the tab shows: while dragging (default), always, or never. */
-  showLabel?: "drag" | "always" | "never"
+  /** Text printed at the left of the track; defaults to the localized "Reasoning effort". */
+  label?: string
   size?: ReasoningEffortSize
   disabled?: boolean
   "aria-label"?: string
 }
 
-function clamp(n: number, min: number, max: number) {
-  return Math.min(max, Math.max(min, n))
+const CLICK_THRESHOLD = 3
+const DEAD_ZONE = 32
+const MAX_CURSOR_RANGE = 200
+const MAX_STRETCH = 8
+const HANDLE_BUFFER = 8
+const LABEL_OFFSET = 16
+const VALUE_OFFSET = 4
+const GRAIN_CELL = 3
+
+const EFFORT_SHORT: Record<string, string> = {
+  off: "off",
+  low: "low",
+  medium: "med",
+  high: "high",
+  xhigh: "xhigh",
+  max: "max",
 }
 
-/** The tab: a plateau over `centre` with S-curved shoulders that meet the track's top edge. */
-function tabPath(centre: number, open: number, plateau: number, width: number, radius: number, tab: number, shoulder: number) {
-  if (open < 0.01 || width <= 0) return "M0 0Z"
-  const minFoot = radius
-  const maxFoot = width - radius
-  let left = centre - plateau / 2
-  let right = left + plateau
-  if (left - shoulder < minFoot) {
-    right += minFoot - (left - shoulder)
-    left = minFoot + shoulder
-  }
-  if (right + shoulder > maxFoot) {
-    left -= right + shoulder - maxFoot
-    right = maxFoot - shoulder
-  }
-  const top = tab * (1 - open)
-  const base = tab + 1 // one pixel into the track so the seam never shows
-  const f = (n: number) => n.toFixed(2)
-  return [
-    `M${f(left - shoulder)} ${base}`,
-    `V${tab}`,
-    `C${f(left - shoulder * 0.45)} ${tab} ${f(left - shoulder * 0.55)} ${f(top)} ${f(left)} ${f(top)}`,
-    `H${f(right)}`,
-    `C${f(right + shoulder * 0.55)} ${f(top)} ${f(right + shoulder * 0.45)} ${tab} ${f(right + shoulder)} ${tab}`,
-    `V${base}Z`,
-  ].join("")
+const SPARKLE: Record<string, { density: number; speed: number }> = {
+  off: { density: 0, speed: 0 },
+  low: { density: 0.04, speed: 8 },
+  medium: { density: 0.07, speed: 14 },
+  high: { density: 0.1, speed: 24 },
+  xhigh: { density: 0.14, speed: 34 },
+  max: { density: 0.2, speed: 48 },
 }
 
-function useLatest<V>(value: V) {
-  const ref = React.useRef(value)
-  ref.current = value
-  return ref
+const SIZES = {
+  sm: { track: "h-7", text: "text-ui-xs", handle: "h-3.5 w-0.75", hash: "h-2", radius: "rounded-control-md" },
+  default: { track: "h-9", text: "text-ui-sm", handle: "h-4 w-1", hash: "h-2.5", radius: "rounded-control" },
+} as const
+
+function clamp(v: number, lo: number, hi: number) {
+  return Math.max(lo, Math.min(hi, v))
+}
+
+function roundValue(val: number, step: number) {
+  const s = step.toString()
+  const dot = s.indexOf(".")
+  const decimals = dot === -1 ? 0 : s.length - dot - 1
+  return Number((Math.round(val / step) * step).toFixed(decimals))
+}
+
+function hashNoise(cell: number, tick: number) {
+  const raw = Math.sin(cell * 127.1 + tick * 311.7) * 43_758.5453
+  return raw - Math.floor(raw)
+}
+
+function shortLabel(level: ReasoningEffortLevel | undefined) {
+  if (!level) return ""
+  return EFFORT_SHORT[level.value] ?? level.label
+}
+
+function SparkleFill({ level, fraction }: { level: string; fraction: number }) {
+  const canvasRef = React.useRef<HTMLCanvasElement>(null)
+  const levelRef = React.useRef(level)
+  const fractionRef = React.useRef(fraction)
+  React.useEffect(() => {
+    levelRef.current = level
+    fractionRef.current = fraction
+  }, [level, fraction])
+
+  React.useEffect(() => {
+    const canvas = canvasRef.current
+    const context = canvas?.getContext("2d")
+    if (!canvas || !context) return
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    const dpr = Math.min(window.devicePixelRatio || 1, 2)
+    let frame = 0
+    const draw = (now: number) => {
+      frame = requestAnimationFrame(draw)
+      if (!(canvas.checkVisibility?.() ?? true)) return
+      const host = canvas.parentElement
+      const fill = host?.querySelector<HTMLElement>('[data-slot="reasoning-effort-fill"]')
+      if (!host || !fill) return
+      const hostRect = host.getBoundingClientRect()
+      const fillRect = fill.getBoundingClientRect()
+      const width = Math.round(hostRect.width * dpr)
+      const height = Math.round(hostRect.height * dpr)
+      if (canvas.width !== width || canvas.height !== height) {
+        canvas.width = width
+        canvas.height = height
+      }
+      context.clearRect(0, 0, width, height)
+      const known = SPARKLE[levelRef.current]
+      const { density, speed } =
+        known ?? { density: 0.02 + fractionRef.current * 0.16, speed: 6 + fractionRef.current * 36 }
+      if (density === 0) return
+      const fillLeft = (fillRect.left - hostRect.left) * dpr
+      const fillWidth = fillRect.width * dpr
+      const cell = GRAIN_CELL * dpr
+      const columns = Math.ceil(fillWidth / cell)
+      const rows = Math.ceil(height / cell)
+      const seconds = now / 1000
+      context.fillStyle = getComputedStyle(canvas).color
+      for (let index = 0; index < columns * rows; index += 1) {
+        if (hashNoise(index, 1) > density) continue
+        const phase = hashNoise(index, 2) * Math.PI * 2
+        const twinkle = Math.sin(seconds * (speed / 4) + phase)
+        if (twinkle < 0.75) continue
+        context.globalAlpha = ((twinkle - 0.75) / 0.25) * 0.45
+        context.fillRect(fillLeft + (index % columns) * cell, Math.floor(index / columns) * cell, cell + 0.5, cell + 0.5)
+      }
+      context.globalAlpha = 1
+    }
+    frame = requestAnimationFrame(draw)
+    return () => cancelAnimationFrame(frame)
+  }, [])
+
+  return (
+    <canvas
+      aria-hidden
+      ref={canvasRef}
+      data-slot="reasoning-effort-grain"
+      className="pointer-events-none absolute inset-0 z-10 h-full w-full text-primary-text"
+    />
+  )
+}
+
+function EffortSlider({
+  label,
+  value,
+  min,
+  max,
+  step,
+  formatValue,
+  size,
+  disabled,
+  onValueChange,
+  "aria-label": ariaLabel,
+}: {
+  label: string
+  value: number
+  min: number
+  max: number
+  step: number
+  formatValue: (value: number) => string
+  size: ReasoningEffortSize
+  disabled: boolean
+  onValueChange: (value: number) => void
+  "aria-label"?: string
+}) {
+  const reduce = useReducedMotion()
+  const dims = SIZES[size]
+  const wrapperRef = React.useRef<HTMLDivElement>(null)
+  const trackRef = React.useRef<HTMLDivElement>(null)
+  const labelRef = React.useRef<HTMLSpanElement>(null)
+  const valueRef = React.useRef<HTMLSpanElement>(null)
+  const [isInteracting, setIsInteracting] = React.useState(false)
+  const [isDragging, setIsDragging] = React.useState(false)
+  const [isHovered, setIsHovered] = React.useState(false)
+  const [keyboardFocusRing, setKeyboardFocusRing] = React.useState(false)
+  const pointerDownPos = React.useRef<{ x: number; y: number } | null>(null)
+  const pendingPointerFocusRef = React.useRef(false)
+  const isClickRef = React.useRef(true)
+  const animRef = React.useRef<ReturnType<typeof animate> | null>(null)
+  const wrapperRectRef = React.useRef<DOMRect | null>(null)
+  const scaleRef = React.useRef(1)
+
+  const span = max - min || 1
+  const percentage = ((value - min) / span) * 100
+  const isActive = isInteracting || isHovered
+  const displayValue = formatValue(value)
+  const fillPercent = useMotionValue(percentage)
+  const fillWidth = useTransform(fillPercent, (pct) => `${pct}%`)
+  const handleLeft = useTransform(fillPercent, (pct) => `max(4px, calc(${pct}% - 8px))`)
+  const rubberStretch = useMotionValue(0)
+  const rubberWidth = useTransform(rubberStretch, (s) => `calc(100% + ${Math.abs(s)}px)`)
+  const rubberX = useTransform(rubberStretch, (s) => (s < 0 ? s : 0))
+
+  const positionToValue = React.useCallback(
+    (clientX: number) => {
+      const rect = wrapperRectRef.current
+      if (!rect) return min
+      const sceneX = (clientX - rect.left) / scaleRef.current
+      const nativeWidth = wrapperRef.current?.offsetWidth ?? rect.width
+      const percent = clamp(sceneX / nativeWidth, 0, 1)
+      return clamp(min + percent * span, min, max)
+    },
+    [min, max, span]
+  )
+
+  const animateFillTo = React.useCallback(
+    (target: number) => {
+      animRef.current?.stop()
+      if (reduce) {
+        fillPercent.jump(target)
+        animRef.current = null
+        return
+      }
+      animRef.current = animate(fillPercent, target, {
+        type: "spring",
+        stiffness: 300,
+        damping: 25,
+        mass: 0.8,
+        onComplete: () => {
+          animRef.current = null
+        },
+      })
+    },
+    [fillPercent, reduce]
+  )
+
+  React.useEffect(() => {
+    if (isInteracting || animRef.current) return
+    if (Math.abs(fillPercent.get() - percentage) < 0.5) {
+      fillPercent.jump(percentage)
+      return
+    }
+    animateFillTo(percentage)
+  }, [percentage, isInteracting, fillPercent, animateFillTo])
+
+  const computeRubberStretch = React.useCallback((clientX: number, sign: number) => {
+    const rect = wrapperRectRef.current
+    if (!rect) return 0
+    const distancePast = sign < 0 ? rect.left - clientX : clientX - rect.right
+    const overflow = Math.max(0, distancePast - DEAD_ZONE)
+    return sign * MAX_STRETCH * Math.sqrt(Math.min(overflow / MAX_CURSOR_RANGE, 1))
+  }, [])
+
+  const handlePointerDown = (e: React.PointerEvent) => {
+    if (disabled) return
+    e.preventDefault()
+    e.currentTarget.setPointerCapture(e.pointerId)
+    pointerDownPos.current = { x: e.clientX, y: e.clientY }
+    isClickRef.current = true
+    setIsInteracting(true)
+    pendingPointerFocusRef.current = true
+    setKeyboardFocusRing(false)
+    trackRef.current?.focus({ preventScroll: true })
+    requestAnimationFrame(() => {
+      pendingPointerFocusRef.current = false
+    })
+    const wrapper = wrapperRef.current
+    if (wrapper) {
+      const rect = wrapper.getBoundingClientRect()
+      wrapperRectRef.current = rect
+      scaleRef.current = rect.width / wrapper.offsetWidth
+    }
+  }
+
+  const handlePointerMove = (e: React.PointerEvent) => {
+    if (!isInteracting || !pointerDownPos.current) return
+    const dx = e.clientX - pointerDownPos.current.x
+    const dy = e.clientY - pointerDownPos.current.y
+    if (isClickRef.current && Math.hypot(dx, dy) > CLICK_THRESHOLD) {
+      isClickRef.current = false
+      setIsDragging(true)
+    }
+    if (isClickRef.current) return
+    const rect = wrapperRectRef.current
+    if (rect && !reduce) {
+      if (e.clientX < rect.left) rubberStretch.jump(computeRubberStretch(e.clientX, -1))
+      else if (e.clientX > rect.right) rubberStretch.jump(computeRubberStretch(e.clientX, 1))
+      else rubberStretch.jump(0)
+    }
+    const raw = positionToValue(e.clientX)
+    const next = roundValue(clamp(raw, min, max), step)
+    animRef.current?.stop()
+    animRef.current = null
+    fillPercent.jump(((next - min) / span) * 100)
+    onValueChange(next)
+  }
+
+  const handlePointerUp = (e: React.PointerEvent) => {
+    if (!isInteracting) return
+    const raw = positionToValue(e.clientX)
+    const discrete = span / step
+    const snapped = isClickRef.current
+      ? discrete <= 10
+        ? clamp(min + Math.round((raw - min) / step) * step, min, max)
+        : clamp(Math.round(((raw - min) / span) * 10) * (span / 10) + min, min, max)
+      : roundValue(clamp(raw, min, max), step)
+    animateFillTo(((snapped - min) / span) * 100)
+    onValueChange(snapped)
+    if (!reduce && rubberStretch.get() !== 0) {
+      animate(rubberStretch, 0, { type: "spring", visualDuration: 0.35, bounce: 0.15 })
+    }
+    setIsInteracting(false)
+    setIsDragging(false)
+    pointerDownPos.current = null
+  }
+
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (disabled) return
+    const arrow = e.shiftKey ? step * 10 : step
+    let next: number | null = null
+    if (e.key === "ArrowRight" || e.key === "ArrowUp") next = value + arrow
+    else if (e.key === "ArrowLeft" || e.key === "ArrowDown") next = value - arrow
+    else if (e.key === "Home") next = min
+    else if (e.key === "End") next = max
+    if (next === null) return
+    e.preventDefault()
+    setKeyboardFocusRing(true)
+    const snapped = roundValue(clamp(next, min, max), step)
+    animateFillTo(((snapped - min) / span) * 100)
+    onValueChange(snapped)
+  }
+
+  const [dodge, setDodge] = React.useState({ left: 38, right: 72 })
+  React.useLayoutEffect(() => {
+    const wrapper = wrapperRef.current
+    if (!wrapper) return
+    const measure = () => {
+      const width = wrapper.offsetWidth
+      if (width <= 0) return
+      const leftLabel = labelRef.current?.offsetWidth
+      const rightValue = valueRef.current?.offsetWidth
+      const left = leftLabel ? ((LABEL_OFFSET + leftLabel + HANDLE_BUFFER) / width) * 100 : 38
+      const right = rightValue ? ((width - VALUE_OFFSET - rightValue - HANDLE_BUFFER) / width) * 100 : 72
+      setDodge((prev) => (prev.left === left && prev.right === right ? prev : { left, right }))
+    }
+    measure()
+    if (typeof ResizeObserver === "undefined") return
+    const observer = new ResizeObserver(measure)
+    observer.observe(wrapper)
+    if (labelRef.current) observer.observe(labelRef.current)
+    if (valueRef.current) observer.observe(valueRef.current)
+    return () => observer.disconnect()
+  }, [label, displayValue])
+
+  const valueDodge = percentage < dodge.left || percentage > dodge.right
+  const handleOpacity = !isActive ? 0 : valueDodge ? 0.1 : isDragging ? 0.8 : 0.5
+  const discrete = span / step
+  const hashCount = discrete <= 10 ? Math.max(0, Math.round(discrete) - 1) : 9
+  const hashPct = (i: number) => (discrete <= 10 ? (((i + 1) * step) / span) * 100 : (i + 1) * 10)
+
+  return (
+    <div ref={wrapperRef} data-slot="reasoning-effort-slider" className={cn("relative", dims.track)}>
+      <motion.div
+        ref={trackRef}
+        role="slider"
+        tabIndex={disabled ? -1 : 0}
+        data-slot="reasoning-effort-track"
+        data-active={isActive || undefined}
+        data-focus-visible={keyboardFocusRing || undefined}
+        aria-label={ariaLabel ?? label}
+        aria-orientation="horizontal"
+        aria-valuemin={min}
+        aria-valuemax={max}
+        aria-valuenow={value}
+        aria-valuetext={displayValue}
+        aria-disabled={disabled || undefined}
+        className={cn(
+          "group/elastic absolute inset-0 cursor-pointer touch-none overflow-hidden bg-muted outline-none select-none",
+          dims.radius,
+          "data-[focus-visible=true]:ring-2 data-[focus-visible=true]:ring-ring/50 data-[focus-visible=true]:ring-offset-1 data-[focus-visible=true]:ring-offset-background",
+          disabled && "cursor-not-allowed opacity-50"
+        )}
+        style={{ width: rubberWidth, x: rubberX }}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        onPointerCancel={handlePointerUp}
+        onFocus={() => !pendingPointerFocusRef.current && setKeyboardFocusRing(true)}
+        onBlur={() => setKeyboardFocusRing(false)}
+        onKeyDown={handleKeyDown}
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
+      >
+        <div aria-hidden className="pointer-events-none absolute inset-0">
+          {Array.from({ length: hashCount }, (_, i) => (
+            <div
+              key={i}
+              className={cn(
+                "absolute top-1/2 w-px -translate-x-1/2 -translate-y-1/2 rounded-full bg-transparent transition-colors duration-200 group-data-active/elastic:bg-primary/45",
+                dims.hash
+              )}
+              style={{ left: `${hashPct(i)}%` }}
+            />
+          ))}
+        </div>
+        <motion.div
+          data-slot="reasoning-effort-fill"
+          aria-hidden
+          className="pointer-events-none absolute inset-y-0 left-0 bg-primary/14 transition-colors group-data-active/elastic:bg-primary/24"
+          style={{ width: fillWidth }}
+        />
+        <motion.div
+          data-slot="reasoning-effort-handle"
+          aria-hidden
+          className={cn("pointer-events-none absolute top-1/2 rounded-full bg-primary", dims.handle)}
+          style={{ left: handleLeft, y: "-50%" }}
+          animate={{
+            opacity: handleOpacity,
+            scaleX: isActive ? 1 : 0.25,
+            scaleY: isActive && valueDodge ? 0.75 : 1,
+          }}
+          transition={
+            reduce
+              ? { duration: 0 }
+              : {
+                  scaleX: { type: "spring", visualDuration: 0.25, bounce: 0.15 },
+                  scaleY: { type: "spring", visualDuration: 0.2, bounce: 0.1 },
+                  opacity: { duration: 0.15 },
+                }
+          }
+        />
+        <span
+          ref={labelRef}
+          aria-hidden
+          className={cn(
+            "pointer-events-none absolute top-1/2 left-3 inline-flex -translate-y-1/2 items-center font-medium text-muted-foreground",
+            dims.text
+          )}
+        >
+          {label}
+        </span>
+        <span
+          ref={valueRef}
+          aria-hidden
+          className={cn(
+            "pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 font-mono font-medium text-muted-foreground group-data-active/elastic:text-primary-text",
+            dims.text
+          )}
+        >
+          {displayValue}
+        </span>
+      </motion.div>
+    </div>
+  )
 }
 
 function ReasoningEffort({
@@ -100,307 +461,60 @@ function ReasoningEffort({
   value,
   defaultValue,
   onValueChange,
-  model,
-  showLabel = "drag",
+  label,
   size = "default",
   disabled = false,
   "aria-label": ariaLabel,
   className,
-  style,
   ...props
 }: ReasoningEffortProps) {
   const { labels } = useLocale()
-  const reduce = useReducedMotion()
-  const dims = SIZES[size]
-  const half = dims.track / 2
-
   const levels = React.useMemo<readonly ReasoningEffortLevel[]>(
     () =>
       levelsProp ?? [
+        { value: "off", label: labels.effortOff },
         { value: "low", label: labels.effortLow },
         { value: "medium", label: labels.effortMedium },
         { value: "high", label: labels.effortHigh },
         { value: "xhigh", label: labels.effortExtraHigh },
+        { value: "max", label: labels.effortMax },
       ],
     [levelsProp, labels]
   )
-  const last = Math.max(1, levels.length - 1)
-
-  /* value ------------------------------------------------------------------ */
-  const [inner, setInner] = React.useState(defaultValue ?? levels[0]?.value)
+  const [inner, setInner] = React.useState(defaultValue ?? levels[0]?.value ?? "off")
   const current = value !== undefined ? value : inner
-  const index = Math.max(0, levels.findIndex((l) => l.value === current))
-  const indexRef = useLatest(index)
-  const onChangeRef = useLatest(onValueChange)
-  const commit = React.useCallback(
-    (next: number) => {
-      const level = levels[clamp(Math.round(next), 0, levels.length - 1)]
-      if (!level || level.value === levels[indexRef.current]?.value) return
-      if (value === undefined) setInner(level.value)
-      onChangeRef.current?.(level.value)
-    },
-    [levels, value, indexRef, onChangeRef]
-  )
+  const index = Math.max(0, levels.findIndex((level) => level.value === current))
+  const level = levels[index]
+  const labelText = label ?? labels.reasoningEffort
 
-  /* geometry --------------------------------------------------------------- */
-  const trackRef = React.useRef<HTMLDivElement>(null)
-  const labelRef = React.useRef<HTMLSpanElement>(null)
-  const width = useMotionValue(0)
-  const radius = useMotionValue(0)
-  const labelWidth = useMotionValue(0)
-  const pos = useMotionValue(index)
-  const open = useMotionValue(showLabel === "always" ? 1 : 0)
-  const thumbWidth = useMotionValue(dims.thumb)
-  // The ticks are plain elements placed in render, so they need the width as state too.
-  const [trackWidth, setTrackWidth] = React.useState(0)
-
-  React.useLayoutEffect(() => {
-    const el = trackRef.current
-    if (!el) return
-    const read = () => {
-      width.set(el.clientWidth)
-      setTrackWidth(el.clientWidth)
-      radius.set(Math.min(half, parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0))
-    }
-    read()
-    const observer = new ResizeObserver(read)
-    observer.observe(el)
-    return () => observer.disconnect()
-  }, [width, radius, half])
-
-  const centreAt = React.useCallback((p: number, w: number) => half + (p / last) * Math.max(0, w - 2 * half), [half, last])
-  const thumbLeftAt = React.useCallback(
-    (p: number, w: number, tw: number) => clamp(centreAt(p, w) - tw / 2, INSET, Math.max(INSET, w - INSET - tw)),
-    [centreAt]
-  )
-  const thumbX = useTransform(() => thumbLeftAt(pos.get(), width.get(), thumbWidth.get()))
-  const fillWidth = useTransform(() => {
-    const w = width.get()
-    const tw = thumbWidth.get()
-    const right = thumbLeftAt(pos.get(), w, tw) + tw + INSET
-    return w > 0 ? Math.min(w, right) : right
-  })
-  const path = useTransform(() =>
-    tabPath(
-      centreAt(pos.get(), width.get()),
-      open.get(),
-      labelWidth.get() + LABEL_PAD * 2,
-      width.get(),
-      radius.get(),
-      dims.tab,
-      dims.shoulder
-    )
-  )
-  const labelX = useTransform(() => {
-    const w = width.get()
-    const lw = labelWidth.get()
-    const plateau = lw + LABEL_PAD * 2
-    const r = radius.get()
-    const centre = clamp(centreAt(pos.get(), w), r + dims.shoulder + plateau / 2, w - r - dims.shoulder - plateau / 2)
-    return (Number.isFinite(centre) ? centre : w / 2) - lw / 2
-  })
-  const labelY = useTransform(() => (1 - open.get()) * dims.tab * 0.6)
-
-  /* motion ----------------------------------------------------------------- */
-  const to = React.useCallback(
-    (mv: MotionValue<number>, target: number) => {
-      if (reduce) mv.set(target)
-      else animate(mv, target, SPRING)
-    },
-    [reduce]
-  )
-
-  const [dragging, setDragging] = React.useState(false)
-  const draggingRef = useLatest(dragging)
-  React.useEffect(() => {
-    if (!draggingRef.current) to(pos, index)
-  }, [index, pos, to, draggingRef])
-  React.useEffect(() => {
-    to(open, showLabel === "always" || (dragging && showLabel === "drag") ? 1 : 0)
-    to(thumbWidth, dragging ? dims.drag : dims.thumb)
-  }, [dragging, showLabel, open, thumbWidth, dims.drag, dims.thumb, to])
-
-  // Ticks change colour as the fill and the thumb pass them; re-render only when that changes.
-  const [live, setLive] = React.useState(index)
-  useMotionValueEvent(pos, "change", (p) => {
-    const rounded = Math.round(p * 20) / 20
-    if (rounded !== live) setLive(rounded)
-  })
-
-  /* the level under the pointer while dragging ----------------------------- */
-  const [hover, setHover] = React.useState(index)
-  const shown = dragging ? hover : index
-  const level = levels[shown]
-
-  React.useLayoutEffect(() => {
-    if (labelRef.current) labelWidth.set(labelRef.current.offsetWidth)
-  }, [level?.label, model, labelWidth, size])
-
-  /* pointer ---------------------------------------------------------------- */
-  const press = React.useRef<{ x: number; id: number; moved: boolean } | null>(null)
-  const pFromClientX = (clientX: number) => {
-    const el = trackRef.current
-    if (!el) return indexRef.current
-    const rect = el.getBoundingClientRect()
-    return clamp(((clientX - rect.left - half) / Math.max(1, rect.width - 2 * half)) * last, 0, last)
+  const commit = (next: number) => {
+    const target = levels[clamp(Math.round(next), 0, levels.length - 1)]
+    if (!target || target.value === level?.value) return
+    if (value === undefined) setInner(target.value)
+    onValueChange?.(target.value)
   }
-
-  const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (disabled || e.button !== 0) return
-    e.currentTarget.setPointerCapture(e.pointerId)
-    press.current = { x: e.clientX, id: e.pointerId, moved: false }
-  }
-  const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    const p = press.current
-    if (!p || p.id !== e.pointerId) return
-    if (!p.moved && Math.abs(e.clientX - p.x) < DRAG_THRESHOLD) return
-    if (!p.moved) {
-      p.moved = true
-      setDragging(true)
-    }
-    const next = pFromClientX(e.clientX)
-    pos.stop()
-    pos.set(next)
-    const nearest = Math.round(next)
-    setHover(nearest)
-    commit(nearest)
-  }
-  const release = (e: React.PointerEvent<HTMLDivElement>, cancelled = false) => {
-    const p = press.current
-    if (!p || p.id !== e.pointerId) return
-    press.current = null
-    const target = cancelled ? indexRef.current : Math.round(p.moved ? pos.get() : pFromClientX(e.clientX))
-    setDragging(false)
-    commit(target)
-    to(pos, target)
-  }
-
-  const onKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
-    if (disabled) return
-    const steps: Record<string, number> = {
-      ArrowRight: 1,
-      ArrowUp: 1,
-      PageUp: 1,
-      ArrowLeft: -1,
-      ArrowDown: -1,
-      PageDown: -1,
-      Home: -Infinity,
-      End: Infinity,
-    }
-    const step = steps[e.key]
-    if (step === undefined) return
-    e.preventDefault()
-    commit(clamp(indexRef.current + step, 0, levels.length - 1))
-  }
-
-  /* render ----------------------------------------------------------------- */
-  const valueText = [typeof model === "string" || typeof model === "number" ? String(model) : null, levels[index]?.label]
-    .filter(Boolean)
-    .join(" ")
 
   return (
     <div
       data-slot="reasoning-effort"
       data-size={size}
-      data-dragging={dragging || undefined}
       data-disabled={disabled || undefined}
-      className={cn("pointer-events-none relative w-56 touch-none select-none data-disabled:opacity-64", className)}
-      style={{ height: dims.tab + dims.track, ...style }}
+      className={cn("relative w-full", className)}
       {...props}
     >
-      {/* The tab, painted like the track: the card, then the muted fill over it. */}
-      <svg aria-hidden data-slot="reasoning-effort-tab" className="pointer-events-none absolute inset-x-0 top-0 w-full overflow-visible" height={dims.tab + 1}>
-        <motion.path d={path} className="fill-(--reasoning-effort-surface,var(--card))" />
-        <motion.path d={path} className="fill-muted" />
-      </svg>
-      <motion.span
-        ref={labelRef}
-        aria-hidden
-        data-slot="reasoning-effort-label"
-        className={cn(
-          "pointer-events-none absolute top-0 left-0 flex items-center gap-1 font-medium whitespace-nowrap",
-          size === "sm" ? "text-ui-2xs leading-4" : "text-ui-xs leading-5"
-        )}
-        style={{ x: labelX, y: labelY, opacity: open }}
-      >
-        {model != null && model !== "" ? <span className="text-foreground">{model}</span> : null}
-        <AnimatePresence mode="popLayout" initial={false}>
-          <motion.span
-            key={level?.value}
-            className={model != null && model !== "" ? "text-muted-foreground" : "text-foreground"}
-            initial={reduce ? false : { opacity: 0.35, filter: "blur(2.5px)" }}
-            animate={{ opacity: 1, filter: "blur(0px)" }}
-            exit={reduce ? undefined : { opacity: 0, transition: { duration: 0.08 } }}
-            transition={{ duration: 0.18, ease: "easeOut" }}
-          >
-            {level?.label}
-          </motion.span>
-        </AnimatePresence>
-      </motion.span>
-
-      <div
-        ref={trackRef}
-        role="slider"
-        tabIndex={disabled ? -1 : 0}
+      <SparkleFill level={level?.value ?? "off"} fraction={levels.length > 1 ? index / (levels.length - 1) : 0} />
+      <EffortSlider
+        label={labelText}
         aria-label={ariaLabel ?? labels.reasoningEffort}
-        aria-valuemin={0}
-        aria-valuemax={levels.length - 1}
-        aria-valuenow={index}
-        aria-valuetext={valueText}
-        aria-disabled={disabled || undefined}
-        aria-orientation="horizontal"
-        data-slot="reasoning-effort-track"
-        onPointerDown={onPointerDown}
-        onPointerMove={onPointerMove}
-        onPointerUp={(e) => release(e)}
-        onPointerCancel={(e) => release(e, true)}
-        onKeyDown={onKeyDown}
-        className={cn(
-          "frame-control frame-p-0.5 pointer-events-auto absolute inset-x-0 bottom-0 cursor-grab touch-none bg-(--reasoning-effort-surface,var(--card)) outline-none",
-          "focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-          "data-[dragging=true]:cursor-grabbing aria-disabled:cursor-not-allowed"
-        )}
-        data-dragging={dragging || undefined}
-        style={{ height: dims.track }}
-      >
-        <span aria-hidden className="pointer-events-none absolute inset-0 rounded-[inherit] bg-muted" />
-        <motion.span
-          aria-hidden
-          data-slot="reasoning-effort-fill"
-          className="pointer-events-none absolute inset-y-0 left-0 rounded-[inherit] bg-primary"
-          style={{ width: fillWidth }}
-        />
-        {trackWidth > 0 && levels.map((l, i) => {
-          const w = trackWidth
-          const x = centreAt(i, w)
-          const tw = dragging ? dims.drag : dims.thumb
-          const tx = thumbLeftAt(live, w, tw)
-          const thumbCentre = tx + tw / 2
-          const onThumb = Math.abs(x - thumbCentre) < tw / 2 - 1
-          const filled = x < tx + tw + INSET
-          const target = dragging && i === hover && !onThumb
-          const tone = onThumb ? "thumb" : target ? "target" : filled ? "fill" : "track"
-          return (
-            <span
-              key={l.value}
-              aria-hidden
-              data-slot="reasoning-effort-tick"
-              data-tone={tone}
-              className={cn(
-                "pointer-events-none absolute top-1/2 z-10 w-[1.5px] -translate-x-1/2 -translate-y-1/2 rounded-full transition-colors duration-150",
-                "data-[tone=track]:bg-foreground/20 data-[tone=fill]:bg-primary-foreground/45 data-[tone=thumb]:bg-foreground/40 data-[tone=target]:bg-primary-text"
-              )}
-              style={{ left: x, height: Math.round(dims.track * (0.15 + (0.15 * i) / last) * 2) / 2 }}
-            />
-          )
-        })}
-        <motion.span
-          aria-hidden
-          data-slot="reasoning-effort-thumb"
-          className="pointer-events-none absolute top-0.5 left-0 rounded-inner bg-card shadow-raised"
-          style={{ x: thumbX, width: thumbWidth, height: dims.thumb }}
-        />
-      </div>
+        value={index}
+        min={0}
+        max={Math.max(0, levels.length - 1)}
+        step={1}
+        formatValue={(next) => shortLabel(levels[clamp(Math.round(next), 0, levels.length - 1)])}
+        size={size}
+        disabled={disabled}
+        onValueChange={commit}
+      />
     </div>
   )
 }

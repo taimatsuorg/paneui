@@ -6,9 +6,9 @@ import { cn } from "@paneui/ui/lib/utils"
 const skeletonVariants = cva("animate-pulse bg-foreground/6 motion-reduce:animate-none", {
   variants: {
     shape: {
-      default: "rounded-lg",
+      default: "rounded-control",
       circle: "rounded-full",
-      card: "rounded-xl",
+      card: "rounded-compact",
     },
   },
   defaultVariants: { shape: "default" },

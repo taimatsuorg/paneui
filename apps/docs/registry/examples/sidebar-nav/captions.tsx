@@ -11,7 +11,7 @@ const sections = [
 export default function SidebarNavCaptions() {
   const t = useT()
   return (
-    <div className="flex h-80 w-60 flex-col overflow-hidden rounded-xl shadow-raised">
+    <div className="flex h-80 w-60 flex-col overflow-hidden rounded-compact shadow-raised">
       <SidebarNav variant="fill" indicator="fill">
         <SidebarNavContent aria-label={t({ en: "Docs", zh: "文档" })} className="pt-3">
           {sections.map((s) => (

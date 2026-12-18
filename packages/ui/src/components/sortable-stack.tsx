@@ -226,7 +226,7 @@ function SortableStackItem({
         whileDrag={reduce ? undefined : { scale: 1.025 }}
         style={{ position: "relative", ...style }}
         className={cn(
-          "flex items-center gap-2 rounded-2xl bg-card py-2 pr-3 pl-1.5 text-ui text-card-foreground shadow-raised transition-shadow duration-200 select-none",
+          "flex items-center gap-2 rounded-panel bg-card py-2 pr-3 pl-1.5 text-ui text-card-foreground shadow-raised transition-shadow duration-200 select-none",
           "data-dragging:z-10 data-dragging:shadow-surface",
           className
         )}

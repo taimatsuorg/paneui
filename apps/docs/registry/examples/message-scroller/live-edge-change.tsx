@@ -20,7 +20,7 @@ export default function MessageScrollerLiveEdgeChange() {
   const [following, setFollowing] = React.useState(true)
   return (
     <div className="flex w-full max-w-md flex-col gap-3">
-      <MessageScroller onLiveEdgeChange={setFollowing} className="h-72 rounded-2xl bg-card shadow-surface" contentClassName="gap-3">
+      <MessageScroller onLiveEdgeChange={setFollowing} className="h-72 rounded-panel bg-card shadow-surface" contentClassName="gap-3">
         {THREAD.map((m) => (
           <Message key={m.id} from={m.from}>
             <MessageContent>

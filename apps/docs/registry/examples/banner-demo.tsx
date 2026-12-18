@@ -11,7 +11,7 @@ export default function BannerDemo() {
 
   return (
     <div className="flex w-full max-w-xl flex-col items-center gap-3">
-      <div className="w-full overflow-hidden rounded-xl bg-background shadow-raised">
+      <div className="w-full overflow-hidden rounded-compact bg-background shadow-raised">
         <Banner
           key={round}
           dismissible

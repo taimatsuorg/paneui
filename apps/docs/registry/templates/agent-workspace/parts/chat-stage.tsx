@@ -4,7 +4,6 @@ import * as React from "react"
 
 import {
   CheckIcon,
-  ChevronDownIcon,
   CopyIcon,
   FolderIcon,
   GitBranchIcon,
@@ -60,7 +59,7 @@ function TitleRenameTrigger({
     <button
       type="button"
       data-slot="stage-title-trigger"
-      className="min-w-0 cursor-pointer truncate rounded-lg px-2 py-1 text-start text-ui font-medium text-foreground transition-colors duration-150 outline-none hover:bg-fill-hover focus-visible:bg-fill-hover focus-visible:ring-2 focus-visible:ring-ring"
+      className="min-w-0 cursor-pointer truncate rounded-control px-2 py-1 text-start text-ui font-medium text-foreground transition-colors duration-150 outline-none hover:bg-fill-hover focus-visible:bg-fill-hover focus-visible:ring-2 focus-visible:ring-ring"
       {...props}
     >
       {activeTitle}
@@ -132,7 +131,6 @@ function BranchPickerButton({
     >
       <GitBranchIcon className="size-3.5 shrink-0" />
       <span className="font-mono">{branch}</span>
-      <ChevronDownIcon className="size-3 shrink-0 opacity-70" />
     </button>
   )
 }
@@ -529,7 +527,7 @@ export function ChatStage({
                     onEditingTitleChange(false)
                   }
                 }}
-                className="min-w-40 rounded-lg bg-fill-hover px-2 py-1 text-ui font-medium text-foreground ring-2 ring-ring outline-none"
+                className="min-w-40 rounded-control bg-fill-hover px-2 py-1 text-ui font-medium text-foreground ring-2 ring-ring outline-none"
               />
             ) : (
               <Tooltip>
@@ -564,7 +562,7 @@ export function ChatStage({
                   type="button"
                   data-slot="stage-title-menu-btn"
                   aria-label="Conversation actions"
-                  className="relative grid size-6 shrink-0 cursor-pointer place-items-center rounded-md text-muted-foreground opacity-0 transition-[opacity,background-color,color] duration-150 outline-none after:absolute after:-inset-1 group-hover/title:opacity-100 group-focus-within/title:opacity-100 hover:bg-fill-hover hover:text-foreground focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-ring data-[popup-open]:bg-fill-active data-[popup-open]:text-foreground data-[popup-open]:opacity-100 pointer-coarse:after:-inset-2.5"
+                  className="relative grid size-6 shrink-0 cursor-pointer place-items-center rounded-control-md text-muted-foreground opacity-0 transition-[opacity,background-color,color] duration-150 outline-none after:absolute after:-inset-1 group-hover/title:opacity-100 group-focus-within/title:opacity-100 hover:bg-fill-hover hover:text-foreground focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-ring data-[popup-open]:bg-fill-active data-[popup-open]:text-foreground data-[popup-open]:opacity-100 pointer-coarse:after:-inset-2.5"
                 >
                   <MoreHorizontalIcon className="size-4" />
                 </button>
@@ -687,7 +685,7 @@ export function ChatStage({
             />
           ) : (
             <div className="flex flex-1 flex-col items-center justify-center gap-3 py-12 text-center">
-              <div className="grid size-10 place-items-center rounded-2xl bg-card text-muted-foreground shadow-border">
+              <div className="grid size-10 place-items-center rounded-panel bg-card text-muted-foreground shadow-border">
                 <MessageSquareIcon className="size-5" />
               </div>
               <h2 className="font-heading text-2xl font-semibold tracking-tight text-balance text-foreground">
@@ -741,7 +739,6 @@ export function ChatStage({
                     >
                       <MonitorIcon data-icon="inline-start" className="size-3.5" />
                       <span>{runtimeLabel}</span>
-                      <ChevronDownIcon data-icon="inline-end" className="size-3 opacity-64" />
                     </MenuTrigger>
                     <MenuContent side="top" align="start" className="w-52">
                       <MenuGroup>

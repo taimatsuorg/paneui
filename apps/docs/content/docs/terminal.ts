@@ -34,7 +34,7 @@ export default {
     },
     {
       title: "Theme and size",
-      body: { en: "Colours come from the theme tokens of the element (its background and text colour, ANSI colours from `destructive`, `success`, `warning`, `primary` and the chart colours) and update when the `dark` class or the accent on `<html>` changes. The view fits its container on every resize and reports columns and rows to the transport. The emulator loads in the browser only, so it is safe in server-rendered and static pages.", zh: "颜色来自元素的主题变量（其背景和文本颜色，ANSI 颜色来自 `destructive`、`success`、`warning`、`primary` 以及图表颜色），并在 `dark` 类或 `<html>` 上的 accent 变化时更新。视图在每次调整大小时适配容器，并向 transport 报告列数和行数。模拟器仅在浏览器中加载，因此在服务端渲染和静态页面中是安全的。" },
+      body: { en: "The view paints its own rounded code well (`bg-code`, `shadow-well`); pass `className` to size it or override the surface. Colours come from the theme tokens of the element (its background and text colour, ANSI colours from `destructive`, `success`, `warning`, `primary` and the chart colours) and update when the `dark` class or the accent on `<html>` changes. The view fits its container on every resize and reports columns and rows to the transport. The emulator loads in the browser only, so it is safe in server-rendered and static pages.", zh: "视图自带圆角代码槽样式（`bg-code`、`shadow-well`）；通过 `className` 设置尺寸或覆盖表面样式。颜色来自元素的主题变量（其背景和文本颜色，ANSI 颜色来自 `destructive`、`success`、`warning`、`primary` 以及图表颜色），并在 `dark` 类或 `<html>` 上的 accent 变化时更新。视图在每次调整大小时适配容器，并向 transport 报告列数和行数。模拟器仅在浏览器中加载，因此在服务端渲染和静态页面中是安全的。" },
     },
   ],
   api: [
@@ -42,7 +42,7 @@ export default {
       name: "Terminal",
       props: [
         { name: "transport", type: "TerminalTransport", required: true, description: { en: "Byte stream to a shell.", zh: "到 shell 的字节流。" } },
-        { name: "fontSize", type: "number", default: "12", description: { en: "Font size in px.", zh: "字体大小，单位 px。" } },
+        { name: "fontSize", type: "number", default: "13", description: { en: "Font size in px.", zh: "字体大小，单位 px。" } },
         { name: "autoFocus", type: "boolean", description: { en: "Focus the terminal once it loads.", zh: "加载后聚焦终端。" } },
         { name: "onTitleChange", type: "(title: string) => void", description: { en: "Called when the shell sets the window title; the local shell sets `user@host: cwd`.", zh: "当 shell 设置窗口标题时调用；本地 shell 设置为 `user@host: cwd`。" } },
         { name: "ref", type: "Ref<TerminalHandle>", description: { en: "`focus()`, `clear()`, `fit()` and `write(data)`.", zh: "`focus()`、`clear()`、`fit()` 和 `write(data)`。" } },

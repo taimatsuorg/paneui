@@ -10,7 +10,7 @@ const pages = [
 
 export default function SidebarNavIcons() {
   return (
-    <div className="flex h-72 w-60 flex-col overflow-hidden rounded-xl bg-background shadow-raised">
+    <div className="flex h-72 w-60 flex-col overflow-hidden rounded-compact bg-background shadow-raised">
       <SidebarNav>
         <SidebarNavContent aria-label="Workspace" className="pt-3">
           <SidebarNavSection label="Workspace" collapsible={false}>

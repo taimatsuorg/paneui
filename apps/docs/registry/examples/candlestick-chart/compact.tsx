@@ -7,7 +7,7 @@ const CANDLES = generateCandles(24, { seed: 9, start: 61250, volatility: 0.004, 
 export default function CandlestickChartCompact() {
   const last = CANDLES[CANDLES.length - 1]
   return (
-    <div className="flex w-full max-w-sm flex-col gap-2 rounded-2xl bg-card p-4 shadow-raised">
+    <div className="flex w-full max-w-sm flex-col gap-2 rounded-panel bg-card p-4 shadow-raised">
       <div className="flex items-baseline justify-between gap-3">
         <span className="text-sm font-medium">BTC · 5m</span>
         <span className="text-sm font-semibold tabular-nums">${Math.round(last.close).toLocaleString("en-US")}</span>

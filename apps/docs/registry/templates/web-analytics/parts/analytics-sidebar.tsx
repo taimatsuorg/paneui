@@ -2,7 +2,6 @@
 
 import * as React from "react"
 import {
-  ActivityIcon,
   BookOpenIcon,
   FilterIcon,
   LayoutDashboardIcon,
@@ -81,15 +80,9 @@ export function AnalyticsSidebar({
 
   return (
     <>
-      <AppShellSidebar collapsible="icon" mobileTitle="Beacon">
+      <AppShellSidebar collapsible="icon">
         <AppShellSidebarHeader>
-          <div className="flex h-8 items-center justify-between gap-2 px-1">
-            <div className="flex min-w-0 items-center gap-2 group-data-[state=collapsed]/sidebar:hidden">
-              <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-md bg-primary text-primary-foreground shadow-primary">
-                <ActivityIcon className="size-3.5" />
-              </span>
-              <span className="truncate text-ui-lg font-semibold text-foreground">Beacon</span>
-            </div>
+          <div className="flex h-8 items-center justify-end gap-2 px-1 group-data-[state=collapsed]/sidebar:justify-center group-data-[state=collapsed]/sidebar:px-0">
             <AppShellTrigger />
           </div>
 

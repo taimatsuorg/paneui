@@ -15,7 +15,7 @@ async function loadPage(page: number): Promise<AsyncPage<string>> {
 export default function TableAsyncUseAsyncPages() {
   const { rows, status, pages, loadMore, reload } = useAsyncPages(loadPage)
   return (
-    <div className="flex w-full max-w-xs flex-col gap-3 rounded-xl bg-card p-4 shadow-raised">
+    <div className="flex w-full max-w-xs flex-col gap-3 rounded-compact bg-card p-4 shadow-raised">
       <ul className="flex flex-col gap-1 text-sm">
         {rows.map((name) => (
           <li key={name}>{name}</li>

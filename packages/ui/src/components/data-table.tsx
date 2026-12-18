@@ -434,7 +434,7 @@ function DataTable<T>({
             transition={{ type: "spring", stiffness: 460, damping: 40, mass: 0.6 }}
             className="overflow-hidden"
           >
-            <div className="flex min-h-10 flex-wrap items-center gap-2 rounded-xl bg-primary/8 px-3 py-1.5 text-ui">
+            <div className="flex min-h-10 flex-wrap items-center gap-2 rounded-compact bg-primary/8 px-3 py-1.5 text-ui">
               <span className="font-medium tabular-nums">{l10n.selectedCount(selected.length)}</span>
               <Button variant="ghost" size="xs" onClick={() => setSelected([])}>
                 {l10n.clear}

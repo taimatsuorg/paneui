@@ -17,14 +17,14 @@ import { cn } from "@paneui/ui/lib/utils"
  * the shadow steps up on hover and keyboard focus shows the ring.
  */
 const cardVariants = cva(
-  "group/card flex flex-col gap-(--card-spacing) overflow-hidden rounded-xl py-(--card-spacing) text-ui text-card-foreground",
+  "group/card flex flex-col gap-(--card-spacing) overflow-hidden rounded-compact py-(--card-spacing) text-ui text-card-foreground",
   {
     variants: {
       variant: {
         default: "bg-card shadow-border",
         outline: "bg-transparent shadow-[inset_0_0_0_1px_var(--border)]",
         ghost: "bg-transparent",
-        inset: "frame-2xl frame-inset-1 gap-0 rounded-2xl bg-muted p-1 shadow-border dark:bg-background",
+        inset: "frame-2xl frame-inset-1 gap-0 rounded-panel bg-muted p-1 shadow-border dark:bg-background",
       },
       size: {
         sm: "[--card-spacing:--spacing(3)]",

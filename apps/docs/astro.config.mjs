@@ -105,6 +105,23 @@ function docsVirtualModules() {
     resolveId(id) {
       if (id.startsWith(PREFIX)) return "\0" + id
     },
+    configureServer(server) {
+      const invalidate = (file) => {
+        if (!file.includes("/registry/examples/")) return
+        let touched = false
+        for (const env of Object.values(server.environments ?? {})) {
+          for (const mod of env.moduleGraph?.idToModuleMap?.values() ?? []) {
+            if (mod.id && (mod.id.includes("virtual:docs-examples") || mod.id.includes("virtual:docs-demos"))) {
+              env.moduleGraph.invalidateModule(mod)
+              touched = true
+            }
+          }
+        }
+        if (touched) server.ws.send({ type: "full-reload" })
+      }
+      server.watcher.on("add", invalidate)
+      server.watcher.on("unlink", invalidate)
+    },
     async load(id) {
       if (!id.startsWith(RESOLVED)) return
       const name = id.slice(RESOLVED.length)

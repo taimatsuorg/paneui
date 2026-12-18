@@ -42,7 +42,7 @@ export default function PullToRefreshDemo() {
   return (
     <PullToRefresh
       onRefresh={refresh}
-      className="h-80 w-full max-w-sm rounded-2xl bg-card shadow-surface"
+      className="h-80 w-full max-w-sm rounded-panel bg-card shadow-surface"
     >
       <ul className="divide-y divide-border">
         {mail.map((m) => (

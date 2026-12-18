@@ -21,9 +21,9 @@ const emptyStateVariants = cva("flex w-full flex-col items-center justify-center
       /** Bare: sits inside a card or table that already has a surface. */
       default: "",
       /** Dashed outline: a drop zone or a page-level placeholder. */
-      outline: "rounded-xl border border-dashed border-border-strong",
+      outline: "rounded-compact border border-dashed border-border-strong",
       /** Quiet translucent fill. */
-      muted: "rounded-xl bg-muted",
+      muted: "rounded-compact bg-muted",
     },
     size: {
       xs: "min-h-14 gap-1 px-3 py-3 text-ui-xs text-muted-foreground",
@@ -46,7 +46,7 @@ function EmptyStateIcon({ className, ...props }: React.ComponentProps<"div">) {
       data-slot="empty-state-icon"
       aria-hidden
       className={cn(
-        "mb-3 grid size-10 shrink-0 place-items-center rounded-xl bg-card text-muted-foreground shadow-raised [&_svg]:size-5",
+        "mb-3 grid size-10 shrink-0 place-items-center rounded-compact bg-card text-muted-foreground shadow-raised [&_svg]:size-5",
         className
       )}
       {...props}

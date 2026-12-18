@@ -9,8 +9,8 @@ const kbdVariants = cva(
     variants: {
       size: {
         sm: "h-4 min-w-4 rounded-xs px-1 text-ui-2xs [&_svg:not([class*='size-'])]:size-2.5",
-        default: "h-5 min-w-5 rounded-sm px-1 text-ui-xs [&_svg:not([class*='size-'])]:size-3",
-        lg: "h-6 min-w-6 rounded-sm px-1.5 text-ui-sm [&_svg:not([class*='size-'])]:size-3.5",
+        default: "h-5 min-w-5 rounded-control-sm px-1 text-ui-xs [&_svg:not([class*='size-'])]:size-3",
+        lg: "h-6 min-w-6 rounded-control-sm px-1.5 text-ui-sm [&_svg:not([class*='size-'])]:size-3.5",
       },
     },
     defaultVariants: { size: "default" },

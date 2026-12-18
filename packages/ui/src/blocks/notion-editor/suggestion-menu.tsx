@@ -69,7 +69,7 @@ function SuggestionMenu<I extends SuggestionMenuItem>({
           {groupItems.map((item) => (
             <MenuListItem key={item.id} value={item.id} onSelect={() => command(item)} className="gap-2.5 py-0.5">
               {item.icon && (
-                <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-card shadow-raised">
+                <span className="flex size-8 shrink-0 items-center justify-center rounded-control-md bg-card shadow-raised">
                   {item.icon}
                 </span>
               )}

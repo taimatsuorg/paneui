@@ -24,8 +24,8 @@ const alertVariants = cva(
           "border-border text-destructive-text [&>[data-slot=alert-icon]]:text-destructive-text [&_[data-slot=alert-description]]:text-destructive-text/80",
       },
       size: {
-        sm: "gap-2.5 rounded-lg px-3 py-2.5 text-ui",
-        default: "gap-3 rounded-xl px-4 py-3 text-ui",
+        sm: "gap-2.5 rounded-control px-3 py-2.5 text-ui",
+        default: "gap-3 rounded-compact px-4 py-3 text-ui",
       },
     },
     defaultVariants: { variant: "default", size: "default" },

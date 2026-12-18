@@ -65,7 +65,7 @@ export default {
         { name: "html", type: "string", description: { en: "Highlighted markup, usually a whole `<pre>`.", zh: "高亮后的标记，通常是完整的 `<pre>`。" } },
         { name: "children", type: "ReactNode", description: { en: "Highlighted elements, used when `html` is not set.", zh: "高亮后的元素，未设置 `html` 时使用。" } },
         { name: "title", type: "ReactNode", description: { en: "Title bar text, usually a file name. Also the tab label (and, as a string, the tab value) in a group.", zh: "标题栏文本，通常是文件名。在分组中也是标签页标签（作为字符串时还是标签页的值）。" } },
-        { name: "language", type: "string", description: { en: "Label in the title bar; picks the icon when `title` is not a file name.", zh: "标题栏中的标签；当 `title` 不是文件名时用来选择图标。" } },
+        { name: "language", type: "string", description: { en: "Syntax language; picks the file icon and serves as the title when `title` is omitted.", zh: "语法语言；用于选择文件图标，并在省略 `title` 时作为标题。" } },
         { name: "icon", type: "ReactNode | false", description: { en: "Title bar icon. Defaults to the file-type icon from `getFileKind`; `false` hides it.", zh: "标题栏图标。默认使用 `getFileKind` 返回的文件类型图标；`false` 隐藏它。" } },
         { name: "lineNumbers", type: "boolean", default: "false", description: { en: "Number the lines.", zh: "为各行编号。" } },
         { name: "wrap", type: "boolean", default: "false", description: { en: "Wrap long lines instead of scrolling sideways.", zh: "长行换行而不是横向滚动。" } },
@@ -74,6 +74,7 @@ export default {
       ],
       dataAttributes: [
         { name: "data-line-numbers", description: { en: "On `code-block-content` while `lineNumbers` is set.", zh: "设置 `lineNumbers` 时作用于 `code-block-content`。" } },
+        { name: "data-language", description: { en: "On the root when `language` is set.", zh: "设置 `language` 时作用于根元素。" } },
       ],
     },
     {

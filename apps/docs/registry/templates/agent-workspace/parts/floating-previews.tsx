@@ -34,7 +34,7 @@ export function PreviewCardArtwork({ kind, title, url }: { kind: PreviewKind; ti
           <span className="font-mono truncate">{url}</span>
           <span className="rounded-full bg-secondary px-1.5 py-0.5 font-medium text-foreground">Staging</span>
         </div>
-        <div className="grid flex-1 grid-cols-[1.25fr_1fr] gap-2 rounded-lg bg-info p-2.5 text-info-foreground">
+        <div className="grid flex-1 grid-cols-[1.25fr_1fr] gap-2 rounded-control bg-info p-2.5 text-info-foreground">
           <div className="flex flex-col justify-between">
             <div className="text-ui-sm font-semibold text-balance">Surface Token Audit</div>
             <div className="flex items-baseline gap-1 font-mono text-xl font-semibold tabular-nums">
@@ -42,13 +42,13 @@ export function PreviewCardArtwork({ kind, title, url }: { kind: PreviewKind; ti
               <span className="text-ui-2xs font-normal opacity-80">pass</span>
             </div>
           </div>
-          <div className="flex flex-col justify-between rounded-md bg-background/95 p-2 text-foreground shadow-raised">
+          <div className="flex flex-col justify-between rounded-control-md bg-background/95 p-2 text-foreground shadow-raised">
             <div className="text-ui-2xs font-medium text-muted-foreground">Active targets</div>
             <div className="flex flex-col gap-1">
               <div className="h-1.5 w-full rounded-full bg-primary/80" />
               <div className="h-1.5 w-3/4 rounded-full bg-muted" />
             </div>
-            <div className="h-4 w-full rounded-sm bg-primary" />
+            <div className="h-4 w-full rounded-control-sm bg-primary" />
           </div>
         </div>
       </div>
@@ -62,12 +62,12 @@ export function PreviewCardArtwork({ kind, title, url }: { kind: PreviewKind; ti
           <span className="font-mono text-ui-xs opacity-75">PLANS & CREDITS</span>
           <span className="rounded-full bg-standout-foreground/15 px-2 py-0.5 text-ui-2xs font-medium dark:bg-secondary">Dark surface</span>
         </div>
-        <div className="mx-auto flex w-4/5 flex-col gap-2 rounded-xl bg-standout-foreground/10 p-3 dark:bg-muted/75">
+        <div className="mx-auto flex w-4/5 flex-col gap-2 rounded-compact bg-standout-foreground/10 p-3 dark:bg-muted/75">
           <div className="text-ui-sm font-medium">Confirm seat allocation</div>
-          <div className="h-5 rounded-md bg-standout-foreground/12 px-2 py-1 font-mono text-ui-2xs opacity-80 dark:bg-background/75">
+          <div className="h-5 rounded-control-md bg-standout-foreground/12 px-2 py-1 font-mono text-ui-2xs opacity-80 dark:bg-background/75">
             enterprise-staging
           </div>
-          <div className="flex h-5 items-center justify-center rounded-md bg-destructive text-ui-2xs font-medium text-destructive-foreground">
+          <div className="flex h-5 items-center justify-center rounded-control-md bg-destructive text-ui-2xs font-medium text-destructive-foreground">
             Verify contrast
           </div>
         </div>
@@ -79,26 +79,26 @@ export function PreviewCardArtwork({ kind, title, url }: { kind: PreviewKind; ti
   if (kind === "directory") {
     return (
       <div className="flex h-full gap-2 bg-shell p-2.5 text-foreground select-none">
-        <div className="flex w-16 shrink-0 flex-col gap-1.5 rounded-lg bg-card p-1.5 shadow-raised">
-          <div className="h-2 w-10 rounded-sm bg-foreground/75" />
-          <div className="h-2 w-12 rounded-sm bg-primary/25" />
-          <div className="h-2 w-9 rounded-sm bg-muted" />
-          <div className="h-2 w-11 rounded-sm bg-muted" />
+        <div className="flex w-16 shrink-0 flex-col gap-1.5 rounded-control bg-card p-1.5 shadow-raised">
+          <div className="h-2 w-10 rounded-control-sm bg-foreground/75" />
+          <div className="h-2 w-12 rounded-control-sm bg-primary/25" />
+          <div className="h-2 w-9 rounded-control-sm bg-muted" />
+          <div className="h-2 w-11 rounded-control-sm bg-muted" />
         </div>
-        <div className="flex min-w-0 flex-1 flex-col gap-2 rounded-lg bg-card p-2 shadow-raised">
+        <div className="flex min-w-0 flex-1 flex-col gap-2 rounded-control bg-card p-2 shadow-raised">
           <div className="flex items-center justify-between gap-2">
             <span className="truncate text-ui-xs font-medium">{title}</span>
             <span className="rounded-full bg-success-subtle px-1.5 py-0.5 text-ui-2xs font-medium text-success-text">OK</span>
           </div>
           <div className="grid grid-cols-3 gap-1.5">
-            <div className="h-7 rounded-md bg-muted/70 p-1">
-              <div className="h-1.5 w-6 rounded-sm bg-foreground/30" />
+            <div className="h-7 rounded-control-md bg-muted/70 p-1">
+              <div className="h-1.5 w-6 rounded-control-sm bg-foreground/30" />
             </div>
-            <div className="h-7 rounded-md bg-muted/70 p-1">
-              <div className="h-1.5 w-8 rounded-sm bg-primary/35" />
+            <div className="h-7 rounded-control-md bg-muted/70 p-1">
+              <div className="h-1.5 w-8 rounded-control-sm bg-primary/35" />
             </div>
-            <div className="h-7 rounded-md bg-muted/70 p-1">
-              <div className="h-1.5 w-5 rounded-sm bg-foreground/30" />
+            <div className="h-7 rounded-control-md bg-muted/70 p-1">
+              <div className="h-1.5 w-5 rounded-control-sm bg-foreground/30" />
             </div>
           </div>
           <div className="mt-auto flex flex-col gap-1">
@@ -113,24 +113,24 @@ export function PreviewCardArtwork({ kind, title, url }: { kind: PreviewKind; ti
   if (kind === "portal" || kind === "docs") {
     return (
       <div className="flex h-full flex-col gap-2 bg-background p-2.5 text-foreground select-none">
-        <div className="flex items-center justify-between rounded-lg bg-info-subtle px-2.5 py-2">
+        <div className="flex items-center justify-between rounded-control bg-info-subtle px-2.5 py-2">
           <div className="min-w-0">
             <div className="truncate text-ui-xs font-semibold text-info-text">{title}</div>
             <div className="truncate font-mono text-ui-2xs text-muted-foreground">v2.5 token release gate</div>
           </div>
-          <span className="rounded-md bg-warning px-1.5 py-0.5 text-ui-2xs font-medium text-warning-foreground">Review</span>
+          <span className="rounded-control-md bg-warning px-1.5 py-0.5 text-ui-2xs font-medium text-warning-foreground">Review</span>
         </div>
         <div className="grid flex-1 grid-cols-3 gap-1.5">
-          <div className="flex flex-col justify-between rounded-lg bg-muted/65 p-2">
-            <div className="size-3.5 rounded-sm bg-primary/70" />
+          <div className="flex flex-col justify-between rounded-control bg-muted/65 p-2">
+            <div className="size-3.5 rounded-control-sm bg-primary/70" />
             <div className="h-1.5 w-full rounded-full bg-foreground/20" />
           </div>
-          <div className="flex flex-col justify-between rounded-lg bg-muted/65 p-2">
-            <div className="size-3.5 rounded-sm bg-chart-2" />
+          <div className="flex flex-col justify-between rounded-control bg-muted/65 p-2">
+            <div className="size-3.5 rounded-control-sm bg-chart-2" />
             <div className="h-1.5 w-4/5 rounded-full bg-foreground/20" />
           </div>
-          <div className="flex flex-col justify-between rounded-lg bg-muted/65 p-2">
-            <div className="size-3.5 rounded-sm bg-chart-3" />
+          <div className="flex flex-col justify-between rounded-control bg-muted/65 p-2">
+            <div className="size-3.5 rounded-control-sm bg-chart-3" />
             <div className="h-1.5 w-3/4 rounded-full bg-foreground/20" />
           </div>
         </div>
@@ -162,14 +162,14 @@ export function TimelineSnapshotCard({
     <button
       type="button"
       onClick={onExpand}
-      className="group relative w-full max-w-sm cursor-pointer overflow-hidden rounded-2xl bg-card text-start shadow-raised transition-shadow duration-150 outline-none hover:shadow-raised-hover focus-visible:ring-2 focus-visible:ring-ring"
+      className="group relative w-full max-w-sm cursor-pointer overflow-hidden rounded-panel bg-card text-start shadow-raised transition-shadow duration-150 outline-none hover:shadow-raised-hover focus-visible:ring-2 focus-visible:ring-ring"
     >
       <div className="h-36 overflow-hidden">
         <PreviewCardArtwork kind={kind} title={title} url={url} />
       </div>
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-10 rounded-2xl shadow-border"
+        className="pointer-events-none absolute inset-0 z-10 rounded-panel shadow-border"
       />
     </button>
   )
@@ -222,7 +222,7 @@ export function WorkspaceSummaryCard({
     <div
       data-slot="workspace-summary-card"
       className={cn(
-        "pointer-events-auto relative shrink-0 overflow-hidden rounded-2xl bg-card shadow-raised",
+        "pointer-events-auto relative shrink-0 overflow-hidden rounded-panel bg-card shadow-raised",
         className,
       )}
     >
@@ -236,7 +236,7 @@ export function WorkspaceSummaryCard({
               aria-label="Create output"
               data-slot="summary-create-output-btn"
               onClick={onCreateOutput}
-              className="inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors duration-150 outline-none hover:bg-fill-hover hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+              className="inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-control-md text-muted-foreground transition-colors duration-150 outline-none hover:bg-fill-hover hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
             >
               <PlusIcon className="size-3.5" />
             </button>
@@ -245,7 +245,7 @@ export function WorkspaceSummaryCard({
             <button
               type="button"
               onClick={onCreateOutput}
-              className="mt-2 w-full cursor-pointer rounded-md text-start text-ui text-muted-foreground transition-colors duration-150 outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+              className="mt-2 w-full cursor-pointer rounded-control-md text-start text-ui text-muted-foreground transition-colors duration-150 outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
             >
               Create output
             </button>
@@ -256,7 +256,7 @@ export function WorkspaceSummaryCard({
                   <button
                     type="button"
                     onClick={() => onOpenOutput(output)}
-                    className="flex min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-md py-0.5 text-start text-ui text-foreground/90 transition-colors duration-150 outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+                    className="flex min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-control-md py-0.5 text-start text-ui text-foreground/90 transition-colors duration-150 outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     <FileIcon className="size-3.5 shrink-0 text-muted-foreground" />
                     <span className="min-w-0 flex-1 truncate">{output.title}</span>
@@ -268,7 +268,7 @@ export function WorkspaceSummaryCard({
                     type="button"
                     aria-label={`Remove ${output.title}`}
                     onClick={() => onRemoveOutput(output.id)}
-                    className="inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted-foreground opacity-0 transition-[opacity,background-color,color] duration-150 outline-none group-hover/output:opacity-100 hover:bg-fill-hover hover:text-foreground focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-ring"
+                    className="inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-control-md text-muted-foreground opacity-0 transition-[opacity,background-color,color] duration-150 outline-none group-hover/output:opacity-100 hover:bg-fill-hover hover:text-foreground focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     <XIcon className="size-3" />
                   </button>
@@ -292,7 +292,7 @@ export function WorkspaceSummaryCard({
                 aria-expanded={subagentsExpanded}
                 data-slot="summary-subagents-toggle"
                 onClick={() => setSubagentsExpanded((v) => !v)}
-                className="flex w-full cursor-pointer items-center gap-2 rounded-md py-0.5 text-start text-ui text-foreground/90 transition-colors duration-150 outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+                className="flex w-full cursor-pointer items-center gap-2 rounded-control-md py-0.5 text-start text-ui text-foreground/90 transition-colors duration-150 outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <span className="flex items-center gap-1.5">
                   {subagents.map((task) => (
@@ -309,7 +309,7 @@ export function WorkspaceSummaryCard({
                       key={task.id}
                       type="button"
                       onClick={() => task.previewTabId && onSelectSubagentTab(task.previewTabId)}
-                      className="flex min-w-0 cursor-pointer items-center gap-2 rounded-md px-1.5 py-1 text-start text-ui-xs text-foreground/85 transition-colors duration-150 outline-none hover:bg-fill-hover hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+                      className="flex min-w-0 cursor-pointer items-center gap-2 rounded-control-md px-1.5 py-1 text-start text-ui-xs text-foreground/85 transition-colors duration-150 outline-none hover:bg-fill-hover hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
                     >
                       <ProviderIcon provider={task.provider} className="size-3.5 shrink-0" />
                       <span className="min-w-0 flex-1 truncate">{task.title}</span>
@@ -335,7 +335,7 @@ export function WorkspaceSummaryCard({
               aria-label="Add source"
               data-slot="summary-add-source-btn"
               onClick={onAddSource}
-              className="inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors duration-150 outline-none hover:bg-fill-hover hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+              className="inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-control-md text-muted-foreground transition-colors duration-150 outline-none hover:bg-fill-hover hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
             >
               <PlusIcon className="size-3.5" />
             </button>
@@ -344,7 +344,7 @@ export function WorkspaceSummaryCard({
             <button
               type="button"
               onClick={onAddSource}
-              className="mt-2 w-full cursor-pointer rounded-md text-start text-ui text-muted-foreground transition-colors duration-150 outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+              className="mt-2 w-full cursor-pointer rounded-control-md text-start text-ui text-muted-foreground transition-colors duration-150 outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
             >
               Add source
             </button>
@@ -356,7 +356,7 @@ export function WorkspaceSummaryCard({
                   type="button"
                   data-slot="summary-source-item"
                   onClick={() => onOpenSource(source)}
-                  className="flex min-w-0 cursor-pointer items-center gap-2 rounded-md py-0.5 text-start text-ui text-foreground/85 transition-colors duration-150 outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+                  className="flex min-w-0 cursor-pointer items-center gap-2 rounded-control-md py-0.5 text-start text-ui text-foreground/85 transition-colors duration-150 outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <SourceKindIcon kind={source.kind} />
                   <span className="min-w-0 flex-1 truncate">{source.label}</span>
@@ -367,7 +367,7 @@ export function WorkspaceSummaryCard({
                   type="button"
                   data-slot="summary-sources-toggle-btn"
                   onClick={() => setSourcesExpanded((v) => !v)}
-                  className="flex w-full cursor-pointer items-center gap-2 rounded-md py-0.5 text-start text-ui text-muted-foreground transition-colors duration-150 outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+                  className="flex w-full cursor-pointer items-center gap-2 rounded-control-md py-0.5 text-start text-ui text-muted-foreground transition-colors duration-150 outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <GitBranchIcon className="size-4 shrink-0" />
                   <span>{sourcesExpanded ? "Show less" : "View all"}</span>
@@ -380,7 +380,7 @@ export function WorkspaceSummaryCard({
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-10 rounded-2xl shadow-border"
+        className="pointer-events-none absolute inset-0 z-10 rounded-panel shadow-border"
       />
     </div>
   )
@@ -442,11 +442,11 @@ export function FloatingPreviews({
             data-tab-id={tab.id}
             data-focused={focused || undefined}
             className={cn(
-              "pointer-events-auto relative flex shrink-0 flex-col rounded-2xl bg-card shadow-raised transition-[box-shadow,opacity] duration-150 hover:shadow-raised-hover",
+              "pointer-events-auto relative flex shrink-0 flex-col rounded-panel bg-card shadow-raised transition-[box-shadow,opacity] duration-150 hover:shadow-raised-hover",
               focused && "ring-2 ring-primary/50",
             )}
           >
-            <div className="flex flex-col overflow-hidden rounded-2xl">
+            <div className="flex flex-col overflow-hidden rounded-panel">
               <div className="flex h-8 shrink-0 items-center gap-1.5 border-b border-border bg-shell px-2.5">
                 <ProviderIcon provider={tab.provider} className="size-3.5 shrink-0" />
                 <button
@@ -460,7 +460,7 @@ export function FloatingPreviews({
                   type="button"
                   aria-label={`Expand ${tab.title}`}
                   onClick={() => onExpandTab(tab)}
-                  className="relative inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-lg text-muted-foreground transition-colors duration-150 outline-none hover:bg-fill-hover hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+                  className="relative inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-control text-muted-foreground transition-colors duration-150 outline-none hover:bg-fill-hover hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <MaximizeIcon className="size-3" />
                 </button>
@@ -468,7 +468,7 @@ export function FloatingPreviews({
                   type="button"
                   aria-label={`Close ${tab.title}`}
                   onClick={() => onCloseTab(tab.id)}
-                  className="relative inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-lg text-muted-foreground transition-colors duration-150 outline-none hover:bg-fill-hover hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+                  className="relative inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-control text-muted-foreground transition-colors duration-150 outline-none hover:bg-fill-hover hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <XIcon className="size-3" />
                 </button>
@@ -486,7 +486,7 @@ export function FloatingPreviews({
 
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 z-10 rounded-2xl shadow-border"
+              className="pointer-events-none absolute inset-0 z-10 rounded-panel shadow-border"
             />
           </div>
         )
@@ -523,7 +523,7 @@ export function PreviewExpandedDialog({
                 <span className="font-mono text-ui-xs">{tab.url}</span>
               </DialogDescription>
             </DialogHeader>
-            <div className="h-72 overflow-hidden rounded-xl bg-card shadow-raised">
+            <div className="h-72 overflow-hidden rounded-compact bg-card shadow-raised">
               <PreviewCardArtwork kind={tab.kind} title={tab.title} url={tab.url} />
             </div>
             <div className="flex items-center justify-end gap-2">

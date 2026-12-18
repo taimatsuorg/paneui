@@ -5,7 +5,7 @@ import { TabBar, TabBarItem } from "@paneui/ui/components/tab-bar"
 
 export default function TabBarLinks() {
   return (
-    <div className="w-80 overflow-hidden rounded-3xl shadow-raised">
+    <div className="w-80 overflow-hidden rounded-shell shadow-raised">
       <TabBar>
         <TabBarItem icon={<HomeIcon />} activeIcon={<HomeIcon className="fill-current" />} label="Home" active render={<a href="#home" />} />
         <TabBarItem icon={<InboxIcon />} activeIcon={<InboxIcon className="fill-current" />} label="Inbox" badge render={<a href="#inbox" />} />

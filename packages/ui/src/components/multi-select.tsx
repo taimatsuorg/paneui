@@ -98,7 +98,7 @@ function chipKey(value: unknown, index: number): React.Key {
 
 /**
  * Inset well holding the chosen values as removable raised chips, with the
- * search input trailing them. Chips sit 4px inside the rounded-lg well, so they
+ * search input trailing them. Chips sit 4px inside the rounded-control well, so they
  * take frame-inner (radius − inset; never also rounded-inner, which would read the chip's own
  * inner radius and come out 2px too square) and the same 1px hairline as the well. Backspace in an empty input removes the last chip.
  */
@@ -247,7 +247,7 @@ function MultiSelectItem({ className, children, ...props }: ComboboxPrimitive.It
     >
       <span
         aria-hidden
-        className="flex size-4 shrink-0 items-center justify-center rounded-[min(calc(var(--radius)*0.5),6px)] bg-muted shadow-well transition-[background-color,box-shadow] duration-150 group-data-selected/item:bg-primary group-data-selected/item:shadow-primary"
+        className="flex size-4 shrink-0 items-center justify-center rounded-checkbox bg-muted shadow-well transition-[background-color,box-shadow] duration-150 group-data-selected/item:bg-primary group-data-selected/item:shadow-primary"
       >
         <CheckIcon
           size={12}

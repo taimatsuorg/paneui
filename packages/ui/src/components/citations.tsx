@@ -162,7 +162,7 @@ function CitationFavicon({
       aria-hidden
       data-slot="citation-favicon"
       className={cn(
-        "relative grid size-5 shrink-0 place-items-center overflow-hidden rounded-md bg-muted text-ui-2xs font-semibold icon-bold text-muted-foreground uppercase shadow-chip [&>svg]:size-3",
+        "relative grid size-5 shrink-0 place-items-center overflow-hidden rounded-control-md bg-muted text-ui-2xs font-semibold icon-bold text-muted-foreground uppercase shadow-chip [&>svg]:size-3",
         className
       )}
     >
@@ -284,7 +284,7 @@ function Citation({
           <PreviewCardPrimitive.Popup
             data-slot="citation-preview"
             className={cn(
-              "flex w-72 max-w-[calc(100vw-1rem)] origin-(--transform-origin) flex-col gap-2 rounded-2xl bg-popover p-3.5 text-ui text-popover-foreground shadow-surface outline-none",
+              "flex w-72 max-w-[calc(100vw-1rem)] origin-(--transform-origin) flex-col gap-2 rounded-panel bg-popover p-3.5 text-ui text-popover-foreground shadow-surface outline-none",
               "transition-[opacity,scale,translate] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] data-ending-style:duration-120",
               "data-starting-style:translate-y-1 data-starting-style:scale-98 data-starting-style:opacity-0 data-ending-style:scale-97 data-ending-style:opacity-0",
               "motion-reduce:data-starting-style:translate-y-0 motion-reduce:data-starting-style:scale-100"
@@ -362,7 +362,7 @@ function CitationList({
                 id={safeId(prefix, source.id)}
                 data-highlighted={active || undefined}
                 {...(source.url ? { href: source.url, target: "_blank", rel: "noreferrer noopener" } : {})}
-                className="group/citation-row flex scroll-m-4 items-center gap-2.5 rounded-xl px-2 py-1.5 outline-none hover:bg-muted/70 focus-visible:ring-2 focus-visible:ring-ring data-highlighted:bg-primary/10 data-highlighted:shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--primary)_30%,transparent)]"
+                className="group/citation-row flex scroll-m-4 items-center gap-2.5 rounded-compact px-2 py-1.5 outline-none hover:bg-muted/70 focus-visible:ring-2 focus-visible:ring-ring data-highlighted:bg-primary/10 data-highlighted:shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--primary)_30%,transparent)]"
               >
                 <span className="w-4 shrink-0 text-end font-mono text-ui-xs text-muted-foreground tabular-nums">{i + 1}</span>
                 <CitationFavicon source={source} favicon={favicon} />
@@ -426,7 +426,7 @@ function Citations({
       onOpenChange={(next) => setOpen(next)}
       className={cn("flex w-full flex-col text-ui", className)}
     >
-      <CollapsiblePrimitive.Trigger className="group/citations -ml-1 inline-flex h-8 w-fit cursor-pointer items-center gap-2 rounded-lg pr-2.5 pl-1.5 text-muted-foreground transition-[background-color,color,scale] duration-150 ease-out outline-none select-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring data-panel-open:text-foreground">
+      <CollapsiblePrimitive.Trigger className="group/citations -ml-1 inline-flex h-8 w-fit cursor-pointer items-center gap-2 rounded-control pr-2.5 pl-1.5 text-muted-foreground transition-[background-color,color,scale] duration-150 ease-out outline-none select-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring data-panel-open:text-foreground">
         <CitationStack sources={sources} favicon={favicon} />
         <span className="font-medium">{title}</span>
         <span className="rounded-control-sm bg-muted px-1.5 py-0.5 text-ui-2xs leading-none font-semibold tabular-nums shadow-chip">

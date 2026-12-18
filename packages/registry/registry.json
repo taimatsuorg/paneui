@@ -114,6 +114,15 @@
           "radius-control": "var(--control-radius, var(--radius-lg))",
           "radius-control-md": "var(--control-radius-md, min(calc(var(--radius-control) * 0.75), 0.5rem))",
           "radius-control-sm": "var(--control-radius-sm, min(calc(var(--radius-control) * 0.5), 0.375rem))",
+          "radius-checkbox-sm": "min(calc(var(--radius) * 0.375), 5px)",
+          "radius-checkbox": "min(calc(var(--radius) * 0.5), 6px)",
+          "radius-checkbox-lg": "min(calc(var(--radius) * 0.6), 8px)",
+          "radius-control-kbd": "max(calc(var(--radius-control) - var(--spacing) * 1.5), min(var(--radius-2xs), var(--radius-sm)))",
+          "radius-control-well": "calc(var(--radius-control-sm) + 2px)",
+          "radius-folder": "min(calc(var(--radius) * 2.8), var(--radius-max))",
+          "radius-folder-inner": "max(calc(var(--radius-folder) - 8px), 0px)",
+          "radius-compact": "var(--radius-xl)",
+          "radius-panel": "var(--radius-2xl)",
           "radius-tab": "var(--radius-control)",
           "radius-tab-track": "calc(var(--radius-tab) + var(--spacing))",
           "radius-tab-track-xs": "calc(var(--radius-tab) + var(--spacing) * 0.5)",
@@ -1394,6 +1403,7 @@
       ],
       "registryDependencies": [
         "@paneui/theme",
+        "@paneui/button",
         "@paneui/locale-provider"
       ],
       "files": [
@@ -1411,19 +1421,25 @@
       "name": "slider",
       "type": "registry:ui",
       "title": "Slider",
-      "description": "Picks a value or range by dragging.",
+      "description": "Picks a value or range on a track that follows the pointer.",
       "dependencies": [
-        "@base-ui/react",
-        "lucide-react"
+        "motion"
       ],
       "registryDependencies": [
-        "@paneui/theme",
-        "@paneui/control-size"
+        "@paneui/theme"
       ],
       "files": [
         {
           "path": "packages/ui/src/components/slider.tsx",
           "type": "registry:ui"
+        },
+        {
+          "path": "packages/ui/src/components/slider.module.css",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/ui/src/lib/motion-tokens.ts",
+          "type": "registry:lib"
         }
       ],
       "meta": {
@@ -2072,7 +2088,7 @@
       "name": "diagram",
       "type": "registry:ui",
       "title": "Diagram",
-      "description": "Frames a diagram drawn in the browser, with full-screen zoom.",
+      "description": "Renders drawio XML in the browser, with full-screen zoom.",
       "dependencies": [
         "@base-ui/react",
         "lucide-react"
@@ -2188,28 +2204,6 @@
       "meta": {
         "category": "Components",
         "group": "Text & Motion"
-      }
-    },
-    {
-      "name": "range-slider-inline",
-      "type": "registry:ui",
-      "title": "Range Slider Inline",
-      "description": "Slider that shows its label and value on the track.",
-      "dependencies": [
-        "@base-ui/react"
-      ],
-      "registryDependencies": [
-        "@paneui/theme"
-      ],
-      "files": [
-        {
-          "path": "packages/ui/src/components/range-slider-inline.tsx",
-          "type": "registry:ui"
-        }
-      ],
-      "meta": {
-        "category": "Components",
-        "group": "Forms"
       }
     },
     {
@@ -3640,30 +3634,6 @@
       }
     },
     {
-      "name": "morphing-tabs",
-      "type": "registry:block",
-      "title": "Morphing Tabs",
-      "description": "Reorders tabs and switches their content.",
-      "dependencies": [
-        "motion",
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "@paneui/theme",
-        "@paneui/locale-provider"
-      ],
-      "files": [
-        {
-          "path": "packages/ui/src/blocks/morphing-tabs/morphing-tabs.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "meta": {
-        "category": "Blocks",
-        "group": "Interactive"
-      }
-    },
-    {
       "name": "swipeable-list",
       "type": "registry:block",
       "title": "Swipeable List",
@@ -4886,6 +4856,7 @@
         "@paneui/locale-provider",
         "@paneui/combobox",
         "@paneui/kbd",
+        "@paneui/input",
         "@paneui/reasoning-effort"
       ],
       "files": [

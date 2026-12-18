@@ -973,7 +973,7 @@ function Table<T>({
                     isPinned
                       ? cn("sticky z-30 shrink-0", pinnedHeadBg, isLastPinned && pinnedEdgeClass)
                       : cn("absolute inset-y-0 start-0", cellMotion(column.key)),
-                    isDragging && cn("z-40 rounded-xl shadow-raised-hover hover:z-40", pinnedHeadBg),
+                    isDragging && cn("z-40 rounded-compact shadow-raised-hover hover:z-40", pinnedHeadBg),
                     column.headerClassName
                   )}
                   style={

@@ -11,7 +11,7 @@ export default function NumberTickerLive() {
     return () => clearInterval(id)
   }, [])
   return (
-    <div className="flex items-center gap-3 rounded-xl bg-card px-4 py-3 shadow-raised">
+    <div className="flex items-center gap-3 rounded-compact bg-card px-4 py-3 shadow-raised">
       <span className="size-2 rounded-full bg-success" />
       <NumberTicker
         value={count}

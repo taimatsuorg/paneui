@@ -171,10 +171,10 @@ const cellClass = "min-w-0 @lg/schema-tree:px-4 @lg/schema-tree:py-2.5"
 const nameCellClass = "@lg/schema-tree:ps-[calc(1rem+var(--schema-depth,0)*1.25rem)]"
 // With an expandable row anywhere in the tree, names start after the chevron's gutter so every level lines up.
 const gutterClass = "ps-5 @lg/schema-tree:ps-[calc(2.25rem+var(--schema-depth,0)*1.25rem)]"
-const codeChip = "rounded-md bg-muted px-1.5 py-0.5 font-mono text-ui-sm text-foreground"
+const codeChip = "rounded-control-md bg-muted px-1.5 py-0.5 font-mono text-ui-sm text-foreground"
 // Bare `<code>` in a description (what Markdown writes) gets the same chip; code you style yourself is left alone.
 const descriptionCode =
-  "[&_code:not([class])]:rounded-md [&_code:not([class])]:bg-muted [&_code:not([class])]:px-1.5 [&_code:not([class])]:py-0.5 [&_code:not([class])]:font-mono [&_code:not([class])]:text-ui-sm [&_code:not([class])]:text-foreground"
+  "[&_code:not([class])]:rounded-control-md [&_code:not([class])]:bg-muted [&_code:not([class])]:px-1.5 [&_code:not([class])]:py-0.5 [&_code:not([class])]:font-mono [&_code:not([class])]:text-ui-sm [&_code:not([class])]:text-foreground"
 const depthStyle = (depth: number) => ({ "--schema-depth": depth }) as React.CSSProperties
 
 function SchemaTree({

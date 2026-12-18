@@ -8,7 +8,7 @@ export default function CarouselSeveralPerView() {
       <CarouselContent>
         {Array.from({ length: 8 }, (_, i) => (
           <CarouselItem key={i} aria-label={`${i + 1} of 8`} className="basis-1/3">
-            <div className="flex aspect-square items-center justify-center rounded-xl bg-card text-lg font-semibold tabular-nums shadow-raised">{i + 1}</div>
+            <div className="flex aspect-square items-center justify-center rounded-compact bg-card text-lg font-semibold tabular-nums shadow-raised">{i + 1}</div>
           </CarouselItem>
         ))}
       </CarouselContent>

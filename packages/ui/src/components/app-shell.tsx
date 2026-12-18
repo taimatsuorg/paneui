@@ -1413,7 +1413,7 @@ function AppShellSwitcher({
       )}
       {...props}
     >
-      <span className="flex shrink-0 items-center [&>[data-slot=avatar][data-shape=rounded]]:rounded-lg">{avatar}</span>
+      <span className="flex shrink-0 items-center">{avatar}</span>
       {!collapsed &&
         (description ? (
           <>
@@ -1515,12 +1515,10 @@ function AppShellSidebarUser({
       aria-label={props["aria-label"] ?? (collapsed ? fallbackLabel : undefined)}
       className={cn(
         "flex cursor-pointer items-center text-start text-ui outline-none",
+        itemRadius,
         collapsed
-          ? "mx-auto size-8 shrink-0 justify-center rounded-full transition-shadow duration-150 hover:ring-2 hover:ring-border-strong focus-visible:ring-2 focus-visible:ring-ring data-popup-open:ring-2 data-popup-open:ring-ring"
-          : cn(
-              "h-11 w-full min-w-0 gap-2.5 px-1.5 transition-colors duration-150 hover:bg-fill-hover active:bg-fill-active focus-visible:ring-2 focus-visible:ring-ring data-popup-open:bg-fill-active",
-              itemRadius
-            ),
+          ? "mx-auto size-8 shrink-0 justify-center px-0 transition-shadow duration-150 hover:ring-2 hover:ring-border-strong focus-visible:ring-2 focus-visible:ring-ring data-popup-open:ring-2 data-popup-open:ring-ring"
+          : "h-11 w-full min-w-0 gap-2.5 px-1.5 transition-colors duration-150 hover:bg-fill-hover active:bg-fill-active focus-visible:ring-2 focus-visible:ring-ring data-popup-open:bg-fill-active",
         className
       )}
       {...props}

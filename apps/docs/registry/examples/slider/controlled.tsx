@@ -9,11 +9,7 @@ export default function SliderControlled() {
 
   return (
     <div className="flex w-full max-w-xs flex-col gap-3">
-      <div className="flex items-center justify-between text-sm">
-        <span className="font-medium">Volume</span>
-        <span className="text-muted-foreground tabular-nums">{volume}%</span>
-      </div>
-      <Slider value={volume} onValueChange={(value) => setVolume(value as number)} aria-label="Volume" />
+      <Slider label="Volume" value={volume} onValueChange={(value) => setVolume(value as number)} format={(value) => `${value}%`} />
     </div>
   )
 }

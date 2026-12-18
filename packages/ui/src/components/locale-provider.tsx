@@ -555,10 +555,14 @@ type LocaleLabels = {
   model: string
   mode: string
   reasoningEffort: string
+  /** Labels under the reasoning effort title: faster and smarter ends. */
+  effortFaster: string
+  effortSmarter: string
   select: string
   searchPlaceholder: string
   noResults: string
   showAll: (count: number) => string
+  effortOff: string
   effortLow: string
   effortLowDescription: string
   effortMedium: string
@@ -566,6 +570,7 @@ type LocaleLabels = {
   effortHigh: string
   effortHighDescription: string
   effortExtraHigh: string
+  effortMax: string
   /* Comparison table */
   feature: string
   included: string
@@ -1331,10 +1336,13 @@ const en: LocaleLabels = {
   model: "Model",
   mode: "Mode",
   reasoningEffort: "Reasoning effort",
+  effortFaster: "Faster",
+  effortSmarter: "Smarter",
   select: "Select",
   searchPlaceholder: "Search",
   noResults: "No results",
   showAll: (n) => `Show all ${n}`,
+  effortOff: "Off",
   effortLow: "Low",
   effortLowDescription: "Fastest, for small edits",
   effortMedium: "Medium",
@@ -1342,6 +1350,7 @@ const en: LocaleLabels = {
   effortHigh: "High",
   effortHighDescription: "Thinks longer on hard problems",
   effortExtraHigh: "Extra high",
+  effortMax: "Max",
   feature: "Feature",
   included: "Included",
   notIncluded: "Not included",
@@ -2089,10 +2098,13 @@ const zhCN: LocaleLabels = {
   model: "模型",
   mode: "模式",
   reasoningEffort: "思考强度",
+  effortFaster: "更快",
+  effortSmarter: "更聪明",
   select: "选择",
   searchPlaceholder: "搜索",
   noResults: "没有结果",
   showAll: (n) => `显示全部 ${n} 个`,
+  effortOff: "关闭",
   effortLow: "低",
   effortLowDescription: "最快，适合小改动",
   effortMedium: "中",
@@ -2100,6 +2112,7 @@ const zhCN: LocaleLabels = {
   effortHigh: "高",
   effortHighDescription: "难题上想得更久",
   effortExtraHigh: "极高",
+  effortMax: "最高",
   feature: "功能",
   included: "包含",
   notIncluded: "不包含",
@@ -2847,10 +2860,13 @@ const ja: LocaleLabels = {
   model: "モデル",
   mode: "モード",
   reasoningEffort: "推論の強さ",
+  effortFaster: "より速く",
+  effortSmarter: "より賢く",
   select: "選択",
   searchPlaceholder: "検索",
   noResults: "結果はありません",
   showAll: (n) => `${n} 件すべて表示`,
+  effortOff: "オフ",
   effortLow: "低",
   effortLowDescription: "最速。小さな修正向け",
   effortMedium: "中",
@@ -2858,6 +2874,7 @@ const ja: LocaleLabels = {
   effortHigh: "高",
   effortHighDescription: "難しい問題でじっくり考える",
   effortExtraHigh: "最高",
+  effortMax: "最大",
   feature: "機能",
   included: "含まれる",
   notIncluded: "含まれない",

@@ -6,6 +6,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 
 import { MinusIcon, PlusIcon } from "lucide-react"
 import { cn } from "@paneui/ui/lib/utils"
+import { Button } from "@paneui/ui/components/button"
 import { useLocale } from "@paneui/ui/components/locale-provider"
 
 type StepperProps = NumberFieldPrimitive.Root.Props & {
@@ -77,7 +78,7 @@ function Stepper({
       <NumberFieldPrimitive.Group
         data-slot="stepper-group"
         className={cn(
-          "group/stepper inline-flex w-full items-center gap-1 frame-control frame-p-1 bg-muted shadow-well transition-[box-shadow,background-color] focus-within:ring-2 focus-within:ring-ring data-disabled:opacity-50",
+          "group/stepper inline-flex w-full items-center gap-1 frame-control frame-p-1 shadow-well transition-[box-shadow,background-color] focus-within:ring-2 focus-within:ring-ring data-disabled:opacity-50",
           sm ? "h-8 min-w-36" : "h-10 min-w-44"
         )}
       >
@@ -132,25 +133,23 @@ function Stepper({
         </div>
 
         <div className="flex shrink-0 items-center gap-0.5">
-          <NumberFieldPrimitive.Decrement data-slot="stepper-decrement" className={stepButton(sm)} aria-label={decrementLabel}>
+          <NumberFieldPrimitive.Decrement
+            data-slot="stepper-decrement"
+            render={<Button variant="outline" size={sm ? "icon-xs" : "icon"} className="data-disabled:pointer-events-none data-disabled:opacity-64" />}
+            aria-label={decrementLabel}
+          >
             <MinusIcon />
           </NumberFieldPrimitive.Decrement>
-          <NumberFieldPrimitive.Increment data-slot="stepper-increment" className={stepButton(sm)} aria-label={incrementLabel}>
+          <NumberFieldPrimitive.Increment
+            data-slot="stepper-increment"
+            render={<Button variant="outline" size={sm ? "icon-xs" : "icon"} className="data-disabled:pointer-events-none data-disabled:opacity-64" />}
+            aria-label={incrementLabel}
+          >
             <PlusIcon />
           </NumberFieldPrimitive.Increment>
         </div>
       </NumberFieldPrimitive.Group>
     </NumberFieldPrimitive.Root>
-  )
-}
-
-function stepButton(sm: boolean) {
-  return cn(
-    "inline-flex shrink-0 cursor-pointer items-center justify-center rounded-inner bg-transparent text-muted-foreground outline-none select-none",
-    "transition-[background-color,color,opacity] duration-150 ease-out hover:bg-accent hover:text-foreground active:bg-fill-strong",
-    "focus-visible:ring-2 focus-visible:ring-ring",
-    "data-disabled:pointer-events-none data-disabled:opacity-40 data-disabled:hover:bg-transparent",
-    sm ? "size-6 [&_svg]:size-3.5" : "size-8 [&_svg]:size-4"
   )
 }
 

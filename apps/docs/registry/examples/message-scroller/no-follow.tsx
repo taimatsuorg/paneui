@@ -21,7 +21,7 @@ export default function MessageScrollerNoFollow() {
   const [extra, setExtra] = React.useState(0)
   return (
     <div className="flex w-full max-w-md flex-col gap-3">
-      <MessageScroller follow={false} className="h-72 rounded-2xl bg-card shadow-surface" contentClassName="gap-3">
+      <MessageScroller follow={false} className="h-72 rounded-panel bg-card shadow-surface" contentClassName="gap-3">
         {THREAD.map((m) => (
           <Message key={m.id} from={m.from}>
             <MessageContent>

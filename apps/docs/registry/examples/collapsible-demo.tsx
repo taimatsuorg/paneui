@@ -7,7 +7,7 @@ import { Label } from "@paneui/ui/components/label"
 
 export default function CollapsibleDemo() {
   return (
-    <Collapsible className="w-full max-w-sm rounded-2xl bg-card p-1 shadow-raised">
+    <Collapsible className="w-full max-w-sm rounded-panel bg-card p-1 shadow-raised">
       <CollapsibleTrigger className="w-full">
         <SettingsIcon className="text-muted-foreground" />
         Advanced settings

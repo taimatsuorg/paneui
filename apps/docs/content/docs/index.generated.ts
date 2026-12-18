@@ -104,7 +104,6 @@ import d_project_sidebar from "./project-sidebar"
 import d_prompt_bar from "./prompt-bar"
 import d_pull_to_refresh from "./pull-to-refresh"
 import d_radio from "./radio"
-import d_range_slider_inline from "./range-slider-inline"
 import d_reasoning_effort from "./reasoning-effort"
 import d_reasoning_text from "./reasoning-text"
 import d_resizable from "./resizable"
@@ -263,7 +262,6 @@ export const docsContent: Record<string, ComponentDoc> = {
   "prompt-bar": d_prompt_bar,
   "pull-to-refresh": d_pull_to_refresh,
   "radio": d_radio,
-  "range-slider-inline": d_range_slider_inline,
   "reasoning-effort": d_reasoning_effort,
   "reasoning-text": d_reasoning_text,
   "resizable": d_resizable,

@@ -14,7 +14,7 @@ const THREAD = [
 
 export default function MessageScrollerStartAtTop() {
   return (
-    <MessageScroller startAtEnd={false} className="h-72 w-full max-w-md rounded-2xl bg-card shadow-surface" contentClassName="gap-3">
+    <MessageScroller startAtEnd={false} className="h-72 w-full max-w-md rounded-panel bg-card shadow-surface" contentClassName="gap-3">
       {THREAD.map((m) => (
         <Message key={m.id} from={m.from}>
           <MessageContent>

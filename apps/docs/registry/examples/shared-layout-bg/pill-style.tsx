@@ -9,7 +9,7 @@ const people = [
 
 export default function SharedLayoutBgPillStyle() {
   return (
-    <SharedLayoutBg pillClassName="rounded-lg bg-primary/10 shadow-none" inset={8} className="w-full max-w-xs px-2">
+    <SharedLayoutBg pillClassName="rounded-control bg-primary/10 shadow-none" inset={8} className="w-full max-w-xs px-2">
       {people.map((p) => (
         <SharedLayoutBgItem
           key={p.name}

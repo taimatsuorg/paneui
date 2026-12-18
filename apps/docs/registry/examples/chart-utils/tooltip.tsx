@@ -34,7 +34,7 @@ export default function ChartUtilsTooltip() {
   const point = active === null ? null : WEEK[active]
 
   return (
-    <div className="w-full max-w-md rounded-xl bg-card p-4 shadow-raised">
+    <div className="w-full max-w-md rounded-compact bg-card p-4 shadow-raised">
       <p className="mb-3 text-sm font-medium">Steps this week</p>
       <div
         ref={ref}

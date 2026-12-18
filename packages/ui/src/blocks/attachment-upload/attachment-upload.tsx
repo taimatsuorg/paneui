@@ -18,6 +18,7 @@ import {
   XIcon,
 } from "lucide-react"
 import { cn } from "@paneui/ui/lib/utils"
+import { Button } from "@paneui/ui/components/button"
 
 export type AttachmentKind = "file" | "image" | "link"
 export type AttachmentStatus = "queued" | "uploading" | "success" | "error"
@@ -68,8 +69,6 @@ export interface AttachmentUploadProps {
 }
 
 const EASE = [0.22, 1, 0.36, 1] as const
-const iconButton =
-  "inline-flex size-8 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-[background-color,color,scale] duration-150 ease-out outline-none hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50"
 
 function formatBytes(bytes?: number) {
   if (bytes === undefined || !Number.isFinite(bytes) || bytes <= 0) return ""
@@ -274,14 +273,15 @@ function AttachmentRow({
       )}
     >
       {item.kind === "image" ? (
-        <button
+        <Button
           type="button"
+          variant="ghost"
           onClick={() => onPreview(item)}
           aria-label={l10n.previewNamed(item.name)}
-          className="relative size-11 shrink-0 cursor-zoom-in rounded-inner outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="relative size-11 shrink-0 cursor-zoom-in rounded-inner p-0"
         >
           {!previewing && <Thumb item={item} layout={!reduce} />}
-        </button>
+        </Button>
       ) : (
         <span
           className={cn(
@@ -337,25 +337,28 @@ function AttachmentRow({
 
       <div className="flex shrink-0 items-center">
         {status === "error" && (
-          <button
+          <Button
             type="button"
-            className={iconButton}
+            variant="ghost"
+            size="icon"
             onClick={() => onRetry(item)}
             disabled={disabled}
             aria-label={l10n.retryNamed(item.name)}
           >
             <RotateCwIcon size={15} />
-          </button>
+          </Button>
         )}
-        <button
+        <Button
           type="button"
-          className={cn(iconButton, "sm:opacity-0 sm:group-hover/row:opacity-100 sm:focus-visible:opacity-100", status === "error" && "sm:opacity-100")}
+          variant="ghost"
+          size="icon"
+          className={cn("sm:opacity-0 sm:group-hover/row:opacity-100 sm:focus-visible:opacity-100", status === "error" && "sm:opacity-100")}
           onClick={() => onRemove(item)}
           disabled={disabled}
           aria-label={l10n.removeNamed(item.name)}
         >
           <XIcon size={15} />
-        </button>
+        </Button>
       </div>
     </motion.li>
   )
@@ -648,21 +651,23 @@ export function AttachmentUpload({
           >
             {preview && (
               <div className="flex w-full max-w-lg flex-col gap-3">
-                <div className="relative aspect-4/3 w-full overflow-hidden rounded-3xl shadow-surface">
+                <div className="relative aspect-4/3 w-full overflow-hidden rounded-shell shadow-surface">
                   <Thumb item={preview} layout={!reduce} />
                 </div>
                 <motion.div
                   initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.12, duration: 0.25, ease: EASE }}
-                  className="flex items-center justify-between gap-3 rounded-2xl bg-popover px-4 py-2.5 text-popover-foreground shadow-surface"
+                  className="flex items-center justify-between gap-3 rounded-panel bg-popover px-4 py-2.5 text-popover-foreground shadow-surface"
                 >
                   <div className="flex min-w-0 items-center gap-2">
                     <ImageIcon size={16} className="shrink-0 text-muted-foreground" />
                     <DialogPrimitive.Title className="truncate text-ui font-medium">{preview.name}</DialogPrimitive.Title>
                     <span className="tabular-nums shrink-0 text-ui-sm text-muted-foreground">{formatBytes(preview.size)}</span>
                   </div>
-                  <DialogPrimitive.Close aria-label={l10n.closePreview} className={iconButton}>
+                  <DialogPrimitive.Close
+                    render={<Button variant="ghost" size="icon" aria-label={l10n.closePreview} />}
+                  >
                     <XIcon size={15} />
                   </DialogPrimitive.Close>
                 </motion.div>

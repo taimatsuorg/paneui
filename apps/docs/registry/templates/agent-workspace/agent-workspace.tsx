@@ -996,7 +996,7 @@ export function AgentWorkspace() {
                 <div
                   key={entry.id}
                   className={cn(
-                    "rounded-xl px-3.5 py-2.5 text-ui",
+                    "rounded-compact px-3.5 py-2.5 text-ui",
                     entry.kind === "user"
                       ? "self-end bg-fill-hover text-foreground"
                       : "bg-card text-foreground shadow-border",

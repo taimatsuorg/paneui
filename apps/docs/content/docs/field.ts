@@ -28,7 +28,7 @@ export default {
   ],
   api: [
     { name: "Field", extends: "Field.Root", extendsHref: "https://base-ui.com/react/components/field#root", props: [
-        { name: "size", type: `"xs" | "sm" | "default" | "lg"`, description: { en: "Sizes the label and every control inside (Input, Textarea, PasswordInput, Select and Combobox triggers, MultiSelect, Checkbox, Radio, Switch, Slider). A control's own `size` wins.", zh: "设置标签和其中每个控件（Input、Textarea、PasswordInput、Select 和 Combobox 触发器、MultiSelect、Checkbox、Radio、Switch、Slider）的尺寸。控件自身的 `size` 优先。" } },
+        { name: "size", type: `"xs" | "sm" | "default" | "lg"`, description: { en: "Sizes the label and every control inside (Input, Textarea, PasswordInput, Select and Combobox triggers, MultiSelect, Checkbox, Radio, Switch). A control's own `size` wins.", zh: "设置标签和其中每个控件（Input、Textarea、PasswordInput、Select 和 Combobox 触发器、MultiSelect、Checkbox、Radio、Switch、Slider）的尺寸。控件自身的 `size` 优先。" } },
         { name: "invalid", type: "boolean", description: { en: "Marks the control invalid.", zh: "将控件标记为无效。" } },
         { name: "disabled", type: "boolean", description: { en: "Disables the control and dims the label.", zh: "禁用控件并使标签变暗。" } },
       ],

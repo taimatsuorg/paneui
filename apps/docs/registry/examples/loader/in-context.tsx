@@ -8,7 +8,7 @@ export default function LoaderInContext() {
         <Loader variant="ring" size="sm" label="Saving" />
         Saving changes
       </Button>
-      <div className="flex items-center gap-3 rounded-xl bg-card px-4 py-3 text-sm shadow-raised">
+      <div className="flex items-center gap-3 rounded-compact bg-card px-4 py-3 text-sm shadow-raised">
         <span className="flex text-muted-foreground">
           <Loader variant="spinner" size="sm" label="Syncing calendar" />
         </span>

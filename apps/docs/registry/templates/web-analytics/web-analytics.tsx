@@ -1,7 +1,6 @@
 "use client"
 
 import * as React from "react"
-import { ActivityIcon } from "lucide-react"
 import { AppShell, AppShellMain, AppShellTrigger } from "@paneui/ui/components/app-shell"
 import { useToast } from "@paneui/ui/components/toast"
 import { TooltipProvider } from "@paneui/ui/components/tooltip"
@@ -113,8 +112,6 @@ export function WebAnalytics() {
         <AppShellMain surface="recessed">
           <div className="sticky top-0 z-20 flex h-12 items-center gap-2 border-b border-border/70 bg-surface-recessed px-4 lg:hidden">
             <AppShellTrigger />
-            <ActivityIcon className="size-4 shrink-0 text-primary-text" />
-            <span className="text-ui-lg font-semibold text-foreground">Beacon</span>
             <span className="ms-auto truncate text-ui-sm text-muted-foreground">{activeSite.domain}</span>
           </div>
 

@@ -15,7 +15,7 @@ export default function ChartUtilsNumber() {
   const [range, setRange] = React.useState(1)
   const r = RANGES[range]
   return (
-    <div className="flex w-full max-w-xs flex-col gap-4 rounded-xl bg-card p-5 shadow-raised">
+    <div className="flex w-full max-w-xs flex-col gap-4 rounded-compact bg-card p-5 shadow-raised">
       <div className="flex gap-1">
         {RANGES.map((x, i) => (
           <Button key={x.label} size="xs" variant={i === range ? "secondary" : "ghost"} onClick={() => setRange(i)}>

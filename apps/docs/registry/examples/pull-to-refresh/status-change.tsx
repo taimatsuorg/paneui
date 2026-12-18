@@ -16,7 +16,7 @@ export default function PullToRefreshStatusChange() {
       <PullToRefresh
         onRefresh={() => new Promise((r) => setTimeout(r, 1000))}
         onStatusChange={setStatus}
-        className="h-64 rounded-2xl bg-card shadow-surface"
+        className="h-64 rounded-panel bg-card shadow-surface"
       >
         <ul className="divide-y divide-border">
           {TASKS.map((t) => (

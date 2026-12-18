@@ -18,7 +18,7 @@ export default function AgentComposerDemo() {
   const [effort, setEffort] = React.useState("high")
   return (
     <div className="flex w-full max-w-2xl flex-col gap-3 pt-48">
-      {sent && <p className="self-end rounded-2xl bg-secondary px-3.5 py-2 text-ui-lg">{sent}</p>}
+      {sent && <p className="self-end rounded-panel bg-secondary px-3.5 py-2 text-ui-lg">{sent}</p>}
       <AgentComposer
         busy={busy}
         onSubmit={(text) => {

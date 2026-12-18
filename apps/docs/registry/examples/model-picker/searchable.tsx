@@ -42,5 +42,5 @@ const MODELS: ModelOption[] = PROVIDERS.flatMap(([provider, mark]) =>
 
 export default function ModelPickerSearchable() {
   const [model, setModel] = React.useState("openai/large-5")
-  return <ModelPicker models={MODELS} value={model} onValueChange={setModel} side="bottom" searchable maxPerGroup={3} searchPlaceholder="Search models" />
+  return <ModelPicker models={MODELS} value={model} onValueChange={setModel} side="bottom" searchPlaceholder="Search models" />
 }

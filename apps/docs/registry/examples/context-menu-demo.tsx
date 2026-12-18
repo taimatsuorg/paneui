@@ -25,7 +25,7 @@ export default function ContextMenuDemo() {
   const [sort, setSort] = React.useState("recent")
   return (
     <ContextMenu>
-      <ContextMenuTrigger className="flex h-40 w-full max-w-sm flex-col items-center justify-center gap-1 rounded-2xl bg-muted/50 text-sm text-muted-foreground shadow-well">
+      <ContextMenuTrigger className="flex h-40 w-full max-w-sm flex-col items-center justify-center gap-1 rounded-panel bg-muted/50 text-sm text-muted-foreground shadow-well">
         <FolderIcon className="size-5" />
         Right-click (or long-press) the trip folder
       </ContextMenuTrigger>

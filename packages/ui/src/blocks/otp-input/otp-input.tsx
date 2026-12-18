@@ -106,7 +106,7 @@ function OTPInput({
                     data-filled={char ? "" : undefined}
                     data-status={status}
                     className={cn(
-                      "relative grid h-12 w-10 place-items-center rounded-xl bg-muted shadow-well transition-[background-color,box-shadow] duration-200",
+                      "relative grid h-12 w-10 place-items-center rounded-compact bg-muted shadow-well transition-[background-color,box-shadow] duration-200",
                       char && "bg-card",
                       status === "error" && "inset-ring inset-ring-destructive ring-3 ring-destructive/18",
                       status === "success" && "inset-ring inset-ring-success ring-3 ring-success/16",
@@ -117,14 +117,14 @@ function OTPInput({
                       data-slot="otp-slot-input"
                       onFocus={() => setFocused(i)}
                       onBlur={() => setFocused((f) => (f === i ? null : f))}
-                      className="absolute inset-0 z-10 size-full cursor-text rounded-xl bg-transparent text-center text-transparent caret-transparent outline-none selection:bg-transparent disabled:cursor-not-allowed"
+                      className="absolute inset-0 z-10 size-full cursor-text rounded-compact bg-transparent text-center text-transparent caret-transparent outline-none selection:bg-transparent disabled:cursor-not-allowed"
                     />
                     {isFocused && status === "idle" ? (
                       <motion.span
                         layoutId="otp-focus-ring"
                         aria-hidden
                         transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 460, damping: 34, mass: 0.6 }}
-                        className="pointer-events-none absolute inset-0 rounded-xl inset-ring-2 inset-ring-primary ring-3 ring-ring"
+                        className="pointer-events-none absolute inset-0 rounded-compact inset-ring-2 inset-ring-primary ring-3 ring-ring"
                       />
                     ) : null}
                     {isFocused && !char && status === "idle" ? (

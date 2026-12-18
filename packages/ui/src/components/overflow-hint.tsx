@@ -151,7 +151,7 @@ function OverflowHintContent({
         <PreviewCardPrimitive.Popup
           data-slot="overflow-hint-content"
           className={cn(
-            "max-h-48 w-max max-w-[min(20rem,calc(100vw-1rem))] origin-(--transform-origin) cursor-text overflow-y-auto overscroll-contain rounded-lg bg-popover px-2 py-1 text-ui-sm leading-snug wrap-break-word whitespace-pre-line text-popover-foreground shadow-surface outline-none select-text",
+            "max-h-48 w-max max-w-[min(20rem,calc(100vw-1rem))] origin-(--transform-origin) cursor-text overflow-y-auto overscroll-contain rounded-control bg-popover px-2 py-1 text-ui-sm leading-snug wrap-break-word whitespace-pre-line text-popover-foreground shadow-surface outline-none select-text",
             "transition-[opacity,scale,translate] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]",
             "data-starting-style:scale-98 data-starting-style:opacity-0 data-ending-style:scale-98 data-ending-style:opacity-0",
             "data-[side=bottom]:data-starting-style:-translate-y-1 data-[side=top]:data-starting-style:translate-y-1 data-[side=left]:data-starting-style:translate-x-1 data-[side=right]:data-starting-style:-translate-x-1",

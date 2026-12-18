@@ -57,7 +57,7 @@ export default {
     },
     {
       title: "Related",
-      body: { en: "See also [Select Morph](/docs/select-morph), [Popover Morph](/docs/popover-morph), [Morphing Search](/docs/morphing-search) and [Morphing Tabs](/docs/morphing-tabs).", zh: "另见 [Select Morph](/docs/select-morph)、[Popover Morph](/docs/popover-morph)、[Morphing Search](/docs/morphing-search) 和 [Morphing Tabs](/docs/morphing-tabs)。" },
+      body: { en: "See also [Select Morph](/docs/select-morph), [Popover Morph](/docs/popover-morph), [Morphing Search](/docs/morphing-search).", zh: "另见 [Select Morph](/docs/select-morph)、[Popover Morph](/docs/popover-morph)、[Morphing Search](/docs/morphing-search)。" },
     },
   ],
   api: [

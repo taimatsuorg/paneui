@@ -300,7 +300,7 @@ export function VisitorsView({ site }: { site: AnalyticsSite }) {
           </DrawerHeader>
           {selected && (
             <DrawerBody className="flex flex-col gap-5">
-              <div className="grid grid-cols-2 gap-3 rounded-xl bg-muted p-3 text-ui">
+              <div className="grid grid-cols-2 gap-3 rounded-compact bg-muted p-3 text-ui">
                 <div className="flex flex-col gap-0.5">
                   <span className="text-ui-xs text-muted-foreground">Referrer</span>
                   <span className="font-medium">{selected.referrer}</span>

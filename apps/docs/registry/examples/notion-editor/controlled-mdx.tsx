@@ -9,7 +9,7 @@ export default function NotionEditorControlledMdx() {
   return (
     <div className="grid w-full max-w-4xl gap-3 md:grid-cols-2">
       <NotionEditor value={mdx} onChange={setMdx} className="h-80" contentClassName="py-6" />
-      <pre className="h-80 overflow-auto rounded-xl bg-code p-4 font-mono text-xs leading-relaxed whitespace-pre-wrap shadow-raised">{mdx}</pre>
+      <pre className="h-80 overflow-auto rounded-compact bg-code p-4 font-mono text-xs leading-relaxed whitespace-pre-wrap shadow-raised">{mdx}</pre>
     </div>
   )
 }

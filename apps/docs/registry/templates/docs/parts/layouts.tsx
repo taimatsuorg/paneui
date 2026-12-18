@@ -61,7 +61,7 @@ function BentoTile({
   return (
     <section
       className={cn(
-        "group/tile relative flex min-w-0 flex-col items-center justify-center overflow-hidden rounded-3xl bg-card p-6 shadow-raised transition-shadow duration-150 hover:shadow-raised-hover",
+        "group/tile relative flex min-w-0 flex-col items-center justify-center overflow-hidden rounded-shell bg-card p-6 shadow-raised transition-shadow duration-150 hover:shadow-raised-hover",
         className
       )}
     >
@@ -108,7 +108,7 @@ export function DocsPageLayout() {
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <main className="flex-1 overflow-x-clip bg-surface-recessed shadow-raised md:my-1.5 md:me-1.5 md:rounded-3xl">
+        <main className="flex-1 overflow-x-clip bg-surface-recessed shadow-raised md:my-1.5 md:me-1.5 md:rounded-shell">
           <article className="mx-auto flex w-full max-w-3xl flex-col gap-8 px-6 py-10 md:px-10 md:py-12">
             <ArticleHeader />
             <ArticlePreviewCard />
@@ -183,14 +183,11 @@ export function ShowcaseHomeLayout() {
           {/* Band 2 */}
           <BentoTile label="Radius" onOpen={() => selectPage("radius")} className="min-h-72 md:col-span-4 lg:col-span-3">
             <div className="flex w-full max-w-44 flex-col gap-3">
-              <div className="flex items-center justify-between text-ui-xs text-muted-foreground tabular-nums">
-                <span>Threshold</span>
-                <span>{sliderValue}%</span>
-              </div>
               <Slider
+                label="Threshold"
                 value={sliderValue}
-                onValueChange={(v) => setSliderValue(Array.isArray(v) ? v[0] : v)}
-                aria-label="Threshold"
+                onValueChange={(v) => setSliderValue(v as number)}
+                format={(value) => `${value}%`}
               />
               <Progress value={sliderValue} size="sm" aria-label="Quota" />
             </div>
@@ -294,7 +291,7 @@ export function ShowcaseHomeLayout() {
                 <article
                   key={item.id}
                   className={cn(
-                    "group/bento relative flex min-w-0 flex-col justify-between overflow-hidden rounded-3xl bg-card shadow-raised transition-shadow duration-150 hover:shadow-raised-hover",
+                    "group/bento relative flex min-w-0 flex-col justify-between overflow-hidden rounded-shell bg-card shadow-raised transition-shadow duration-150 hover:shadow-raised-hover",
                     group.items.length === 2
                       ? "sm:col-span-1 lg:col-span-6"
                       : idx === 0

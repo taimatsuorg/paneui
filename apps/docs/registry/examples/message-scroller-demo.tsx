@@ -49,7 +49,7 @@ export default function MessageScrollerDemo() {
 
   return (
     <div className="flex w-full max-w-md flex-col gap-3">
-      <MessageScroller className="h-80 rounded-2xl bg-card shadow-surface" contentClassName="gap-3">
+      <MessageScroller className="h-80 rounded-panel bg-card shadow-surface" contentClassName="gap-3">
         {turns.map((m) => (
           <Message key={m.id} from={m.from} animateIn={m.id > 5}>
             <MessageContent>

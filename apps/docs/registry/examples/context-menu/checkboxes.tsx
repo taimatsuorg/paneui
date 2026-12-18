@@ -19,7 +19,7 @@ export default function ContextMenuCheckboxes() {
 
   return (
     <ContextMenu>
-      <ContextMenuTrigger className="flex h-32 w-full max-w-xs items-center justify-center rounded-2xl bg-muted/50 text-sm text-muted-foreground shadow-well">
+      <ContextMenuTrigger className="flex h-32 w-full max-w-xs items-center justify-center rounded-panel bg-muted/50 text-sm text-muted-foreground shadow-well">
         Right-click the table header
       </ContextMenuTrigger>
       <ContextMenuContent>

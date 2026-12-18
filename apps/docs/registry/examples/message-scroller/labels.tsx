@@ -22,7 +22,7 @@ export default function MessageScrollerLabels() {
   return (
     <div className="flex w-full max-w-md flex-col gap-3">
       <MessageScroller
-        className="h-72 rounded-2xl bg-card shadow-surface"
+        className="h-72 rounded-panel bg-card shadow-surface"
         contentClassName="gap-3"
         jumpLabel="Back to now"
         newLabel="New reply below"

@@ -20,7 +20,7 @@ export default function ResizableCollapsible() {
         <SidebarIcon data-icon="inline-start" />
         {open ? "Hide" : "Show"} sidebar
       </Button>
-      <div className="h-56 overflow-hidden rounded-xl bg-card shadow-raised">
+      <div className="h-56 overflow-hidden rounded-compact bg-card shadow-raised">
         <ResizablePanelGroup handleRef={group}>
           <ResizablePanel id="sidebar" defaultSize="200px" minSize="160px" maxSize="320px" collapsible onCollapsedChange={(c) => setOpen(!c)}>
             <div className="h-full bg-shell p-3 text-ui text-muted-foreground">Sidebar</div>

@@ -71,7 +71,7 @@ function HeaderHoverAction({
     <button
       type="button"
       className={cn(
-        "relative inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-[opacity,background-color,color] duration-150 outline-none after:absolute after:-inset-1 hover:bg-fill-hover hover:text-foreground focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-ring data-[popup-open]:bg-fill-active data-[popup-open]:text-foreground data-[popup-open]:opacity-100 pointer-coarse:after:-inset-2.5",
+        "relative inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-control-md text-muted-foreground transition-[opacity,background-color,color] duration-150 outline-none after:absolute after:-inset-1 hover:bg-fill-hover hover:text-foreground focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-ring data-[popup-open]:bg-fill-active data-[popup-open]:text-foreground data-[popup-open]:opacity-100 pointer-coarse:after:-inset-2.5",
         activeTone && "text-primary-text",
         hoverGroup && HOVER_GROUPS[hoverGroup],
         className,
@@ -413,7 +413,7 @@ export function WorkspaceSidebar({
             data-slot="sidebar-brand"
             onClick={onOpenPalette}
             aria-label="Open command palette"
-            className="inline-flex h-7 min-w-0 cursor-pointer items-center gap-2 rounded-lg px-2 text-start text-ui font-medium text-foreground transition-colors duration-150 outline-none hover:bg-fill-hover focus-visible:ring-2 focus-visible:ring-ring"
+            className="inline-flex h-7 min-w-0 cursor-pointer items-center gap-2 rounded-control px-2 text-start text-ui font-medium text-foreground transition-colors duration-150 outline-none hover:bg-fill-hover focus-visible:ring-2 focus-visible:ring-ring"
           >
             <svg width={16} height={16} viewBox="0 0 24 24" fill="currentColor" aria-hidden className="size-4 shrink-0">
               <path d="M6.5 20.352A10 10 0 1 1 9.5 21.682V17H12A5.5 5.5 0 1 0 6.5 11.5Z" />
@@ -486,13 +486,13 @@ export function WorkspaceSidebar({
           <AppShellSidebarGroup aria-label="Projects">
             <div
               data-slot="projects-header"
-              className="group/projects flex h-7 items-center justify-between gap-1 rounded-lg px-2"
+              className="group/projects flex h-7 items-center justify-between gap-1 rounded-control px-2"
             >
               <button
                 type="button"
                 aria-expanded={projectsOpen}
                 onClick={() => setProjectsOpen((v) => !v)}
-                className="flex min-w-0 cursor-pointer items-center gap-1 rounded-md py-0.5 text-ui-xs font-medium text-muted-foreground transition-colors duration-150 outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+                className="flex min-w-0 cursor-pointer items-center gap-1 rounded-control-md py-0.5 text-ui-xs font-medium text-muted-foreground transition-colors duration-150 outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <span>Projects</span>
                 <ChevronDownIcon
@@ -630,13 +630,13 @@ export function WorkspaceSidebar({
           <AppShellSidebarGroup aria-label="Chats">
             <div
               data-slot="chats-header"
-              className="group/chats flex h-7 items-center justify-between gap-1 rounded-lg px-2"
+              className="group/chats flex h-7 items-center justify-between gap-1 rounded-control px-2"
             >
               <button
                 type="button"
                 aria-expanded={chatsOpen}
                 onClick={() => setChatsOpen((v) => !v)}
-                className="flex min-w-0 cursor-pointer items-center gap-1 rounded-md py-0.5 text-ui-xs font-medium text-muted-foreground transition-colors duration-150 outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+                className="flex min-w-0 cursor-pointer items-center gap-1 rounded-control-md py-0.5 text-ui-xs font-medium text-muted-foreground transition-colors duration-150 outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <span>Chats</span>
                 <ChevronDownIcon
