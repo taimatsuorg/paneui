@@ -142,7 +142,7 @@ export default function AppShellDemo() {
             <AppShellSwitcher
               name={workspace.name}
               avatar={
-                <span className="grid size-5 place-items-center rounded-sm bg-foreground text-background [&_svg]:size-3">
+                <span className="grid size-5 place-items-center rounded-control-sm bg-foreground text-background [&_svg]:size-3">
                   {workspace.icon}
                 </span>
               }
@@ -154,7 +154,7 @@ export default function AppShellDemo() {
                   name={ws.name}
                   description={ws.description}
                   avatar={
-                    <span className="grid size-7 place-items-center rounded-md bg-foreground text-background [&_svg]:size-4">
+                    <span className="grid size-7 place-items-center rounded-control-md bg-foreground text-background [&_svg]:size-4">
                       {ws.icon}
                     </span>
                   }
@@ -189,7 +189,7 @@ export default function AppShellDemo() {
                   <button
                     type="button"
                     aria-label="New project"
-                    className="relative grid size-6 cursor-pointer place-items-center rounded-sm text-muted-foreground outline-none after:absolute after:-inset-1 hover:bg-fill-hover hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:after:-inset-2.5"
+                    className="relative grid size-6 cursor-pointer place-items-center rounded-control-sm text-muted-foreground outline-none after:absolute after:-inset-1 hover:bg-fill-hover hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:after:-inset-2.5"
                   >
                     <PlusIcon className="size-3.5" />
                   </button>
@@ -319,7 +319,7 @@ export default function AppShellDemo() {
                       <button
                         type="button"
                         aria-label={`Add issue to ${col.label}`}
-                        className="relative grid size-6 shrink-0 cursor-pointer place-items-center rounded-sm text-muted-foreground outline-none after:absolute after:-inset-0.5 hover:bg-fill-hover hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+                        className="relative grid size-6 shrink-0 cursor-pointer place-items-center rounded-control-sm text-muted-foreground outline-none after:absolute after:-inset-0.5 hover:bg-fill-hover hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
                       >
                         <PlusIcon className="size-3.5" />
                       </button>

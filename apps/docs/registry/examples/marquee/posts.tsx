@@ -16,7 +16,7 @@ const POSTS: Post[] = [
 
 function PostCard({ post }: { post: Post }) {
   return (
-    <article className="flex w-72 flex-col gap-3 rounded-xl bg-card p-4 text-ui shadow-raised">
+    <article className="flex w-72 flex-col gap-3 rounded-compact bg-card p-4 text-ui shadow-raised">
       <header className="flex items-center gap-2.5">
         <Avatar>
           <GeneratedAvatarImage seed={post.handle} />

@@ -1,34 +1,37 @@
-"use client"
+import { Diagram } from "@paneui/ui/components/diagram"
 
-import { Diagram, type DiagramTheme } from "@paneui/ui/components/diagram"
-
-const source = `Draft -> Review
-Review -> Publish`
-
-const escape = (s: string) => s.replace(/[<>&"]/g, (c) => `&#${c.charCodeAt(0)};`)
-
-// Stands in for a diagram renderer: lays the steps out in a row, in the theme's colours.
-async function render(text: string, theme: DiagramTheme) {
-  await new Promise((resolve) => setTimeout(resolve, 600))
-  const steps = [...new Set(text.split(/\n|->/).map((s) => s.trim()).filter(Boolean))]
-  const c = theme.colors
-  const w = 112
-  const h = 44
-  const gap = 48
-  const width = steps.length * w + (steps.length - 1) * gap
-  const boxes = steps.map((step, i) => {
-    const x = i * (w + gap)
-    const last = i === steps.length - 1
-    return `<rect x="${x + 0.5}" y="0.5" width="${w - 1}" height="${h - 1}" rx="10" fill="${last ? c.primary : c.card}" stroke="${last ? c.primary : c.border}"/>
-<text x="${x + w / 2}" y="${h / 2}" dy="0.35em" text-anchor="middle" font-size="13" fill="${last ? c["primary-foreground"] : c.foreground}">${escape(step)}</text>`
-  })
-  const arrows = steps.slice(1).map((_, i) => {
-    const x = (i + 1) * (w + gap) - gap
-    return `<path d="M${x + 6} ${h / 2}H${x + gap - 8}M${x + gap - 13} ${h / 2 - 4}L${x + gap - 8} ${h / 2}L${x + gap - 13} ${h / 2 + 4}" fill="none" stroke="${c["muted-foreground"]}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>`
-  })
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${h}" width="${width}" height="${h}" font-family="${escape(theme.fontFamily)}">${boxes.join("")}${arrows.join("")}</svg>`
-}
+const source = `<mxfile host="app.diagrams.net">
+  <diagram id="request-flow" name="Request flow">
+    <mxGraphModel dx="800" dy="420" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="620" pageHeight="220" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="client" value="Client" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="20" y="70" width="110" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="auth" value="Cached?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="180" y="60" width="120" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="handler" value="Route handler" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="360" y="20" width="130" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="unauthorized" value="401 Error" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="360" y="110" width="130" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;html=1;strokeColor=#6b6b6b;endArrow=classic;" edge="1" parent="1" source="client" target="auth">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="Yes" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6b6b6b;endArrow=classic;" edge="1" parent="1" source="auth" target="handler">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="No" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6b6b6b;endArrow=classic;" edge="1" parent="1" source="auth" target="unauthorized">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>`
 
 export default function DiagramDemo() {
-  return <Diagram source={source} render={render} caption="Every post is reviewed before it goes out." className="w-full max-w-lg" />
+  return <Diagram source={source} caption="Drawio XML rendered in the browser with full-screen pan and zoom." className="w-full max-w-xl" />
 }

@@ -27,13 +27,13 @@ export default function TerminalWebSocket() {
         <Input value={token} onChange={(e) => setToken(e.target.value)} aria-label="Token" placeholder="Token" className="w-28" />
         <Button type="submit">{transport ? "Reconnect" : "Connect"}</Button>
       </form>
-      <div className="h-64 overflow-hidden rounded-xl bg-background shadow-raised">
-        {transport ? (
-          <Terminal transport={transport} autoFocus className="h-full" />
-        ) : (
-          <div className="flex h-full items-center justify-center text-ui text-muted-foreground">Start the bridge, then connect.</div>
-        )}
-      </div>
+      {transport ? (
+        <Terminal transport={transport} autoFocus className="h-64 w-full" />
+      ) : (
+        <div className="flex h-64 w-full items-center justify-center rounded-panel bg-code font-mono text-ui text-muted-foreground shadow-well">
+          Start the bridge, then connect.
+        </div>
+      )}
     </div>
   )
 }

@@ -21,7 +21,7 @@ import { useLocale } from "@paneui/ui/components/locale-provider"
 const BANNER_DISMISSED_ATTRIBUTE = "data-banner-dismissed"
 
 const bannerVariants = cva(
-  "relative flex min-h-10 items-center justify-center gap-2 py-2 text-center text-ui text-pretty [&_a:not([data-slot=banner-link])]:font-medium [&_a:not([data-slot=banner-link])]:underline [&_a:not([data-slot=banner-link])]:decoration-current/50 [&_a:not([data-slot=banner-link])]:underline-offset-2 [&_a:not([data-slot=banner-link])]:hover:decoration-current [&_code]:rounded-sm [&_code]:bg-current/12 [&_code]:px-1 [&_code]:py-px [&_code]:font-mono [&_code]:text-ui-sm",
+  "relative flex min-h-10 items-center justify-center gap-2 py-2 text-center text-ui text-pretty [&_a:not([data-slot=banner-link])]:font-medium [&_a:not([data-slot=banner-link])]:underline [&_a:not([data-slot=banner-link])]:decoration-current/50 [&_a:not([data-slot=banner-link])]:underline-offset-2 [&_a:not([data-slot=banner-link])]:hover:decoration-current [&_code]:rounded-control-sm [&_code]:bg-current/12 [&_code]:px-1 [&_code]:py-px [&_code]:font-mono [&_code]:text-ui-sm",
   {
     variants: {
       tone: {

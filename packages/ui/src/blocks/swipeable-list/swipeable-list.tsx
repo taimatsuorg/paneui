@@ -13,6 +13,7 @@ import {
 } from "motion/react"
 
 import { cn } from "@paneui/ui/lib/utils"
+import { Button } from "@paneui/ui/components/button"
 
 /** Which rail is revealed: "right" = actions on the right edge (row swiped left). */
 type SwipeSide = "left" | "right"
@@ -56,14 +57,6 @@ type SwipeableListProps = {
   "aria-label"?: string
   className?: string
   renderItem?: (item: SwipeableListItem) => React.ReactNode
-}
-
-const toneClass: Record<SwipeTone, string> = {
-  neutral: "bg-muted text-foreground",
-  primary: "bg-primary text-primary-foreground",
-  success: "bg-success text-success-foreground",
-  warning: "bg-warning text-warning-foreground",
-  destructive: "bg-destructive text-destructive-foreground",
 }
 
 /*
@@ -192,21 +185,17 @@ function SwipeRow({ item, openSide, onOpen, onCommit, actionWidth, fullSwipe, re
           // The innermost button (last child on both sides) also fills the strip tucked under the surface.
           const tuck = i === list.length - 1 ? TUCK : 0
           return (
-            <button
+            <Button
               key={action.id}
               type="button"
+              variant="ghost"
               tabIndex={isOpen ? 0 : -1}
               disabled={action.disabled}
               onClick={() => void commit(action, side)}
-              className={cn(
-                "relative flex shrink-0 cursor-pointer flex-col items-center justify-center gap-1 overflow-hidden text-ui-xs font-medium outline-none",
-                "transition-[flex-grow,opacity,width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset disabled:opacity-50",
-                "[&_svg]:size-4.5",
-                toneClass[action.tone ?? "neutral"],
-                // The edge action soaks up any over-drag so no empty rail ever shows behind it.
-                action.id === edgeId ? "grow" : "grow-0",
-                hidden && "opacity-0"
-              )}
+              data-tone={action.tone ?? "neutral"}
+              data-edge={action.id === edgeId || undefined}
+              data-hidden={hidden || undefined}
+              className="relative h-auto shrink-0 flex-col gap-1 overflow-hidden rounded-none px-0 text-ui-xs font-medium transition-[flex-grow,opacity,width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] disabled:opacity-50 [&_svg]:size-4.5 grow-0 data-edge:grow data-hidden:opacity-0 data-[tone=neutral]:bg-muted data-[tone=neutral]:text-foreground data-[tone=neutral]:hover:bg-muted data-[tone=primary]:bg-primary data-[tone=primary]:text-primary-foreground data-[tone=primary]:hover:bg-primary-hover data-[tone=success]:bg-success data-[tone=success]:text-success-foreground data-[tone=success]:hover:bg-success-hover data-[tone=warning]:bg-warning data-[tone=warning]:text-warning-foreground data-[tone=warning]:hover:bg-warning-hover data-[tone=destructive]:bg-destructive data-[tone=destructive]:text-destructive-foreground data-[tone=destructive]:hover:bg-destructive-hover"
               style={{
                 width: hidden ? 0 : actionWidth + tuck,
                 minWidth: hidden ? 0 : undefined,
@@ -221,7 +210,7 @@ function SwipeRow({ item, openSide, onOpen, onCommit, actionWidth, fullSwipe, re
                 {action.icon}
               </motion.span>
               {action.label}
-            </button>
+            </Button>
           )
         })}
       </motion.div>
@@ -236,7 +225,7 @@ function SwipeRow({ item, openSide, onOpen, onCommit, actionWidth, fullSwipe, re
   return (
     // The hairline lives on a top-layer pseudo-element (`frame-hairline`) on the row rather than the sliding surface,
     // so the opaque `bg-card` child never buries the inset border at rest and the border never blinks mid-drag.
-    <div ref={rowRef} role="listitem" data-slot="swipeable-list-item" className="frame-hairline isolate overflow-hidden rounded-2xl shadow-raised">
+    <div ref={rowRef} role="listitem" data-slot="swipeable-list-item" className="frame-hairline isolate overflow-hidden rounded-panel shadow-raised">
       {rail("left", left)}
       {rail("right", right)}
       <motion.div
@@ -258,7 +247,7 @@ function SwipeRow({ item, openSide, onOpen, onCommit, actionWidth, fullSwipe, re
         style={{ x }}
         data-slot="swipeable-list-surface"
         className={cn(
-          "relative z-10 flex touch-pan-y items-center gap-3 rounded-2xl bg-card px-3.5 py-3 text-card-foreground outline-none select-none will-change-transform",
+          "relative z-10 flex touch-pan-y items-center gap-3 rounded-panel bg-card px-3.5 py-3 text-card-foreground outline-none select-none will-change-transform",
           "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
           hasActions && "cursor-grab active:cursor-grabbing",
           item.disabled && "opacity-60"

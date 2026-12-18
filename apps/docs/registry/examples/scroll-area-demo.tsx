@@ -15,7 +15,7 @@ const RELEASES = [
 
 export default function ScrollAreaDemo() {
   return (
-    <ScrollArea className="h-72 w-full max-w-sm rounded-2xl bg-card shadow-raised">
+    <ScrollArea className="h-72 w-full max-w-sm rounded-panel bg-card shadow-raised">
       <ul className="divide-y divide-border">
         {RELEASES.map((r) => (
           <li key={r.version} className="flex flex-col gap-0.5 px-4 py-3">

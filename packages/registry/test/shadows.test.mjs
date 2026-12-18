@@ -126,7 +126,7 @@ test("default theme uses 0.5rem circular base (1rem cap) without squircle overri
   assert.match(contextMenu, /\bframe-lg\b/)
   assert.match(contextMenu, /\bframe-p-1\b/)
   const checkbox = fs.readFileSync(path.join(root, "packages/ui/src/components/checkbox.tsx"), "utf8")
-  assert.match(checkbox, /min\(calc\(var\(--radius\)\*0\.5\),6px\)/)
+  assert.match(checkbox, /\brounded-checkbox\b/)
 })
 
 test("default theme uses unified v3.0 achromatic surfaces and fixed primary tokens without accent presets", () => {
@@ -210,7 +210,7 @@ test("tables use clean horizontal row hairlines, opaque sticky/pinned tokens, an
 
 test("carousel keeps flush GPU-composited rounded viewport and steps by scroll position", () => {
   const carousel = fs.readFileSync(path.join(root, "packages/ui/src/components/carousel.tsx"), "utf8")
-  assert.match(carousel, /overflow-hidden rounded-xl/)
+  assert.match(carousel, /overflow-hidden rounded-compact/)
   assert.doesNotMatch(carousel, /-my-1 w-full/)
   assert.match(carousel, /\[--carousel-gap:calc\(var\(--spacing\)\*3\)\]/)
   assert.match(carousel, /deltaOf/)
@@ -218,7 +218,7 @@ test("carousel keeps flush GPU-composited rounded viewport and steps by scroll p
 
   const published = JSON.parse(fs.readFileSync(path.join(root, "apps/docs/public/r/carousel.json"), "utf8"))
   const publishedContent = published.files[0].content
-  assert.match(publishedContent, /overflow-hidden rounded-xl/)
+  assert.match(publishedContent, /overflow-hidden rounded-compact/)
   assert.match(publishedContent, /--carousel-gap/)
 })
 

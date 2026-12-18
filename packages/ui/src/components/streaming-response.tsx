@@ -194,7 +194,7 @@ function ResponseMarkdown({
         if (block.type === "code") {
           const lang = (CODE_LANGS.has(block.lang) ? block.lang : "text") as CodeLanguage
           return (
-            <div key={k} className="not-typeset mt-(--typeset-flow-block) overflow-hidden rounded-xl bg-code p-3 shadow-well first:mt-0">
+            <div key={k} className="not-typeset mt-(--typeset-flow-block) overflow-hidden rounded-compact bg-code p-3 shadow-well first:mt-0">
               <CodeHighlight code={block.code} language={lang} streaming={caret && last} />
               {last && tail}
             </div>
@@ -329,7 +329,7 @@ function StreamingResponse({
               exit={{ opacity: 0 }}
               transition={{ duration: 0.25, ease: AGENT_EASE }}
               role="alert"
-              className="flex items-center gap-2 rounded-xl bg-destructive/10 px-3 py-2 text-ui text-destructive-text shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--destructive)_22%,transparent)]"
+              className="flex items-center gap-2 rounded-compact bg-destructive/10 px-3 py-2 text-ui text-destructive-text shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--destructive)_22%,transparent)]"
             >
               <CircleAlertIcon className="size-4 shrink-0" />
               <span className="flex-1">{errorMessage}</span>

@@ -189,7 +189,7 @@ function ActivityRow({ item }: { item: AgentActivityItem }) {
           </span>
         </div>
         {item.results?.length ? (
-          <ul className="flex flex-wrap gap-1 pl-5">
+          <ul className="flex flex-wrap gap-1.5 pl-5">
             <AnimatePresence initial={false}>
               {item.results.map((r, i) => (
                 <motion.li
@@ -202,11 +202,11 @@ function ActivityRow({ item }: { item: AgentActivityItem }) {
                     href={r.url}
                     target="_blank"
                     rel="noreferrer noopener"
-                    title={typeof r.title === "string" ? r.title : undefined}
-                    className="inline-flex h-6 max-w-48 items-center gap-1.5 rounded-control-sm bg-muted pr-2 pl-0.5 text-ui-xs text-muted-foreground shadow-chip outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+                    title={r.domain ?? (typeof r.title === "string" ? r.title : undefined)}
+                    className="inline-flex h-7 max-w-56 items-center gap-1.5 rounded-control bg-card pr-2.5 pl-1 text-ui-sm text-foreground/90 shadow-border transition-[background-color,box-shadow,color] duration-150 ease-out outline-none hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
                   >
-                    <CitationFavicon source={r} className="size-5 rounded-full shadow-none" />
-                    <span className="truncate">{r.domain ?? (typeof r.title === "string" ? r.title : l10n.source)}</span>
+                    <CitationFavicon source={r} className="size-4 rounded-control-sm bg-card shadow-border [&_img]:size-4" />
+                    <span className="truncate">{r.title ?? r.domain ?? l10n.source}</span>
                   </a>
                 </motion.li>
               ))}
@@ -222,7 +222,11 @@ function ActivityRow({ item }: { item: AgentActivityItem }) {
       <div className="flex flex-col gap-0.5">
         <div className="flex min-w-0 items-center gap-1.5 text-ui">
           <Icon className="size-3.5 shrink-0 text-muted-foreground" />
-          <span className="shrink-0 text-muted-foreground">{actionVerb(item.action, item.status === "active", l10n)}</span>
+          {item.status === "active" ? (
+            <ShimmerText className="shrink-0">{actionVerb(item.action, true, l10n)}</ShimmerText>
+          ) : (
+            <span className="shrink-0 text-muted-foreground">{actionVerb(item.action, false, l10n)}</span>
+          )}
           <span className="min-w-0 truncate font-mono text-ui-sm text-foreground/85">{item.target}</span>
           {item.additions || item.deletions ? (
             <span className="shrink-0 font-mono text-ui-xs tabular-nums">
@@ -245,14 +249,14 @@ function ActivityRow({ item }: { item: AgentActivityItem }) {
         <span
           aria-hidden
           className={cn(
-            "grid size-3.5 shrink-0 place-items-center rounded-full shadow-[inset_0_0_0_1.5px_currentColor] [&_svg]:size-2.5",
-            item.status === "complete" && "bg-success text-success [&_svg]:text-success-foreground",
+            "grid size-3.5 shrink-0 place-items-center",
+            item.status === "complete" && "text-success-text [&_svg]:size-3.5",
             item.status === "active" && "text-primary-text",
-            item.status === "error" && "text-destructive-text",
+            item.status === "error" && "text-destructive-text [&_svg]:size-3.5",
             !item.status && "text-muted-foreground/50"
           )}
         >
-          {item.status === "complete" ? <CheckIcon /> : item.status === "active" ? <span className="size-1.5 animate-pulse rounded-full bg-current" /> : null}
+          {item.status === "complete" ? <CheckIcon /> : item.status === "error" ? <XIcon /> : <span className="size-1.5 rounded-full bg-current" />}
         </span>
         {item.status === "active" ? (
           <ShimmerText>{item.label}</ShimmerText>
@@ -272,24 +276,6 @@ function ActivityRow({ item }: { item: AgentActivityItem }) {
 const PANEL =
   "h-(--collapsible-panel-height) overflow-hidden transition-[height,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] data-ending-style:h-0 data-ending-style:opacity-0 data-starting-style:h-0 data-starting-style:opacity-0 motion-reduce:transition-none"
 
-/**
- * Live halo on a group icon. It grows to 1.5x (5px past the 20px icon), which
- * stays inside the stream's left inset, so the ring is never cut by the
- * panel's overflow clip. Reduced motion shows no halo.
- */
-function PulseRing() {
-  const reduce = useReducedMotion()
-  return (
-    <motion.span
-      aria-hidden
-      className="pointer-events-none absolute inset-0 rounded-full bg-primary/20 motion-reduce:hidden"
-      initial={{ scale: 1, opacity: 0.9 }}
-      animate={{ scale: reduce ? 1 : 1.5, opacity: 0 }}
-      transition={{ duration: reduce ? 0 : 1.2, ease: "easeOut", repeat: reduce ? 0 : Infinity }}
-    />
-  )
-}
-
 function ActivityGroupView({
   group,
   open,
@@ -308,17 +294,15 @@ function ActivityGroupView({
     <CollapsiblePrimitive.Root open={open} onOpenChange={onOpenChange} className="relative flex flex-col" render={<li />}>
       {/* timeline rail */}
       {!last ? <span aria-hidden className="absolute top-7 bottom-0 left-[0.6875rem] w-px bg-border" /> : null}
-      {/* Concentric with the round 20px icon: 4px inset all round (h-7, pl-1), so 10px + 4px = rounded-xl (14px). */}
-      <CollapsiblePrimitive.Trigger className="group/activity-group -ml-1 flex h-7 w-fit max-w-full cursor-pointer items-center gap-2 rounded-xl pr-2.5 pl-1 text-start text-ui outline-none select-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring">
+      <CollapsiblePrimitive.Trigger className="group/activity-group -ml-1 flex h-7 w-fit max-w-full cursor-pointer items-center gap-2 rounded-compact pr-2.5 pl-1 text-start text-ui outline-none select-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring">
         <span
           aria-hidden
           className={cn(
-            "relative grid size-5 shrink-0 place-items-center rounded-full bg-card shadow-chip [&_svg]:size-3",
+            "grid size-5 shrink-0 place-items-center [&_svg]:size-3.5",
             group.active ? "text-primary-text" : group.error ? "text-destructive-text" : "text-muted-foreground"
           )}
         >
           <Icon />
-          {group.active ? <PulseRing /> : null}
         </span>
         {group.active ? (
           <ShimmerText className="truncate font-medium">{label}</ShimmerText>
@@ -427,7 +411,7 @@ function AgentActivity({
     >
       <CollapsiblePrimitive.Trigger
         disabled={working}
-        className="group/activity -ml-1.5 flex h-8 w-fit max-w-full cursor-pointer items-center gap-2 rounded-md px-1.5 text-start outline-none select-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring data-disabled:cursor-default data-disabled:hover:bg-transparent"
+        className="group/activity -ml-1.5 flex h-8 w-fit max-w-full cursor-pointer items-center gap-2 rounded-control-md px-1.5 text-start outline-none select-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring data-disabled:cursor-default data-disabled:hover:bg-transparent"
       >
         <span role="status" className="flex min-w-0 items-center gap-2">
           {working ? (
@@ -452,7 +436,7 @@ function AgentActivity({
 
       {/* The panel clips for its height transition. Pull its box 6px left (the
           header's own -ml-1.5) and pad it back, so the group triggers' hover
-          fill, focus rings and live halos have room inside the clip. */}
+          fills and focus rings have room inside the clip. */}
       <CollapsiblePrimitive.Panel className={cn(PANEL, "-ml-1.5 pl-1.5")}>
         <ol aria-label={l10n.agentActivity} className="flex flex-col pt-1.5 pl-0.5">
           {groups.map((group, i) => (

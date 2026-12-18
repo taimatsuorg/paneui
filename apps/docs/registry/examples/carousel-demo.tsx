@@ -14,7 +14,7 @@ export default function CarouselDemo() {
       <CarouselContent>
         {slides.map((s, i) => (
           <CarouselItem key={s.title} aria-label={`${i + 1} of ${slides.length}`}>
-            <div className={`flex aspect-video items-center justify-center rounded-xl text-xl font-semibold ${s.tone}`}>{s.title}</div>
+            <div className={`flex aspect-video items-center justify-center rounded-compact text-xl font-semibold ${s.tone}`}>{s.title}</div>
           </CarouselItem>
         ))}
       </CarouselContent>

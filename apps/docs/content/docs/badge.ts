@@ -51,7 +51,7 @@ export default {
     },
     {
       name: "BadgeAvatar",
-      description: { en: "Small round mark at the start of a badge, e.g. a vendor initial.", zh: "徽章开头的小圆点标记，例如供应商首字母。" },
+      description: { en: "Small rounded mark at the start of a badge, e.g. a vendor initial.", zh: "徽章开头的小圆角标记，例如供应商首字母。" },
       extends: "span",
       props: [],
     },

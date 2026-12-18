@@ -62,7 +62,7 @@ export default function ProjectSidebarDemo() {
   const [subOpen, setSubOpen] = React.useState(true)
 
   return (
-    <div className="w-72 rounded-2xl bg-shell p-2.5 shadow-raised">
+    <div className="w-72 frame-3xl frame-p-2 bg-shell">
       <ProjectSidebar>
         {PROJECTS.map((project) => (
           <ProjectSidebarGroup

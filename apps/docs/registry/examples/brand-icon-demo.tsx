@@ -121,7 +121,7 @@ export default function BrandIconDemo() {
       {LOGOS.map((item) => (
         <div
           key={item.name}
-          className="flex flex-col items-center justify-center gap-2 rounded-lg border bg-card px-2 py-3"
+          className="flex flex-col items-center justify-center gap-2 rounded-control border bg-card px-2 py-3"
         >
           <BrandIcon icon={item.icon} name={item.name} size={20} />
           <span className="truncate text-ui-xs text-muted-foreground">{item.name}</span>

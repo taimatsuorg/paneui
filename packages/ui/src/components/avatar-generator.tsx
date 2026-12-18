@@ -29,7 +29,7 @@ import { cn } from "@paneui/ui/lib/utils"
  * Avatar generator for deterministic geometric avatars: seed field with shuffle,
  * backdrop segmented control, silhouette / expression / tone pickers, hue slider,
  * a strip of seed variations, and SVG download / JSX copy. Layout uses the
- * two-layer inset card: tinted frame (rounded-2xl, p-1) around a raised panel
+ * two-layer inset card: tinted frame (rounded-panel, p-1) around a raised panel
  * (rounded-inner = 14px).
  */
 
@@ -164,7 +164,7 @@ function AvatarGenerator({
           <div
             data-slot="avatar-generator-preview"
             className={cn(
-              "flex h-44 items-center justify-center rounded-xl @xl/avatar-generator:aspect-square @xl/avatar-generator:h-auto",
+              "flex h-44 items-center justify-center rounded-compact @xl/avatar-generator:aspect-square @xl/avatar-generator:h-auto",
               ghost ? "bg-transparent" : "bg-secondary"
             )}
           >
@@ -303,20 +303,15 @@ function AvatarGenerator({
               </Select>
             </div>
 
-            <div className="grid min-w-0 grid-cols-[4rem_minmax(0,1fr)] items-center gap-2 @2xs/avatar-generator-controls:flex @2xs/avatar-generator-controls:flex-col @2xs/avatar-generator-controls:items-stretch @2xs/avatar-generator-controls:gap-1.5">
-              <span className="text-ui-sm text-muted-foreground">{l10n.hue}</span>
-              <div className="flex h-7 min-w-0 items-center gap-2">
-                <Slider
-                  size="sm"
-                  min={0}
-                  max={360}
-                  step={1}
-                  value={state.hue ?? resolved.hue}
-                  onValueChange={(value) => update({ hue: Array.isArray(value) ? value[0] : value })}
-                  aria-label={l10n.hue}
-                  className="min-w-0 flex-1"
-                />
-                <span className="w-8 shrink-0 text-end text-ui-xs text-muted-foreground tabular-nums">{resolved.hue}°</span>
+            <Slider
+              label={l10n.hue}
+              min={0}
+              max={360}
+              step={1}
+              value={state.hue ?? resolved.hue}
+              onValueChange={(value) => update({ hue: value as number })}
+              format={(value) => `${value}°`}
+              end={
                 <Button
                   type="button"
                   variant="ghost"
@@ -327,8 +322,9 @@ function AvatarGenerator({
                 >
                   <RotateCwIcon />
                 </Button>
-              </div>
-            </div>
+              }
+              className="min-w-0"
+            />
           </div>
 
           <div className="mt-auto flex flex-wrap justify-end gap-2 pt-1">

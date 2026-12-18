@@ -199,7 +199,7 @@ function DiffStat({ additions, deletions }: { additions: number; deletions: numb
         <span
           key={i}
           className={cn(
-            "size-1.5 rounded-[calc(var(--radius)*0.2)] transition-colors duration-300",
+            "size-1.5 rounded-xs transition-colors duration-300",
             i < add ? "bg-success" : i < add + del ? "bg-destructive" : "bg-muted shadow-well"
           )}
         />
@@ -459,7 +459,7 @@ function FileDiff<A = undefined>({
       className={cn(
         "overflow-hidden text-ui",
         variant === "card"
-          ? "relative rounded-2xl bg-code shadow-raised after:pointer-events-none after:absolute after:inset-0 after:z-20 after:rounded-[inherit] after:shadow-border"
+          ? "relative rounded-panel bg-code shadow-raised after:pointer-events-none after:absolute after:inset-0 after:z-20 after:rounded-[inherit] after:shadow-border"
           : "bg-transparent",
         className
       )}
@@ -528,7 +528,7 @@ function FileDiff<A = undefined>({
           )}
           {streaming && (
             <div aria-hidden className="flex h-[1.65em] items-center pl-3 font-mono text-ui-sm">
-              <span className="h-[1.1em] w-[0.5ch] animate-pulse rounded-[1px] bg-primary/80" />
+              <span className="h-[1.1em] w-[0.5ch] animate-pulse rounded-xs bg-primary/80" />
             </div>
           )}
         </div>

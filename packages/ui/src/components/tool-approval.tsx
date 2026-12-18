@@ -292,7 +292,7 @@ function ToolApproval({
                     <div className="flex min-w-0 flex-1 flex-col">
                       <span
                         data-slot="tool-approval-title"
-                        className="font-medium text-pretty [&_code]:rounded-sm [&_code]:bg-muted [&_code]:px-1 [&_code]:py-px [&_code]:font-mono [&_code]:text-ui-sm"
+                        className="font-medium text-pretty [&_code]:rounded-control-sm [&_code]:bg-muted [&_code]:px-1 [&_code]:py-px [&_code]:font-mono [&_code]:text-ui-sm"
                       >
                         {title}
                       </span>
@@ -331,15 +331,15 @@ function ToolApproval({
                       showAlways ? "@lg/tool-approval:ms-0" : "@sm/tool-approval:ms-0"
                     )}
                   >
-                    <Button size="sm" variant="outline" className="rounded-inner" onClick={() => decide("deny")}>
+                    <Button size="sm" variant="outline" onClick={() => decide("deny")}>
                       {labels.deny}
                     </Button>
                     {showAlways ? (
-                      <Button size="sm" variant="secondary" className="rounded-inner" onClick={() => decide("always")}>
+                      <Button size="sm" variant="secondary" onClick={() => decide("always")}>
                         {labels.alwaysAllow}
                       </Button>
                     ) : null}
-                    <Button size="sm" className="rounded-inner" onClick={() => decide("once")}>
+                    <Button size="sm" onClick={() => decide("once")}>
                       {labels.approve}
                     </Button>
                   </div>
@@ -353,7 +353,7 @@ function ToolApproval({
                       initial={enter}
                       animate={{ opacity: 1, transition: fadeIn }}
                       exit={{ opacity: 0, transition: fadeOut }}
-                      className="mt-2 max-h-52 w-full overflow-auto rounded-inner bg-code p-3 shadow-well scrollbar-thin"
+                      className="mt-2 max-h-52 w-full overflow-auto rounded-control-md bg-code p-3 shadow-well scrollbar-thin"
                     >
                       <CodeHighlight code={argsText} language={argsLang} wrap />
                     </motion.div>
@@ -393,7 +393,7 @@ function ToolApproval({
                   </span>
                 ) : null}
                 {revocable && status == null ? (
-                  <Button size="xs" variant="ghost" onClick={() => decide(null)} className="rounded-inner text-muted-foreground">
+                  <Button size="xs" variant="ghost" onClick={() => decide(null)} className="text-muted-foreground">
                     <UndoIcon className="rtl:-scale-x-100" data-icon="inline-start" />
                     {decision === "always" ? labels.revoke : labels.undo}
                   </Button>

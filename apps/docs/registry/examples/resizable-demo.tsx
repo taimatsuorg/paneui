@@ -2,7 +2,7 @@ import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@paneui/ui
 
 export default function ResizableDemo() {
   return (
-    <div className="h-72 w-full max-w-2xl overflow-hidden rounded-xl bg-card shadow-raised">
+    <div className="h-72 w-full max-w-2xl overflow-hidden rounded-compact bg-card shadow-raised">
       <ResizablePanelGroup direction="horizontal" autoSaveId="resizable-demo">
         <ResizablePanel id="files" defaultSize={28} minSize="140px" collapsible>
           <div className="flex h-full flex-col gap-1 p-3 text-ui text-muted-foreground">

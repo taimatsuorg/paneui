@@ -7,6 +7,7 @@ import { AnimatePresence, motion } from "motion/react"
 
 import { CircleAlertIcon, CheckIcon, ChevronRightIcon, LoaderIcon } from "lucide-react"
 import { cn } from "@paneui/ui/lib/utils"
+import { Button } from "@paneui/ui/components/button"
 
 export type TaskStatus = "queued" | "running" | "done" | "failed"
 
@@ -63,13 +64,14 @@ export function TaskRow({
   const statusText = getStatusText(l10n)
 
   return (
-    <button
+    <Button
       type="button"
+      variant="ghost"
       data-slot="task-row"
       data-status={status}
       onClick={onClick}
       className={cn(
-        "group/task flex w-full cursor-pointer items-center gap-3 rounded-2xl ps-3 pe-2.5 py-2.5 text-start transition-[background-color,box-shadow] outline-none hover:bg-card focus-visible:ring-2 focus-visible:ring-ring",
+        "group/task h-auto w-full items-center gap-3 rounded-panel px-0 ps-3 pe-2.5 py-2.5 text-start font-normal hover:bg-card",
         className
       )}
     >
@@ -80,7 +82,7 @@ export function TaskRow({
       </span>
       <span className="text-ui text-muted-foreground tabular-nums">{statusText[status]}</span>
       <ChevronRightIcon size={16} className="text-muted-foreground transition-transform group-hover/task:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover/task:-translate-x-0.5" />
-    </button>
+    </Button>
   )
 }
 

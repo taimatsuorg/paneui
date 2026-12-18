@@ -34,7 +34,6 @@ export default function ModelPickerThinkingModel() {
       effort={effort}
       onEffortChange={setEffort}
       side="bottom"
-      searchable
       searchPlaceholder="Search models"
     />
   )

@@ -14,6 +14,7 @@ import {
   XIcon,
 } from "lucide-react"
 import { cn } from "@paneui/ui/lib/utils"
+import { Button } from "@paneui/ui/components/button"
 
 export type FileUploadStatus = "queued" | "uploading" | "success" | "error"
 
@@ -221,7 +222,7 @@ function FileUploadRow({
         )}
       >
         {image ? <ImageIcon size={18} /> : <FileIcon size={18} />}
-        <span className="absolute -bottom-1 rounded-md bg-popover px-1 text-[0.55rem] leading-3.5 font-semibold tracking-wide text-foreground shadow-chip">
+        <span className="absolute -bottom-1 rounded-control-md bg-popover px-1 text-[0.55rem] leading-3.5 font-semibold tracking-wide text-foreground shadow-chip">
           {extension(item.name)}
         </span>
       </span>
@@ -251,25 +252,27 @@ function FileUploadRow({
 
       <div className="flex shrink-0 items-center gap-0.5">
         {status === "error" && (
-          <button
+          <Button
             type="button"
+            variant="ghost"
+            size="icon"
             onClick={() => onRetry(item)}
             disabled={disabled}
             aria-label={l10n.retryNamed(item.name)}
-            className="inline-flex size-8 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-[background-color,color,scale] duration-150 ease-out outline-none hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50"
           >
             <RotateCwIcon size={15} />
-          </button>
+          </Button>
         )}
-        <button
+        <Button
           type="button"
+          variant="ghost"
+          size="icon"
           onClick={() => onRemove(item)}
           disabled={disabled}
           aria-label={status === "uploading" ? l10n.cancelNamed(item.name) : l10n.removeNamed(item.name)}
-          className="inline-flex size-8 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-[background-color,color,scale] duration-150 ease-out outline-none hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50"
         >
           <XIcon size={15} />
-        </button>
+        </Button>
       </div>
     </motion.li>
   )
@@ -467,12 +470,13 @@ export function FileUpload({
               e.currentTarget.value = ""
             }}
           />
-          <button
+          <Button
             type="button"
+            variant="ghost"
             disabled={inactive}
             onClick={() => inputRef.current?.click()}
             className={cn(
-              "flex w-full cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-border-strong bg-background px-4 py-4 text-center transition-colors duration-150 outline-none hover:bg-secondary/60 focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-60 dark:bg-input/32",
+              "h-auto w-full flex-col items-center gap-1 rounded-panel border border-dashed border-border-strong bg-background px-4 py-4 text-center dark:bg-input/32",
               dragging && "border-primary/60 bg-primary/8"
             )}
           >
@@ -481,7 +485,7 @@ export function FileUpload({
               <span>{dragging ? l10n.releaseToAdd : title}</span>
             </span>
             {description && <span className="text-ui-xs text-muted-foreground">{description}</span>}
-          </button>
+          </Button>
         </div>
 
         {items.length > 0 && (
@@ -531,7 +535,7 @@ export function FileUpload({
         animate={reduce ? undefined : { scale: dragging ? 1.015 : 1 }}
         transition={{ type: "spring", stiffness: 400, damping: 30 }}
         className={cn(
-          "relative flex flex-col items-center gap-3 rounded-3xl bg-background dark:bg-input/32 px-6 py-7 text-center shadow-well transition-colors",
+          "relative flex flex-col items-center gap-3 rounded-shell bg-background dark:bg-input/32 px-6 py-7 text-center shadow-well transition-colors",
           "outline-2 -outline-offset-8 outline-transparent outline-dashed",
           dragging && "bg-primary/8 outline-primary/50",
           inactive && "opacity-60"
@@ -541,7 +545,7 @@ export function FileUpload({
           animate={reduce ? undefined : { y: dragging ? -4 : 0 }}
           transition={{ type: "spring", stiffness: 500, damping: 32 }}
           className={cn(
-            "inline-flex size-11 items-center justify-center rounded-2xl bg-card shadow-raised",
+            "inline-flex size-11 items-center justify-center rounded-panel bg-card shadow-raised",
             dragging ? "text-primary-text" : "text-muted-foreground"
           )}
         >
@@ -568,14 +572,9 @@ export function FileUpload({
             e.currentTarget.value = ""
           }}
         />
-        <button
-          type="button"
-          disabled={inactive}
-          onClick={() => inputRef.current?.click()}
-          className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-control bg-card px-3.5 text-ui-sm font-medium text-secondary-foreground shadow-raised transition-[box-shadow,background-color,scale] duration-150 ease-out outline-none hover:bg-accent hover:shadow-raised-hover focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none"
-        >
+        <Button type="button" variant="outline" disabled={inactive} onClick={() => inputRef.current?.click()} className="px-3.5">
           {browseLabel}
-        </button>
+        </Button>
       </motion.div>
 
       {items.length > 0 && (

@@ -261,7 +261,7 @@ function AssistantTurn({ turn }: { turn: Extract<Turn, { role: "assistant" }> })
           {turn.phase === "streaming" && (
             <span
               aria-hidden
-              className="ml-0.5 inline-block h-[1.05em] w-[0.45em] translate-y-[0.15em] animate-pulse rounded-[2px] bg-foreground/70"
+              className="ml-0.5 inline-block h-[1.05em] w-[0.45em] translate-y-[0.15em] animate-pulse rounded-xs bg-foreground/70"
             />
           )}
         </ChatBubble>

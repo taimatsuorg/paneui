@@ -6,6 +6,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 import { ArrowUpIcon, FileIcon, MicIcon, PlusIcon, SquareIcon, TerminalIcon, XIcon } from "lucide-react"
 import { cn } from "@paneui/ui/lib/utils"
 import { Button } from "@paneui/ui/components/button"
+import { Textarea } from "@paneui/ui/components/textarea"
 import { useLocale } from "@paneui/ui/components/locale-provider"
 import { Tooltip, TooltipContent, TooltipKbd, TooltipTrigger } from "@paneui/ui/components/tooltip"
 
@@ -254,7 +255,7 @@ const AgentComposer = React.forwardRef<HTMLTextAreaElement, AgentComposerProps>(
         )}
       </AnimatePresence>
       {header && <div data-slot="agent-composer-header" className="flex flex-col gap-1 border-b border-border p-1">{header}</div>}
-      <textarea
+      <Textarea
         {...inputProps}
         ref={inputRef}
         data-slot="agent-composer-input"
@@ -312,10 +313,7 @@ const AgentComposer = React.forwardRef<HTMLTextAreaElement, AgentComposerProps>(
             submit()
           }
         }}
-        className={cn(
-          "field-sizing-content max-h-60 min-h-14 w-full resize-none bg-transparent px-3.5 pt-3 text-ui-lg outline-none placeholder:text-muted-foreground disabled:opacity-64",
-          inputProps?.className
-        )}
+        className="max-h-60 min-h-14 resize-none rounded-control bg-transparent px-3.5 pt-3 text-ui-lg shadow-none focus-visible:ring-0 dark:bg-transparent"
       />
       {/* Named container: mode / effort pickers drop their labels when this row is under 28rem (phones, tablets, split panes). */}
       <div data-slot="agent-composer-toolbar" className="@container/composer-toolbar flex min-w-0 items-center gap-1 p-2 pt-1">
@@ -371,7 +369,7 @@ const AgentComposer = React.forwardRef<HTMLTextAreaElement, AgentComposerProps>(
         submit()
       }}
       className={cn(
-        "relative flex w-full min-w-0 flex-col rounded-3xl",
+        "relative flex w-full min-w-0 flex-col rounded-shell",
         footer
           ? "bg-surface-sunken shadow-border"
           : "bg-card shadow-raised transition-shadow duration-150 focus-within:shadow-raised-hover",
@@ -383,7 +381,7 @@ const AgentComposer = React.forwardRef<HTMLTextAreaElement, AgentComposerProps>(
         <>
           <div
             data-slot="agent-composer-card"
-            className="relative flex w-full min-w-0 flex-col rounded-3xl bg-card shadow-raised transition-shadow duration-150 focus-within:shadow-raised-hover"
+            className="relative flex w-full min-w-0 flex-col rounded-shell bg-card shadow-raised transition-shadow duration-150 focus-within:shadow-raised-hover"
           >
             {cardBody}
           </div>

@@ -7,6 +7,7 @@ import { LayoutGroup, motion, useReducedMotion } from "motion/react"
 
 import { ArrowUpRightIcon, FolderIcon, XIcon } from "lucide-react"
 import { cn } from "@paneui/ui/lib/utils"
+import { Button } from "@paneui/ui/components/button"
 
 export type ProjectFolderFile = {
   id: string
@@ -109,7 +110,7 @@ export function ProjectFolder({
           onFocus={(e) => e.currentTarget.matches(":focus-visible") && setOpen(true)}
           onBlur={() => setOpen(false)}
           onClick={() => setExpanded(true)}
-          className="group/folder relative block h-52 w-full cursor-pointer rounded-3xl text-start outline-none [--folder-back:color-mix(in_oklch,var(--primary),black_22%)] focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-60"
+          className="group/folder relative block h-52 w-full cursor-pointer rounded-shell text-start outline-none [--folder-back:color-mix(in_oklch,var(--primary),black_22%)] focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-60"
         >
           {/*
            * Back panel with tab. The tab owns the top-left corner, so the panel's own corner is square
@@ -119,7 +120,7 @@ export function ProjectFolder({
            * concave fillet of that radius starts, so the edge is one S-curve.
            * No hairline ring: the tab could not carry it, so the outline broke where they meet.
            */}
-          <span aria-hidden className="absolute inset-x-0 top-3.5 bottom-0 rounded-3xl rounded-tl-none bg-(--folder-back) [--tab-r:min(calc(var(--radius)*1.25),0.75rem)] [--tab-f:calc(0.875rem-var(--tab-r))]">
+          <span aria-hidden className="absolute inset-x-0 top-3.5 bottom-0 rounded-shell rounded-tl-none bg-(--folder-back) [--tab-r:var(--radius-xl)] [--tab-f:calc(0.875rem-var(--tab-r))]">
             <span className="absolute -top-3.5 left-0 h-7 w-24 rounded-tl-xl rounded-tr-(--tab-r) bg-(--folder-back)" />
             <span className="absolute -top-(--tab-f) left-24 size-(--tab-f) bg-[radial-gradient(circle_at_100%_0,transparent_var(--tab-f),var(--folder-back)_calc(var(--tab-f)+0.5px))]" />
           </span>
@@ -133,13 +134,13 @@ export function ProjectFolder({
                 <motion.span
                   key={file.id}
                   layoutId={shared ? `${uid}-sheet-${file.id}` : undefined}
-                  className="absolute bottom-0 block h-32 w-24 overflow-hidden rounded-xl bg-card p-1 shadow-raised"
+                  className="absolute bottom-0 block h-32 w-24 overflow-hidden rounded-compact bg-card p-1 shadow-raised"
                   style={{ zIndex: 10 - Math.abs(i - (sheets.length - 1) / 2) * 2, transformOrigin: "50% 100%" }}
                   initial={false}
                   animate={sheetPose(i, sheets.length, reduce ? false : fanned)}
                   transition={{ ...SPRING, delay: fanned ? Math.abs(i - (sheets.length - 1) / 2) * 0.025 : 0 }}
                 >
-                  <span className="block size-full overflow-hidden rounded-lg">{file.content}</span>
+                  <span className="block size-full overflow-hidden rounded-control">{file.content}</span>
                 </motion.span>
               )
             )}
@@ -148,7 +149,7 @@ export function ProjectFolder({
           {/* Front flap */}
           <motion.span
             aria-hidden
-            className="absolute inset-x-0 bottom-0 z-20 flex h-[68%] flex-col justify-end rounded-3xl bg-primary p-4 text-primary-foreground shadow-primary"
+            className="absolute inset-x-0 bottom-0 z-20 flex h-[68%] flex-col justify-end rounded-shell bg-primary p-4 text-primary-foreground shadow-primary"
             style={{ transformOrigin: "50% 100%" }}
             initial={false}
             animate={reduce ? undefined : { rotateX: fanned ? -22 : 0, y: fanned ? 2 : 0 }}
@@ -189,7 +190,7 @@ export function ProjectFolder({
                   initial={{ opacity: 0, scale: reduce ? 1 : 0.97 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-                  className="absolute inset-0 -z-10 rounded-3xl bg-popover shadow-surface"
+                  className="absolute inset-0 -z-10 rounded-shell bg-popover shadow-surface"
                 />
                 <motion.div
                   initial={{ opacity: 0, y: 4 }}
@@ -224,9 +225,9 @@ export function ProjectFolder({
                         initial={shared && inFan ? false : { opacity: 0, y: 8 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={shared && inFan ? LAYOUT_SPRING : { duration: 0.25, delay: 0.08 + i * 0.03 }}
-                        className="block aspect-3/4 w-full overflow-hidden rounded-xl bg-card p-1 shadow-raised"
+                        className="block aspect-3/4 w-full overflow-hidden rounded-compact bg-card p-1 shadow-raised"
                       >
-                        <span className="block size-full overflow-hidden rounded-lg">{file.content}</span>
+                        <span className="block size-full overflow-hidden rounded-control">{file.content}</span>
                       </motion.span>
                     )
                     const label = (
@@ -238,14 +239,15 @@ export function ProjectFolder({
                     return (
                       <li key={file.id}>
                         {onFileSelect ? (
-                          <button
+                          <Button
                             type="button"
+                            variant="ghost"
                             onClick={() => onFileSelect(file)}
-                            className="flex w-full cursor-pointer flex-col gap-2 rounded-2xl p-1.5 text-start transition-colors outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring"
+                            className="h-auto w-full flex-col gap-2 rounded-panel p-1.5 text-start font-normal hover:bg-muted"
                           >
                             {thumb}
                             {label}
-                          </button>
+                          </Button>
                         ) : (
                           <div className="flex flex-col gap-2 p-1.5">
                             {thumb}

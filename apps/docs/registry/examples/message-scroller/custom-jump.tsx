@@ -38,7 +38,7 @@ export default function MessageScrollerCustomJump() {
       <MessageScroller
         showJumpButton={false}
         footer={<JumpBar />}
-        className="h-80 w-full rounded-2xl bg-card shadow-surface"
+        className="h-80 w-full rounded-panel bg-card shadow-surface"
         contentClassName="gap-3"
       >
         {THREAD.map((m) => (

@@ -2,7 +2,7 @@ import { WindowFrame, WindowFrameBar, WindowFrameBody, WindowFrameTitle } from "
 
 export default function WindowFrameGlass() {
   return (
-    <div className="flex w-full max-w-xl justify-center rounded-2xl bg-primary/12 p-8">
+    <div className="flex w-full max-w-xl justify-center rounded-panel bg-primary/12 p-8">
       <WindowFrame variant="glass" size="sm" className="w-full">
         <WindowFrameBar>
           <WindowFrameTitle>app.example.com</WindowFrameTitle>

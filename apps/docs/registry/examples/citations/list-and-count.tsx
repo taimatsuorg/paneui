@@ -9,7 +9,7 @@ const SOURCES: CitationSource[] = [
 
 export default function CitationsListAndCount() {
   return (
-    <div className="flex w-full max-w-sm flex-col gap-3 rounded-2xl bg-card p-4 shadow-raised">
+    <div className="flex w-full max-w-sm flex-col gap-3 rounded-panel bg-card p-4 shadow-raised">
       <div className="flex items-center justify-between gap-3">
         <CitationStack sources={SOURCES} limit={4} />
         <CitationCount count={SOURCES.length} />

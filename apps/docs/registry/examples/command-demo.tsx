@@ -12,7 +12,7 @@ import {
 
 export default function CommandDemo() {
   return (
-    <div className="w-full max-w-sm rounded-xl shadow-surface">
+    <div className="w-full max-w-sm rounded-compact shadow-surface">
     <Command>
       <CommandInput placeholder="Type a command or search…" aria-label="Search commands" />
       <CommandList>

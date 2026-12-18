@@ -42,7 +42,7 @@ export function ArticlePreviewCard() {
   return (
     <section aria-label="Interactive preview" className="frame-3xl bg-card shadow-raised">
       <div className="flex min-h-56 items-center justify-center p-6 sm:p-8">
-        <div className="flex w-full max-w-md flex-col gap-3 rounded-2xl bg-surface-recessed p-4 shadow-border">
+        <div className="flex w-full max-w-md flex-col gap-3 rounded-panel bg-surface-recessed p-4 shadow-border">
           <div className="flex items-center justify-between gap-2">
             <span className="flex items-center gap-2 text-ui font-medium text-foreground">
               <ShieldIcon className="size-4 text-primary-text" />

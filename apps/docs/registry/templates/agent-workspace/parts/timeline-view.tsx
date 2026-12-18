@@ -57,7 +57,7 @@ function SubagentGroup({
         type="button"
         aria-expanded={expanded}
         onClick={() => setExpanded((v) => !v)}
-        className="inline-flex w-fit cursor-pointer items-center gap-1.5 rounded-md py-0.5 text-ui text-muted-foreground transition-colors duration-150 outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+        className="inline-flex w-fit cursor-pointer items-center gap-1.5 rounded-control-md py-0.5 text-ui text-muted-foreground transition-colors duration-150 outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
       >
         <GitBranchIcon className="size-3.5 shrink-0" />
         <span>{entry.heading}</span>
@@ -77,7 +77,7 @@ function SubagentGroup({
                   type="button"
                   onClick={() => task.previewTabId && onSelectSubagentTab(task.previewTabId)}
                   className={cn(
-                    "flex min-w-0 flex-1 cursor-pointer items-center justify-between gap-3 rounded-lg px-2 py-1 text-start text-ui transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                    "flex min-w-0 flex-1 cursor-pointer items-center justify-between gap-3 rounded-control px-2 py-1 text-start text-ui transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-ring",
                     focused ? "bg-fill-active text-foreground" : "hover:bg-fill-hover",
                   )}
                 >
@@ -164,7 +164,7 @@ export function TimelineView({
             case "user":
               return (
                 <div key={entry.id} className="flex justify-end">
-                  <div className="max-w-4/5 rounded-2xl bg-secondary px-3.5 py-2 text-ui-lg leading-relaxed text-pretty whitespace-pre-wrap text-foreground">
+                  <div className="max-w-4/5 rounded-panel bg-secondary px-3.5 py-2 text-ui-lg leading-relaxed text-pretty whitespace-pre-wrap text-foreground">
                     {entry.text}
                   </div>
                 </div>

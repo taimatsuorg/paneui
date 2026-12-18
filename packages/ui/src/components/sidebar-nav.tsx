@@ -49,7 +49,7 @@ const SidebarNavContext = React.createContext<"bar" | "fill">("bar")
 // A trailing badge sits 4px inside its row: concentric with it at large radii, its own token below that.
 // A style that sets --control-radius-sm (pill badges) keeps its value.
 const badgeRadius =
-  "[&>[data-slot=badge]]:rounded-[var(--control-radius-sm,min(var(--radius-control-sm),max(calc(var(--radius-md)-0.25rem),0.25rem)))]"
+  "[&>[data-slot=badge]]:rounded-control-sm"
 
 /** A trailing badge pushed to the row's end edge. */
 function trailingBadge(badge: React.ReactNode) {

@@ -12,7 +12,7 @@ export default function BottomStackOwnItem() {
 
   return (
     <div className="flex w-full max-w-xl flex-col items-center gap-3">
-      <div className="relative h-72 w-full overflow-hidden rounded-2xl bg-background shadow-raised">
+      <div className="relative h-72 w-full overflow-hidden rounded-panel bg-background shadow-raised">
         <div className="flex flex-col gap-2.5 p-5" aria-hidden>
           <div className="h-5 w-40 rounded-full bg-foreground/15" />
           <div className="h-3 w-full rounded-full bg-foreground/8" />
@@ -22,7 +22,7 @@ export default function BottomStackOwnItem() {
           <MediaBar playing={playing} onPlayingChange={setPlaying} activity="playing" />
           {!saved && (
             <BottomStackItem order={10} className="self-stretch">
-              <div className="flex w-full items-center justify-between gap-3 rounded-2xl bg-popover p-3 ps-4 text-ui shadow-surface">
+              <div className="flex w-full items-center justify-between gap-3 rounded-panel bg-popover p-3 ps-4 text-ui shadow-surface">
                 <span className="text-muted-foreground">You have unsaved changes.</span>
                 <Button size="sm" onClick={() => setSaved(true)}>
                   Save

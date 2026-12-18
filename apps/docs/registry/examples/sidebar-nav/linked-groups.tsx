@@ -17,7 +17,7 @@ export default function SidebarNavLinkedGroups() {
     setCurrent(href)
   }
   return (
-    <div className="flex h-80 w-60 flex-col overflow-hidden rounded-xl bg-background shadow-raised">
+    <div className="flex h-80 w-60 flex-col overflow-hidden rounded-compact bg-background shadow-raised">
       <SidebarNav>
         <SidebarNavContent aria-label="Components" className="pt-3">
           <SidebarNavSection label="Components" labelRender={<a href="#components" onClick={go("#components")} />} active={current === "#components"}>

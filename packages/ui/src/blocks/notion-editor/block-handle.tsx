@@ -24,6 +24,7 @@ import {
   MenuTrigger,
 } from "@paneui/ui/components/menu"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@paneui/ui/components/tooltip"
+import { Button } from "@paneui/ui/components/button"
 
 type Hovered = { pos: number; top: number; left: number }
 type Drop = { pos: number; top: number; left: number; width: number }
@@ -447,14 +448,16 @@ export function EditorBlockHandle({ editor, blockTypes, className }: BlockHandle
         <Tooltip>
           <TooltipTrigger
             render={
-              <button
+              <Button
                 type="button"
+                variant="ghost"
+                size="icon-xs"
                 aria-label={l10n.insertBlockBelow}
                 onClick={insertBelow}
-                className="inline-flex size-6 cursor-pointer items-center justify-center rounded-control-sm text-muted-foreground/72 transition-colors outline-none hover:bg-secondary hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+                className="text-muted-foreground/72"
               >
                 <PlusIcon className="size-4" />
-              </button>
+              </Button>
             }
           />
           <TooltipContent side="bottom">{l10n.clickToAddBelow}</TooltipContent>
@@ -470,8 +473,10 @@ export function EditorBlockHandle({ editor, blockTypes, className }: BlockHandle
         >
           <MenuTrigger
             render={
-              <button
+              <Button
                 type="button"
+                variant="ghost"
+                size="icon-xs"
                 aria-label={l10n.dragToMoveClickForBlockActions}
                 // Menus open on press, which would fight the drag: open on click instead.
                 onMouseDown={(e: React.MouseEvent & { preventBaseUIHandler?: () => void }) => e.preventBaseUIHandler?.()}
@@ -492,12 +497,12 @@ export function EditorBlockHandle({ editor, blockTypes, className }: BlockHandle
                   setMenuOpen(!menuOpen)
                 }}
                 className={cn(
-                  "relative inline-flex h-6 w-5 cursor-grab touch-none after:absolute after:inset-x-0 after:-inset-y-2 pointer-coarse:after:-inset-y-3 items-center justify-center rounded-control-sm text-muted-foreground/72 transition-colors outline-none select-none [-webkit-touch-callout:none] hover:bg-secondary hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring active:cursor-grabbing data-popup-open:bg-secondary",
+                  "relative h-6 w-5 cursor-grab touch-none after:absolute after:inset-x-0 after:-inset-y-2 pointer-coarse:after:-inset-y-3 select-none [-webkit-touch-callout:none] active:cursor-grabbing data-popup-open:bg-secondary",
                   dragging && "cursor-grabbing bg-secondary text-foreground"
                 )}
               >
                 <GripVerticalIcon className="size-4" />
-              </button>
+              </Button>
             }
           />
           <MenuContent side="left" align="start" sideOffset={4} className="w-56">

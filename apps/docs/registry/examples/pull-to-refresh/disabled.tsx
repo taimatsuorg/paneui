@@ -7,7 +7,7 @@ export default function PullToRefreshDisabled() {
     <PullToRefresh
       onRefresh={() => undefined}
       disabled
-      className="h-56 w-full max-w-sm rounded-2xl bg-card shadow-surface"
+      className="h-56 w-full max-w-sm rounded-panel bg-card shadow-surface"
     >
       <p className="px-4 pt-3 text-xs text-muted-foreground">Archives don’t change, so pulling just scrolls.</p>
       <ul className="divide-y divide-border">

@@ -43,7 +43,7 @@ export default {
     },
     {
       title: "Motion",
-      body: { en: "Under reduced motion the spinners stop, the live group loses its pulse ring, search chips fade in without scaling, and panels open without a height transition.", zh: "在减少动态效果下，加载动画停止，实时组失去脉冲环，搜索片段无缩放淡入，面板展开时无高度过渡。" },
+      body: { en: "Live labels shimmer instead of pulsing their leading icons. Under reduced motion the shimmer and spinners stop, search chips fade in without scaling, and panels open without a height transition.", zh: "实时标签以文字微光代替前置图标脉冲。在减少动态效果下，微光和加载动画停止，搜索片段无缩放淡入，面板展开时无高度过渡。" },
     },
   ],
   api: [

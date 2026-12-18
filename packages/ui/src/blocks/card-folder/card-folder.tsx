@@ -6,6 +6,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 
 import { CopyIcon, EyeIcon, EyeOffIcon, MoreHorizontalIcon } from "lucide-react"
 import { cn } from "@paneui/ui/lib/utils"
+import { Button } from "@paneui/ui/components/button"
 
 export interface CardFolderProps {
   /** Label above the pocket, e.g. "Business card". */
@@ -36,8 +37,6 @@ export interface CardFolderProps {
 }
 
 const SPRING = { type: "spring", stiffness: 340, damping: 26, mass: 0.9 } as const
-const iconButton =
-  "inline-flex size-8 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-[background-color,color,scale] duration-150 ease-out outline-none hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring active:scale-96 disabled:pointer-events-none disabled:opacity-50"
 
 function useControllable<T>(value: T | undefined, defaultValue: T, onChange?: (v: T) => void) {
   const [internal, setInternal] = React.useState(defaultValue)
@@ -129,30 +128,32 @@ export function CardFolder({
         </div>
         <div className="flex items-center">
           {onCopy && (
-            <button
+            <Button
               type="button"
-              className={iconButton}
+              variant="ghost"
+              size="icon"
               disabled={disabled}
               onClick={() => onCopy(parts.join(""))}
               aria-label={l10n.copyCardNumber}
             >
               <CopyIcon size={15} />
-            </button>
+            </Button>
           )}
-          <button
+          <Button
             type="button"
-            className={iconButton}
+            variant="ghost"
+            size="icon"
             disabled={disabled}
             aria-pressed={details}
             aria-label={details ? l10n.hideCardDetails : l10n.showCardDetails}
             onClick={() => setDetails(!details)}
           >
             {details ? <EyeOffIcon size={16} /> : <EyeIcon size={16} />}
-          </button>
+          </Button>
           {onAction && (
-            <button type="button" className={iconButton} disabled={disabled} onClick={onAction} aria-label={actionLabel}>
+            <Button type="button" variant="ghost" size="icon" disabled={disabled} onClick={onAction} aria-label={actionLabel}>
               <MoreHorizontalIcon size={16} />
-            </button>
+            </Button>
           )}
         </div>
       </div>
@@ -163,15 +164,15 @@ export function CardFolder({
         aria-expanded={open}
         aria-label={open ? l10n.tuckCard(title) : l10n.pullCard(title)}
         onClick={() => setOpen(!open)}
-        className="group/pocket relative h-60 w-full cursor-pointer rounded-[min(calc(var(--radius)*2.8),var(--radius-max))] outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-60"
+        className="group/pocket relative h-60 w-full cursor-pointer rounded-folder outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-60"
       >
         {/* Inside of the pocket */}
-        <span aria-hidden className="absolute inset-x-0 top-10 bottom-0 rounded-[min(calc(var(--radius)*2.8),var(--radius-max))] bg-muted shadow-well" />
+        <span aria-hidden className="absolute inset-x-0 top-10 bottom-0 rounded-folder bg-muted shadow-well" />
 
         {/* The card */}
         <motion.span
           className={cn(
-            "absolute top-5 left-1/2 block aspect-[1.586] w-[17.5rem] overflow-hidden rounded-2xl text-start text-primary-foreground shadow-raised",
+            "absolute top-5 left-1/2 block aspect-[1.586] w-[17.5rem] overflow-hidden rounded-panel text-start text-primary-foreground shadow-raised",
             cardClassName
           )}
           initial={false}
@@ -193,7 +194,7 @@ export function CardFolder({
           <span className="relative flex size-full flex-col justify-between p-4">
             <span className="flex items-start justify-between">
               <span className="text-ui font-semibold tracking-wide">{brand}</span>
-              <span aria-hidden className="h-6 w-8 rounded-md bg-warning/90" />
+              <span aria-hidden className="h-6 w-8 rounded-control-md bg-warning/90" />
             </span>
             <span className="flex flex-col gap-2">
               <Swap
@@ -222,12 +223,12 @@ export function CardFolder({
         {/* Front of the pocket: compresses into its bottom seam as the card lifts */}
         <motion.span
           aria-hidden
-          className="absolute inset-x-0 bottom-0 z-10 block overflow-hidden rounded-[min(calc(var(--radius)*2.8),var(--radius-max))] bg-card shadow-raised"
+          className="absolute inset-x-0 bottom-0 z-10 block overflow-hidden rounded-folder bg-card shadow-raised"
           initial={false}
           animate={{ height: open ? 52 : 150 }}
           transition={reduce ? { duration: 0.15 } : SPRING}
         >
-          <span className="absolute inset-2 rounded-[max(0px,calc(min(var(--radius)*2.8,var(--radius-max))-8px))] border-[1.5px] border-dashed border-foreground/15" />
+          <span className="absolute inset-2 rounded-folder-inner border-[1.5px] border-dashed border-foreground/15" />
           <span className="absolute inset-x-0 bottom-0 flex h-[52px] items-center justify-center text-ui-sm font-medium text-muted-foreground">
             <AnimatePresence mode="popLayout" initial={false}>
               <motion.span

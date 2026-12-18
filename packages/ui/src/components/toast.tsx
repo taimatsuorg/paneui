@@ -61,7 +61,7 @@ function ToastList() {
         "data-ending-style:data-[swipe-direction=down]:[transform:translateY(calc(var(--toast-swipe-movement-y)_+_150%))]",
         "transition-[transform,opacity,height] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] data-swiping:duration-0",
         "after:absolute after:top-full after:left-0 after:h-[calc(var(--gap)_+_1px)] after:w-full after:content-['']",
-        "rounded-xl bg-popover text-popover-foreground shadow-surface"
+        "rounded-compact bg-popover text-popover-foreground shadow-surface"
       )}
     >
       <ToastPrimitive.Content className="flex items-start gap-3 overflow-hidden p-4 pe-10 transition-opacity duration-300 data-behind:opacity-0 data-expanded:opacity-100 [&_svg]:size-4.5 [&_svg]:shrink-0">

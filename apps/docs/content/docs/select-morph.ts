@@ -56,7 +56,7 @@ export default {
     },
     {
       title: "Related",
-      body: { en: "See also [Popover Morph](/docs/popover-morph), [Morphing Modal](/docs/morphing-modal), [Morphing Search](/docs/morphing-search) and [Morphing Tabs](/docs/morphing-tabs).", zh: "另见 [Popover Morph](/docs/popover-morph)、[Morphing Modal](/docs/morphing-modal)、[Morphing Search](/docs/morphing-search) 和 [Morphing Tabs](/docs/morphing-tabs)。" },
+      body: { en: "See also [Popover Morph](/docs/popover-morph), [Morphing Modal](/docs/morphing-modal), [Morphing Search](/docs/morphing-search).", zh: "另见 [Popover Morph](/docs/popover-morph)、[Morphing Modal](/docs/morphing-modal)、[Morphing Search](/docs/morphing-search)。" },
     },
   ],
   api: [

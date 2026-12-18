@@ -8,8 +8,8 @@ export default function ThemeDemo() {
           <div
             className={
               s === "primary"
-                ? "size-16 rounded-2xl bg-primary shadow-primary"
-                : "size-16 rounded-2xl bg-card"
+                ? "size-16 rounded-panel bg-primary shadow-primary"
+                : "size-16 rounded-panel bg-card"
             }
             style={s === "primary" ? undefined : { boxShadow: `var(--skeuo-${s})` }}
           />

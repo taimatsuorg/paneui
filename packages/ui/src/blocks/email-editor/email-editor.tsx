@@ -210,7 +210,7 @@ const emailContentClass = cn(
   "text-sm leading-6",
   "[&_h1]:mt-6 [&_h1]:text-2xl [&_h2]:mt-5 [&_h2]:text-xl [&_h3]:mt-4 [&_h3]:text-base",
   "[&_[data-type=email-columns]]:my-3 [&_[data-type=email-columns]]:grid",
-  "[&_[data-type=email-column]]:min-w-0 [&_[data-type=email-column]]:rounded-lg [&_[data-type=email-column]]:px-2 [&_[data-type=email-column]]:py-1 [&_[data-type=email-column]]:outline-1 [&_[data-type=email-column]]:outline-border [&_[data-type=email-column]]:outline-dashed",
+  "[&_[data-type=email-column]]:min-w-0 [&_[data-type=email-column]]:rounded-control [&_[data-type=email-column]]:px-2 [&_[data-type=email-column]]:py-1 [&_[data-type=email-column]]:outline-1 [&_[data-type=email-column]]:outline-border [&_[data-type=email-column]]:outline-dashed",
   "[&_[data-type=email-column]>*:first-child]:mt-0",
   "[&_p[data-type=email-footer]]:mt-6 [&_p[data-type=email-footer]]:text-ui-sm [&_p[data-type=email-footer]]:text-muted-foreground",
   "[&_.ProseMirror-selectednode[data-type=email-columns]]:outline-2 [&_.ProseMirror-selectednode[data-type=email-columns]]:outline-ring/50"
@@ -349,7 +349,7 @@ function NodeSettingsMenu({ editor }: { editor: Editor }) {
       {sel && (
         <div
           data-slot="email-node-settings"
-          className="flex w-80 flex-col gap-2 rounded-xl bg-popover p-3 text-ui text-popover-foreground shadow-surface"
+          className="flex w-80 flex-col gap-2 rounded-compact bg-popover p-3 text-ui text-popover-foreground shadow-surface"
         >
           <div className="flex items-center justify-between">
             <span className="text-ui font-semibold">
@@ -632,7 +632,7 @@ export function EmailEditor({
   return (
     <div
       data-slot="email-editor"
-      className={cn("frame-hairline flex min-h-0 flex-col overflow-hidden rounded-xl bg-card text-card-foreground shadow-raised", className)}
+      className={cn("frame-hairline flex min-h-0 flex-col overflow-hidden rounded-compact bg-card text-card-foreground shadow-raised", className)}
     >
       <div className="flex min-h-12 shrink-0 flex-wrap items-center gap-2 border-b border-border px-3 py-2">
         <SegmentedControl size="sm" value={view} onValueChange={(v) => setView(v as "edit" | "preview")} aria-label={l10n.mode}>
@@ -697,22 +697,22 @@ export function EmailEditor({
       <div className="flex shrink-0 flex-col border-b border-border">
         <label className="flex h-10 items-center gap-3 border-b border-border px-4">
           <span className="w-18 shrink-0 text-ui text-muted-foreground">{l10n.subject}</span>
-          <input
+          <Input
             value={subject}
             readOnly={readOnly}
             onChange={(e) => updateField({ subject: e.target.value })}
             placeholder={l10n.whatIsThisEmailAbout}
-            className="h-full min-w-0 flex-1 bg-transparent text-ui font-medium outline-none placeholder:text-muted-foreground/72"
+            className="h-full min-w-0 flex-1 rounded-none bg-transparent px-0 font-medium shadow-none focus-visible:ring-0 dark:bg-transparent"
           />
         </label>
         <label className="flex h-10 items-center gap-3 px-4">
           <span className="w-18 shrink-0 text-ui text-muted-foreground">{l10n.preheader}</span>
-          <input
+          <Input
             value={preheader}
             readOnly={readOnly}
             onChange={(e) => updateField({ preheader: e.target.value })}
             placeholder={l10n.previewTextShownAfterTheSubjectInTheInbox}
-            className="h-full min-w-0 flex-1 bg-transparent text-ui outline-none placeholder:text-muted-foreground/72"
+            className="h-full min-w-0 flex-1 rounded-none bg-transparent px-0 shadow-none focus-visible:ring-0 dark:bg-transparent"
           />
         </label>
       </div>
@@ -720,7 +720,7 @@ export function EmailEditor({
       <div className="relative min-h-0 flex-1 overflow-y-auto bg-muted">
         <div className={cn("px-4 py-8", view !== "edit" && "hidden")}>
           <div
-            className="relative mx-auto rounded-xl bg-background shadow-raised transition-[max-width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+            className="relative mx-auto rounded-compact bg-background shadow-raised transition-[max-width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
             style={{ maxWidth: width }}
           >
             <div className="relative py-8 pr-8 pl-14">
@@ -735,7 +735,7 @@ export function EmailEditor({
               data-device={device}
               className={cn(
                 "overflow-hidden bg-background shadow-raised transition-[width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
-                device === "mobile" ? "frame-3xl frame-p-2 bg-card" : "w-full max-w-180 rounded-xl"
+                device === "mobile" ? "frame-3xl frame-p-2 bg-card" : "w-full max-w-180 rounded-compact"
               )}
               style={device === "mobile" ? { width: 375 + 16 } : undefined}
             >

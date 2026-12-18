@@ -111,7 +111,7 @@ function ImageGeneration({
         {IMAGE_GEN_CSS}
       </style>
       <div
-        className="relative isolate w-full overflow-hidden rounded-2xl bg-muted shadow-well"
+        className="relative isolate w-full overflow-hidden rounded-panel bg-muted shadow-well"
         style={{ aspectRatio }}
         role="img"
         aria-label={complete ? (alt ?? prompt ?? l10n.generatedImage) : `${STATUS_TEXT[status]}${working ? `, ${pct}%` : ""}`}

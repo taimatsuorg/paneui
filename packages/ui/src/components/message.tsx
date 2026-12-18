@@ -89,7 +89,7 @@ function Message({
           className={cn(
             "group/message flex w-full min-w-0",
             flat
-              ? "relative items-start gap-2.5 rounded-lg px-2 py-1.5 transition-colors duration-100 hover:bg-foreground/4 focus-within:bg-foreground/4"
+              ? "relative items-start gap-2.5 rounded-control px-2 py-1.5 transition-colors duration-100 hover:bg-foreground/4 focus-within:bg-foreground/4"
               : "items-end gap-2.5",
             side === "end" && "flex-row-reverse",
             className
@@ -138,7 +138,7 @@ function MessageAvatar({
       aria-hidden={placeholder || undefined}
       className={cn(
         "relative grid shrink-0 place-items-center overflow-hidden bg-card text-ui-sm font-semibold icon-bold text-muted-foreground shadow-raised [&_img]:size-full [&_img]:object-cover [&_svg]:size-4 [&_svg[data-slot=generated-avatar]]:size-full",
-        flat ? "mt-0.5 size-9 rounded-lg" : "mb-0.5 size-8 rounded-full",
+        flat ? "mt-0.5 size-9 rounded-control" : "mb-0.5 size-8 rounded-full",
         placeholder && "invisible",
         className
       )}
@@ -277,7 +277,7 @@ function MessageTyping({ label: labelProp, className, ...props }: React.Componen
         "flex items-center gap-1 self-start",
         flat
           ? "h-6 px-0.5"
-          : "h-10 w-16 justify-center rounded-3xl rounded-bl-md bg-card shadow-[var(--skeuo-well),var(--skeuo-primary)]",
+          : "h-10 w-16 justify-center rounded-shell rounded-bl-md bg-card shadow-[var(--skeuo-well),var(--skeuo-primary)]",
         className
       )}
       {...props}

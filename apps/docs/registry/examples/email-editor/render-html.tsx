@@ -18,7 +18,7 @@ export default function EmailEditorRenderHtml() {
         <Switch checked={filled} onCheckedChange={setFilled} />
         Fill variables with sample values
       </label>
-      <pre className="h-80 overflow-auto rounded-xl bg-code p-4 font-mono text-xs leading-relaxed whitespace-pre-wrap shadow-raised">
+      <pre className="h-80 overflow-auto rounded-compact bg-code p-4 font-mono text-xs leading-relaxed whitespace-pre-wrap shadow-raised">
         {html.slice(0, 6000)}
         {html.length > 6000 ? "\n…" : ""}
       </pre>

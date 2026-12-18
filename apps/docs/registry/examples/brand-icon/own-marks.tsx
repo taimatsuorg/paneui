@@ -15,11 +15,11 @@ function AcmeMark(props: React.SVGProps<SVGSVGElement>) {
 export default function BrandIconOwnMarksExample() {
   return (
     <div className="flex items-center gap-5">
-      <div className="flex items-center gap-2 rounded-md border bg-card px-3 py-1.5">
+      <div className="flex items-center gap-2 rounded-control-md border bg-card px-3 py-1.5">
         <BrandIcon icon={AcmeMark} color="current" size={18} />
         <span className="text-ui font-medium">Acme</span>
       </div>
-      <div className="flex items-center gap-2 rounded-md border bg-card px-3 py-1.5">
+      <div className="flex items-center gap-2 rounded-control-md border bg-card px-3 py-1.5">
         <BrandIcon icon={{ light: AnthropicLight, dark: AnthropicDark }} size={18} />
         <span className="text-ui font-medium">Anthropic</span>
       </div>

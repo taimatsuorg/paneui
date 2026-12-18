@@ -16,7 +16,7 @@ export default function SharedLayoutBgDemo() {
           <SharedLayoutBgItem
             key={label}
             render={<a href="#" />}
-            className="h-9 gap-2.5 rounded-xl px-3 text-sm font-medium text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:text-foreground data-active:text-foreground"
+            className="h-9 gap-2.5 rounded-compact px-3 text-sm font-medium text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:text-foreground data-active:text-foreground"
           >
             <Icon size={16} />
             <span className="flex-1">{label}</span>

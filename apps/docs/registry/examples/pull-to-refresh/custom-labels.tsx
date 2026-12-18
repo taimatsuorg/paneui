@@ -26,7 +26,7 @@ export default function PullToRefreshCustomLabels() {
       pullingLabel="Pull for live scores"
       releaseLabel="Let go to update"
       refreshingLabel="Fetching scores…"
-      className="h-72 w-full max-w-sm rounded-2xl bg-card shadow-surface"
+      className="h-72 w-full max-w-sm rounded-panel bg-card shadow-surface"
     >
       <p className="px-4 pt-3 text-xs text-muted-foreground tabular-nums">Last checked {checked}</p>
       <ul className="divide-y divide-border">

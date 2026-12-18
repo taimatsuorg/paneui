@@ -55,7 +55,7 @@ Every docs page has a Markdown twin at the same path with `.md` (`/docs/button.m
 - [Data Table](https://paneui.dev/docs/data-table.md): Browses, filters and acts on a set of rows. JSON: https://paneui.dev/r/data-table.json
 - [Date Picker](https://paneui.dev/docs/date-picker.md): Field that opens a calendar to pick one date. JSON: https://paneui.dev/r/date-picker.json
 - [Date Range Picker](https://paneui.dev/docs/date-range-picker.md): Picks a start and end date from a calendar. JSON: https://paneui.dev/r/date-range-picker.json
-- [Diagram](https://paneui.dev/docs/diagram.md): Frames a diagram drawn in the browser, with full-screen zoom. JSON: https://paneui.dev/r/diagram.json
+- [Diagram](https://paneui.dev/docs/diagram.md): Renders drawio XML in the browser, with full-screen zoom. JSON: https://paneui.dev/r/diagram.json
 - [Dialog](https://paneui.dev/docs/dialog.md): Asks for a decision or input in a modal window. JSON: https://paneui.dev/r/dialog.json
 - [Digit Swap](https://paneui.dev/docs/digit-swap.md): Rolls only the digits that change. JSON: https://paneui.dev/r/digit-swap.json
 - [Drawer](https://paneui.dev/docs/drawer.md): Side panel for navigation or secondary tasks over the page. JSON: https://paneui.dev/r/drawer.json
@@ -94,7 +94,6 @@ Every docs page has a Markdown twin at the same path with `.md` (`/docs/button.m
 - [Progress](https://paneui.dev/docs/progress.md): Shows how far a task has come. JSON: https://paneui.dev/r/progress.json
 - [Pull to Refresh](https://paneui.dev/docs/pull-to-refresh.md): Refreshes a scrolling list when the user pulls it down. JSON: https://paneui.dev/r/pull-to-refresh.json
 - [Radio](https://paneui.dev/docs/radio.md): Picks exactly one option from a short list. JSON: https://paneui.dev/r/radio.json
-- [Range Slider Inline](https://paneui.dev/docs/range-slider-inline.md): Slider that shows its label and value on the track. JSON: https://paneui.dev/r/range-slider-inline.json
 - [Resizable](https://paneui.dev/docs/resizable.md): Split panes the user can resize or collapse. JSON: https://paneui.dev/r/resizable.json
 - [Schema Tree](https://paneui.dev/docs/schema-tree.md): Lists schema properties in a table that nests objects and arrays. JSON: https://paneui.dev/r/schema-tree.json
 - [Scroll Area](https://paneui.dev/docs/scroll-area.md): Scroll container with thin scrollbars that stay inside its frame. JSON: https://paneui.dev/r/scroll-area.json
@@ -108,7 +107,7 @@ Every docs page has a Markdown twin at the same path with `.md` (`/docs/button.m
 - [Sidebar Nav](https://paneui.dev/docs/sidebar-nav.md): Compact text navigation for docs and settings sidebars. JSON: https://paneui.dev/r/sidebar-nav.json
 - [Simple Table](https://paneui.dev/docs/simple-table.md): Semantic HTML table with sticky headers, pinned columns and scroll fades. JSON: https://paneui.dev/r/simple-table.json
 - [Skeleton](https://paneui.dev/docs/skeleton.md): Placeholder shape while content loads. JSON: https://paneui.dev/r/skeleton.json
-- [Slider](https://paneui.dev/docs/slider.md): Picks a value or range by dragging. JSON: https://paneui.dev/r/slider.json
+- [Slider](https://paneui.dev/docs/slider.md): Picks a value or range on a track that follows the pointer. JSON: https://paneui.dev/r/slider.json
 - [Sortable Stack](https://paneui.dev/docs/sortable-stack.md): List the user can reorder by dragging or keyboard. JSON: https://paneui.dev/r/sortable-stack.json
 - [Stat Card](https://paneui.dev/docs/stat-card.md): Card for a key metric and how it changed. JSON: https://paneui.dev/r/stat-card.json
 - [Stepper](https://paneui.dev/docs/stepper.md): Adjusts a number up or down in fixed steps. JSON: https://paneui.dev/r/stepper.json
@@ -163,7 +162,6 @@ Every docs page has a Markdown twin at the same path with `.md` (`/docs/button.m
 - [Message Scroller](https://paneui.dev/docs/message-scroller.md): Follows new messages until the reader scrolls up. JSON: https://paneui.dev/r/message-scroller.json
 - [Model Picker](https://paneui.dev/docs/model-picker.md): Chooses an agent model. JSON: https://paneui.dev/r/model-picker.json
 - [Morphing Search](https://paneui.dev/docs/morphing-search.md): Search field that opens into a list of results. JSON: https://paneui.dev/r/morphing-search.json
-- [Morphing Tabs](https://paneui.dev/docs/morphing-tabs.md): Reorders tabs and switches their content. JSON: https://paneui.dev/r/morphing-tabs.json
 - [Notification Stack](https://paneui.dev/docs/notification-stack.md): Groups notifications for review. JSON: https://paneui.dev/r/notification-stack.json
 - [Block Editor](https://paneui.dev/docs/notion-editor.md): Writes and saves documents. JSON: https://paneui.dev/r/notion-editor.json
 - [OTP Input](https://paneui.dev/docs/otp-input.md): Enters a one-time sign-in or verification code. JSON: https://paneui.dev/r/otp-input.json

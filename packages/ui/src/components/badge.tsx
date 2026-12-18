@@ -51,7 +51,7 @@ function BadgeAvatar({ className, ...props }: React.ComponentProps<"span">) {
     <span
       data-slot="badge-avatar"
       className={cn(
-        "inline-flex size-4 items-center justify-center rounded-full bg-foreground text-ui-2xs leading-none font-semibold text-background group-data-[size=sm]/badge:size-3.5",
+        "inline-flex size-4 items-center justify-center rounded-control-sm bg-foreground text-ui-2xs leading-none font-semibold text-background group-data-[size=sm]/badge:size-3.5",
         className
       )}
       {...props}

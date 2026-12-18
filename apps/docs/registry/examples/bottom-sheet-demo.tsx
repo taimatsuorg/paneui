@@ -34,7 +34,7 @@ export default function BottomSheetDemo() {
         <BottomSheetBody>
           <ol className="flex flex-col gap-2">
             {stops.map(({ icon: Icon, title, detail }) => (
-              <li key={title} className="flex items-start gap-3 rounded-2xl bg-muted/50 p-3 shadow-well">
+              <li key={title} className="flex items-start gap-3 rounded-panel bg-muted/50 p-3 shadow-well">
                 <Icon className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
                 <div className="flex flex-col gap-0.5">
                   <span className="font-medium">{title}</span>

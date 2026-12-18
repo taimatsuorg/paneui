@@ -21,7 +21,6 @@
     "./blocks/feedback-widget/feedback-widget": "./src/blocks/feedback-widget/feedback-widget.tsx",
     "./blocks/file-upload/file-upload": "./src/blocks/file-upload/file-upload.tsx",
     "./blocks/morphing-search/morphing-search": "./src/blocks/morphing-search/morphing-search.tsx",
-    "./blocks/morphing-tabs/morphing-tabs": "./src/blocks/morphing-tabs/morphing-tabs.tsx",
     "./blocks/notification-stack/notification-stack": "./src/blocks/notification-stack/notification-stack.tsx",
     "./blocks/notion-editor/block-handle": "./src/blocks/notion-editor/block-handle.tsx",
     "./blocks/notion-editor/block-types": "./src/blocks/notion-editor/block-types.tsx",
@@ -129,7 +128,6 @@
     "./components/progress": "./src/components/progress.tsx",
     "./components/pull-to-refresh": "./src/components/pull-to-refresh.tsx",
     "./components/radio": "./src/components/radio.tsx",
-    "./components/range-slider-inline": "./src/components/range-slider-inline.tsx",
     "./components/reasoning-text": "./src/components/reasoning-text.tsx",
     "./components/resizable": "./src/components/resizable.tsx",
     "./components/scroll-area": "./src/components/scroll-area.tsx",
@@ -180,6 +178,7 @@
     "./components/work-summary": "./src/components/work-summary.tsx",
     "./components/workspace-switcher": "./src/components/workspace-switcher.tsx",
     "./lib/utils": "./src/lib/utils.ts",
+    "./lib/motion-tokens": "./src/lib/motion-tokens.ts",
     "./lib/highlight": "./src/lib/highlight.ts",
     "./lib/use-code-tokens": "./src/lib/use-code-tokens.ts"
   },

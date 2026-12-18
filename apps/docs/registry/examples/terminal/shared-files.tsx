@@ -20,10 +20,10 @@ export default function TerminalSharedFiles() {
     () => ""
   )
   return (
-    <div className="flex h-64 w-full max-w-2xl overflow-hidden rounded-xl bg-background shadow-raised">
-      <ul className="w-44 shrink-0 overflow-auto border-r border-border p-2 font-mono text-ui-xs text-muted-foreground">
+    <div className="flex h-64 w-full max-w-2xl gap-1 frame-2xl frame-p-1 overflow-hidden bg-surface-sunken shadow-border">
+      <ul className="w-44 shrink-0 overflow-auto rounded-inner bg-card p-2 font-mono text-ui-xs text-muted-foreground shadow-raised">
         {files.split("\n").filter(Boolean).map((f) => (
-          <li key={f} className="truncate px-1 py-0.5">
+          <li key={f} className="truncate rounded-control-sm px-1.5 py-0.5">
             {f.slice(1)}
           </li>
         ))}

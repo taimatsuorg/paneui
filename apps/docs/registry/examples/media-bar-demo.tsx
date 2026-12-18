@@ -35,7 +35,7 @@ export default function MediaBarDemo() {
   React.useEffect(() => () => markSpeaking(null), [])
 
   return (
-    <div className="relative h-96 w-full max-w-xl overflow-hidden rounded-2xl bg-background shadow-raised">
+    <div className="relative h-96 w-full max-w-xl overflow-hidden rounded-panel bg-background shadow-raised">
       <div className="flex justify-end p-3">
         <Button
           variant="ghost"

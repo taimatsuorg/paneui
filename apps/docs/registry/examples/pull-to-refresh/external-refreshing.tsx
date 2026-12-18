@@ -26,7 +26,7 @@ export default function PullToRefreshExternalRefreshing() {
         onRefresh={sync}
         refreshing={syncing}
         refreshingLabel="Syncing files…"
-        className="h-64 rounded-2xl bg-card shadow-surface"
+        className="h-64 rounded-panel bg-card shadow-surface"
       >
         <ul className="divide-y divide-border">
           {FILES.map((f) => (

@@ -33,7 +33,7 @@ const toggleVariants = cva(
         variant: "tile",
         // Tiles may give up a pixel or two in a tight row rather than overflow it.
         size: ["default", "sm", "xs", "lg"],
-        className: "h-auto min-w-auto shrink flex-col gap-2.5 rounded-xl px-0 py-2 [&_svg:not([class*='size-'])]:size-6",
+        className: "h-auto min-w-auto shrink flex-col gap-2.5 rounded-compact px-0 py-2 [&_svg:not([class*='size-'])]:size-6",
       },
       { variant: "tile", size: ["sm", "xs"], className: "text-ui-sm" },
       // Labels step up once the row has room.
@@ -110,7 +110,7 @@ function ToggleGroupItemIcon({ className, ...props }: React.ComponentProps<"span
       data-slot="toggle-group-item-icon"
       aria-hidden
       className={cn(
-        "flex size-12 items-center justify-center rounded-2xl transition-[background-color,box-shadow] duration-200 ease-out group-hover/toggle:bg-foreground/5 group-data-pressed/toggle:bg-card group-data-pressed/toggle:shadow-raised",
+        "flex size-12 items-center justify-center rounded-panel transition-[background-color,box-shadow] duration-200 ease-out group-hover/toggle:bg-foreground/5 group-data-pressed/toggle:bg-card group-data-pressed/toggle:shadow-raised",
         className
       )}
       {...props}

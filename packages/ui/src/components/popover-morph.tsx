@@ -101,7 +101,7 @@ function MorphPopoverContent({
           aria-hidden
           data-slot="morph-popover-surface"
           className={cn(
-            "pointer-events-none absolute inset-0 -z-10 rounded-2xl bg-popover shadow-surface",
+            "pointer-events-none absolute inset-0 -z-10 rounded-panel bg-popover shadow-surface",
             "transition-[top,right,bottom,left,border-radius,background-color,box-shadow,opacity] duration-450 ease-[cubic-bezier(0.22,1,0.36,1)] peer-data-ending-style/morph:duration-300 peer-data-ending-style/morph:opacity-0",
             "motion-safe:peer-data-starting-style/morph:top-(--mt) motion-safe:peer-data-starting-style/morph:right-(--mr) motion-safe:peer-data-starting-style/morph:bottom-(--mb) motion-safe:peer-data-starting-style/morph:left-(--ml) motion-safe:peer-data-starting-style/morph:rounded-(--morph-r0) motion-safe:peer-data-starting-style/morph:bg-card motion-safe:peer-data-starting-style/morph:shadow-raised",
             "motion-safe:peer-data-ending-style/morph:top-(--mt) motion-safe:peer-data-ending-style/morph:right-(--mr) motion-safe:peer-data-ending-style/morph:bottom-(--mb) motion-safe:peer-data-ending-style/morph:left-(--ml) motion-safe:peer-data-ending-style/morph:rounded-(--morph-r0) motion-safe:peer-data-ending-style/morph:bg-card motion-safe:peer-data-ending-style/morph:shadow-raised",

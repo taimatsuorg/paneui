@@ -103,7 +103,7 @@ function EditedFilesCard({
       )}
       {...props}
     >
-      {/* 44px row: the 28px buttons sit 8px in from the top and end edges, so `rounded-inner` follows the card's corner. */}
+      {/* 44px row: the 28px buttons keep the sm control radius, centred 8px from the top and end edges. */}
       <div className="flex h-11 items-center gap-2 bg-card ps-3 pe-2">
         {/* The summary group clips rather than running under the buttons when the card is narrow. */}
         <div className="flex min-w-0 flex-1 items-center gap-2 overflow-hidden">
@@ -117,14 +117,14 @@ function EditedFilesCard({
           </span>
         </div>
         {onUndo && (
-          <Button variant="ghost" size="sm" aria-label={labels.undo} onClick={onUndo} className="rounded-inner text-muted-foreground @max-xs/edited-files:px-2">
+          <Button variant="ghost" size="sm" aria-label={labels.undo} onClick={onUndo} className="text-muted-foreground @max-xs/edited-files:px-2">
             {/* Under 20rem (narrow panes, phones) the button keeps only its glyph. */}
             <span className="@max-xs/edited-files:hidden">{labels.undo}</span>
             <UndoIcon className="rtl:-scale-x-100" data-icon="inline-end" />
           </Button>
         )}
         {onReview && (
-          <Button variant="outline" size="sm" onClick={onReview} className="rounded-inner">
+          <Button variant="outline" size="sm" onClick={onReview}>
             {labels.review}
           </Button>
         )}
@@ -135,7 +135,7 @@ function EditedFilesCard({
           aria-controls={listId}
           aria-label={open ? labels.hideFiles : labels.showFiles}
           onClick={() => setOpen(!open)}
-          className="rounded-inner text-muted-foreground"
+          className="text-muted-foreground"
         >
           <ChevronDownIcon className={cn("transition-transform duration-200 motion-reduce:transition-none", open && "rotate-180")} />
         </Button>
@@ -153,19 +153,7 @@ function EditedFilesCard({
           >
             <ul data-slot="edited-files-list" className="flex flex-col border-t border-border">
               {files.map((file) => (
-                <li
-                  key={file.path}
-                  className={cn(
-                    "border-b border-border last:border-b-0",
-                    // A closed last row sits in the card's bottom corners: its name button (4px in) and
-                    // chevron (6px in) follow the corner. The card's inner radius is 16 − 8, so add back
-                    // the difference.
-                    // eslint-disable-next-line shadcn/no-arbitrary-values -- concentric with the card's corner at a 4px inset
-                    "last:[&_[data-slot=file-diff-trigger]:not([data-panel-open])]:rounded-es-[calc(var(--frame-inner-1)+4px)]",
-                    // eslint-disable-next-line shadcn/no-arbitrary-values -- concentric with the card's corner at a 6px inset
-                    "last:[&_[data-slot=file-diff-toggle]:not([data-panel-open])]:rounded-ee-[calc(var(--frame-inner-1)+2px)]"
-                  )}
-                >
+                <li key={file.path} className="border-b border-border last:border-b-0">
                   <FileDiff
                     variant="row"
                     filename={file.path}

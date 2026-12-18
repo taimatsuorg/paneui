@@ -226,7 +226,7 @@ function CarouselContent({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="carousel-viewport"
       className={cn(
-        "isolate min-w-0 transform-gpu overflow-hidden rounded-xl",
+        "isolate min-w-0 transform-gpu overflow-hidden rounded-compact",
         orientation === "horizontal" ? "w-full" : "h-full w-full"
       )}
     >
@@ -235,7 +235,7 @@ function CarouselContent({ className, ...props }: React.ComponentProps<"div">) {
         data-slot="carousel-content"
         tabIndex={-1}
         className={cn(
-          "scrollbar-none w-full min-w-0 rounded-xl overscroll-contain outline-none",
+          "scrollbar-none w-full min-w-0 rounded-compact overscroll-contain outline-none",
           orientation === "horizontal"
             ? "snap-x snap-mandatory overflow-x-auto"
             : "h-full snap-y snap-mandatory overflow-y-auto"

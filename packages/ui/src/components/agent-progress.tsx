@@ -73,7 +73,7 @@ function AgentProgress({
         {CELLS.map(({ i, delay }) => (
           <motion.span
             key={i}
-            className="rounded-[1.5px] bg-current"
+            className="rounded-xs bg-current"
             initial={false}
             animate={
               animating

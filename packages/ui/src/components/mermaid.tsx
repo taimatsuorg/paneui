@@ -3,7 +3,7 @@
 import * as React from "react"
 import type { AsciiRenderOptions, DiagramColors, RenderOptions, ThemeName } from "beautiful-mermaid"
 
-import { Diagram, type DiagramProps, type DiagramTheme } from "@paneui/ui/components/diagram"
+import { DiagramFrame, type DiagramProps, type DiagramTheme } from "@paneui/ui/components/diagram"
 import { useLocale } from "@paneui/ui/components/locale-provider"
 import { cn } from "@paneui/ui/lib/utils"
 
@@ -141,7 +141,7 @@ async function renderMermaidText(chart: string, options: AsciiRenderOptions = {}
   return mod.renderMermaidASCII(chart, options)
 }
 
-type MermaidProps = Omit<DiagramProps, "source" | "render" | "children" | "colors" | "renderKey"> & {
+type MermaidProps = Omit<DiagramProps, "source"> & {
   /** Mermaid diagram definition text. */
   chart: string
   /** `"auto"` follows PaneUI's active light/dark/accent tokens; any named preset applies its own palette. */
@@ -292,7 +292,7 @@ function Mermaid({
   }
 
   return (
-    <Diagram
+    <DiagramFrame
       data-slot="mermaid"
       source={chart}
       render={renderSvg}
@@ -301,7 +301,7 @@ function Mermaid({
       caption={caption}
       expandable={expandable}
       maxZoom={maxZoom}
-      className={cn(!isTransparent && "[&_svg]:rounded-lg", className)}
+      className={cn(!isTransparent && "[&_svg]:rounded-control", className)}
       {...props}
     />
   )

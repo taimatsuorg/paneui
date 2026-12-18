@@ -7,6 +7,8 @@ import { LayoutGroup, motion, useReducedMotion } from "motion/react"
 import { SearchIcon } from "lucide-react"
 import { cn } from "@paneui/ui/lib/utils"
 import { useLocale } from "@paneui/ui/components/locale-provider"
+import { Input } from "@paneui/ui/components/input"
+import { Kbd } from "@paneui/ui/components/kbd"
 
 type CommandPaletteItem = {
   id: string
@@ -285,7 +287,7 @@ function CommandPalette({
           data-slot="command-palette"
           initialFocus={inputRef}
           className={cn(
-            "fixed top-[12vh] left-1/2 z-50 flex max-h-[min(30rem,76vh)] w-[calc(100%-2rem)] max-w-xl -translate-x-1/2 flex-col overflow-hidden rounded-3xl bg-popover text-popover-foreground shadow-surface outline-none",
+            "fixed top-[12vh] left-1/2 z-50 flex max-h-[min(30rem,76vh)] w-[calc(100%-2rem)] max-w-xl -translate-x-1/2 flex-col overflow-hidden rounded-shell bg-popover text-popover-foreground shadow-surface outline-none",
             "transition-[opacity,scale,translate] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] data-ending-style:duration-120",
             "data-starting-style:-translate-y-2 data-starting-style:scale-97 data-starting-style:opacity-0 data-ending-style:scale-98 data-ending-style:opacity-0",
             "motion-reduce:data-starting-style:translate-y-0 motion-reduce:data-starting-style:scale-100",
@@ -294,9 +296,9 @@ function CommandPalette({
         >
           <DialogPrimitive.Title className="sr-only">{labels.commandPalette}</DialogPrimitive.Title>
           <div className="p-2 pb-0">
-            <label className="flex h-11 items-center gap-2.5 rounded-2xl bg-background dark:bg-input/32 px-3.5 shadow-well transition-[background-color]">
+            <label className="flex h-11 items-center gap-2.5 rounded-panel bg-background dark:bg-input/32 px-3.5 shadow-well transition-[background-color] focus-within:ring-2 focus-within:ring-ring">
               <SearchIcon className="size-4 shrink-0 text-muted-foreground" />
-              <input
+              <Input
                 ref={inputRef}
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
@@ -310,13 +312,9 @@ function CommandPalette({
                 aria-label={labels.searchCommands}
                 autoComplete="off"
                 spellCheck={false}
-                className="h-full min-w-0 flex-1 bg-transparent text-ui-lg outline-none placeholder:text-muted-foreground"
+                className="h-full rounded-panel bg-transparent px-0 text-ui-lg shadow-none focus-visible:ring-0 dark:bg-transparent"
               />
-              {hotkey && (
-                <kbd className="hidden rounded-md bg-background px-1.5 py-0.5 font-mono text-ui-2xs text-muted-foreground shadow-chip sm:inline">
-                  esc
-                </kbd>
-              )}
+              {hotkey && <Kbd className="hidden sm:inline-flex">esc</Kbd>}
             </label>
           </div>
 
@@ -400,12 +398,9 @@ function CommandPalette({
                             {item.shortcut && (
                               <span className={cn("relative flex shrink-0 items-center gap-1", item.excerpt && "mt-px")}>
                                 {item.shortcut.map((key) => (
-                                  <kbd
-                                    key={key}
-                                    className="inline-flex h-5 min-w-5 items-center justify-center rounded-md bg-muted px-1 font-mono text-ui-2xs text-muted-foreground shadow-chip"
-                                  >
+                                  <Kbd key={key} className="bg-muted font-mono">
                                     {key}
-                                  </kbd>
+                                  </Kbd>
                                 ))}
                               </span>
                             )}
@@ -486,12 +481,9 @@ function FooterHint({ keys, children }: { keys: string[]; children: React.ReactN
   return (
     <span className="flex items-center gap-1.5">
       {keys.map((k) => (
-        <kbd
-          key={k}
-          className="inline-flex h-5 min-w-5 items-center justify-center rounded-md bg-muted px-1 font-mono text-ui-2xs shadow-chip"
-        >
+        <Kbd key={k} className="bg-muted font-mono">
           {k}
-        </kbd>
+        </Kbd>
       ))}
       {children}
     </span>

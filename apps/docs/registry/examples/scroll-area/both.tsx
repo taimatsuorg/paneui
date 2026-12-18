@@ -5,7 +5,7 @@ const ROOMS = ["Atlas", "Birch", "Cedar", "Delta", "Elm", "Fjord", "Grove", "Har
 
 export default function ScrollAreaBoth() {
   return (
-    <ScrollArea orientation="both" className="h-72 w-full max-w-md rounded-xl bg-card shadow-raised">
+    <ScrollArea orientation="both" className="h-72 w-full max-w-md rounded-compact bg-card shadow-raised">
       <div className="grid w-max grid-cols-[4rem_repeat(8,8rem)] text-sm">
         <div />
         {ROOMS.map((room) => (

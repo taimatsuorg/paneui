@@ -30,7 +30,7 @@ export default function SidebarNavPersisted() {
     }
   }
   return (
-    <div className="flex h-80 w-60 flex-col overflow-hidden rounded-xl bg-background shadow-raised">
+    <div className="flex h-80 w-60 flex-col overflow-hidden rounded-compact bg-background shadow-raised">
       <SidebarNav>
         <SidebarNavContent aria-label="Docs" className="pt-3">
           {groups.map((g) => (

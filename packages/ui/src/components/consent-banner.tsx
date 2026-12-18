@@ -162,7 +162,7 @@ function ConsentBanner({
       data-slot="consent-banner"
       data-leaving={leaving ? "" : undefined}
       className={cn(
-        "flex w-full flex-col gap-3 rounded-2xl bg-popover p-4 text-popover-foreground shadow-surface sm:w-sm",
+        "flex w-full flex-col gap-3 rounded-panel bg-popover p-4 text-popover-foreground shadow-surface sm:w-sm",
         "transition-[opacity,translate] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] starting:translate-y-2 starting:opacity-0 data-leaving:pointer-events-none data-leaving:-translate-y-2 data-leaving:opacity-0 data-leaving:duration-150 motion-reduce:translate-y-0",
         className
       )}
@@ -171,7 +171,7 @@ function ConsentBanner({
       }}
       {...props}
     >
-      <p data-slot="consent-banner-text" className="m-0 text-ui text-pretty text-muted-foreground [&_code]:rounded-sm [&_code]:bg-muted [&_code]:px-1 [&_code]:py-px [&_code]:font-mono [&_code]:text-ui-sm [&_code]:text-foreground [&_strong]:font-medium [&_strong]:text-foreground">
+      <p data-slot="consent-banner-text" className="m-0 text-ui text-pretty text-muted-foreground [&_code]:rounded-control-sm [&_code]:bg-muted [&_code]:px-1 [&_code]:py-px [&_code]:font-mono [&_code]:text-ui-sm [&_code]:text-foreground [&_strong]:font-medium [&_strong]:text-foreground">
         {children ?? <InlineMarkdown text={text ?? labels.consentText} linkClassName={policyLink} />}
         {policyHref && (
           <>

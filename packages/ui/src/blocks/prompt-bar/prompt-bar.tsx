@@ -7,6 +7,8 @@ import { AnimatePresence, motion } from "motion/react"
 import { ArrowUpIcon, PaperclipIcon, MicIcon, SquareIcon } from "lucide-react"
 import { cn } from "@paneui/ui/lib/utils"
 import { Button } from "@paneui/ui/components/button"
+import { Input } from "@paneui/ui/components/input"
+import { Textarea } from "@paneui/ui/components/textarea"
 
 export function PromptBar({
   placeholder,
@@ -45,17 +47,17 @@ export function PromptBar({
           submit()
         }}
         className={cn(
-          "frame-xl frame-p-1.5 flex w-full items-center gap-1.5 bg-card shadow-surface transition-shadow focus-within:ring-2 focus-within:ring-ring",
+          "frame-xl frame-p-1.5 flex w-full items-center gap-1.5 bg-card shadow-raised transition-shadow focus-within:ring-2 focus-within:ring-ring",
           className
         )}
       >
-        <input
+        <Input
           data-slot="prompt-bar-input"
           type="text"
           value={value}
           placeholder={placeholder}
           onChange={(e) => setValue(e.target.value)}
-          className="h-7 min-w-0 flex-1 bg-transparent ps-2.5 pe-1 text-ui text-foreground outline-none placeholder:text-muted-foreground"
+          className="h-8 min-w-0 flex-1 rounded-inner bg-transparent ps-2.5 pe-1 text-ui shadow-none focus-visible:ring-0 dark:bg-transparent"
         />
         <AnimatePresence mode="popLayout" initial={false}>
           {busy ? (
@@ -84,11 +86,11 @@ export function PromptBar({
         submit()
       }}
       className={cn(
-        "flex w-full flex-col gap-2 rounded-3xl bg-card p-2 shadow-raised transition-shadow focus-within:ring-2 focus-within:ring-ring",
+        "flex w-full flex-col gap-2 rounded-shell bg-card p-2 shadow-raised transition-shadow focus-within:ring-2 focus-within:ring-ring",
         className
       )}
     >
-      <textarea
+      <Textarea
         data-slot="prompt-bar-input"
         rows={1}
         value={value}
@@ -100,7 +102,7 @@ export function PromptBar({
             submit()
           }
         }}
-        className="field-sizing-content max-h-48 min-h-10 w-full resize-none bg-transparent px-3 pt-2 text-ui-lg outline-none placeholder:text-muted-foreground"
+        className="max-h-48 min-h-10 resize-none rounded-control bg-transparent px-3 pt-2 text-ui-lg shadow-none focus-visible:ring-0 dark:bg-transparent"
       />
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-1">

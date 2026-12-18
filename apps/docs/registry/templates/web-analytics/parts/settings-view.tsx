@@ -304,13 +304,14 @@ export function SettingsView({
                         </div>
                       </div>
                       <Slider
+                        label="Plan tier"
                         min={0}
                         max={PRO_TIERS.length - 1}
                         step={1}
-                        ticks
+                        marks={PRO_TIERS.map((_, index) => index)}
                         value={tierIndex}
-                        onValueChange={(v) => setTierIndex(Array.isArray(v) ? v[0] : v)}
-                        aria-label="Monthly pageview tier"
+                        onValueChange={(v) => setTierIndex(v as number)}
+                        format={(value) => `${PRO_TIERS[value]?.pageviews ?? value} views`}
                       />
                     </div>
 

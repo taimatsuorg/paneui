@@ -178,7 +178,7 @@ const fileTreeVariants = cva("group/file-tree relative flex min-w-0 flex-col tex
     variant: {
       default: "",
       ghost: "",
-      card: "frame-2xl frame-p-2.5 bg-card shadow-raised",
+      card: "frame-2xl frame-p-1 bg-card shadow-raised",
     },
     size: {
       default: "gap-0.5 text-ui-lg",
@@ -387,7 +387,7 @@ function FileTree({
             className={cn(
               "relative flex shrink-0 cursor-pointer items-center gap-2 pe-2.5 outline-none select-none",
               size === "sm" ? "h-6 rounded-control-sm" : "h-8 rounded-control",
-              "group-data-[variant=card]/file-tree:rounded-inner-or-sm",
+              "group-data-[variant=card]/file-tree:rounded-inner",
               "hover:bg-secondary",
               "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
               isSelected && "bg-secondary text-foreground",

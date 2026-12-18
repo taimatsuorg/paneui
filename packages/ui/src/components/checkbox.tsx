@@ -10,9 +10,9 @@ import { cn } from "@paneui/ui/lib/utils"
 const checkboxVariants = cva("", {
   variants: {
     size: {
-      sm: "size-3.5 rounded-[min(calc(var(--radius)*0.375),5px)]",
-      default: "size-4 rounded-[min(calc(var(--radius)*0.5),6px)]",
-      lg: "size-5 rounded-[min(calc(var(--radius)*0.6),8px)]",
+      sm: "size-3.5 rounded-checkbox-sm",
+      default: "size-4 rounded-checkbox",
+      lg: "size-5 rounded-checkbox-lg",
     },
   },
   defaultVariants: { size: "default" },

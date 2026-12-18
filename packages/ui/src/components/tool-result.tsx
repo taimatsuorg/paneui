@@ -435,7 +435,7 @@ function ToolResultRequest({
   return (
     <div data-slot="tool-result-request" className={cn("flex flex-col gap-2.5", className)}>
       <div className="flex min-w-0 items-center gap-2 font-mono text-ui-sm">
-        <span className={cn("rounded-md px-1.5 py-0.5 text-ui-2xs font-semibold", METHOD_TONE[method.toUpperCase()] ?? "bg-muted text-muted-foreground")}>
+        <span className={cn("rounded-control-md px-1.5 py-0.5 text-ui-2xs font-semibold", METHOD_TONE[method.toUpperCase()] ?? "bg-muted text-muted-foreground")}>
           {method.toUpperCase()}
         </span>
         <span className="min-w-0 flex-1 truncate text-foreground/85">{url}</span>
@@ -445,7 +445,7 @@ function ToolResultRequest({
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.25, ease: AGENT_EASE }}
             className={cn(
-              "shrink-0 rounded-md px-1.5 py-0.5 text-ui-2xs font-semibold",
+              "shrink-0 rounded-control-md px-1.5 py-0.5 text-ui-2xs font-semibold",
               ok ? "bg-success/12 text-success-text" : "bg-destructive/12 text-destructive-text"
             )}
           >

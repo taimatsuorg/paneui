@@ -125,7 +125,7 @@ export default function AppShellAiWorkspaceDemo() {
                   <AppShellSidebarItem
                     key={item.id}
                     icon={
-                      <span className="grid size-5 place-items-center rounded-full bg-secondary [&_svg]:size-3">
+                      <span className="grid size-5 place-items-center rounded-control-sm bg-secondary [&_svg]:size-3">
                         {item.icon}
                       </span>
                     }

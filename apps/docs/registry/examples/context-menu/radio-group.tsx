@@ -17,7 +17,7 @@ export default function ContextMenuRadioGroupExample() {
 
   return (
     <ContextMenu>
-      <ContextMenuTrigger className="flex h-32 w-full max-w-xs flex-col items-center justify-center gap-1 rounded-2xl bg-muted/50 text-sm text-muted-foreground shadow-well">
+      <ContextMenuTrigger className="flex h-32 w-full max-w-xs flex-col items-center justify-center gap-1 rounded-panel bg-muted/50 text-sm text-muted-foreground shadow-well">
         Right-click the inbox
         <span className="text-xs capitalize">{density}</span>
       </ContextMenuTrigger>

@@ -15,7 +15,7 @@ export default function AnimatedNumberLive() {
   const [count, setCount] = React.useState(1)
   const total = ITEMS.slice(0, count).reduce((sum, item) => sum + item.price, 0)
   return (
-    <div className="flex w-full max-w-xs flex-col gap-3 rounded-2xl bg-card p-4 shadow-raised">
+    <div className="flex w-full max-w-xs flex-col gap-3 rounded-panel bg-card p-4 shadow-raised">
       <ul className="flex flex-col gap-1 text-sm">
         {ITEMS.slice(0, count).map((item) => (
           <li key={item.name} className="flex justify-between gap-4">

@@ -59,7 +59,7 @@ export default function AppShellInsetDemo() {
             <AppShellSwitcher
               name="Mercury"
               avatar={
-                <span className="grid size-6 place-items-center rounded-md bg-secondary text-ui-xs font-semibold">
+                <span className="grid size-6 place-items-center rounded-control-md bg-secondary text-ui-xs font-semibold">
                   M
                 </span>
               }
@@ -105,7 +105,7 @@ export default function AppShellInsetDemo() {
                   <button
                     type="button"
                     aria-label="New folder"
-                    className="relative grid size-6 cursor-pointer place-items-center rounded-sm text-muted-foreground outline-none after:absolute after:-inset-1 hover:bg-fill-hover hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:after:-inset-2.5"
+                    className="relative grid size-6 cursor-pointer place-items-center rounded-control-sm text-muted-foreground outline-none after:absolute after:-inset-1 hover:bg-fill-hover hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:after:-inset-2.5"
                   >
                     <PlusIcon className="size-3.5" />
                   </button>
@@ -137,7 +137,7 @@ export default function AppShellInsetDemo() {
             {THREADS.map((item) => (
               <div
                 key={item.id}
-                className="flex items-center gap-3 rounded-lg px-2 py-2 text-ui transition-colors duration-150 hover:bg-fill-hover"
+                className="flex items-center gap-3 rounded-control px-2 py-2 text-ui transition-colors duration-150 hover:bg-fill-hover"
               >
                 <span aria-hidden className={cn("size-2 shrink-0 rounded-full", item.unread ? "bg-info" : "bg-transparent")} />
                 <StarIcon className={cn("size-3.5 shrink-0", item.starred ? "text-warning-text" : "text-muted-foreground/50")} />

@@ -5,6 +5,7 @@ import { useLocale } from "@paneui/ui/components/locale-provider"
 import { AnimatePresence, motion, useReducedMotion, type Transition } from "motion/react"
 
 import { cn } from "@paneui/ui/lib/utils"
+import { Button } from "@paneui/ui/components/button"
 
 type ExpandableTabsItem = {
   id: string
@@ -136,7 +137,7 @@ function ExpandableTabs({
           key="panel"
           data-slot="expandable-tabs-panel"
           className={cn(
-            "w-80 max-w-full overflow-hidden rounded-2xl bg-popover text-popover-foreground shadow-surface",
+            "w-80 max-w-full overflow-hidden rounded-panel bg-popover text-popover-foreground shadow-surface",
             panelClassName
           )}
           style={{ transformOrigin: side === "top" ? "bottom center" : "top center" }}
@@ -187,7 +188,7 @@ function ExpandableTabs({
         {items.map((item, index) => {
           const selected = item.id === value
           return (
-            <button
+            <Button
               key={item.id}
               ref={(el) => {
                 tabRefs.current[index] = el
@@ -195,6 +196,8 @@ function ExpandableTabs({
               id={`${uid}-tab-${item.id}`}
               type="button"
               role="tab"
+              variant="ghost"
+              size="sm"
               aria-selected={selected}
               aria-controls={selected ? panelId : undefined}
               aria-label={item.label}
@@ -205,8 +208,8 @@ function ExpandableTabs({
               onKeyDown={(event) => onKeyDown(event, index)}
               onFocus={() => setFocusIndex(index)}
               className={cn(
-                "relative inline-flex h-8 min-w-8 cursor-pointer items-center justify-center rounded-inner px-2.5 text-ui font-medium text-muted-foreground outline-none select-none",
-                "transition-[color,background-color,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-40",
+                "relative h-8 min-w-8 rounded-inner px-2.5 text-ui text-muted-foreground",
+                "transition-[color,background-color,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-transparent hover:text-foreground",
                 "data-active:bg-secondary data-active:text-foreground data-active:shadow-raised",
                 "[&_svg]:size-4.5 [&_svg]:shrink-0"
               )}
@@ -234,7 +237,7 @@ function ExpandableTabs({
                   </motion.span>
                 )}
               </AnimatePresence>
-            </button>
+            </Button>
           )
         })}
       </div>

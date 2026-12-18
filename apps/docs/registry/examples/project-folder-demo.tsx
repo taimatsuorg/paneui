@@ -11,7 +11,7 @@ function Doc({ hue, lines = 5 }: { hue: number; lines?: number }) {
       {Array.from({ length: lines }, (_, i) => (
         <span key={i} className="h-1 rounded-full bg-foreground/15" style={{ width: `${92 - ((i * 23) % 40)}%` }} />
       ))}
-      <span className="mt-auto h-8 rounded-md" style={{ background: `oklch(0.8 0.08 ${hue} / 0.6)` }} />
+      <span className="mt-auto h-8 rounded-control-md" style={{ background: `oklch(0.8 0.08 ${hue} / 0.6)` }} />
     </span>
   )
 }

@@ -3,6 +3,7 @@
 import * as React from "react"
 import { useLocale } from "@paneui/ui/components/locale-provider"
 import { NodeViewContent, NodeViewWrapper, ReactNodeViewRenderer, type ReactNodeViewProps } from "@tiptap/react"
+import { Textarea } from "@paneui/ui/components/textarea"
 
 import { CodeIcon } from "lucide-react"
 import { cn } from "@paneui/ui/lib/utils"
@@ -81,7 +82,7 @@ function MdxBlockView({ node, updateAttributes, editor, selected }: ReactNodeVie
     <NodeViewWrapper
       data-type="mdx-block"
       className={cn(
-        "my-2 overflow-hidden rounded-xl bg-code shadow-raised transition-[box-shadow] duration-150",
+        "my-2 overflow-hidden rounded-compact bg-code shadow-raised transition-[box-shadow] duration-150",
         selected && "ring-2 ring-ring"
       )}
     >
@@ -90,7 +91,7 @@ function MdxBlockView({ node, updateAttributes, editor, selected }: ReactNodeVie
         <span className="font-medium">MDX</span>
         <span className="text-muted-foreground/72">{l10n.keptAsWritten}</span>
       </div>
-      <textarea
+      <Textarea
         contentEditable={false}
         aria-label={l10n.rawMDX}
         readOnly={!editor.isEditable}
@@ -100,7 +101,7 @@ function MdxBlockView({ node, updateAttributes, editor, selected }: ReactNodeVie
         onChange={(e) => setDraft(e.target.value)}
         onBlur={() => draft !== source && updateAttributes({ source: draft })}
         onKeyDown={(e) => e.stopPropagation()}
-        className="block w-full resize-none bg-transparent px-3 py-2 font-mono text-ui-sm leading-relaxed text-foreground outline-none"
+        className="block resize-none rounded-none bg-transparent px-3 py-2 font-mono text-ui-sm leading-relaxed text-foreground shadow-none focus-visible:ring-0 dark:bg-transparent"
       />
     </NodeViewWrapper>
   )

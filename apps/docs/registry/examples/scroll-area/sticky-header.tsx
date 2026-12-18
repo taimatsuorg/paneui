@@ -15,7 +15,7 @@ const MEMBERS = [
 
 export default function ScrollAreaStickyHeader() {
   return (
-    <ScrollArea scrollbarMargin={{ top: 40 }} className="h-72 w-full max-w-sm rounded-xl bg-card shadow-raised">
+    <ScrollArea scrollbarMargin={{ top: 40 }} className="h-72 w-full max-w-sm rounded-compact bg-card shadow-raised">
       <div className="sticky top-0 z-10 flex h-10 items-center border-b border-border bg-card px-4 text-sm font-medium text-foreground">
         Team · {MEMBERS.length}
       </div>

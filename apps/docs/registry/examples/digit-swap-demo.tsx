@@ -28,7 +28,7 @@ export default function DigitSwapDemo() {
           <PlusIcon />
         </Button>
       </div>
-      <div className="flex items-center gap-2 rounded-2xl bg-muted py-1.5 pr-1.5 pl-4 font-mono text-sm shadow-well">
+      <div className="flex items-center gap-2 rounded-panel bg-muted py-1.5 pr-1.5 pl-4 font-mono text-sm shadow-well">
         <DigitSwap value={shown ? "4111 2045 7731 4242" : "•••• •••• •••• 4242"} stagger={0.015} />
         <Button variant="ghost" size="icon-sm" aria-label={shown ? "Hide card number" : "Show card number"} onClick={() => setShown((s) => !s)}>
           <ActionSwapBlurIcon value={shown ? "hide" : "show"}>

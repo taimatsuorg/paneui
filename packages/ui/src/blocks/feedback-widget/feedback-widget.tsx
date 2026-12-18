@@ -8,7 +8,9 @@ import { AnimatePresence, motion, useReducedMotion, type Transition } from "moti
 
 import { MessageCircleIcon, CheckIcon, XIcon } from "lucide-react"
 import { cn } from "@paneui/ui/lib/utils"
+import { Button } from "@paneui/ui/components/button"
 import { StatefulButton } from "@paneui/ui/components/button-stateful"
+import { Textarea } from "@paneui/ui/components/textarea"
 
 export type FeedbackMood = "bad" | "meh" | "good" | "love"
 
@@ -241,17 +243,19 @@ function FloatingFeedback({
               style={{ transformOrigin: left ? "bottom left" : "bottom right" }}
             >
               {view === "trigger" && (
-                <button
+                <Button
                   ref={triggerRef}
                   type="button"
+                  variant="ghost"
+                  size="lg"
                   aria-haspopup="dialog"
                   aria-expanded={false}
                   onClick={() => setStatus("open")}
-                  className="inline-flex h-10 items-center gap-2 rounded-3xl px-4 text-ui font-medium whitespace-nowrap outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset [&_svg]:size-4"
+                  className="h-10 gap-2 rounded-shell px-4"
                 >
                   <MessageCircleIcon />
                   {label}
-                </button>
+                </Button>
               )}
 
               {view === "form" && (
@@ -269,17 +273,19 @@ function FloatingFeedback({
                     <span id={titleId} className="text-ui-lg font-semibold">
                       {title}
                     </span>
-                    <button
+                    <Button
                       type="button"
+                      variant="ghost"
+                      size="icon-sm"
                       aria-label={l10n.closeFeedback}
                       disabled={busy}
                       onClick={() => close()}
-                      className="-mr-1.5 inline-flex size-7 items-center justify-center rounded-full text-muted-foreground outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-40"
+                      className="-mr-1.5"
                     >
                       <XIcon size={14} />
-                    </button>
+                    </Button>
                   </div>
-                  <textarea
+                  <Textarea
                     ref={textareaRef}
                     aria-label={l10n.yourFeedback}
                     value={message}
@@ -296,7 +302,7 @@ function FloatingFeedback({
                       }
                     }}
                     rows={3}
-                    className="min-h-24 w-full resize-none rounded-xl bg-background dark:bg-input/32 px-3 py-2.5 text-ui shadow-well outline-none placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60"
+                    className="min-h-24 resize-none"
                   />
                   <div className="flex items-center justify-between gap-3">
                     <MoodGroup value={mood} onValueChange={setMood} disabled={busy} />
@@ -454,7 +460,7 @@ function InlineFeedback({
                   className="overflow-hidden"
                 >
                   <div className="flex flex-col gap-3 px-0.5 pt-3 pb-0.5">
-                    <textarea
+                    <Textarea
                       aria-label={l10n.yourFeedback}
                       value={message}
                       disabled={busy}
@@ -470,7 +476,7 @@ function InlineFeedback({
                         }
                       }}
                       rows={3}
-                      className="min-h-20 w-full resize-none rounded-xl bg-background dark:bg-input/32 px-3 py-2.5 text-ui shadow-well outline-none placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60"
+                      className="min-h-20 resize-none"
                     />
                     <div className="flex items-center justify-end gap-3">
                       {status === "error" && (

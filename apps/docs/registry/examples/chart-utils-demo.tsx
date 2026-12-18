@@ -10,7 +10,7 @@ export default function ChartUtilsDemo() {
       <div className="flex gap-2">
         {SERIES.map((name, i) => (
           <div key={name} className="flex flex-col items-center gap-1.5">
-            <span className="size-10 rounded-xl shadow-raised" style={{ background: chartColor(i) }} />
+            <span className="size-10 rounded-compact shadow-raised" style={{ background: chartColor(i) }} />
             <span className="text-xs text-muted-foreground">{name}</span>
           </div>
         ))}

@@ -10,7 +10,7 @@ const TICKERS = [
 
 export default function MarqueeNoFade() {
   return (
-    <div className="w-full max-w-xl overflow-hidden rounded-lg bg-muted py-2 shadow-well">
+    <div className="w-full max-w-xl overflow-hidden rounded-control bg-muted py-2 shadow-well">
       <Marquee fade={false} pauseOnHover={false} duration={18} gap="2rem">
         {TICKERS.map((t) => (
           <span key={t.symbol} className="flex items-center gap-2 font-mono text-sm whitespace-nowrap tabular-nums">
