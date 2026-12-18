@@ -369,19 +369,23 @@ const AgentComposer = React.forwardRef<HTMLTextAreaElement, AgentComposerProps>(
         submit()
       }}
       className={cn(
-        "relative flex w-full min-w-0 flex-col rounded-shell bg-card shadow-raised transition-shadow duration-150 focus-within:shadow-raised-hover",
+        "relative flex w-full min-w-0 flex-col rounded-shell shadow-raised transition-shadow duration-150 focus-within:shadow-raised-hover",
+        footer ? "bg-surface-sunken" : "bg-card",
         className
       )}
       {...props}
     >
       {footer ? (
         <>
-          <div data-slot="agent-composer-card" className="relative flex w-full min-w-0 flex-col rounded-t-shell">
+          <div
+            data-slot="agent-composer-card"
+            className="relative flex w-full min-w-0 flex-col rounded-shell bg-card shadow-border"
+          >
             {cardBody}
           </div>
           <div
             data-slot="agent-composer-footer"
-            className="flex min-w-0 items-center justify-between gap-2 rounded-b-shell border-t border-border bg-surface-sunken px-4 py-2 text-ui-xs text-muted-foreground"
+            className="flex min-w-0 items-center justify-between gap-2 px-4 py-2 text-ui-xs text-muted-foreground"
           >
             {footer}
           </div>
