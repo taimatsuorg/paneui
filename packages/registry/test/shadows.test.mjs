@@ -495,7 +495,7 @@ test("global elevation tokens define all four shadow levels with inset hairlines
   }
 })
 
-test("refactored docs shell uses unified search, scrolling Bento hero home, in-shell catalog showcase routes, and 5-tab QuickTabs sidebar", () => {
+test("refactored docs shell uses unified search, interactive workbench home, in-shell catalog showcase routes, and 5-tab QuickTabs sidebar", () => {
   const libDocs = fs.readFileSync(path.join(root, "apps/docs/lib/docs.ts"), "utf8")
   assert.match(libDocs, /export const ORDER = \["Components", "Blocks", "Charts", "Templates"\] as const/)
 
@@ -531,7 +531,7 @@ test("refactored docs shell uses unified search, scrolling Bento hero home, in-s
   assert.match(siteShell, /\bHomeChrome\b/)
 
   const landingPage = fs.readFileSync(path.join(root, "apps/docs/components/landing/landing-page.tsx"), "utf8")
-  for (const token of ["PaneuiLogo", "InstallCommand", "Get started", "home-bento-backdrop", "home-hero-controls", "data-bento-dir"]) {
+  for (const token of ["PaneuiLogo", "InstallCommand", "ComponentBench", "WorkspacePreview", "useOpenSiteSearch", "LanguageToggle", "ThemeToggle", 'href="/docs/installation"']) {
     assert.match(landingPage, new RegExp(token))
   }
   assert.doesNotMatch(landingPage, /\bLazyDemo\b/)

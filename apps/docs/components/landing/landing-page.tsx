@@ -1,426 +1,152 @@
 "use client"
 
 import * as React from "react"
-import Link from "@/shims/link"
-
-import { ArrowRightIcon, CheckIcon, ChevronRightIcon, FileCode2Icon, FolderIcon, SearchIcon, SparklesIcon } from "lucide-react"
+import { ArrowDownIcon, ArrowRightIcon, ArrowUpRightIcon, BoxIcon, CheckIcon, CommandIcon, CopyIcon, LayersIcon, LayoutGridIcon, ListIcon, PlusIcon, SearchIcon, SparklesIcon, TerminalIcon } from "lucide-react"
 import { GithubLogo, PaneuiLogo } from "@/components/brand/paneui-logo"
-import { InstallCommand } from "@/components/docs/install-command"
 import { LanguageToggle } from "@/components/docs/language-toggle"
-import { ThemeSegmentedControl } from "@/components/docs/theme-controls"
-import { REGISTRY_NAME } from "@/lib/site-constants"
-import { T } from "@/lib/site-locale"
+import { useOpenSiteSearch } from "@/components/docs/site-shell"
+import { T, useT } from "@/lib/site-locale"
+import Link from "@/shims/link"
+import { useRouter } from "@/shims/navigation"
+import { AgentComposer } from "@paneui/ui/blocks/agent-composer/agent-composer"
+import { AppShell, AppShellMainHeader, AppShellSidebar, AppShellSidebarContent, AppShellSidebarFooter, AppShellSidebarGroup, AppShellSidebarGroupLabel, AppShellSidebarItem, AppShellSidebarMenu, AppShellTrigger } from "@paneui/ui/components/app-shell"
+import { Badge } from "@paneui/ui/components/badge"
 import { Button } from "@paneui/ui/components/button"
+import { Checkbox } from "@paneui/ui/components/checkbox"
+import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandShortcut } from "@paneui/ui/components/command"
+import { EmptyState, EmptyStateTitle } from "@paneui/ui/components/empty-state"
+import { Label } from "@paneui/ui/components/label"
+import { Progress } from "@paneui/ui/components/progress"
+import { SegmentedControl, SegmentedControlItem } from "@paneui/ui/components/segmented-control"
+import { Switch } from "@paneui/ui/components/switch"
+import { Tabs, TabsList, TabsPanel, TabsTab } from "@paneui/ui/components/tabs"
+import { ThemeToggle } from "@paneui/ui/components/theme-toggle"
+import s from "./landing-page.module.css"
 
 const GITHUB_URL = "https://github.com/taimatsuorg/paneui"
+const INSTALL_COMMAND = "npx shadcn@latest add @paneui/button"
 
-function BentoCard({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="flex flex-col gap-3 rounded-3xl bg-card p-5 shadow-border">
-      {children}
+function ButtonBench() {
+  const [variant, setVariant] = React.useState("default")
+  const [icon, setIcon] = React.useState(true)
+  const [created, setCreated] = React.useState(false)
+  const t = useT()
+  return <>
+    <div className={s.buttonStage}>
+      <div className={s.specimen} role="status"><Button variant={variant as "default" | "outline" | "secondary"} onClick={() => setCreated(!created)}>{icon && (created ? <CheckIcon data-icon="inline-start" /> : <PlusIcon data-icon="inline-start" />)}{created ? <T en="Project created" zh="项目已创建" /> : <T en="Create project" zh="创建项目" />}</Button></div>
     </div>
-  )
+    <div className={s.benchControls}>
+      <SegmentedControl size="sm" value={variant} onValueChange={setVariant} aria-label={t({ en: "Button appearance", zh: "按钮外观" })}><SegmentedControlItem value="default"><T en="Solid" zh="实心" /></SegmentedControlItem><SegmentedControlItem value="outline"><T en="Outline" zh="描边" /></SegmentedControlItem><SegmentedControlItem value="secondary"><T en="Soft" zh="柔和" /></SegmentedControlItem></SegmentedControl>
+      <Label className={s.iconOption}><T en="Icon" zh="图标" /><Switch size="sm" checked={icon} onCheckedChange={setIcon} /></Label>
+    </div>
+  </>
 }
 
-function ControlsTile() {
-  return (
-    <BentoCard>
-      <div className="flex items-center justify-between">
-        <span className="text-ui-xs font-medium text-muted-foreground">Controls</span>
-        <span className="inline-flex h-5 w-9 items-center rounded-full bg-primary p-0.5 shadow-well">
-          <span className="ms-auto size-4 rounded-full bg-primary-foreground shadow-raised" />
-        </span>
-      </div>
-      <div className="flex flex-wrap items-center gap-2">
-        <span className="inline-flex h-7 items-center rounded-control-md bg-primary px-3 text-ui-xs font-medium text-primary-foreground">
-          Deploy
-        </span>
-        <span className="inline-flex h-7 items-center rounded-control-md bg-card px-3 text-ui-xs font-medium text-foreground shadow-raised">
-          Preview
-        </span>
-        <span className="inline-flex h-7 items-center rounded-control-md bg-fill-hover px-2.5 text-ui-xs font-medium text-muted-foreground">
-          Cancel
-        </span>
-      </div>
-      <div className="inline-flex items-center gap-1 rounded-control bg-surface-sunken p-0.5">
-        <span className="flex-1 rounded-control-md bg-card px-2.5 py-1 text-center text-ui-xs font-medium text-foreground shadow-raised">
-          Day
-        </span>
-        <span className="flex-1 px-2.5 py-1 text-center text-ui-xs text-muted-foreground">Week</span>
-        <span className="flex-1 px-2.5 py-1 text-center text-ui-xs text-muted-foreground">Month</span>
-      </div>
-    </BentoCard>
-  )
+function CommandBench() {
+  const router = useRouter()
+  const t = useT()
+  return <div className={s.commandStage}><Command className={s.command}>
+    <CommandInput placeholder={t({ en: "Search components…", zh: "搜索组件…" })} />
+    <CommandList><CommandEmpty><T en="No components found." zh="未找到组件。" /></CommandEmpty><CommandGroup>
+      <CommandItem value="app-shell" keywords={["App shell", "应用框架"]} onSelect={() => router.push("/docs/app-shell")}><LayersIcon /><T en="App shell" zh="应用框架" /><CommandShortcut>↵</CommandShortcut></CommandItem>
+      <CommandItem value="button" keywords={["Button", "按钮"]} onSelect={() => router.push("/docs/button")}><BoxIcon /><T en="Button" zh="按钮" /></CommandItem>
+      <CommandItem value="agent-composer" keywords={["Agent composer", "智能体输入框"]} onSelect={() => router.push("/docs/agent-composer")}><SparklesIcon /><T en="Agent composer" zh="智能体输入框" /></CommandItem>
+    </CommandGroup></CommandList>
+  </Command></div>
 }
 
-function StatTile() {
-  return (
-    <BentoCard>
-      <div className="flex items-center justify-between gap-2">
-        <span className="text-ui-xs text-muted-foreground">Active sessions</span>
-        <span className="rounded-control-sm bg-success-subtle px-1.5 py-0.5 text-ui-2xs font-medium text-success-text tabular-nums">
-          +14.2%
-        </span>
-      </div>
-      <div className="font-heading text-2xl font-semibold tracking-tight text-foreground tabular-nums">
-        48,290
-      </div>
-      <div className="flex h-10 items-end gap-1.5 pt-1">
-        {[38, 52, 46, 68, 60, 84, 76, 94].map((h, i) => (
-          <span
-            key={i}
-            className="flex-1 rounded-xs bg-chart-1/80"
-            style={{ height: `${h}%` }}
-          />
-        ))}
-      </div>
-    </BentoCard>
-  )
+function ComposerBench() {
+  const [sent, setSent] = React.useState(false)
+  const t = useT()
+  return <div className={s.composerStage}><SparklesIcon size={26} strokeWidth={1.3} aria-hidden="true" /><AgentComposer placeholder={t({ en: "What would you like to build?", zh: "你想构建什么？" })} onSubmit={() => setSent(true)} toolbarStart={<span className={s.composerModel}>PaneUI Agent</span>} /><span className={s.composerStatus} role="status">{sent ? t({ en: "Message sent.", zh: "已发送。" }) : ""}</span></div>
 }
 
-function CommandTile() {
-  return (
-    <BentoCard>
-      <div className="flex items-center gap-2 rounded-control bg-surface-recessed px-2.5 py-1.5 text-ui-xs text-muted-foreground shadow-border">
-        <SearchIcon className="size-3.5 shrink-0" />
-        <span>Jump to component…</span>
-        <span className="ms-auto rounded-xs bg-card px-1.5 py-0.5 font-mono text-ui-2xs shadow-chip">⌘K</span>
-      </div>
-      <div className="flex flex-col gap-1">
-        <div className="flex items-center justify-between rounded-control-md bg-fill-active px-2.5 py-1.5 text-ui-xs font-medium text-foreground">
-          <span>App Shell</span>
-          <span className="text-ui-2xs text-muted-foreground">Layout</span>
-        </div>
-        <div className="flex items-center justify-between px-2.5 py-1.5 text-ui-xs text-muted-foreground">
-          <span>Data Table</span>
-          <span className="text-ui-2xs text-fg-tertiary">Data</span>
-        </div>
-        <div className="flex items-center justify-between px-2.5 py-1.5 text-ui-xs text-muted-foreground">
-          <span>Trend Chart</span>
-          <span className="text-ui-2xs text-fg-tertiary">Charts</span>
-        </div>
-      </div>
-    </BentoCard>
-  )
+function ComponentBench() {
+  const t = useT()
+  const [tab, setTab] = React.useState("button")
+  return <div className={s.bench}>
+    <div className={s.benchTitle}><span><span className={s.liveDot} /><T en="The component bench" zh="组件工作台" /></span></div>
+    <Tabs value={tab} onValueChange={(value) => setTab(String(value))} className={s.benchTabs}>
+      <TabsList variant="underline" className={s.benchTabList} aria-label={t({ en: "Component preview", zh: "组件预览" })}><TabsTab value="button"><BoxIcon /><T en="Button" zh="按钮" /></TabsTab><TabsTab value="command"><CommandIcon /><T en="Command" zh="命令" /></TabsTab><TabsTab value="composer"><SparklesIcon /><T en="Composer" zh="输入框" /></TabsTab></TabsList>
+      <TabsPanel value="button" className={s.benchPanel}><ButtonBench /></TabsPanel><TabsPanel value="command" className={s.benchPanel}><CommandBench /></TabsPanel><TabsPanel value="composer" className={s.benchPanel}><ComposerBench /></TabsPanel>
+    </Tabs>
+    <div className={s.benchFooter}><Link href={`/docs/${tab === "composer" ? "agent-composer" : tab}`}><T en="Explore" zh="探索" /><ArrowUpRightIcon size={12} /></Link></div>
+  </div>
 }
 
-function ChartBarsTile() {
-  return (
-    <BentoCard>
-      <div className="flex items-center justify-between">
-        <span className="text-ui-xs font-medium text-foreground">Throughput</span>
-        <span className="font-mono text-ui-2xs text-muted-foreground tabular-nums">99.98%</span>
-      </div>
-      <div className="flex h-24 items-end gap-2 rounded-2xl bg-surface-recessed px-4 py-3 shadow-border">
-        <span className="h-10 flex-1 rounded-sm bg-chart-1/85" />
-        <span className="h-14 flex-1 rounded-sm bg-chart-2/85" />
-        <span className="h-12 flex-1 rounded-sm bg-chart-3/85" />
-        <span className="h-18 flex-1 rounded-sm bg-chart-1" />
-        <span className="h-15 flex-1 rounded-sm bg-chart-2" />
-        <span className="h-11 flex-1 rounded-sm bg-chart-4/85" />
-      </div>
-    </BentoCard>
-  )
-}
-
-function AgentTurnTile() {
-  return (
-    <BentoCard>
-      <div className="flex items-center gap-2 text-ui-xs">
-        <span className="grid size-5 place-items-center rounded-full bg-primary text-primary-foreground">
-          <SparklesIcon className="size-3" />
-        </span>
-        <span className="font-medium text-foreground">Worked for 14s</span>
-        <span className="ms-auto font-mono text-ui-2xs text-success-text tabular-nums">+42</span>
-        <span className="font-mono text-ui-2xs text-destructive-text tabular-nums">-9</span>
-      </div>
-      <div className="flex flex-col gap-1.5 rounded-2xl bg-surface-recessed p-3 shadow-border">
-        <div className="flex items-center gap-2 text-ui-xs text-muted-foreground">
-          <CheckIcon className="size-3.5 text-success-text" />
-          <span className="truncate font-mono text-ui-2xs text-foreground">app-shell.tsx</span>
-        </div>
-        <div className="flex items-center gap-2 text-ui-xs text-muted-foreground">
-          <CheckIcon className="size-3.5 text-success-text" />
-          <span className="truncate font-mono text-ui-2xs text-foreground">docs-nav.tsx</span>
-        </div>
-      </div>
-    </BentoCard>
-  )
-}
-
-function ShellPreviewTile() {
-  return (
-    <BentoCard>
-      <div className="flex h-28 gap-2 rounded-2xl bg-shell p-2.5 shadow-border">
-        <div className="flex w-14 shrink-0 flex-col gap-1.5">
-          <span className="h-2.5 w-10 rounded-full bg-foreground/25" />
-          <span className="h-4 w-full rounded-sm bg-card shadow-raised" />
-          <span className="h-1.5 w-11 rounded-full bg-foreground/15" />
-          <span className="h-1.5 w-9 rounded-full bg-foreground/10" />
-        </div>
-        <div className="flex flex-1 flex-col gap-2 rounded-xl bg-background p-3 shadow-border">
-          <span className="h-2.5 w-20 rounded-full bg-foreground/20" />
-          <span className="h-1.5 w-full rounded-full bg-foreground/10" />
-          <span className="h-1.5 w-3/4 rounded-full bg-foreground/10" />
-          <div className="mt-auto flex gap-1.5">
-            <span className="h-4 w-12 rounded-sm bg-primary/85" />
-            <span className="h-4 w-10 rounded-sm bg-fill-hover" />
-          </div>
-        </div>
-      </div>
-    </BentoCard>
-  )
-}
-
-function SettingsTile() {
-  return (
-    <BentoCard>
-      <span className="text-ui-xs font-medium text-foreground">Workspace settings</span>
-      <div className="flex flex-col divide-y divide-border">
-        {[
-          { label: "Dark mode sync", on: true },
-          { label: "Keyboard shortcuts", on: true },
-          { label: "Reduced motion", on: false },
-        ].map((row) => (
-          <div key={row.label} className="flex items-center justify-between py-2 first:pt-0 last:pb-0">
-            <span className="text-ui-xs text-muted-foreground">{row.label}</span>
-            <span
-              className={`inline-flex h-4 w-7 items-center rounded-full p-0.5 ${
-                row.on ? "bg-primary" : "bg-surface-sunken shadow-well"
-              }`}
-            >
-              <span
-                className={`size-3 rounded-full shadow-raised ${
-                  row.on ? "ms-auto bg-primary-foreground" : "bg-card"
-                }`}
-              />
-            </span>
-          </div>
-        ))}
-      </div>
-    </BentoCard>
-  )
-}
-
-function BarListTile() {
-  return (
-    <BentoCard>
-      <span className="text-ui-xs font-medium text-foreground">Top routes</span>
-      <div className="flex flex-col gap-2">
-        {[
-          { name: "/docs/app-shell", pct: "86%", val: "12.4k" },
-          { name: "/docs/data-table", pct: "64%", val: "8.9k" },
-          { name: "/docs/trend-chart", pct: "48%", val: "6.2k" },
-        ].map((row) => (
-          <div key={row.name} className="flex flex-col gap-1">
-            <div className="flex items-center justify-between text-ui-2xs">
-              <span className="font-mono text-foreground">{row.name}</span>
-              <span className="text-muted-foreground tabular-nums">{row.val}</span>
-            </div>
-            <div className="h-1.5 w-full overflow-hidden rounded-full bg-surface-sunken">
-              <div className="h-full rounded-full bg-chart-2" style={{ width: row.pct }} />
-            </div>
-          </div>
-        ))}
-      </div>
-    </BentoCard>
-  )
-}
-
-function FileTreeTile() {
-  return (
-    <BentoCard>
-      <span className="text-ui-xs font-medium text-foreground">Explorer</span>
-      <div className="flex flex-col gap-1.5 text-ui-xs text-muted-foreground">
-        <div className="flex items-center gap-1.5 text-foreground">
-          <ChevronRightIcon className="size-3 rotate-90" />
-          <FolderIcon className="size-3.5" />
-          <span className="font-medium">components</span>
-        </div>
-        <div className="flex items-center gap-1.5 ps-5">
-          <FileCode2Icon className="size-3.5 text-info-text" />
-          <span className="font-mono text-ui-2xs">app-shell.tsx</span>
-        </div>
-        <div className="flex items-center gap-1.5 ps-5">
-          <FileCode2Icon className="size-3.5 text-info-text" />
-          <span className="font-mono text-ui-2xs">command.tsx</span>
-        </div>
-        <div className="flex items-center gap-1.5 ps-5">
-          <FileCode2Icon className="size-3.5 text-success-text" />
-          <span className="font-mono text-ui-2xs">globals.css</span>
-        </div>
-      </div>
-    </BentoCard>
-  )
-}
-
-function CodeTile() {
-  return (
-    <BentoCard>
-      <div className="flex items-center justify-between">
-        <span className="font-mono text-ui-2xs text-muted-foreground">globals.css</span>
-        <span className="rounded-xs bg-fill-hover px-1.5 py-0.5 font-mono text-ui-2xs text-muted-foreground">CSS</span>
-      </div>
-      <div className="flex flex-col gap-1 rounded-xl bg-code p-3 font-mono text-ui-2xs text-muted-foreground shadow-border">
-        <span>:root &#123;</span>
-        <span className="ps-3 text-foreground">--radius: 0.5rem;</span>
-        <span className="ps-3 text-info-text">--ring: oklch(63.5% 0.2 254);</span>
-        <span>&#125;</span>
-      </div>
-    </BentoCard>
-  )
-}
-
-function UsageTile() {
-  return (
-    <BentoCard>
-      <div className="flex items-center justify-between text-ui-xs">
-        <span className="font-medium text-foreground">Token budget</span>
-        <span className="text-muted-foreground tabular-nums">72 / 100k</span>
-      </div>
-      <div className="h-2 w-full overflow-hidden rounded-full bg-surface-sunken">
-        <div className="h-full w-[72%] rounded-full bg-primary" />
-      </div>
-      <div className="flex flex-wrap gap-1.5">
-        <span className="rounded-control-sm bg-tag-blue-bg px-2 py-0.5 text-ui-2xs font-medium text-tag-blue-text">
-          Components
-        </span>
-        <span className="rounded-control-sm bg-tag-green-bg px-2 py-0.5 text-ui-2xs font-medium text-tag-green-text">
-          Blocks
-        </span>
-        <span className="rounded-control-sm bg-tag-purple-bg px-2 py-0.5 text-ui-2xs font-medium text-tag-purple-text">
-          Charts
-        </span>
-      </div>
-    </BentoCard>
-  )
-}
-
-function StatusTile() {
-  return (
-    <BentoCard>
-      <div className="flex items-center gap-2 rounded-xl bg-success-subtle px-3 py-2 text-ui-xs text-success-text">
-        <span className="size-2 rounded-full bg-success" />
-        <span className="font-medium">All checks passing</span>
-      </div>
-      <div className="flex items-center gap-2 rounded-xl bg-info-subtle px-3 py-2 text-ui-xs text-info-text">
-        <span className="size-2 rounded-full bg-info" />
-        <span className="font-medium">Registry synced</span>
-      </div>
-      <div className="flex items-center gap-2 rounded-xl bg-warning-subtle px-3 py-2 text-ui-xs text-warning-text">
-        <span className="size-2 rounded-full bg-warning" />
-        <span className="font-medium">2 pending reviews</span>
-      </div>
-    </BentoCard>
-  )
-}
-
-const BENTO_COLUMNS: readonly {
-  id: string
-  direction: "up" | "down"
-  duration: string
-  className?: string
-  tiles: readonly React.ComponentType[]
-}[] = [
-  { id: "col-1", direction: "up", duration: "40s", tiles: [ControlsTile, StatTile, CommandTile, StatusTile] },
-  { id: "col-2", direction: "down", duration: "48s", tiles: [ChartBarsTile, AgentTurnTile, ShellPreviewTile, UsageTile] },
-  { id: "col-3", direction: "up", duration: "44s", className: "hidden sm:flex", tiles: [SettingsTile, BarListTile, FileTreeTile, ControlsTile] },
-  { id: "col-4", direction: "down", duration: "52s", className: "hidden lg:flex", tiles: [CodeTile, UsageTile, AgentTurnTile, ChartBarsTile] },
+const INITIAL_TASKS = [
+  { id: 101, en: "Give the sidebar a little breathing room", zh: "调整侧边栏留白", category: { en: "Design", zh: "设计" }, done: true },
+  { id: 102, en: "Make every action keyboard-friendly", zh: "让每项操作都能通过键盘完成", category: { en: "Interaction", zh: "交互" }, done: true },
+  { id: 103, en: "Find the right empty state", zh: "设计恰当的空状态", category: { en: "Design", zh: "设计" }, done: false },
+  { id: 104, en: "Connect the command menu", zh: "连接命令菜单", category: { en: "Engineering", zh: "开发" }, done: false },
+  { id: 105, en: "Ship something worth using", zh: "交付真正好用的产品", category: { en: "Release", zh: "发布" }, done: false },
 ]
 
-function ScrollingBentoBackdrop() {
-  return (
-    <div
-      aria-hidden="true"
-      data-slot="home-bento-backdrop"
-      className="pointer-events-none absolute inset-0 overflow-hidden select-none"
-    >
-      <div className="grid h-full w-full grid-cols-2 gap-3 px-3 opacity-70 sm:grid-cols-3 lg:grid-cols-4 dark:opacity-55">
-        {BENTO_COLUMNS.map((col) => (
-          <div key={col.id} className={`flex flex-col overflow-hidden ${col.className ?? ""}`}>
-            <div
-              data-bento-dir={col.direction}
-              className="flex flex-col gap-3"
-              style={{ "--bento-duration": col.duration } as React.CSSProperties}
-            >
-              {[0, 1].map((dup) => (
-                <div key={dup} className="flex flex-col gap-3 pb-3">
-                  {col.tiles.map((Tile, idx) => (
-                    <Tile key={`${dup}-${idx}`} />
-                  ))}
-                </div>
-              ))}
-            </div>
-          </div>
-        ))}
+function WorkspacePreview() {
+  const t = useT()
+  const [tasks, setTasks] = React.useState(INITIAL_TASKS)
+  const [filter, setFilter] = React.useState("all")
+  const [view, setView] = React.useState("list")
+  const completed = tasks.filter((task) => task.done).length
+  const visible = tasks.filter((task) => filter === "all" || (filter === "done" ? task.done : !task.done))
+  const filters = [
+    { id: "all", label: t({ en: "All tasks", zh: "全部任务" }), icon: <LayersIcon />, count: tasks.length },
+    { id: "open", label: t({ en: "In progress", zh: "进行中" }), icon: <LayoutGridIcon />, count: tasks.length - completed },
+    { id: "done", label: t({ en: "Completed", zh: "已完成" }), icon: <CheckIcon />, count: completed },
+  ]
+  return <AppShell variant="window" layout="split" shortcut={null} className={s.workspace}>
+    <AppShellSidebar collapsible="icon" className={s.workspaceSidebar}>
+      <div className={s.workspaceBrand}><span><PaneuiLogo size={22} /><span>Form & Field</span></span><AppShellTrigger /></div>
+      <AppShellSidebarContent><AppShellSidebarGroup><AppShellSidebarGroupLabel><T en="Workspace" zh="工作区" /></AppShellSidebarGroupLabel><AppShellSidebarMenu>{filters.map((item) => <AppShellSidebarItem key={item.id} label={item.label} icon={item.icon} badge={item.count} active={filter === item.id} onClick={() => setFilter(item.id)} />)}</AppShellSidebarMenu></AppShellSidebarGroup>
+        <div className={s.sidebarProject}><BoxIcon size={18} /><strong><T en="Interface kit" zh="界面工具包" /></strong><Progress value={completed / tasks.length * 100} size="sm" aria-label={t({ en: "Project progress", zh: "项目进度" })} /><span>{completed} / {tasks.length} <T en="complete" zh="已完成" /></span></div>
+      </AppShellSidebarContent>
+      <AppShellSidebarFooter><Link href="/docs/app-shell" className={s.sidebarLink}><T en="Build this workspace" zh="构建这个工作区" /><ArrowUpRightIcon size={13} /></Link></AppShellSidebarFooter>
+    </AppShellSidebar>
+    <div className={s.workspaceMain}>
+      <AppShellMainHeader className={s.workspaceToolbar}><span><BoxIcon size={14} /><T en="Interface kit" zh="界面工具包" /><span className={s.slash}>/</span><T en="Spring release" zh="春季发布" /></span><Badge variant="chip"><T en="Preview" zh="预览" /></Badge></AppShellMainHeader>
+      <div className={s.workspaceBody}>
+        <div className={s.projectHeading}><h3><T en="A little closer to launch." zh="离发布，更近一步。" /></h3><Button variant="outline" size="sm" onClick={() => { setTasks((current) => [...current, { id: Math.max(...current.map((task) => task.id)) + 1, en: "A new idea to explore", zh: "一个值得探索的新想法", category: { en: "Design", zh: "设计" }, done: false }]); setFilter("all") }}><PlusIcon data-icon="inline-start" /><T en="Add task" zh="添加任务" /></Button></div>
+        <div className={s.viewToolbar}><span>{filters.find((item) => item.id === filter)?.label} <span className={s.taskCount} role="status">{visible.length}</span></span><SegmentedControl size="xs" value={view} onValueChange={setView} aria-label={t({ en: "Task view", zh: "任务视图" })}><SegmentedControlItem value="list" aria-label={t({ en: "List view", zh: "列表视图" })}><ListIcon /></SegmentedControlItem><SegmentedControlItem value="grid" aria-label={t({ en: "Grid view", zh: "网格视图" })}><LayoutGridIcon /></SegmentedControlItem></SegmentedControl></div>
+        <div className={s.taskList} data-view={view}>{visible.map((task) => <Label key={task.id} className={s.task} data-complete={task.done}><Checkbox checked={task.done} onCheckedChange={(done) => setTasks((current) => current.map((item) => item.id === task.id ? { ...item, done } : item))} /><span className={s.taskId}>FF-{task.id}</span><span className={s.taskName}>{t(task)}</span><span className={s.taskCategory}>{t(task.category)}</span><ArrowUpRightIcon className={s.taskArrow} size={13} aria-hidden="true" /></Label>)}</div>
+        {visible.length === 0 && <EmptyState size="sm"><EmptyStateTitle><T en="No tasks in this view." zh="此视图中暂无任务。" /></EmptyStateTitle></EmptyState>}
       </div>
-
-      {/* Soft edge & center radial veil so the hero stays crisp over the scrolling grid */}
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(ellipse 68% 60% at 50% 50%, color-mix(in oklch, var(--shell) 92%, transparent) 0%, color-mix(in oklch, var(--shell) 55%, transparent) 55%, color-mix(in oklch, var(--shell) 20%, transparent) 100%)",
-        }}
-      />
-      <div
-        className="absolute inset-x-0 top-0 h-28"
-        style={{ background: "linear-gradient(to bottom, var(--shell), transparent)" }}
-      />
-      <div
-        className="absolute inset-x-0 bottom-0 h-28"
-        style={{ background: "linear-gradient(to top, var(--shell), transparent)" }}
-      />
     </div>
-  )
+  </AppShell>
 }
 
-/**
- * Full-viewport landing view with a vertically scrolling Bento background and a centered Hero card.
- */
+const DIRECTORY = [
+  { en: "The essentials", zh: "基础交互", number: "01", links: [{ slug: "button", en: "Button", zh: "按钮" }, { slug: "input", en: "Input", zh: "输入框" }, { slug: "select", en: "Select", zh: "选择器" }, { slug: "switch", en: "Switch", zh: "开关" }, { slug: "checkbox", en: "Checkbox", zh: "复选框" }] },
+  { en: "A sense of place", zh: "组织空间", number: "02", links: [{ slug: "app-shell", en: "App shell", zh: "应用框架" }, { slug: "tabs", en: "Tabs", zh: "标签页" }, { slug: "command", en: "Command", zh: "命令菜单" }, { slug: "resizable", en: "Resizable", zh: "可调面板" }, { slug: "file-tree", en: "File tree", zh: "文件树" }] },
+  { en: "Room to do more", zh: "拓展可能", number: "03", links: [{ slug: "agent-composer", en: "Agent composer", zh: "智能体输入框" }, { slug: "data-table", en: "Data table", zh: "数据表格" }, { slug: "dialog", en: "Dialog", zh: "对话框" }, { slug: "menu", en: "Menu", zh: "菜单" }, { slug: "tooltip", en: "Tooltip", zh: "提示" }] },
+]
+
+function InstallCommand() {
+  const [status, setStatus] = React.useState<"idle" | "copied" | "failed">("idle")
+  const t = useT()
+  React.useEffect(() => { if (status === "idle") return; const timeout = window.setTimeout(() => setStatus("idle"), 2500); return () => window.clearTimeout(timeout) }, [status])
+  return <div className={s.installWrapper}><div className={s.installCommand}><TerminalIcon size={16} aria-hidden="true" /><code>{INSTALL_COMMAND}</code><Button size="icon-sm" variant="ghost" aria-label={status === "copied" ? t({ en: "Command copied", zh: "命令已复制" }) : t({ en: "Copy install command", zh: "复制安装命令" })} onClick={async () => { try { await navigator.clipboard.writeText(INSTALL_COMMAND); setStatus("copied") } catch { setStatus("failed") } }}>{status === "copied" ? <CheckIcon /> : <CopyIcon />}</Button></div><span className={s.copyStatus} role="status">{status === "copied" ? t({ en: "Copied to clipboard.", zh: "已复制到剪贴板。" }) : status === "failed" ? t({ en: "Select the command to copy it manually.", zh: "请选中命令手动复制。" }) : ""}</span></div>
+}
+
 export function LandingPage() {
-  return (
-    <div className="relative flex min-h-dvh w-full items-center justify-center overflow-hidden bg-shell px-4 py-12">
-      <ScrollingBentoBackdrop />
-
-      <section className="relative z-10 flex w-full max-w-xl flex-col items-center gap-6 rounded-3xl bg-card/95 p-8 text-center shadow-xl backdrop-blur-md sm:p-11">
-        <div data-slot="home-hero-controls" className="flex items-center justify-center gap-1.5">
-          <ThemeSegmentedControl />
-          <LanguageToggle />
-        </div>
-
-        <div className="flex items-center justify-center gap-3.5">
-          <PaneuiLogo size={48} className="text-foreground" />
-          <h1 className="font-heading text-5xl font-semibold tracking-tight text-balance text-foreground sm:text-6xl">
-            PaneUI
-          </h1>
-        </div>
-
-        <p className="max-w-md text-sm text-pretty text-muted-foreground sm:text-base">
-          <T en="Desktop-density React components you own." zh="面向桌面密度的开源 React 组件库。" />
-        </p>
-
-        <InstallCommand
-          args={`add @${REGISTRY_NAME}/theme @${REGISTRY_NAME}/button`}
-          className="w-full max-w-lg text-start"
-        />
-
-        <div className="flex flex-wrap items-center justify-center gap-2.5">
-          <Button size="lg" nativeButton={false} render={<Link href="/docs" />}>
-            <T en="Get started" zh="开始使用" />
-            <ArrowRightIcon data-icon="inline-end" className="rtl:-scale-x-100" />
-          </Button>
-          <Button
-            variant="outline"
-            size="icon-lg"
-            nativeButton={false}
-            render={<a href={GITHUB_URL} target="_blank" rel="noreferrer" />}
-            aria-label="GitHub"
-          >
-            <GithubLogo className="size-4" />
-          </Button>
-        </div>
-      </section>
+  const t = useT()
+  const openSearch = useOpenSiteSearch()
+  return <div className={s.page}>
+    <a href="#components" className={s.skip}><T en="Skip to components" zh="跳转至组件" /></a>
+    <header className={s.header}><div className={s.headerInner}>
+      <Link href="/" className={s.brand}><PaneuiLogo size={27} /><span>PaneUI</span></Link>
+      <nav className={s.navigation} aria-label={t({ en: "Main navigation", zh: "主导航" })}><Link href="/docs/components"><T en="Components" zh="组件" /></Link><Link href="/blocks"><T en="Blocks" zh="区块" /></Link><Link href="/templates"><T en="Templates" zh="模板" /></Link></nav>
+      <div className={s.headerActions}><Button size="icon-sm" variant="ghost" aria-label={t({ en: "Search documentation", zh: "搜索文档" })} onClick={openSearch}><SearchIcon /></Button><span className={s.headerDivider} /><LanguageToggle /><ThemeToggle /><a href={GITHUB_URL} className={s.githubLink} aria-label={t({ en: "PaneUI on GitHub", zh: "在 GitHub 上查看 PaneUI" })}><GithubLogo size={17} /></a></div>
+    </div></header>
+    <div className={s.content}>
+      <section className={s.hero} aria-labelledby="home-title"><div className={s.heroCopy}>
+        <h1 id="home-title"><T en={<>Good tools<br />start here<span>.</span></>} zh={<>好工具，<br />从此开始<span>。</span></>} /></h1>
+        <p><T en="React components for everyday software." zh="为日常软件而造的 React 组件。" /></p>
+        <div className={s.heroActions}><Button size="xl" variant="inverse" nativeButton={false} render={<Link href="/docs/installation" />}><T en="Start building" zh="开始构建" /><ArrowUpRightIcon data-icon="inline-end" /></Button><Link className={s.textLink} href="#components"><T en="Look around" zh="先逛一逛" /><ArrowDownIcon size={14} /></Link></div>
+      </div><ComponentBench /></section>
+      <section className={s.contextSection} aria-labelledby="context-title"><div className={s.sectionHeading}><h2 id="context-title"><T en="Small pieces. A bigger picture." zh="从小组件，到大构想。" /></h2><Link className={s.textLink} href="/docs/app-shell"><T en="Explore app shell" zh="探索应用框架" /><ArrowUpRightIcon size={14} /></Link></div><WorkspacePreview /></section>
+      <section id="components" className={s.directorySection} aria-labelledby="directory-title"><div className={s.sectionHeading}><h2 id="directory-title"><T en="Find your starting point." zh="找到你的起点。" /></h2><Link className={s.textLink} href="/docs/components"><T en="All components" zh="全部组件" /><ArrowRightIcon size={14} /></Link></div><div className={s.directory}>{DIRECTORY.map((group) => <div key={group.number} className={s.directoryGroup}><h3><span>{group.number}</span>{t(group)}</h3>{group.links.map((item) => <Link key={item.slug} href={`/docs/${item.slug}`}><span>{t(item)}</span><ArrowUpRightIcon size={14} /></Link>)}</div>)}</div></section>
+      <section className={s.startSection} aria-labelledby="start-title"><div><h2 id="start-title"><T en="Make it yours." zh="让它，成为你的。" /></h2><Link className={s.textLink} href="/docs/installation"><T en="Read the getting started guide" zh="阅读入门指南" /><ArrowUpRightIcon size={14} /></Link></div><InstallCommand /></section>
+      <footer className={s.footer}><Link href="/" className={s.brand}><PaneuiLogo size={22} /><span>PaneUI</span></Link><nav aria-label={t({ en: "Footer navigation", zh: "页脚导航" })}><Link href="/docs"><T en="Docs" zh="文档" /></Link><a href={GITHUB_URL}>GitHub<ArrowUpRightIcon size={11} /></a><a href={`${GITHUB_URL}/blob/dev/LICENSE`}>MIT<ArrowUpRightIcon size={11} /></a></nav></footer>
     </div>
-  )
+  </div>
 }
