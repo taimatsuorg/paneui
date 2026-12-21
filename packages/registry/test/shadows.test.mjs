@@ -531,7 +531,7 @@ test("refactored docs shell uses unified search, flipping Bento hero home, in-sh
   assert.match(siteShell, /\bHomeChrome\b/)
 
   const landingPage = fs.readFileSync(path.join(root, "apps/docs/components/landing/landing-page.tsx"), "utf8")
-  for (const token of ["PaneuiLogo", "InstallCommand", "Get started", "home-bento-backdrop", "home-hero-controls", "FlippingBentoBackdrop", "data-bento-flip", "data-bento-tile"]) {
+  for (const token of ["PaneuiLogo", "InstallCommand", "Get started", "home-bento-grid", "home-hero", "home-hero-controls", "FlipTile", "data-bento-flip", "data-bento-tile"]) {
     assert.match(landingPage, new RegExp(token))
   }
   assert.doesNotMatch(landingPage, /\bLazyDemo\b/)

@@ -338,7 +338,7 @@ const BENTO_ORDER = [
 
 type FlipPhase = "idle" | "out" | "in"
 
-function FlipTile({ initial, position }: { initial: number; position: number }) {
+function FlipTile({ initial, position, className }: { initial: number; position: number; className?: string }) {
   const [tile, setTile] = React.useState(initial)
   const [phase, setPhase] = React.useState<FlipPhase>("idle")
 
@@ -393,39 +393,10 @@ function FlipTile({ initial, position }: { initial: number; position: number }) 
 
   const Tile = BENTO_TILES[tile]!
   return (
-    <div data-bento-tile="" className="h-44" style={{ perspective: "1200px" }}>
+    <div data-bento-tile="" className={`h-full min-h-0 ${className ?? ""}`} style={{ perspective: "1200px" }}>
       <div data-bento-flip={phase === "idle" ? undefined : phase} className="h-full will-change-transform">
         <Tile />
       </div>
-    </div>
-  )
-}
-
-function FlippingBentoBackdrop() {
-  return (
-    <div
-      aria-hidden="true"
-      data-slot="home-bento-backdrop"
-      className="pointer-events-none absolute inset-0 overflow-hidden select-none"
-    >
-      <div
-        data-bento-grid=""
-        className="grid h-full w-full grid-cols-2 content-start gap-3 px-3 pt-3 opacity-25 sm:grid-cols-3 lg:grid-cols-4 dark:opacity-20"
-      >
-        {BENTO_ORDER.map((tile, position) => (
-          <FlipTile key={position} initial={tile} position={position} />
-        ))}
-      </div>
-
-      {/* Soft edge fades only; the hero shares the same background layer with no center mask. */}
-      <div
-        className="absolute inset-x-0 top-0 h-28"
-        style={{ background: "linear-gradient(to bottom, var(--shell), transparent)" }}
-      />
-      <div
-        className="absolute inset-x-0 bottom-0 h-28"
-        style={{ background: "linear-gradient(to top, var(--shell), transparent)" }}
-      />
     </div>
   )
 }
@@ -435,10 +406,14 @@ function FlippingBentoBackdrop() {
  */
 export function LandingPage() {
   return (
-    <div className="relative flex min-h-dvh w-full items-center justify-center overflow-hidden bg-shell px-4 py-12">
-      <FlippingBentoBackdrop />
-
-      <section className="relative z-10 flex w-full max-w-xl flex-col items-center gap-6 p-8 text-center sm:p-11">
+    <div
+      data-slot="home-bento-grid"
+      className="relative grid min-h-dvh w-full auto-rows-44 grid-cols-2 gap-3 bg-shell p-3 sm:grid-cols-3 lg:h-dvh lg:auto-rows-[minmax(10rem,1fr)] lg:grid-cols-4 lg:grid-rows-5"
+    >
+      <section
+        data-slot="home-hero"
+        className="col-span-2 row-span-3 flex min-w-0 flex-col items-center justify-center gap-6 p-4 text-center sm:col-span-3 lg:col-start-2 lg:col-span-2 lg:row-start-2 lg:row-span-3"
+      >
         <div data-slot="home-hero-controls" className="flex items-center justify-center gap-1.5">
           <ThemeSegmentedControl />
           <LanguageToggle />
@@ -476,6 +451,15 @@ export function LandingPage() {
           </Button>
         </div>
       </section>
+
+      {BENTO_ORDER.slice(0, 14).map((tile, position) => (
+        <FlipTile
+          key={position}
+          initial={tile}
+          position={position}
+          className={position >= 8 ? "hidden lg:block" : undefined}
+        />
+      ))}
     </div>
   )
 }
