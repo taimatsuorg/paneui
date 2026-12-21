@@ -16,7 +16,7 @@ const GITHUB_URL = "https://github.com/taimatsuorg/paneui"
 
 function BentoCard({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex flex-col gap-3 rounded-3xl bg-card p-5 shadow-border">
+    <div className="flex h-full flex-col gap-3 overflow-hidden rounded-3xl bg-card p-5 shadow-border">
       {children}
     </div>
   )
@@ -315,52 +315,114 @@ function StatusTile() {
   )
 }
 
-const BENTO_COLUMNS: readonly {
-  id: string
-  direction: "up" | "down"
-  duration: string
-  className?: string
-  tiles: readonly React.ComponentType[]
-}[] = [
-  { id: "col-1", direction: "up", duration: "40s", tiles: [ControlsTile, StatTile, CommandTile, StatusTile] },
-  { id: "col-2", direction: "down", duration: "48s", tiles: [ChartBarsTile, AgentTurnTile, ShellPreviewTile, UsageTile] },
-  { id: "col-3", direction: "up", duration: "44s", className: "hidden sm:flex", tiles: [SettingsTile, BarListTile, FileTreeTile, ControlsTile] },
-  { id: "col-4", direction: "down", duration: "52s", className: "hidden lg:flex", tiles: [CodeTile, UsageTile, AgentTurnTile, ChartBarsTile] },
+const BENTO_TILES: readonly React.ComponentType[] = [
+  ControlsTile,
+  StatTile,
+  CommandTile,
+  ChartBarsTile,
+  AgentTurnTile,
+  ShellPreviewTile,
+  SettingsTile,
+  BarListTile,
+  FileTreeTile,
+  CodeTile,
+  UsageTile,
+  StatusTile,
 ]
 
-function ScrollingBentoBackdrop() {
+/** Deterministic first paint; cards pick a new random tile after mount. */
+const BENTO_ORDER = [
+  0, 4, 8, 3, 5, 9, 1, 6, 2, 10, 7, 11,
+  4, 1, 9, 5, 8, 3, 6, 10, 0, 7, 2, 11,
+] as const
+
+type FlipPhase = "idle" | "out" | "in"
+
+function FlipTile({ initial, position }: { initial: number; position: number }) {
+  const [tile, setTile] = React.useState(initial)
+  const [phase, setPhase] = React.useState<FlipPhase>("idle")
+
+  React.useEffect(() => {
+    const query = window.matchMedia("(prefers-reduced-motion: reduce)")
+    let timers: number[] = []
+    let cancelled = false
+    const clear = () => {
+      for (const timer of timers) window.clearTimeout(timer)
+      timers = []
+    }
+    const schedule = (delay: number) => {
+      if (query.matches) return
+      timers.push(
+        window.setTimeout(() => {
+          if (cancelled || query.matches) return
+          setPhase("out")
+          timers.push(
+            window.setTimeout(() => {
+              if (cancelled) return
+              setTile((previous) => {
+                let next = Math.floor(Math.random() * BENTO_TILES.length)
+                if (next === previous) next = (next + 1) % BENTO_TILES.length
+                return next
+              })
+              setPhase("in")
+              timers.push(
+                window.setTimeout(() => {
+                  if (cancelled) return
+                  setPhase("idle")
+                  schedule(2600 + Math.random() * 4600)
+                }, 240)
+              )
+            }, 220)
+          )
+        }, delay)
+      )
+    }
+    schedule(1100 + (position % 8) * 420 + Math.random() * 700)
+    const onChange = () => {
+      clear()
+      setPhase("idle")
+      if (!query.matches) schedule(900 + Math.random() * 900)
+    }
+    query.addEventListener("change", onChange)
+    return () => {
+      cancelled = true
+      clear()
+      query.removeEventListener("change", onChange)
+    }
+  }, [position])
+
+  const Tile = BENTO_TILES[tile]!
+  return (
+    <div data-bento-tile="" className="h-44" style={{ perspective: "1200px" }}>
+      <div data-bento-flip={phase === "idle" ? undefined : phase} className="h-full will-change-transform">
+        <Tile />
+      </div>
+    </div>
+  )
+}
+
+function FlippingBentoBackdrop() {
   return (
     <div
       aria-hidden="true"
       data-slot="home-bento-backdrop"
       className="pointer-events-none absolute inset-0 overflow-hidden select-none"
     >
-      <div className="grid h-full w-full grid-cols-2 gap-3 px-3 opacity-70 sm:grid-cols-3 lg:grid-cols-4 dark:opacity-55">
-        {BENTO_COLUMNS.map((col) => (
-          <div key={col.id} className={`flex flex-col overflow-hidden ${col.className ?? ""}`}>
-            <div
-              data-bento-dir={col.direction}
-              className="flex flex-col gap-3"
-              style={{ "--bento-duration": col.duration } as React.CSSProperties}
-            >
-              {[0, 1].map((dup) => (
-                <div key={dup} className="flex flex-col gap-3 pb-3">
-                  {col.tiles.map((Tile, idx) => (
-                    <Tile key={`${dup}-${idx}`} />
-                  ))}
-                </div>
-              ))}
-            </div>
-          </div>
+      <div
+        data-bento-grid=""
+        className="grid h-full w-full grid-cols-2 content-start gap-3 px-3 pt-3 opacity-70 sm:grid-cols-3 lg:grid-cols-4 dark:opacity-55"
+      >
+        {BENTO_ORDER.map((tile, position) => (
+          <FlipTile key={position} initial={tile} position={position} />
         ))}
       </div>
 
-      {/* Soft edge & center radial veil so the hero stays crisp over the scrolling grid */}
+      {/* Soft edge & center radial veil so the hero sits on the same surface as the backdrop */}
       <div
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse 68% 60% at 50% 50%, color-mix(in oklch, var(--shell) 92%, transparent) 0%, color-mix(in oklch, var(--shell) 55%, transparent) 55%, color-mix(in oklch, var(--shell) 20%, transparent) 100%)",
+            "radial-gradient(ellipse min(680px, 92vw) min(460px, 70vh) at 50% 50%, var(--shell) 0%, var(--shell) 28%, color-mix(in oklch, var(--shell) 88%, transparent) 50%, color-mix(in oklch, var(--shell) 30%, transparent) 82%, transparent 100%)",
         }}
       />
       <div
@@ -376,14 +438,14 @@ function ScrollingBentoBackdrop() {
 }
 
 /**
- * Full-viewport landing view with a vertically scrolling Bento background and a centered Hero card.
+ * Full-viewport landing view with a randomly flipping Bento backdrop and hero content on the same surface.
  */
 export function LandingPage() {
   return (
     <div className="relative flex min-h-dvh w-full items-center justify-center overflow-hidden bg-shell px-4 py-12">
-      <ScrollingBentoBackdrop />
+      <FlippingBentoBackdrop />
 
-      <section className="relative z-10 flex w-full max-w-xl flex-col items-center gap-6 rounded-3xl bg-card/95 p-8 text-center shadow-xl backdrop-blur-md sm:p-11">
+      <section className="relative z-10 flex w-full max-w-xl flex-col items-center gap-6 p-8 text-center sm:p-11">
         <div data-slot="home-hero-controls" className="flex items-center justify-center gap-1.5">
           <ThemeSegmentedControl />
           <LanguageToggle />
