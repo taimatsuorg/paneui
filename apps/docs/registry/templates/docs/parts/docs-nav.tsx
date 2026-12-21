@@ -18,10 +18,10 @@ function SectionLabel({ children }: { children: React.ReactNode }) {
 
 /**
  * Flat single-edge sidebar navigation matching PaneUI's docs shell:
- * Overview → Getting Started → Foundations → Components → Blocks.
+ * Getting Started → Foundations → Components → Blocks.
  */
 export function DocsNav({ onNavigate }: { onNavigate?: () => void }) {
-  const { view, activeId, goHome, selectPage } = useDocsChrome()
+  const { activeId, selectPage } = useDocsChrome()
 
   const navButton = (
     key: string,
@@ -56,10 +56,6 @@ export function DocsNav({ onNavigate }: { onNavigate?: () => void }) {
 
   return (
     <nav aria-label="Docs" className="flex flex-col pb-4">
-      <div className="flex flex-col gap-0.5 pt-1">
-        {navButton("overview", "Overview", view === "home", goHome)}
-      </div>
-
       {SIDEBAR_GROUPS.map((group) => (
         <React.Fragment key={group.label}>
           <SectionLabel>{group.label}</SectionLabel>
@@ -68,7 +64,7 @@ export function DocsNav({ onNavigate }: { onNavigate?: () => void }) {
               navButton(
                 page.id,
                 page.title,
-                view === "docs" && activeId === page.id,
+                activeId === page.id,
                 () => selectPage(page.id),
                 page.badge
               )

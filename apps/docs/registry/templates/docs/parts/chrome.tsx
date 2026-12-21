@@ -15,18 +15,14 @@ import { cn } from "@paneui/ui/lib/utils"
 import { DEFAULT_PAGE_ID } from "./site"
 
 export type DocsChromeValue = {
-  view: "docs" | "home"
   activeId: string
-  goHome: () => void
   selectPage: (id: string) => void
   openSearch: () => void
   openNav: () => void
 }
 
 export const DocsChromeContext = React.createContext<DocsChromeValue>({
-  view: "docs",
   activeId: DEFAULT_PAGE_ID,
-  goHome: () => {},
   selectPage: () => {},
   openSearch: () => {},
   openNav: () => {},
@@ -188,13 +184,13 @@ export function GitHubLinkButton() {
 }
 
 export function MobileDocsBar() {
-  const { openNav, goHome } = useDocsChrome()
+  const { openNav, selectPage } = useDocsChrome()
   return (
     <header className="sticky top-0 z-30 flex h-12 items-center gap-2 bg-shell px-3 md:hidden">
       <Button variant="ghost" size="icon-sm" aria-label="Open navigation" onClick={openNav}>
         <MenuIcon />
       </Button>
-      <Brand onClick={goHome} />
+      <Brand onClick={() => selectPage(DEFAULT_PAGE_ID)} />
       <div className="ms-auto flex items-center gap-1.5">
         <SearchTrigger compact />
         <DocsThemeSwitch />

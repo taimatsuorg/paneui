@@ -7,60 +7,42 @@ import { Drawer, DrawerContent, DrawerTitle } from "@paneui/ui/components/drawer
 
 import { Brand, DocsChromeContext, DocsThemeSwitch, GitHubLinkButton, SearchTrigger } from "./parts/chrome"
 import { DocsNav } from "./parts/docs-nav"
-import { DocsPageLayout, ShowcaseHomeLayout } from "./parts/layouts"
+import { DocsPageLayout } from "./parts/layouts"
 import { DEFAULT_PAGE_ID, buildSearchItems } from "./parts/site"
 
-export type DocsLayout = "docs" | "home"
-
-/**
- * Showcase home and inset documentation shell in two layouts: `"docs"` (sidebar + inset page)
- * and `"home"` (sidebar-free Bento hero canvas).
- */
-export function DocsTemplate({ layout = "docs" }: { layout?: DocsLayout }) {
-  const [view, setView] = React.useState<"docs" | "home">(layout)
+/** Inset documentation shell with a persistent sidebar, search, content pane and mobile drawer. */
+export function DocsTemplate() {
   const [activeId, setActiveId] = React.useState<string>(DEFAULT_PAGE_ID)
   const [navOpen, setNavOpen] = React.useState(false)
   const [searchOpen, setSearchOpen] = React.useState(false)
 
-  React.useEffect(() => {
-    setView(layout)
-  }, [layout])
-
-  const goHome = React.useCallback(() => {
-    setNavOpen(false)
-    setView("home")
-  }, [])
-
   const selectPage = React.useCallback((id: string) => {
     setNavOpen(false)
     setActiveId(id)
-    setView("docs")
   }, [])
 
   const chrome = React.useMemo(
     () => ({
-      view,
       activeId,
-      goHome,
       selectPage,
       openSearch: () => setSearchOpen(true),
       openNav: () => setNavOpen(true),
     }),
-    [view, activeId, goHome, selectPage]
+    [activeId, selectPage]
   )
 
-  const searchItems = React.useMemo(() => buildSearchItems(goHome, selectPage), [goHome, selectPage])
+  const searchItems = React.useMemo(() => buildSearchItems(selectPage), [selectPage])
 
   return (
     <DocsChromeContext.Provider value={chrome}>
-      {view === "home" ? <ShowcaseHomeLayout /> : <DocsPageLayout />}
+      <DocsPageLayout />
 
       <Drawer side="left" open={navOpen} onOpenChange={setNavOpen}>
         <DrawerContent className="w-72 p-0">
           <div className="flex h-full flex-col bg-shell">
             <div className="flex h-12 shrink-0 items-center px-3">
               <DrawerTitle className="sr-only">Docs navigation</DrawerTitle>
-              <Brand onClick={goHome} />
+              <Brand onClick={() => { setNavOpen(false); setActiveId(DEFAULT_PAGE_ID) }} />
             </div>
             <div className="px-3 pb-2">
               <SearchTrigger />
