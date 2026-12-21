@@ -248,8 +248,8 @@ function TabStrip({
           ref={listRef}
           style={{ maskImage: mask, WebkitMaskImage: mask }}
           className={cn(
-            "min-w-0 flex-1 overflow-x-auto overscroll-x-contain scrollbar-none",
-            full ? "h-full" : "p-px"
+            "min-w-0 overflow-x-auto overscroll-x-contain scrollbar-none",
+            full ? (overflow ? "h-full flex-1" : "h-full shrink") : "flex-1 p-px"
           )}
         >
           {reorderable ? (
