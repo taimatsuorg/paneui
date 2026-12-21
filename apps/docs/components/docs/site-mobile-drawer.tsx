@@ -10,10 +10,10 @@ import { siteCopy } from "@/lib/site-copy"
 import { useT } from "@/lib/site-locale"
 import { Button } from "@paneui/ui/components/button"
 import { Drawer, DrawerContent, DrawerTitle } from "@paneui/ui/components/drawer"
+import { ThemeToggle } from "@paneui/ui/components/theme-toggle"
 
 import { DocsNav, DocsQuickTabs, type DocsSection } from "./docs-nav"
 import { LanguageToggle } from "./language-toggle"
-import { ThemeSegmentedControl } from "./theme-controls"
 
 const GITHUB_URL = "https://github.com/taimatsuorg/paneui"
 
@@ -75,7 +75,7 @@ export default function SiteMobileDrawer({
             <DocsNav groups={navGroups} pathname={pathname} activeTab={activeTab} />
           </div>
           <div className="flex items-center justify-between gap-2 border-t border-border px-3 py-2.5">
-            <ThemeSegmentedControl />
+            <ThemeToggle variant="ghost" />
             <div className="flex items-center gap-1">
               <LanguageToggle />
               <Button

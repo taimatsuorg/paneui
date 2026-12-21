@@ -1,4 +1,4 @@
-/** localStorage key shared by the pre-paint script and ThemeSegmentedControl. Holds "light" | "dark" | "system". */
+/** localStorage key shared by the pre-paint script and ThemeToggle. Holds "light" | "dark" | "system". */
 export const THEME_KEY = "theme"
 
 /** Runs before paint (inlined in <head>) so the page never flashes the wrong colour mode. */

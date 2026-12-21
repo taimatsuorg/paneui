@@ -523,7 +523,7 @@ test("refactored docs shell uses unified search, shadcn-style showcase home, in-
   assert.doesNotMatch(templatesCatalog, /chrome="bare"/)
 
   const siteShell = fs.readFileSync(path.join(root, "apps/docs/components/docs/site-shell.tsx"), "utf8")
-  assert.match(siteShell, /\bThemeSegmentedControl\b/)
+  assert.match(siteShell, /\bThemeToggle\b/)
   assert.match(siteShell, /\bSiteCommandPalette\b/)
   assert.match(siteShell, /\bDocsQuickTabs\b/)
   assert.match(siteShell, /\btabHref\b/)
