@@ -3,7 +3,6 @@
 import { useLocale } from "@paneui/ui/components/locale-provider"
 import * as React from "react"
 
-import { ChevronsUpDownIcon } from "lucide-react"
 import { cn } from "@paneui/ui/lib/utils"
 import { Avatar, AvatarFallback, AvatarImage } from "@paneui/ui/components/avatar"
 import { Menu, MenuContent, MenuGroup, MenuLabel, MenuTrigger } from "@paneui/ui/components/menu"
@@ -81,7 +80,6 @@ function UserMenu({
               <span className="truncate font-medium">{name}</span>
               {email && <span className="truncate text-ui-xs text-muted-foreground">{email}</span>}
             </span>
-            <ChevronsUpDownIcon aria-hidden className="size-3.5 shrink-0 text-muted-foreground" />
           </>
         )}
       </MenuTrigger>
