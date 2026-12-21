@@ -509,16 +509,6 @@ export function LandingPage() {
           data-slot="home-hero"
           className="mx-auto flex w-full max-w-3xl flex-col items-center gap-5 px-6 pt-16 pb-16 text-center sm:pt-24 sm:pb-20"
         >
-          <Link
-            href="/templates/agent-workspace/"
-            className="inline-flex items-center gap-2 rounded-full bg-secondary px-3 py-1.5 text-ui-sm font-medium text-foreground transition-colors outline-none hover:bg-fill-hover focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            <Badge variant="primary" size="sm">
-              New
-            </Badge>
-            <T en="Agent Workspace, Terminal and Diagrams" zh="Agent Workspace、Terminal 与 Diagram 已上线" />
-            <ArrowRightIcon className="size-3.5" />
-          </Link>
           <h1 className="font-heading text-3xl font-semibold tracking-tight text-balance text-foreground sm:text-4xl">
             <T en="The Foundation for your Design System" zh="为你的设计系统打下基础" />
           </h1>
