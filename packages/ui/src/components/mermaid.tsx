@@ -36,6 +36,66 @@ type MermaidThemeName = "auto" | ThemeName
 type MermaidColors = Partial<DiagramColors>
 type MermaidFormat = "svg" | "unicode" | "ascii"
 
+type MermaidStyleOptions = {
+  /** Use PaneUI theme tokens for colours instead of the preset palette. */
+  tokens?: boolean
+  /** Individual colour overrides for token mode. */
+  colors?: MermaidColors
+}
+
+function paneuiMermaidCss({ tokens = false, colors }: MermaidStyleOptions) {
+  const structure = `
+    text { font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif; }
+    .mono { font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace; }
+    .edge, .er-relationship, .class-relationship, .message line, .lifeline { stroke-linecap: round; stroke-linejoin: round; }
+    g.node > rect, g.node > polygon, g.node > ellipse, .class-node > rect, .entity > rect, .actor rect { stroke-width: 1px; }
+    g.node[data-shape="rectangle"] > rect, g.node[data-shape="rounded"] > rect, g.node[data-shape="subroutine"] > rect,
+    .class-node > rect:first-child, .class-node > rect:nth-child(2), .entity > rect:first-child, .entity > rect:nth-child(2),
+    .actor rect { rx: 6px; ry: 6px; }
+    .edge-label rect { rx: 4px; ry: 4px; stroke-width: 1px; }
+  `
+  if (!tokens) return structure
+  const token = (value: string | undefined, fallback: string) => value ?? fallback
+  const chartVars = Array.from({ length: 8 }, (_, i) => {
+    const chart = `var(--chart-${i + 1})`
+    return `--xychart-color-${i}: ${chart} !important; --xychart-bar-fill-${i}: color-mix(in oklab, ${chart} 24%, transparent) !important;`
+  }).join(" ")
+  return `${structure}
+    svg {
+      --bg: ${token(colors?.bg, "var(--card)")} !important;
+      --fg: ${token(colors?.fg, "var(--foreground)")} !important;
+      --line: ${token(colors?.line, "color-mix(in oklab, var(--foreground) 34%, transparent)")} !important;
+      --accent: ${token(colors?.accent, "var(--primary)")} !important;
+      --muted: ${token(colors?.muted, "var(--muted-foreground)")} !important;
+      --surface: ${token(colors?.surface, "color-mix(in oklab, var(--foreground) 4%, var(--card))")} !important;
+      --border: ${token(colors?.border, "var(--border-strong)")} !important;
+      --_text: var(--fg) !important;
+      --_text-sec: var(--muted-foreground) !important;
+      --_text-muted: var(--muted-foreground) !important;
+      --_text-faint: var(--fg-tertiary) !important;
+      --_line: var(--line) !important;
+      --_arrow: var(--foreground) !important;
+      --_node-fill: var(--surface) !important;
+      --_node-stroke: var(--border) !important;
+      --_group-fill: var(--surface-sunken) !important;
+      --_group-hdr: color-mix(in oklab, var(--foreground) 6%, transparent) !important;
+      --_inner-stroke: var(--border-strong) !important;
+      --_key-badge: var(--secondary) !important;
+      ${chartVars}
+    }
+    .edge-label rect { fill: var(--popover) !important; stroke: var(--border) !important; }
+    .edge-label text { fill: var(--muted-foreground) !important; }
+    .xychart-grid { fill: var(--border) !important; opacity: 0.8; }
+    .xychart-label { fill: var(--muted-foreground) !important; }
+    .xychart-axis-title { fill: var(--muted-foreground) !important; }
+    .xychart-title { fill: var(--foreground) !important; }
+    .xychart-dot { stroke: var(--card) !important; }
+    .xychart-tip-bg { fill: var(--popover) !important; stroke: var(--border) !important; filter: drop-shadow(0 1px 2px color-mix(in oklab, var(--foreground) 12%, transparent)); }
+    .xychart-tip-text { fill: var(--popover-foreground) !important; }
+    .xychart-tip-ptr { fill: var(--popover) !important; }
+  `
+}
+
 type BeautifulMermaidModule = typeof import("beautiful-mermaid")
 
 let modulePromise: Promise<BeautifulMermaidModule> | null = null
@@ -70,7 +130,7 @@ function scopeCssRules(css: string, scopeId: string) {
  * Isolates a rendered SVG so multiple Mermaid diagrams on a page never leak CSS
  * rules, external font requests, or `<defs>` marker ids across figures.
  */
-function scopeMermaidSvg(svg: string, scopeId: string, hasCustomFont: boolean) {
+function scopeMermaidSvg(svg: string, scopeId: string, hasCustomFont: boolean, styleOptions: MermaidStyleOptions = {}) {
   const openEnd = svg.indexOf(">")
   if (openEnd === -1) return svg
 
@@ -97,6 +157,11 @@ function scopeMermaidSvg(svg: string, scopeId: string, hasCustomFont: boolean) {
     )
   }
 
+  const extraCss = paneuiMermaidCss(styleOptions)
+  if (extraCss.trim()) {
+    const style = `<style>${scopeCssRules(extraCss, scopeId)}</style>`
+    body = body.replace(/<\/svg>\s*$/, `${style}</svg>`)
+  }
   return openTag + body
 }
 
@@ -124,13 +189,27 @@ async function renderMermaidDiagram(
   const mod = await loadMermaid()
   const { theme, scopeId = "mermaid", font, ...rest } = options
   const preset = theme ? mod.THEMES[theme] : undefined
+  const rendersWithTokens = !preset && !rest.bg && !rest.fg && !rest.accent && !rest.muted
   const renderOpts: RenderOptions = {
     ...(preset ?? {}),
     ...rest,
     ...(font ? { font } : {}),
   }
   const svg = await mod.renderMermaidSVGAsync(chart, renderOpts)
-  return scopeMermaidSvg(svg, scopeId, Boolean(font))
+  return scopeMermaidSvg(svg, scopeId, Boolean(font), {
+    tokens: rendersWithTokens,
+    colors: rendersWithTokens
+      ? {
+          bg: rest.bg,
+          fg: rest.fg,
+          line: rest.line,
+          accent: rest.accent,
+          muted: rest.muted,
+          surface: rest.surface,
+          border: rest.border,
+        }
+      : undefined,
+  })
 }
 
 /**
@@ -288,7 +367,10 @@ function Mermaid({
       transparent: isTransparent,
       ...(interactive !== undefined ? { interactive } : {}),
     })
-    return scopeMermaidSvg(svg, scopeId, Boolean(font))
+    return scopeMermaidSvg(svg, scopeId, Boolean(font), {
+      tokens: theme === "auto",
+      colors: parsedColors,
+    })
   }
 
   return (
