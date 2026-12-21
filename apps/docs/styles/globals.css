@@ -82,35 +82,38 @@ html[data-pm="bun"] [data-slot="command-group"][data-storage-key="package-manage
   }
 }
 
-@keyframes bento-scroll-up {
+@keyframes bento-tile-out {
   from {
-    transform: translate3d(0, 0, 0);
+    transform: rotateY(0deg) scale(1);
+    opacity: 1;
   }
   to {
-    transform: translate3d(0, -50%, 0);
+    transform: rotateY(90deg) scale(0.94);
+    opacity: 0.35;
   }
 }
 
-@keyframes bento-scroll-down {
+@keyframes bento-tile-in {
   from {
-    transform: translate3d(0, -50%, 0);
+    transform: rotateY(-90deg) scale(0.94);
+    opacity: 0.35;
   }
   to {
-    transform: translate3d(0, 0, 0);
+    transform: rotateY(0deg) scale(1);
+    opacity: 1;
   }
 }
 
-[data-bento-dir="up"] {
-  animation: bento-scroll-up var(--bento-duration, 42s) linear infinite;
+[data-bento-flip="out"] {
+  animation: bento-tile-out 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-[data-bento-dir="down"] {
-  animation: bento-scroll-down var(--bento-duration, 46s) linear infinite;
+[data-bento-flip="in"] {
+  animation: bento-tile-in 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-bento-dir="up"],
-  [data-bento-dir="down"] {
+  [data-bento-flip] {
     animation: none;
   }
 }
