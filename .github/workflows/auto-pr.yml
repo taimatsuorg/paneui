@@ -60,7 +60,9 @@ jobs:
       - name: Create or update dev -> main PR
         if: steps.build.outputs.has_commits == 'true'
         env:
-          GH_TOKEN: ${{ github.token }}
+          # GITHUB_TOKEN works when Actions is allowed to create PRs; otherwise set
+          # an AUTO_PR_TOKEN repository secret with contents + pull-requests write.
+          GH_TOKEN: ${{ secrets.AUTO_PR_TOKEN || github.token }}
           AUTO_BRANCH: automation/dev-to-main
         run: |
           set -euo pipefail
@@ -83,8 +85,14 @@ jobs:
 
           pr="$(gh pr list --base main --head "$AUTO_BRANCH" --state open --json number --jq '.[0].number' || true)"
           if [ -n "$pr" ]; then
-            gh pr edit "$pr" --body "$body" >/dev/null
-            echo "Updated PR #$pr: $(gh pr view "$pr" --json url --jq .url)"
+            if gh pr edit "$pr" --body "$body" >/dev/null 2>&1; then
+              echo "Updated PR #$pr: $(gh pr view "$pr" --json url --jq .url)"
+            else
+              echo "PR #$pr already open; branch was updated but the body edit was skipped."
+            fi
           else
-            gh pr create --base main --head "$AUTO_BRANCH" --title "chore(dev): sync dev into main" --body "$body"
+            gh pr create --base main --head "$AUTO_BRANCH" --title "chore(dev): sync dev into main" --body "$body" || {
+              echo "::error::Could not create the PR. Enable 'Allow GitHub Actions to create and approve pull requests' in org/repo Actions settings, or add an AUTO_PR_TOKEN repository secret." >&2
+              exit 1
+            }
           fi
