@@ -1,0 +1,90 @@
+name: Auto PR dev to main
+
+# Builds a clean automation branch from main plus the commits on dev that are not
+# already in main (patch-equivalent rebased commits are skipped). Pushes it and
+# opens or updates one dev -> main PR. Clicking Rebase and merge lands the commits
+# cleanly on main; dev itself is never rewritten, so local work needs no reset or
+# sync dance after merging.
+
+on:
+  push:
+    branches: [dev]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: auto-pr-dev-main
+  cancel-in-progress: true
+
+jobs:
+  auto-pr:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev
+          fetch-depth: 0
+
+      - name: Configure git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Build clean aggregation branch
+        id: build
+        env:
+          AUTO_BRANCH: automation/dev-to-main
+        run: |
+          set -euo pipefail
+          git fetch origin main dev
+
+          # Commits on dev whose patch-id is not already on main: handles Rebase and
+          # merge rewriting SHAs, so already-merged commits are skipped automatically.
+          commits="$(git rev-list --reverse --no-merges --cherry-pick --right-only origin/main...origin/dev)"
+          if [ -z "$commits" ]; then
+            echo "No unmerged commits on dev; skipping."
+            echo "has_commits=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          git checkout -B "$AUTO_BRANCH" origin/main
+          for sha in $commits; do
+            git cherry-pick "$sha"
+          done
+          git push --force origin "HEAD:refs/heads/$AUTO_BRANCH"
+          echo "has_commits=true" >> "$GITHUB_OUTPUT"
+
+      - name: Create or update dev -> main PR
+        if: steps.build.outputs.has_commits == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AUTO_BRANCH: automation/dev-to-main
+        run: |
+          set -euo pipefail
+          commits="$(git log --no-merges --format='- %s (`%h`)' origin/main..HEAD)"
+          if [ -z "$commits" ]; then
+            commits="- (no commits)"
+          fi
+          body="$(printf '%s\n' \
+            '## Summary' \
+            '' \
+            'Automated PR aggregating the unmerged commits from `dev` onto `main`. The automation branch is rebuilt on every push to `dev`; do not commit to it directly.' \
+            '' \
+            '## Commits' \
+            '' \
+            "$commits" \
+            '' \
+            '## Merge' \
+            '' \
+            'Use **Rebase and merge**. `dev` is left untouched, so keep working and pushing to `dev` normally; the next push opens a fresh PR.')"
+
+          pr="$(gh pr list --base main --head "$AUTO_BRANCH" --state open --json number --jq '.[0].number' || true)"
+          if [ -n "$pr" ]; then
+            gh pr edit "$pr" --body "$body" >/dev/null
+            echo "Updated PR #$pr: $(gh pr view "$pr" --json url --jq .url)"
+          else
+            gh pr create --base main --head "$AUTO_BRANCH" --title "chore(dev): sync dev into main" --body "$body"
+          fi
