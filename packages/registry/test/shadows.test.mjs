@@ -667,13 +667,13 @@ test("global base layer keeps icons inside controls non-interactive and suppress
   assert.equal(baseLayer[strokeSelector]?.["stroke-width"], "calc(1.75 * var(--icon-stroke-scale, 1))")
 })
 
-test("template doc page omits Open template button, docs block uses showcase/inset layouts, and lucide-react replaces kubai-icons-react", () => {
+test("template doc page omits Open template button, docs block uses the inset layout, and lucide-react replaces kubai-icons-react", () => {
   const docPage = fs.readFileSync(path.join(root, "apps/docs/components/pages/component-doc-page.tsx"), "utf8")
   assert.doesNotMatch(docPage, /Open template/)
 
   const docsLayouts = fs.readFileSync(path.join(root, "apps/docs/registry/templates/docs/parts/layouts.tsx"), "utf8")
   assert.match(docsLayouts, /\bDocsPageLayout\b/)
-  assert.match(docsLayouts, /\bShowcaseHomeLayout\b/)
+  assert.doesNotMatch(docsLayouts, /\bShowcaseHomeLayout\b/)
   assert.match(docsLayouts, /\bbg-surface-recessed\b/)
   assert.doesNotMatch(docsLayouts, /\bClassicLayout\b/)
 

@@ -196,7 +196,6 @@ export const examples: Record<string, React.ComponentType> = {
   "digit-swap/fixed-direction": dynamic(() => import("@/registry/examples/digit-swap/fixed-direction"), { ssr: false }),
   "digit-swap/odometer": dynamic(() => import("@/registry/examples/digit-swap/odometer"), { ssr: false }),
   "digit-swap/replay": dynamic(() => import("@/registry/examples/digit-swap/replay"), { ssr: false }),
-  "docs/home": dynamic(() => import("@/registry/examples/docs/home"), { ssr: false }),
   "donut-chart/controlled": dynamic(() => import("@/registry/examples/donut-chart/controlled"), { ssr: false }),
   "donut-chart/custom-colors": dynamic(() => import("@/registry/examples/donut-chart/custom-colors"), { ssr: false }),
   "donut-chart/descriptions": dynamic(() => import("@/registry/examples/donut-chart/descriptions"), { ssr: false }),

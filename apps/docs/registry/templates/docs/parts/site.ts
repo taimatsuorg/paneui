@@ -1,7 +1,6 @@
 import {
   BlocksIcon,
   FileTextIcon,
-  HomeIcon,
   KeyIcon,
   LayersIcon,
   ServerIcon,
@@ -50,7 +49,6 @@ export const SIDEBAR_GROUPS: readonly { label: DocPageMeta["section"]; pages: re
   {
     label: "Blocks",
     pages: [
-      { id: "showcase-home", title: "Showcase Home", section: "Blocks", description: "Sidebar-free Bento hero canvas surrounded by live interactive tiles." },
       { id: "docs-shell", title: "Docs Layout", section: "Blocks", description: "Persistent shell sidebar with an inset rounded single-column reading pane." },
     ],
   },
@@ -67,27 +65,6 @@ export const INSTALL_COMMANDS = [
   { value: "bun", label: "bun", command: "bun add -d @tessel/cli" },
 ]
 
-export const BENTO_SHOWCASE_ITEMS: readonly {
-  category: "Components" | "Blocks"
-  items: readonly { id: string; title: string; subtitle: string; targetPage: string }[]
-}[] = [
-  {
-    category: "Components",
-    items: [
-      { id: "policy-rule", title: "Policy Rule", subtitle: "allow | ask | deny rules", targetPage: "policy-rule" },
-      { id: "approval-card", title: "Approval Card", subtitle: "Human-in-the-loop gate", targetPage: "approval-card" },
-      { id: "command-bar", title: "Command Bar", subtitle: "Remembered CLI switcher", targetPage: "command-bar" },
-    ],
-  },
-  {
-    category: "Blocks",
-    items: [
-      { id: "showcase-home", title: "Showcase Home", subtitle: "3-band Bento hero canvas", targetPage: "showcase-home" },
-      { id: "docs-shell", title: "Docs Layout", subtitle: "Shell sidebar + inset pane", targetPage: "docs-shell" },
-    ],
-  },
-]
-
 export function getPager(pageId: string) {
   const index = ALL_PAGES.findIndex((p) => p.id === pageId)
   const current = index >= 0 ? index : 0
@@ -97,10 +74,7 @@ export function getPager(pageId: string) {
   }
 }
 
-export function buildSearchItems(
-  goHome: () => void,
-  selectPage: (id: string) => void
-): CommandPaletteItem[] {
+export function buildSearchItems(selectPage: (id: string) => void): CommandPaletteItem[] {
   const iconFor = (section: DocPageMeta["section"]) => {
     if (section === "Getting Started") return FileTextIcon
     if (section === "Foundations") return LayersIcon
@@ -109,14 +83,6 @@ export function buildSearchItems(
   }
 
   return [
-    {
-      id: "overview",
-      label: "Overview",
-      group: "Getting Started",
-      icon: HomeIcon,
-      keywords: ["home", "bento", "showcase", "hero"],
-      onSelect: goHome,
-    },
     {
       id: "quick-approvals",
       label: "Approval policies",
