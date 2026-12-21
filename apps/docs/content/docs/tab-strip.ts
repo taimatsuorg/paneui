@@ -14,7 +14,7 @@ export default {
 └── TabStripItem`,
   examples: [
     { id: "pill", title: { en: "Pill", zh: "胶囊" },  },
-    { id: "full", title: { en: "Full Height", zh: "满高标签" }, description: { en: "Tabs fill the bar edge to edge with hairline dividers and a full-height action.", zh: "标签与栏等高铺满，使用细分隔线，动作区同样满高。" } },
+    { id: "full", title: { en: "Full Height", zh: "满高标签" }, description: { en: "Tabs fill the bar edge to edge with hairline dividers; the action follows the last tab and adds a tab when clicked.", zh: "标签与栏等高铺满，使用细分隔线；动作区跟随最后一个标签，点击可新增标签。" } },
     { id: "overflow", title: { en: "Overflow", zh: "溢出" }, description: { en: "Arrows appear at the start when tabs overflow; the mouse wheel scrolls the strip sideways.", zh: "标签溢出时在起始侧显示箭头；鼠标滚轮可横向滚动标签。" } },
   ],
   notes: [
