@@ -446,6 +446,7 @@ export const examples: Record<string, React.ComponentType> = {
   "switch/sizes": dynamic(() => import("@/registry/examples/switch/sizes"), { ssr: false }),
   "switch/with-description": dynamic(() => import("@/registry/examples/switch/with-description"), { ssr: false }),
   "tab-bar/links": dynamic(() => import("@/registry/examples/tab-bar/links"), { ssr: false }),
+  "tab-strip/full": dynamic(() => import("@/registry/examples/tab-strip/full"), { ssr: false }),
   "tab-strip/overflow": dynamic(() => import("@/registry/examples/tab-strip/overflow"), { ssr: false }),
   "tab-strip/pill": dynamic(() => import("@/registry/examples/tab-strip/pill"), { ssr: false }),
   "table-async/error-retry": dynamic(() => import("@/registry/examples/table-async/error-retry"), { ssr: false }),

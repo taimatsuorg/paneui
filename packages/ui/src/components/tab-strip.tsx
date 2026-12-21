@@ -4,11 +4,12 @@ import * as React from "react"
 import { useLocale } from "@paneui/ui/components/locale-provider"
 import { Reorder, useReducedMotion } from "motion/react"
 
-import { XIcon } from "lucide-react"
+import { ChevronLeftIcon, ChevronRightIcon, XIcon } from "lucide-react"
 import { cn } from "@paneui/ui/lib/utils"
+import { Button } from "@paneui/ui/components/button"
 import { OverflowHintText } from "@paneui/ui/components/overflow-hint"
 
-type TabStripVariant = "default" | "pill"
+type TabStripVariant = "default" | "pill" | "full"
 
 type TabStripContextValue = {
   value: string | null
@@ -54,7 +55,7 @@ type TabStripProps = Omit<React.ComponentProps<"div">, "onChange" | "defaultValu
   onReorder?: (order: string[]) => void
   /** Called by a tab's close button, middle click, or ⌫ / Delete on a focused tab. */
   onClose?: (value: string) => void
-  /** `default`: flat tabs on the window band (thread tabs). `pill`: raised pill for the selected tab (panel tabs). */
+  /** `default`: flat tabs on the window band (thread tabs). `pill`: raised pill for the selected tab (panel tabs). `full`: full-height tabs that fill the bar and divide with hairlines. */
   variant?: TabStripVariant
   /** Content pinned after the scrolling tabs (a new-tab button, panel actions). */
   actions?: React.ReactNode
@@ -79,6 +80,8 @@ function TabStrip({
   children,
   ...props
 }: TabStripProps) {
+  const { labels } = useLocale()
+  const reduce = useReducedMotion()
   const [valueState, setValueState] = React.useState<string | null>(defaultValue)
   const value = valueProp !== undefined ? valueProp : valueState
   const listRef = React.useRef<HTMLDivElement>(null)
@@ -95,14 +98,17 @@ function TabStrip({
   )
 
   // Fade an edge only while there is more to scroll to on that side.
-  const [edges, setEdges] = React.useState({ start: false, end: false })
+  const [edges, setEdges] = React.useState({ start: false, end: false, rtl: false })
   React.useEffect(() => {
     const el = listRef.current
     if (!el) return
     const measure = () => {
-      const start = el.scrollLeft > 1
-      const end = el.scrollLeft + el.clientWidth < el.scrollWidth - 1
-      setEdges((e) => (e.start === start && e.end === end ? e : { start, end }))
+      const max = Math.max(0, el.scrollWidth - el.clientWidth)
+      const pos = Math.min(max, Math.abs(el.scrollLeft))
+      const start = pos > 1
+      const end = pos < max - 1
+      const rtl = getComputedStyle(el).direction === "rtl"
+      setEdges((e) => (e.start === start && e.end === end && e.rtl === rtl ? e : { start, end, rtl }))
     }
     measure()
     const ro = new ResizeObserver(measure)
@@ -114,21 +120,57 @@ function TabStrip({
       el.removeEventListener("scroll", measure)
     }
   }, [])
+
+  // Map logical scroll edges to the visual sides for mask and arrows.
+  const canLeft = edges.rtl ? edges.end : edges.start
+  const canRight = edges.rtl ? edges.start : edges.end
+  const overflow = edges.start || edges.end
+  const leftHidden = edges.rtl ? edges.end : edges.start
+  const rightHidden = edges.rtl ? edges.start : edges.end
   const mask =
-    edges.start || edges.end
-      ? `linear-gradient(to right, ${edges.start ? "transparent" : "black"}, black 16px, black calc(100% - 16px), ${edges.end ? "transparent" : "black"})`
+    overflow && (leftHidden || rightHidden)
+      ? `linear-gradient(to right, ${leftHidden ? "transparent" : "black"}, black 16px, black calc(100% - 16px), ${rightHidden ? "transparent" : "black"})`
       : undefined
 
-  // Keep the selected tab in view.
+  // Mouse wheel over the strip scrolls it sideways when it overflows.
   React.useEffect(() => {
-    // Scroll only the strip (scrollIntoView would also move overflow-hidden ancestors).
+    const el = listRef.current
+    if (!el) return
+    const onWheel = (event: WheelEvent) => {
+      if (event.ctrlKey || event.metaKey) return
+      if (Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return
+      if (el.scrollWidth <= el.clientWidth + 1) return
+      const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? el.clientWidth : 1
+      const delta = event.deltaY * unit
+      if (!delta) return
+      event.preventDefault()
+      const rtl = getComputedStyle(el).direction === "rtl"
+      el.scrollLeft += rtl ? -delta : delta
+    }
+    el.addEventListener("wheel", onWheel, { passive: false })
+    return () => el.removeEventListener("wheel", onWheel)
+  }, [])
+
+  // Keep the selected tab in view without moving ancestors (scrollIntoView would).
+  React.useEffect(() => {
     const list = listRef.current
     const el = list?.querySelector<HTMLElement>('[data-slot="tab-strip-item"][data-selected]')
     if (!list || !el) return
-    const l = el.offsetLeft - list.offsetLeft
-    if (l < list.scrollLeft) list.scrollLeft = l - 8
-    else if (l + el.offsetWidth > list.scrollLeft + list.clientWidth) list.scrollLeft = l + el.offsetWidth - list.clientWidth + 8
-  }, [value])
+    const view = list.getBoundingClientRect()
+    const tab = el.getBoundingClientRect()
+    if (tab.left < view.left) list.scrollBy({ left: tab.left - view.left - 8 })
+    else if (tab.right > view.right) list.scrollBy({ left: tab.right - view.right + 8 })
+  }, [value, overflow])
+
+  const scrollTabs = (direction: -1 | 1) => {
+    const el = listRef.current
+    if (!el) return
+    const amount = Math.max(120, Math.round(el.clientWidth * 0.75))
+    el.scrollBy({
+      left: direction * amount,
+      behavior: reduce ? "auto" : "smooth",
+    })
+  }
 
   const onKeyDown = (e: React.KeyboardEvent) => {
     const tabs = [...(listRef.current?.querySelectorAll<HTMLElement>('[role="tab"]') ?? [])]
@@ -150,15 +192,65 @@ function TabStrip({
   const ctx = React.useMemo(() => ({ value, select, close: onClose, variant, reorderable }), [value, select, onClose, variant, reorderable])
   // `w-max`: the list wraps every tab, so the scroller's 1px padding sits after the last one and
   // its ring isn't clipped at the scroll end (a list sized to the scroller lets tabs overflow it).
-  const listClass = cn("flex w-max items-center", variant === "pill" ? "gap-1" : "gap-0.5")
+  const full = variant === "full"
+  const listClass = cn(
+    "flex w-max items-center",
+    full ? "h-full items-stretch gap-0" : variant === "pill" ? "gap-1" : "gap-0.5"
+  )
 
   return (
     <TabStripContext.Provider value={ctx}>
-      <div data-slot="tab-strip" data-variant={variant} className={cn("flex min-w-0 items-center gap-1", className)} {...props}>
+      <div
+        data-slot="tab-strip"
+        data-variant={variant}
+        className={cn(
+          "flex min-w-0 items-center",
+          full
+            ? "relative h-9 items-stretch gap-0 bg-shell after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-border"
+            : "gap-1",
+          className
+        )}
+        {...props}
+      >
+        {overflow && (
+          <div
+            data-slot="tab-strip-scroll-buttons"
+            className={cn(
+              "flex shrink-0 items-center",
+              full ? "h-full border-e border-border" : "gap-0.5"
+            )}
+          >
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon-xs"
+              aria-label={labels.scrollTabsBackward}
+              disabled={!canLeft}
+              onClick={() => scrollTabs(-1)}
+              className={cn("text-muted-foreground", full && "h-full w-7 rounded-none")}
+            >
+              <ChevronLeftIcon />
+            </Button>
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon-xs"
+              aria-label={labels.scrollTabsForward}
+              disabled={!canRight}
+              onClick={() => scrollTabs(1)}
+              className={cn("text-muted-foreground", full && "h-full w-7 rounded-none")}
+            >
+              <ChevronRightIcon />
+            </Button>
+          </div>
+        )}
         <div
           ref={listRef}
           style={{ maskImage: mask, WebkitMaskImage: mask }}
-          className="min-w-0 flex-1 overflow-x-auto overscroll-x-contain p-px scrollbar-none"
+          className={cn(
+            "min-w-0 flex-1 overflow-x-auto overscroll-x-contain scrollbar-none",
+            full ? "h-full" : "p-px"
+          )}
         >
           {reorderable ? (
             <Reorder.Group
@@ -180,7 +272,15 @@ function TabStrip({
           )}
         </div>
         {actions && (
-          <div data-slot="tab-strip-actions" className="flex shrink-0 items-center gap-0.5 [&>[data-slot=button]]:rounded-inner">
+          <div
+            data-slot="tab-strip-actions"
+            className={cn(
+              "flex shrink-0 items-center",
+              full
+                ? "h-full gap-0 border-s border-border [&>[data-slot=button]]:h-full [&>[data-slot=button]]:w-9 [&>[data-slot=button]]:rounded-none [&>[data-slot=button]+[data-slot=button]]:border-s [&>[data-slot=button]+[data-slot=button]]:border-border"
+                : "gap-0.5 [&>[data-slot=button]]:rounded-inner"
+            )}
+          >
             {actions}
           </div>
         )}
@@ -228,7 +328,16 @@ function TabStripItem({ value, icon, closable, indicator, disabled, hint, classN
           }
         }}
       >
-        {icon && <span className="flex size-4 shrink-0 items-center justify-center text-muted-foreground [&_svg]:size-3.5">{icon}</span>}
+        {icon && (
+          <span
+            className={cn(
+              "flex size-4 shrink-0 items-center justify-center text-muted-foreground [&_svg]:size-3.5",
+              ctx.variant === "full" && "group-data-[selected]/tab:text-foreground"
+            )}
+          >
+            {icon}
+          </span>
+        )}
         {hint === false ? (
           <span className="min-w-0 flex-1 truncate">{children}</span>
         ) : (
@@ -270,10 +379,12 @@ function TabStripItem({ value, icon, closable, indicator, disabled, hint, classN
       }
     },
     className: cn(
-      "group/tab relative flex h-7 max-w-44 pointer-coarse:h-8 min-w-0 shrink-0 cursor-default items-center gap-1.5 frame-inner frame-inset-1 px-2 text-ui text-muted-foreground transition-[background-color,color,box-shadow] duration-150 select-none hover:text-foreground has-focus-visible:ring-2 has-focus-visible:ring-ring data-disabled:pointer-events-none data-disabled:opacity-64",
+      "group/tab relative flex max-w-44 min-w-0 shrink-0 cursor-default items-center gap-1.5 text-ui text-muted-foreground transition-[background-color,color,box-shadow] duration-150 select-none hover:text-foreground has-focus-visible:ring-2 has-focus-visible:ring-ring data-disabled:pointer-events-none data-disabled:opacity-64",
       ctx.variant === "default"
-        ? "hover:bg-foreground/5 data-selected:bg-card data-selected:text-foreground data-selected:shadow-raised"
-        : "hover:bg-secondary data-selected:bg-foreground/6 data-selected:text-foreground",
+        ? "h-7 pointer-coarse:h-8 frame-inner frame-inset-1 px-2 hover:bg-foreground/5 data-selected:bg-card data-selected:text-foreground data-selected:shadow-raised"
+        : ctx.variant === "pill"
+          ? "h-7 pointer-coarse:h-8 frame-inner frame-inset-1 px-2 hover:bg-secondary data-selected:bg-foreground/6 data-selected:text-foreground"
+          : "h-full max-w-52 border-s border-border px-3 first:border-s-0 has-focus-visible:ring-inset hover:bg-fill-hover data-selected:bg-card data-selected:text-foreground",
       className
     ),
   }
