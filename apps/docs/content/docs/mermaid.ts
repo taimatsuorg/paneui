@@ -1,7 +1,7 @@
 import type { ComponentDoc } from "@/lib/doc-types"
 
 export default {
-  summary: { en: "Renders Mermaid diagrams as themed SVGs or text, with full-screen zoom.", zh: "将 Mermaid 源码渲染为跟随主题的 SVG 或文本图，支持全屏缩放。" },
+  summary: { en: "Renders Mermaid diagrams as PaneUI-styled SVGs or text, with full-screen zoom.", zh: "将 Mermaid 源码渲染为 PaneUI 风格的 SVG 或文本图，支持全屏缩放。" },
   usage: {
     imports: `import { Mermaid } from "@/components/ui/mermaid"`,
     code: `<Mermaid
@@ -47,8 +47,8 @@ export default {
     {
       title: "Themes and dark mode",
       body: {
-        en: "`theme=\"auto\"` reads `card`, `foreground`, `primary` and `muted-foreground` from the active `<html>` theme via `Diagram` and updates automatically on light/dark or accent switches with a transparent backdrop. Passing any named preset from `MERMAID_THEMES` applies that palette instead; override any individual role through `colors`.",
-        zh: "`theme=\"auto\"` 通过 `Diagram` 读取当前 `<html>` 上的 `card`、`foreground`、`primary` 与 `muted-foreground` 令牌，并在明暗模式或强调色切换时以透明底色自动重绘。传入 `MERMAID_THEMES` 中的预设名可直接应用对应主题，也可通过 `colors` 单独覆盖配色角色。",
+        en: "`theme=\"auto\"` rewrites the SVG presentation with PaneUI tokens: nodes use foreground/muted text roles, a rounded control surface and border-strong hairline, edges use the hairline role, edge labels become rounded chips, and XY charts use `chart-1`…`chart-8`. It updates live on light/dark or accent switches with a transparent backdrop. Named `MERMAID_THEMES` presets remain optional palettes; override any role through `colors`.",
+        zh: "`theme=\"auto\"` 使用 PaneUI 令牌重写 SVG 呈现：节点使用前景/次要文字角色、圆角控件表面与 `border-strong` 细边，连线使用细边色，边标签改为圆角标签，XY 图表使用 `chart-1`…`chart-8`。在明暗模式或强调色切换时以透明底色实时更新。仍可通过 `MERMAID_THEMES` 预设选择配色，或通过 `colors` 单独覆盖角色。",
       },
     },
     {
