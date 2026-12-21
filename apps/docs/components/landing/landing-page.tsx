@@ -410,21 +410,14 @@ function FlippingBentoBackdrop() {
     >
       <div
         data-bento-grid=""
-        className="grid h-full w-full grid-cols-2 content-start gap-3 px-3 pt-3 opacity-70 sm:grid-cols-3 lg:grid-cols-4 dark:opacity-55"
+        className="grid h-full w-full grid-cols-2 content-start gap-3 px-3 pt-3 opacity-25 sm:grid-cols-3 lg:grid-cols-4 dark:opacity-20"
       >
         {BENTO_ORDER.map((tile, position) => (
           <FlipTile key={position} initial={tile} position={position} />
         ))}
       </div>
 
-      {/* Soft edge & center radial veil so the hero sits on the same surface as the backdrop */}
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(ellipse min(680px, 92vw) min(460px, 70vh) at 50% 50%, var(--shell) 0%, var(--shell) 28%, color-mix(in oklch, var(--shell) 88%, transparent) 50%, color-mix(in oklch, var(--shell) 30%, transparent) 82%, transparent 100%)",
-        }}
-      />
+      {/* Soft edge fades only; the hero shares the same background layer with no center mask. */}
       <div
         className="absolute inset-x-0 top-0 h-28"
         style={{ background: "linear-gradient(to bottom, var(--shell), transparent)" }}
