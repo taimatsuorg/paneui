@@ -4635,6 +4635,7 @@
       ],
       "registryDependencies": [
         "@paneui/theme",
+        "@paneui/button",
         "@paneui/overflow-hint",
         "@paneui/locale-provider"
       ],

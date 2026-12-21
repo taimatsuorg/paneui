@@ -506,6 +506,8 @@ type LocaleLabels = {
   presets: string
   previousSlide: string
   nextSlide: string
+  scrollTabsBackward: string
+  scrollTabsForward: string
   breadcrumb: string
   showHiddenBreadcrumbs: string
   /* Status */
@@ -1292,6 +1294,8 @@ const en: LocaleLabels = {
   presets: "Presets",
   previousSlide: "Previous slide",
   nextSlide: "Next slide",
+  scrollTabsBackward: "Scroll tabs backward",
+  scrollTabsForward: "Scroll tabs forward",
   breadcrumb: "Breadcrumb",
   showHiddenBreadcrumbs: "Show hidden breadcrumbs",
   loading: "Loading",
@@ -2054,6 +2058,8 @@ const zhCN: LocaleLabels = {
   presets: "预设",
   previousSlide: "上一张",
   nextSlide: "下一张",
+  scrollTabsBackward: "向前滚动标签",
+  scrollTabsForward: "向后滚动标签",
   breadcrumb: "路径",
   showHiddenBreadcrumbs: "显示隐藏的路径",
   loading: "加载中",
@@ -2816,6 +2822,8 @@ const ja: LocaleLabels = {
   presets: "プリセット",
   previousSlide: "前のスライド",
   nextSlide: "次のスライド",
+  scrollTabsBackward: "タブを前へスクロール",
+  scrollTabsForward: "タブを次へスクロール",
   breadcrumb: "パンくずリスト",
   showHiddenBreadcrumbs: "隠れた階層を表示",
   loading: "読み込み中",
