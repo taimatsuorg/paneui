@@ -51,8 +51,8 @@ export const DOC_SUMMARIES: Record<string, Localized> = {
     "zh": "跨主机在项目会话、子对话、悬浮预览与终端间协作的对话工作区。"
   },
   "docs": {
-    "en": "Showcase home and inset documentation layout with search and navigation.",
-    "zh": "包含展示首页与内嵌文档布局的站点模板。"
+    "en": "Inset documentation layout with search and navigation.",
+    "zh": "包含内嵌文档布局、搜索与导航的站点模板。"
   },
   "web-analytics": {
     "en": "Website traffic dashboard with visitors table, funnels and project settings.",

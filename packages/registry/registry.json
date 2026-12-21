@@ -1018,7 +1018,7 @@
       "name": "docs",
       "type": "registry:block",
       "title": "Docs Site",
-      "description": "Showcase home and inset documentation layout with search and navigation.",
+      "description": "Inset documentation layout with search and navigation.",
       "dependencies": [
         "@ridemountainpig/svgl-react",
         "lucide-react"
@@ -1031,19 +1031,13 @@
         "@paneui/brand-icon",
         "@paneui/button",
         "@paneui/card",
-        "@paneui/checkbox",
         "@paneui/code-block",
         "@paneui/command-copy",
         "@paneui/command-palette",
         "@paneui/drawer",
         "@paneui/kbd",
-        "@paneui/label",
-        "@paneui/progress",
         "@paneui/segmented-control",
-        "@paneui/select",
-        "@paneui/slider",
         "@paneui/switch",
-        "@paneui/tabs",
         "@paneui/theme-toggle",
         "@paneui/tooltip"
       ],
