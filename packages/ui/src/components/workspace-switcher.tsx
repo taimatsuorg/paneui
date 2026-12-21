@@ -3,7 +3,7 @@
 import * as React from "react"
 import { useLocale } from "@paneui/ui/components/locale-provider"
 
-import { CheckIcon, ChevronsUpDownIcon, PlusIcon } from "lucide-react"
+import { CheckIcon, PlusIcon } from "lucide-react"
 import { cn } from "@paneui/ui/lib/utils"
 import { Menu, MenuContent, MenuGroup, MenuItem, MenuLabel, MenuSeparator, MenuShortcut, MenuTrigger } from "@paneui/ui/components/menu"
 
@@ -95,7 +95,6 @@ function WorkspaceSwitcher({
           <span className="truncate font-semibold">{current.name}</span>
           {current.plan && <span className="truncate text-ui-xs text-muted-foreground">{current.plan}</span>}
         </span>
-        {!collapsed && <ChevronsUpDownIcon aria-hidden className="size-3.5 shrink-0 text-muted-foreground" />}
       </MenuTrigger>
       <MenuContent align={align} className="w-60">
         <MenuGroup>
