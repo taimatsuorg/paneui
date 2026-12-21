@@ -536,7 +536,7 @@ test("refactored docs shell uses unified search, flipping Bento hero home, in-sh
   }
   assert.doesNotMatch(landingPage, /\bLazyDemo\b/)
   assert.doesNotMatch(landingPage, /home-category-card/)
-  assert.doesNotMatch(landingPage, /shadow-xl|backdrop-blur/)
+  assert.doesNotMatch(landingPage, /shadow-xl|backdrop-blur|radial-gradient/)
   assert.doesNotMatch(landingPage, /bento-scroll/)
 
   const showcasePage = fs.readFileSync(path.join(root, "apps/docs/components/pages/catalog-showcase-page.tsx"), "utf8")
