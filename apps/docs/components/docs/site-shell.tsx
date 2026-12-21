@@ -14,12 +14,12 @@ import { stripBase } from "@/shims/navigation-path"
 import { Button } from "@paneui/ui/components/button"
 import { Kbd } from "@paneui/ui/components/kbd"
 import { LocaleProvider } from "@paneui/ui/components/locale-provider"
+import { ThemeToggle } from "@paneui/ui/components/theme-toggle"
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@paneui/ui/components/tooltip"
 
 import { DocsNav, DocsQuickTabs, normalizePath, sectionOf, SIDEBAR_TABS, tabHref, type DocsSection } from "./docs-nav"
 import { LanguageToggle } from "./language-toggle"
 import { useIsMac } from "./site-search"
-import { ThemeSegmentedControl } from "./theme-controls"
 import { ThemeSync } from "./theme-sync"
 
 const GITHUB_URL = "https://github.com/taimatsuorg/paneui"
@@ -244,7 +244,7 @@ export function DocsChrome({ initialPathname }: { initialPathname: string }) {
           </div>
 
           <div className="flex items-center justify-between gap-1.5 px-3 pt-1">
-            <ThemeSegmentedControl />
+            <ThemeToggle variant="ghost" />
             <LanguageToggle />
           </div>
         </aside>

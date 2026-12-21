@@ -55,6 +55,7 @@ import { Switch } from "@paneui/ui/components/switch"
 import { Tabs, TabsList, TabsPanel, TabsTab } from "@paneui/ui/components/tabs"
 import { Terminal, TerminalOutput } from "@paneui/ui/components/terminal-view"
 import { Textarea } from "@paneui/ui/components/textarea"
+import { ThemeToggle } from "@paneui/ui/components/theme-toggle"
 import { TrendChart } from "@paneui/ui/components/trend-chart"
 
 import {
@@ -69,7 +70,6 @@ import {
 import { GithubLogo, PaneuiLogo } from "@/components/brand/paneui-logo"
 import { LanguageToggle } from "@/components/docs/language-toggle"
 import { useIsMac } from "@/components/docs/site-search"
-import { ThemeSegmentedControl } from "@/components/docs/theme-controls"
 import { T, useT } from "@/lib/site-locale"
 
 const GITHUB_URL = "https://github.com/taimatsuorg/paneui"
@@ -498,7 +498,7 @@ export function LandingPage() {
             >
               <GithubLogo className="size-4" />
             </Button>
-            <ThemeSegmentedControl className="hidden sm:inline-flex" />
+            <ThemeToggle variant="ghost" className="hidden sm:inline-flex" />
             <LanguageToggle />
           </div>
         </div>
