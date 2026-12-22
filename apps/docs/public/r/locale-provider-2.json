@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "locale-provider-2",
+  "title": "Locale Provider 2",
+  "description": "Chinese variant of Locale Provider.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://paneui.dev/r/locale-provider.json",
+    "https://paneui.dev/r/agent-activity.json",
+    "https://paneui.dev/r/button.json",
+    "https://paneui.dev/r/data-table.json",
+    "https://paneui.dev/r/file-diff.json",
+    "https://paneui.dev/r/notion-editor.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/locale-provider/chinese.tsx",
+      "content": "\"use client\";\n\nimport { useState } from \"react\"\nimport { AgentActivity } from \"@/registry/web/ui/agent-activity\"\nimport { Button } from \"@/registry/web/ui/button\"\nimport { DataTable } from \"@/registry/web/ui/data-table\"\nimport { FileDiff } from \"@/registry/web/ui/file-diff\"\nimport { LocaleProvider } from \"@/registry/web/ui/locale-provider\"\nimport { NotionEditor } from \"@/registry/web/blocks/notion-editor/notion-editor\"\n\nexport default function LocaleProviderChinese() {\n  const [locale, setLocale] = useState(\"zh-CN\")\n  return (\n    <div className=\"flex w-full min-w-0 flex-col gap-6\">\n      <Button variant=\"outline\" onClick={() => setLocale(locale === \"zh-CN\" ? \"en\" : \"zh-CN\")}>\n        {locale === \"zh-CN\" ? \"English\" : \"简体中文\"}\n      </Button>\n      <LocaleProvider locale={locale}>\n        <DataTable\n          data={[{ id: \"1\", name: \"林晓\" }, { id: \"2\", name: \"陈安\" }]}\n          columns={[{ key: \"name\", header: \"姓名\", accessor: (row) => row.name }]}\n          getRowId={(row) => row.id}\n          selectable\n        />\n        <FileDiff filename=\"greeting.ts\" diff={'@@ -1 +1 @@\\n-const greeting = \"Hello\"\\n+const greeting = \"你好\"'} diffStyleToggle />\n        <AgentActivity\n          status=\"complete\"\n          defaultOpen\n          duration={12}\n          items={[{ id: \"read\", type: \"tool\", action: \"read\", target: \"greeting.ts\", status: \"complete\" }]}\n        />\n        <NotionEditor defaultValue=\"\" />\n      </LocaleProvider>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/locale-provider-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Foundations",
+    "hidden": true,
+    "variantOf": "locale-provider",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

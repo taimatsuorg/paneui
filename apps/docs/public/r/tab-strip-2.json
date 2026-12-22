@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tab-strip-2",
+  "title": "Tab Strip 2",
+  "description": "Pill variant of Tab Strip.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/tab-strip.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/tab-strip/pill.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { FolderIcon, GlobeIcon, SquareTerminalIcon } from \"lucide-react\"\nimport { TabStrip, TabStripItem } from \"@/registry/web/ui/tab-strip\"\n\nexport default function TabStripPill() {\n  const [tab, setTab] = React.useState(\"terminal\")\n  return (\n    <div className=\"w-full max-w-md frame-2xl frame-inset-1.75 bg-card p-1.5 shadow-raised\">\n      <TabStrip variant=\"pill\" value={tab} onValueChange={setTab} aria-label=\"Panels\">\n        <TabStripItem value=\"terminal\" icon={<SquareTerminalIcon />}>\n          Terminal\n        </TabStripItem>\n        <TabStripItem value=\"explorer\" icon={<FolderIcon />}>\n          Explorer\n        </TabStripItem>\n        <TabStripItem value=\"browser\" icon={<GlobeIcon />}>\n          Browser\n        </TabStripItem>\n      </TabStrip>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/tab-strip-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Layout & Navigation",
+    "hidden": true,
+    "variantOf": "tab-strip",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

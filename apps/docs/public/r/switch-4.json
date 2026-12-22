@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "switch-4",
+  "title": "Switch 4",
+  "description": "Controlled variant of Switch.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/switch.json",
+    "https://paneui.dev/r/label.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/switch/controlled.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { Label } from \"@/registry/web/ui/label\"\nimport { Switch } from \"@/registry/web/ui/switch\"\n\nexport default function SwitchControlled() {\n  const [enabled, setEnabled] = React.useState(false)\n  return (\n    <div className=\"flex flex-col items-start gap-2\">\n      <Label className=\"gap-3\">\n        <Switch checked={enabled} onCheckedChange={setEnabled} />\n        Vacation mode\n      </Label>\n      <p className=\"text-sm text-muted-foreground\">\n        {enabled ? \"Replies are paused until you switch this off.\" : \"Your agent answers new messages as usual.\"}\n      </p>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/switch-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "switch",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

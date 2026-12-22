@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "bottom-sheet-1",
+  "title": "Bottom Sheet 1",
+  "description": "Default variant of Bottom Sheet.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/bottom-sheet.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/bottom-sheet-demo.tsx",
+      "content": "\"use client\";\n\nimport { CalendarIcon, ClockIcon, MapPinIcon } from \"lucide-react\"\nimport {\n  BottomSheet,\n  BottomSheetBody,\n  BottomSheetClose,\n  BottomSheetContent,\n  BottomSheetDescription,\n  BottomSheetFooter,\n  BottomSheetHeader,\n  BottomSheetTitle,\n  BottomSheetTrigger,\n} from \"@/registry/web/ui/bottom-sheet\"\nimport { Button } from \"@/registry/web/ui/button\"\n\nconst stops = [\n  { icon: ClockIcon, title: \"08:10 · Leave home\", detail: \"Taxi booked, 25 min to the airport\" },\n  { icon: MapPinIcon, title: \"09:05 · HKG Terminal 1\", detail: \"Check-in row H, bag drop opens 08:40\" },\n  { icon: CalendarIcon, title: \"10:45 · CX 520 to Tokyo\", detail: \"Seat 32A, gate shown 90 min before\" },\n  { icon: MapPinIcon, title: \"15:50 · Arrive HND\", detail: \"Keikyu line to Shinagawa, 15 min\" },\n  { icon: ClockIcon, title: \"17:30 · Hotel check-in\", detail: \"Confirmation sent to your inbox\" },\n]\n\nexport default function BottomSheetDemo() {\n  return (\n    <BottomSheet snapPoints={[0.45, 0.9]}>\n      <BottomSheetTrigger render={<Button variant=\"secondary\" />}>Show trip day</BottomSheetTrigger>\n      <BottomSheetContent>\n        <BottomSheetHeader>\n          <BottomSheetTitle>Friday, travel day</BottomSheetTitle>\n          <BottomSheetDescription>Drag the handle up for the full plan, or down to dismiss.</BottomSheetDescription>\n        </BottomSheetHeader>\n        <BottomSheetBody>\n          <ol className=\"flex flex-col gap-2\">\n            {stops.map(({ icon: Icon, title, detail }) => (\n              <li key={title} className=\"flex items-start gap-3 rounded-panel bg-muted/50 p-3 shadow-well\">\n                <Icon className=\"mt-0.5 size-4 shrink-0 text-muted-foreground\" />\n                <div className=\"flex flex-col gap-0.5\">\n                  <span className=\"font-medium\">{title}</span>\n                  <span className=\"text-muted-foreground\">{detail}</span>\n                </div>\n              </li>\n            ))}\n          </ol>\n        </BottomSheetBody>\n        <BottomSheetFooter>\n          <BottomSheetClose render={<Button variant=\"ghost\" />}>Close</BottomSheetClose>\n          <BottomSheetClose render={<Button />}>Looks good</BottomSheetClose>\n        </BottomSheetFooter>\n      </BottomSheetContent>\n    </BottomSheet>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/bottom-sheet-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Overlays",
+    "hidden": true,
+    "variantOf": "bottom-sheet",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

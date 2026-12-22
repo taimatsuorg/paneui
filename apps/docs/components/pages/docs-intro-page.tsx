@@ -3,9 +3,9 @@
 import Link from "@/shims/link"
 
 import { ArrowRightIcon } from "lucide-react"
+import { AgentOnboardingPrompt } from "@/components/docs/agent-onboarding"
 import { categoryIcons, categorySlug } from "@/components/docs/category-icons"
 import { Code, GuideH2, GuidePage, TextLink } from "@/components/docs/guide-page"
-import { InstallCommand } from "@/components/docs/install-command"
 import { REGISTRY_NAME } from "@/lib/site-constants"
 import { T } from "@/lib/site-locale"
 import { Button } from "@paneui/ui/components/button"
@@ -196,25 +196,16 @@ export default function DocsIntroPage({ site, data }: { site: SiteProps; data: D
       </section>
 
       <section className="flex flex-col gap-4">
-        <GuideH2 id="quick-start">
-          <T en="Quick start" zh="快速开始" />
+        <GuideH2 id="onboard-your-agent">
+          <T en="Onboard your agent" zh="接入你的 Agent" />
         </GuideH2>
         <p className="text-muted-foreground">
           <T
-            en={
-              <>
-                Add the namespace (see <TextLink href="/docs/installation">Installation</TextLink>), then install the
-                theme and a first component.
-              </>
-            }
-            zh={
-              <>
-                添加命名空间（见 <TextLink href="/docs/installation">安装</TextLink>），然后安装主题和第一个组件。
-              </>
-            }
+            en="Paste this prompt into your coding agent. It inspects your project, confirms the plan once, then installs PaneUI and builds a first page without replacing your existing work."
+            zh="把这段提示词粘贴到你的编程 Agent。它会先检查项目并与你确认一次方案，再安装 PaneUI、创建第一个页面，不会替换现有工作。"
           />
         </p>
-        <InstallCommand args={`add @${REGISTRY_NAME}/theme @${REGISTRY_NAME}/button`} />
+        <AgentOnboardingPrompt />
         <div data-md="links" className="flex flex-wrap gap-2">
           <Button nativeButton={false} render={<Link href="/docs/installation" />}>
             <T en="Installation" zh="安装" />

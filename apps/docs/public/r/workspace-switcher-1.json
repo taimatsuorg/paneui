@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "workspace-switcher-1",
+  "title": "Workspace Switcher 1",
+  "description": "Default variant of Workspace Switcher.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/workspace-switcher.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/workspace-switcher-demo.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { WorkspaceSwitcher } from \"@/registry/web/ui/workspace-switcher\"\n\nconst workspaces = [\n  { id: \"northwind\", name: \"Northwind\", plan: \"Team · 24 seats\" },\n  { id: \"labs\", name: \"Northwind Labs\", plan: \"Solo\" },\n  { id: \"acme\", name: \"Acme Robotics\", plan: \"Enterprise\" },\n]\n\nexport default function WorkspaceSwitcherDemo() {\n  const [value, setValue] = React.useState(\"northwind\")\n  return (\n    <div className=\"w-60 frame-3xl frame-p-2 bg-shell\">\n      <WorkspaceSwitcher workspaces={workspaces} value={value} onValueChange={setValue} onCreate={() => {}} />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/workspace-switcher-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Layout & Navigation",
+    "hidden": true,
+    "variantOf": "workspace-switcher",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

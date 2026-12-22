@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button-4",
+  "title": "Button 4",
+  "description": "With icon variant of Button.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/button/with-icon.tsx",
+      "content": "import { ArrowRightIcon, SparklesIcon } from \"lucide-react\"\nimport { Button } from \"@/registry/web/ui/button\"\n\nexport default function ButtonWithIcon() {\n  return (\n    <div className=\"flex flex-wrap items-center justify-center gap-3\">\n      <Button variant=\"secondary\">\n        <SparklesIcon data-icon=\"inline-start\" />\n        Generate\n      </Button>\n      <Button>\n        Continue\n        <ArrowRightIcon className=\"rtl:-scale-x-100\" data-icon=\"inline-end\" />\n      </Button>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/button-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "button",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

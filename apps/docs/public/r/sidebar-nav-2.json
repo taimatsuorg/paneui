@@ -1,0 +1,37 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sidebar-nav-2",
+  "title": "Sidebar Nav 2",
+  "description": "Filled surface variant of Sidebar Nav.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/sidebar-nav.json",
+    "https://paneui.dev/r/locale-provider.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/sidebar-nav/fill.tsx",
+      "content": "\"use client\";\n\nimport { useT } from \"@/lib/variant-locale\"\nimport { CalendarDaysIcon, ChartBarIcon, HomeIcon, InboxIcon, SettingsIcon } from \"lucide-react\"\nimport { SidebarNav, SidebarNavContent, SidebarNavLink, SidebarNavList, SidebarNavSection } from \"@/registry/web/ui/sidebar-nav\"\n\nconst pages = [\n  { label: \"Overview\", icon: <HomeIcon /> },\n  { label: \"Inbox\", icon: <InboxIcon />, active: true },\n  { label: \"Calendar\", icon: <CalendarDaysIcon /> },\n  { label: \"Reports\", icon: <ChartBarIcon /> },\n]\n\nexport default function SidebarNavFill() {\n  const t = useT()\n  const labels: Record<string, string> = { Overview: \"概览\", Inbox: \"收件箱\", Calendar: \"日历\", Reports: \"报告\" }\n  return (\n    <div className=\"flex h-72 w-60 flex-col overflow-hidden rounded-compact bg-background shadow-raised\">\n      <SidebarNav variant=\"fill\">\n        <SidebarNavContent aria-label={t({ en: \"Workspace\", zh: \"工作区\" })} className=\"pt-3\">\n          <SidebarNavSection label={t({ en: \"Workspace\", zh: \"工作区\" })} collapsible={false}>\n            <SidebarNavList>\n              {pages.map((p) => (\n                <SidebarNavLink key={t({ en: p.label, zh: labels[p.label] })} href=\"#\" icon={p.icon} active={p.active}>\n                  {t({ en: p.label, zh: labels[p.label] })}\n                </SidebarNavLink>\n              ))}\n            </SidebarNavList>\n          </SidebarNavSection>\n          <SidebarNavSection label={t({ en: \"Account\", zh: \"账户\" })} collapsible={false}>\n            <SidebarNavList>\n              <SidebarNavLink href=\"#\" icon={<SettingsIcon />}>\n                {t({ en: \"Settings\", zh: \"设置\" })}\n              </SidebarNavLink>\n            </SidebarNavList>\n          </SidebarNavSection>\n        </SidebarNavContent>\n      </SidebarNav>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/sidebar-nav-2.tsx"
+    },
+    {
+      "path": "registry/web/variant-locale.tsx",
+      "content": "\"use client\";\n\nimport type * as React from \"react\"\nimport { useLocale } from \"@/registry/web/ui/locale-provider\"\n\ntype Localized = { en: React.ReactNode; zh: React.ReactNode }\n\n/** Minimal docs-locale adapter shipped only with variants that need it. */\nexport function useT() {\n  const { locale } = useLocale()\n  return (text: Localized) => (locale === \"zh-CN\" ? text.zh : text.en)\n}\n\nexport function T({ en, zh }: { en: React.ReactNode; zh: React.ReactNode }) {\n  return <>{useT()({ en, zh })}</>\n}\n",
+      "type": "registry:component",
+      "target": "lib/variant-locale.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Layout & Navigation",
+    "hidden": true,
+    "variantOf": "sidebar-nav",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

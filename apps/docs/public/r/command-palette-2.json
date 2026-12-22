@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "command-palette-2",
+  "title": "Command Palette 2",
+  "description": "Your own search variant of Command Palette.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/command-palette.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/command-palette/caller-ranked.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { FileIcon, ListIcon, SearchIcon } from \"lucide-react\"\nimport { CommandPalette, type CommandPaletteItem } from \"@/registry/web/blocks/command-palette/command-palette\"\nimport { Button } from \"@/registry/web/ui/button\"\n\ntype Section = { id: string; page: string; heading?: string; text: string }\n\nconst sections: Section[] = [\n  { id: \"install\", page: \"Installation\", text: \"Add the theme first, then any item. Each item lists the items it depends on.\" },\n  { id: \"install-update\", page: \"Installation\", heading: \"Updating\", text: \"Run the update command to pull new versions of the items you installed.\" },\n  { id: \"theming\", page: \"Theming\", text: \"Colours, radius and fonts come from tokens, so one change restyles every item.\" },\n  { id: \"theming-dark\", page: \"Theming\", heading: \"Dark mode\", text: \"Add the dark class to the root element. Every token has a dark value.\" },\n  { id: \"radius\", page: \"Radius\", text: \"Nested corners follow their container. Change the base radius to rescale them.\" },\n  { id: \"typeset\", page: \"Typeset\", text: \"Long-form text gets headings, lists, tables, code and math styles from one class.\" },\n]\n\n/** Your own search: plain substring hits, title hits first. */\nfunction search(query: string): CommandPaletteItem[] {\n  const q = query.trim().toLowerCase()\n  const hits = sections.flatMap((s) => {\n    const title = s.heading ?? s.page\n    const at = s.text.toLowerCase().indexOf(q)\n    const inTitle = title.toLowerCase().includes(q)\n    if (q && at === -1 && !inTitle) return []\n    const start = Math.max(0, at - 24)\n    const excerpt = (start > 0 ? \"…\" : \"\") + s.text.slice(start)\n    const offset = start > 0 ? 1 - start : 0\n    return [\n      {\n        rank: inTitle ? 0 : 1,\n        item: {\n          id: s.id,\n          label: title,\n          description: s.heading ? s.page : undefined,\n          icon: s.heading ? ListIcon : FileIcon,\n          excerpt: q ? excerpt : undefined,\n          highlight: q && at !== -1 ? [[at + offset, at + offset + q.length] as const] : undefined,\n        } satisfies CommandPaletteItem,\n      },\n    ]\n  })\n  return hits.sort((a, b) => a.rank - b.rank).map((h) => h.item)\n}\n\nexport default function CallerRankedExample() {\n  const [open, setOpen] = React.useState(false)\n  const [query, setQuery] = React.useState(\"\")\n  const items = React.useMemo(() => search(query), [query])\n\n  return (\n    <div className=\"flex justify-center\">\n      <div className=\"w-64\">\n        <Button\n          variant=\"secondary\"\n          onClick={() => {\n            setQuery(\"\")\n            setOpen(true)\n          }}\n          className=\"w-full justify-start text-muted-foreground\"\n        >\n          <SearchIcon data-icon=\"inline-start\" />\n          Search the docs…\n        </Button>\n      </div>\n      <CommandPalette\n        items={items}\n        query={query}\n        onQueryChange={setQuery}\n        filter={false}\n        hotkey={false}\n        open={open}\n        onOpenChange={setOpen}\n        placeholder=\"Search the docs…\"\n      />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/command-palette-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Workspace & Files",
+    "hidden": true,
+    "variantOf": "command-palette",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

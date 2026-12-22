@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "locale-switcher-2",
+  "title": "Locale Switcher 2",
+  "description": "Icon Only variant of Locale Switcher.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/locale-switcher.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/locale-switcher/icon.tsx",
+      "content": "import { LocaleSwitcher } from \"@/registry/web/ui/locale-switcher\"\n\nconst locales = [\n  { code: \"en\", label: \"English\", href: \"#locale-en\" },\n  { code: \"de\", label: \"Deutsch\", href: \"#locale-de\" },\n  { code: \"ja\", label: \"日本語\", href: \"#locale-ja\" },\n]\n\nexport default function LocaleSwitcherIcon() {\n  return (\n    <div className=\"flex h-12 w-full max-w-xs items-center gap-2 rounded-compact bg-background ps-4 pe-2 shadow-raised\">\n      <span className=\"text-ui font-semibold\">Acme Docs</span>\n      <span className=\"ms-auto\">\n        <LocaleSwitcher locales={locales} value=\"de\" size=\"icon\" />\n      </span>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/locale-switcher-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Layout & Navigation",
+    "hidden": true,
+    "variantOf": "locale-switcher",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

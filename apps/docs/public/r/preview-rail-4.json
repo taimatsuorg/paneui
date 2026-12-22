@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "preview-rail-4",
+  "title": "Preview Rail 4",
+  "description": "Compact, Preview on Start variant of Preview Rail.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/preview-rail.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/preview-rail/side-start.tsx",
+      "content": "import { PreviewRail } from \"@/registry/web/ui/preview-rail\"\n\nconst years = [\"2019\", \"2020\", \"2021\", \"2022\", \"2023\", \"2024\", \"2025\", \"2026\"].map((y) => ({\n  id: y,\n  label: y,\n  description: `Photos and notes from ${y}.`,\n}))\n\nexport default function PreviewRailSideStart() {\n  return (\n    <div className=\"flex w-full max-w-md justify-end\">\n      <PreviewRail\n        items={years}\n        side=\"start\"\n        showActive={false}\n        itemSize={16}\n        tickLength={28}\n        label=\"Years\"\n      />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/preview-rail-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Layout & Navigation",
+    "hidden": true,
+    "variantOf": "preview-rail",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

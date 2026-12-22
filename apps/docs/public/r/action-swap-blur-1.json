@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "action-swap-blur-1",
+  "title": "Action Swap Blur 1",
+  "description": "Default variant of Action Swap Blur.",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/action-swap-blur.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/action-swap-blur-demo.tsx",
+      "content": "\"use client\";\n\nimport { CheckIcon, CopyIcon, LinkIcon } from \"lucide-react\"\nimport { ActionSwapBlurButton } from \"@/registry/web/ui/action-swap-blur\"\n\nconst INSTALL = \"pnpm dlx shadcn@latest add @paneui/action-swap-blur\"\n\nexport default function ActionSwapBlurDemo() {\n  const copy = (text: string) => navigator.clipboard?.writeText(text).catch(() => {})\n  return (\n    <div className=\"flex min-w-0 max-w-full flex-col items-start gap-4\">\n      <div className=\"flex max-w-full items-center gap-2 rounded-panel bg-muted py-1.5 pr-1.5 pl-4 font-mono text-xs text-muted-foreground shadow-well\">\n        <span className=\"truncate\">{INSTALL}</span>\n        <ActionSwapBlurButton\n          variant=\"secondary\"\n          size=\"icon-sm\"\n          resetAfter={1600}\n          onClick={() => copy(INSTALL)}\n          items={[\n            { value: \"copy\", label: \"Copy\", icon: <CopyIcon />, ariaLabel: \"Copy command\" },\n            { value: \"copied\", label: \"Copied\", icon: <CheckIcon className=\"text-success-text\" />, ariaLabel: \"Copied\" },\n          ]}\n        />\n      </div>\n      <ActionSwapBlurButton\n        variant=\"secondary\"\n        resetAfter={1800}\n        onClick={() => copy(\"https://qinyang.wang/ui\")}\n        items={[\n          { value: \"copy\", label: \"Copy link\", icon: <LinkIcon /> },\n          { value: \"copied\", label: \"Link copied\", icon: <CheckIcon /> },\n        ]}\n      />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/action-swap-blur-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "action-swap-blur",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

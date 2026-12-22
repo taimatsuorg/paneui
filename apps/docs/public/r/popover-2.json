@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "popover-2",
+  "title": "Popover 2",
+  "description": "Sides variant of Popover.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/popover.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/popover/sides.tsx",
+      "content": "import { Button } from \"@/registry/web/ui/button\"\nimport { Popover, PopoverContent, PopoverDescription, PopoverTrigger } from \"@/registry/web/ui/popover\"\n\nconst sides = [\"top\", \"right\", \"bottom\", \"left\"] as const\n\nexport default function PopoverSides() {\n  return (\n    <div className=\"flex flex-wrap items-center justify-center gap-3\">\n      {sides.map((side) => (\n        <Popover key={side}>\n          <PopoverTrigger render={<Button variant=\"secondary\" size=\"sm\" />}>{side}</PopoverTrigger>\n          <PopoverContent side={side} className=\"w-56\">\n            <PopoverDescription>Opens on the {side}, and flips if there is no room.</PopoverDescription>\n          </PopoverContent>\n        </Popover>\n      ))}\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/popover-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Overlays",
+    "hidden": true,
+    "variantOf": "popover",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

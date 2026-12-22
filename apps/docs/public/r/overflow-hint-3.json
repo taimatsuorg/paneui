@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "overflow-hint-3",
+  "title": "Overflow Hint 3",
+  "description": "Parts variant of Overflow Hint.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/overflow-hint.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/overflow-hint/parts.tsx",
+      "content": "import { FileIcon } from \"lucide-react\"\nimport { OverflowHint, OverflowHintContent, OverflowHintTrigger } from \"@/registry/web/ui/overflow-hint\"\n\nconst files = [\n  \"src/app/(workspace)/projects/[projectId]/settings/members/page.tsx\",\n  \"src/components/composer.tsx\",\n  \"src/lib/transport/reconnect-with-backoff.ts\",\n]\n\nexport default function OverflowHintParts() {\n  return (\n    <ul className=\"flex w-64 flex-col frame-xl frame-p-1 bg-card text-ui shadow-raised\">\n      {files.map((path) => (\n        <li key={path} className=\"flex h-7 items-center gap-1.5 rounded-inner px-2 hover:bg-secondary\">\n          <FileIcon className=\"size-4 shrink-0 text-muted-foreground\" />\n          <OverflowHint>\n            <OverflowHintTrigger>{path}</OverflowHintTrigger>\n            <OverflowHintContent>\n              <span className=\"font-mono\">{path}</span>\n            </OverflowHintContent>\n          </OverflowHint>\n        </li>\n      ))}\n    </ul>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/overflow-hint-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Overlays",
+    "hidden": true,
+    "variantOf": "overflow-hint",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

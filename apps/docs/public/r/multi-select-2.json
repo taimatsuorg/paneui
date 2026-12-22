@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "multi-select-2",
+  "title": "Multi Select 2",
+  "description": "Groups variant of Multi Select.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/multi-select.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/multi-select/groups.tsx",
+      "content": "\"use client\";\n\nimport {\n  MultiSelect,\n  MultiSelectCollection,\n  MultiSelectContent,\n  MultiSelectEmpty,\n  MultiSelectGroup,\n  MultiSelectItem,\n  MultiSelectLabel,\n  MultiSelectList,\n  MultiSelectSeparator,\n  MultiSelectTrigger,\n} from \"@/registry/web/ui/multi-select\"\n\ntype Group = { value: string; items: string[] }\n\nconst groups: Group[] = [\n  { value: \"Frontend\", items: [\"React\", \"Vue\", \"Svelte\"] },\n  { value: \"Backend\", items: [\"Node.js\", \"Go\", \"Rust\"] },\n  { value: \"Data\", items: [\"PostgreSQL\", \"Redis\"] },\n]\n\nexport default function MultiSelectGroups() {\n  return (\n    <div className=\"w-80\">\n      <MultiSelect items={groups} defaultValue={[\"React\", \"Go\"]}>\n        <MultiSelectTrigger placeholder=\"Pick your stack\" aria-label=\"Stack\" />\n        <MultiSelectContent>\n          <MultiSelectEmpty>Nothing matches that.</MultiSelectEmpty>\n          <MultiSelectList>\n            {(group: Group, index: number) => (\n              <MultiSelectGroup key={group.value} items={group.items}>\n                {index > 0 && <MultiSelectSeparator />}\n                <MultiSelectLabel>{group.value}</MultiSelectLabel>\n                <MultiSelectCollection>\n                  {(item: string) => (\n                    <MultiSelectItem key={item} value={item}>\n                      {item}\n                    </MultiSelectItem>\n                  )}\n                </MultiSelectCollection>\n              </MultiSelectGroup>\n            )}\n          </MultiSelectList>\n        </MultiSelectContent>\n      </MultiSelect>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/multi-select-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "multi-select",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

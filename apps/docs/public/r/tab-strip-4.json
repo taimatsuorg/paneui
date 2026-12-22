@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tab-strip-4",
+  "title": "Tab Strip 4",
+  "description": "Overflow variant of Tab Strip.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/tab-strip.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/tab-strip/overflow.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { FileIcon } from \"lucide-react\"\nimport { TabStrip, TabStripItem } from \"@/registry/web/ui/tab-strip\"\n\nconst FILES = [\"page.tsx\", \"layout.tsx\", \"globals.css\", \"utils.ts\", \"button.tsx\", \"dialog.tsx\", \"menu.tsx\", \"tabs.tsx\"]\n\nexport default function TabStripOverflow() {\n  const [tab, setTab] = React.useState(\"page.tsx\")\n  return (\n    <div className=\"w-full max-w-sm frame-2xl frame-inset-1.75 bg-shell p-1.5\">\n      <TabStrip value={tab} onValueChange={setTab} aria-label=\"Open files\">\n        {FILES.map((f, i) => (\n          <TabStripItem key={f} value={f} icon={<FileIcon />} indicator={i === 2}>\n            {f}\n          </TabStripItem>\n        ))}\n      </TabStrip>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/tab-strip-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Layout & Navigation",
+    "hidden": true,
+    "variantOf": "tab-strip",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "citations-2",
+  "title": "Citations 2",
+  "description": "Standalone Marker variant of Citations.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/citations.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/citations/standalone.tsx",
+      "content": "import { Citation, type CitationSource } from \"@/registry/web/ui/citations\"\n\nconst SOURCE: CitationSource = {\n  id: \"jma\",\n  title: \"Weather forecast for Kyoto Prefecture\",\n  domain: \"jma.go.jp\",\n  url: \"https://www.jma.go.jp/bosai/forecast/\",\n  snippet: \"Cloudy with occasional rain from the afternoon; chance of rain 70% after 15:00.\",\n  meta: \"Japan Meteorological Agency\",\n}\n\nexport default function CitationsStandalone() {\n  return (\n    <p className=\"max-w-lg text-base leading-relaxed text-pretty\">\n      Pack an umbrella: rain is likely in Kyoto from mid-afternoon on Saturday\n      <Citation source={SOURCE} index={1} />.\n    </p>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/citations-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Agents",
+    "hidden": true,
+    "variantOf": "citations",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

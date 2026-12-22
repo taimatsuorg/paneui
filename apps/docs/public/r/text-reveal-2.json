@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "text-reveal-2",
+  "title": "Text Reveal 2",
+  "description": "By Character variant of Text Reveal.",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/text-reveal.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/text-reveal/split-char.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { RotateCwIcon } from \"lucide-react\"\nimport { Button } from \"@/registry/web/ui/button\"\nimport { TextReveal } from \"@/registry/web/ui/text-reveal\"\n\nexport default function TextRevealSplitChar() {\n  const [run, setRun] = React.useState(0)\n\n  return (\n    <div className=\"flex flex-col items-start gap-4\">\n      <TextReveal key={run} as=\"h3\" split=\"char\" text=\"Checked in.\" className=\"text-3xl font-semibold tracking-tight\" />\n      <Button variant=\"secondary\" size=\"sm\" onClick={() => setRun((r) => r + 1)}>\n        <RotateCwIcon data-icon=\"inline-start\" />\n        Replay\n      </Button>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/text-reveal-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Text & Motion",
+    "hidden": true,
+    "variantOf": "text-reveal",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

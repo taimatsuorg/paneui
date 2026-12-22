@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toggle-group-3",
+  "title": "Toggle Group 3",
+  "description": "Single Toggle variant of Toggle Group.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/toggle-group.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/toggle-group/single-toggle.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { BoldIcon } from \"lucide-react\"\nimport { Toggle } from \"@/registry/web/ui/toggle-group\"\n\nexport default function SingleToggle() {\n  const [pressed, setPressed] = React.useState(false)\n  return (\n    <div className=\"flex items-center gap-3\">\n      <Toggle pressed={pressed} onPressedChange={setPressed} aria-label=\"Bold\">\n        <BoldIcon />\n      </Toggle>\n      <span className=\"text-sm text-muted-foreground\">{pressed ? \"On\" : \"Off\"}</span>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/toggle-group-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "toggle-group",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

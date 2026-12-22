@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "scroll-area-3",
+  "title": "Scroll Area 3",
+  "description": "Sticky Header variant of Scroll Area.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/scroll-area.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/scroll-area/sticky-header.tsx",
+      "content": "import { ScrollArea } from \"@/registry/web/ui/scroll-area\"\n\nconst MEMBERS = [\n  [\"Mina Park\", \"Design\"],\n  [\"Leo Chen\", \"Engineering\"],\n  [\"Ava Ruiz\", \"Product\"],\n  [\"Sam Okafor\", \"Engineering\"],\n  [\"Noor Haddad\", \"Research\"],\n  [\"Kai Tanaka\", \"Design\"],\n  [\"Iris Novak\", \"Support\"],\n  [\"Omar Said\", \"Engineering\"],\n  [\"Lena Vogel\", \"Marketing\"],\n  [\"Ravi Shah\", \"Finance\"],\n]\n\nexport default function ScrollAreaStickyHeader() {\n  return (\n    <ScrollArea scrollbarMargin={{ top: 40 }} className=\"h-72 w-full max-w-sm rounded-compact bg-card shadow-raised\">\n      <div className=\"sticky top-0 z-10 flex h-10 items-center border-b border-border bg-card px-4 text-sm font-medium text-foreground\">\n        Team · {MEMBERS.length}\n      </div>\n      <ul>\n        {MEMBERS.map(([name, team]) => (\n          <li key={name} className=\"flex items-center justify-between gap-3 px-4 py-2.5 text-sm\">\n            <span className=\"text-foreground\">{name}</span>\n            <span className=\"text-muted-foreground\">{team}</span>\n          </li>\n        ))}\n      </ul>\n    </ScrollArea>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/scroll-area-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Layout & Navigation",
+    "hidden": true,
+    "variantOf": "scroll-area",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stepper-2",
+  "title": "Stepper 2",
+  "description": "Sizes variant of Stepper.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/stepper.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/stepper/sizes.tsx",
+      "content": "import { Stepper } from \"@/registry/web/ui/stepper\"\n\nexport default function StepperSizes() {\n  return (\n    <div className=\"flex flex-wrap items-center justify-center gap-4\">\n      <Stepper aria-label=\"Quantity\" size=\"sm\" defaultValue={1} min={0} />\n      <Stepper aria-label=\"Quantity\" defaultValue={1} min={0} />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/stepper-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "stepper",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

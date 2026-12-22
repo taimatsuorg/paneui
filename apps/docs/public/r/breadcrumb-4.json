@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "breadcrumb-4",
+  "title": "Breadcrumb 4",
+  "description": "Trail Options variant of Breadcrumb.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/breadcrumb.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/breadcrumb/trail-options.tsx",
+      "content": "import { BreadcrumbTrail } from \"@/registry/web/ui/breadcrumb\"\n\nconst path = [\n  { label: \"Drive\", href: \"#\" },\n  { label: \"Work\", href: \"#\" },\n  { label: \"Clients\", href: \"#\" },\n  { label: \"Acme\", href: \"#\" },\n  { label: \"Contracts\", href: \"#\" },\n  { label: \"Renewal 2027.pdf\" },\n]\n\nexport default function BreadcrumbTrailOptions() {\n  return (\n    <div className=\"flex flex-col items-start gap-4\">\n      <BreadcrumbTrail items={path} />\n      <BreadcrumbTrail items={path} maxItems={3} itemsBeforeCollapse={1} itemsAfterCollapse={1} />\n      <BreadcrumbTrail items={path} maxItems={10} separator=\"/\" />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/breadcrumb-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Layout & Navigation",
+    "hidden": true,
+    "variantOf": "breadcrumb",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "avatar-6",
+  "title": "Avatar 6",
+  "description": "Group variant of Avatar.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/avatar.json",
+    "https://paneui.dev/r/generated-avatar.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/avatar/group.tsx",
+      "content": "import { AvatarGroup, AvatarGroupCount } from \"@/registry/web/ui/avatar\"\nimport { GeneratedAvatar } from \"@/registry/web/ui/generated-avatar\"\n\nconst team = [\"aiko\", \"ben\", \"chloe\", \"dev\", \"emi\"] as const\n\nexport default function AvatarGroupExample() {\n  return (\n    <div className=\"flex flex-col items-center gap-5\">\n      <AvatarGroup>\n        {team.map((seed) => (\n          <GeneratedAvatar key={seed} seed={seed} title={seed} />\n        ))}\n        <AvatarGroupCount>+8</AvatarGroupCount>\n      </AvatarGroup>\n      <AvatarGroup size=\"lg\" shape=\"rounded\">\n        {team.slice(0, 4).map((seed) => (\n          <GeneratedAvatar key={seed} seed={seed} title={seed} />\n        ))}\n        <AvatarGroupCount>+3</AvatarGroupCount>\n      </AvatarGroup>\n      <AvatarGroup size=\"sm\">\n        {team.map((seed) => (\n          <GeneratedAvatar key={seed} seed={seed} title={seed} />\n        ))}\n      </AvatarGroup>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/avatar-6.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Display",
+    "hidden": true,
+    "variantOf": "avatar",
+    "variant": 6
+  },
+  "type": "registry:block"
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "thread-list-item-1",
+  "title": "Thread List Item 1",
+  "description": "Default variant of Thread List Item.",
+  "dependencies": [
+    "@ridemountainpig/svgl-react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/thread-list-item.json",
+    "https://paneui.dev/r/brand-icon.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/thread-list-item-demo.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { ClaudeAI, OpenAIDark, OpenAILight } from \"@ridemountainpig/svgl-react\"\n\nimport { BrandIcon } from \"@/registry/web/ui/brand-icon\"\nimport { ThreadList, ThreadListGroup, ThreadListItem } from \"@/registry/web/ui/thread-list-item\"\n\nexport default function ThreadListItemDemo() {\n  const [active, setActive] = React.useState(\"1\")\n  return (\n    <div className=\"w-72 frame-3xl frame-p-2 bg-shell\">\n      <ThreadList>\n        <ThreadListGroup label=\"Recent\">\n          <ThreadListItem title=\"Fix broken chat dragging behavior\" icon={<BrandIcon icon={{ light: OpenAILight, dark: OpenAIDark }} color=\"current\" />} repo=\"workspace\" pr={{ number: 1526, status: \"open\" }} branch=\"feat/fix-chat-dragging\" active={active === \"1\"} onClick={() => setActive(\"1\")} />\n          <ThreadListItem title=\"Redesign split chats with close button\" icon={<BrandIcon icon={{ light: OpenAILight, dark: OpenAIDark }} color=\"current\" />} repo=\"workspace\" pr={{ number: 1525, status: \"draft\" }} branch=\"feat/simplify-split-chats\" running active={active === \"2\"} onClick={() => setActive(\"2\")} />\n        </ThreadListGroup>\n        <ThreadListGroup label=\"Yesterday\">\n          <ThreadListItem title=\"Configurable expiry with 24h option\" icon={<BrandIcon icon={{ light: OpenAILight, dark: OpenAIDark }} color=\"current\" />} repo=\"workspace\" pr={{ number: 1507, status: \"merged\" }} branch=\"main\" active={active === \"3\"} onClick={() => setActive(\"3\")} />\n          <ThreadListItem title=\"Check if screenshot behavior is normal\" icon={<BrandIcon icon={ClaudeAI} color=\"current\" />} repo=\"workspace\" branch=\"main\" unread active={active === \"4\"} onClick={() => setActive(\"4\")} />\n        </ThreadListGroup>\n      </ThreadList>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/thread-list-item-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Chat & Messaging",
+    "hidden": true,
+    "variantOf": "thread-list-item",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

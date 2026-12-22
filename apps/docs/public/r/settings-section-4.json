@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "settings-section-4",
+  "title": "Settings Section 4",
+  "description": "Compact Rows variant of Settings Section.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/settings-section.json",
+    "https://paneui.dev/r/kbd.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/settings-section/compact.tsx",
+      "content": "import { Kbd, KbdGroup } from \"@/registry/web/ui/kbd\"\nimport { SettingsGroup, SettingsRow, SettingsRowText, SettingsRowTitle } from \"@/registry/web/ui/settings-section\"\n\nconst shortcuts = [\n  { label: \"New chat\", keys: [\"⌘\", \"N\"] },\n  { label: \"Toggle sidebar\", keys: [\"⌘\", \"B\"] },\n  { label: \"Search\", keys: [\"⌘\", \"K\"] },\n]\n\nexport default function SettingsSectionCompact() {\n  return (\n    <SettingsGroup className=\"w-full max-w-md\">\n      {shortcuts.map((s) => (\n        <SettingsRow key={s.label} size=\"sm\">\n          <SettingsRowText>\n            <SettingsRowTitle>{s.label}</SettingsRowTitle>\n          </SettingsRowText>\n          <KbdGroup>\n            {s.keys.map((k) => (\n              <Kbd key={k}>{k}</Kbd>\n            ))}\n          </KbdGroup>\n        </SettingsRow>\n      ))}\n    </SettingsGroup>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/settings-section-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Display",
+    "hidden": true,
+    "variantOf": "settings-section",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

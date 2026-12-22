@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "checkbox-3",
+  "title": "Checkbox 3",
+  "description": "Controlled variant of Checkbox.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/checkbox.json",
+    "https://paneui.dev/r/button.json",
+    "https://paneui.dev/r/label.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/checkbox/controlled.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { Button } from \"@/registry/web/ui/button\"\nimport { Checkbox } from \"@/registry/web/ui/checkbox\"\nimport { Label } from \"@/registry/web/ui/label\"\n\nexport default function CheckboxControlled() {\n  const [accepted, setAccepted] = React.useState(false)\n\n  return (\n    <div className=\"flex max-w-xs flex-col items-start gap-4\">\n      <Label className=\"gap-3\">\n        <Checkbox checked={accepted} onCheckedChange={setAccepted} />\n        I agree to the terms of service\n      </Label>\n      <Button size=\"sm\" disabled={!accepted}>\n        Create account\n      </Button>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/checkbox-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "checkbox",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

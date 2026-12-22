@@ -1,0 +1,33 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "morphing-modal-2",
+  "title": "Morphing Modal 2",
+  "description": "Multi-step Flow variant of Morphing Modal.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/morphing-modal.json",
+    "https://paneui.dev/r/button.json",
+    "https://paneui.dev/r/input.json",
+    "https://paneui.dev/r/label.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/morphing-modal/steps.tsx",
+      "content": "\"use client\";\n\nimport type * as React from \"react\"\n\nimport { CheckIcon } from \"lucide-react\"\nimport { Button } from \"@/registry/web/ui/button\"\nimport { Input } from \"@/registry/web/ui/input\"\nimport { Label } from \"@/registry/web/ui/label\"\nimport {\n  MorphingModal,\n  MorphingModalBack,\n  MorphingModalClose,\n  MorphingModalContent,\n  MorphingModalDescription,\n  MorphingModalFooter,\n  MorphingModalHeader,\n  MorphingModalTitle,\n  MorphingModalTrigger,\n  MorphingModalView,\n  useMorphingModal,\n} from \"@/registry/web/ui/morphing-modal\"\n\nfunction NextButton({ to, children }: { to: string; children: React.ReactNode }) {\n  const { push } = useMorphingModal()\n  return <Button onClick={() => push(to)}>{children}</Button>\n}\n\nexport default function MorphingModalSteps() {\n  return (\n    <MorphingModal defaultView=\"name\">\n      <MorphingModalTrigger render={<Button variant=\"secondary\" />}>Create workspace</MorphingModalTrigger>\n      <MorphingModalContent>\n        <MorphingModalView name=\"name\">\n          <MorphingModalHeader>\n            <MorphingModalTitle>Name your workspace</MorphingModalTitle>\n            <MorphingModalDescription>Step 1 of 2. You can rename it later.</MorphingModalDescription>\n          </MorphingModalHeader>\n          <div className=\"flex flex-col gap-2\">\n            <Label htmlFor=\"workspace-name\">Workspace name</Label>\n            <Input id=\"workspace-name\" defaultValue=\"Acme Design\" />\n          </div>\n          <MorphingModalFooter>\n            <NextButton to=\"url\">Continue</NextButton>\n          </MorphingModalFooter>\n        </MorphingModalView>\n\n        <MorphingModalView name=\"url\">\n          <MorphingModalHeader>\n            <MorphingModalTitle>Pick a URL</MorphingModalTitle>\n            <MorphingModalDescription>Step 2 of 2. Teammates use it to sign in.</MorphingModalDescription>\n          </MorphingModalHeader>\n          <div className=\"flex flex-col gap-2\">\n            <Label htmlFor=\"workspace-url\">URL</Label>\n            <Input id=\"workspace-url\" defaultValue=\"acme-design.app\" />\n          </div>\n          <MorphingModalFooter>\n            <MorphingModalBack />\n            <NextButton to=\"done\">Create workspace</NextButton>\n          </MorphingModalFooter>\n        </MorphingModalView>\n\n        <MorphingModalView name=\"done\">\n          <MorphingModalHeader>\n            <MorphingModalTitle>Workspace ready</MorphingModalTitle>\n            <MorphingModalDescription>Acme Design is live at acme-design.app.</MorphingModalDescription>\n          </MorphingModalHeader>\n          <MorphingModalFooter>\n            <MorphingModalClose render={<Button />}>\n              <CheckIcon data-icon=\"inline-start\" />\n              Done\n            </MorphingModalClose>\n          </MorphingModalFooter>\n        </MorphingModalView>\n      </MorphingModalContent>\n    </MorphingModal>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/morphing-modal-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Overlays",
+    "hidden": true,
+    "variantOf": "morphing-modal",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "file-tree-4",
+  "title": "File Tree 4",
+  "description": "Controlled Expanded variant of File Tree.",
+  "dependencies": [
+    "class-variance-authority",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/file-tree.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/file-tree/controlled-expanded.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { Button } from \"@/registry/web/ui/button\"\nimport { FileTree, FileTreeFile, FileTreeFolder } from \"@/registry/web/ui/file-tree\"\n\nconst ALL = [\"src\", \"src/routes\", \"src/lib\", \"tests\"]\n\nexport default function FileTreeControlledExpanded() {\n  const [expanded, setExpanded] = React.useState<string[]>([\"src\"])\n  return (\n    <div className=\"flex w-72 flex-col gap-2\">\n      <div className=\"flex gap-2\">\n        <Button size=\"xs\" variant=\"secondary\" onClick={() => setExpanded(ALL)}>\n          Expand all\n        </Button>\n        <Button size=\"xs\" variant=\"ghost\" onClick={() => setExpanded([])}>\n          Collapse all\n        </Button>\n      </div>\n      <div>\n        <FileTree label=\"Repository\" expanded={expanded} onExpandedChange={setExpanded}>\n          <FileTreeFolder value=\"src\" name=\"src\">\n            <FileTreeFolder value=\"src/routes\" name=\"routes\">\n              <FileTreeFile value=\"src/routes/index.ts\" name=\"index.ts\" />\n              <FileTreeFile value=\"src/routes/auth.ts\" name=\"auth.ts\" />\n            </FileTreeFolder>\n            <FileTreeFolder value=\"src/lib\" name=\"lib\">\n              <FileTreeFile value=\"src/lib/db.ts\" name=\"db.ts\" />\n            </FileTreeFolder>\n            <FileTreeFile value=\"src/main.ts\" name=\"main.ts\" />\n          </FileTreeFolder>\n          <FileTreeFolder value=\"tests\" name=\"tests\">\n            <FileTreeFile value=\"tests/auth.test.ts\" name=\"auth.test.ts\" />\n          </FileTreeFolder>\n          <FileTreeFile value=\"README.md\" name=\"README.md\" />\n        </FileTree>\n      </div>\n      <p className=\"px-2 text-xs text-muted-foreground tabular-nums\">{expanded.length} folders open</p>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/file-tree-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Layout & Navigation",
+    "hidden": true,
+    "variantOf": "file-tree",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

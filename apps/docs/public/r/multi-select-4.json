@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "multi-select-4",
+  "title": "Multi Select 4",
+  "description": "Controlled variant of Multi Select.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/multi-select.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/multi-select/controlled.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { Button } from \"@/registry/web/ui/button\"\nimport {\n  MultiSelect,\n  MultiSelectContent,\n  MultiSelectEmpty,\n  MultiSelectItem,\n  MultiSelectList,\n  MultiSelectTrigger,\n} from \"@/registry/web/ui/multi-select\"\n\nconst days = [\"Monday\", \"Tuesday\", \"Wednesday\", \"Thursday\", \"Friday\", \"Saturday\", \"Sunday\"]\n\nexport default function MultiSelectControlled() {\n  const [value, setValue] = React.useState<string[]>([\"Monday\", \"Wednesday\", \"Friday\"])\n  return (\n    <div className=\"flex w-80 flex-col gap-3\">\n      <MultiSelect items={days} value={value} onValueChange={setValue}>\n        <MultiSelectTrigger placeholder=\"Workout days\" aria-label=\"Workout days\" />\n        <MultiSelectContent>\n          <MultiSelectEmpty>No day matches that.</MultiSelectEmpty>\n          <MultiSelectList>\n            {(day: string) => (\n              <MultiSelectItem key={day} value={day}>\n                {day}\n              </MultiSelectItem>\n            )}\n          </MultiSelectList>\n        </MultiSelectContent>\n      </MultiSelect>\n      <div className=\"flex items-center justify-between text-sm\">\n        <span className=\"text-muted-foreground tabular-nums\">{value.length} days a week</span>\n        <div className=\"flex gap-2\">\n          <Button size=\"xs\" variant=\"ghost\" onClick={() => setValue(days.slice(0, 5))}>\n            Weekdays\n          </Button>\n          <Button size=\"xs\" variant=\"ghost\" onClick={() => setValue([])}>\n            Clear\n          </Button>\n        </div>\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/multi-select-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "multi-select",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

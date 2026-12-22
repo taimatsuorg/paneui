@@ -7,7 +7,7 @@ import { test } from "node:test"
 import { publishPath, publishSource } from "../src/source.mjs"
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..")
-const manifest = JSON.parse(fs.readFileSync(path.join(root, "packages/registry/registry.json"), "utf8"))
+const manifest = JSON.parse(fs.readFileSync(path.join(root, "packages/registry/registry.generated.json"), "utf8"))
 
 test("all registry sources exist and have portable published paths", () => {
   for (const item of manifest.items) for (const file of item.files ?? []) {
@@ -25,6 +25,22 @@ test("workspace imports become registry aliases without changing item identifier
   assert.equal(publishSource('import { Button } from "@paneui/ui/components/button"'), 'import { Button } from "@/registry/web/ui/button"')
   assert.equal(publishSource('import { XIcon } from "lucide-react"'), 'import { XIcon } from "lucide-react"')
   assert.ok(manifest.items.some((item) => item.name === "button"))
+})
+
+test("documented demos expose numbered one-command install variants", () => {
+  const variants = manifest.items.filter((item) => item.meta?.variantOf)
+  assert.ok(variants.length > 700)
+  assert.ok(manifest.items.some((item) => item.name === "button-1"))
+  assert.ok(manifest.items.some((item) => item.name === "button-2"))
+  const names = new Set()
+  for (const item of variants) {
+    assert.equal(item.meta.hidden, true, `${item.name}: variants stay out of the component catalog`)
+    assert.equal(item.name, `${item.meta.variantOf}-${item.meta.variant}`)
+    assert.equal(names.has(item.name), false, `${item.name}: duplicate variant`)
+    names.add(item.name)
+    assert.equal(item.files[0].target, `components/${item.name}.tsx`)
+    assert.ok(item.registryDependencies.includes(`@paneui/${item.meta.variantOf}`))
+  }
 })
 
 test("published index and item files keep consumer installation targets", () => {

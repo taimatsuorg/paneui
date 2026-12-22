@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "navigation-menu-3",
+  "title": "Navigation Menu 3",
+  "description": "Header Tabs variant of Navigation Menu.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/navigation-menu.json",
+    "https://paneui.dev/r/scroll-area.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/navigation-menu/header-tabs.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { NavigationMenu, NavigationMenuItem, NavigationMenuLink, NavigationMenuList } from \"@/registry/web/ui/navigation-menu\"\nimport { ScrollArea } from \"@/registry/web/ui/scroll-area\"\n\nconst sections = [\"Docs\", \"Components\", \"Templates\", \"Changelog\"]\n\nexport default function NavigationMenuHeaderTabs() {\n  const [current, setCurrent] = React.useState(\"Docs\")\n  return (\n    <div className=\"flex h-12 w-full max-w-xl items-stretch border-b border-border px-2\">\n      <ScrollArea orientation=\"horizontal\" className=\"w-full\" viewportProps={{ \"aria-label\": \"Sections\" }}>\n      <NavigationMenu aria-label=\"Sections\" className=\"h-12\">\n        <NavigationMenuList className=\"h-full items-stretch gap-1\">\n          {sections.map((s) => (\n            <NavigationMenuItem key={s}>\n              <NavigationMenuLink\n                variant=\"tab\"\n                href=\"#\"\n                active={s === current}\n                aria-current={s === current ? \"page\" : undefined}\n                onClick={(e) => {\n                  e.preventDefault()\n                  setCurrent(s)\n                }}\n              >\n                {s}\n              </NavigationMenuLink>\n            </NavigationMenuItem>\n          ))}\n        </NavigationMenuList>\n      </NavigationMenu>\n      </ScrollArea>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/navigation-menu-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Layout & Navigation",
+    "hidden": true,
+    "variantOf": "navigation-menu",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

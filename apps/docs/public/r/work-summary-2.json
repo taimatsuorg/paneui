@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "work-summary-2",
+  "title": "Work Summary 2",
+  "description": "Running variant of Work Summary.",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/work-summary.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/work-summary/running.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { WorkSummary, WorkSummaryStep } from \"@/registry/web/ui/work-summary\"\n\nexport default function WorkSummaryRunning() {\n  const [startedAt] = React.useState(() => Date.now() - 4000)\n  return (\n    <div className=\"w-full max-w-md\">\n      <WorkSummary running startedAt={startedAt} defaultOpen>\n        <WorkSummaryStep kind=\"read\" title=\"Read package.json\" />\n        <WorkSummaryStep kind=\"execute\" title=\"Run pnpm build\" status=\"in_progress\" />\n        <WorkSummaryStep kind=\"edit\" title=\"Edit next.config.ts\" status=\"pending\" />\n      </WorkSummary>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/work-summary-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Agents",
+    "hidden": true,
+    "variantOf": "work-summary",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tabs-3",
+  "title": "Tabs 3",
+  "description": "Disabled variant of Tabs.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/tabs.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/tabs/disabled.tsx",
+      "content": "import { Tabs, TabsList, TabsPanel, TabsTab } from \"@/registry/web/ui/tabs\"\n\nexport default function TabsDisabled() {\n  return (\n    <Tabs defaultValue=\"overview\" className=\"items-center\">\n      <TabsList>\n        <TabsTab value=\"overview\">Overview</TabsTab>\n        <TabsTab value=\"billing\">Billing</TabsTab>\n        <TabsTab value=\"audit\" disabled>\n          Audit log\n        </TabsTab>\n      </TabsList>\n      <TabsPanel value=\"overview\" className=\"text-sm text-muted-foreground\">\n        Members, storage and recent activity.\n      </TabsPanel>\n      <TabsPanel value=\"billing\" className=\"text-sm text-muted-foreground\">\n        Invoices and the card on file.\n      </TabsPanel>\n      <TabsPanel value=\"audit\" className=\"text-sm text-muted-foreground\">\n        Available on the Business plan.\n      </TabsPanel>\n    </Tabs>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/tabs-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Layout & Navigation",
+    "hidden": true,
+    "variantOf": "tabs",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

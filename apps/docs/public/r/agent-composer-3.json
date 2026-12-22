@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "agent-composer-3",
+  "title": "Agent Composer 3",
+  "description": "Labels and Input Props variant of Agent Composer.",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/agent-composer.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/agent-composer/labels.tsx",
+      "content": "\"use client\";\n\nimport { AgentComposer } from \"@/registry/web/blocks/agent-composer/agent-composer\"\n\nexport default function AgentComposerLabels() {\n  return (\n    <div className=\"w-full max-w-xl\">\n      <AgentComposer\n        placeholder=\"问点什么\"\n        labels={{ send: \"发送\", stop: \"停止\", input: \"消息\", attach: \"添加文件\" }}\n        inputProps={{ id: \"chat-input\", name: \"message\", enterKeyHint: \"send\" }}\n        onAttach={() => undefined}\n      />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/agent-composer-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Agents",
+    "hidden": true,
+    "variantOf": "agent-composer",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

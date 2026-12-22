@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "file-diff-6",
+  "title": "File Diff 6",
+  "description": "Controlled variant of File Diff.",
+  "dependencies": [
+    "@base-ui/react",
+    "@pierre/diffs",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/file-diff.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/file-diff/controlled.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { Button } from \"@/registry/web/ui/button\"\nimport { FileDiff } from \"@/registry/web/ui/file-diff\"\n\nconst FILES = [\n  { filename: \"app/layout.tsx\", diff: '@@ -3,3 +3,3 @@\\n export const metadata = {\\n-  title: \"Trips\",\\n+  title: \"Trips · Planner\",\\n }\\n' },\n  { filename: \"styles/globals.css\", diff: \"@@ -10,2 +10,3 @@\\n body {\\n+  text-rendering: optimizeLegibility;\\n }\\n\" },\n]\n\nexport default function FileDiffControlled() {\n  const [open, setOpen] = React.useState<Record<string, boolean>>({})\n  const allOpen = FILES.every((f) => open[f.filename])\n  return (\n    <div className=\"flex w-full max-w-xl flex-col gap-3\">\n      <Button\n        size=\"sm\"\n        variant=\"secondary\"\n        className=\"self-end\"\n        onClick={() => setOpen(Object.fromEntries(FILES.map((f) => [f.filename, !allOpen])))}\n      >\n        {allOpen ? \"Collapse all\" : \"Expand all\"}\n      </Button>\n      {FILES.map((f) => (\n        <FileDiff\n          key={f.filename}\n          filename={f.filename}\n          diff={f.diff}\n          open={open[f.filename] ?? false}\n          onOpenChange={(next) => setOpen((o) => ({ ...o, [f.filename]: next }))}\n        />\n      ))}\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/file-diff-6.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Agents",
+    "hidden": true,
+    "variantOf": "file-diff",
+    "variant": 6
+  },
+  "type": "registry:block"
+}

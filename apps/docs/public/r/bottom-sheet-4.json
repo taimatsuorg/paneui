@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "bottom-sheet-4",
+  "title": "Bottom Sheet 4",
+  "description": "Non-dismissible variant of Bottom Sheet.",
+  "dependencies": [
+    "@base-ui/react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/bottom-sheet.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/bottom-sheet/non-dismissible.tsx",
+      "content": "import { Button } from \"@/registry/web/ui/button\"\nimport {\n  BottomSheet,\n  BottomSheetBody,\n  BottomSheetClose,\n  BottomSheetContent,\n  BottomSheetDescription,\n  BottomSheetFooter,\n  BottomSheetHeader,\n  BottomSheetTitle,\n  BottomSheetTrigger,\n} from \"@/registry/web/ui/bottom-sheet\"\n\nexport default function BottomSheetNonDismissible() {\n  return (\n    <BottomSheet snapPoints={[0.45]} dismissible={false}>\n      <BottomSheetTrigger render={<Button variant=\"secondary\" />}>Confirm booking</BottomSheetTrigger>\n      <BottomSheetContent>\n        <BottomSheetHeader>\n          <BottomSheetTitle>Book Hotel Gion for 3 nights?</BottomSheetTitle>\n          <BottomSheetDescription>Nov 12–15 · $420 total · free cancellation until Nov 10.</BottomSheetDescription>\n        </BottomSheetHeader>\n        <BottomSheetBody className=\"text-muted-foreground\">\n          Dragging down, Esc and the backdrop won&apos;t close this sheet. Pick an answer.\n        </BottomSheetBody>\n        <BottomSheetFooter>\n          <BottomSheetClose render={<Button variant=\"ghost\" />}>Cancel</BottomSheetClose>\n          <BottomSheetClose render={<Button />}>Book</BottomSheetClose>\n        </BottomSheetFooter>\n      </BottomSheetContent>\n    </BottomSheet>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/bottom-sheet-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Overlays",
+    "hidden": true,
+    "variantOf": "bottom-sheet",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

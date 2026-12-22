@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "otp-input-1",
+  "title": "OTP Input 1",
+  "description": "Default variant of OTP Input.",
+  "dependencies": [
+    "@base-ui/react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/otp-input.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/otp-input-demo.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { OTPInput, type OTPStatus } from \"@/registry/web/blocks/otp-input/otp-input\"\n\nconst CODE = \"246810\"\n\nexport default function OTPInputDemo() {\n  const [value, setValue] = React.useState(\"\")\n  const [status, setStatus] = React.useState<OTPStatus>(\"idle\")\n\n  return (\n    <OTPInput\n      label=\"Verification code\"\n      hint={`Sent to ••• 4821. Try ${CODE}.`}\n      errorMessage=\"That code didn't match. Check the SMS and try again.\"\n      successMessage=\"Verified. Signing you in…\"\n      groupSize={3}\n      value={value}\n      status={status}\n      onValueChange={(next) => {\n        setValue(next)\n        if (status !== \"idle\") setStatus(\"idle\")\n      }}\n      onValueComplete={(code) => setStatus(code === CODE ? \"success\" : \"error\")}\n    />\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/otp-input-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Interactive",
+    "hidden": true,
+    "variantOf": "otp-input",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

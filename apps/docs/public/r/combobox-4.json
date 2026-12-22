@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "combobox-4",
+  "title": "Combobox 4",
+  "description": "Input Options variant of Combobox.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/combobox.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/combobox/input-options.tsx",
+      "content": "\"use client\";\n\nimport {\n  Combobox,\n  ComboboxContent,\n  ComboboxEmpty,\n  ComboboxInput,\n  ComboboxItem,\n  ComboboxList,\n} from \"@/registry/web/ui/combobox\"\n\nconst cities = [\"Amsterdam\", \"Barcelona\", \"Copenhagen\", \"Dublin\", \"Edinburgh\", \"Florence\"]\n\nexport default function ComboboxInputOptions() {\n  return (\n    <div className=\"w-64\">\n      <Combobox items={cities}>\n        <ComboboxInput\n          showSearchIcon={false}\n          showTrigger={false}\n          placeholder=\"Type a city\"\n          aria-label=\"City\"\n        />\n        <ComboboxContent>\n          <ComboboxEmpty>No city matches that.</ComboboxEmpty>\n          <ComboboxList>\n            {(city: string) => (\n              <ComboboxItem key={city} value={city}>\n                {city}\n              </ComboboxItem>\n            )}\n          </ComboboxList>\n        </ComboboxContent>\n      </Combobox>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/combobox-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "combobox",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

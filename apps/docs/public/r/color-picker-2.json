@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "color-picker-2",
+  "title": "Color Picker 2",
+  "description": "With Alpha variant of Color Picker.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/color-picker.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/color-picker/with-alpha.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport {\n  ColorPicker,\n  ColorPickerAlpha,\n  ColorPickerArea,\n  ColorPickerContent,\n  ColorPickerHexInput,\n  ColorPickerHue,\n  ColorPickerSwatch,\n  ColorPickerTrigger,\n} from \"@/registry/web/ui/color-picker\"\n\nexport default function ColorPickerWithAlpha() {\n  const [color, setColor] = React.useState(\"#0ea5e980\")\n\n  return (\n    <div className=\"flex flex-col items-center gap-2\">\n      <ColorPicker alpha value={color} onValueChange={setColor}>\n        <ColorPickerTrigger />\n        <ColorPickerContent>\n          <ColorPickerArea />\n          <ColorPickerHue />\n          <ColorPickerAlpha />\n          <div className=\"flex items-center gap-2\">\n            <ColorPickerSwatch />\n            <ColorPickerHexInput />\n          </div>\n        </ColorPickerContent>\n      </ColorPicker>\n      <p className=\"text-xs text-muted-foreground\">Overlay tint · 8-digit hex when opacity is below 100%</p>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/color-picker-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "color-picker",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

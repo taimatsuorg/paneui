@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "multi-select-3",
+  "title": "Multi Select 3",
+  "description": "Object Values variant of Multi Select.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/multi-select.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/multi-select/objects.tsx",
+      "content": "\"use client\";\n\nimport {\n  MultiSelect,\n  MultiSelectContent,\n  MultiSelectEmpty,\n  MultiSelectItem,\n  MultiSelectList,\n  MultiSelectTrigger,\n} from \"@/registry/web/ui/multi-select\"\n\ntype Person = { id: string; name: string; email: string }\n\nconst people: Person[] = [\n  { id: \"u1\", name: \"Aiko Tanaka\", email: \"aiko@studio.jp\" },\n  { id: \"u2\", name: \"Daniel Ortiz\", email: \"daniel@ortiz.dev\" },\n  { id: \"u3\", name: \"Mei Chen\", email: \"mei@lumen.app\" },\n  { id: \"u4\", name: \"Priya Nair\", email: \"priya@northwind.io\" },\n]\n\nexport default function MultiSelectObjects() {\n  return (\n    <div className=\"w-80\">\n      <MultiSelect<Person> items={people} defaultValue={[people[2]]} itemToStringLabel={(p) => p.name}>\n        <MultiSelectTrigger\n          placeholder=\"Invite people\"\n          aria-label=\"Invitees\"\n          renderChip={(p: Person) => p.name.split(\" \")[0]}\n          getKey={(p: Person) => p.id}\n        />\n        <MultiSelectContent>\n          <MultiSelectEmpty>No one by that name.</MultiSelectEmpty>\n          <MultiSelectList>\n            {(p: Person) => (\n              <MultiSelectItem key={p.id} value={p}>\n                <span className=\"flex flex-col\">\n                  <span>{p.name}</span>\n                </span>\n                <span className=\"ml-auto text-xs text-muted-foreground\">{p.email}</span>\n              </MultiSelectItem>\n            )}\n          </MultiSelectList>\n        </MultiSelectContent>\n      </MultiSelect>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/multi-select-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "multi-select",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

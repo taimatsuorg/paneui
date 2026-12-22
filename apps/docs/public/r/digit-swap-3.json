@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "digit-swap-3",
+  "title": "Digit Swap 3",
+  "description": "Odometer variant of Digit Swap.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/digit-swap.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/digit-swap/odometer.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { Button } from \"@/registry/web/ui/button\"\nimport { DigitSwap } from \"@/registry/web/ui/digit-swap\"\n\nexport default function DigitSwapOdometer() {\n  const [views, setViews] = React.useState(9_996)\n\n  return (\n    <div className=\"flex flex-col items-center gap-4\">\n      <div className=\"flex flex-col items-center gap-1\">\n        <DigitSwap value={views.toLocaleString(\"en-US\")} staggerFrom=\"end\" stagger={0.04} className=\"font-mono text-3xl font-semibold\" />\n        <span className=\"text-xs text-muted-foreground\">page views</span>\n      </div>\n      <Button variant=\"secondary\" size=\"sm\" onClick={() => setViews((v) => v + 1)}>\n        Add a view\n      </Button>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/digit-swap-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Text & Motion",
+    "hidden": true,
+    "variantOf": "digit-swap",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

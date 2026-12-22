@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "action-swap-roll-4",
+  "title": "Action Swap Roll 4",
+  "description": "Controlled variant of Action Swap Roll.",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/action-swap-roll.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/action-swap-roll/controlled.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { CheckIcon, LoaderIcon, SendIcon } from \"lucide-react\"\nimport { ActionSwapRollButton } from \"@/registry/web/ui/action-swap-roll\"\n\nexport default function ActionSwapRollControlled() {\n  const [status, setStatus] = React.useState(\"draft\")\n  const timers = React.useRef<number[]>([])\n  React.useEffect(() => () => timers.current.forEach(clearTimeout), [])\n  return (\n    <ActionSwapRollButton\n      cycle={false}\n      value={status}\n      disabled={status === \"sending\"}\n      onClick={() => {\n        if (status !== \"draft\") return\n        setStatus(\"sending\")\n        timers.current.push(\n          window.setTimeout(() => setStatus(\"sent\"), 1400),\n          window.setTimeout(() => setStatus(\"draft\"), 3000)\n        )\n      }}\n      items={[\n        { value: \"draft\", label: \"Send reply\", icon: <SendIcon className=\"rtl:-scale-x-100\" /> },\n        { value: \"sending\", label: \"Sending\", icon: <LoaderIcon className=\"animate-spin motion-reduce:animate-none\" /> },\n        { value: \"sent\", label: \"Reply sent\", icon: <CheckIcon /> },\n      ]}\n    />\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/action-swap-roll-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "action-swap-roll",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "label-4",
+  "title": "Label 4",
+  "description": "Disabled variant of Label.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://paneui.dev/r/label.json",
+    "https://paneui.dev/r/checkbox.json",
+    "https://paneui.dev/r/input.json",
+    "https://paneui.dev/r/switch.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/label/disabled.tsx",
+      "content": "import { Checkbox } from \"@/registry/web/ui/checkbox\"\nimport { Input } from \"@/registry/web/ui/input\"\nimport { Label } from \"@/registry/web/ui/label\"\nimport { Switch } from \"@/registry/web/ui/switch\"\n\nexport default function LabelDisabled() {\n  return (\n    <div className=\"flex w-full max-w-xs flex-col gap-5\">\n      <Label className=\"gap-3 font-normal\">\n        <Checkbox disabled defaultChecked />\n        Sync contacts (managed by your admin)\n      </Label>\n      <div className=\"flex items-center gap-3\">\n        <Switch id=\"label-disabled-switch\" disabled />\n        <Label htmlFor=\"label-disabled-switch\">Beta features</Label>\n      </div>\n      <div data-disabled=\"true\" className=\"group flex flex-col gap-2\">\n        <Label htmlFor=\"label-disabled-input\">Billing email</Label>\n        <Input id=\"label-disabled-input\" disabled defaultValue=\"billing@example.com\" />\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/label-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "label",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

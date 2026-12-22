@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "simple-table-8",
+  "title": "Simple Table 8",
+  "description": "RTL variant of Simple Table.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://paneui.dev/r/simple-table.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/simple-table/rtl.tsx",
+      "content": "import {\n  SimpleTable,\n  SimpleTableBody,\n  SimpleTableCell,\n  SimpleTableHead,\n  SimpleTableHeader,\n  SimpleTableRow,\n} from \"@/registry/web/ui/simple-table\"\n\nconst rows = [\n  { name: \"size\", use: \"الارتفاع والحشو\" },\n  { name: \"variant\", use: \"مدى بروز الزر\" },\n]\n\nexport default function SimpleTableRtl() {\n  return (\n    <div dir=\"rtl\" className=\"w-full max-w-md\">\n      <SimpleTable>\n        <SimpleTableHeader>\n          <SimpleTableRow>\n            <SimpleTableHead>الخاصية</SimpleTableHead>\n            <SimpleTableHead>الاستخدام</SimpleTableHead>\n          </SimpleTableRow>\n        </SimpleTableHeader>\n        <SimpleTableBody>\n          {rows.map((r) => (\n            <SimpleTableRow key={r.name}>\n              <SimpleTableCell variant=\"code\">{r.name}</SimpleTableCell>\n              <SimpleTableCell>{r.use}</SimpleTableCell>\n            </SimpleTableRow>\n          ))}\n        </SimpleTableBody>\n      </SimpleTable>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/simple-table-8.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Data",
+    "hidden": true,
+    "variantOf": "simple-table",
+    "variant": 8
+  },
+  "type": "registry:block"
+}

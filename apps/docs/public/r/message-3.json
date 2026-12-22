@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "message-3",
+  "title": "Message 3",
+  "description": "Avatars variant of Message.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/message.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/message/avatars.tsx",
+      "content": "import { BotIcon } from \"lucide-react\"\nimport { Message, MessageAvatar, MessageBubble, MessageContent, MessageHeader, MessageList } from \"@/registry/web/ui/message\"\n\nexport default function MessageAvatars() {\n  return (\n    <MessageList className=\"max-w-lg\">\n      <Message from=\"user\">\n        <MessageAvatar>QW</MessageAvatar>\n        <MessageContent>\n          <MessageBubble tone=\"primary\">Is the dentist still at 10 tomorrow?</MessageBubble>\n        </MessageContent>\n      </Message>\n      <Message from=\"assistant\">\n        <MessageAvatar>\n          <BotIcon />\n        </MessageAvatar>\n        <MessageContent>\n          <MessageHeader>Hark</MessageHeader>\n          <MessageBubble>Yes, 10:00 with Dr. Lin.</MessageBubble>\n        </MessageContent>\n      </Message>\n      <Message from=\"assistant\">\n        <MessageAvatar placeholder />\n        <MessageContent>\n          <MessageBubble>I’ll remind you at 9:15 so you can leave on time.</MessageBubble>\n        </MessageContent>\n      </Message>\n    </MessageList>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/message-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Chat & Messaging",
+    "hidden": true,
+    "variantOf": "message",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

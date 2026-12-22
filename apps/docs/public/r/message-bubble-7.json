@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "message-bubble-7",
+  "title": "Message Bubble 7",
+  "description": "Collapsible variant of Message Bubble.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/message-bubble.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/message-bubble/collapsible.tsx",
+      "content": "import { MessageBubble, MessageBubbleCollapsible } from \"@/registry/web/ui/message-bubble\"\n\nexport default function MessageBubbleCollapsibleExample() {\n  return (\n    <div className=\"flex w-full max-w-md flex-col gap-3\">\n      <MessageBubble tone=\"primary\" align=\"end\">\n        <MessageBubbleCollapsible collapsedHeight={48} moreLabel=\"Read all\" lessLabel=\"Collapse\">\n          Here is the full packing list: passport, rail pass, two power adapters, the blue rain jacket, walking shoes,\n          medication for the week, a paper copy of the hotel booking, and the camera charger that lives in the desk\n          drawer.\n        </MessageBubbleCollapsible>\n      </MessageBubble>\n      <MessageBubble>\n        <MessageBubbleCollapsible collapsedHeight={48} defaultExpanded>\n          Got it. I added everything to your Trip checklist and set a reminder the night before you leave so you can tick\n          things off as you pack.\n        </MessageBubbleCollapsible>\n      </MessageBubble>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/message-bubble-7.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Chat & Messaging",
+    "hidden": true,
+    "variantOf": "message-bubble",
+    "variant": 7
+  },
+  "type": "registry:block"
+}

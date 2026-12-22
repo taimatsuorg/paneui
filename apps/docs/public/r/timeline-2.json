@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "timeline-2",
+  "title": "Timeline 2",
+  "description": "Cards variant of Timeline.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/timeline.json",
+    "https://paneui.dev/r/card.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/timeline/cards.tsx",
+      "content": "\"use client\";\n\nimport { Card, CardContent } from \"@/registry/web/ui/card\"\nimport { Timeline, TimelineDescription, TimelineItem, TimelineTitle } from \"@/registry/web/ui/timeline\"\n\nexport default function TimelineCards() {\n  return (\n    <Timeline className=\"w-full max-w-md\">\n      <TimelineItem time=\"Mon\" timeDetail=\"Oct 12\" tone=\"success\">\n        <Card size=\"sm\">\n          <CardContent>\n            <TimelineTitle>Deployed v2.4</TimelineTitle>\n            <TimelineDescription>All checks passed.</TimelineDescription>\n          </CardContent>\n        </Card>\n      </TimelineItem>\n      <TimelineItem time=\"Wed\" timeDetail=\"Oct 14\" tone=\"destructive\">\n        <Card size=\"sm\">\n          <CardContent>\n            <TimelineTitle>Rollback</TimelineTitle>\n            <TimelineDescription>Login errors on Safari.</TimelineDescription>\n          </CardContent>\n        </Card>\n      </TimelineItem>\n      <TimelineItem time=\"Fri\" timeDetail=\"Oct 16\" tone=\"primary\">\n        <Card size=\"sm\">\n          <CardContent>\n            <TimelineTitle>Deploy v2.5</TimelineTitle>\n            <TimelineDescription>Scheduled for 10:00.</TimelineDescription>\n          </CardContent>\n        </Card>\n      </TimelineItem>\n    </Timeline>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/timeline-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Display",
+    "hidden": true,
+    "variantOf": "timeline",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

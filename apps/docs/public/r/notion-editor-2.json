@@ -1,0 +1,50 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "notion-editor-2",
+  "title": "Block Editor 2",
+  "description": "Controlled MDX variant of Block Editor.",
+  "dependencies": [
+    "@base-ui/react",
+    "@floating-ui/dom",
+    "@tiptap/core",
+    "@tiptap/extension-code-block-lowlight",
+    "@tiptap/extension-details",
+    "@tiptap/extension-highlight",
+    "@tiptap/extension-image",
+    "@tiptap/extension-list",
+    "@tiptap/extension-table",
+    "@tiptap/extension-text-style",
+    "@tiptap/extensions",
+    "@tiptap/pm",
+    "@tiptap/react",
+    "@tiptap/starter-kit",
+    "@tiptap/suggestion",
+    "lowlight",
+    "lucide-react",
+    "mdast-util-mdx",
+    "remark-gfm",
+    "remark-mdx",
+    "remark-parse",
+    "remark-stringify",
+    "unified"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/notion-editor.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/notion-editor/controlled-mdx.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { NotionEditor } from \"@/registry/web/blocks/notion-editor/notion-editor\"\n\nexport default function NotionEditorControlledMdx() {\n  const [mdx, setMdx] = React.useState(\"# Draft\\n\\nEdit on the left, the MDX updates on the right.\\n\\n- [ ] try a **bold** word\\n\")\n  return (\n    <div className=\"grid w-full max-w-4xl gap-3 md:grid-cols-2\">\n      <NotionEditor value={mdx} onChange={setMdx} className=\"h-80\" contentClassName=\"py-6\" />\n      <pre className=\"h-80 overflow-auto rounded-compact bg-code p-4 font-mono text-xs leading-relaxed whitespace-pre-wrap shadow-raised\">{mdx}</pre>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/notion-editor-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Editors & Terminal",
+    "hidden": true,
+    "variantOf": "notion-editor",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "select-3",
+  "title": "Select 3",
+  "description": "Sizes variant of Select.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/select.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/select/sizes.tsx",
+      "content": "import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from \"@/registry/web/ui/select\"\n\nconst rows = [\n  { value: \"10\", label: \"10 rows\" },\n  { value: \"25\", label: \"25 rows\" },\n  { value: \"50\", label: \"50 rows\" },\n]\n\nexport default function SelectSizes() {\n  return (\n    <div className=\"flex flex-wrap items-center justify-center gap-3\">\n      {([\"xs\", \"sm\", \"default\", \"lg\"] as const).map((size) => (\n        <Select key={size} size={size} items={rows} defaultValue=\"25\">\n          <SelectTrigger className=\"w-auto\" aria-label={`Rows (${size})`}>\n            <SelectValue />\n          </SelectTrigger>\n          <SelectContent>\n            {rows.map((r) => (\n              <SelectItem key={r.value} value={r.value}>\n                {r.label}\n              </SelectItem>\n            ))}\n          </SelectContent>\n        </Select>\n      ))}\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/select-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "select",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

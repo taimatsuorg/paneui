@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tab-bar-2",
+  "title": "Tab Bar 2",
+  "description": "Links variant of Tab Bar.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/tab-bar.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/tab-bar/links.tsx",
+      "content": "\"use client\";\n\nimport { BellIcon, HomeIcon, InboxIcon, UserIcon } from \"lucide-react\"\nimport { TabBar, TabBarItem } from \"@/registry/web/ui/tab-bar\"\n\nexport default function TabBarLinks() {\n  return (\n    <div className=\"w-80 overflow-hidden rounded-shell shadow-raised\">\n      <TabBar>\n        <TabBarItem icon={<HomeIcon />} activeIcon={<HomeIcon className=\"fill-current\" />} label=\"Home\" active render={<a href=\"#home\" />} />\n        <TabBarItem icon={<InboxIcon />} activeIcon={<InboxIcon className=\"fill-current\" />} label=\"Inbox\" badge render={<a href=\"#inbox\" />} />\n        <TabBarItem icon={<BellIcon />} activeIcon={<BellIcon className=\"fill-current\" />} label=\"Alerts\" badge={128} render={<a href=\"#alerts\" />} />\n        <TabBarItem icon={<UserIcon />} activeIcon={<UserIcon className=\"fill-current\" />} label=\"Profile\" render={<a href=\"#profile\" />} />\n      </TabBar>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/tab-bar-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Layout & Navigation",
+    "hidden": true,
+    "variantOf": "tab-bar",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

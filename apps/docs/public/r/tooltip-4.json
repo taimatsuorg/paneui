@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tooltip-4",
+  "title": "Tooltip 4",
+  "description": "With Icon variant of Tooltip.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/tooltip.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/tooltip/with-icon.tsx",
+      "content": "import { InfoIcon, LockIcon } from \"lucide-react\"\nimport { Tooltip, TooltipContent, TooltipTrigger } from \"@/registry/web/ui/tooltip\"\n\nexport default function TooltipWithIcon() {\n  return (\n    <p className=\"max-w-sm text-center text-sm text-pretty text-muted-foreground\">\n      Your API key is stored{\" \"}\n      <Tooltip>\n        <TooltipTrigger render={<span tabIndex={0} />}>\n          <span className=\"inline-flex items-center gap-1 font-medium text-foreground underline decoration-border underline-offset-4\">\n            encrypted\n            <InfoIcon size={14} className=\"text-muted-foreground\" />\n          </span>\n        </TooltipTrigger>\n        <TooltipContent>\n          <LockIcon size={14} />\n          AES-256 at rest, never logged\n        </TooltipContent>\n      </Tooltip>{\" \"}\n      and only used for requests you start.\n    </p>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/tooltip-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Overlays",
+    "hidden": true,
+    "variantOf": "tooltip",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "donut-chart-2",
+  "title": "Donut Chart 2",
+  "description": "Legend Below variant of Donut Chart.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/donut-chart.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/donut-chart/legend-bottom.tsx",
+      "content": "\"use client\";\n\nimport { DonutChart } from \"@/registry/web/ui/donut-chart\"\n\nconst segments = [\n  { id: \"ios\", label: \"iOS\", value: 5820 },\n  { id: \"android\", label: \"Android\", value: 4310 },\n  { id: \"web\", label: \"Web\", value: 2140 },\n]\n\nexport default function DonutChartLegendBottom() {\n  return (\n    <div className=\"w-full max-w-xs\">\n      <DonutChart\n        segments={segments}\n        legendPosition=\"bottom\"\n        totalLabel=\"Sessions\"\n        label=\"Sessions by platform\"\n        maxSize={200}\n      />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/donut-chart-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Charts",
+    "group": "Distribution",
+    "hidden": true,
+    "variantOf": "donut-chart",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

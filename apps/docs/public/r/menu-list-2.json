@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "menu-list-2",
+  "title": "Menu List 2",
+  "description": "Plain variant of Menu List.",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/menu-list.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/menu-list/plain.tsx",
+      "content": "\"use client\";\n\nimport { MenuList, MenuListItem, MenuListSeparator } from \"@/registry/web/ui/menu-list\"\n\nexport default function MenuListPlain() {\n  return (\n    <div className=\"frame-xl frame-p-1 w-48 bg-card shadow-raised\">\n      <MenuList variant=\"plain\" tabIndex={0} aria-label=\"Sort\">\n        <MenuListItem value=\"newest\">Newest first</MenuListItem>\n        <MenuListItem value=\"oldest\">Oldest first</MenuListItem>\n        <MenuListSeparator />\n        <MenuListItem value=\"name\">Name A–Z</MenuListItem>\n        <MenuListItem value=\"size\" disabled>\n          Size (soon)\n        </MenuListItem>\n      </MenuList>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/menu-list-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Overlays",
+    "hidden": true,
+    "variantOf": "menu-list",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

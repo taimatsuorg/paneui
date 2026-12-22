@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "image-generation-4",
+  "title": "Image Generation 4",
+  "description": "Aspect Ratio variant of Image Generation.",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/image-generation.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/image-generation/aspect-ratio.tsx",
+      "content": "import { ImageGeneration } from \"@/registry/web/ui/image-generation\"\n\nexport default function ImageGenerationAspectRatio() {\n  return (\n    <div className=\"flex w-full max-w-xl items-start gap-4\">\n      <ImageGeneration status=\"complete\" aspectRatio=\"3 / 4\" meta=\"768 × 1024 · portrait\" className=\"flex-1\">\n        <div className=\"bg-linear-to-b from-primary/70 to-success/60\" />\n      </ImageGeneration>\n      <ImageGeneration status=\"refining\" progress={0.8} aspectRatio=\"16 / 9\" meta=\"1792 × 1024 · wide\" className=\"flex-1\">\n        <div className=\"bg-linear-to-r from-warning/70 to-destructive/60\" />\n      </ImageGeneration>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/image-generation-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Agents",
+    "hidden": true,
+    "variantOf": "image-generation",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

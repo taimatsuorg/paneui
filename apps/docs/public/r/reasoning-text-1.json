@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "reasoning-text-1",
+  "title": "Reasoning Text 1",
+  "description": "Default variant of Reasoning Text.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/reasoning-text.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/reasoning-text-demo.tsx",
+      "content": "import { ReasoningText } from \"@/registry/web/ui/reasoning-text\"\n\nexport default function ReasoningTextDemo() {\n  return (\n    <div className=\"flex flex-col gap-4\">\n      <ReasoningText phrases={[\"Thinking\", \"Reading your calendar\", \"Comparing three options\", \"Drafting a reply\"]} />\n      <ReasoningText spinner=\"dots\" phrases={[\"Searching the web\", \"Reading 6 sources\", \"Checking the dates\"]} />\n      <ReasoningText spinner=\"line\" phrases={[\"Indexing repo\", \"Tracing the failure\", \"Patching formatDate\"]} />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/reasoning-text-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Agents",
+    "hidden": true,
+    "variantOf": "reasoning-text",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

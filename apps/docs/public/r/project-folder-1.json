@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "project-folder-1",
+  "title": "Project Folder 1",
+  "description": "Default variant of Project Folder.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/project-folder.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/project-folder-demo.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { ProjectFolder, type ProjectFolderFile } from \"@/registry/web/blocks/project-folder/project-folder\"\n\nfunction Doc({ hue, lines = 5 }: { hue: number; lines?: number }) {\n  return (\n    <span className=\"flex size-full flex-col gap-1.5 bg-muted p-2.5\">\n      <span className=\"h-2 w-3/5 rounded-full\" style={{ background: `oklch(0.65 0.14 ${hue})` }} />\n      {Array.from({ length: lines }, (_, i) => (\n        <span key={i} className=\"h-1 rounded-full bg-foreground/15\" style={{ width: `${92 - ((i * 23) % 40)}%` }} />\n      ))}\n      <span className=\"mt-auto h-8 rounded-control-md\" style={{ background: `oklch(0.8 0.08 ${hue} / 0.6)` }} />\n    </span>\n  )\n}\n\nfunction Art({ hue }: { hue: number }) {\n  return (\n    <span\n      className=\"block size-full\"\n      style={{\n        backgroundImage: `radial-gradient(circle at 30% 25%, oklch(0.95 0.05 ${hue}), transparent 50%), linear-gradient(150deg, oklch(0.75 0.13 ${hue}), oklch(0.5 0.16 ${(hue + 70) % 360}))`,\n      }}\n    />\n  )\n}\n\nfunction Palette() {\n  return (\n    <span className=\"grid size-full grid-rows-4\">\n      {[25, 70, 160, 250].map((h) => (\n        <span key={h} style={{ background: `oklch(0.7 0.14 ${h})` }} />\n      ))}\n    </span>\n  )\n}\n\nconst files: ProjectFolderFile[] = [\n  { id: \"brief\", name: \"Creative brief.pdf\", meta: \"PDF · 840 KB\", content: <Doc hue={250} /> },\n  { id: \"mood\", name: \"Moodboard.png\", meta: \"PNG · 6.1 MB\", content: <Art hue={30} /> },\n  { id: \"palette\", name: \"Palette v3.ase\", meta: \"Swatches · 12 KB\", content: <Palette /> },\n  { id: \"hero\", name: \"Hero shot.jpg\", meta: \"JPG · 3.8 MB\", content: <Art hue={200} /> },\n  { id: \"deck\", name: \"Launch deck.key\", meta: \"Keynote · 22 MB\", content: <Doc hue={150} lines={3} /> },\n  { id: \"type\", name: \"Type specimen.pdf\", meta: \"PDF · 1.2 MB\", content: <Doc hue={320} lines={6} /> },\n  { id: \"logo\", name: \"Logo lockups.svg\", meta: \"SVG · 64 KB\", content: <Art hue={280} /> },\n  { id: \"invoice\", name: \"Studio invoice.pdf\", meta: \"PDF · 96 KB\", content: <Doc hue={90} lines={4} /> },\n]\n\nexport default function ProjectFolderDemo() {\n  const [picked, setPicked] = React.useState<string | null>(null)\n  return (\n    <div className=\"flex flex-col items-center gap-4 pt-10\">\n      <ProjectFolder\n        title=\"Spring rebrand\"\n        description=\"Updated 2h ago\"\n        files={files}\n        onFileSelect={(f) => setPicked(f.name)}\n      />\n      <p className=\"text-xs text-muted-foreground\">\n        {picked ? `Opened ${picked}` : \"Hover to peek, click to open the folder\"}\n      </p>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/project-folder-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Workspace & Files",
+    "hidden": true,
+    "variantOf": "project-folder",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

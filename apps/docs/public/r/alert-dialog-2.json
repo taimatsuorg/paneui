@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "alert-dialog-2",
+  "title": "Alert Dialog 2",
+  "description": "Small variant of Alert Dialog.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/alert-dialog.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/alert-dialog/small.tsx",
+      "content": "import { LogOutIcon } from \"lucide-react\"\nimport {\n  AlertDialog,\n  AlertDialogAction,\n  AlertDialogCancel,\n  AlertDialogContent,\n  AlertDialogDescription,\n  AlertDialogFooter,\n  AlertDialogHeader,\n  AlertDialogMedia,\n  AlertDialogTitle,\n  AlertDialogTrigger,\n} from \"@/registry/web/ui/alert-dialog\"\nimport { Button } from \"@/registry/web/ui/button\"\n\nexport default function AlertDialogSmall() {\n  return (\n    <AlertDialog>\n      <AlertDialogTrigger render={<Button variant=\"secondary\" />}>Sign out</AlertDialogTrigger>\n      <AlertDialogContent size=\"sm\">\n        <AlertDialogHeader>\n          <AlertDialogMedia>\n            <LogOutIcon className=\"size-6 shrink-0 text-muted-foreground rtl:-scale-x-100\" />\n          </AlertDialogMedia>\n          <AlertDialogTitle>Sign out of all devices?</AlertDialogTitle>\n          <AlertDialogDescription>You’ll need your password to sign back in.</AlertDialogDescription>\n        </AlertDialogHeader>\n        <AlertDialogFooter>\n          <AlertDialogCancel>Cancel</AlertDialogCancel>\n          <AlertDialogAction>Sign out</AlertDialogAction>\n        </AlertDialogFooter>\n      </AlertDialogContent>\n    </AlertDialog>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/alert-dialog-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Overlays",
+    "hidden": true,
+    "variantOf": "alert-dialog",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

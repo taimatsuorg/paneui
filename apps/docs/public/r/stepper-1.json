@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stepper-1",
+  "title": "Stepper 1",
+  "description": "Default variant of Stepper.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/stepper.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/stepper-demo.tsx",
+      "content": "import { Stepper } from \"@/registry/web/ui/stepper\"\n\nexport default function StepperDemo() {\n  return (\n    <div className=\"flex flex-col gap-4\">\n      <div className=\"flex items-center justify-between gap-8\">\n        <div className=\"flex flex-col gap-1\">\n          <span className=\"text-sm font-medium\">Guests</span>\n          <span className=\"text-xs text-muted-foreground\">Up to 8 per table</span>\n        </div>\n        <Stepper aria-label=\"Guests\" defaultValue={2} min={1} max={8} />\n      </div>\n      <div className=\"flex items-center justify-between gap-8\">\n        <div className=\"flex flex-col gap-1\">\n          <span className=\"text-sm font-medium\">Monthly budget</span>\n          <span className=\"text-xs text-muted-foreground\">Steps of $50</span>\n        </div>\n        <Stepper\n          aria-label=\"Monthly budget\"\n          size=\"sm\"\n          defaultValue={250}\n          min={0}\n          step={50}\n          format={{ style: \"currency\", currency: \"USD\", maximumFractionDigits: 0 }}\n        />\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/stepper-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "stepper",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

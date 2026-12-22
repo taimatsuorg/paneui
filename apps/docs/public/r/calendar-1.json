@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "calendar-1",
+  "title": "Calendar 1",
+  "description": "Default variant of Calendar.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/calendar.json",
+    "https://paneui.dev/r/card.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/calendar-demo.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { Calendar } from \"@/registry/web/ui/calendar\"\nimport { Card } from \"@/registry/web/ui/card\"\n\nexport default function CalendarDemo() {\n  const [date, setDate] = React.useState<Date | null>(() => new Date())\n  return (\n    <Card className=\"w-fit p-3\">\n      <Calendar value={date} onValueChange={setDate} />\n    </Card>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/calendar-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "calendar",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

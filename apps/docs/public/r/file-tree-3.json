@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "file-tree-3",
+  "title": "File Tree 3",
+  "description": "From Data variant of File Tree.",
+  "dependencies": [
+    "class-variance-authority",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/file-tree.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/file-tree/items.tsx",
+      "content": "import { FileTree, type FileTreeNode } from \"@/registry/web/ui/file-tree\"\n\nconst items: FileTreeNode[] = [\n  {\n    value: \"2026\",\n    name: \"2026\",\n    type: \"folder\",\n    children: [\n      {\n        value: \"2026/taxes\",\n        name: \"Taxes\",\n        type: \"folder\",\n        children: [\n          { value: \"2026/taxes/w2.pdf\", name: \"W-2.pdf\", type: \"file\", meta: \"84 KB\" },\n          { value: \"2026/taxes/receipts.zip\", name: \"Receipts.zip\", type: \"file\", meta: \"12 MB\" },\n        ],\n      },\n      { value: \"2026/lease.pdf\", name: \"Lease agreement.pdf\", type: \"file\", meta: \"1.2 MB\" },\n    ],\n  },\n  { value: \"2025\", name: \"2025\", type: \"folder\", children: [{ value: \"2025/insurance.pdf\", name: \"Insurance.pdf\", type: \"file\", meta: \"640 KB\" }] },\n  { value: \"passport.jpg\", name: \"Passport scan.jpg\", type: \"file\", meta: \"2.4 MB\" },\n]\n\nexport default function FileTreeItems() {\n  return (\n    <div className=\"w-80\">\n      <FileTree label=\"Documents\" items={items} defaultExpanded={[\"2026\", \"2026/taxes\"]} defaultValue=\"2026/taxes/w2.pdf\" />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/file-tree-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Layout & Navigation",
+    "hidden": true,
+    "variantOf": "file-tree",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

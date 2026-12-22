@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "model-picker-4",
+  "title": "Model Picker 4",
+  "description": "Composer Picker variant of Model Picker.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/model-picker.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/model-picker/composer-picker.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { GitBranchIcon } from \"lucide-react\"\nimport { ComposerPicker } from \"@/registry/web/ui/model-picker\"\n\nexport default function ModelPickerComposerPicker() {\n  const [branch, setBranch] = React.useState(\"main\")\n  return (\n    <ComposerPicker\n      label=\"Branch\"\n      heading=\"Work on\"\n      icon={<GitBranchIcon />}\n      side=\"bottom\"\n      value={branch}\n      onValueChange={setBranch}\n      options={[\n        { value: \"main\", label: \"main\", description: \"Default branch\" },\n        { value: \"fix/drag\", label: \"fix/chat-dragging\", description: \"PR #1526\" },\n        { value: \"new\", label: \"New worktree…\", group: \"Worktrees\" },\n      ]}\n    />\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/model-picker-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Agents",
+    "hidden": true,
+    "variantOf": "model-picker",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

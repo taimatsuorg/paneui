@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "table-async-2",
+  "title": "Table Async 2",
+  "description": "Error and Retry variant of Table Async.",
+  "dependencies": [
+    "@base-ui/react",
+    "@tanstack/react-virtual",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/table-async.json",
+    "https://paneui.dev/r/table.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/table-async/error-retry.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport type { TableColumn } from \"@/registry/web/ui/table\"\nimport { AsyncTable, type AsyncPage } from \"@/registry/web/ui/table-async\"\n\ntype Ticket = { id: string; subject: string; opened: string }\n\nconst SUBJECTS = [\"Can't reset password\", \"Refund for order\", \"Invoice address wrong\", \"App crashes on launch\", \"Change plan\", \"Export my data\"]\n\nconst columns: TableColumn<Ticket>[] = [\n  { key: \"id\", header: \"Ticket\", width: 110, cell: (r) => <span className=\"font-mono text-xs text-muted-foreground\">{r.id}</span> },\n  { key: \"subject\", header: \"Subject\", width: 240, grow: true },\n  { key: \"opened\", header: \"Opened\", width: 110, align: \"right\" },\n]\n\nexport default function TableAsyncErrorRetry() {\n  // Page 2 fails the first time it is requested, so the retry band shows.\n  const failed = React.useRef(false)\n  const loadPage = React.useCallback(async (page: number): Promise<AsyncPage<Ticket>> => {\n    await new Promise((r) => setTimeout(r, 700))\n    if (page === 2 && !failed.current) {\n      failed.current = true\n      throw new Error(\"Network error\")\n    }\n    return {\n      rows: Array.from({ length: 15 }, (_, i) => {\n        const n = page * 15 + i\n        return { id: `T-${1000 + n}`, subject: SUBJECTS[n % SUBJECTS.length], opened: `${(n % 23) + 1}h ago` }\n      }),\n      hasMore: page < 3,\n    }\n  }, [])\n\n  return (\n    <div className=\"w-full max-w-2xl\">\n      <AsyncTable aria-label=\"Support tickets\" columns={columns} loadPage={loadPage} getRowId={(r) => r.id} rowHeight={40} height={300} />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/table-async-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Data",
+    "hidden": true,
+    "variantOf": "table-async",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

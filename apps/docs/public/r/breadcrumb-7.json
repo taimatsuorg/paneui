@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "breadcrumb-7",
+  "title": "Breadcrumb 7",
+  "description": "RTL variant of Breadcrumb.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/breadcrumb.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/breadcrumb/rtl.tsx",
+      "content": "\"use client\";\n\nimport { DirectionProvider } from \"@base-ui/react/direction-provider\"\nimport { HomeIcon } from \"lucide-react\"\nimport {\n  Breadcrumb,\n  BreadcrumbItem,\n  BreadcrumbLink,\n  BreadcrumbList,\n  BreadcrumbPage,\n  BreadcrumbSeparator,\n} from \"@/registry/web/ui/breadcrumb\"\n\nexport default function BreadcrumbRtl() {\n  return (\n    <DirectionProvider direction=\"rtl\">\n      <div dir=\"rtl\">\n        <Breadcrumb>\n          <BreadcrumbList>\n            <BreadcrumbItem>\n              <BreadcrumbLink href=\"#\">\n                <HomeIcon />\n                الرئيسية\n              </BreadcrumbLink>\n            </BreadcrumbItem>\n            <BreadcrumbSeparator />\n            <BreadcrumbItem>\n              <BreadcrumbLink href=\"#\">المكونات</BreadcrumbLink>\n            </BreadcrumbItem>\n            <BreadcrumbSeparator />\n            <BreadcrumbItem>\n              <BreadcrumbPage>مسار التنقل</BreadcrumbPage>\n            </BreadcrumbItem>\n          </BreadcrumbList>\n        </Breadcrumb>\n      </div>\n    </DirectionProvider>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/breadcrumb-7.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Layout & Navigation",
+    "hidden": true,
+    "variantOf": "breadcrumb",
+    "variant": 7
+  },
+  "type": "registry:block"
+}

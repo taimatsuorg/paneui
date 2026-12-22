@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "composition-chart-3",
+  "title": "Composition Chart 3",
+  "description": "Default Hidden variant of Composition Chart.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/composition-chart.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/composition-chart/default-hidden.tsx",
+      "content": "\"use client\";\n\nimport { CompositionChart } from \"@/registry/web/ui/composition-chart\"\n\nconst series = [\n  { id: \"compute\", label: \"Compute\" },\n  { id: \"storage\", label: \"Storage\" },\n  { id: \"network\", label: \"Network\" },\n  { id: \"support\", label: \"Support\" },\n]\n\nconst data = [\n  { label: \"Q1\", values: { compute: 18400, storage: 6200, network: 3100, support: 2400 } },\n  { label: \"Q2\", values: { compute: 21900, storage: 6900, network: 3800, support: 2400 } },\n  { label: \"Q3\", values: { compute: 24800, storage: 7600, network: 4400, support: 2600 } },\n  { label: \"Q4\", values: { compute: 23100, storage: 8300, network: 4100, support: 2600 } },\n]\n\nconst usd = (v: number) => v.toLocaleString(\"en-US\", { style: \"currency\", currency: \"USD\", maximumFractionDigits: 0 })\n\nexport default function CompositionChartDefaultHidden() {\n  return (\n    <div className=\"w-full max-w-2xl\">\n      <CompositionChart\n        series={series}\n        data={data}\n        defaultHidden={[\"support\"]}\n        formatValue={usd}\n        label=\"Cloud spend by category, 2026\"\n      />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/composition-chart-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Charts",
+    "group": "Distribution",
+    "hidden": true,
+    "variantOf": "composition-chart",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

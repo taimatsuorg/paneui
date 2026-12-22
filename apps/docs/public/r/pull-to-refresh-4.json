@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pull-to-refresh-4",
+  "title": "Pull to Refresh 4",
+  "description": "Status Changes variant of Pull to Refresh.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/pull-to-refresh.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/pull-to-refresh/status-change.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { PullToRefresh, type PullToRefreshStatus } from \"@/registry/web/ui/pull-to-refresh\"\n\nconst TASKS = [\"Reply to Mina about the venue\", \"Book flights for the offsite\", \"Review Leo's pull request\", \"Renew domain\", \"Send invoice #2042\"]\n\nexport default function PullToRefreshStatusChange() {\n  const [status, setStatus] = React.useState<PullToRefreshStatus>(\"idle\")\n  return (\n    <div className=\"flex w-full max-w-sm flex-col gap-2\">\n      <p className=\"text-xs text-muted-foreground\">\n        Status: <span className=\"font-mono text-foreground\">{status}</span>\n      </p>\n      <PullToRefresh\n        onRefresh={() => new Promise((r) => setTimeout(r, 1000))}\n        onStatusChange={setStatus}\n        className=\"h-64 rounded-panel bg-card shadow-surface\"\n      >\n        <ul className=\"divide-y divide-border\">\n          {TASKS.map((t) => (\n            <li key={t} className=\"px-4 py-3 text-sm text-foreground\">\n              {t}\n            </li>\n          ))}\n        </ul>\n      </PullToRefresh>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/pull-to-refresh-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Text & Motion",
+    "hidden": true,
+    "variantOf": "pull-to-refresh",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "avatar-1",
+  "title": "Avatar 1",
+  "description": "Default variant of Avatar.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/avatar.json",
+    "https://paneui.dev/r/generated-avatar.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/avatar-demo.tsx",
+      "content": "import { Avatar, AvatarFallback, AvatarGroup, AvatarGroupCount, AvatarImage, AvatarStatus } from \"@/registry/web/ui/avatar\"\nimport { GeneratedAvatar } from \"@/registry/web/ui/generated-avatar\"\n\nexport default function AvatarDemo() {\n  return (\n    <div className=\"flex flex-col items-center gap-6\">\n      <div className=\"flex items-center gap-4\">\n        <Avatar size=\"lg\">\n          <AvatarImage src=\"https://github.com/QinYangWang.png\" alt=\"Qinyang\" />\n          <AvatarFallback>CN</AvatarFallback>\n        </Avatar>\n        <GeneratedAvatar seed=\"mika\" size=\"lg\">\n          <AvatarStatus status=\"online\" label=\"Online\" />\n        </GeneratedAvatar>\n        <Avatar size=\"lg\" shape=\"rounded\">\n          <AvatarFallback>QW</AvatarFallback>\n        </Avatar>\n      </div>\n      <AvatarGroup>\n        {[\"aiko\", \"ben\", \"chloe\", \"dev\"].map((seed) => (\n          <GeneratedAvatar key={seed} seed={seed} title={seed} />\n        ))}\n        <AvatarGroupCount>+5</AvatarGroupCount>\n      </AvatarGroup>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/avatar-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Display",
+    "hidden": true,
+    "variantOf": "avatar",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

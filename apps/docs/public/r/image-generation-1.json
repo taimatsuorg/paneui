@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "image-generation-1",
+  "title": "Image Generation 1",
+  "description": "Default variant of Image Generation.",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/image-generation.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/image-generation-demo.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { Button } from \"@/registry/web/ui/button\"\nimport { ImageGeneration, type ImageGenerationStatus } from \"@/registry/web/ui/image-generation\"\n\n/** Inline SVG artwork standing in for a generated image (no external assets). */\nfunction Artwork() {\n  return (\n    <svg viewBox=\"0 0 400 400\" preserveAspectRatio=\"xMidYMid slice\" role=\"presentation\">\n      <defs>\n        <linearGradient id=\"ig-sky\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n          <stop offset=\"0\" stopColor=\"#1e3a8a\" />\n          <stop offset=\"0.55\" stopColor=\"#c2410c\" />\n          <stop offset=\"1\" stopColor=\"#fbbf24\" />\n        </linearGradient>\n        <radialGradient id=\"ig-sun\" cx=\"0.5\" cy=\"0.5\" r=\"0.5\">\n          <stop offset=\"0\" stopColor=\"#fff7ed\" />\n          <stop offset=\"1\" stopColor=\"#fdba74\" />\n        </radialGradient>\n      </defs>\n      <rect width=\"400\" height=\"400\" fill=\"url(#ig-sky)\" />\n      <circle cx=\"270\" cy=\"210\" r=\"56\" fill=\"url(#ig-sun)\" />\n      <path d=\"M0 260 L70 190 L130 240 L210 150 L290 250 L340 205 L400 245 V400 H0Z\" fill=\"#7c2d12\" opacity=\"0.85\" />\n      <path d=\"M0 300 L90 245 L170 290 L250 230 L330 285 L400 260 V400 H0Z\" fill=\"#431407\" />\n      <path d=\"M0 340 C80 320 140 360 220 338 S340 330 400 345 V400 H0Z\" fill=\"#1c0a03\" />\n    </svg>\n  )\n}\n\nconst SEQUENCE: { status: ImageGenerationStatus; progress: number; wait: number }[] = [\n  { status: \"queued\", progress: 0, wait: 1400 },\n  { status: \"generating\", progress: 0.12, wait: 700 },\n  { status: \"generating\", progress: 0.32, wait: 800 },\n  { status: \"refining\", progress: 0.58, wait: 800 },\n  { status: \"refining\", progress: 0.84, wait: 900 },\n  { status: \"complete\", progress: 1, wait: 0 },\n]\n\nexport default function ImageGenerationDemo() {\n  const [step, setStep] = React.useState(0)\n  const [run, setRun] = React.useState(0)\n\n  React.useEffect(() => {\n    setStep(0)\n    let i = 0\n    let t: number\n    const next = () => {\n      if (i >= SEQUENCE.length - 1) return\n      t = window.setTimeout(() => {\n        i += 1\n        setStep(i)\n        next()\n      }, SEQUENCE[i].wait)\n    }\n    next()\n    return () => window.clearTimeout(t)\n  }, [run])\n\n  const current = SEQUENCE[step]\n\n  return (\n    <div className=\"flex w-full max-w-xs flex-col items-center gap-3\">\n      <ImageGeneration\n        status={current.status}\n        progress={current.progress}\n        queuePosition={2}\n        prompt=\"Layered desert ridges at golden hour, warm haze, minimalist poster\"\n        meta=\"1024 × 1024 · 4 steps\"\n        alt=\"Stylised desert ridges under a glowing sun\"\n        onRetry={() => setRun((r) => r + 1)}\n        onDownload={() => {}}\n      >\n        <Artwork />\n      </ImageGeneration>\n      {current.status === \"complete\" ? (\n        <Button size=\"sm\" variant=\"secondary\" onClick={() => setRun((r) => r + 1)}>\n          Replay\n        </Button>\n      ) : null}\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/image-generation-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Agents",
+    "hidden": true,
+    "variantOf": "image-generation",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

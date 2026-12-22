@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "expandable-control-1",
+  "title": "Expandable Control 1",
+  "description": "Default variant of Expandable Control.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/expandable-control.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/expandable-control-demo.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { BellIcon, BookmarkIcon, PinIcon, XIcon } from \"lucide-react\"\nimport { ExpandableButton, ExpandableChip } from \"@/registry/web/ui/expandable-control\"\n\nexport default function ExpandableControlDemo() {\n  const [tags, setTags] = React.useState([\"Design\", \"Q4 launch\", \"Customer feedback\"])\n  return (\n    <div className=\"flex flex-col items-center gap-5\">\n      <div className=\"flex items-center gap-2\">\n        <ExpandableButton icon={<BellIcon />} label=\"Notify me\" />\n        <ExpandableButton icon={<BookmarkIcon />} label=\"Saved\" defaultExpanded />\n        <ExpandableButton icon={<PinIcon />} label=\"Pinned to sidebar\" />\n      </div>\n      <div className=\"flex flex-wrap items-center justify-center gap-2\">\n        {tags.map((tag) => (\n          <ExpandableChip\n            key={tag}\n            label={tag}\n            actionIcon={<XIcon />}\n            actionLabel={`Remove ${tag}`}\n            actionTone=\"destructive\"\n            onAction={() => setTags((t) => t.filter((x) => x !== tag))}\n          />\n        ))}\n        {tags.length === 0 && (\n          <button\n            type=\"button\"\n            onClick={() => setTags([\"Design\", \"Q4 launch\", \"Customer feedback\"])}\n            className=\"text-sm text-muted-foreground underline-offset-4 hover:underline\"\n          >\n            Restore tags\n          </button>\n        )}\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/expandable-control-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "expandable-control",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

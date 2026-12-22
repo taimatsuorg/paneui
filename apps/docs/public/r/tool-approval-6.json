@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tool-approval-6",
+  "title": "Tool Approval 6",
+  "description": "Arguments variant of Tool Approval.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/tool-approval.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/tool-approval/command.tsx",
+      "content": "import { SquareTerminalIcon } from \"lucide-react\"\nimport { ToolApproval } from \"@/registry/web/ui/tool-approval\"\n\nexport default function ToolApprovalCommand() {\n  return (\n    <div className=\"flex w-full max-w-md flex-col gap-2\">\n      <ToolApproval\n        tool=\"shell.exec\"\n        icon={<SquareTerminalIcon />}\n        title=\"Run the database migration?\"\n        description=\"Applies pending migrations to production.\"\n        risk=\"high\"\n        argsLanguage=\"bash\"\n        args=\"pnpm prisma migrate deploy --schema ./prisma/schema.prisma\"\n        defaultArgsOpen\n      />\n      <ToolApproval\n        tool=\"k8s.apply\"\n        title=\"Apply the deployment?\"\n        description=\"Scales web to three replicas.\"\n        argsLanguage=\"yaml\"\n        args={\"apiVersion: apps/v1\\nkind: Deployment\\nmetadata:\\n  name: web\\nspec:\\n  replicas: 3\"}\n      />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/tool-approval-6.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Agents",
+    "hidden": true,
+    "variantOf": "tool-approval",
+    "variant": 6
+  },
+  "type": "registry:block"
+}

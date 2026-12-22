@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "date-range-picker-2",
+  "title": "Date Range Picker 2",
+  "description": "Inline variant of Date Range Picker.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/date-range-picker.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/date-range-picker/inline.tsx",
+      "content": "import {\n  DateRangePicker,\n  DateRangePickerCalendar,\n  DateRangePickerClear,\n  DateRangePickerFooter,\n  DateRangePickerSummary,\n} from \"@/registry/web/ui/date-range-picker\"\n\nexport default function DateRangePickerInline() {\n  return (\n    <div className=\"rounded-panel bg-card p-3 shadow-raised\">\n      <DateRangePicker>\n        <DateRangePickerCalendar />\n        <DateRangePickerFooter>\n          <DateRangePickerSummary unit={[\"day\", \"days\"]} />\n          <DateRangePickerClear />\n        </DateRangePickerFooter>\n      </DateRangePicker>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/date-range-picker-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "date-range-picker",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

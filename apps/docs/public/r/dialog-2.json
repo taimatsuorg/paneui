@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dialog-2",
+  "title": "Dialog 2",
+  "description": "Destructive variant of Dialog.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/dialog.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/dialog/destructive.tsx",
+      "content": "import { Button } from \"@/registry/web/ui/button\"\nimport {\n  Dialog,\n  DialogClose,\n  DialogContent,\n  DialogDescription,\n  DialogFooter,\n  DialogHeader,\n  DialogTitle,\n  DialogTrigger,\n} from \"@/registry/web/ui/dialog\"\n\nexport default function DialogDestructive() {\n  return (\n    <Dialog>\n      <DialogTrigger render={<Button variant=\"destructive\" />}>Delete project</DialogTrigger>\n      <DialogContent>\n        <DialogHeader>\n          <DialogTitle>Delete “Spring launch”?</DialogTitle>\n          <DialogDescription>\n            Its 14 tasks and 3 shared links are removed for everyone. This can’t be undone.\n          </DialogDescription>\n        </DialogHeader>\n        <DialogFooter>\n          <DialogClose render={<Button variant=\"secondary\" />}>Keep project</DialogClose>\n          <DialogClose render={<Button variant=\"destructive\" />}>Delete</DialogClose>\n        </DialogFooter>\n      </DialogContent>\n    </Dialog>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/dialog-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Overlays",
+    "hidden": true,
+    "variantOf": "dialog",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

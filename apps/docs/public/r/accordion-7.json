@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "accordion-7",
+  "title": "Accordion 7",
+  "description": "Borderless, multiple variant of Accordion.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/accordion.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/accordion/ghost-multiple.tsx",
+      "content": "import { Accordion, AccordionItem, AccordionPanel, AccordionTrigger } from \"@/registry/web/ui/accordion\"\n\nexport default function AccordionGhostMultiple() {\n  return (\n    <Accordion variant=\"ghost\" multiple defaultValue={[\"email\", \"push\"]} className=\"max-w-md\">\n      <AccordionItem value=\"email\">\n        <AccordionTrigger>Email</AccordionTrigger>\n        <AccordionPanel>A daily digest of mentions and finished runs.</AccordionPanel>\n      </AccordionItem>\n      <AccordionItem value=\"push\">\n        <AccordionTrigger>Push</AccordionTrigger>\n        <AccordionPanel>Only approvals and failures, sent to your phone.</AccordionPanel>\n      </AccordionItem>\n      <AccordionItem value=\"slack\">\n        <AccordionTrigger>Slack</AccordionTrigger>\n        <AccordionPanel>Post summaries to a channel of your choice.</AccordionPanel>\n      </AccordionItem>\n    </Accordion>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/accordion-7.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Display",
+    "hidden": true,
+    "variantOf": "accordion",
+    "variant": 7
+  },
+  "type": "registry:block"
+}

@@ -1,0 +1,50 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "notion-editor-1",
+  "title": "Block Editor 1",
+  "description": "Default variant of Block Editor.",
+  "dependencies": [
+    "@base-ui/react",
+    "@floating-ui/dom",
+    "@tiptap/core",
+    "@tiptap/extension-code-block-lowlight",
+    "@tiptap/extension-details",
+    "@tiptap/extension-highlight",
+    "@tiptap/extension-image",
+    "@tiptap/extension-list",
+    "@tiptap/extension-table",
+    "@tiptap/extension-text-style",
+    "@tiptap/extensions",
+    "@tiptap/pm",
+    "@tiptap/react",
+    "@tiptap/starter-kit",
+    "@tiptap/suggestion",
+    "lowlight",
+    "lucide-react",
+    "mdast-util-mdx",
+    "remark-gfm",
+    "remark-mdx",
+    "remark-parse",
+    "remark-stringify",
+    "unified"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/notion-editor.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/notion-editor-demo.tsx",
+      "content": "\"use client\";\n\nimport { NotionEditor } from \"@/registry/web/blocks/notion-editor/notion-editor\"\n\nconst welcome = `# Project notes\n\nType **/** for blocks, select text for the format bar, and drag the grip on the left to reorder. Markdown shortcuts work too: \\`#\\`, \\`-\\`, \\`[]\\` and \\`>\\`.\n\n<Callout type=\"info\" icon=\"💡\">\n  Import an \\`.mdx\\` file from the toolbar, or export this page as MDX.\n</Callout>\n\n## This week\n\n- [x] Ship the editor\n- [ ] Write the docs page\n- [ ] Record a demo\n\n<details>\n  <summary>Release checklist</summary>\n\n  Bump the version, regenerate the registry and publish.\n</details>\n\n\\`\\`\\`ts\nexport function greet(name: string) {\n  return \\`Hello, \\${name}\\`\n}\n\\`\\`\\`\n\n| Block   | Shortcut |\n| ------- | -------- |\n| Heading | \\`#\\`      |\n| To-do   | \\`[]\\`     |\n`\n\nexport default function NotionEditorDemo() {\n  return <NotionEditor toolbar defaultValue={welcome} fileName=\"project-notes.mdx\" className=\"h-140 w-full max-w-3xl\" />\n}\n",
+      "type": "registry:component",
+      "target": "components/notion-editor-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Editors & Terminal",
+    "hidden": true,
+    "variantOf": "notion-editor",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

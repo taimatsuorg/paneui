@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tabs-4",
+  "title": "Tabs 4",
+  "description": "Full Width variant of Tabs.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/tabs.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/tabs/full-width.tsx",
+      "content": "import { Tabs, TabsList, TabsPanel, TabsTab } from \"@/registry/web/ui/tabs\"\n\nexport default function TabsFullWidth() {\n  return (\n    <Tabs defaultValue=\"sign-in\" className=\"w-full max-w-sm\">\n      <TabsList className=\"w-full\">\n        <TabsTab value=\"sign-in\" className=\"flex-1\">\n          Sign in\n        </TabsTab>\n        <TabsTab value=\"create\" className=\"flex-1\">\n          Create account\n        </TabsTab>\n      </TabsList>\n      <TabsPanel value=\"sign-in\" className=\"text-sm text-muted-foreground\">\n        Welcome back. Use the email you signed up with.\n      </TabsPanel>\n      <TabsPanel value=\"create\" className=\"text-sm text-muted-foreground\">\n        It takes under a minute, and no card is needed.\n      </TabsPanel>\n    </Tabs>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/tabs-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Layout & Navigation",
+    "hidden": true,
+    "variantOf": "tabs",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

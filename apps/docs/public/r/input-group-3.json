@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input-group-3",
+  "title": "Input Group 3",
+  "description": "Sizes variant of Input Group.",
+  "dependencies": [
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/input-group.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/input-group/sizes.tsx",
+      "content": "import { SearchIcon } from \"lucide-react\"\nimport { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from \"@/registry/web/ui/input-group\"\n\nexport default function InputGroupSizes() {\n  return (\n    <div className=\"flex w-full max-w-xs flex-col gap-3\">\n      {([\"xs\", \"sm\", \"default\", \"lg\"] as const).map((size) => (\n        <InputGroup key={size} size={size}>\n          <InputGroupAddon>\n            <SearchIcon />\n          </InputGroupAddon>\n          <InputGroupInput placeholder={`Search (${size})`} aria-label={`Search ${size}`} />\n          <InputGroupAddon align=\"inline-end\">\n            <InputGroupButton>Go</InputGroupButton>\n          </InputGroupAddon>\n        </InputGroup>\n      ))}\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/input-group-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "input-group",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

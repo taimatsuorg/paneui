@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "brand-icon-2",
+  "title": "Brand Icon 2",
+  "description": "Color modes variant of Brand Icon.",
+  "dependencies": [
+    "@ridemountainpig/svgl-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/brand-icon.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/brand-icon/colors.tsx",
+      "content": "import { Figma, GitHubDark, GitHubLight, Linear, Stripe } from \"@ridemountainpig/svgl-react\"\n\nimport { BrandIcon, type BrandIconSource } from \"@/registry/web/ui/brand-icon\"\n\nconst ITEMS: ReadonlyArray<{ name: string; icon: BrandIconSource }> = [\n  { name: \"GitHub\", icon: { light: GitHubLight, dark: GitHubDark } },\n  { name: \"Figma\", icon: Figma },\n  { name: \"Linear\", icon: Linear },\n  { name: \"Stripe\", icon: Stripe },\n]\n\nexport default function BrandIconColorsExample() {\n  return (\n    <div className=\"flex flex-col gap-3\">\n      <div className=\"flex items-center gap-4\">\n        <span className=\"w-16 text-ui-xs text-muted-foreground\">brand</span>\n        {ITEMS.map((item) => (\n          <BrandIcon key={item.name} icon={item.icon} name={item.name} size={20} />\n        ))}\n      </div>\n      <div className=\"flex items-center gap-4 text-muted-foreground\">\n        <span className=\"w-16 text-ui-xs\">current</span>\n        {ITEMS.map((item) => (\n          <BrandIcon\n            key={item.name}\n            icon={item.icon}\n            name={item.name}\n            color=\"current\"\n            size={20}\n          />\n        ))}\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/brand-icon-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Foundations",
+    "hidden": true,
+    "variantOf": "brand-icon",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "collapsible-4",
+  "title": "Collapsible 4",
+  "description": "Controlled variant of Collapsible.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/collapsible.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/collapsible/controlled.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { Button } from \"@/registry/web/ui/button\"\nimport { Collapsible, CollapsiblePanel, CollapsibleTrigger } from \"@/registry/web/ui/collapsible\"\n\nexport default function CollapsibleControlled() {\n  const [open, setOpen] = React.useState(false)\n\n  return (\n    <div className=\"flex w-full max-w-sm flex-col gap-3\">\n      <Button variant=\"secondary\" size=\"sm\" className=\"self-start\" onClick={() => setOpen((o) => !o)}>\n        {open ? \"Hide\" : \"Show\"} logs from outside\n      </Button>\n      <Collapsible open={open} onOpenChange={setOpen}>\n        <CollapsibleTrigger className=\"w-full\">Last run · 3 steps</CollapsibleTrigger>\n        <CollapsiblePanel>\n          <ol className=\"flex flex-col gap-1 px-3 pt-2 font-mono text-xs text-muted-foreground\">\n            <li>09:00:02 fetched 14 new emails</li>\n            <li>09:00:05 drafted 2 replies</li>\n            <li>09:00:06 waiting for your approval</li>\n          </ol>\n        </CollapsiblePanel>\n      </Collapsible>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/collapsible-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Display",
+    "hidden": true,
+    "variantOf": "collapsible",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

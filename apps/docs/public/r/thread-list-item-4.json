@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "thread-list-item-4",
+  "title": "Thread List Item 4",
+  "description": "Minimal variant of Thread List Item.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/thread-list-item.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/thread-list-item/minimal.tsx",
+      "content": "import { MessageCircleIcon } from \"lucide-react\"\nimport { ThreadList, ThreadListGroup, ThreadListItem } from \"@/registry/web/ui/thread-list-item\"\n\nexport default function ThreadListItemMinimal() {\n  return (\n    <div className=\"w-64 frame-3xl frame-p-2 bg-card shadow-raised\">\n      <ThreadList>\n        <ThreadListGroup label=\"Chats\">\n          <ThreadListItem title=\"Plan the offsite agenda\" icon={<MessageCircleIcon />} />\n          <ThreadListItem title=\"Summarise last week's tickets\" icon={<MessageCircleIcon />} active />\n          <ThreadListItem title=\"Draft the launch email\" icon={<MessageCircleIcon />} unread />\n        </ThreadListGroup>\n      </ThreadList>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/thread-list-item-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Chat & Messaging",
+    "hidden": true,
+    "variantOf": "thread-list-item",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

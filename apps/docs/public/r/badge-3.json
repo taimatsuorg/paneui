@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "badge-3",
+  "title": "Badge 3",
+  "description": "With Icon variant of Badge.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/badge.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/badge/with-icon.tsx",
+      "content": "import { CheckIcon, ClockIcon, TriangleAlertIcon } from \"lucide-react\"\nimport { Badge } from \"@/registry/web/ui/badge\"\n\nexport default function BadgeWithIcon() {\n  return (\n    <div className=\"flex flex-wrap items-center justify-center gap-2\">\n      <Badge variant=\"success\">\n        <CheckIcon />\n        Delivered\n      </Badge>\n      <Badge variant=\"warning\">\n        <ClockIcon />\n        Due Friday\n      </Badge>\n      <Badge variant=\"destructive\" size=\"sm\">\n        <TriangleAlertIcon />\n        Overdue\n      </Badge>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/badge-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Display",
+    "hidden": true,
+    "variantOf": "badge",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

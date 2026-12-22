@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "agent-composer-2",
+  "title": "Agent Composer 2",
+  "description": "Minimal variant of Agent Composer.",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/agent-composer.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/agent-composer/minimal.tsx",
+      "content": "\"use client\";\n\nimport { AgentComposer } from \"@/registry/web/blocks/agent-composer/agent-composer\"\n\nexport default function AgentComposerMinimal() {\n  return (\n    <div className=\"w-full max-w-xl\">\n      <AgentComposer placeholder=\"Message the agent\" />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/agent-composer-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Agents",
+    "hidden": true,
+    "variantOf": "agent-composer",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

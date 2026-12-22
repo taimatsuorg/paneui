@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "command-2",
+  "title": "Command 2",
+  "description": "Dialog variant of Command.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/command.json",
+    "https://paneui.dev/r/button.json",
+    "https://paneui.dev/r/kbd.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/command/dialog.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { FileIcon, InboxIcon, SettingsIcon } from \"lucide-react\"\nimport { Button } from \"@/registry/web/ui/button\"\nimport { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandShortcut } from \"@/registry/web/ui/command\"\nimport { Kbd, KbdGroup } from \"@/registry/web/ui/kbd\"\n\nexport default function CommandDialogExample() {\n  const [open, setOpen] = React.useState(false)\n  React.useEffect(() => {\n    const onKey = (e: KeyboardEvent) => {\n      if (e.key.toLowerCase() === \"j\" && (e.metaKey || e.ctrlKey)) {\n        e.preventDefault()\n        setOpen((o) => !o)\n      }\n    }\n    window.addEventListener(\"keydown\", onKey)\n    return () => window.removeEventListener(\"keydown\", onKey)\n  }, [])\n  return (\n    <>\n      <Button variant=\"secondary\" onClick={() => setOpen(true)}>\n        Open palette\n        <KbdGroup>\n          <Kbd>⌘</Kbd>\n          <Kbd>J</Kbd>\n        </KbdGroup>\n      </Button>\n      <CommandDialog open={open} onOpenChange={setOpen}>\n        <CommandInput placeholder=\"Search or run a command…\" aria-label=\"Search commands\" />\n        <CommandList>\n          <CommandEmpty>No results.</CommandEmpty>\n          <CommandGroup heading=\"Go to\">\n            <CommandItem onSelect={() => setOpen(false)}>\n              <InboxIcon />\n              Inbox\n            </CommandItem>\n            <CommandItem onSelect={() => setOpen(false)}>\n              <SettingsIcon />\n              Settings\n              <CommandShortcut>⌘,</CommandShortcut>\n            </CommandItem>\n          </CommandGroup>\n          <CommandGroup heading=\"Create\">\n            <CommandItem onSelect={() => setOpen(false)}>\n              <FileIcon />\n              New document\n              <CommandShortcut>⌘N</CommandShortcut>\n            </CommandItem>\n          </CommandGroup>\n        </CommandList>\n      </CommandDialog>\n    </>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/command-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Overlays",
+    "hidden": true,
+    "variantOf": "command",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

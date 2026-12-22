@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "window-frame-3",
+  "title": "Window Frame 3",
+  "description": "Centred title variant of Window Frame.",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/window-frame.json",
+    "https://paneui.dev/r/agent-progress.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/window-frame/centered-title.tsx",
+      "content": "import { AgentProgress } from \"@/registry/web/ui/agent-progress\"\nimport { WindowFrame, WindowFrameActions, WindowFrameBar, WindowFrameBody, WindowFrameTitle } from \"@/registry/web/ui/window-frame\"\n\nexport default function WindowFrameCenteredTitle() {\n  return (\n    <WindowFrame className=\"w-full max-w-lg\">\n      <WindowFrameBar>\n        <WindowFrameTitle align=\"center\">Release review</WindowFrameTitle>\n        <WindowFrameActions>\n          <AgentProgress label=\"Working\" running={false} />\n        </WindowFrameActions>\n      </WindowFrameBar>\n      <WindowFrameBody className=\"h-36 p-4\">\n        <p className=\"text-ui text-muted-foreground\">Three checks passed.</p>\n      </WindowFrameBody>\n    </WindowFrame>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/window-frame-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Layout & Navigation",
+    "hidden": true,
+    "variantOf": "window-frame",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

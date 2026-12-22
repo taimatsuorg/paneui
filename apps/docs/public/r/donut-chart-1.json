@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "donut-chart-1",
+  "title": "Donut Chart 1",
+  "description": "Default variant of Donut Chart.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/donut-chart.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/donut-chart-demo.tsx",
+      "content": "\"use client\";\n\nimport { DonutChart } from \"@/registry/web/ui/donut-chart\"\n\nconst usd = (v: number) =>\n  v.toLocaleString(\"en-US\", { style: \"currency\", currency: \"USD\", maximumFractionDigits: 0 })\n\nconst segments = [\n  { id: \"subscriptions\", label: \"Subscriptions\", value: 48200 },\n  { id: \"usage\", label: \"Usage\", value: 26400 },\n  { id: \"services\", label: \"Services\", value: 12900 },\n  { id: \"marketplace\", label: \"Marketplace\", value: 7300 },\n  { id: \"other\", label: \"Other\", value: 3100 },\n]\n\nexport default function DonutChartDemo() {\n  return (\n    <div className=\"w-full max-w-xl\">\n      <DonutChart segments={segments} formatValue={usd} totalLabel=\"Revenue\" label=\"Monthly revenue by source\" />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/donut-chart-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Charts",
+    "group": "Distribution",
+    "hidden": true,
+    "variantOf": "donut-chart",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

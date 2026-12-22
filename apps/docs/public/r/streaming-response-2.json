@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "streaming-response-2",
+  "title": "Streaming Response 2",
+  "description": "Markdown variant of Streaming Response.",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/streaming-response.json",
+    "https://paneui.dev/r/citations.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/streaming-response/markdown.tsx",
+      "content": "import type { CitationSource } from \"@/registry/web/ui/citations\"\nimport { StreamingResponse } from \"@/registry/web/ui/streaming-response\"\n\nconst SOURCES: CitationSource[] = [\n  { id: \"jr\", title: \"Hokuriku Shinkansen timetable\", domain: \"jreast.co.jp\" },\n  { id: \"kanazawa\", title: \"Kenroku-en opening hours\", domain: \"pref.ishikawa.jp\" },\n]\n\nconst TEXT = `## Day trip to Kanazawa\n\nTake the **Kagayaki** from Tokyo; it's the fastest service at about *2.5 hours* [1].\n\n1. Leave Tokyo on the 7:20 departure\n2. Walk to Kenroku-en, which opens at 7:00 [2]\n3. Lunch at Omicho Market\n\nBook seats with \\`car 7\\` for the quiet car, or see the [station map](#station-map).`\n\nexport default function StreamingResponseMarkdown() {\n  return <StreamingResponse text={TEXT} status=\"complete\" sources={SOURCES} className=\"max-w-lg\" />\n}\n",
+      "type": "registry:component",
+      "target": "components/streaming-response-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Chat & Messaging",
+    "hidden": true,
+    "variantOf": "streaming-response",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

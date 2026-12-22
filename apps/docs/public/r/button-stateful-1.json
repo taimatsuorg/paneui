@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button-stateful-1",
+  "title": "Button Stateful 1",
+  "description": "Default variant of Button Stateful.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/button-stateful.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/button-stateful-demo.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { SendIcon } from \"lucide-react\"\nimport { StatefulButton, type ButtonState } from \"@/registry/web/ui/button-stateful\"\n\nfunction useFakeRequest(outcome: \"success\" | \"error\") {\n  const [state, setState] = React.useState<ButtonState>(\"idle\")\n  const timers = React.useRef<number[]>([])\n  React.useEffect(() => () => timers.current.forEach(clearTimeout), [])\n  const run = () => {\n    if (state !== \"idle\") return\n    setState(\"loading\")\n    timers.current.push(\n      window.setTimeout(() => setState(outcome), 1400),\n      window.setTimeout(() => setState(\"idle\"), 3200)\n    )\n  }\n  return [state, run] as const\n}\n\nexport default function ButtonStatefulDemo() {\n  const [sendState, send] = useFakeRequest(\"success\")\n  const [syncState, sync] = useFakeRequest(\"error\")\n  return (\n    <div className=\"flex flex-wrap items-center gap-3\">\n      <StatefulButton\n        state={sendState}\n        onClick={send}\n        loadingText=\"Sending\"\n        successText=\"Invite sent\"\n        icon={<SendIcon className=\"rtl:-scale-x-100\" />}\n      >\n        Send invite\n      </StatefulButton>\n      <StatefulButton\n        state={syncState}\n        onClick={sync}\n        variant=\"secondary\"\n        loadingText=\"Syncing calendar\"\n        errorText=\"Couldn't reach Google\"\n      >\n        Sync now\n      </StatefulButton>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/button-stateful-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "button-stateful",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

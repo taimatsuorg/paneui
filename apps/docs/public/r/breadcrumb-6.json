@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "breadcrumb-6",
+  "title": "Breadcrumb 6",
+  "description": "Sizes variant of Breadcrumb.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/breadcrumb.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/breadcrumb/sizes.tsx",
+      "content": "import { BreadcrumbTrail } from \"@/registry/web/ui/breadcrumb\"\n\nconst items = [{ label: \"Workspace\", href: \"#\" }, { label: \"Projects\", href: \"#\" }, { label: \"Atlas\" }]\n\nexport default function BreadcrumbSizes() {\n  return (\n    <div className=\"flex flex-col items-center gap-3\">\n      {([\"sm\", \"default\", \"lg\"] as const).map((size) => (\n        <BreadcrumbTrail key={size} size={size} items={items} />\n      ))}\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/breadcrumb-6.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Layout & Navigation",
+    "hidden": true,
+    "variantOf": "breadcrumb",
+    "variant": 6
+  },
+  "type": "registry:block"
+}

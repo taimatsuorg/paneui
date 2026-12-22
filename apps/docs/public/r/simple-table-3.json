@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "simple-table-3",
+  "title": "Simple Table 3",
+  "description": "Sticky Header and Pinned Column variant of Simple Table.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://paneui.dev/r/simple-table.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/simple-table/pinned.tsx",
+      "content": "import {\n  SimpleTable,\n  SimpleTableBody,\n  SimpleTableCell,\n  SimpleTableHead,\n  SimpleTableHeader,\n  SimpleTableRow,\n} from \"@/registry/web/ui/simple-table\"\n\nconst regions = [\n  { code: \"us-east-1\", location: \"Virginia\", latency: \"14 ms\", uptime: \"99.99%\", capacity: \"82%\", owner: \"Platform\", tier: \"Primary\" },\n  { code: \"eu-central-1\", location: \"Frankfurt\", latency: \"29 ms\", uptime: \"99.98%\", capacity: \"74%\", owner: \"Edge\", tier: \"Primary\" },\n  { code: \"ap-northeast-1\", location: \"Tokyo\", latency: \"41 ms\", uptime: \"99.99%\", capacity: \"68%\", owner: \"Storage\", tier: \"Replica\" },\n  { code: \"sa-east-1\", location: \"São Paulo\", latency: \"95 ms\", uptime: \"99.95%\", capacity: \"51%\", owner: \"Edge\", tier: \"Replica\" },\n  { code: \"ap-southeast-2\", location: \"Sydney\", latency: \"88 ms\", uptime: \"99.97%\", capacity: \"63%\", owner: \"Platform\", tier: \"Replica\" },\n  { code: \"eu-west-2\", location: \"London\", latency: \"24 ms\", uptime: \"99.99%\", capacity: \"79%\", owner: \"Compute\", tier: \"Primary\" },\n]\n\nexport default function SimpleTablePinned() {\n  return (\n    <SimpleTable wrap={false} stickyHeader containerClassName=\"max-h-56 w-full max-w-lg\">\n      <SimpleTableHeader>\n        <SimpleTableRow>\n          <SimpleTableHead pinned=\"start\" pinnedEdge>\n            Region\n          </SimpleTableHead>\n          <SimpleTableHead>Location</SimpleTableHead>\n          <SimpleTableHead align=\"right\">Latency</SimpleTableHead>\n          <SimpleTableHead align=\"right\">Uptime</SimpleTableHead>\n          <SimpleTableHead align=\"right\">Capacity</SimpleTableHead>\n          <SimpleTableHead>Team</SimpleTableHead>\n          <SimpleTableHead>Tier</SimpleTableHead>\n        </SimpleTableRow>\n      </SimpleTableHeader>\n      <SimpleTableBody>\n        {regions.map((r) => (\n          <SimpleTableRow key={r.code}>\n            <SimpleTableCell variant=\"code\" pinned=\"start\" pinnedEdge>\n              {r.code}\n            </SimpleTableCell>\n            <SimpleTableCell>{r.location}</SimpleTableCell>\n            <SimpleTableCell variant=\"numeric\" align=\"right\">\n              {r.latency}\n            </SimpleTableCell>\n            <SimpleTableCell variant=\"numeric\" align=\"right\">\n              {r.uptime}\n            </SimpleTableCell>\n            <SimpleTableCell variant=\"numeric\" align=\"right\">\n              {r.capacity}\n            </SimpleTableCell>\n            <SimpleTableCell>{r.owner}</SimpleTableCell>\n            <SimpleTableCell>{r.tier}</SimpleTableCell>\n          </SimpleTableRow>\n        ))}\n      </SimpleTableBody>\n    </SimpleTable>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/simple-table-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Data",
+    "hidden": true,
+    "variantOf": "simple-table",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

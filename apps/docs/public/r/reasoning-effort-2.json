@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "reasoning-effort-2",
+  "title": "Reasoning Effort 2",
+  "description": "Custom Levels variant of Reasoning Effort.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/reasoning-effort.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/reasoning-effort/levels.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { ReasoningEffort } from \"@/registry/web/ui/reasoning-effort\"\n\nconst LEVELS = [\n  { value: \"off\", label: \"Off\" },\n  { value: \"minimal\", label: \"Minimal\" },\n  { value: \"low\", label: \"Low\" },\n  { value: \"medium\", label: \"Medium\" },\n  { value: \"high\", label: \"High\" },\n]\n\nexport default function ReasoningEffortLevels() {\n  const [effort, setEffort] = React.useState(\"low\")\n  const level = LEVELS.find((l) => l.value === effort)\n  return (\n    <div className=\"flex flex-col items-center gap-2\">\n      <ReasoningEffort levels={LEVELS} value={effort} onValueChange={setEffort} className=\"w-64\" />\n      <p className=\"text-ui-sm text-muted-foreground\">Thinking: {level?.label}</p>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/reasoning-effort-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Agents",
+    "hidden": true,
+    "variantOf": "reasoning-effort",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

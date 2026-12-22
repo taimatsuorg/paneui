@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "window-frame-4",
+  "title": "Window Frame 4",
+  "description": "Without controls variant of Window Frame.",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/window-frame.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/window-frame/no-controls.tsx",
+      "content": "import { WindowFrame, WindowFrameBar, WindowFrameBody, WindowFrameTitle } from \"@/registry/web/ui/window-frame\"\n\nexport default function WindowFrameNoControls() {\n  return (\n    <WindowFrame size=\"sm\" className=\"w-full max-w-md\">\n      <WindowFrameBar controls={false}>\n        <WindowFrameTitle>Preview</WindowFrameTitle>\n      </WindowFrameBar>\n      <WindowFrameBody className=\"h-32 p-4\">\n        <p className=\"text-ui text-muted-foreground\">Nothing to show yet.</p>\n      </WindowFrameBody>\n    </WindowFrame>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/window-frame-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Layout & Navigation",
+    "hidden": true,
+    "variantOf": "window-frame",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "donut-chart-4",
+  "title": "Donut Chart 4",
+  "description": "Thin Ring variant of Donut Chart.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/donut-chart.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/donut-chart/thin-ring.tsx",
+      "content": "\"use client\";\n\nimport { DonutChart } from \"@/registry/web/ui/donut-chart\"\n\nconst segments = [\n  { id: \"used\", label: \"Used\", value: 68, color: \"var(--chart-1)\" },\n  { id: \"free\", label: \"Free\", value: 32, color: \"var(--muted-foreground)\" },\n]\n\nexport default function DonutChartThinRing() {\n  return (\n    <div className=\"w-full max-w-48\">\n      <DonutChart\n        segments={segments}\n        thickness={10}\n        gap={8}\n        maxSize={180}\n        showLegend={false}\n        formatValue={(v) => `${v} GB`}\n        totalLabel=\"Storage\"\n        label=\"Storage used\"\n      />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/donut-chart-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Charts",
+    "group": "Distribution",
+    "hidden": true,
+    "variantOf": "donut-chart",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

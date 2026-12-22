@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "citations-1",
+  "title": "Citations 1",
+  "description": "Default variant of Citations.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/citations.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/citations-demo.tsx",
+      "content": "import { Citation, CitationGroup, Citations, type CitationSource } from \"@/registry/web/ui/citations\"\n\nconst SOURCES: CitationSource[] = [\n  {\n    id: \"mdn\",\n    title: \"Using the View Transitions API\",\n    url: \"https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API\",\n    snippet: \"The View Transition API provides a mechanism for easily creating animated transitions between different website views.\",\n    meta: \"MDN Web Docs\",\n  },\n  {\n    id: \"webdev\",\n    title: \"Smooth transitions with the View Transition API\",\n    url: \"https://developer.chrome.com/docs/web-platform/view-transitions\",\n    snippet: \"Same-document view transitions are supported in Chrome 111+, and cross-document transitions from Chrome 126.\",\n    meta: \"Updated Aug 2025\",\n  },\n  {\n    id: \"caniuse\",\n    title: \"View Transitions API (single-document)\",\n    url: \"https://caniuse.com/view-transitions\",\n    snippet: \"Supported in Chromium-based browsers and Safari 18.\",\n  },\n]\n\nexport default function CitationsDemo() {\n  return (\n    <CitationGroup sources={SOURCES}>\n      <div className=\"flex w-full max-w-lg flex-col gap-3\">\n        <p className=\"text-base leading-relaxed text-foreground/90\">\n          The View Transition API animates between two DOM states with a single call\n          <Citation sourceId=\"mdn\" />. Same-document transitions shipped in Chrome 111, with cross-document support\n          following later\n          <Citation sourceId=\"webdev\" />, and Safari 18 added the single-document flavour\n          <Citation sourceId=\"caniuse\" />.\n        </p>\n        <Citations />\n      </div>\n    </CitationGroup>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/citations-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Agents",
+    "hidden": true,
+    "variantOf": "citations",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

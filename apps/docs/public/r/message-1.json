@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "message-1",
+  "title": "Message 1",
+  "description": "Default variant of Message.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/message.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/message-demo.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { BotIcon, CheckIcon, CopyIcon, RotateCwIcon, ThumbsDownIcon, ThumbsUpIcon } from \"lucide-react\"\nimport {\n  Message,\n  MessageAction,\n  MessageActions,\n  MessageAvatar,\n  MessageBubble,\n  MessageContent,\n  MessageHeader,\n  MessageList,\n  MessageMarker,\n  MessageMeta,\n  MessageTyping,\n} from \"@/registry/web/ui/message\"\n\nexport default function MessageDemo() {\n  const [liked, setLiked] = React.useState<boolean | null>(null)\n  return (\n    <MessageList className=\"max-w-lg\">\n      <MessageMarker>Today</MessageMarker>\n      <Message from=\"user\">\n        <MessageContent>\n          <MessageBubble tone=\"primary\">Find me a table for 4 near the office tonight.</MessageBubble>\n          <MessageBubble tone=\"primary\">Somewhere quiet, ideally Japanese.</MessageBubble>\n          <MessageMeta>\n            <CheckIcon /> Read 7:42 pm\n          </MessageMeta>\n        </MessageContent>\n      </Message>\n\n      <Message from=\"assistant\">\n        <MessageAvatar>\n          <BotIcon />\n        </MessageAvatar>\n        <MessageContent>\n          <MessageHeader>Hark</MessageHeader>\n          <MessageBubble>Kaiseki Mori has a 4-top at 8:15 pm, a 6-minute walk away.</MessageBubble>\n          <MessageBubble>Want me to book it under your name?</MessageBubble>\n          <MessageActions visible>\n            <MessageAction label=\"Copy\">\n              <CopyIcon />\n            </MessageAction>\n            <MessageAction label=\"Regenerate\">\n              <RotateCwIcon />\n            </MessageAction>\n            <MessageAction label=\"Good response\" aria-pressed={liked === true} onClick={() => setLiked(true)}>\n              <ThumbsUpIcon className={liked === true ? \"text-primary-text\" : undefined} />\n            </MessageAction>\n            <MessageAction label=\"Bad response\" aria-pressed={liked === false} onClick={() => setLiked(false)}>\n              <ThumbsDownIcon className={liked === false ? \"text-destructive-text\" : undefined} />\n            </MessageAction>\n          </MessageActions>\n        </MessageContent>\n      </Message>\n\n      <Message from=\"assistant\">\n        <MessageAvatar placeholder />\n        <MessageTyping />\n      </Message>\n    </MessageList>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/message-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Chat & Messaging",
+    "hidden": true,
+    "variantOf": "message",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "treemap-4",
+  "title": "Treemap 4",
+  "description": "Gap, Padding and Radius variant of Treemap.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/treemap.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/treemap/spacing.tsx",
+      "content": "\"use client\";\n\nimport { Treemap, type TreemapNode } from \"@/registry/web/ui/treemap\"\n\nconst DATA: TreemapNode[] = [\n  {\n    id: \"apps\",\n    label: \"Apps\",\n    children: [\n      { id: \"photos\", label: \"Photos\", value: 48 },\n      { id: \"messages\", label: \"Messages\", value: 21 },\n      { id: \"music\", label: \"Music\", value: 12 },\n    ],\n  },\n  {\n    id: \"system\",\n    label: \"System\",\n    children: [\n      { id: \"ios\", label: \"iOS\", value: 14 },\n      { id: \"cache\", label: \"Cache\", value: 6 },\n    ],\n  },\n  { id: \"free\", label: \"Free\", value: 27 },\n]\n\nconst gb = (v: number) => `${v} GB`\n\nexport default function TreemapSpacing() {\n  return (\n    <div className=\"grid w-full max-w-xl gap-6\">\n      <Treemap data={DATA} label=\"Storage, tight\" formatValue={gb} gap={1} groupPadding={0} radius={4} height={200} showLegend={false} />\n      <Treemap data={DATA} label=\"Storage, airy\" formatValue={gb} gap={6} groupPadding={6} radius={14} height={200} />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/treemap-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Charts",
+    "group": "Distribution",
+    "hidden": true,
+    "variantOf": "treemap",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

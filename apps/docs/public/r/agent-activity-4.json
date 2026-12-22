@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "agent-activity-4",
+  "title": "Agent Activity 4",
+  "description": "Custom Labels variant of Agent Activity.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/agent-activity.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/agent-activity/custom-labels.tsx",
+      "content": "import { AgentActivity, type AgentActivityItem } from \"@/registry/web/ui/agent-activity\"\n\nconst ITEMS: AgentActivityItem[] = [\n  { id: \"t1\", type: \"tool\", action: \"read\", target: \"statements/2026-09.pdf\", status: \"complete\" },\n  { id: \"t2\", type: \"tool\", action: \"read\", target: \"statements/2026-10.pdf\", status: \"active\" },\n]\n\nexport default function AgentActivityCustomLabels() {\n  return (\n    <div className=\"flex w-full max-w-md flex-col gap-4\">\n      <AgentActivity items={ITEMS} activeLabel=\"Reading your bank statements…\" />\n      <AgentActivity items={ITEMS.map((i) => ({ ...i, status: \"complete\" as const }))} status=\"complete\" duration={21} summary=\"Checked two months of spending\" />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/agent-activity-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Agents",
+    "hidden": true,
+    "variantOf": "agent-activity",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

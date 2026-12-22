@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "progress-1",
+  "title": "Progress 1",
+  "description": "Default variant of Progress.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/progress.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/progress-demo.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { Progress, ProgressLabel, ProgressValue } from \"@/registry/web/ui/progress\"\n\nexport default function ProgressDemo() {\n  const [value, setValue] = React.useState(18)\n  React.useEffect(() => {\n    const id = setInterval(() => setValue((v) => (v >= 100 ? 8 : Math.min(100, v + 9))), 900)\n    return () => clearInterval(id)\n  }, [])\n  return (\n    <div className=\"flex w-full max-w-xs flex-col gap-6\">\n      <Progress value={value}>\n        <ProgressLabel>Uploading 24 files</ProgressLabel>\n        <ProgressValue />\n      </Progress>\n      <Progress value={null} size=\"sm\" aria-label=\"Syncing\" />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/progress-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Display",
+    "hidden": true,
+    "variantOf": "progress",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

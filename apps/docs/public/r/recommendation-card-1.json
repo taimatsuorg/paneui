@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "recommendation-card-1",
+  "title": "Recommendation Card 1",
+  "description": "Default variant of Recommendation Card.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://paneui.dev/r/recommendation-card.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/recommendation-card-demo.tsx",
+      "content": "import { RecommendationCard } from \"@/registry/web/blocks/recommendation-card/recommendation-card\"\n\nexport default function RecommendationCardDemo() {\n  return <RecommendationCard />\n}\n",
+      "type": "registry:component",
+      "target": "components/recommendation-card-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Agents",
+    "hidden": true,
+    "variantOf": "recommendation-card",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

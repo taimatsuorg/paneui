@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "action-swap-roll-3",
+  "title": "Action Swap Roll 3",
+  "description": "Sizes variant of Action Swap Roll.",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/action-swap-roll.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/action-swap-roll/sizes.tsx",
+      "content": "\"use client\";\n\nimport { BookmarkIcon, CheckIcon } from \"lucide-react\"\nimport { ActionSwapRollButton } from \"@/registry/web/ui/action-swap-roll\"\n\nconst ITEMS = [\n  { value: \"save\", label: \"Save\", icon: <BookmarkIcon /> },\n  { value: \"saved\", label: \"Saved\", icon: <CheckIcon /> },\n]\n\nexport default function ActionSwapRollSizes() {\n  return (\n    <div className=\"flex flex-wrap items-center justify-center gap-3\">\n      <ActionSwapRollButton variant=\"secondary\" size=\"xs\" items={ITEMS} />\n      <ActionSwapRollButton variant=\"secondary\" size=\"sm\" items={ITEMS} />\n      <ActionSwapRollButton variant=\"secondary\" items={ITEMS} />\n      <ActionSwapRollButton variant=\"secondary\" size=\"lg\" items={ITEMS} />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/action-swap-roll-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "action-swap-roll",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

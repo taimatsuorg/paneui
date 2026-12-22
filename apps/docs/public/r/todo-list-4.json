@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "todo-list-4",
+  "title": "Todo List 4",
+  "description": "Collapse on Complete variant of Todo List.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/todo-list.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/todo-list/collapse-on-complete.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { Button } from \"@/registry/web/ui/button\"\nimport { TodoList, type TodoItem } from \"@/registry/web/ui/todo-list\"\n\nconst STEPS = [\"Check passport expiry\", \"Book airport transfer\", \"Download boarding passes\"]\n\nexport default function TodoListCollapseOnComplete() {\n  const [done, setDone] = React.useState(1)\n  const [open, setOpen] = React.useState(true)\n  const items: TodoItem[] = STEPS.map((title, i) => ({\n    id: String(i),\n    title,\n    status: i < done ? \"done\" : i === done ? \"in-progress\" : \"pending\",\n  }))\n  const complete = done >= STEPS.length\n\n  return (\n    <div className=\"flex w-full max-w-sm flex-col items-start gap-3\">\n      <TodoList items={items} title=\"Before you fly\" collapseOnComplete open={open} onOpenChange={setOpen} />\n      <Button\n        size=\"sm\"\n        variant=\"secondary\"\n        onClick={() => {\n          if (complete) {\n            setDone(0)\n            setOpen(true)\n          } else setDone((d) => d + 1)\n        }}\n      >\n        {complete ? \"Restart\" : \"Complete step\"}\n      </Button>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/todo-list-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Agents",
+    "hidden": true,
+    "variantOf": "todo-list",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

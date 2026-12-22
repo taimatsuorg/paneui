@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "slider-3",
+  "title": "Slider 3",
+  "description": "Marks variant of Slider.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/slider.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/slider/marks.tsx",
+      "content": "import { Slider } from \"@/registry/web/ui/slider\"\n\nconst marks = Array.from({ length: 6 }, (_, index) => {\n  const value = index * 20\n  return { value, label: `${value}%` }\n})\n\nexport default function SliderMarks() {\n  return (\n    <div className=\"flex w-full max-w-xs flex-col gap-3\">\n      <Slider label=\"Volume\" defaultValue={60} min={0} max={100} step={20} marks={marks} format={(value) => `${value}%`} />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/slider-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "slider",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

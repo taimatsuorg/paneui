@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "message-5",
+  "title": "Message 5",
+  "description": "System Rows variant of Message.",
+  "dependencies": [
+    "@base-ui/react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/message.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/message/system.tsx",
+      "content": "import { Message, MessageBubble, MessageContent, MessageList, MessageMarker } from \"@/registry/web/ui/message\"\n\nexport default function MessageSystem() {\n  return (\n    <MessageList className=\"max-w-lg\">\n      <Message from=\"user\">\n        <MessageContent>\n          <MessageBubble tone=\"primary\">Add Sam to this chat.</MessageBubble>\n        </MessageContent>\n      </Message>\n      <Message from=\"system\">\n        <MessageContent>\n          <MessageBubble tone=\"muted\" size=\"sm\" tail={false}>\n            Sam can now see messages from today onward.\n          </MessageBubble>\n        </MessageContent>\n      </Message>\n      <MessageMarker>Sam joined</MessageMarker>\n      <Message from=\"assistant\">\n        <MessageContent>\n          <MessageBubble>Hi Sam, we’re planning Saturday’s hike.</MessageBubble>\n        </MessageContent>\n      </Message>\n    </MessageList>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/message-5.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Chat & Messaging",
+    "hidden": true,
+    "variantOf": "message",
+    "variant": 5
+  },
+  "type": "registry:block"
+}

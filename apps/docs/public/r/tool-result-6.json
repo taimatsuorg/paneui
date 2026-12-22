@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tool-result-6",
+  "title": "Tool Result 6",
+  "description": "Output Languages variant of Tool Result.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/tool-result.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/tool-result/output-languages.tsx",
+      "content": "import { ToolResult, ToolResultOutput } from \"@/registry/web/ui/tool-result\"\n\nconst PATCH = `--- a/src/config.yaml\n+++ b/src/config.yaml\n@@ -1,3 +1,3 @@\n region: ap-east-1\n-replicas: 2\n+replicas: 3\n timeout: 30s`\n\nconst CONFIG = `region: ap-east-1\nreplicas: 3\ntimeout: 30s\nalerts:\n  email: ops@example.com`\n\nexport default function ToolResultOutputLanguages() {\n  return (\n    <div className=\"flex w-full max-w-lg flex-col gap-3\">\n      <ToolResult tool=\"git.diff\" title=\"Show the change\" status=\"success\" duration={0.08} collapseOnComplete={false}>\n        <ToolResultOutput language=\"diff\">{PATCH}</ToolResultOutput>\n      </ToolResult>\n      <ToolResult tool=\"fs.read\" title=\"Read config\" status=\"success\" duration={0.02} maxHeight={96} collapseOnComplete={false}>\n        <ToolResultOutput language=\"yaml\">{CONFIG}</ToolResultOutput>\n      </ToolResult>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/tool-result-6.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Agents",
+    "hidden": true,
+    "variantOf": "tool-result",
+    "variant": 6
+  },
+  "type": "registry:block"
+}

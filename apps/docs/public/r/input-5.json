@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input-5",
+  "title": "Input 5",
+  "description": "Invalid variant of Input.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/input.json",
+    "https://paneui.dev/r/label.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/input/invalid.tsx",
+      "content": "import { Input } from \"@/registry/web/ui/input\"\nimport { Label } from \"@/registry/web/ui/label\"\n\nexport default function InputInvalid() {\n  return (\n    <div className=\"flex w-full max-w-xs flex-col gap-2\">\n      <Label htmlFor=\"input-invalid\">Email</Label>\n      <Input id=\"input-invalid\" type=\"email\" defaultValue=\"dana@\" aria-invalid aria-describedby=\"input-invalid-error\" />\n      <p id=\"input-invalid-error\" className=\"text-xs text-destructive-text\">\n        Enter a full email address, like dana@example.com.\n      </p>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/input-5.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "input",
+    "variant": 5
+  },
+  "type": "registry:block"
+}

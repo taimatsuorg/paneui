@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "popover-4",
+  "title": "Popover 4",
+  "description": "Controlled variant of Popover.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/popover.json",
+    "https://paneui.dev/r/button.json",
+    "https://paneui.dev/r/input.json",
+    "https://paneui.dev/r/label.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/popover/controlled.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { Button } from \"@/registry/web/ui/button\"\nimport { Input } from \"@/registry/web/ui/input\"\nimport { Label } from \"@/registry/web/ui/label\"\nimport {\n  Popover,\n  PopoverContent,\n  PopoverFooter,\n  PopoverHeader,\n  PopoverTitle,\n  PopoverTrigger,\n} from \"@/registry/web/ui/popover\"\n\nexport default function PopoverControlled() {\n  const [open, setOpen] = React.useState(false)\n  const [name, setName] = React.useState(\"Kyoto trip\")\n  const [draft, setDraft] = React.useState(name)\n\n  return (\n    <Popover\n      open={open}\n      onOpenChange={(next) => {\n        if (next) setDraft(name)\n        setOpen(next)\n      }}\n    >\n      <PopoverTrigger render={<Button variant=\"secondary\" />}>{name}</PopoverTrigger>\n      <PopoverContent>\n        <form\n          className=\"flex flex-col gap-3\"\n          onSubmit={(event) => {\n            event.preventDefault()\n            setName(draft.trim() || name)\n            setOpen(false)\n          }}\n        >\n          <PopoverHeader>\n            <PopoverTitle>Rename project</PopoverTitle>\n          </PopoverHeader>\n          <div className=\"flex flex-col gap-1.5\">\n            <Label htmlFor=\"popover-project-name\">Name</Label>\n            <Input id=\"popover-project-name\" value={draft} onChange={(event) => setDraft(event.target.value)} />\n          </div>\n          <PopoverFooter>\n            <Button type=\"button\" variant=\"ghost\" size=\"sm\" onClick={() => setOpen(false)}>\n              Cancel\n            </Button>\n            <Button type=\"submit\" size=\"sm\">\n              Rename\n            </Button>\n          </PopoverFooter>\n        </form>\n      </PopoverContent>\n    </Popover>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/popover-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Overlays",
+    "hidden": true,
+    "variantOf": "popover",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

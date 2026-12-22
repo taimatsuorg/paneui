@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "user-menu-1",
+  "title": "User Menu 1",
+  "description": "Default variant of User Menu.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/user-menu.json",
+    "https://paneui.dev/r/menu.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/user-menu-demo.tsx",
+      "content": "import { LogOutIcon, SettingsIcon, UserIcon } from \"lucide-react\"\nimport { MenuGroup, MenuItem, MenuSeparator } from \"@/registry/web/ui/menu\"\nimport { UserMenu } from \"@/registry/web/ui/user-menu\"\n\nexport default function UserMenuDemo() {\n  return (\n    <div className=\"w-60 frame-3xl frame-p-2 bg-shell\">\n      <UserMenu name=\"Dana Chen\" email=\"dana@northwind.dev\" side=\"bottom\">\n        <MenuGroup>\n          <MenuItem>\n            <UserIcon />\n            Profile\n          </MenuItem>\n          <MenuItem>\n            <SettingsIcon />\n            Settings\n          </MenuItem>\n        </MenuGroup>\n        <MenuSeparator />\n        <MenuItem variant=\"destructive\">\n          <LogOutIcon className=\"rtl:-scale-x-100\" />\n          Sign out\n        </MenuItem>\n      </UserMenu>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/user-menu-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Layout & Navigation",
+    "hidden": true,
+    "variantOf": "user-menu",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

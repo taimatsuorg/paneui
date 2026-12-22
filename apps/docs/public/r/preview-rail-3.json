@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "preview-rail-3",
+  "title": "Preview Rail 3",
+  "description": "Icons and Custom Preview variant of Preview Rail.",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/preview-rail.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/preview-rail/render-preview.tsx",
+      "content": "\"use client\";\n\nimport { CalendarDaysIcon, ChartBarIcon, HomeIcon, InboxIcon, SettingsIcon } from \"lucide-react\"\nimport { PreviewRail, type PreviewRailItem } from \"@/registry/web/ui/preview-rail\"\n\nconst items: PreviewRailItem[] = [\n  { id: \"home\", label: \"Home\", icon: <HomeIcon />, description: \"Today at a glance.\" },\n  { id: \"inbox\", label: \"Inbox\", icon: <InboxIcon />, description: \"12 unread · 3 need a reply\" },\n  { id: \"calendar\", label: \"Calendar\", icon: <CalendarDaysIcon />, description: \"Next: design review at 3pm\" },\n  { id: \"reports\", label: \"Reports\", icon: <ChartBarIcon />, description: \"Spending is down 8% this month\" },\n  { id: \"settings\", label: \"Settings\", icon: <SettingsIcon />, description: \"Account, notifications, billing\" },\n  { id: \"archive\", label: \"Archive\", description: \"Older than 90 days\", disabled: true },\n]\n\nexport default function PreviewRailRenderPreview() {\n  return (\n    <div className=\"flex w-full max-w-md gap-10\">\n      <PreviewRail items={items} defaultValue=\"inbox\" label=\"Default preview\" />\n      <PreviewRail\n        items={items}\n        defaultValue=\"inbox\"\n        label=\"Custom preview\"\n        renderPreview={(item) =>\n          item.id === \"settings\" ? null : (\n            <p className=\"text-sm\">\n              <span className=\"font-medium\">{item.label}</span>\n              <span className=\"text-muted-foreground\"> — {item.description}</span>\n            </p>\n          )\n        }\n      />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/preview-rail-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Layout & Navigation",
+    "hidden": true,
+    "variantOf": "preview-rail",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

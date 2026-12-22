@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sidebar-nav-4",
+  "title": "Sidebar Nav 4",
+  "description": "Icons variant of Sidebar Nav.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/sidebar-nav.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/sidebar-nav/icons.tsx",
+      "content": "import { CalendarDaysIcon, ChartBarIcon, HomeIcon, InboxIcon, SettingsIcon } from \"lucide-react\"\nimport { SidebarNav, SidebarNavContent, SidebarNavLink, SidebarNavList, SidebarNavSection } from \"@/registry/web/ui/sidebar-nav\"\n\nconst pages = [\n  { label: \"Overview\", icon: <HomeIcon /> },\n  { label: \"Inbox\", icon: <InboxIcon />, active: true },\n  { label: \"Calendar\", icon: <CalendarDaysIcon /> },\n  { label: \"Reports\", icon: <ChartBarIcon /> },\n]\n\nexport default function SidebarNavIcons() {\n  return (\n    <div className=\"flex h-72 w-60 flex-col overflow-hidden rounded-compact bg-background shadow-raised\">\n      <SidebarNav>\n        <SidebarNavContent aria-label=\"Workspace\" className=\"pt-3\">\n          <SidebarNavSection label=\"Workspace\" collapsible={false}>\n            <SidebarNavList>\n              {pages.map((p) => (\n                <SidebarNavLink key={p.label} href=\"#\" icon={p.icon} active={p.active}>\n                  {p.label}\n                </SidebarNavLink>\n              ))}\n            </SidebarNavList>\n          </SidebarNavSection>\n          <SidebarNavSection label=\"Account\" collapsible={false}>\n            <SidebarNavList>\n              <SidebarNavLink href=\"#\" icon={<SettingsIcon />}>\n                Settings\n              </SidebarNavLink>\n            </SidebarNavList>\n          </SidebarNavSection>\n        </SidebarNavContent>\n      </SidebarNav>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/sidebar-nav-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Layout & Navigation",
+    "hidden": true,
+    "variantOf": "sidebar-nav",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

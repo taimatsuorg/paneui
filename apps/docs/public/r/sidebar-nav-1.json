@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sidebar-nav-1",
+  "title": "Sidebar Nav 1",
+  "description": "Default variant of Sidebar Nav.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/sidebar-nav.json",
+    "https://paneui.dev/r/badge.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/sidebar-nav-demo.tsx",
+      "content": "\"use client\";\n\nimport { Badge } from \"@/registry/web/ui/badge\"\nimport {\n  SidebarNav,\n  SidebarNavContent,\n  SidebarNavFooter,\n  SidebarNavLink,\n  SidebarNavList,\n  SidebarNavSearch,\n  SidebarNavSection,\n} from \"@/registry/web/ui/sidebar-nav\"\n\nexport default function SidebarNavDemo() {\n  return (\n    <div className=\"flex w-64 flex-col overflow-hidden frame-xl frame-inset-2 bg-background shadow-raised [&_[data-slot=sidebar-nav-footer]_[data-slot=sidebar-nav-link]]:rounded-inner\">\n      <SidebarNav>\n        <SidebarNavSearch shortcut=\"⌘K\" />\n        <SidebarNavContent aria-label=\"Docs\">\n          <SidebarNavSection label=\"Getting started\">\n            <SidebarNavList>\n              <SidebarNavLink href=\"#\">Introduction</SidebarNavLink>\n              <SidebarNavLink href=\"#\" active>\n                Installation\n              </SidebarNavLink>\n              <SidebarNavLink href=\"#\">Theming</SidebarNavLink>\n            </SidebarNavList>\n          </SidebarNavSection>\n          <SidebarNavSection label=\"Components\" count={6}>\n            <SidebarNavSection level=\"group\" label=\"Forms\" count={3}>\n              <SidebarNavList>\n                <SidebarNavLink href=\"#\">Button</SidebarNavLink>\n                <SidebarNavLink href=\"#\">Input</SidebarNavLink>\n                <SidebarNavLink\n                  href=\"#\"\n                  badge={\n                    <Badge variant=\"primary\" size=\"sm\">\n                      New\n                    </Badge>\n                  }\n                >\n                  Select\n                </SidebarNavLink>\n              </SidebarNavList>\n            </SidebarNavSection>\n            <SidebarNavSection level=\"group\" label=\"Overlays\" count={3} defaultOpen={false}>\n              <SidebarNavList>\n                <SidebarNavLink href=\"#\">Dialog</SidebarNavLink>\n                <SidebarNavLink href=\"#\">Menu</SidebarNavLink>\n                <SidebarNavLink href=\"#\">Popover</SidebarNavLink>\n              </SidebarNavList>\n            </SidebarNavSection>\n          </SidebarNavSection>\n        </SidebarNavContent>\n        <SidebarNavFooter>\n          <SidebarNavList>\n            <SidebarNavLink href=\"#\">Changelog</SidebarNavLink>\n          </SidebarNavList>\n        </SidebarNavFooter>\n      </SidebarNav>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/sidebar-nav-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Layout & Navigation",
+    "hidden": true,
+    "variantOf": "sidebar-nav",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

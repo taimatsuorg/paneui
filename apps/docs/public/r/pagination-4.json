@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pagination-4",
+  "title": "Pagination 4",
+  "description": "RTL variant of Pagination.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/pagination.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/pagination/rtl.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\nimport { DirectionProvider } from \"@base-ui/react/direction-provider\"\nimport { Pagination } from \"@/registry/web/ui/pagination\"\n\nexport default function PaginationRtl() {\n  const [page, setPage] = React.useState(4)\n  return (\n    <DirectionProvider direction=\"rtl\">\n      <div dir=\"rtl\">\n        <Pagination page={page} pageCount={12} onPageChange={setPage} aria-label=\"ترقيم الصفحات\" />\n      </div>\n    </DirectionProvider>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/pagination-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Layout & Navigation",
+    "hidden": true,
+    "variantOf": "pagination",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

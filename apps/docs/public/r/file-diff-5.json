@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "file-diff-5",
+  "title": "File Diff 5",
+  "description": "Collapse on Complete variant of File Diff.",
+  "dependencies": [
+    "@base-ui/react",
+    "@pierre/diffs",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/file-diff.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/file-diff/collapse-on-complete.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { Button } from \"@/registry/web/ui/button\"\nimport { FileDiff, parseUnifiedDiff, type FileDiffLine } from \"@/registry/web/ui/file-diff\"\n\nconst ALL = parseUnifiedDiff(`@@ -1,4 +1,5 @@\n export const config = {\n-  retries: 2,\n+  retries: 3,\n+  backoffMs: 500,\n   timeoutMs: 10_000,\n }\n`)\n\nexport default function FileDiffCollapseOnComplete() {\n  const [lines, setLines] = React.useState<FileDiffLine[]>(ALL)\n  const [streaming, setStreaming] = React.useState(false)\n  const timer = React.useRef<number | undefined>(undefined)\n\n  React.useEffect(() => () => window.clearInterval(timer.current), [])\n\n  const run = () => {\n    let i = 0\n    setLines([])\n    setStreaming(true)\n    timer.current = window.setInterval(() => {\n      i += 1\n      setLines(ALL.slice(0, i))\n      if (i >= ALL.length) {\n        window.clearInterval(timer.current)\n        setStreaming(false)\n      }\n    }, 220)\n  }\n\n  return (\n    <div className=\"flex w-full max-w-xl flex-col gap-3\">\n      <FileDiff filename=\"lib/http/config.ts\" lines={lines} status={streaming ? \"streaming\" : \"complete\"} collapseOnComplete />\n      <Button size=\"sm\" variant=\"secondary\" className=\"self-end\" onClick={run} disabled={streaming}>\n        {streaming ? \"Applying…\" : \"Apply edit\"}\n      </Button>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/file-diff-5.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Agents",
+    "hidden": true,
+    "variantOf": "file-diff",
+    "variant": 5
+  },
+  "type": "registry:block"
+}

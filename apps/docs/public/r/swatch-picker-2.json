@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "swatch-picker-2",
+  "title": "Swatch Picker 2",
+  "description": "Letter variant of Swatch Picker.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/swatch-picker.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/swatch-picker/letter.tsx",
+      "content": "\"use client\";\n\nimport { SwatchPicker, type Swatch } from \"@/registry/web/ui/swatch-picker\"\n\nconst textColors: Swatch[] = [\n  { value: \"default\", label: \"Default\" },\n  { value: \"gray\", label: \"Gray\", color: \"var(--muted-foreground)\" },\n  { value: \"red\", label: \"Red\", color: \"var(--destructive)\" },\n  { value: \"yellow\", label: \"Yellow\", color: \"var(--warning)\" },\n  { value: \"green\", label: \"Green\", color: \"var(--success)\" },\n  { value: \"blue\", label: \"Blue\", color: \"var(--chart-1)\" },\n  { value: \"purple\", label: \"Purple\", color: \"var(--chart-3)\" },\n]\n\nexport default function SwatchPickerLetter() {\n  return <SwatchPicker label=\"Text colour\" variant=\"letter\" swatches={textColors} defaultValue=\"default\" />\n}\n",
+      "type": "registry:component",
+      "target": "components/swatch-picker-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "swatch-picker",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "menu-3",
+  "title": "Menu 3",
+  "description": "Radio Items variant of Menu.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/menu.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/menu/radio-items.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { ArrowUpDownIcon } from \"lucide-react\"\nimport { Button } from \"@/registry/web/ui/button\"\nimport { Menu, MenuContent, MenuGroup, MenuLabel, MenuRadioGroup, MenuRadioItem, MenuTrigger } from \"@/registry/web/ui/menu\"\n\nconst options = [\n  { value: \"newest\", label: \"Newest first\" },\n  { value: \"oldest\", label: \"Oldest first\" },\n  { value: \"name\", label: \"Name A–Z\" },\n  { value: \"size\", label: \"Largest first\" },\n]\n\nexport default function MenuRadioItems() {\n  const [sort, setSort] = React.useState(\"newest\")\n  const current = options.find((o) => o.value === sort)\n  return (\n    <Menu>\n      <MenuTrigger render={<Button variant=\"secondary\" />}>\n        <ArrowUpDownIcon data-icon=\"inline-start\" />\n        {current?.label}\n      </MenuTrigger>\n      <MenuContent>\n        <MenuGroup>\n          <MenuLabel>Sort files</MenuLabel>\n          <MenuRadioGroup value={sort} onValueChange={(value) => setSort(String(value))}>\n            {options.map((o) => (\n              <MenuRadioItem key={o.value} value={o.value}>\n                {o.label}\n              </MenuRadioItem>\n            ))}\n          </MenuRadioGroup>\n        </MenuGroup>\n      </MenuContent>\n    </Menu>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/menu-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Overlays",
+    "hidden": true,
+    "variantOf": "menu",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

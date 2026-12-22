@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "page-header-2",
+  "title": "Page Header 2",
+  "description": "Basic variant of Page Header.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://paneui.dev/r/page-header.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/page-header/basic.tsx",
+      "content": "import { Button } from \"@/registry/web/ui/button\"\nimport { PageHeader, PageHeaderActions, PageHeaderContent, PageHeaderDescription, PageHeaderTitle } from \"@/registry/web/ui/page-header\"\n\nexport default function PageHeaderBasic() {\n  return (\n    <PageHeader className=\"w-full max-w-2xl\">\n      <PageHeaderContent>\n        <PageHeaderTitle>Customers</PageHeaderTitle>\n        <PageHeaderDescription>Everyone with an active workspace.</PageHeaderDescription>\n      </PageHeaderContent>\n      <PageHeaderActions>\n        <Button size=\"sm\">Add customer</Button>\n      </PageHeaderActions>\n    </PageHeader>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/page-header-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Display",
+    "hidden": true,
+    "variantOf": "page-header",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

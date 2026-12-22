@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input-6",
+  "title": "Input 6",
+  "description": "With Button variant of Input.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/input.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/input/with-button.tsx",
+      "content": "import { Button } from \"@/registry/web/ui/button\"\nimport { Input } from \"@/registry/web/ui/input\"\n\nexport default function InputWithButton() {\n  return (\n    <form className=\"flex w-full max-w-sm items-center gap-2\">\n      <Input type=\"email\" placeholder=\"you@example.com\" aria-label=\"Email\" />\n      <Button type=\"submit\">Subscribe</Button>\n    </form>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/input-6.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "input",
+    "variant": 6
+  },
+  "type": "registry:block"
+}

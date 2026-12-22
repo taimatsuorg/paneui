@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "native-select-1",
+  "title": "Native Select 1",
+  "description": "Default variant of Native Select.",
+  "dependencies": [
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/native-select.json",
+    "https://paneui.dev/r/field.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/native-select-demo.tsx",
+      "content": "import { Field, FieldLabel } from \"@/registry/web/ui/field\"\nimport { NativeSelect, NativeSelectOptGroup, NativeSelectOption } from \"@/registry/web/ui/native-select\"\n\nexport default function NativeSelectDemo() {\n  return (\n    <Field className=\"w-56\">\n      <FieldLabel htmlFor=\"region\">Region</FieldLabel>\n      <NativeSelect id=\"region\" defaultValue=\"hkg\">\n        <NativeSelectOptGroup label=\"Asia Pacific\">\n          <NativeSelectOption value=\"hkg\">Hong Kong</NativeSelectOption>\n          <NativeSelectOption value=\"sin\">Singapore</NativeSelectOption>\n          <NativeSelectOption value=\"nrt\">Tokyo</NativeSelectOption>\n        </NativeSelectOptGroup>\n        <NativeSelectOptGroup label=\"Americas\">\n          <NativeSelectOption value=\"iad\">Virginia</NativeSelectOption>\n          <NativeSelectOption value=\"sfo\">San Francisco</NativeSelectOption>\n        </NativeSelectOptGroup>\n      </NativeSelect>\n    </Field>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/native-select-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "native-select",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

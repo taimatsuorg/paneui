@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "date-range-picker-4",
+  "title": "Date Range Picker 4",
+  "description": "Locale variant of Date Range Picker.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/date-range-picker.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/date-range-picker/locale.tsx",
+      "content": "import {\n  DateRangePicker,\n  DateRangePickerCalendar,\n  DateRangePickerContent,\n  DateRangePickerFooter,\n  DateRangePickerSummary,\n  DateRangePickerTrigger,\n} from \"@/registry/web/ui/date-range-picker\"\n\nexport default function DateRangePickerLocale() {\n  return (\n    <div className=\"flex flex-wrap items-center justify-center gap-3\">\n      <DateRangePicker locale=\"ja-JP\" weekStartsOn={1}>\n        <DateRangePickerTrigger placeholder=\"日付を選択\" formatOptions={{ month: \"long\", day: \"numeric\" }} />\n        <DateRangePickerContent>\n          <DateRangePickerCalendar />\n          <DateRangePickerFooter>\n            <DateRangePickerSummary unit={[\"泊\", \"泊\"]} />\n          </DateRangePickerFooter>\n        </DateRangePickerContent>\n      </DateRangePicker>\n      <DateRangePicker locale=\"de-DE\">\n        <DateRangePickerTrigger placeholder=\"Zeitraum wählen\" />\n        <DateRangePickerContent>\n          <DateRangePickerCalendar />\n          <DateRangePickerFooter>\n            <DateRangePickerSummary unit={null} />\n          </DateRangePickerFooter>\n        </DateRangePickerContent>\n      </DateRangePicker>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/date-range-picker-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "date-range-picker",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

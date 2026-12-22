@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "streaming-response-1",
+  "title": "Streaming Response 1",
+  "description": "Default variant of Streaming Response.",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/streaming-response.json",
+    "https://paneui.dev/r/citations.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/streaming-response-demo.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport type { CitationSource } from \"@/registry/web/ui/citations\"\nimport { StreamingResponse, type StreamingResponseStatus } from \"@/registry/web/ui/streaming-response\"\n\nconst SOURCES: CitationSource[] = [\n  {\n    id: \"react\",\n    title: \"useOptimistic – React\",\n    url: \"https://react.dev/reference/react/useOptimistic\",\n    snippet: \"useOptimistic is a React Hook that lets you optimistically update the UI while an async action is underway.\",\n  },\n  {\n    id: \"next\",\n    title: \"Server Actions and Mutations\",\n    url: \"https://nextjs.org/docs/app/building-your-application/data-fetching/server-actions-and-mutations\",\n    snippet: \"Server Actions are asynchronous functions that are executed on the server.\",\n  },\n]\n\nconst ANSWER = `Use **useOptimistic** to show the new todo instantly, then let the server action confirm it [1].\n\n- Wrap the mutation in a form action so React tracks the pending state\n- Call \\`addOptimistic(todo)\\` before awaiting the server action [2]\n- If the action throws, React drops the optimistic entry automatically\n\n\\`\\`\\`tsx\nconst [todos, addOptimistic] = useOptimistic(initial, (s, t) => [...s, t])\n\\`\\`\\`\n\nThat keeps the list responsive without hand-rolled rollback logic.`\n\nexport default function StreamingResponseDemo() {\n  const [length, setLength] = React.useState(0)\n  const [status, setStatus] = React.useState<StreamingResponseStatus>(\"streaming\")\n  const [run, setRun] = React.useState(0)\n\n  React.useEffect(() => {\n    setLength(0)\n    setStatus(\"streaming\")\n    let n = 0\n    const id = window.setInterval(() => {\n      n = Math.min(ANSWER.length, n + 3 + Math.floor(Math.random() * 6))\n      setLength(n)\n      if (n >= ANSWER.length) {\n        window.clearInterval(id)\n        setStatus(\"complete\")\n      }\n    }, 40)\n    return () => window.clearInterval(id)\n  }, [run])\n\n  return (\n    <div className=\"w-full max-w-lg\">\n      <StreamingResponse\n        text={ANSWER.slice(0, length)}\n        status={status}\n        sources={SOURCES}\n        copyText={ANSWER}\n        onRetry={() => setRun((r) => r + 1)}\n      />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/streaming-response-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Chat & Messaging",
+    "hidden": true,
+    "variantOf": "streaming-response",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

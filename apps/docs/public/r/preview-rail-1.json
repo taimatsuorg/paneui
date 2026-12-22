@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "preview-rail-1",
+  "title": "Preview Rail 1",
+  "description": "Default variant of Preview Rail.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/preview-rail.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/preview-rail-demo.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { PreviewRail } from \"@/registry/web/ui/preview-rail\"\n\nconst sections = [\n  { id: \"intro\", label: \"Introduction\", description: \"What the toolkit is and who it is for.\" },\n  { id: \"install\", label: \"Installation\", description: \"Add the registry and pull your first component.\" },\n  { id: \"theming\", label: \"Theming\", description: \"Tokens, light and dark, and the raised surfaces.\" },\n  { id: \"motion\", label: \"Motion\", description: \"Springs, easing and reduced-motion fallbacks.\" },\n  { id: \"a11y\", label: \"Accessibility\", description: \"Keyboard maps, roles and focus rings.\" },\n  { id: \"forms\", label: \"Forms\", description: \"Inputs, selects, sliders and validation.\" },\n  { id: \"overlays\", label: \"Overlays\", description: \"Popovers, dialogs, drawers and sheets.\" },\n  { id: \"data\", label: \"Data display\", description: \"Tables, trees, charts and number tickers.\" },\n  { id: \"changelog\", label: \"Changelog\", description: \"Every release, newest first.\" },\n]\n\nexport default function PreviewRailDemo() {\n  const [value, setValue] = React.useState(\"theming\")\n  const current = sections.find((s) => s.id === value)\n  return (\n    <div className=\"flex w-full max-w-md items-center gap-6\">\n      <PreviewRail items={sections} value={value} onValueChange={setValue} label=\"On this page\" />\n      <div className=\"min-w-0 flex-1 text-end\">\n        <p className=\"text-xs text-muted-foreground\">Reading</p>\n        <p className=\"text-sm font-medium\">{current?.label}</p>\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/preview-rail-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Layout & Navigation",
+    "hidden": true,
+    "variantOf": "preview-rail",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

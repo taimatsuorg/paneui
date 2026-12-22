@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "context-menu-2",
+  "title": "Context Menu 2",
+  "description": "Basic variant of Context Menu.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/context-menu.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/context-menu/basic.tsx",
+      "content": "import { CopyIcon, DownloadIcon, SquarePenIcon, TrashIcon } from \"lucide-react\"\nimport {\n  ContextMenu,\n  ContextMenuContent,\n  ContextMenuItem,\n  ContextMenuSeparator,\n  ContextMenuShortcut,\n  ContextMenuTrigger,\n} from \"@/registry/web/ui/context-menu\"\n\nexport default function ContextMenuBasic() {\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger className=\"flex h-32 w-full max-w-xs items-center justify-center rounded-panel bg-muted/50 text-sm text-muted-foreground shadow-well\">\n        Right-click invoice-0412.pdf\n      </ContextMenuTrigger>\n      <ContextMenuContent>\n        <ContextMenuItem>\n          <SquarePenIcon />\n          Rename\n          <ContextMenuShortcut>F2</ContextMenuShortcut>\n        </ContextMenuItem>\n        <ContextMenuItem>\n          <CopyIcon />\n          Duplicate\n          <ContextMenuShortcut>⌘D</ContextMenuShortcut>\n        </ContextMenuItem>\n        <ContextMenuItem>\n          <DownloadIcon />\n          Download\n        </ContextMenuItem>\n        <ContextMenuSeparator />\n        <ContextMenuItem variant=\"destructive\">\n          <TrashIcon />\n          Delete\n          <ContextMenuShortcut>⌫</ContextMenuShortcut>\n        </ContextMenuItem>\n      </ContextMenuContent>\n    </ContextMenu>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/context-menu-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Overlays",
+    "hidden": true,
+    "variantOf": "context-menu",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "reasoning-text-2",
+  "title": "Reasoning Text 2",
+  "description": "Spinners variant of Reasoning Text.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/reasoning-text.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/reasoning-text/spinners.tsx",
+      "content": "import { ReasoningText } from \"@/registry/web/ui/reasoning-text\"\n\nexport default function ReasoningTextSpinners() {\n  return (\n    <div className=\"flex flex-col gap-3\">\n      <ReasoningText spinner=\"braille\" phrases={[\"Planning the trip\"]} />\n      <ReasoningText spinner=\"dots\" phrases={[\"Checking train times\"]} />\n      <ReasoningText spinner=\"line\" phrases={[\"Building the project\"]} />\n      <ReasoningText spinner=\"star\" phrases={[\"Composing an answer\"]} />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/reasoning-text-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Agents",
+    "hidden": true,
+    "variantOf": "reasoning-text",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

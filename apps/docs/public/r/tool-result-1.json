@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tool-result-1",
+  "title": "Tool Result 1",
+  "description": "Default variant of Tool Result.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/tool-result.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/tool-result-demo.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { ToolResult, ToolResultOutput, ToolResultRequest, type ToolResultStatus } from \"@/registry/web/ui/tool-result\"\n\nconst LOG = [\n  \"$ pnpm vitest run --reporter=dot\",\n  \"\",\n  \" RUN  v3.2.4 /repo/packages/billing\",\n  \"\",\n  \" ✓ src/invoice.test.ts (12 tests) 48ms\",\n  \" ✓ src/tax/rates.test.ts (31 tests) 112ms\",\n  \" ✓ src/webhooks/stripe.test.ts (9 tests) 204ms\",\n  \" ✓ src/ledger/reconcile.test.ts (17 tests) 391ms\",\n  \"\",\n  \" Test Files  4 passed (4)\",\n  \"      Tests  69 passed (69)\",\n  \"   Duration  1.84s\",\n]\n\nconst RESPONSE = JSON.stringify(\n  { id: \"cus_R82kQ\", email: \"dana@acme.co\", plan: \"team\", seats: 12, delinquent: false },\n  null,\n  2\n)\n\nexport default function ToolResultDemo() {\n  const [lines, setLines] = React.useState(1)\n  const [status, setStatus] = React.useState<ToolResultStatus>(\"running\")\n  const [run, setRun] = React.useState(0)\n\n  React.useEffect(() => {\n    setLines(1)\n    setStatus(\"running\")\n    let i = 1\n    let done: number | undefined\n    const id = window.setInterval(() => {\n      i += 1\n      setLines(i)\n      if (i >= LOG.length) {\n        window.clearInterval(id)\n        done = window.setTimeout(() => setStatus(\"success\"), 400)\n      }\n    }, 260)\n    return () => {\n      window.clearInterval(id)\n      window.clearTimeout(done)\n    }\n  }, [run])\n\n  const output = LOG.slice(0, lines).join(\"\\n\")\n\n  return (\n    <div className=\"flex w-full max-w-lg flex-col gap-3\">\n      <ToolResult\n        kind=\"terminal\"\n        tool=\"bash\"\n        title={status === \"running\" ? \"Running billing tests\" : \"Billing tests passed\"}\n        status={status}\n        meta={status === \"success\" ? \"exit 0\" : undefined}\n        copyText={output}\n        onRetry={() => setRun((r) => r + 1)}\n      >\n        <ToolResultOutput>{output}</ToolResultOutput>\n      </ToolResult>\n      <ToolResult\n        kind=\"request\"\n        tool=\"http.get\"\n        title=\"Fetch customer\"\n        status=\"success\"\n        duration={0.318}\n        defaultOpen={false}\n        copyText={RESPONSE}\n      >\n        <ToolResultRequest method=\"GET\" url=\"https://api.acme.co/v1/customers/cus_R82kQ\" statusCode={200} statusText=\"OK\" body={RESPONSE} />\n      </ToolResult>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/tool-result-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Agents",
+    "hidden": true,
+    "variantOf": "tool-result",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

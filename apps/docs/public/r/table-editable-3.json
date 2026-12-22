@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "table-editable-3",
+  "title": "Table Editable 3",
+  "description": "Cell Edit Callback variant of Table Editable.",
+  "dependencies": [
+    "@base-ui/react",
+    "@tanstack/react-virtual",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/table-editable.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/table-editable/cell-edit.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { EditableTable, type EditableColumn, type EditableRow, type EditableValue } from \"@/registry/web/ui/table-editable\"\n\nconst columns: EditableColumn[] = [\n  { key: \"guest\", header: \"Guest\", width: 180, grow: true, placeholder: \"Name\" },\n  { key: \"dietary\", header: \"Dietary\", width: 140, placeholder: \"None\" },\n  { key: \"plusOnes\", header: \"Plus-ones\", width: 110, type: \"number\", placeholder: \"0\" },\n]\n\nconst rows: EditableRow[] = [\n  { id: \"g1\", guest: \"Mina Park\", dietary: \"Vegetarian\", plusOnes: 1 },\n  { id: \"g2\", guest: \"Leo Chen\", dietary: \"\", plusOnes: 0 },\n  { id: \"g3\", guest: \"Ava Ruiz\", dietary: \"No nuts\", plusOnes: 2 },\n]\n\nexport default function TableEditableCellEdit() {\n  const [last, setLast] = React.useState<string | null>(null)\n  const onCellEdit = (rowId: string, key: string, value: EditableValue) =>\n    setLast(`${rowId} · ${key} → ${value === null || value === undefined || value === \"\" ? \"empty\" : value}`)\n  return (\n    <div className=\"flex w-full max-w-2xl flex-col gap-2\">\n      <EditableTable aria-label=\"Guest list\" defaultRows={rows} defaultColumns={columns} onCellEdit={onCellEdit} height={260} />\n      <p className=\"px-1 font-mono text-xs text-muted-foreground\">{last ?? \"Edit a cell — Enter or Tab commits, Esc cancels.\"}</p>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/table-editable-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Data",
+    "hidden": true,
+    "variantOf": "table-editable",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

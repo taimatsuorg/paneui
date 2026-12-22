@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "schema-tree-4",
+  "title": "Schema Tree 4",
+  "description": "Markdown Descriptions variant of Schema Tree.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/schema-tree.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/schema-tree/markdown.tsx",
+      "content": "import { SchemaTree, type SchemaNode } from \"@/registry/web/ui/schema-tree\"\n\nconst order: SchemaNode = {\n  type: \"object\",\n  required: [\"status\"],\n  properties: {\n    status: {\n      type: \"string\",\n      enum: [\"pending\", \"paid\", \"shipped\"],\n      description: \"Moves forward only. See [order states](#order-states).\",\n    },\n    state: { type: \"string\", deprecated: true, description: \"Old name for `status`. **Removed** in v3.\" },\n    note: { type: \"string\", description: \"Shown to the customer as *plain text*; `<b>` tags are not rendered.\" },\n  },\n}\n\nexport default function SchemaTreeMarkdown() {\n  return <SchemaTree schema={order} descriptionFormat=\"markdown\" className=\"max-w-3xl\" />\n}\n",
+      "type": "registry:component",
+      "target": "components/schema-tree-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Data",
+    "hidden": true,
+    "variantOf": "schema-tree",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

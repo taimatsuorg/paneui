@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "agent-code-block-1",
+  "title": "Agent Code Block 1",
+  "description": "Default variant of Agent Code Block.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/agent-code-block.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/agent-code-block-demo.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { AgentCodeBlock } from \"@/registry/web/ui/agent-code-block\"\nimport { Button } from \"@/registry/web/ui/button\"\n\nconst CODE = `import { createClient } from \"@/lib/supabase\"\n\nexport async function getUpcomingTrips(userId: string) {\n  const db = createClient()\n  const { data, error } = await db\n    .from(\"trips\")\n    .select(\"id, city, starts_at\")\n    .eq(\"user_id\", userId)\n    .gte(\"starts_at\", new Date().toISOString())\n    .order(\"starts_at\")\n\n  if (error) throw error\n  return data\n}\n`\n\nexport default function AgentCodeBlockDemo() {\n  const [code, setCode] = React.useState(CODE)\n  const [streaming, setStreaming] = React.useState(false)\n  const timer = React.useRef<number | undefined>(undefined)\n\n  React.useEffect(() => () => window.clearInterval(timer.current), [])\n\n  const replay = () => {\n    window.clearInterval(timer.current)\n    let i = 0\n    setCode(\"\")\n    setStreaming(true)\n    timer.current = window.setInterval(() => {\n      i = Math.min(CODE.length, i + 3 + Math.floor(Math.random() * 6))\n      setCode(CODE.slice(0, i))\n      if (i >= CODE.length) {\n        window.clearInterval(timer.current)\n        setStreaming(false)\n      }\n    }, 30)\n  }\n\n  return (\n    <div className=\"flex w-full max-w-xl flex-col gap-3\">\n      <AgentCodeBlock\n        filename=\"lib/trips.ts\"\n        code={code}\n        streaming={streaming}\n        highlightLines={[[5, 10]]}\n        maxHeight={300}\n      />\n      <Button size=\"sm\" variant=\"secondary\" className=\"self-end\" onClick={replay} disabled={streaming}>\n        {streaming ? \"Writing…\" : \"Replay stream\"}\n      </Button>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/agent-code-block-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Agents",
+    "hidden": true,
+    "variantOf": "agent-code-block",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

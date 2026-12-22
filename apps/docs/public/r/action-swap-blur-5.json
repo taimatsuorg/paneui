@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "action-swap-blur-5",
+  "title": "Action Swap Blur 5",
+  "description": "Custom Slots variant of Action Swap Blur.",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/action-swap-blur.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/action-swap-blur/custom-slots.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { HeartIcon, ThumbsUpIcon } from \"lucide-react\"\nimport { ActionSwapBlurIcon, ActionSwapBlurText } from \"@/registry/web/ui/action-swap-blur\"\nimport { Button } from \"@/registry/web/ui/button\"\n\nexport default function ActionSwapBlurCustomSlots() {\n  const [liked, setLiked] = React.useState(false)\n  const count = liked ? 129 : 128\n  return (\n    <Button variant=\"secondary\" aria-pressed={liked} onClick={() => setLiked((v) => !v)}>\n      <ActionSwapBlurIcon value={liked ? \"liked\" : \"like\"}>\n        {liked ? <HeartIcon data-icon=\"inline-start\" className=\"text-destructive-text\" /> : <ThumbsUpIcon data-icon=\"inline-start\" />}\n      </ActionSwapBlurIcon>\n      <ActionSwapBlurText value={String(count)} className=\"tabular-nums\">\n        {count} likes\n      </ActionSwapBlurText>\n    </Button>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/action-swap-blur-5.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "action-swap-blur",
+    "variant": 5
+  },
+  "type": "registry:block"
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toast-4",
+  "title": "Toast 4",
+  "description": "Promise variant of Toast.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/toast.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/toast/promise.tsx",
+      "content": "\"use client\";\n\nimport { Button } from \"@/registry/web/ui/button\"\nimport { useToast } from \"@/registry/web/ui/toast\"\n\nfunction exportReport() {\n  return new Promise<number>((resolve) => setTimeout(() => resolve(128), 2000))\n}\n\nexport default function ToastPromise() {\n  const toast = useToast()\n  return (\n    <Button\n      variant=\"secondary\"\n      onClick={() =>\n        toast.promise(exportReport(), {\n          loading: { title: \"Exporting report…\", type: \"loading\" },\n          success: (rows) => ({ title: \"Report ready\", description: `${rows} rows saved to Downloads.`, type: \"success\" }),\n          error: { title: \"Export failed\", description: \"Check your connection and try again.\", type: \"error\" },\n        })\n      }\n    >\n      Export CSV\n    </Button>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/toast-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Overlays",
+    "hidden": true,
+    "variantOf": "toast",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

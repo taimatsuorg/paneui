@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "animated-number-2",
+  "title": "Animated Number 2",
+  "description": "Live Updates variant of Animated Number.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/animated-number.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/animated-number/live.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { Button } from \"@/registry/web/ui/button\"\nimport { AnimatedNumber } from \"@/registry/web/ui/animated-number\"\n\nconst ITEMS = [\n  { name: \"Noise-cancelling headphones\", price: 249 },\n  { name: \"Travel adapter\", price: 29.5 },\n  { name: \"Carry-on suitcase\", price: 189 },\n]\n\nexport default function AnimatedNumberLive() {\n  const [count, setCount] = React.useState(1)\n  const total = ITEMS.slice(0, count).reduce((sum, item) => sum + item.price, 0)\n  return (\n    <div className=\"flex w-full max-w-xs flex-col gap-3 rounded-panel bg-card p-4 shadow-raised\">\n      <ul className=\"flex flex-col gap-1 text-sm\">\n        {ITEMS.slice(0, count).map((item) => (\n          <li key={item.name} className=\"flex justify-between gap-4\">\n            <span>{item.name}</span>\n            <span className=\"text-muted-foreground tabular-nums\">${item.price.toFixed(2)}</span>\n          </li>\n        ))}\n      </ul>\n      <div className=\"flex items-baseline justify-between border-t border-border pt-3\">\n        <span className=\"text-sm text-muted-foreground\">Total</span>\n        <AnimatedNumber\n          value={total}\n          locale=\"en-US\"\n          format={{ style: \"currency\", currency: \"USD\" }}\n          startOnView={false}\n          className=\"text-xl font-semibold tracking-tight\"\n        />\n      </div>\n      <Button\n        size=\"sm\"\n        variant=\"secondary\"\n        onClick={() => setCount((c) => (c % ITEMS.length) + 1)}\n      >\n        {count < ITEMS.length ? \"Add item\" : \"Reset cart\"}\n      </Button>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/animated-number-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Text & Motion",
+    "hidden": true,
+    "variantOf": "animated-number",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

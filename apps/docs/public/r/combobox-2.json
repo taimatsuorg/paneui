@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "combobox-2",
+  "title": "Combobox 2",
+  "description": "Search In Popup variant of Combobox.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/combobox.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/combobox/popup-search.tsx",
+      "content": "\"use client\";\n\nimport {\n  Combobox,\n  ComboboxContent,\n  ComboboxEmpty,\n  ComboboxItem,\n  ComboboxList,\n  ComboboxSearch,\n  ComboboxTrigger,\n  ComboboxValue,\n} from \"@/registry/web/ui/combobox\"\n\nconst languages = [\"English\", \"日本語\", \"繁體中文\", \"简体中文\", \"Español\", \"Français\", \"Deutsch\", \"Português\"]\n\nexport default function ComboboxPopupSearch() {\n  return (\n    <div className=\"w-56\">\n      <Combobox items={languages} defaultValue=\"English\">\n        <ComboboxTrigger aria-label=\"Language\">\n          <ComboboxValue placeholder=\"Choose a language\" />\n        </ComboboxTrigger>\n        <ComboboxContent>\n          <ComboboxSearch placeholder=\"Search languages\" aria-label=\"Search languages\" />\n          <ComboboxEmpty>No language matches that.</ComboboxEmpty>\n          <ComboboxList>\n            {(language: string) => (\n              <ComboboxItem key={language} value={language}>\n                {language}\n              </ComboboxItem>\n            )}\n          </ComboboxList>\n        </ComboboxContent>\n      </Combobox>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/combobox-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "combobox",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

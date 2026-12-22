@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toolbar-3",
+  "title": "Toolbar 3",
+  "description": "Inset variant of Toolbar.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/toolbar.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/toolbar/inset.tsx",
+      "content": "\"use client\";\n\nimport { AlignCenterIcon, AlignLeftIcon, AlignRightIcon } from \"lucide-react\"\nimport { Toolbar, ToolbarToggle } from \"@/registry/web/ui/toolbar\"\n\nexport default function ToolbarInset() {\n  return (\n    <Toolbar variant=\"inset\" aria-label=\"Alignment\">\n      <ToolbarToggle aria-label=\"Align left\" defaultPressed>\n        <AlignLeftIcon />\n      </ToolbarToggle>\n      <ToolbarToggle aria-label=\"Align centre\">\n        <AlignCenterIcon />\n      </ToolbarToggle>\n      <ToolbarToggle aria-label=\"Align right\">\n        <AlignRightIcon />\n      </ToolbarToggle>\n    </Toolbar>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/toolbar-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Layout & Navigation",
+    "hidden": true,
+    "variantOf": "toolbar",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

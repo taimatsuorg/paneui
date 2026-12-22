@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "avatar-3",
+  "title": "Avatar 3",
+  "description": "Sizes and Shapes variant of Avatar.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/avatar.json",
+    "https://paneui.dev/r/generated-avatar.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/avatar/sizes.tsx",
+      "content": "import { Avatar, AvatarFallback } from \"@/registry/web/ui/avatar\"\nimport { GeneratedAvatar } from \"@/registry/web/ui/generated-avatar\"\n\nconst sizes = [\"xs\", \"sm\", \"md\", \"lg\", \"xl\"] as const\n\nexport default function AvatarSizes() {\n  return (\n    <div className=\"flex flex-col items-center gap-4\">\n      <div className=\"flex items-end gap-3\">\n        {sizes.map((size) => (\n          <Avatar key={size} size={size}>\n            <AvatarFallback>QW</AvatarFallback>\n          </Avatar>\n        ))}\n      </div>\n      <div className=\"flex items-end gap-3\">\n        {sizes.map((size) => (\n          <GeneratedAvatar key={size} seed=\"mika\" size={size} shape=\"rounded\" />\n        ))}\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/avatar-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Display",
+    "hidden": true,
+    "variantOf": "avatar",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

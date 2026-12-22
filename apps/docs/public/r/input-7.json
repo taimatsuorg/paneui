@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input-7",
+  "title": "Input 7",
+  "description": "Sizes variant of Input.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/input.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/input/sizes.tsx",
+      "content": "import { Button } from \"@/registry/web/ui/button\"\nimport { Input } from \"@/registry/web/ui/input\"\n\nconst sizes = [\n  { size: \"xs\", label: \"Extra small\" },\n  { size: \"sm\", label: \"Small\" },\n  { size: \"default\", label: \"Default\" },\n  { size: \"lg\", label: \"Large\" },\n] as const\n\nexport default function InputSizes() {\n  return (\n    <div className=\"flex w-full max-w-sm flex-col gap-3\">\n      {sizes.map(({ size, label }) => (\n        <div key={size} className=\"flex items-center gap-2\">\n          <Input size={size} placeholder={label} aria-label={label} />\n          <Button variant=\"secondary\" size={size}>\n            Save\n          </Button>\n        </div>\n      ))}\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/input-7.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "input",
+    "variant": 7
+  },
+  "type": "registry:block"
+}

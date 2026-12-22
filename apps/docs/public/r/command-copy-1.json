@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "command-copy-1",
+  "title": "Command Copy 1",
+  "description": "Default variant of Command Copy.",
+  "dependencies": [
+    "class-variance-authority",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/command-copy.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/command-copy-demo.tsx",
+      "content": "import { CommandCopy } from \"@/registry/web/ui/command-copy\"\n\nexport default function CommandCopyDemo() {\n  return (\n    <div className=\"w-full max-w-md\">\n      <CommandCopy command=\"npx shadcn@latest add @paneui/button\" />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/command-copy-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Text & Motion",
+    "hidden": true,
+    "variantOf": "command-copy",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

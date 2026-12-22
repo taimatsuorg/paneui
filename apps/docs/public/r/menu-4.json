@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "menu-4",
+  "title": "Menu 4",
+  "description": "Disabled and Destructive variant of Menu.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/menu.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/menu/disabled-and-destructive.tsx",
+      "content": "import { DownloadIcon, SquarePenIcon, LinkIcon, MoreVerticalIcon, TrashIcon } from \"lucide-react\"\nimport { Button } from \"@/registry/web/ui/button\"\nimport { Menu, MenuContent, MenuItem, MenuSeparator, MenuShortcut, MenuTrigger } from \"@/registry/web/ui/menu\"\n\nexport default function MenuDisabledAndDestructive() {\n  return (\n    <Menu>\n      <MenuTrigger render={<Button variant=\"secondary\" size=\"icon\" aria-label=\"Invoice actions\" />}>\n        <MoreVerticalIcon />\n      </MenuTrigger>\n      <MenuContent align=\"end\">\n        <MenuItem>\n          <DownloadIcon />\n          Download PDF\n          <MenuShortcut>⌘D</MenuShortcut>\n        </MenuItem>\n        <MenuItem>\n          <LinkIcon />\n          Copy payment link\n        </MenuItem>\n        <MenuItem disabled>\n          <SquarePenIcon />\n          Edit (already paid)\n        </MenuItem>\n        <MenuSeparator />\n        <MenuItem variant=\"destructive\">\n          <TrashIcon />\n          Void invoice\n        </MenuItem>\n      </MenuContent>\n    </Menu>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/menu-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Overlays",
+    "hidden": true,
+    "variantOf": "menu",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

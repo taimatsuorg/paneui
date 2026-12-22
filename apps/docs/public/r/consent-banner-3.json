@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "consent-banner-3",
+  "title": "Consent Banner 3",
+  "description": "Markdown Text and Customize variant of Consent Banner.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://paneui.dev/r/consent-banner.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/consent-banner/markdown.tsx",
+      "content": "\"use client\";\n\nimport { ConsentBanner } from \"@/registry/web/ui/consent-banner\"\n\nexport default function ConsentBannerMarkdown() {\n  return (\n    <div className=\"w-full max-w-sm\">\n      <ConsentBanner\n        placement=\"inline\"\n        text=\"We use **analytics** and a `session` cookie. See [what we collect](#consent-banner).\"\n        onCustomize={() => {}}\n      />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/consent-banner-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Overlays",
+    "hidden": true,
+    "variantOf": "consent-banner",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

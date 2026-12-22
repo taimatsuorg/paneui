@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "simple-table-2",
+  "title": "Simple Table 2",
+  "description": "Compact with Footer variant of Simple Table.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://paneui.dev/r/simple-table.json",
+    "https://paneui.dev/r/badge.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/simple-table/compact.tsx",
+      "content": "import { Badge } from \"@/registry/web/ui/badge\"\nimport {\n  SimpleTable,\n  SimpleTableBody,\n  SimpleTableCaption,\n  SimpleTableCell,\n  SimpleTableFooter,\n  SimpleTableHead,\n  SimpleTableHeader,\n  SimpleTableRow,\n} from \"@/registry/web/ui/simple-table\"\n\nconst invoices = [\n  { id: \"INV-0418\", client: \"Northwind\", status: \"Paid\", tone: \"success\", amount: \"$2,400.00\" },\n  { id: \"INV-0419\", client: \"Globex\", status: \"Pending\", tone: \"primary\", amount: \"$860.00\" },\n  { id: \"INV-0420\", client: \"Initech\", status: \"Paid\", tone: \"success\", amount: \"$1,320.50\" },\n  { id: \"INV-0421\", client: \"Umbrella\", status: \"Overdue\", tone: \"destructive\", amount: \"$415.00\" },\n] as const\n\nexport default function SimpleTableCompact() {\n  return (\n    <SimpleTable size=\"sm\" containerClassName=\"w-full max-w-xl\">\n      <SimpleTableCaption>Recent client invoices issued this billing cycle.</SimpleTableCaption>\n      <SimpleTableHeader>\n        <SimpleTableRow>\n          <SimpleTableHead>Invoice</SimpleTableHead>\n          <SimpleTableHead>Client</SimpleTableHead>\n          <SimpleTableHead>Status</SimpleTableHead>\n          <SimpleTableHead align=\"right\">Amount</SimpleTableHead>\n        </SimpleTableRow>\n      </SimpleTableHeader>\n      <SimpleTableBody>\n        {invoices.map((item) => (\n          <SimpleTableRow key={item.id}>\n            <SimpleTableCell>\n              <span className=\"font-medium\">{item.id}</span>\n            </SimpleTableCell>\n            <SimpleTableCell>{item.client}</SimpleTableCell>\n            <SimpleTableCell>\n              <Badge size=\"sm\" variant={item.tone}>\n                {item.status}\n              </Badge>\n            </SimpleTableCell>\n            <SimpleTableCell variant=\"numeric\" align=\"right\">\n              {item.amount}\n            </SimpleTableCell>\n          </SimpleTableRow>\n        ))}\n      </SimpleTableBody>\n      <SimpleTableFooter>\n        <SimpleTableRow>\n          <SimpleTableCell colSpan={3}>Total</SimpleTableCell>\n          <SimpleTableCell variant=\"numeric\" align=\"right\">\n            $4,995.50\n          </SimpleTableCell>\n        </SimpleTableRow>\n      </SimpleTableFooter>\n    </SimpleTable>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/simple-table-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Data",
+    "hidden": true,
+    "variantOf": "simple-table",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

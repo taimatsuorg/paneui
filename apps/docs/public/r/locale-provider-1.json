@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "locale-provider-1",
+  "title": "Locale Provider 1",
+  "description": "Default variant of Locale Provider.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://paneui.dev/r/locale-provider.json",
+    "https://paneui.dev/r/pagination.json",
+    "https://paneui.dev/r/password-input.json",
+    "https://paneui.dev/r/segmented-control.json",
+    "https://paneui.dev/r/work-summary.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/locale-provider-demo.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { LocaleProvider } from \"@/registry/web/ui/locale-provider\"\nimport { Pagination } from \"@/registry/web/ui/pagination\"\nimport { PasswordInput } from \"@/registry/web/ui/password-input\"\nimport { SegmentedControl, SegmentedControlItem } from \"@/registry/web/ui/segmented-control\"\nimport { WorkSummary, WorkSummaryStep } from \"@/registry/web/ui/work-summary\"\n\nexport default function LocaleProviderDemo() {\n  const [locale, setLocale] = React.useState(\"zh-CN\")\n  const [page, setPage] = React.useState(2)\n  return (\n    <div className=\"flex w-full max-w-sm flex-col items-start gap-5\">\n      <SegmentedControl value={locale} onValueChange={setLocale} aria-label=\"Language\">\n        <SegmentedControlItem value=\"en\">English</SegmentedControlItem>\n        <SegmentedControlItem value=\"zh-CN\">中文</SegmentedControlItem>\n      </SegmentedControl>\n      <LocaleProvider locale={locale}>\n        <div className=\"flex w-full flex-col items-start gap-4\">\n          <WorkSummary duration={95} defaultOpen>\n            <WorkSummaryStep kind=\"read\" title=\"README.md\" />\n            <WorkSummaryStep kind=\"execute\" title=\"pnpm test\" status=\"in_progress\" />\n          </WorkSummary>\n          <PasswordInput defaultValue=\"hunter2\" aria-label=\"Password\" />\n          <Pagination page={page} pageCount={5} onPageChange={setPage} compact />\n        </div>\n      </LocaleProvider>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/locale-provider-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Foundations",
+    "hidden": true,
+    "variantOf": "locale-provider",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "badge-5",
+  "title": "Badge 5",
+  "description": "As Link variant of Badge.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/badge.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/badge/as-link.tsx",
+      "content": "import { TagIcon } from \"lucide-react\"\nimport { Badge } from \"@/registry/web/ui/badge\"\n\nconst tags = [\"design\", \"accessibility\", \"motion\"]\n\nexport default function BadgeAsLink() {\n  return (\n    <div className=\"flex flex-wrap items-center justify-center gap-2\">\n      {tags.map((tag) => (\n        <Badge key={tag} render={<a href={`#${tag}`} />}>\n          <TagIcon />\n          {tag}\n        </Badge>\n      ))}\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/badge-5.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Display",
+    "hidden": true,
+    "variantOf": "badge",
+    "variant": 5
+  },
+  "type": "registry:block"
+}

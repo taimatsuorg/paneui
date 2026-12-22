@@ -1,0 +1,50 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "notion-editor-3",
+  "title": "Block Editor 3",
+  "description": "Read Only variant of Block Editor.",
+  "dependencies": [
+    "@base-ui/react",
+    "@floating-ui/dom",
+    "@tiptap/core",
+    "@tiptap/extension-code-block-lowlight",
+    "@tiptap/extension-details",
+    "@tiptap/extension-highlight",
+    "@tiptap/extension-image",
+    "@tiptap/extension-list",
+    "@tiptap/extension-table",
+    "@tiptap/extension-text-style",
+    "@tiptap/extensions",
+    "@tiptap/pm",
+    "@tiptap/react",
+    "@tiptap/starter-kit",
+    "@tiptap/suggestion",
+    "lowlight",
+    "lucide-react",
+    "mdast-util-mdx",
+    "remark-gfm",
+    "remark-mdx",
+    "remark-parse",
+    "remark-stringify",
+    "unified"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/notion-editor.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/notion-editor/read-only.tsx",
+      "content": "\"use client\";\n\nimport { NotionEditor } from \"@/registry/web/blocks/notion-editor/notion-editor\"\n\nconst doc = `## Release notes\n\n<Callout type=\"success\" icon=\"✅\">\n  Version 2.4 is live for everyone.\n</Callout>\n\n- Faster cold starts\n- A new **email editor** block\n- Fixed the toggle chevron in dark mode\n`\n\nexport default function NotionEditorReadOnly() {\n  return <NotionEditor readOnly defaultValue={doc} className=\"w-full max-w-2xl\" contentClassName=\"py-6\" />\n}\n",
+      "type": "registry:component",
+      "target": "components/notion-editor-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Editors & Terminal",
+    "hidden": true,
+    "variantOf": "notion-editor",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

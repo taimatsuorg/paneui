@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "textarea-4",
+  "title": "Textarea 4",
+  "description": "With Counter variant of Textarea.",
+  "dependencies": [
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/textarea.json",
+    "https://paneui.dev/r/label.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/textarea/with-counter.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { Label } from \"@/registry/web/ui/label\"\nimport { Textarea } from \"@/registry/web/ui/textarea\"\n\nconst MAX = 160\n\nexport default function TextareaWithCounter() {\n  const [value, setValue] = React.useState(\"Running 10 minutes late, start without me.\")\n\n  return (\n    <div className=\"flex w-full max-w-sm flex-col gap-2\">\n      <Label htmlFor=\"textarea-status\">Status message</Label>\n      <Textarea\n        id=\"textarea-status\"\n        value={value}\n        maxLength={MAX}\n        onChange={(event) => setValue(event.target.value)}\n        aria-describedby=\"textarea-status-count\"\n      />\n      <p id=\"textarea-status-count\" className=\"self-end text-xs text-muted-foreground tabular-nums\">\n        {value.length}/{MAX}\n      </p>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/textarea-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "textarea",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

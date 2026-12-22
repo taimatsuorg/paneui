@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sidebar-nav-9",
+  "title": "Sidebar Nav 9",
+  "description": "RTL variant of Sidebar Nav.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/sidebar-nav.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/sidebar-nav/rtl.tsx",
+      "content": "\"use client\";\n\nimport { DirectionProvider } from \"@base-ui/react/direction-provider\"\n\nimport { SidebarNav, SidebarNavContent, SidebarNavLink, SidebarNavList, SidebarNavSearch, SidebarNavSection } from \"@/registry/web/ui/sidebar-nav\"\n\nexport default function SidebarNavRtl() {\n  return (\n    <DirectionProvider direction=\"rtl\">\n      <div dir=\"rtl\" className=\"flex h-80 w-64 flex-col overflow-hidden rounded-compact bg-background shadow-raised\">\n        <SidebarNav variant=\"fill\">\n          <SidebarNavSearch shortcut=\"⌘K\">بحث</SidebarNavSearch>\n          <SidebarNavContent aria-label=\"التوثيق\">\n            <SidebarNavSection label=\"البداية\">\n              <SidebarNavList>\n                <SidebarNavLink href=\"#\">مقدمة</SidebarNavLink>\n                <SidebarNavLink href=\"#\" active>\n                  التثبيت\n                </SidebarNavLink>\n              </SidebarNavList>\n            </SidebarNavSection>\n            <SidebarNavSection label=\"المكونات\" count={2}>\n              <SidebarNavSection level=\"group\" label=\"النماذج\" count={2}>\n                <SidebarNavList>\n                  <SidebarNavLink href=\"#\">زر</SidebarNavLink>\n                  <SidebarNavLink href=\"#\">حقل إدخال</SidebarNavLink>\n                </SidebarNavList>\n              </SidebarNavSection>\n            </SidebarNavSection>\n          </SidebarNavContent>\n        </SidebarNav>\n      </div>\n    </DirectionProvider>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/sidebar-nav-9.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Layout & Navigation",
+    "hidden": true,
+    "variantOf": "sidebar-nav",
+    "variant": 9
+  },
+  "type": "registry:block"
+}

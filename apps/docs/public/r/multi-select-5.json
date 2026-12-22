@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "multi-select-5",
+  "title": "Multi Select 5",
+  "description": "Sizes variant of Multi Select.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/multi-select.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/multi-select/sizes.tsx",
+      "content": "\"use client\";\n\nimport {\n  MultiSelect,\n  MultiSelectContent,\n  MultiSelectItem,\n  MultiSelectList,\n  MultiSelectTrigger,\n} from \"@/registry/web/ui/multi-select\"\n\nconst labels = [\"Bug\", \"Design\", \"Docs\", \"Infra\", \"Research\"]\n\nexport default function MultiSelectSizes() {\n  return (\n    <div className=\"flex w-72 flex-col gap-3\">\n      {([\"sm\", \"default\", \"lg\"] as const).map((size) => (\n        <MultiSelect key={size} size={size} items={labels} defaultValue={[\"Design\"]}>\n          <MultiSelectTrigger placeholder=\"Labels\" aria-label={`Labels (${size})`} />\n          <MultiSelectContent>\n            <MultiSelectList>\n              {(label: string) => (\n                <MultiSelectItem key={label} value={label}>\n                  {label}\n                </MultiSelectItem>\n              )}\n            </MultiSelectList>\n          </MultiSelectContent>\n        </MultiSelect>\n      ))}\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/multi-select-5.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "multi-select",
+    "variant": 5
+  },
+  "type": "registry:block"
+}

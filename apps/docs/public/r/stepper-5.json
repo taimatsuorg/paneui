@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stepper-5",
+  "title": "Stepper 5",
+  "description": "Decimals variant of Stepper.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/stepper.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/stepper/decimals.tsx",
+      "content": "import { Stepper } from \"@/registry/web/ui/stepper\"\n\nexport default function StepperDecimals() {\n  return (\n    <div className=\"flex w-full max-w-xs items-center justify-between gap-6\">\n      <span className=\"text-sm font-medium\">Playback speed</span>\n      <Stepper\n        aria-label=\"Playback speed\"\n        defaultValue={1}\n        min={0.5}\n        max={2}\n        step={0.25}\n        unit=\"×\"\n        format={{ minimumFractionDigits: 2, maximumFractionDigits: 2 }}\n      />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/stepper-5.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "stepper",
+    "variant": 5
+  },
+  "type": "registry:block"
+}

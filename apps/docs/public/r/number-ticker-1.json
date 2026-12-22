@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "number-ticker-1",
+  "title": "Number Ticker 1",
+  "description": "Default variant of Number Ticker.",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/number-ticker.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/number-ticker-demo.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { MinusIcon, PlusIcon } from \"lucide-react\"\nimport { Button } from \"@/registry/web/ui/button\"\nimport { NumberTicker } from \"@/registry/web/ui/number-ticker\"\n\nexport default function NumberTickerDemo() {\n  const [total, setTotal] = React.useState(1284.5)\n  return (\n    <div className=\"flex flex-col items-start gap-4\">\n      <div className=\"flex flex-col gap-1\">\n        <span className=\"text-sm text-muted-foreground\">Saved this year</span>\n        <NumberTicker\n          value={total}\n          locale=\"en-US\"\n          format={{ style: \"currency\", currency: \"USD\" }}\n          className=\"text-4xl font-semibold tracking-tight\"\n        />\n      </div>\n      <div className=\"flex gap-2\">\n        <Button variant=\"secondary\" size=\"icon-sm\" aria-label=\"Subtract 87.25\" onClick={() => setTotal((t) => Math.max(0, t - 87.25))}>\n          <MinusIcon />\n        </Button>\n        <Button variant=\"secondary\" size=\"icon-sm\" aria-label=\"Add 312.75\" onClick={() => setTotal((t) => t + 312.75)}>\n          <PlusIcon />\n        </Button>\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/number-ticker-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Text & Motion",
+    "hidden": true,
+    "variantOf": "number-ticker",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

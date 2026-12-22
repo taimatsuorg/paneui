@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "digit-swap-2",
+  "title": "Digit Swap 2",
+  "description": "Auto Direction variant of Digit Swap.",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/digit-swap.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/digit-swap/auto-direction.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { ArrowDownIcon, ArrowUpIcon } from \"lucide-react\"\nimport { Button } from \"@/registry/web/ui/button\"\nimport { DigitSwap } from \"@/registry/web/ui/digit-swap\"\n\nexport default function DigitSwapAutoDirection() {\n  const [price, setPrice] = React.useState(184.32)\n  const [last, setLast] = React.useState(0)\n\n  function move(delta: number) {\n    setLast(delta)\n    setPrice((p) => Math.max(1, Math.round((p + delta) * 100) / 100))\n  }\n\n  return (\n    <div className=\"flex flex-col items-center gap-4\">\n      <div className=\"flex items-baseline gap-2\">\n        <span className=\"text-sm font-medium text-muted-foreground\">ACME</span>\n        <DigitSwap value={`$${price.toFixed(2)}`} className=\"text-3xl font-semibold tracking-tight\" />\n        <span className={last >= 0 ? \"text-sm font-medium text-success-text tabular-nums\" : \"text-sm font-medium text-destructive-text tabular-nums\"}>\n          {last >= 0 ? \"+\" : \"−\"}\n          {Math.abs(last).toFixed(2)}\n        </span>\n      </div>\n      <div className=\"flex gap-2\">\n        <Button variant=\"secondary\" size=\"sm\" onClick={() => move(-2.47)}>\n          <ArrowDownIcon data-icon=\"inline-start\" />\n          Drop\n        </Button>\n        <Button variant=\"secondary\" size=\"sm\" onClick={() => move(3.18)}>\n          <ArrowUpIcon data-icon=\"inline-start\" />\n          Rise\n        </Button>\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/digit-swap-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Text & Motion",
+    "hidden": true,
+    "variantOf": "digit-swap",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

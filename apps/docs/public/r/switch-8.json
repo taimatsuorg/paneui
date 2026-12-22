@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "switch-8",
+  "title": "Switch 8",
+  "description": "Sizes variant of Switch.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/switch.json",
+    "https://paneui.dev/r/label.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/switch/sizes.tsx",
+      "content": "import { Label } from \"@/registry/web/ui/label\"\nimport { Switch } from \"@/registry/web/ui/switch\"\n\nexport default function SwitchSizes() {\n  return (\n    <div className=\"flex items-center gap-6\">\n      {([\"sm\", \"default\", \"lg\"] as const).map((size) => (\n        <Label key={size}>\n          <Switch size={size} defaultChecked />\n          {size === \"sm\" ? \"Small\" : size === \"lg\" ? \"Large\" : \"Default\"}\n        </Label>\n      ))}\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/switch-8.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "switch",
+    "variant": 8
+  },
+  "type": "registry:block"
+}

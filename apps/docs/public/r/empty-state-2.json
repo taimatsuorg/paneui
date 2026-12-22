@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "empty-state-2",
+  "title": "Empty State 2",
+  "description": "Variants variant of Empty State.",
+  "dependencies": [
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/empty-state.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/empty-state/variants.tsx",
+      "content": "import { SearchIcon } from \"lucide-react\"\nimport { EmptyState, EmptyStateDescription, EmptyStateIcon, EmptyStateTitle } from \"@/registry/web/ui/empty-state\"\n\nexport default function EmptyStateVariants() {\n  return (\n    <div className=\"flex w-full max-w-2xl flex-col gap-4\">\n      <div className=\"grid grid-cols-1 gap-4 sm:grid-cols-3\">\n        {([\"default\", \"outline\", \"muted\"] as const).map((v) => (\n          <EmptyState key={v} variant={v} size=\"sm\">\n            <EmptyStateIcon>\n              <SearchIcon />\n            </EmptyStateIcon>\n            <EmptyStateTitle>No results</EmptyStateTitle>\n            <EmptyStateDescription>{v}</EmptyStateDescription>\n          </EmptyState>\n        ))}\n      </div>\n      <EmptyState variant=\"outline\" size=\"xs\">\n        Pin items here for quick access\n      </EmptyState>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/empty-state-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Display",
+    "hidden": true,
+    "variantOf": "empty-state",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

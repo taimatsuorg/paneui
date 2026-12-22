@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "checkbox-5",
+  "title": "Checkbox 5",
+  "description": "Task List variant of Checkbox.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/checkbox.json",
+    "https://paneui.dev/r/label.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/checkbox/task-list.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { Checkbox } from \"@/registry/web/ui/checkbox\"\nimport { Label } from \"@/registry/web/ui/label\"\n\nconst initial = [\n  { id: \"passport\", label: \"Renew passport\", done: true },\n  { id: \"insurance\", label: \"Buy travel insurance\", done: false },\n  { id: \"esim\", label: \"Set up an eSIM for Japan\", done: false },\n]\n\nexport default function CheckboxTaskList() {\n  const [tasks, setTasks] = React.useState(initial)\n  const left = tasks.filter((task) => !task.done).length\n\n  return (\n    <div className=\"flex w-full max-w-xs flex-col gap-3\">\n      <p className=\"text-xs text-muted-foreground tabular-nums\">{left} left before the trip</p>\n      {tasks.map((task) => (\n        <Label key={task.id} className=\"gap-3 font-normal\">\n          <Checkbox\n            checked={task.done}\n            onCheckedChange={(checked) =>\n              setTasks((prev) => prev.map((t) => (t.id === task.id ? { ...t, done: checked } : t)))\n            }\n          />\n          <span className={task.done ? \"text-muted-foreground line-through\" : undefined}>{task.label}</span>\n        </Label>\n      ))}\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/checkbox-5.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "checkbox",
+    "variant": 5
+  },
+  "type": "registry:block"
+}

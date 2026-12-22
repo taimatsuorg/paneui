@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button-7",
+  "title": "Button 7",
+  "description": "As link variant of Button.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/button/as-link.tsx",
+      "content": "import { ArrowRightIcon } from \"lucide-react\"\nimport { Button } from \"@/registry/web/ui/button\"\n\nexport default function ButtonAsLink() {\n  return (\n    <Button variant=\"secondary\" nativeButton={false} render={<a href=\"#api-reference\" />}>\n      API reference\n      <ArrowRightIcon className=\"rtl:-scale-x-100\" data-icon=\"inline-end\" />\n    </Button>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/button-7.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "button",
+    "variant": 7
+  },
+  "type": "registry:block"
+}

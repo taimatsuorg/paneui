@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "popover-morph-3",
+  "title": "Popover Morph 3",
+  "description": "Controlled Form variant of Popover Morph.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/popover-morph.json",
+    "https://paneui.dev/r/button.json",
+    "https://paneui.dev/r/input.json",
+    "https://paneui.dev/r/label.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/popover-morph/form.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { MailIcon } from \"lucide-react\"\nimport { Button } from \"@/registry/web/ui/button\"\nimport { Input } from \"@/registry/web/ui/input\"\nimport { Label } from \"@/registry/web/ui/label\"\nimport {\n  MorphPopover,\n  MorphPopoverCloseButton,\n  MorphPopoverContent,\n  MorphPopoverDescription,\n  MorphPopoverFooter,\n  MorphPopoverHeader,\n  MorphPopoverTitle,\n  MorphPopoverTrigger,\n} from \"@/registry/web/ui/popover-morph\"\n\nexport default function PopoverMorphForm() {\n  const [open, setOpen] = React.useState(false)\n  const [sent, setSent] = React.useState<string | null>(null)\n\n  return (\n    <div className=\"flex flex-col items-center gap-3\">\n      <MorphPopover open={open} onOpenChange={setOpen}>\n        <MorphPopoverTrigger>\n          <MailIcon />\n          Invite\n        </MorphPopoverTrigger>\n        <MorphPopoverContent>\n          <MorphPopoverCloseButton />\n          <MorphPopoverHeader>\n            <MorphPopoverTitle>Invite a teammate</MorphPopoverTitle>\n            <MorphPopoverDescription>They get edit access to this project.</MorphPopoverDescription>\n          </MorphPopoverHeader>\n          <form\n            id=\"invite-form\"\n            className=\"flex flex-col gap-2\"\n            onSubmit={(event) => {\n              event.preventDefault()\n              const email = new FormData(event.currentTarget).get(\"email\")\n              setSent(String(email))\n              setOpen(false)\n            }}\n          >\n            <Label htmlFor=\"invite-email\">Email</Label>\n            <Input id=\"invite-email\" name=\"email\" type=\"email\" required placeholder=\"mei@example.com\" />\n          </form>\n          <MorphPopoverFooter>\n            <Button type=\"submit\" form=\"invite-form\" size=\"sm\">\n              Send invite\n            </Button>\n          </MorphPopoverFooter>\n        </MorphPopoverContent>\n      </MorphPopover>\n      <p className=\"text-xs text-muted-foreground\">{sent ? `Invite sent to ${sent}.` : \"No invites sent yet.\"}</p>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/popover-morph-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Overlays",
+    "hidden": true,
+    "variantOf": "popover-morph",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

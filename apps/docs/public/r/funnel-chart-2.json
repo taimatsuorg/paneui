@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "funnel-chart-2",
+  "title": "Funnel Chart 2",
+  "description": "Single Color variant of Funnel Chart.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/funnel-chart.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/funnel-chart/single-color.tsx",
+      "content": "\"use client\";\n\nimport { FunnelChart } from \"@/registry/web/ui/funnel-chart\"\n\nconst stages = [\n  { id: \"applied\", label: \"Applied\", value: 1240 },\n  { id: \"screened\", label: \"Phone screen\", value: 310 },\n  { id: \"onsite\", label: \"Onsite\", value: 84 },\n  { id: \"offer\", label: \"Offer\", value: 19 },\n  { id: \"hired\", label: \"Hired\", value: 14 },\n]\n\nexport default function FunnelChartSingleColor() {\n  return (\n    <div className=\"w-full max-w-xl\">\n      <FunnelChart stages={stages} color=\"var(--chart-1)\" unit=\"candidates\" label=\"Hiring funnel, Q3\" />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/funnel-chart-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Charts",
+    "group": "Distribution",
+    "hidden": true,
+    "variantOf": "funnel-chart",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "project-sidebar-1",
+  "title": "Project Sidebar 1",
+  "description": "Default variant of Project Sidebar.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/project-sidebar.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/project-sidebar-demo.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport {\n  ProjectSidebar,\n  ProjectSidebarGroup,\n  ProjectSidebarItem,\n} from \"@/registry/web/blocks/project-sidebar/project-sidebar\"\n\ntype DemoSession = {\n  id: string\n  title: string\n  timestamp: string\n  running?: boolean\n  subSessions?: { id: string; title: string; timestamp: string; running?: boolean }[]\n}\n\ntype DemoProject = {\n  id: string\n  name: string\n  sessions: DemoSession[]\n}\n\nconst PROJECTS: DemoProject[] = [\n  {\n    id: \"paneui-web\",\n    name: \"paneui-web\",\n    sessions: [\n      { id: \"pro-badge\", title: \"Pro badge restyle\", timestamp: \"2h\" },\n      { id: \"install-docs\", title: \"Installation docs page\", timestamp: \"1d\" },\n    ],\n  },\n  {\n    id: \"tokens-studio\",\n    name: \"tokens studio\",\n    sessions: [\n      {\n        id: \"landing-design\",\n        title: \"Landing page design\",\n        timestamp: \"34m\",\n        subSessions: [\n          { id: \"landing-dark\", title: \"Verify dark contrast\", timestamp: \"12m\" },\n          { id: \"landing-accent\", title: \"Sync accent roles\", timestamp: \"now\", running: true },\n        ],\n      },\n      { id: \"image-gen\", title: \"Image generation\", timestamp: \"now\", running: true },\n      { id: \"coding-scene\", title: \"Coding scenario\", timestamp: \"now\" },\n      { id: \"mobile-nav\", title: \"Mobile navigation panel\", timestamp: \"5h\" },\n      { id: \"code-refactor\", title: \"Code refactor dropdown\", timestamp: \"18h\" },\n    ],\n  },\n  {\n    id: \"docs-engine\",\n    name: \"docs landing page work\",\n    sessions: [{ id: \"hero-motion\", title: \"Hero section animation\", timestamp: \"3d\" }],\n  },\n]\n\nexport default function ProjectSidebarDemo() {\n  const [activeId, setActiveId] = React.useState(\"image-gen\")\n  const [subOpen, setSubOpen] = React.useState(true)\n\n  return (\n    <div className=\"w-72 frame-3xl frame-p-2 bg-shell\">\n      <ProjectSidebar>\n        {PROJECTS.map((project) => (\n          <ProjectSidebarGroup\n            key={project.id}\n            projectId={project.id}\n            title={project.name}\n            active={project.sessions.some(\n              (s) => s.id === activeId || s.subSessions?.some((sub) => sub.id === activeId),\n            )}\n          >\n            {project.sessions.map((session, idx) => (\n              <ProjectSidebarItem\n                key={session.id}\n                itemId={session.id}\n                title={session.title}\n                timestamp={session.timestamp}\n                active={activeId === session.id}\n                running={session.running}\n                isLast={idx === project.sessions.length - 1}\n                subCount={session.subSessions?.length}\n                subOpen={subOpen}\n                onToggleSub={session.subSessions?.length ? () => setSubOpen((v) => !v) : undefined}\n                onSelect={() => setActiveId(session.id)}\n              >\n                {session.subSessions?.map((sub, subIdx) => (\n                  <ProjectSidebarItem\n                    key={sub.id}\n                    itemId={sub.id}\n                    title={sub.title}\n                    timestamp={sub.timestamp}\n                    active={activeId === sub.id}\n                    running={sub.running}\n                    isSubItem\n                    isLast={subIdx === session.subSessions!.length - 1}\n                    onSelect={() => setActiveId(sub.id)}\n                  />\n                ))}\n              </ProjectSidebarItem>\n            ))}\n          </ProjectSidebarGroup>\n        ))}\n      </ProjectSidebar>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/project-sidebar-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Workspace & Files",
+    "hidden": true,
+    "variantOf": "project-sidebar",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

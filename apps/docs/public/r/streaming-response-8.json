@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "streaming-response-8",
+  "title": "Streaming Response 8",
+  "description": "ResponseMarkdown and StreamingCaret variant of Streaming Response.",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/streaming-response.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/streaming-response/markdown-and-caret.tsx",
+      "content": "import { ResponseMarkdown, StreamingCaret } from \"@/registry/web/ui/streaming-response\"\n\nexport default function StreamingResponseMarkdownAndCaret() {\n  return (\n    <div className=\"flex w-full max-w-lg flex-col gap-4\">\n      <ResponseMarkdown caret text={\"Checking three options:\\n\\n- **Direct** flight at 09:15\\n- Via Taipei at 11:40\"} />\n      <p className=\"text-sm text-muted-foreground\">\n        Drafting your reply\n        <StreamingCaret />\n      </p>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/streaming-response-8.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Chat & Messaging",
+    "hidden": true,
+    "variantOf": "streaming-response",
+    "variant": 8
+  },
+  "type": "registry:block"
+}

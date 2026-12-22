@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "locale-provider-3",
+  "title": "Locale Provider 3",
+  "description": "Japanese variant of Locale Provider.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://paneui.dev/r/locale-provider.json",
+    "https://paneui.dev/r/feedback-widget.json",
+    "https://paneui.dev/r/code-block.json",
+    "https://paneui.dev/r/pagination.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/locale-provider/japanese.tsx",
+      "content": "\"use client\";\n\nimport { useState } from \"react\"\n\nimport { FeedbackWidget } from \"@/registry/web/blocks/feedback-widget/feedback-widget\"\nimport { CodeBlock } from \"@/registry/web/ui/code-block\"\nimport { LocaleProvider } from \"@/registry/web/ui/locale-provider\"\nimport { Pagination } from \"@/registry/web/ui/pagination\"\n\nconst code = '<pre class=\"code-syntax\"><code><span class=\"line\">const greeting = \"こんにちは\"</span></code></pre>'\n\nexport default function LocaleProviderJapanese() {\n  const [page, setPage] = useState(2)\n  return (\n    <LocaleProvider locale=\"ja-JP\">\n      <div className=\"flex w-full max-w-lg min-w-0 flex-col gap-6\">\n        <CodeBlock title=\"greeting.ts\" html={code} />\n        <Pagination page={page} pageCount={5} onPageChange={setPage} compact />\n        <FeedbackWidget placement=\"inline\" />\n      </div>\n    </LocaleProvider>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/locale-provider-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Foundations",
+    "hidden": true,
+    "variantOf": "locale-provider",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

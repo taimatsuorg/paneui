@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "switch-3",
+  "title": "Switch 3",
+  "description": "Track Icons variant of Switch.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/switch.json",
+    "https://paneui.dev/r/label.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/switch/icons.tsx",
+      "content": "import { Label } from \"@/registry/web/ui/label\"\nimport { Switch } from \"@/registry/web/ui/switch\"\n\nexport default function SwitchIcons() {\n  return (\n    <div className=\"flex flex-col gap-4\">\n      <Label className=\"gap-3\">\n        <Switch icons defaultChecked />\n        Captions\n      </Label>\n      <Label className=\"gap-3\">\n        <Switch icons size=\"lg\" />\n        Reduce transparency\n      </Label>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/switch-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "switch",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "select-5",
+  "title": "Select 5",
+  "description": "Disabled variant of Select.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/select.json",
+    "https://paneui.dev/r/label.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/select/disabled.tsx",
+      "content": "import { Label } from \"@/registry/web/ui/label\"\nimport { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from \"@/registry/web/ui/select\"\n\nconst plans = [\n  { value: \"starter\", label: \"Starter\" },\n  { value: \"pro\", label: \"Pro\" },\n  { value: \"business\", label: \"Business\" },\n]\n\nconst regions = [\n  { value: \"apac\", label: \"Asia Pacific\" },\n  { value: \"eu\", label: \"Europe\" },\n  { value: \"us\", label: \"United States\" },\n]\n\nexport default function SelectDisabled() {\n  return (\n    <div className=\"flex w-full max-w-64 flex-col gap-6\">\n      <div className=\"flex flex-col gap-2\">\n        <Label>Plan</Label>\n        <Select items={plans} defaultValue=\"pro\">\n          <SelectTrigger>\n            <SelectValue />\n          </SelectTrigger>\n          <SelectContent>\n            <SelectItem value=\"starter\">Starter</SelectItem>\n            <SelectItem value=\"pro\">Pro</SelectItem>\n            <SelectItem value=\"business\" disabled>\n              Business (contact sales)\n            </SelectItem>\n          </SelectContent>\n        </Select>\n      </div>\n      <div className=\"flex flex-col gap-2\">\n        <Label>Billing region</Label>\n        <Select items={regions} defaultValue=\"apac\" disabled>\n          <SelectTrigger>\n            <SelectValue />\n          </SelectTrigger>\n          <SelectContent>\n            {regions.map((r) => (\n              <SelectItem key={r.value} value={r.value}>\n                {r.label}\n              </SelectItem>\n            ))}\n          </SelectContent>\n        </Select>\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/select-5.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "select",
+    "variant": 5
+  },
+  "type": "registry:block"
+}

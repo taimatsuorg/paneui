@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tool-approval-5",
+  "title": "Tool Approval 5",
+  "description": "Remembered variant of Tool Approval.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/tool-approval.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/tool-approval/remembered.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { Button } from \"@/registry/web/ui/button\"\nimport { ToolApproval, forgetToolApproval, type ToolApprovalDecision } from \"@/registry/web/ui/tool-approval\"\n\nconst REMEMBER_KEY = \"docs-tool-approval-weather\"\n\nexport default function ToolApprovalRemembered() {\n  const [decision, setDecision] = React.useState<ToolApprovalDecision | null>(null)\n  return (\n    <div className=\"flex w-full max-w-md flex-col gap-2\">\n      <ToolApproval\n        tool=\"weather.forecast\"\n        title=\"Check the weather?\"\n        description=\"Hong Kong, next three days.\"\n        risk=\"low\"\n        rememberKey={REMEMBER_KEY}\n        args={{ city: \"Hong Kong\", days: 3 }}\n        decision={decision}\n        onDecisionChange={setDecision}\n      />\n      <div className=\"flex items-center justify-between gap-3\">\n        <p className=\"text-xs text-pretty text-muted-foreground\">\n          {decision === \"always\" ? \"Saved. Reload the page and the card stays approved.\" : \"Pick Always allow, then reload the page.\"}\n        </p>\n        <Button\n          size=\"sm\"\n          variant=\"ghost\"\n          disabled={decision !== \"always\"}\n          onClick={() => {\n            // Resetting a controlled decision doesn't clear the saved permission.\n            forgetToolApproval(REMEMBER_KEY)\n            setDecision(null)\n          }}\n        >\n          Forget\n        </Button>\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/tool-approval-5.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Agents",
+    "hidden": true,
+    "variantOf": "tool-approval",
+    "variant": 5
+  },
+  "type": "registry:block"
+}

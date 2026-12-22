@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "trend-chart-1",
+  "title": "Trend Chart 1",
+  "description": "Default variant of Trend Chart.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/trend-chart.json",
+    "https://paneui.dev/r/segmented-control.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/trend-chart-demo.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { SegmentedControl, SegmentedControlItem } from \"@/registry/web/ui/segmented-control\"\nimport { TrendChart } from \"@/registry/web/ui/trend-chart\"\n\nconst months = [\"Nov\", \"Dec\", \"Jan\", \"Feb\", \"Mar\", \"Apr\", \"May\", \"Jun\", \"Jul\", \"Aug\", \"Sep\", \"Oct\"]\nconst data = months.map((label, i) => ({\n  label,\n  values: { team: 14000 + i * 1450 + ((i * 7) % 5) * 300, enterprise: 9000 + i * 1100 + ((i * 3) % 4) * 500, solo: 1800 + i * 120 },\n}))\nconst series = [\n  { id: \"solo\", label: \"Solo\" },\n  { id: \"team\", label: \"Team\" },\n  { id: \"enterprise\", label: \"Enterprise\" },\n]\nconst usd = new Intl.NumberFormat(\"en-US\", { style: \"currency\", currency: \"USD\", maximumFractionDigits: 0 })\n\nexport default function TrendChartDemo() {\n  const [variant, setVariant] = React.useState<\"area\" | \"line\" | \"bar\">(\"area\")\n  return (\n    <div className=\"flex w-full max-w-2xl flex-col gap-4\">\n      <SegmentedControl size=\"sm\" value={variant} onValueChange={(v) => setVariant(v as typeof variant)} aria-label=\"Chart type\" className=\"self-end\">\n        <SegmentedControlItem value=\"area\">Area</SegmentedControlItem>\n        <SegmentedControlItem value=\"line\">Line</SegmentedControlItem>\n        <SegmentedControlItem value=\"bar\">Bars</SegmentedControlItem>\n      </SegmentedControl>\n      <TrendChart series={series} data={data} variant={variant} stacked={variant !== \"line\"} formatValue={(v) => usd.format(v)} label=\"Revenue by plan\" />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/trend-chart-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Charts",
+    "group": "Trends",
+    "hidden": true,
+    "variantOf": "trend-chart",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

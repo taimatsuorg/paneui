@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "shared-layout-bg-1",
+  "title": "Shared Layout Background 1",
+  "description": "Default variant of Shared Layout Background.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/shared-layout-bg.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/shared-layout-bg-demo.tsx",
+      "content": "import { BellIcon, FolderIcon, HomeIcon, SettingsIcon } from \"lucide-react\"\nimport { SharedLayoutBg, SharedLayoutBgItem } from \"@/registry/web/ui/shared-layout-bg\"\n\nconst links = [\n  { label: \"Overview\", icon: HomeIcon, hint: \"⌘1\" },\n  { label: \"Projects\", icon: FolderIcon, hint: \"⌘2\" },\n  { label: \"Notifications\", icon: BellIcon, hint: \"⌘3\" },\n  { label: \"Settings\", icon: SettingsIcon, hint: \"⌘,\" },\n]\n\nexport default function SharedLayoutBgDemo() {\n  return (\n    <nav aria-label=\"Workspace\" className=\"w-full max-w-60\">\n      <SharedLayoutBg className=\"gap-0.5\">\n        {links.map(({ label, icon: Icon, hint }) => (\n          <SharedLayoutBgItem\n            key={label}\n            render={<a href=\"#\" />}\n            className=\"h-9 gap-2.5 rounded-compact px-3 text-sm font-medium text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:text-foreground data-active:text-foreground\"\n          >\n            <Icon size={16} />\n            <span className=\"flex-1\">{label}</span>\n            <kbd className=\"font-sans text-xs text-muted-foreground\">{hint}</kbd>\n          </SharedLayoutBgItem>\n        ))}\n      </SharedLayoutBg>\n    </nav>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/shared-layout-bg-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Layout & Navigation",
+    "hidden": true,
+    "variantOf": "shared-layout-bg",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

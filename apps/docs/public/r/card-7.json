@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "card-7",
+  "title": "Card 7",
+  "description": "Inset With Code variant of Card.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/card.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/card/inset-code.tsx",
+      "content": "import { Card, CardFooter, CardPanel } from \"@/registry/web/ui/card\"\n\nexport default function CardInsetCode() {\n  return (\n    <Card variant=\"inset\" className=\"w-full max-w-sm\">\n      <CardFooter className=\"justify-between py-2\">\n        <span className=\"font-mono text-xs text-muted-foreground\">terminal</span>\n        <span className=\"text-xs text-muted-foreground\">pnpm</span>\n      </CardFooter>\n      <CardPanel className=\"px-4 font-mono text-xs\">\n        pnpm dlx shadcn@latest add @paneui/card\n      </CardPanel>\n    </Card>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/card-7.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Display",
+    "hidden": true,
+    "variantOf": "card",
+    "variant": 7
+  },
+  "type": "registry:block"
+}

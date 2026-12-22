@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chart-utils-4",
+  "title": "Chart Utils 4",
+  "description": "Legend variant of Chart Utils.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/chart-utils.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/chart-utils/legend.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { ChartLegend, ChartLegendItem, chartColor, formatPercent } from \"@/registry/web/ui/chart-utils\"\n\nconst SPEND = [\n  { name: \"Rent\", share: 0.42 },\n  { name: \"Groceries\", share: 0.18 },\n  { name: \"Transport\", share: 0.11 },\n  { name: \"Dining out\", share: 0.09 },\n  { name: \"Subscriptions\", share: 0.06 },\n  { name: \"Travel\", share: 0.08 },\n  { name: \"Other\", share: 0.06 },\n]\n\nexport default function ChartUtilsLegend() {\n  const [hidden, setHidden] = React.useState<string[]>([\"Other\"])\n  const [hovered, setHovered] = React.useState<string | null>(null)\n  return (\n    <div className=\"flex w-full max-w-md flex-col gap-3\">\n      <div className=\"flex h-3 overflow-hidden rounded-full bg-muted\">\n        {SPEND.map((s, i) =>\n          hidden.includes(s.name) ? null : (\n            <span\n              key={s.name}\n              style={{ \"--share\": `${s.share * 100}%`, \"--color\": chartColor(i) } as React.CSSProperties}\n              className={hovered && hovered !== s.name ? \"w-(--share) bg-(--color) opacity-40\" : \"w-(--share) bg-(--color)\"}\n            />\n          )\n        )}\n      </div>\n      <ChartLegend>\n        {SPEND.map((s, i) => (\n          <ChartLegendItem\n            key={s.name}\n            color={chartColor(i)}\n            value={formatPercent(s.share, 0)}\n            inactive={hidden.includes(s.name)}\n            highlighted={hovered === s.name}\n            aria-pressed={!hidden.includes(s.name)}\n            onPointerEnter={() => setHovered(s.name)}\n            onPointerLeave={() => setHovered(null)}\n            onClick={() => setHidden((h) => (h.includes(s.name) ? h.filter((n) => n !== s.name) : [...h, s.name]))}\n          >\n            {s.name}\n          </ChartLegendItem>\n        ))}\n      </ChartLegend>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/chart-utils-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Charts",
+    "group": "Utilities",
+    "hidden": true,
+    "variantOf": "chart-utils",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

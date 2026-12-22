@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "checkbox-4",
+  "title": "Checkbox 4",
+  "description": "Disabled variant of Checkbox.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/checkbox.json",
+    "https://paneui.dev/r/label.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/checkbox/disabled.tsx",
+      "content": "import { Checkbox } from \"@/registry/web/ui/checkbox\"\nimport { Label } from \"@/registry/web/ui/label\"\n\nexport default function CheckboxDisabled() {\n  return (\n    <div className=\"flex flex-col gap-3\">\n      <Label className=\"gap-3 font-normal\">\n        <Checkbox disabled />\n        Unchecked\n      </Label>\n      <Label className=\"gap-3 font-normal\">\n        <Checkbox disabled defaultChecked />\n        Checked\n      </Label>\n      <Label className=\"gap-3 font-normal\">\n        <Checkbox disabled indeterminate />\n        Indeterminate\n      </Label>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/checkbox-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "checkbox",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

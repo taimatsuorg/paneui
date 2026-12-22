@@ -1,0 +1,33 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "terminal-4",
+  "title": "Terminal 4",
+  "description": "Real shell variant of Terminal.",
+  "dependencies": [
+    "@xterm/addon-fit",
+    "@xterm/addon-web-links",
+    "@xterm/xterm",
+    "ws"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/terminal.json",
+    "https://paneui.dev/r/button.json",
+    "https://paneui.dev/r/input.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/terminal/websocket.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { Button } from \"@/registry/web/ui/button\"\nimport { Input } from \"@/registry/web/ui/input\"\nimport { Terminal, createWebSocketTransport, type TerminalTransport } from \"@/registry/web/ui/terminal\"\n\nexport default function TerminalWebSocket() {\n  const [address, setAddress] = React.useState(\"ws://127.0.0.1:3457\")\n  const [token, setToken] = React.useState(\"\")\n  const [transport, setTransport] = React.useState<TerminalTransport | null>(null)\n\n  React.useEffect(() => () => transport?.dispose?.(), [transport])\n\n  const connect = (e: React.FormEvent) => {\n    e.preventDefault()\n    const url = new URL(address)\n    url.searchParams.set(\"token\", token)\n    setTransport(createWebSocketTransport(url.toString()))\n  }\n\n  return (\n    <div className=\"flex w-full max-w-xl flex-col gap-2\">\n      <form onSubmit={connect} className=\"flex gap-2\">\n        <Input value={address} onChange={(e) => setAddress(e.target.value)} aria-label=\"Bridge address\" className=\"min-w-0 flex-1\" />\n        <Input value={token} onChange={(e) => setToken(e.target.value)} aria-label=\"Token\" placeholder=\"Token\" className=\"w-28\" />\n        <Button type=\"submit\">{transport ? \"Reconnect\" : \"Connect\"}</Button>\n      </form>\n      {transport ? (\n        <Terminal transport={transport} autoFocus className=\"h-64 w-full\" />\n      ) : (\n        <div className=\"flex h-64 w-full items-center justify-center rounded-panel bg-code font-mono text-ui text-muted-foreground shadow-well\">\n          Start the bridge, then connect.\n        </div>\n      )}\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/terminal-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Editors & Terminal",
+    "hidden": true,
+    "variantOf": "terminal",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "data-table-1",
+  "title": "Data Table 1",
+  "description": "Default variant of Data Table.",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/data-table.json",
+    "https://paneui.dev/r/badge.json",
+    "https://paneui.dev/r/button.json",
+    "https://paneui.dev/r/menu.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/data-table-demo.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { MailIcon, TrashIcon } from \"lucide-react\"\nimport { Badge } from \"@/registry/web/ui/badge\"\nimport { Button } from \"@/registry/web/ui/button\"\nimport { DataTable, DataTableRowActions, type DataTableColumn } from \"@/registry/web/ui/data-table\"\nimport { MenuItem } from \"@/registry/web/ui/menu\"\n\ntype Customer = { id: string; name: string; company: string; plan: string; status: \"active\" | \"trialing\" | \"past_due\"; mrr: number }\n\nconst names = [\"Ada Okafor\", \"Ben Lindqvist\", \"Chloe Moreau\", \"Diego Santos\", \"Elif Yilmaz\", \"Farah Haddad\", \"Gus Becker\", \"Hana Sato\", \"Ivan Petrov\", \"Jules Laurent\", \"Kai Nakamura\", \"Lena Fischer\", \"Mateo Ruiz\", \"Nora Kowalski\", \"Omar Aziz\", \"Priya Raman\", \"Quinn Byrne\", \"Rosa Costa\", \"Sam Weller\", \"Tara Iyer\", \"Uma Park\", \"Vik Mehta\", \"Wren Ellis\", \"Yara Novak\"]\nconst companies = [\"Northwind\", \"Paperplane\", \"Orbital\", \"Fathom\", \"Marlow\", \"Quill\"]\nconst statuses = [\"active\", \"active\", \"trialing\", \"past_due\"] as const\nconst data: Customer[] = names.map((name, i) => ({\n  id: `c${i}`,\n  name,\n  company: companies[i % companies.length],\n  plan: i % 5 === 0 ? \"Enterprise\" : i % 3 === 0 ? \"Solo\" : \"Team\",\n  status: statuses[i % statuses.length],\n  mrr: ((i * 37) % 23) * 29 + 29,\n}))\n\nconst variant = { active: \"success\", trialing: \"primary\", past_due: \"warning\" } as const\nconst usd = new Intl.NumberFormat(\"en-US\", { style: \"currency\", currency: \"USD\", maximumFractionDigits: 0 })\n\nconst columns: DataTableColumn<Customer>[] = [\n  { key: \"name\", header: \"Customer\", width: 180, grow: true, sortable: true, hideable: false },\n  { key: \"company\", header: \"Company\", width: 130, sortable: true },\n  { key: \"plan\", header: \"Plan\", width: 110, sortable: true },\n  {\n    key: \"status\",\n    header: \"Status\",\n    width: 110,\n    sortable: true,\n    cell: (r) => (\n      <Badge size=\"sm\" variant={variant[r.status]}>\n        {r.status.replace(\"_\", \" \")}\n      </Badge>\n    ),\n  },\n  { key: \"mrr\", header: \"MRR\", width: 90, align: \"right\", sortable: true, cell: (r) => <span className=\"tabular-nums\">{usd.format(r.mrr)}</span> },\n  {\n    key: \"actions\",\n    header: <span className=\"sr-only\">Actions</span>,\n    hideable: false,\n    width: 52,\n    cell: (r) => (\n      <DataTableRowActions label={`Actions for ${r.name}`}>\n        <MenuItem>\n          <MailIcon />\n          Email\n        </MenuItem>\n        <MenuItem variant=\"destructive\">\n          <TrashIcon />\n          Remove\n        </MenuItem>\n      </DataTableRowActions>\n    ),\n  },\n]\n\nexport default function DataTableDemo() {\n  return (\n    <div className=\"w-full\">\n      <DataTable\n        aria-label=\"Customers\"\n        data={data}\n        columns={columns}\n        getRowId={(r) => r.id}\n        filters={[\n          { key: \"status\", label: \"Status\", options: statuses.filter((s, i, a) => a.indexOf(s) === i).map((s) => ({ value: s, label: s.replace(\"_\", \" \") })) },\n          { key: \"plan\", label: \"Plan\", options: [\"Solo\", \"Team\", \"Enterprise\"].map((p) => ({ value: p, label: p })) },\n        ]}\n        defaultSort={{ key: \"mrr\", direction: \"desc\" }}\n        defaultPageSize={5}\n        pageSizeOptions={[5, 10, 20]}\n        selectable\n        noun=\"customers\"\n        bulkActions={(rows, clear) => (\n          <Button size=\"sm\" variant=\"secondary\" onClick={clear}>\n            <MailIcon data-icon=\"inline-start\" />\n            Email {rows.length}\n          </Button>\n        )}\n      />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/data-table-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Data",
+    "hidden": true,
+    "variantOf": "data-table",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "simple-table-1",
+  "title": "Simple Table 1",
+  "description": "Default variant of Simple Table.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://paneui.dev/r/simple-table.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/simple-table-demo.tsx",
+      "content": "import {\n  SimpleTable,\n  SimpleTableBody,\n  SimpleTableCell,\n  SimpleTableHead,\n  SimpleTableHeader,\n  SimpleTableRow,\n} from \"@/registry/web/ui/simple-table\"\n\nconst props = [\n  { name: \"variant\", type: `\"default\" | \"secondary\" | \"ghost\"`, default: `\"default\"`, description: \"How much the button stands out.\" },\n  { name: \"size\", type: `\"xs\" | \"sm\" | \"default\" | \"lg\"`, default: `\"default\"`, description: \"Height and padding.\" },\n  { name: \"disabled\", type: \"boolean\", default: \"false\", description: \"Dims the button and ignores presses.\" },\n]\n\nexport default function SimpleTableDemo() {\n  return (\n    <SimpleTable className=\"min-w-xl\">\n      <SimpleTableHeader>\n        <SimpleTableRow>\n          <SimpleTableHead>Prop</SimpleTableHead>\n          <SimpleTableHead>Type</SimpleTableHead>\n          <SimpleTableHead>Default</SimpleTableHead>\n          <SimpleTableHead>Description</SimpleTableHead>\n        </SimpleTableRow>\n      </SimpleTableHeader>\n      <SimpleTableBody>\n        {props.map((p) => (\n          <SimpleTableRow key={p.name}>\n            <SimpleTableCell variant=\"code\">{p.name}</SimpleTableCell>\n            <SimpleTableCell variant=\"type\">{p.type}</SimpleTableCell>\n            <SimpleTableCell variant=\"code-muted\">{p.default}</SimpleTableCell>\n            <SimpleTableCell>{p.description}</SimpleTableCell>\n          </SimpleTableRow>\n        ))}\n      </SimpleTableBody>\n    </SimpleTable>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/simple-table-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Data",
+    "hidden": true,
+    "variantOf": "simple-table",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

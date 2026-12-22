@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pagination-1",
+  "title": "Pagination 1",
+  "description": "Default variant of Pagination.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/pagination.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/pagination-demo.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { Pagination, PaginationPageSize, PaginationSummary } from \"@/registry/web/ui/pagination\"\n\nexport default function PaginationDemo() {\n  const [page, setPage] = React.useState(4)\n  const [size, setSize] = React.useState(20)\n  const total = 248\n  return (\n    <div className=\"flex w-full max-w-2xl flex-wrap items-center justify-between gap-4\">\n      <PaginationSummary page={page} pageSize={size} total={total} noun=\"customers\" />\n      <div className=\"flex min-w-0 flex-wrap items-center gap-4\">\n        <PaginationPageSize\n          value={size}\n          onValueChange={(s) => {\n            setSize(s)\n            setPage(1)\n          }}\n        />\n        <Pagination page={page} pageCount={Math.ceil(total / size)} onPageChange={setPage} />\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/pagination-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Layout & Navigation",
+    "hidden": true,
+    "variantOf": "pagination",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

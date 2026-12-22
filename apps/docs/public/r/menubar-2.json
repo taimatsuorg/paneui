@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "menubar-2",
+  "title": "Menubar 2",
+  "description": "Radio Items variant of Menubar.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/menubar.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/menubar/radio-items.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport {\n  Menubar,\n  MenubarContent,\n  MenubarGroup,\n  MenubarLabel,\n  MenubarMenu,\n  MenubarRadioGroup,\n  MenubarRadioItem,\n  MenubarTrigger,\n} from \"@/registry/web/ui/menubar\"\n\nexport default function MenubarRadioItems() {\n  const [sort, setSort] = React.useState(\"modified\")\n  return (\n    <Menubar>\n      <MenubarMenu>\n        <MenubarTrigger>Sort</MenubarTrigger>\n        <MenubarContent>\n          <MenubarGroup>\n            <MenubarLabel>Sort by</MenubarLabel>\n            <MenubarRadioGroup value={sort} onValueChange={setSort}>\n              <MenubarRadioItem value=\"name\">Name</MenubarRadioItem>\n              <MenubarRadioItem value=\"modified\">Date modified</MenubarRadioItem>\n              <MenubarRadioItem value=\"size\">Size</MenubarRadioItem>\n            </MenubarRadioGroup>\n          </MenubarGroup>\n        </MenubarContent>\n      </MenubarMenu>\n    </Menubar>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/menubar-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Layout & Navigation",
+    "hidden": true,
+    "variantOf": "menubar",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

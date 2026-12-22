@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pagination-2",
+  "title": "Pagination 2",
+  "description": "Sizes variant of Pagination.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/pagination.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/pagination/sizes.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { Pagination } from \"@/registry/web/ui/pagination\"\n\nexport default function PaginationSizes() {\n  const [page, setPage] = React.useState(4)\n  return (\n    <div className=\"flex min-w-0 max-w-full flex-col items-center gap-3\">\n      {([\"sm\", \"default\", \"lg\"] as const).map((size) => (\n        <Pagination key={size} size={size} page={page} pageCount={12} onPageChange={setPage} />\n      ))}\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/pagination-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Layout & Navigation",
+    "hidden": true,
+    "variantOf": "pagination",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

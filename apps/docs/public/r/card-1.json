@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "card-1",
+  "title": "Card 1",
+  "description": "Default variant of Card.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/card.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/card-demo.tsx",
+      "content": "import { MoreHorizontalIcon } from \"lucide-react\";\nimport { Button } from \"@/registry/web/ui/button\";\nimport {\n  Card,\n  CardAction,\n  CardContent,\n  CardDescription,\n  CardFooter,\n  CardHeader,\n  CardPanel,\n  CardTitle,\n} from \"@/registry/web/ui/card\";\n\nexport default function CardDemo() {\n  return (\n    <div className=\"flex w-full flex-col items-center gap-6\">\n      <Card className=\"w-full max-w-sm\">\n        <CardHeader>\n          <CardTitle>Weekly digest</CardTitle>\n          <CardDescription>\n            Sales, stock and open tasks, every Monday.\n          </CardDescription>\n          <CardAction>\n            <Button variant=\"ghost\" size=\"icon-sm\" aria-label=\"More\">\n              <MoreHorizontalIcon />\n            </Button>\n          </CardAction>\n        </CardHeader>\n        <CardContent className=\"text-muted-foreground\">\n          Next run Monday 9:00.\n        </CardContent>\n        <CardFooter className=\"justify-end\">\n          <Button variant=\"secondary\" size=\"sm\">\n            Edit\n          </Button>\n          <Button size=\"sm\">Run now</Button>\n        </CardFooter>\n      </Card>\n      <Card variant=\"inset\" className=\"w-full max-w-sm\">\n        <CardPanel>\n          <CardHeader>\n            <CardTitle>Pro</CardTitle>\n            <CardDescription>Unlimited agents, priority runs.</CardDescription>\n          </CardHeader>\n          <CardContent className=\"text-2xl font-semibold tabular-nums\">\n            $24/mo\n          </CardContent>\n        </CardPanel>\n        <CardFooter className=\"justify-between py-3\">\n          <span className=\"text-muted-foreground\">Billed yearly</span>\n          <Button size=\"sm\">Upgrade</Button>\n        </CardFooter>\n      </Card>\n    </div>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/card-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Display",
+    "hidden": true,
+    "variantOf": "card",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

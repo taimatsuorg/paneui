@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "agent-context-1",
+  "title": "Agent Context 1",
+  "description": "Default variant of Agent Context.",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/agent-context.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/agent-context-demo.tsx",
+      "content": "\"use client\";\n\nimport {\n  AgentContext,\n  AgentContextBody,\n  AgentContextContent,\n  AgentContextFooter,\n  AgentContextHeader,\n  AgentContextTrigger,\n} from \"@/registry/web/ui/agent-context\"\n\nexport default function AgentContextDemo() {\n  return (\n    <AgentContext\n      usedTokens={84_600}\n      maxTokens={200_000}\n      usage={{\n        inputTokens: 52_400,\n        outputTokens: 14_200,\n        reasoningTokens: 6_800,\n        cachedInputTokens: 11_200,\n      }}\n      cost={{\n        input: 0.157,\n        output: 0.213,\n        reasoning: 0.102,\n        cached: 0.003,\n      }}\n    >\n      <AgentContextTrigger variant=\"outline\" />\n      <AgentContextContent>\n        <AgentContextHeader />\n        <AgentContextBody />\n        <AgentContextFooter />\n      </AgentContextContent>\n    </AgentContext>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/agent-context-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Agents",
+    "hidden": true,
+    "variantOf": "agent-context",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

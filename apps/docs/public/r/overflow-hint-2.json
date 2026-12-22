@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "overflow-hint-2",
+  "title": "Overflow Hint 2",
+  "description": "Line Clamp variant of Overflow Hint.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/overflow-hint.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/overflow-hint/lines.tsx",
+      "content": "import { OverflowHintText } from \"@/registry/web/ui/overflow-hint\"\n\nconst summary =\n  \"Moved the session store to a single reducer, split the transport into its own module and added retries with backoff for dropped connections. The old event names still work for one release.\"\n\nexport default function OverflowHintLines() {\n  return (\n    <div className=\"flex w-72 flex-col gap-1 rounded-compact bg-card p-3 shadow-raised\">\n      <p className=\"text-ui font-medium\">Refactor session store</p>\n      <div className=\"text-ui text-muted-foreground\">\n        <OverflowHintText lines={2}>{summary}</OverflowHintText>\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/overflow-hint-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Overlays",
+    "hidden": true,
+    "variantOf": "overflow-hint",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

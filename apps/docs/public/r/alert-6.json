@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "alert-6",
+  "title": "Alert 6",
+  "description": "Custom Dismiss variant of Alert.",
+  "dependencies": [
+    "class-variance-authority",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/alert.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/alert/use-alert.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport {\n  Alert,\n  AlertAction,\n  AlertContent,\n  AlertDescription,\n  AlertIcon,\n  AlertTitle,\n  useAlert,\n} from \"@/registry/web/ui/alert\"\nimport { Button } from \"@/registry/web/ui/button\"\n\nfunction GotIt() {\n  const { dismiss } = useAlert()\n  return (\n    <Button size=\"xs\" variant=\"secondary\" onClick={dismiss}>\n      Got it\n    </Button>\n  )\n}\n\nexport default function AlertUseAlert() {\n  const [open, setOpen] = React.useState(true)\n\n  return (\n    <div className=\"flex w-full max-w-md flex-col items-start gap-2\">\n      <Alert variant=\"success\" open={open} onOpenChange={setOpen} className=\"w-full\">\n        <AlertIcon />\n        <AlertContent>\n          <AlertTitle>Backup complete</AlertTitle>\n          <AlertDescription>12,480 photos copied to your drive.</AlertDescription>\n        </AlertContent>\n        <AlertAction>\n          <GotIt />\n        </AlertAction>\n      </Alert>\n      {!open && (\n        <Button size=\"sm\" variant=\"ghost\" onClick={() => setOpen(true)}>\n          Show again\n        </Button>\n      )}\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/alert-6.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Display",
+    "hidden": true,
+    "variantOf": "alert",
+    "variant": 6
+  },
+  "type": "registry:block"
+}

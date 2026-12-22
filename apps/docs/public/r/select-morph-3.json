@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "select-morph-3",
+  "title": "Select Morph 3",
+  "description": "With Icons variant of Select Morph.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/select-morph.json",
+    "https://paneui.dev/r/label.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/select-morph/with-icons.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { MonitorIcon, MoonIcon, SunIcon } from \"lucide-react\"\nimport { Label } from \"@/registry/web/ui/label\"\nimport { MorphSelect, MorphSelectContent, MorphSelectItem, MorphSelectTrigger } from \"@/registry/web/ui/select-morph\"\n\nconst themes = {\n  light: { label: \"Light\", icon: <SunIcon /> },\n  dark: { label: \"Dark\", icon: <MoonIcon /> },\n  system: { label: \"System\", icon: <MonitorIcon /> },\n} as const\n\ntype Theme = keyof typeof themes\n\nexport default function SelectMorphWithIcons() {\n  const [theme, setTheme] = React.useState<Theme>(\"system\")\n  const current = themes[theme]\n  const row = (\n    <span className=\"flex flex-1 items-center gap-2 truncate text-start\">\n      {current.icon}\n      {current.label}\n    </span>\n  )\n\n  return (\n    <div className=\"flex w-full max-w-56 flex-col gap-2\">\n      <Label>Appearance</Label>\n      <MorphSelect value={theme} onValueChange={(value) => value && setTheme(value as Theme)}>\n        <MorphSelectTrigger>{row}</MorphSelectTrigger>\n        <MorphSelectContent header={row}>\n          {(Object.keys(themes) as Theme[]).map((key) => (\n            <MorphSelectItem key={key} value={key}>\n              {themes[key].icon}\n              {themes[key].label}\n            </MorphSelectItem>\n          ))}\n        </MorphSelectContent>\n      </MorphSelect>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/select-morph-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "select-morph",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

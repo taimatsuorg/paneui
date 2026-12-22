@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "outline-4",
+  "title": "Outline 4",
+  "description": "Router Links variant of Outline.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/outline.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/outline/router-links.tsx",
+      "content": "import { Outline, type OutlineItem } from \"@/registry/web/ui/outline\"\n\nconst items: OutlineItem[] = [\n  { id: \"outline-links-overview\", title: \"Overview\", depth: 2 },\n  { id: \"outline-links-setup\", title: \"Setup\", depth: 2 },\n  { id: \"outline-links-env\", title: \"Environment variables\", depth: 3 },\n]\n\nexport default function OutlineRouterLinks() {\n  return (\n    <Outline\n      items={items}\n      title=\"Contents\"\n      backToTop={false}\n      maxHeight=\"16rem\"\n      className=\"w-56\"\n      // Swap the anchor for your router's link (or a button that scrolls a panel); spread the props onto it.\n      renderLink={(props, item) => <a {...props} title={String(item.title)} />}\n    />\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/outline-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Layout & Navigation",
+    "hidden": true,
+    "variantOf": "outline",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

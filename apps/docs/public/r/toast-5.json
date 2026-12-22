@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toast-5",
+  "title": "Toast 5",
+  "description": "Persistent variant of Toast.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/toast.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/toast/persistent.tsx",
+      "content": "\"use client\";\n\nimport { Button } from \"@/registry/web/ui/button\"\nimport { useToast } from \"@/registry/web/ui/toast\"\n\nexport default function ToastPersistent() {\n  const toast = useToast()\n  return (\n    <div className=\"flex flex-wrap justify-center gap-2\">\n      <Button\n        variant=\"secondary\"\n        onClick={() =>\n          toast.add({\n            title: \"You’re offline\",\n            description: \"Changes are saved on this device and sync when you reconnect.\",\n            type: \"warning\",\n            timeout: 0,\n            priority: \"high\",\n          })\n        }\n      >\n        Show until dismissed\n      </Button>\n      <Button variant=\"ghost\" onClick={() => toast.close()}>\n        Dismiss all\n      </Button>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/toast-5.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Overlays",
+    "hidden": true,
+    "variantOf": "toast",
+    "variant": 5
+  },
+  "type": "registry:block"
+}

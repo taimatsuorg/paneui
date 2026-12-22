@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input-otp-2",
+  "title": "Input OTP 2",
+  "description": "Four Digits variant of Input OTP.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/input-otp.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/input-otp/four-digits.tsx",
+      "content": "import { InputOTP, InputOTPGroup, InputOTPSlot } from \"@/registry/web/ui/input-otp\"\n\nexport default function InputOTPFourDigits() {\n  return (\n    <InputOTP length={4} size=\"lg\" mask aria-label=\"PIN\">\n      <InputOTPGroup>\n        <InputOTPSlot />\n        <InputOTPSlot aria-label=\"Digit 2 of 4\" />\n        <InputOTPSlot aria-label=\"Digit 3 of 4\" />\n        <InputOTPSlot aria-label=\"Digit 4 of 4\" />\n      </InputOTPGroup>\n    </InputOTP>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/input-otp-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "input-otp",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

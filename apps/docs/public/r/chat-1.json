@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chat-1",
+  "title": "Chat 1",
+  "description": "Default variant of Chat.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/chat.json",
+    "https://paneui.dev/r/prompt-bar.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/chat-demo.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { ChatBubble, ChatThread, ChatTyping } from \"@/registry/web/blocks/chat/chat\"\nimport { PromptBar } from \"@/registry/web/blocks/prompt-bar/prompt-bar\"\n\ntype Message = { from: \"user\" | \"assistant\"; text: string }\n\nexport default function ChatDemo() {\n  const [messages, setMessages] = React.useState<Message[]>([\n    { from: \"user\", text: \"How many waffle cones do we have left?\" },\n    { from: \"assistant\", text: \"About 140, roughly four days at this week's pace. Want me to reorder?\" },\n  ])\n  const [busy, setBusy] = React.useState(false)\n\n  return (\n    <div className=\"flex w-full max-w-xl flex-col gap-4\">\n      <ChatThread>\n        {messages.map((m, i) => (\n          <ChatBubble key={i} from={m.from}>\n            {m.text}\n          </ChatBubble>\n        ))}\n        {busy && <ChatTyping />}\n      </ChatThread>\n      <PromptBar\n        busy={busy}\n        onStop={() => setBusy(false)}\n        onSubmit={(text) => {\n          setMessages((m) => [...m, { from: \"user\", text }])\n          setBusy(true)\n          setTimeout(() => {\n            setBusy(false)\n            setMessages((m) => [...m, { from: \"assistant\", text: \"On it.\" }])\n          }, 1400)\n        }}\n      />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/chat-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Chat & Messaging",
+    "hidden": true,
+    "variantOf": "chat",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

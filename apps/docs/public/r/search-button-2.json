@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "search-button-2",
+  "title": "Search Button 2",
+  "description": "Disabled variant of Search Button.",
+  "dependencies": [
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/search-button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/search-button/disabled.tsx",
+      "content": "import { SearchButton } from \"@/registry/web/ui/search-button\"\n\nexport default function Disabled() { return <SearchButton disabled /> }\n",
+      "type": "registry:component",
+      "target": "components/search-button-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Layout & Navigation",
+    "hidden": true,
+    "variantOf": "search-button",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "streaming-response-4",
+  "title": "Streaming Response 4",
+  "description": "Error variant of Streaming Response.",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/streaming-response.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/streaming-response/error.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { StreamingResponse, type StreamingResponseStatus } from \"@/registry/web/ui/streaming-response\"\n\nconst FULL = \"Your three biggest expenses this month were rent (¥120,000), groceries (¥42,300) and the flight to Sapporo (¥28,900).\"\n\nexport default function StreamingResponseError() {\n  const [status, setStatus] = React.useState<StreamingResponseStatus>(\"error\")\n  const timer = React.useRef<number | undefined>(undefined)\n  React.useEffect(() => () => window.clearTimeout(timer.current), [])\n\n  const retry = () => {\n    setStatus(\"streaming\")\n    timer.current = window.setTimeout(() => setStatus(\"complete\"), 1200)\n  }\n\n  return (\n    <StreamingResponse\n      text={status === \"error\" ? \"Your three biggest expenses this month were rent\" : status === \"streaming\" ? \"Your three biggest\" : FULL}\n      status={status}\n      errorMessage=\"Lost connection to your bank. Nothing was changed.\"\n      onRetry={retry}\n      className=\"max-w-lg\"\n    />\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/streaming-response-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Chat & Messaging",
+    "hidden": true,
+    "variantOf": "streaming-response",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

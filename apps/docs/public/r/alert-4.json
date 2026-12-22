@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "alert-4",
+  "title": "Alert 4",
+  "description": "Custom Icon variant of Alert.",
+  "dependencies": [
+    "class-variance-authority",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/alert.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/alert/custom-icon.tsx",
+      "content": "import { CalendarDaysIcon, SparklesIcon } from \"lucide-react\"\nimport { Alert, AlertContent, AlertDescription, AlertIcon, AlertTitle } from \"@/registry/web/ui/alert\"\n\nexport default function AlertCustomIcon() {\n  return (\n    <div className=\"flex w-full max-w-md flex-col gap-2\">\n      <Alert variant=\"info\">\n        <AlertIcon>\n          <SparklesIcon />\n        </AlertIcon>\n        <AlertContent>\n          <AlertTitle>Summary ready</AlertTitle>\n          <AlertDescription>3 action items from this morning&apos;s standup.</AlertDescription>\n        </AlertContent>\n      </Alert>\n      <Alert variant=\"warning\">\n        <AlertIcon>\n          <CalendarDaysIcon />\n        </AlertIcon>\n        <AlertContent>\n          <AlertTitle>Two meetings overlap</AlertTitle>\n          <AlertDescription>Design review and 1:1 both start at 15:00.</AlertDescription>\n        </AlertContent>\n      </Alert>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/alert-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Display",
+    "hidden": true,
+    "variantOf": "alert",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

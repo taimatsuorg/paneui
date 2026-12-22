@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "date-range-picker-5",
+  "title": "Date Range Picker 5",
+  "description": "Controlled variant of Date Range Picker.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/date-range-picker.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/date-range-picker/controlled.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { Button } from \"@/registry/web/ui/button\"\nimport {\n  addDays,\n  DateRangePicker,\n  DateRangePickerCalendar,\n  DateRangePickerContent,\n  DateRangePickerFooter,\n  DateRangePickerSummary,\n  DateRangePickerTrigger,\n  startOfDay,\n  type DateRange,\n} from \"@/registry/web/ui/date-range-picker\"\n\nconst today = startOfDay(new Date())\n\nexport default function DateRangePickerControlled() {\n  const [range, setRange] = React.useState<DateRange>({ from: addDays(today, -6), to: today })\n  const [open, setOpen] = React.useState(false)\n\n  return (\n    <DateRangePicker\n      value={range}\n      onValueChange={setRange}\n      open={open}\n      onOpenChange={setOpen}\n      max={today}\n      min={addDays(today, -90)}\n    >\n      <DateRangePickerTrigger formatOptions={{ month: \"short\", day: \"numeric\" }} />\n      <DateRangePickerContent>\n        <DateRangePickerCalendar />\n        <DateRangePickerFooter>\n          <DateRangePickerSummary unit={[\"day\", \"days\"]} />\n          <Button size=\"sm\" disabled={!range.to} onClick={() => setOpen(false)}>\n            Apply\n          </Button>\n        </DateRangePickerFooter>\n      </DateRangePickerContent>\n    </DateRangePicker>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/date-range-picker-5.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "date-range-picker",
+    "variant": 5
+  },
+  "type": "registry:block"
+}

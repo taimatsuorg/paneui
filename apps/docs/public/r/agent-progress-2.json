@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "agent-progress-2",
+  "title": "Agent Progress 2",
+  "description": "With Meta variant of Agent Progress.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/agent-progress.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/agent-progress/with-meta.tsx",
+      "content": "import { AgentProgress } from \"@/registry/web/ui/agent-progress\"\n\nexport default function AgentProgressWithMeta() {\n  return (\n    <div className=\"flex flex-col items-start gap-3\">\n      <AgentProgress label=\"Reading\" meta=\"12 files\" />\n      <AgentProgress label=\"Writing\" initialElapsed={14} meta=\"1.8k tokens\" />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/agent-progress-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Agents",
+    "hidden": true,
+    "variantOf": "agent-progress",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

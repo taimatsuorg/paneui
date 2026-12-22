@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stepper-4",
+  "title": "Stepper 4",
+  "description": "Controlled variant of Stepper.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/stepper.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/stepper/controlled.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { Stepper } from \"@/registry/web/ui/stepper\"\n\nconst PRICE = 18\n\nexport default function StepperControlled() {\n  const [tickets, setTickets] = React.useState<number | null>(2)\n  const total = (tickets ?? 0) * PRICE\n\n  return (\n    <div className=\"flex w-full max-w-xs items-center justify-between gap-6\">\n      <div className=\"flex flex-col gap-1\">\n        <span className=\"text-sm font-medium\">Tickets</span>\n        <span className=\"text-xs text-muted-foreground tabular-nums\">Total ${total}</span>\n      </div>\n      <Stepper aria-label=\"Tickets\" value={tickets} onValueChange={setTickets} min={1} max={6} />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/stepper-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "stepper",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

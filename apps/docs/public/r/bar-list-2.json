@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "bar-list-2",
+  "title": "Bar List 2",
+  "description": "Colour and Icons variant of Bar List.",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/bar-list.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/bar-list/colors.tsx",
+      "content": "\"use client\";\n\nimport { GitBranchIcon, GlobeIcon } from \"lucide-react\"\nimport { BarList } from \"@/registry/web/ui/bar-list\"\n\nexport default function BarListColors() {\n  return (\n    <div className=\"w-full max-w-md\">\n      <BarList\n        color={2}\n        labels={[\"Source\", \"Sign-ups\"]}\n        items={[\n          { name: \"github.com\", value: 1284, icon: <GitBranchIcon /> },\n          { name: \"google.com\", value: 1021, icon: <GlobeIcon /> },\n          { name: \"news.ycombinator.com\", value: 642, icon: <GlobeIcon /> },\n        ]}\n      />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/bar-list-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Charts",
+    "group": "Distribution",
+    "hidden": true,
+    "variantOf": "bar-list",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

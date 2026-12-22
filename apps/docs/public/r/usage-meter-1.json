@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "usage-meter-1",
+  "title": "Usage Meter 1",
+  "description": "Default variant of Usage Meter.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/usage-meter.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/usage-meter-demo.tsx",
+      "content": "import { UsageMeter } from \"@/registry/web/ui/usage-meter\"\n\nexport default function UsageMeterDemo() {\n  return (\n    <div className=\"flex w-full max-w-sm flex-col gap-5\">\n      <UsageMeter label=\"Sandbox storage\" value={38} max={100} unit=\"GB\" description=\"Snapshots kept for 30 days\" />\n      <UsageMeter label=\"Agent runs\" value={8420} max={10000} unit=\"runs\" description=\"Resets on Nov 1\" />\n      <UsageMeter label=\"Seats\" value={24} max={25} unit=\"seats\" description=\"1 seat left on this plan\" />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/usage-meter-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Display",
+    "hidden": true,
+    "variantOf": "usage-meter",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

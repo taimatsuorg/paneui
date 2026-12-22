@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "image-generation-2",
+  "title": "Image Generation 2",
+  "description": "Statuses variant of Image Generation.",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/image-generation.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/image-generation/statuses.tsx",
+      "content": "import { ImageGeneration, type ImageGenerationStatus } from \"@/registry/web/ui/image-generation\"\n\nconst STATUSES: ImageGenerationStatus[] = [\"queued\", \"generating\", \"refining\", \"error\"]\n\nexport default function ImageGenerationStatuses() {\n  return (\n    <div className=\"grid w-full max-w-xl grid-cols-2 gap-4\">\n      {STATUSES.map((status) => (\n        <ImageGeneration key={status} status={status} queuePosition={3} meta={status}>\n          <div className=\"bg-linear-to-br from-primary via-primary/50 to-success/70\" />\n        </ImageGeneration>\n      ))}\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/image-generation-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Agents",
+    "hidden": true,
+    "variantOf": "image-generation",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

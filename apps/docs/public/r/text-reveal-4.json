@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "text-reveal-4",
+  "title": "Text Reveal 4",
+  "description": "On Scroll Into View variant of Text Reveal.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/text-reveal.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/text-reveal/on-view.tsx",
+      "content": "import { TextReveal } from \"@/registry/web/ui/text-reveal\"\n\nexport default function TextRevealOnView() {\n  return (\n    <div className=\"h-56 w-full max-w-md overflow-y-auto overscroll-contain rounded-panel bg-muted/50 px-6 shadow-well\">\n      <div className=\"flex h-72 items-end pb-4 text-sm text-muted-foreground\">Scroll down inside this box ↓</div>\n      <TextReveal\n        as=\"h3\"\n        trigger=\"view\"\n        once={false}\n        text=\"Plays each time it scrolls into view.\"\n        className=\"mb-24 text-2xl font-semibold tracking-tight text-balance\"\n      />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/text-reveal-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Text & Motion",
+    "hidden": true,
+    "variantOf": "text-reveal",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

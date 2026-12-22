@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "drawer-2",
+  "title": "Drawer 2",
+  "description": "Navigation variant of Drawer.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/drawer.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/drawer/navigation.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { CalendarDaysIcon, FolderIcon, HomeIcon, InboxIcon, MenuIcon, SettingsIcon } from \"lucide-react\"\nimport { Button } from \"@/registry/web/ui/button\"\nimport {\n  Drawer,\n  DrawerBody,\n  DrawerClose,\n  DrawerContent,\n  DrawerHeader,\n  DrawerTitle,\n  DrawerTrigger,\n} from \"@/registry/web/ui/drawer\"\n\nconst links = [\n  { label: \"Home\", icon: HomeIcon },\n  { label: \"Inbox\", icon: InboxIcon },\n  { label: \"Calendar\", icon: CalendarDaysIcon },\n  { label: \"Projects\", icon: FolderIcon },\n  { label: \"Settings\", icon: SettingsIcon },\n]\n\nexport default function DrawerNavigation() {\n  const [current, setCurrent] = React.useState(\"Home\")\n\n  return (\n    <Drawer side=\"left\">\n      <DrawerTrigger render={<Button variant=\"secondary\" size=\"icon\" aria-label=\"Open menu\" />}>\n        <MenuIcon />\n      </DrawerTrigger>\n      <DrawerContent className=\"w-72\">\n        <DrawerHeader>\n          <DrawerTitle>Workspace</DrawerTitle>\n        </DrawerHeader>\n        <DrawerBody>\n          <nav className=\"flex flex-col gap-0.5\">\n            {links.map(({ label, icon: Icon }) => (\n              <DrawerClose\n                key={label}\n                onClick={() => setCurrent(label)}\n                aria-current={current === label ? \"page\" : undefined}\n                render={<Button variant={current === label ? \"secondary\" : \"ghost\"} className=\"w-full justify-start\" />}\n              >\n                <Icon data-icon=\"inline-start\" />\n                {label}\n              </DrawerClose>\n            ))}\n          </nav>\n        </DrawerBody>\n      </DrawerContent>\n    </Drawer>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/drawer-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Overlays",
+    "hidden": true,
+    "variantOf": "drawer",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

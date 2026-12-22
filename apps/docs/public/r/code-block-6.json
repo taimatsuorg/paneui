@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "code-block-6",
+  "title": "Code Block 6",
+  "description": "Markup as Children variant of Code Block.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/code-block.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/code-block/children.tsx",
+      "content": "import { CodeBlock } from \"@/registry/web/ui/code-block\"\n\n// Class names as the highlighter emits them (not Tailwind classes).\nconst pre = \"code-syntax\"\nconst line = \"line\"\nconst tone = (role: string) => ({ color: `var(--${role})` })\n\n// The same markup as elements, e.g. a custom `pre` in an MDX components map.\nexport default function CodeBlockChildren() {\n  return (\n    <CodeBlock title=\"config.json\" className=\"w-full max-w-lg\">\n      <pre className={pre} style={tone(\"foreground\")}>\n        <code>\n          <span className={line}>{\"{\"}</span>\n          {\"\\n\"}\n          <span className={line}>\n            <span style={tone(\"chart-1\")}>{'  \"title\"'}</span>\n            {\": \"}\n            <span style={tone(\"success\")}>{'\"Docs\"'}</span>\n          </span>\n          {\"\\n\"}\n          <span className={line}>{\"}\"}</span>\n        </code>\n      </pre>\n    </CodeBlock>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/code-block-6.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Text & Motion",
+    "hidden": true,
+    "variantOf": "code-block",
+    "variant": 6
+  },
+  "type": "registry:block"
+}

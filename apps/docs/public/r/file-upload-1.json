@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "file-upload-1",
+  "title": "File Upload 1",
+  "description": "Default variant of File Upload.",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/file-upload.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/file-upload-demo.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { FileUpload, type FileUploadHandler, type FileUploadItem } from \"@/registry/web/blocks/file-upload/file-upload\"\n\nconst seed: FileUploadItem[] = [\n  { id: \"seed-1\", name: \"q3-menu-photos.zip\", size: 18_400_000, status: \"success\", progress: 100 },\n  { id: \"seed-2\", name: \"supplier-invoice-0412.pdf\", size: 412_000, status: \"uploading\", progress: 0 },\n  { id: \"seed-3\", name: \"storefront-night.heic\", size: 6_200_000, status: \"error\", error: \"Connection dropped\" },\n]\n\n// Simulated uploader: speed scales with size, and every 4th new file fails on its first attempt.\nfunction useFakeUpload(): FileUploadHandler {\n  const attempts = React.useRef(new Map<string, number>())\n  const count = React.useRef(0)\n  return React.useCallback<FileUploadHandler>((item, { onProgress, signal }) => {\n    const tries = (attempts.current.get(item.id) ?? 0) + 1\n    attempts.current.set(item.id, tries)\n    if (tries === 1 && !item.id.startsWith(\"seed\")) count.current += 1\n    const shouldFail = tries === 1 && count.current % 4 === 0 && !item.id.startsWith(\"seed\")\n    const duration = Math.min(4200, 1100 + item.size / 6000)\n    return new Promise<void>((resolve, reject) => {\n      const startedAt = performance.now()\n      const timer = window.setInterval(() => {\n        const t = (performance.now() - startedAt) / duration\n        if (shouldFail && t > 0.55) {\n          window.clearInterval(timer)\n          reject(new Error(\"Server timed out\"))\n          return\n        }\n        if (t >= 1) {\n          window.clearInterval(timer)\n          resolve()\n          return\n        }\n        onProgress(100 * (1 - Math.pow(1 - t, 2)))\n      }, 90)\n      signal.addEventListener(\"abort\", () => window.clearInterval(timer))\n    })\n  }, [])\n}\n\nexport default function FileUploadDemo() {\n  const upload = useFakeUpload()\n  return (\n    <FileUpload\n      className=\"w-full max-w-md\"\n      defaultValue={seed}\n      upload={upload}\n      maxFiles={8}\n      maxFileSize={50 * 1024 * 1024}\n      title=\"Drop receipts, photos or exports\"\n      description=\"PDF, images and archives\"\n    />\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/file-upload-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Workspace & Files",
+    "hidden": true,
+    "variantOf": "file-upload",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

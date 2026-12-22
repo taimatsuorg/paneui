@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "segmented-control-3",
+  "title": "Segmented Control 3",
+  "description": "Sizes variant of Segmented Control.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/segmented-control.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/segmented-control/sizes.tsx",
+      "content": "import { SegmentedControl, SegmentedControlItem } from \"@/registry/web/ui/segmented-control\"\n\nexport default function SegmentedControlSizes() {\n  return (\n    <div className=\"flex flex-col items-center gap-4\">\n      {([\"xs\", \"sm\", \"default\", \"lg\"] as const).map((size) => (\n        <SegmentedControl key={size} size={size} defaultValue=\"30d\" aria-label={`Range (${size})`}>\n          <SegmentedControlItem value=\"7d\">7d</SegmentedControlItem>\n          <SegmentedControlItem value=\"30d\">30d</SegmentedControlItem>\n          <SegmentedControlItem value=\"90d\">90d</SegmentedControlItem>\n        </SegmentedControl>\n      ))}\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/segmented-control-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "segmented-control",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

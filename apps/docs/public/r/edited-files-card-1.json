@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "edited-files-card-1",
+  "title": "Edited Files Card 1",
+  "description": "Default variant of Edited Files Card.",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/edited-files-card.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/edited-files-card-demo.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { EditedFilesCard, type EditedFile } from \"@/registry/web/ui/edited-files-card\"\n\nconst FILES: EditedFile[] = [\n  {\n    path: \"apps/web/src/components/chat/SplitChatSurface.tsx\",\n    oldText: 'export function SplitChatSurface() {\\n  const [ratio, setRatio] = useState(0.5)\\n  const guide = useGuide()\\n  return <Panes ratio={ratio} guide={guide} />\\n}\\n',\n    newText: 'export function SplitChatSurface() {\\n  return <SplitPaneLayout storageKey=\"split-chat\" />\\n}\\n',\n  },\n  {\n    path: \"apps/web/src/components/chat/SplitPaneLayout.tsx\",\n    oldText: null,\n    newText: 'export function SplitPaneLayout({ storageKey }: Props) {\\n  const [ratio, setRatio] = usePersistedRatio(storageKey)\\n  return <Divider onMove={setRatio} />\\n}\\n',\n  },\n  {\n    path: \"docs/core-concepts.md\",\n    oldText: \"## Split chats\\n\\nDrag the divider; the blue guide shows where it lands.\\n\",\n    newText: \"## Split chats\\n\\nDrag the divider; both chats follow the pointer.\\nThe layout is saved on release.\\n\",\n  },\n]\n\nexport default function EditedFilesCardDemo() {\n  const [undone, setUndone] = React.useState(false)\n  return (\n    <div className=\"w-full max-w-xl\">\n      <EditedFilesCard\n        files={FILES}\n        title={undone ? \"Reverted 3 files\" : undefined}\n        onUndo={undone ? undefined : () => setUndone(true)}\n        onReview={() => setUndone(false)}\n        onRevealFile={() => undefined}\n      />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/edited-files-card-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Agents",
+    "hidden": true,
+    "variantOf": "edited-files-card",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

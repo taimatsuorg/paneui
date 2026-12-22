@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "agent-activity-6",
+  "title": "Agent Activity 6",
+  "description": "Keep Open variant of Agent Activity.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/agent-activity.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/agent-activity/keep-open.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { AgentActivity, type AgentActivityItem } from \"@/registry/web/ui/agent-activity\"\nimport { Button } from \"@/registry/web/ui/button\"\n\nconst STEPS = [\"Find three hotels near Namba\", \"Compare prices for Nov 20–23\", \"Check cancellation terms\"]\n\nexport default function AgentActivityKeepOpen() {\n  const [done, setDone] = React.useState(0)\n  const [open, setOpen] = React.useState(true)\n  const working = done < STEPS.length\n\n  const items: AgentActivityItem[] = STEPS.map((label, i) => ({\n    id: String(i),\n    type: \"step\",\n    label,\n    status: i < done ? \"complete\" : i === done ? \"active\" : undefined,\n  }))\n\n  return (\n    <div className=\"flex w-full max-w-md flex-col gap-3\">\n      <AgentActivity\n        items={items}\n        status={working ? \"working\" : \"complete\"}\n        collapseOnComplete={false}\n        open={open}\n        onOpenChange={setOpen}\n      />\n      <Button size=\"sm\" variant=\"secondary\" className=\"self-start\" onClick={() => setDone((d) => (d >= STEPS.length ? 0 : d + 1))}>\n        {working ? \"Finish step\" : \"Restart\"}\n      </Button>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/agent-activity-6.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Agents",
+    "hidden": true,
+    "variantOf": "agent-activity",
+    "variant": 6
+  },
+  "type": "registry:block"
+}

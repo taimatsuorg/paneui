@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tab-strip-3",
+  "title": "Tab Strip 3",
+  "description": "Full Height variant of Tab Strip.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/tab-strip.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/tab-strip/full.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { FileTextIcon, FolderIcon, PlusIcon, SparklesIcon } from \"lucide-react\"\nimport { Button } from \"@/registry/web/ui/button\"\nimport { TabStrip, TabStripItem } from \"@/registry/web/ui/tab-strip\"\n\nconst INITIAL = [\n  { id: \"library\", label: \"Library\", icon: <FolderIcon /> },\n  { id: \"ai\", label: \"Notion AI\", icon: <SparklesIcon /> },\n  { id: \"plans\", label: \"AI plans with ChatGPT\", icon: <SparklesIcon /> },\n  { id: \"pages\", label: \"ui-pages\", icon: <FileTextIcon /> },\n]\n\nexport default function TabStripFull() {\n  const [tabs, setTabs] = React.useState(INITIAL)\n  const [value, setValue] = React.useState(\"pages\")\n  const next = React.useRef(1)\n\n  const addTab = () => {\n    const id = `tab-${next.current++}`\n    setTabs((prev) => [...prev, { id, label: `Untitled ${id.slice(4)}`, icon: <FileTextIcon /> }])\n    setValue(id)\n  }\n\n  return (\n    <div className=\"w-full max-w-xl overflow-hidden rounded-panel bg-shell shadow-border\">\n      <TabStrip\n        variant=\"full\"\n        value={value}\n        onValueChange={setValue}\n        aria-label=\"Workspace tabs\"\n        actions={\n          <Button\n            variant=\"ghost\"\n            size=\"icon-sm\"\n            aria-label=\"New tab\"\n            onClick={addTab}\n            className=\"text-muted-foreground\"\n          >\n            <PlusIcon />\n          </Button>\n        }\n      >\n        {tabs.map((tab) => (\n          <TabStripItem key={tab.id} value={tab.id} icon={tab.icon}>\n            {tab.label}\n          </TabStripItem>\n        ))}\n      </TabStrip>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/tab-strip-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Layout & Navigation",
+    "hidden": true,
+    "variantOf": "tab-strip",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

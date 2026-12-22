@@ -495,7 +495,7 @@ test("global elevation tokens define all four shadow levels with inset hairlines
   }
 })
 
-test("refactored docs shell uses unified search, shadcn-style showcase home, in-shell catalog showcase routes, and 5-tab QuickTabs sidebar", () => {
+test("refactored docs shell uses unified search, meadow hero home, in-shell catalog showcase routes, and 5-tab QuickTabs sidebar", () => {
   const libDocs = fs.readFileSync(path.join(root, "apps/docs/lib/docs.ts"), "utf8")
   assert.match(libDocs, /export const ORDER = \["Components", "Blocks", "Charts", "Templates"\] as const/)
 
@@ -534,19 +534,16 @@ test("refactored docs shell uses unified search, shadcn-style showcase home, in-
   for (const token of [
     "PaneuiLogo",
     "Get Started",
+    "AgentOnboardButton",
     "home-header",
     "home-hero",
-    "home-showcase",
-    "ControlsShowcase",
-    "ContributionShowcase",
-    "FineControlsShowcase",
-    "TrendChart",
-    "BarList",
-    "TerminalOutput",
-    "FileTree",
+    "MeadowHero",
+    "Meadow",
   ]) {
     assert.match(landingPage, new RegExp(token))
   }
+  assert.doesNotMatch(landingPage, /home-showcase|ControlsShowcase|ContributionShowcase|FineControlsShowcase/)
+  assert.doesNotMatch(landingPage, /entry-gate|GatePhase|data-world-shell/)
   assert.doesNotMatch(landingPage, /\bLazyDemo\b/)
   assert.doesNotMatch(landingPage, /home-category-card/)
   assert.doesNotMatch(landingPage, /FlipTile|data-bento-flip|radial-gradient/)

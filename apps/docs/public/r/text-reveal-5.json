@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "text-reveal-5",
+  "title": "Text Reveal 5",
+  "description": "Custom Timing variant of Text Reveal.",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/text-reveal.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/text-reveal/custom-timing.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { RotateCwIcon } from \"lucide-react\"\nimport { Button } from \"@/registry/web/ui/button\"\nimport { TextReveal } from \"@/registry/web/ui/text-reveal\"\n\nexport default function TextRevealCustomTiming() {\n  const [run, setRun] = React.useState(0)\n\n  return (\n    <div key={run} className=\"flex flex-col items-start gap-4\">\n      <TextReveal\n        as=\"h3\"\n        text=\"Slow, soft and deep.\"\n        stagger={0.18}\n        blur={16}\n        offset=\"100%\"\n        transition={{ stiffness: 90, damping: 20 }}\n        className=\"text-2xl font-semibold tracking-tight\"\n      />\n      <TextReveal\n        as=\"p\"\n        text=\"Quick and crisp, with almost no blur.\"\n        stagger={0.03}\n        blur={2}\n        offset=\"20%\"\n        delay={0.2}\n        className=\"text-sm text-muted-foreground\"\n      />\n      <Button variant=\"secondary\" size=\"sm\" onClick={() => setRun((r) => r + 1)}>\n        <RotateCwIcon data-icon=\"inline-start\" />\n        Replay\n      </Button>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/text-reveal-5.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Text & Motion",
+    "hidden": true,
+    "variantOf": "text-reveal",
+    "variant": 5
+  },
+  "type": "registry:block"
+}

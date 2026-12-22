@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "checkbox-1",
+  "title": "Checkbox 1",
+  "description": "Default variant of Checkbox.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/checkbox.json",
+    "https://paneui.dev/r/label.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/checkbox-demo.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { Checkbox } from \"@/registry/web/ui/checkbox\"\nimport { Label } from \"@/registry/web/ui/label\"\n\nconst channels = [\"Email\", \"Push\", \"SMS\"]\n\nexport default function CheckboxDemo() {\n  const [selected, setSelected] = React.useState<string[]>([\"Email\"])\n  const all = selected.length === channels.length\n  const some = selected.length > 0 && !all\n\n  return (\n    <div className=\"flex flex-col gap-3\">\n      <Label className=\"gap-3\">\n        <Checkbox\n          checked={all}\n          indeterminate={some}\n          onCheckedChange={(checked) => setSelected(checked ? channels : [])}\n        />\n        Notify me everywhere\n      </Label>\n      <div className=\"flex flex-col gap-3 pl-7\">\n        {channels.map((channel) => (\n          <Label key={channel} className=\"gap-3 font-normal\">\n            <Checkbox\n              checked={selected.includes(channel)}\n              onCheckedChange={(checked) =>\n                setSelected((prev) => (checked ? [...prev, channel] : prev.filter((c) => c !== channel)))\n              }\n            />\n            {channel}\n          </Label>\n        ))}\n      </div>\n      <Label className=\"gap-3\">\n        <Checkbox disabled defaultChecked />\n        Security alerts (always on)\n      </Label>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/checkbox-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "checkbox",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

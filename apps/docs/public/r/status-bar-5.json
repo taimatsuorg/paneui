@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "status-bar-5",
+  "title": "Status Bar 5",
+  "description": "No Data variant of Status Bar.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/status-bar.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/status-bar/no-data.tsx",
+      "content": "\"use client\";\n\nimport { StatusBar, type StatusBarDatum } from \"@/registry/web/ui/status-bar\"\n\nconst data: StatusBarDatum[] = Array.from({ length: 30 }, (_, i) => {\n  const day = `Oct ${i + 1}`\n  if (i < 9) return { id: `d${i}`, label: day, status: \"nodata\", description: \"Monitor not set up yet\" }\n  if (i === 17) return { id: `d${i}`, label: day, status: \"degraded\", description: \"Slow image uploads in EU\" }\n  return { id: `d${i}`, label: day, status: \"operational\", description: \"No incidents reported\" }\n})\n\nexport default function StatusBarNoData() {\n  return (\n    <div className=\"w-full max-w-xl\">\n      <StatusBar title=\"Media CDN\" label=\"Media CDN status, October\" data={data} startLabel=\"Oct 1\" endLabel=\"Oct 30\" />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/status-bar-5.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Charts",
+    "group": "Distribution",
+    "hidden": true,
+    "variantOf": "status-bar",
+    "variant": 5
+  },
+  "type": "registry:block"
+}

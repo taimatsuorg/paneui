@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "table-5",
+  "title": "Table 5",
+  "description": "Row Click and Density variant of Table.",
+  "dependencies": [
+    "@base-ui/react",
+    "@tanstack/react-virtual",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/table.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/table/row-click.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { Table, type TableColumn } from \"@/registry/web/ui/table\"\n\ntype Member = { id: string; name: string; role: string; lastActive: string; suspended?: boolean }\n\nconst members: Member[] = [\n  { id: \"m1\", name: \"Mina Park\", role: \"Owner\", lastActive: \"Just now\" },\n  { id: \"m2\", name: \"Leo Chen\", role: \"Admin\", lastActive: \"2h ago\" },\n  { id: \"m3\", name: \"Ava Ruiz\", role: \"Editor\", lastActive: \"Yesterday\" },\n  { id: \"m4\", name: \"Sam Okafor\", role: \"Viewer\", lastActive: \"3 weeks ago\", suspended: true },\n  { id: \"m5\", name: \"Noor Haddad\", role: \"Editor\", lastActive: \"Oct 2\" },\n  { id: \"m6\", name: \"Kai Tanaka\", role: \"Viewer\", lastActive: \"Sep 28\" },\n]\n\nconst columns: TableColumn<Member>[] = [\n  {\n    key: \"name\",\n    header: \"Name\",\n    width: 180,\n    grow: true,\n    sortable: true,\n    cell: (r) => (r.suspended ? `${r.name} · suspended` : r.name),\n  },\n  { key: \"role\", header: \"Role\", width: 110, sortable: true },\n  { key: \"lastActive\", header: \"Last active\", width: 130, align: \"right\" },\n]\n\nexport default function TableRowClick() {\n  const [open, setOpen] = React.useState<Member | null>(null)\n  return (\n    <div className=\"flex w-full max-w-xl flex-col gap-3\">\n      <Table\n        aria-label=\"Members\"\n        data={members}\n        columns={columns}\n        getRowId={(r) => r.id}\n        rowHeight={36}\n        headerHeight={36}\n        height={260}\n        defaultSort={{ key: \"name\", direction: \"asc\" }}\n        onRowClick={({ row }) => setOpen(row)}\n        rowClassName={({ row }) => (row.suspended ? \"text-muted-foreground\" : undefined)}\n      />\n      <p className=\"px-1 text-xs text-muted-foreground\">\n        {open ? (\n          <>\n            Opened <span className=\"font-medium text-foreground\">{open.name}</span>\n            {open.suspended ? \" (suspended)\" : \"\"}\n          </>\n        ) : (\n          \"Click a row to open the member.\"\n        )}\n      </p>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/table-5.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Data",
+    "hidden": true,
+    "variantOf": "table",
+    "variant": 5
+  },
+  "type": "registry:block"
+}
