@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tooltip-5",
+  "title": "Tooltip 5",
+  "description": "Delay variant of Tooltip.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/tooltip.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/tooltip/delay.tsx",
+      "content": "import { Button } from \"@/registry/web/ui/button\"\nimport { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from \"@/registry/web/ui/tooltip\"\n\nexport default function TooltipDelay() {\n  return (\n    <div className=\"flex flex-wrap justify-center gap-2\">\n      <TooltipProvider delay={0}>\n        <Tooltip>\n          <TooltipTrigger render={<Button variant=\"secondary\" />}>Instant</TooltipTrigger>\n          <TooltipContent>Shows with no delay</TooltipContent>\n        </Tooltip>\n      </TooltipProvider>\n      <TooltipProvider delay={1000}>\n        <Tooltip>\n          <TooltipTrigger render={<Button variant=\"secondary\" />}>Patient</TooltipTrigger>\n          <TooltipContent>Shows after one second</TooltipContent>\n        </Tooltip>\n      </TooltipProvider>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/tooltip-5.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Overlays",
+    "hidden": true,
+    "variantOf": "tooltip",
+    "variant": 5
+  },
+  "type": "registry:block"
+}

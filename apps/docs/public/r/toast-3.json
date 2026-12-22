@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toast-3",
+  "title": "Toast 3",
+  "description": "With Action variant of Toast.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/toast.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/toast/with-action.tsx",
+      "content": "\"use client\";\n\nimport { Button } from \"@/registry/web/ui/button\"\nimport { useToast } from \"@/registry/web/ui/toast\"\n\nexport default function ToastWithAction() {\n  const toast = useToast()\n  return (\n    <Button\n      variant=\"secondary\"\n      onClick={() => {\n        const id = toast.add({\n          title: \"3 emails archived\",\n          description: \"They’re in All mail if you need them.\",\n          actionProps: {\n            children: \"Undo\",\n            onClick: () => {\n              toast.close(id)\n              toast.add({ title: \"Moved back to Inbox\", type: \"success\" })\n            },\n          },\n        })\n      }}\n    >\n      Archive selected\n    </Button>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/toast-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Overlays",
+    "hidden": true,
+    "variantOf": "toast",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

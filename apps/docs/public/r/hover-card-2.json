@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hover-card-2",
+  "title": "Hover Card 2",
+  "description": "Sides variant of Hover Card.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/hover-card.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/hover-card/sides.tsx",
+      "content": "import { Button } from \"@/registry/web/ui/button\"\nimport { HoverCard, HoverCardContent, HoverCardTrigger } from \"@/registry/web/ui/hover-card\"\n\nexport default function HoverCardSides() {\n  return (\n    <div className=\"flex flex-wrap items-center gap-2\">\n      {([\"top\", \"right\", \"bottom\", \"left\"] as const).map((side) => (\n        <HoverCard key={side}>\n          <HoverCardTrigger variant=\"plain\" render={<Button variant=\"secondary\" size=\"sm\" />} delay={200}>\n            {side}\n          </HoverCardTrigger>\n          <HoverCardContent side={side} className=\"w-48\">\n            Opens on the {side}.\n          </HoverCardContent>\n        </HoverCard>\n      ))}\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/hover-card-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Overlays",
+    "hidden": true,
+    "variantOf": "hover-card",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

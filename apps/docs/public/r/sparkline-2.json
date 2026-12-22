@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sparkline-2",
+  "title": "Sparkline 2",
+  "description": "Minimum and maximum variant of Sparkline.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/sparkline.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/sparkline/extrema.tsx",
+      "content": "import { Sparkline } from \"@/registry/web/ui/sparkline\"\n\nexport default function Extrema() {\n  return <div className=\"w-40 text-chart-1\"><Sparkline values={[12, 8, 16, 22, 14, 18]} extrema label=\"8–22\" /></div>\n}\n",
+      "type": "registry:component",
+      "target": "components/sparkline-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Charts",
+    "group": "Trends",
+    "hidden": true,
+    "variantOf": "sparkline",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

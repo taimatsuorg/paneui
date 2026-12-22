@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "brand-icon-3",
+  "title": "Brand Icon 3",
+  "description": "Sizes variant of Brand Icon.",
+  "dependencies": [
+    "@ridemountainpig/svgl-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/brand-icon.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/brand-icon/sizes.tsx",
+      "content": "import { VercelDark, VercelLight } from \"@ridemountainpig/svgl-react\"\n\nimport { BrandIcon } from \"@/registry/web/ui/brand-icon\"\n\nconst SIZES = [14, 18, 24, 32] as const\n\nexport default function BrandIconSizesExample() {\n  return (\n    <div className=\"flex items-end gap-5\">\n      {SIZES.map((size) => (\n        <div key={size} className=\"flex flex-col items-center gap-1.5\">\n          <BrandIcon icon={{ light: VercelLight, dark: VercelDark }} size={size} title=\"Vercel\" />\n          <span className=\"font-mono text-ui-xs text-muted-foreground\">{size}</span>\n        </div>\n      ))}\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/brand-icon-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Foundations",
+    "hidden": true,
+    "variantOf": "brand-icon",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

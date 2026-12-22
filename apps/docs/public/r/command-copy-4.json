@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "command-copy-4",
+  "title": "Command Copy 4",
+  "description": "Without prompt variant of Command Copy.",
+  "dependencies": [
+    "class-variance-authority",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/command-copy.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/command-copy/no-prompt.tsx",
+      "content": "import { CommandCopy } from \"@/registry/web/ui/command-copy\"\n\nexport default function CommandCopyNoPrompt() {\n  return (\n    <div className=\"w-full max-w-md\">\n      <CommandCopy command=\"API_BASE_URL=http://localhost:8080\" prompt={null} label=\"Copy variable\" />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/command-copy-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Text & Motion",
+    "hidden": true,
+    "variantOf": "command-copy",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toggle-group-4",
+  "title": "Toggle Group 4",
+  "description": "Sizes variant of Toggle Group.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/toggle-group.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/toggle-group/sizes.tsx",
+      "content": "import { AlignCenterIcon, AlignLeftIcon, AlignRightIcon } from \"lucide-react\"\nimport { ToggleGroup, ToggleGroupItem } from \"@/registry/web/ui/toggle-group\"\n\nexport default function ToggleGroupSizes() {\n  return (\n    <div className=\"flex flex-col items-center gap-3\">\n      {([\"xs\", \"sm\", \"default\", \"lg\"] as const).map((size) => (\n        <ToggleGroup key={size} size={size} defaultValue={[\"left\"]} aria-label={`Alignment (${size})`}>\n          <ToggleGroupItem value=\"left\" aria-label=\"Align left\">\n            <AlignLeftIcon />\n          </ToggleGroupItem>\n          <ToggleGroupItem value=\"center\" aria-label=\"Align center\">\n            <AlignCenterIcon />\n          </ToggleGroupItem>\n          <ToggleGroupItem value=\"right\" aria-label=\"Align right\">\n            <AlignRightIcon />\n          </ToggleGroupItem>\n        </ToggleGroup>\n      ))}\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/toggle-group-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "toggle-group",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "collapsible-3",
+  "title": "Collapsible 3",
+  "description": "Show More variant of Collapsible.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/collapsible.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/collapsible/show-more.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { Collapsible, CollapsiblePanel, CollapsibleTrigger } from \"@/registry/web/ui/collapsible\"\n\nconst visible = [\"Renew passport\", \"Book airport taxi\"]\nconst more = [\"Exchange yen\", \"Download offline maps\", \"Pack chargers\"]\n\nexport default function CollapsibleShowMore() {\n  const [open, setOpen] = React.useState(false)\n\n  return (\n    <Collapsible open={open} onOpenChange={setOpen} className=\"w-full max-w-xs\">\n      <ul className=\"flex flex-col gap-2 px-3 text-sm\">\n        {visible.map((item) => (\n          <li key={item}>{item}</li>\n        ))}\n      </ul>\n      <CollapsiblePanel>\n        <ul className=\"flex flex-col gap-2 px-3 pt-2 text-sm\">\n          {more.map((item) => (\n            <li key={item}>{item}</li>\n          ))}\n        </ul>\n      </CollapsiblePanel>\n      <CollapsibleTrigger chevron={false} className=\"mt-2 self-start\">\n        {open ? \"Show less\" : `Show ${more.length} more`}\n      </CollapsibleTrigger>\n    </Collapsible>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/collapsible-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Display",
+    "hidden": true,
+    "variantOf": "collapsible",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "switch-7",
+  "title": "Switch 7",
+  "description": "Read Only variant of Switch.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/switch.json",
+    "https://paneui.dev/r/label.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/switch/read-only.tsx",
+      "content": "import { Label } from \"@/registry/web/ui/label\"\nimport { Switch } from \"@/registry/web/ui/switch\"\n\nexport default function SwitchReadOnly() {\n  return (\n    <Label className=\"gap-3\">\n      <Switch readOnly defaultChecked />\n      Backups are on for every workspace\n    </Label>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/switch-7.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "switch",
+    "variant": 7
+  },
+  "type": "registry:block"
+}

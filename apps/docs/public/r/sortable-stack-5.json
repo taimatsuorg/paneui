@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sortable-stack-5",
+  "title": "Sortable Stack 5",
+  "description": "Disabled variant of Sortable Stack.",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/sortable-stack.json",
+    "https://paneui.dev/r/label.json",
+    "https://paneui.dev/r/switch.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/sortable-stack/disabled.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { Label } from \"@/registry/web/ui/label\"\nimport { Switch } from \"@/registry/web/ui/switch\"\nimport {\n  SortableStack,\n  SortableStackContent,\n  SortableStackHandle,\n  SortableStackItem,\n} from \"@/registry/web/ui/sortable-stack\"\n\nconst columns = [\n  { id: \"name\", label: \"Name\" },\n  { id: \"status\", label: \"Status\" },\n  { id: \"owner\", label: \"Owner\" },\n  { id: \"updated\", label: \"Last updated\" },\n]\n\nexport default function SortableStackDisabled() {\n  const [locked, setLocked] = React.useState(true)\n\n  return (\n    <div className=\"flex w-full max-w-sm flex-col gap-3\">\n      <Label className=\"justify-between\">\n        Lock column order\n        <Switch checked={locked} onCheckedChange={setLocked} />\n      </Label>\n      <SortableStack label=\"Table columns\" defaultItems={columns} getItemLabel={(c) => c.label} disabled={locked}>\n        {(items) =>\n          items.map((c) => (\n            <SortableStackItem key={c.id} id={c.id}>\n              <SortableStackHandle />\n              <SortableStackContent>\n                <span className=\"font-medium\">{c.label}</span>\n              </SortableStackContent>\n            </SortableStackItem>\n          ))\n        }\n      </SortableStack>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/sortable-stack-5.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Text & Motion",
+    "hidden": true,
+    "variantOf": "sortable-stack",
+    "variant": 5
+  },
+  "type": "registry:block"
+}

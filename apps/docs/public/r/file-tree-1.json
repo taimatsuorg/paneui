@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "file-tree-1",
+  "title": "File Tree 1",
+  "description": "Default variant of File Tree.",
+  "dependencies": [
+    "class-variance-authority",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/file-tree.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/file-tree-demo.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { FileTree, FileTreeFile, FileTreeFolder } from \"@/registry/web/ui/file-tree\"\n\nexport default function FileTreeDemo() {\n  const [value, setValue] = React.useState<string | null>(\"src/components/button.tsx\")\n  return (\n    <div className=\"flex w-80 flex-col gap-2\">\n      <FileTree\n        variant=\"card\"\n        label=\"Project files\"\n        value={value}\n        onValueChange={setValue}\n        defaultExpanded={[\"src\", \"src/components\"]}\n      >\n        <FileTreeFolder name=\"src\">\n          <FileTreeFolder name=\"components\">\n            <FileTreeFile name=\"button.tsx\" />\n            <FileTreeFile name=\"button.module.css\" />\n            <FileTreeFile name=\"input.tsx\" />\n          </FileTreeFolder>\n          <FileTreeFolder name=\"hooks\">\n            <FileTreeFile name=\"use-media-query.ts\" />\n          </FileTreeFolder>\n          <FileTreeFile name=\"page.tsx\" />\n        </FileTreeFolder>\n        <FileTreeFolder name=\"public\">\n          <FileTreeFile name=\"favicon.ico\" />\n        </FileTreeFolder>\n        <FileTreeFile name=\"README.md\" />\n        <FileTreeFile name=\"package.json\" />\n        <FileTreeFile name=\"tsconfig.json\" />\n      </FileTree>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/file-tree-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Layout & Navigation",
+    "hidden": true,
+    "variantOf": "file-tree",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

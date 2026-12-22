@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "app-shell-6",
+  "title": "App Shell 6",
+  "description": "Activity Rail variant of App Shell.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/app-shell.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/app-shell/activity-rail.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport {\n  BellIcon,\n  BookmarkIcon,\n  MessageCircleIcon,\n  FolderIcon,\n  InboxIcon,\n  SettingsIcon,\n  UsersIcon,\n} from \"lucide-react\"\nimport {\n  AppShell,\n  AppShellMain,\n  AppShellMainHeader,\n  AppShellRail,\n  AppShellRailAvatar,\n  AppShellRailGroup,\n  AppShellRailItem,\n  AppShellRailSpacer,\n  AppShellSidebar,\n  AppShellSidebarContent,\n  AppShellSidebarGroup,\n  AppShellSidebarGroupLabel,\n  AppShellSidebarHeader,\n  AppShellSidebarItem,\n  AppShellSidebarMenu,\n} from \"@/registry/web/ui/app-shell\"\n\nconst SECTIONS = [\n  { id: \"chat\", label: \"Messages\", icon: <MessageCircleIcon />, badge: 4 },\n  { id: \"team\", label: \"People\", icon: <UsersIcon /> },\n  { id: \"activity\", label: \"Activity\", icon: <BellIcon /> },\n  { id: \"saved\", label: \"Saved\", icon: <InboxIcon /> },\n]\n\nconst CHANNELS = [\n  { id: \"general\", label: \"general\", unread: false },\n  { id: \"design-ops\", label: \"design-ops\", unread: true },\n  { id: \"releases\", label: \"releases\", unread: false },\n]\n\nexport default function AppShellActivityRailDemo() {\n  const [section, setSection] = React.useState(\"chat\")\n  const [channel, setChannel] = React.useState(\"design-ops\")\n\n  return (\n    <div className=\"w-full max-w-3xl\">\n      <AppShell variant=\"window\" layout=\"inset\" shortcut={null} className=\"h-120 w-full\">\n        <AppShellSidebar\n          rail={\n            <AppShellRail aria-label=\"Workspace sections\">\n              <AppShellRailGroup>\n                {SECTIONS.map((s) => (\n                  <AppShellRailItem\n                    key={s.id}\n                    label={s.label}\n                    icon={s.icon}\n                    badge={s.badge}\n                    active={section === s.id}\n                    onClick={() => setSection(s.id)}\n                  />\n                ))}\n              </AppShellRailGroup>\n              <AppShellRailSpacer />\n              <AppShellRailGroup>\n                <AppShellRailItem label=\"Settings\" icon={<SettingsIcon />} />\n                <AppShellRailAvatar label=\"Mira Chen\" status=\"online\" hint=\"Online\">\n                  <span className=\"text-ui-2xs font-semibold\">MC</span>\n                </AppShellRailAvatar>\n              </AppShellRailGroup>\n            </AppShellRail>\n          }\n        >\n          <AppShellSidebarHeader className=\"flex h-11 justify-center px-2\">\n            <span className=\"truncate text-ui font-semibold\">Northwind</span>\n          </AppShellSidebarHeader>\n          <AppShellSidebarContent className=\"px-2 pb-2\">\n            <AppShellSidebarGroup>\n              <AppShellSidebarGroupLabel>Channels</AppShellSidebarGroupLabel>\n              <AppShellSidebarMenu>\n                {CHANNELS.map((c) => (\n                  <AppShellSidebarItem\n                    key={c.id}\n                    icon={<FolderIcon />}\n                    label={`#${c.label}`}\n                    statusDot={c.unread ? \"primary\" : undefined}\n                    active={channel === c.id}\n                    onClick={() => setChannel(c.id)}\n                  />\n                ))}\n              </AppShellSidebarMenu>\n            </AppShellSidebarGroup>\n            <AppShellSidebarGroup>\n              <AppShellSidebarGroupLabel>Pinned</AppShellSidebarGroupLabel>\n              <AppShellSidebarMenu>\n                <AppShellSidebarItem icon={<BookmarkIcon />} label=\"Q3 planning doc\" active={channel === \"q3\"} onClick={() => setChannel(\"q3\")} />\n              </AppShellSidebarMenu>\n            </AppShellSidebarGroup>\n          </AppShellSidebarContent>\n        </AppShellSidebar>\n\n        <AppShellMain>\n          <AppShellMainHeader trigger>\n            <span className=\"text-ui font-semibold\">#{channel}</span>\n          </AppShellMainHeader>\n          <div className=\"flex flex-1 flex-col gap-2 p-6\">\n            <h3 className=\"font-heading text-lg font-semibold text-balance\">Three-column activity rail</h3>\n            <p className=\"max-w-md text-ui text-pretty text-muted-foreground\">\n              Collapsing hides the secondary navigation drawer while leaving the fixed 48px icon strip anchored on screen.\n            </p>\n          </div>\n        </AppShellMain>\n      </AppShell>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/app-shell-6.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Layout & Navigation",
+    "hidden": true,
+    "variantOf": "app-shell",
+    "variant": 6
+  },
+  "type": "registry:block"
+}

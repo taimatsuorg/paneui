@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "terminal-2",
+  "title": "Terminal 2",
+  "description": "Custom commands variant of Terminal.",
+  "dependencies": [
+    "@xterm/addon-fit",
+    "@xterm/addon-web-links",
+    "@xterm/xterm",
+    "ws"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/terminal.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/terminal/custom-commands.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { Terminal, createLocalShell, createMemoryFs, type ShellCommand } from \"@/registry/web/ui/terminal\"\n\nconst E = \"\\u001b[\"\nconst wait = (ms: number) => new Promise((r) => setTimeout(r, ms))\n\nconst deploy: ShellCommand = async ({ args, print }) => {\n  const env = args[0] ?? \"preview\"\n  for (const step of [\"Building\", \"Uploading\", \"Routing traffic\"]) {\n    print(`${E}2m…${E}22m ${step}\\n`)\n    await wait(400)\n  }\n  print(`${E}32m✓${E}0m Deployed to ${E}1m${env}${E}22m\\n`)\n  return 0\n}\n\nconst fortune: ShellCommand = ({ print }) => {\n  const lines = [\"Ship small, ship often.\", \"Read the error message twice.\", \"The cache was the problem.\"]\n  print(lines[Math.floor(Math.random() * lines.length)] + \"\\n\")\n  return 0\n}\n\nexport default function TerminalCustomCommands() {\n  const [shell] = React.useState(() =>\n    createLocalShell({ fs: createMemoryFs({ \"app/index.html\": \"<h1>Hi</h1>\\n\" }), user: \"you\", host: \"app\", commands: { deploy, fortune } })\n  )\n  return <Terminal transport={shell} className=\"h-64 w-full max-w-xl\" />\n}\n",
+      "type": "registry:component",
+      "target": "components/terminal-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Editors & Terminal",
+    "hidden": true,
+    "variantOf": "terminal",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

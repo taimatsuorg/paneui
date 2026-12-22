@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "label-2",
+  "title": "Label 2",
+  "description": "With Input variant of Label.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://paneui.dev/r/label.json",
+    "https://paneui.dev/r/input.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/label/with-input.tsx",
+      "content": "import { Input } from \"@/registry/web/ui/input\"\nimport { Label } from \"@/registry/web/ui/label\"\n\nexport default function LabelWithInput() {\n  return (\n    <div className=\"flex w-full max-w-xs flex-col gap-2\">\n      <Label htmlFor=\"label-full-name\">Full name</Label>\n      <Input id=\"label-full-name\" autoComplete=\"name\" placeholder=\"Dana Reyes\" />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/label-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "label",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

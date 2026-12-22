@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "terminal-view-2",
+  "title": "Terminal View 2",
+  "description": "Progress variant of Terminal View.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://paneui.dev/r/terminal-view.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/terminal-view/progress.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { Terminal, TerminalOutput } from \"@/registry/web/ui/terminal-view\"\n\nconst E = \"\\u001b[\"\n\n/** Carriage returns rewrite the current line, so a progress bar settles in place. */\nexport default function TerminalViewProgress() {\n  const [n, setN] = React.useState(0)\n  React.useEffect(() => {\n    const id = window.setInterval(() => setN((x) => (x >= 20 ? 0 : x + 1)), 180)\n    return () => window.clearInterval(id)\n  }, [])\n  let text = `${E}2m$ pnpm install${E}0m\\n`\n  for (let i = 0; i <= n; i++) text += `\\rProgress ${E}36m${\"█\".repeat(i)}${E}2m${\"░\".repeat(20 - i)}${E}0m ${i * 5}%`\n  if (n === 20) text += `\\n${E}32mDone${E}0m in 3.6s\\n`\n  return (\n    <div className=\"h-40 w-full max-w-md overflow-hidden rounded-compact bg-background shadow-raised\">\n      <Terminal className=\"h-full\">\n        <TerminalOutput text={text} />\n      </Terminal>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/terminal-view-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Editors & Terminal",
+    "hidden": true,
+    "variantOf": "terminal-view",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

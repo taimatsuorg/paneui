@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "avatar-generator-5",
+  "title": "Avatar Generator 5",
+  "description": "Generator variant of Avatar Generator.",
+  "dependencies": [
+    "@base-ui/react",
+    "blobatar@^2.7.0",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/avatar-generator.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/avatar-generator/generator.tsx",
+      "content": "import { AvatarGenerator } from \"@/registry/web/ui/avatar-generator\"\n\nexport default function AvatarGeneratorUi() {\n  return <AvatarGenerator defaultSeed=\"paneui\" />\n}\n",
+      "type": "registry:component",
+      "target": "components/avatar-generator-5.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Display",
+    "hidden": true,
+    "variantOf": "avatar-generator",
+    "variant": 5
+  },
+  "type": "registry:block"
+}

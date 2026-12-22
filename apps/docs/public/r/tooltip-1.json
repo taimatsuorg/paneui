@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tooltip-1",
+  "title": "Tooltip 1",
+  "description": "Default variant of Tooltip.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/tooltip.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/tooltip-demo.tsx",
+      "content": "import { CopyIcon, SquarePenIcon, SettingsIcon, TrashIcon } from \"lucide-react\"\nimport { Button } from \"@/registry/web/ui/button\"\nimport { Tooltip, TooltipContent, TooltipKbd, TooltipProvider, TooltipTrigger } from \"@/registry/web/ui/tooltip\"\n\nconst actions = [\n  { label: \"Edit\", kbd: \"E\", icon: SquarePenIcon },\n  { label: \"Copy\", kbd: \"⌘C\", icon: CopyIcon },\n  { label: \"Settings\", icon: SettingsIcon },\n  { label: \"Delete\", kbd: \"⌫\", icon: TrashIcon },\n]\n\nexport default function TooltipDemo() {\n  return (\n    <TooltipProvider>\n      <div className=\"flex gap-1 rounded-panel bg-muted/60 p-1 shadow-well\">\n        {actions.map(({ label, kbd, icon: Icon }) => (\n          <Tooltip key={label}>\n            <TooltipTrigger render={<Button variant=\"secondary\" size=\"icon\" aria-label={label} />}>\n              <Icon />\n            </TooltipTrigger>\n            <TooltipContent>\n              {label}\n              {kbd && <TooltipKbd>{kbd}</TooltipKbd>}\n            </TooltipContent>\n          </Tooltip>\n        ))}\n      </div>\n    </TooltipProvider>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/tooltip-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Overlays",
+    "hidden": true,
+    "variantOf": "tooltip",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

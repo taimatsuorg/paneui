@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "candlestick-chart-1",
+  "title": "Candlestick Chart 1",
+  "description": "Default variant of Candlestick Chart.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/candlestick-chart.json",
+    "https://paneui.dev/r/button.json",
+    "https://paneui.dev/r/chart-utils.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/candlestick-chart-demo.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { Button } from \"@/registry/web/ui/button\"\nimport { CandlestickChart, generateCandles, type Candle } from \"@/registry/web/ui/candlestick-chart\"\nimport { seededRandom } from \"@/registry/web/ui/chart-utils\"\n\nconst INITIAL = generateCandles(48, { seed: 11, start: 184.2 })\nconst TICKS_PER_CANDLE = 6\n\nexport default function CandlestickChartDemo() {\n  const [candles, setCandles] = React.useState<Candle[]>(INITIAL)\n  const [live, setLive] = React.useState(true)\n  const rand = React.useRef(seededRandom(42))\n  const tick = React.useRef(0)\n\n  React.useEffect(() => {\n    if (!live) return\n    const id = window.setInterval(() => {\n      const r = rand.current\n      tick.current += 1\n      setCandles((prev) => {\n        const last = prev[prev.length - 1]\n        const price = Math.max(0.01, last.close * (1 + (r() - 0.49) * 0.004))\n        const volume = Math.round(60 + r() * 380)\n        if (tick.current % TICKS_PER_CANDLE === 0) {\n          // roll over: open a fresh candle and drop the oldest\n          const next: Candle = {\n            time: last.time + 60_000,\n            open: last.close,\n            high: Math.max(last.close, price),\n            low: Math.min(last.close, price),\n            close: price,\n            volume,\n          }\n          return [...prev.slice(1), next]\n        }\n        const updated: Candle = {\n          ...last,\n          close: price,\n          high: Math.max(last.high, price),\n          low: Math.min(last.low, price),\n          volume: (last.volume ?? 0) + volume,\n        }\n        return [...prev.slice(0, -1), updated]\n      })\n    }, 900)\n    return () => window.clearInterval(id)\n  }, [live])\n\n  return (\n    <div className=\"w-full max-w-2xl space-y-2\">\n      <div className=\"flex items-center justify-between\">\n        <div className=\"flex items-center gap-2 text-sm font-medium\">\n          ACME · 1m\n          {live && <span className=\"size-1.5 animate-pulse rounded-full bg-success\" aria-hidden />}\n        </div>\n        <Button size=\"xs\" variant=\"secondary\" onClick={() => setLive((l) => !l)}>\n          {live ? \"Pause\" : \"Resume\"}\n        </Button>\n      </div>\n      <CandlestickChart candles={candles} label=\"ACME one-minute candles\" height={300} />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/candlestick-chart-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Charts",
+    "group": "Trends",
+    "hidden": true,
+    "variantOf": "candlestick-chart",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

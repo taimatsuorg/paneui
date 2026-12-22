@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "field-1",
+  "title": "Field 1",
+  "description": "Default variant of Field.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/field.json",
+    "https://paneui.dev/r/button.json",
+    "https://paneui.dev/r/input.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/field-demo.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { Button } from \"@/registry/web/ui/button\"\nimport { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from \"@/registry/web/ui/field\"\nimport { Input } from \"@/registry/web/ui/input\"\n\nexport default function FieldDemo() {\n  const [email, setEmail] = React.useState(\"\")\n  const [error, setError] = React.useState<string>()\n  return (\n    <form\n      noValidate\n      className=\"flex w-full max-w-sm flex-col gap-4\"\n      onSubmit={(e) => {\n        e.preventDefault()\n        setError(/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(email) ? undefined : \"Enter a valid email address.\")\n      }}\n    >\n      <FieldGroup>\n        <Field>\n          <FieldLabel>Workspace name</FieldLabel>\n          <Input defaultValue=\"Northwind\" />\n          <FieldDescription>Shown in invites and on invoices.</FieldDescription>\n        </Field>\n        <Field invalid={!!error}>\n          <FieldLabel>Billing email</FieldLabel>\n          <Input\n            type=\"email\"\n            value={email}\n            placeholder=\"billing@company.com\"\n            onChange={(e) => {\n              setEmail(e.target.value)\n              if (error) setError(undefined)\n            }}\n          />\n          <FieldError>{error}</FieldError>\n        </Field>\n      </FieldGroup>\n      <Button type=\"submit\" className=\"self-start\">\n        Save\n      </Button>\n    </form>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/field-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "field",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

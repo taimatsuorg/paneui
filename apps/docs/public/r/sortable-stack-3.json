@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sortable-stack-3",
+  "title": "Sortable Stack 3",
+  "description": "Move to Top variant of Sortable Stack.",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/sortable-stack.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/sortable-stack/move-to-top.tsx",
+      "content": "\"use client\";\n\nimport { ArrowUpIcon } from \"lucide-react\"\nimport { Button } from \"@/registry/web/ui/button\"\nimport {\n  SortableStack,\n  SortableStackContent,\n  SortableStackHandle,\n  SortableStackItem,\n  useSortableStack,\n} from \"@/registry/web/ui/sortable-stack\"\n\nconst tracks = [\n  { id: \"t1\", title: \"Midnight Drive\", artist: \"Neon Coast\" },\n  { id: \"t2\", title: \"Paper Planes\", artist: \"Lumen\" },\n  { id: \"t3\", title: \"Slow Tide\", artist: \"Harbor Lights\" },\n  { id: \"t4\", title: \"Afterglow\", artist: \"Vela\" },\n]\n\nfunction MoveToTop({ id, label }: { id: string; label: string }) {\n  const { ids, moveItem } = useSortableStack()\n  return (\n    <Button\n      variant=\"ghost\"\n      size=\"icon-sm\"\n      aria-label={`Play ${label} next`}\n      disabled={ids[0] === id}\n      onClick={() => moveItem(id, \"first\")}\n    >\n      <ArrowUpIcon />\n    </Button>\n  )\n}\n\nexport default function SortableStackMoveToTop() {\n  return (\n    <SortableStack label=\"Up next\" defaultItems={tracks} getItemLabel={(t) => t.title} className=\"max-w-sm\">\n      {(items) =>\n        items.map((t) => (\n          <SortableStackItem key={t.id} id={t.id}>\n            <SortableStackHandle />\n            <SortableStackContent>\n              <span className=\"flex min-w-0 flex-col\">\n                <span className=\"truncate font-medium\">{t.title}</span>\n                <span className=\"truncate text-xs text-muted-foreground\">{t.artist}</span>\n              </span>\n            </SortableStackContent>\n            <MoveToTop id={t.id} label={t.title} />\n          </SortableStackItem>\n        ))\n      }\n    </SortableStack>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/sortable-stack-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Text & Motion",
+    "hidden": true,
+    "variantOf": "sortable-stack",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

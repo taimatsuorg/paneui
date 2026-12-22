@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button-group-1",
+  "title": "Button Group 1",
+  "description": "Default variant of Button Group.",
+  "dependencies": [
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/button-group.json",
+    "https://paneui.dev/r/button.json",
+    "https://paneui.dev/r/input.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/button-group-demo.tsx",
+      "content": "import { ChevronDownIcon, MinusIcon, PlusIcon } from \"lucide-react\"\nimport { Button } from \"@/registry/web/ui/button\"\nimport { ButtonGroup, ButtonGroupSeparator, ButtonGroupText } from \"@/registry/web/ui/button-group\"\nimport { Input } from \"@/registry/web/ui/input\"\n\nexport default function ButtonGroupDemo() {\n  return (\n    <div className=\"flex flex-col items-center gap-4\">\n      <ButtonGroup aria-label=\"Text alignment\">\n        <Button variant=\"outline\">Left</Button>\n        <Button variant=\"outline\">Center</Button>\n        <Button variant=\"outline\">Right</Button>\n      </ButtonGroup>\n      <ButtonGroup aria-label=\"Deploy\">\n        <Button>Deploy</Button>\n        <ButtonGroupSeparator />\n        <Button size=\"icon\" aria-label=\"Deploy options\">\n          <ChevronDownIcon />\n        </Button>\n      </ButtonGroup>\n      <ButtonGroup aria-label=\"Seats\">\n        <ButtonGroupText>Seats</ButtonGroupText>\n        <Input defaultValue=\"8\" aria-label=\"Seats\" className=\"w-14 text-center\" />\n        <Button variant=\"outline\" size=\"icon\" aria-label=\"Remove a seat\">\n          <MinusIcon />\n        </Button>\n        <Button variant=\"outline\" size=\"icon\" aria-label=\"Add a seat\">\n          <PlusIcon />\n        </Button>\n      </ButtonGroup>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/button-group-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "button-group",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

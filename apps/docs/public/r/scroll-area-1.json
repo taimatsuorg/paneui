@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "scroll-area-1",
+  "title": "Scroll Area 1",
+  "description": "Default variant of Scroll Area.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/scroll-area.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/scroll-area-demo.tsx",
+      "content": "import { ScrollArea } from \"@/registry/web/ui/scroll-area\"\n\nconst RELEASES = [\n  { version: \"2.4.0\", date: \"Oct 14\", note: \"Accent presets and a blue default primary.\" },\n  { version: \"2.3.2\", date: \"Oct 9\", note: \"Faster table sorting on large datasets.\" },\n  { version: \"2.3.1\", date: \"Oct 2\", note: \"Fixed focus rings inside inset cards.\" },\n  { version: \"2.3.0\", date: \"Sep 25\", note: \"Pull to refresh and smooth scrolling.\" },\n  { version: \"2.2.4\", date: \"Sep 18\", note: \"Tooltips wait less before opening.\" },\n  { version: \"2.2.3\", date: \"Sep 11\", note: \"Dark mode contrast for muted text.\" },\n  { version: \"2.2.2\", date: \"Sep 4\", note: \"Combobox keeps the query after selecting.\" },\n  { version: \"2.2.1\", date: \"Aug 28\", note: \"Dialogs return focus to their trigger.\" },\n  { version: \"2.2.0\", date: \"Aug 21\", note: \"Editable table cells.\" },\n  { version: \"2.1.0\", date: \"Aug 7\", note: \"Command palette and keyboard shortcuts.\" },\n]\n\nexport default function ScrollAreaDemo() {\n  return (\n    <ScrollArea className=\"h-72 w-full max-w-sm rounded-panel bg-card shadow-raised\">\n      <ul className=\"divide-y divide-border\">\n        {RELEASES.map((r) => (\n          <li key={r.version} className=\"flex flex-col gap-0.5 px-4 py-3\">\n            <div className=\"flex items-baseline justify-between gap-3\">\n              <span className=\"font-mono text-sm font-medium text-foreground\">{r.version}</span>\n              <span className=\"text-xs text-muted-foreground tabular-nums\">{r.date}</span>\n            </div>\n            <p className=\"text-sm text-pretty text-muted-foreground\">{r.note}</p>\n          </li>\n        ))}\n      </ul>\n    </ScrollArea>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/scroll-area-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Layout & Navigation",
+    "hidden": true,
+    "variantOf": "scroll-area",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

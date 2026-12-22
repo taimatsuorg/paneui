@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "treemap-3",
+  "title": "Treemap 3",
+  "description": "Custom Colors variant of Treemap.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/treemap.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/treemap/custom-colors.tsx",
+      "content": "import { Treemap, type TreemapNode } from \"@/registry/web/ui/treemap\"\n\nconst DATA: TreemapNode[] = [\n  {\n    id: \"passing\",\n    label: \"Passing\",\n    color: \"var(--success)\",\n    children: [\n      { id: \"unit\", label: \"Unit\", value: 412 },\n      { id: \"integration\", label: \"Integration\", value: 96 },\n      { id: \"e2e\", label: \"End-to-end\", value: 38 },\n    ],\n  },\n  { id: \"flaky\", label: \"Flaky\", color: \"var(--warning)\", value: 14, description: \"Passed on retry\" },\n  { id: \"failing\", label: \"Failing\", color: \"var(--destructive)\", value: 6 },\n]\n\nexport default function TreemapCustomColors() {\n  return <Treemap data={DATA} label=\"Test results\" height={260} className=\"max-w-xl\" />\n}\n",
+      "type": "registry:component",
+      "target": "components/treemap-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Charts",
+    "group": "Distribution",
+    "hidden": true,
+    "variantOf": "treemap",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

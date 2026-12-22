@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "message-2",
+  "title": "Message 2",
+  "description": "Flat variant of Message.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/message.json",
+    "https://paneui.dev/r/generated-avatar.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/message/flat.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { MessageCircleIcon, SquarePenIcon, MoreHorizontalIcon } from \"lucide-react\"\nimport { GeneratedAvatarImage } from \"@/registry/web/ui/generated-avatar\"\nimport {\n  Message,\n  MessageAction,\n  MessageActions,\n  MessageAvatar,\n  MessageBubble,\n  MessageContent,\n  MessageHeader,\n  MessageList,\n  MessageMarker,\n  MessageReaction,\n  MessageReactions,\n} from \"@/registry/web/ui/message\"\n\nexport default function MessageFlat() {\n  const [reactions, setReactions] = React.useState([\n    { emoji: \"🎉\", count: 4, active: true },\n    { emoji: \"👀\", count: 2, active: false },\n  ])\n\n  const actions = (\n    <MessageActions>\n      <MessageAction label=\"Reply in thread\">\n        <MessageCircleIcon />\n      </MessageAction>\n      <MessageAction label=\"Edit\">\n        <SquarePenIcon />\n      </MessageAction>\n      <MessageAction label=\"More\">\n        <MoreHorizontalIcon />\n      </MessageAction>\n    </MessageActions>\n  )\n\n  return (\n    <MessageList variant=\"flat\" className=\"max-w-xl\">\n      <MessageMarker>Today</MessageMarker>\n      <Message from=\"user\">\n        <MessageAvatar>\n          <GeneratedAvatarImage seed=\"mina-park\" />\n        </MessageAvatar>\n        <MessageContent>\n          <MessageHeader>\n            Mina Park <time>10:42</time>\n          </MessageHeader>\n          <MessageBubble>The new theme builder is live on the preview deploy.</MessageBubble>\n          {actions}\n        </MessageContent>\n      </Message>\n      <Message from=\"user\">\n        <MessageAvatar placeholder>10:43</MessageAvatar>\n        <MessageContent>\n          <MessageBubble>Try dragging the hue slider, the whole dashboard follows.</MessageBubble>\n          <MessageReactions>\n            {reactions.map((r, i) => (\n              <MessageReaction\n                key={r.emoji}\n                emoji={r.emoji}\n                count={r.count}\n                active={r.active}\n                onActiveChange={(active) =>\n                  setReactions((list) =>\n                    list.map((item, j) =>\n                      j === i ? { ...item, active, count: item.count + (active ? 1 : -1) } : item\n                    )\n                  )\n                }\n              />\n            ))}\n          </MessageReactions>\n          {actions}\n        </MessageContent>\n      </Message>\n      <Message from=\"assistant\">\n        <MessageAvatar>\n          <GeneratedAvatarImage seed=\"leo-tanaka\" />\n        </MessageAvatar>\n        <MessageContent>\n          <MessageHeader>\n            Leo Tanaka <time>10:51</time>\n          </MessageHeader>\n          <MessageBubble>Looks great. Shipping it to main after lunch.</MessageBubble>\n          {actions}\n        </MessageContent>\n      </Message>\n    </MessageList>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/message-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Chat & Messaging",
+    "hidden": true,
+    "variantOf": "message",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

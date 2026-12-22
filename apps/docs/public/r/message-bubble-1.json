@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "message-bubble-1",
+  "title": "Message Bubble 1",
+  "description": "Default variant of Message Bubble.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/message-bubble.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/message-bubble-demo.tsx",
+      "content": "import { MessageBubble, MessageBubbleCollapsible, MessageBubbleGroup } from \"@/registry/web/ui/message-bubble\"\n\nexport default function MessageBubbleDemo() {\n  return (\n    <div className=\"flex w-full max-w-md flex-col gap-4\">\n      <MessageBubbleGroup align=\"end\">\n        <MessageBubble tone=\"primary\">Can you move my 3 pm with Dana?</MessageBubble>\n        <MessageBubble tone=\"primary\">Thursday works best</MessageBubble>\n      </MessageBubbleGroup>\n\n      <MessageBubbleGroup>\n        <MessageBubble>Done — moved to Thursday at 3 pm. Dana accepted.</MessageBubble>\n        <MessageBubble render={<a href=\"#calendar\" />}>Open in Calendar →</MessageBubble>\n      </MessageBubbleGroup>\n\n      <MessageBubble>\n        <MessageBubbleCollapsible collapsedHeight={72}>\n          Here’s the summary of the vendor thread: the renewal quote went up 12% because of the new seat tier,\n          procurement wants a 2-year term to hold the price, and legal flagged the auto-renew clause in section 4.2.\n          Finance can approve up to $18k without a committee review, so the 2-year option would need sign-off.\n          I’d suggest replying to ask for the 1-year price with a cap on next year’s increase.\n        </MessageBubbleCollapsible>\n      </MessageBubble>\n\n      <div className=\"flex flex-col gap-1.5\">\n        <MessageBubble tone=\"muted\" size=\"sm\" className=\"self-center\">\n          Dana joined the conversation\n        </MessageBubble>\n        <MessageBubble tone=\"destructive\" size=\"sm\" align=\"end\">\n          Couldn’t send. Tap to retry.\n        </MessageBubble>\n        <MessageBubble tone=\"outline\" size=\"sm\">\n          Draft saved\n        </MessageBubble>\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/message-bubble-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Chat & Messaging",
+    "hidden": true,
+    "variantOf": "message-bubble",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

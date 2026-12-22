@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "select-morph-5",
+  "title": "Select Morph 5",
+  "description": "Controlled variant of Select Morph.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/select-morph.json",
+    "https://paneui.dev/r/label.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/select-morph/controlled.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { Label } from \"@/registry/web/ui/label\"\nimport { MorphSelect, MorphSelectContent, MorphSelectItem, MorphSelectTrigger, MorphSelectValue } from \"@/registry/web/ui/select-morph\"\n\nconst intervals = [\n  { value: \"5\", label: \"Every 5 minutes\" },\n  { value: \"15\", label: \"Every 15 minutes\" },\n  { value: \"60\", label: \"Every hour\" },\n  { value: \"1440\", label: \"Once a day\" },\n]\n\nexport default function SelectMorphControlled() {\n  const [value, setValue] = React.useState<string | null>(\"15\")\n  const [open, setOpen] = React.useState(false)\n\n  return (\n    <div className=\"flex w-full max-w-56 flex-col gap-2\">\n      <Label>Sync interval</Label>\n      <MorphSelect items={intervals} value={value} onValueChange={setValue} open={open} onOpenChange={setOpen}>\n        <MorphSelectTrigger>\n          <MorphSelectValue />\n        </MorphSelectTrigger>\n        <MorphSelectContent>\n          {intervals.map((i) => (\n            <MorphSelectItem key={i.value} value={i.value}>\n              {i.label}\n            </MorphSelectItem>\n          ))}\n        </MorphSelectContent>\n      </MorphSelect>\n      <p className=\"text-xs text-muted-foreground\">\n        {open ? \"Picking…\" : `Syncs ${intervals.find((i) => i.value === value)?.label.toLowerCase() ?? \"never\"}.`}\n      </p>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/select-morph-5.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "select-morph",
+    "variant": 5
+  },
+  "type": "registry:block"
+}

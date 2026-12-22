@@ -1,0 +1,50 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "notion-editor-4",
+  "title": "Block Editor 4",
+  "description": "Custom Slash Items variant of Block Editor.",
+  "dependencies": [
+    "@base-ui/react",
+    "@floating-ui/dom",
+    "@tiptap/core",
+    "@tiptap/extension-code-block-lowlight",
+    "@tiptap/extension-details",
+    "@tiptap/extension-highlight",
+    "@tiptap/extension-image",
+    "@tiptap/extension-list",
+    "@tiptap/extension-table",
+    "@tiptap/extension-text-style",
+    "@tiptap/extensions",
+    "@tiptap/pm",
+    "@tiptap/react",
+    "@tiptap/starter-kit",
+    "@tiptap/suggestion",
+    "lowlight",
+    "lucide-react",
+    "mdast-util-mdx",
+    "remark-gfm",
+    "remark-mdx",
+    "remark-parse",
+    "remark-stringify",
+    "unified"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/notion-editor.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/notion-editor/custom-slash-items.tsx",
+      "content": "\"use client\";\n\nimport { SparklesIcon } from \"lucide-react\"\nimport { NotionEditor } from \"@/registry/web/blocks/notion-editor/notion-editor\"\nimport { defaultSlashItems, type SlashItem } from \"@/registry/web/blocks/notion-editor/slash-command\"\n\nconst items: SlashItem[] = [\n  {\n    id: \"summary\",\n    title: \"Summary callout\",\n    description: \"A TL;DR box at the top\",\n    group: \"Custom\",\n    icon: <SparklesIcon className=\"size-4 text-muted-foreground\" />,\n    keywords: [\"tldr\", \"summary\"],\n    command: ({ editor, range }) =>\n      editor\n        .chain()\n        .focus()\n        .deleteRange(range)\n        .insertContent({ type: \"callout\", attrs: { type: \"note\", icon: \"📝\" }, content: [{ type: \"paragraph\", content: [{ type: \"text\", text: \"TL;DR: \" }] }] })\n        .run(),\n  },\n  ...defaultSlashItems,\n]\n\nexport default function NotionEditorCustomSlashItems() {\n  return <NotionEditor slashItems={items} placeholder=\"Type '/' and pick “Summary callout”…\" className=\"h-64 w-full max-w-2xl\" contentClassName=\"py-6\" />\n}\n",
+      "type": "registry:component",
+      "target": "components/notion-editor-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Editors & Terminal",
+    "hidden": true,
+    "variantOf": "notion-editor",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

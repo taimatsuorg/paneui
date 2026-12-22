@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "edited-files-card-2",
+  "title": "Edited Files Card 2",
+  "description": "Unified Diff variant of Edited Files Card.",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/edited-files-card.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/edited-files-card/unified-diff.tsx",
+      "content": "import { EditedFilesCard } from \"@/registry/web/ui/edited-files-card\"\n\nconst DIFF = `@@ -1,4 +1,5 @@\n export const config = {\n-  retries: 1,\n+  retries: 3,\n+  backoff: \"exponential\",\n   timeout: 30_000,\n }`\n\nexport default function EditedFilesCardUnifiedDiff() {\n  return (\n    <div className=\"w-full max-w-lg\">\n      <EditedFilesCard files={[{ path: \"src/http/config.ts\", diff: DIFF }]} defaultOpen />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/edited-files-card-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Agents",
+    "hidden": true,
+    "variantOf": "edited-files-card",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

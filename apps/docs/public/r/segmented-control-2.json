@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "segmented-control-2",
+  "title": "Segmented Control 2",
+  "description": "RTL and disabled variant of Segmented Control.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/segmented-control.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/segmented-control/rtl.tsx",
+      "content": "\"use client\";\n\nimport { DirectionProvider } from \"@base-ui/react/direction-provider\"\nimport { SegmentedControl, SegmentedControlItem } from \"@/registry/web/ui/segmented-control\"\n\nexport default function Rtl() {\n  return <DirectionProvider direction=\"rtl\"><div dir=\"rtl\">\n    <SegmentedControl defaultValue=\"week\" aria-label=\"المدة\">\n      <SegmentedControlItem value=\"day\">يوم</SegmentedControlItem>\n      <SegmentedControlItem value=\"week\">أسبوع</SegmentedControlItem>\n      <SegmentedControlItem value=\"month\" disabled>شهر</SegmentedControlItem>\n    </SegmentedControl>\n  </div></DirectionProvider>\n}\n",
+      "type": "registry:component",
+      "target": "components/segmented-control-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "segmented-control",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "select-morph-2",
+  "title": "Select Morph 2",
+  "description": "Placeholder variant of Select Morph.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/select-morph.json",
+    "https://paneui.dev/r/label.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/select-morph/placeholder.tsx",
+      "content": "import { Label } from \"@/registry/web/ui/label\"\nimport { MorphSelect, MorphSelectContent, MorphSelectItem, MorphSelectTrigger, MorphSelectValue } from \"@/registry/web/ui/select-morph\"\n\nconst plans = [\n  { value: null, label: \"Choose a plan\" },\n  { value: \"hobby\", label: \"Hobby\" },\n  { value: \"pro\", label: \"Pro\" },\n  { value: \"team\", label: \"Team\" },\n]\n\nexport default function SelectMorphPlaceholder() {\n  return (\n    <div className=\"flex w-full max-w-56 flex-col gap-2\">\n      <Label>Plan</Label>\n      <MorphSelect items={plans}>\n        <MorphSelectTrigger>\n          <MorphSelectValue />\n        </MorphSelectTrigger>\n        <MorphSelectContent>\n          {plans.slice(1).map((p) => (\n            <MorphSelectItem key={p.value} value={p.value}>\n              {p.label}\n            </MorphSelectItem>\n          ))}\n        </MorphSelectContent>\n      </MorphSelect>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/select-morph-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "select-morph",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

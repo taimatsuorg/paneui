@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "radio-6",
+  "title": "Radio 6",
+  "description": "Sizes variant of Radio.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/radio.json",
+    "https://paneui.dev/r/label.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/radio/sizes.tsx",
+      "content": "import { Label } from \"@/registry/web/ui/label\"\nimport { Radio, RadioGroup } from \"@/registry/web/ui/radio\"\n\nexport default function RadioSizes() {\n  return (\n    <div className=\"flex items-start gap-10\">\n      {([\"sm\", \"default\", \"lg\"] as const).map((size) => (\n        <RadioGroup key={size} size={size} defaultValue=\"weekly\" aria-label={`Digest (${size})`}>\n          <Label>\n            <Radio value=\"daily\" />\n            Daily\n          </Label>\n          <Label>\n            <Radio value=\"weekly\" />\n            Weekly\n          </Label>\n        </RadioGroup>\n      ))}\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/radio-6.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "radio",
+    "variant": 6
+  },
+  "type": "registry:block"
+}

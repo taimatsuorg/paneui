@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "card-6",
+  "title": "Card 6",
+  "description": "Link Cards variant of Card.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/card.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/card/link-cards.tsx",
+      "content": "import { ArrowLeftIcon, ArrowRightIcon } from \"lucide-react\"\nimport { Card } from \"@/registry/web/ui/card\"\n\nexport default function CardLinkCards() {\n  return (\n    <nav aria-label=\"Pagination\" className=\"grid w-full max-w-xl grid-cols-1 gap-3 sm:grid-cols-2\">\n      <Card interactive size=\"sm\" render={<a href=\"#\" rel=\"prev\" />} className=\"gap-1 px-4\">\n        <span className=\"flex items-center gap-1 text-ui-sm text-muted-foreground\">\n          <ArrowLeftIcon className=\"size-3.5 rtl:-scale-x-100\" />\n          Previous\n        </span>\n        <span className=\"text-ui-lg font-medium\">Installation</span>\n      </Card>\n      <Card interactive size=\"sm\" render={<a href=\"#\" rel=\"next\" />} className=\"items-end gap-1 px-4 text-end\">\n        <span className=\"flex items-center gap-1 text-ui-sm text-muted-foreground\">\n          Next\n          <ArrowRightIcon className=\"size-3.5 rtl:-scale-x-100\" />\n        </span>\n        <span className=\"text-ui-lg font-medium\">Theming</span>\n      </Card>\n    </nav>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/card-6.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Display",
+    "hidden": true,
+    "variantOf": "card",
+    "variant": 6
+  },
+  "type": "registry:block"
+}

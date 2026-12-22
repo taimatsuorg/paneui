@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "funnel-chart-1",
+  "title": "Funnel Chart 1",
+  "description": "Default variant of Funnel Chart.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/funnel-chart.json",
+    "https://paneui.dev/r/tabs.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/funnel-chart-demo.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { FunnelChart } from \"@/registry/web/ui/funnel-chart\"\nimport { Tabs, TabsList, TabsTab } from \"@/registry/web/ui/tabs\"\n\nconst periods = {\n  week: [\n    { id: \"visit\", label: \"Visited pricing\", value: 18420 },\n    { id: \"signup\", label: \"Started signup\", value: 6210 },\n    { id: \"verify\", label: \"Verified email\", value: 4870 },\n    { id: \"trial\", label: \"Began trial\", value: 2390 },\n    { id: \"paid\", label: \"Upgraded\", value: 612 },\n  ],\n  month: [\n    { id: \"visit\", label: \"Visited pricing\", value: 74100 },\n    { id: \"signup\", label: \"Started signup\", value: 22800 },\n    { id: \"verify\", label: \"Verified email\", value: 18900 },\n    { id: \"trial\", label: \"Began trial\", value: 10400 },\n    { id: \"paid\", label: \"Upgraded\", value: 3120 },\n  ],\n}\n\nexport default function FunnelChartDemo() {\n  const [period, setPeriod] = React.useState<keyof typeof periods>(\"week\")\n  const [direction, setDirection] = React.useState<\"vertical\" | \"horizontal\">(\"vertical\")\n  return (\n    <div className=\"w-full max-w-2xl space-y-4\">\n      <div className=\"flex flex-wrap items-center justify-between gap-2\">\n        <Tabs value={period} onValueChange={(v) => setPeriod(v as keyof typeof periods)}>\n          <TabsList>\n            <TabsTab value=\"week\">7 days</TabsTab>\n            <TabsTab value=\"month\">30 days</TabsTab>\n          </TabsList>\n        </Tabs>\n        <Tabs value={direction} onValueChange={(v) => setDirection(v as \"vertical\" | \"horizontal\")}>\n          <TabsList>\n            <TabsTab value=\"vertical\">Vertical</TabsTab>\n            <TabsTab value=\"horizontal\">Horizontal</TabsTab>\n          </TabsList>\n        </Tabs>\n      </div>\n      <FunnelChart\n        stages={periods[period]}\n        direction={direction}\n        label=\"Signup funnel\"\n        unit=\"users\"\n        formatValue={(v) => Math.round(v).toLocaleString(\"en-US\")}\n      />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/funnel-chart-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Charts",
+    "group": "Distribution",
+    "hidden": true,
+    "variantOf": "funnel-chart",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

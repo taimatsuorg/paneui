@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button-1",
+  "title": "Button 1",
+  "description": "Default variant of Button.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/button-demo.tsx",
+      "content": "import { SettingsIcon, SparklesIcon } from \"lucide-react\"\nimport { Button } from \"@/registry/web/ui/button\"\n\nexport default function ButtonDemo() {\n  return (\n    <div className=\"flex flex-wrap items-center justify-center gap-3\">\n      <Button>Accept</Button>\n      <Button variant=\"secondary\">Alternatives</Button>\n      <Button variant=\"outline\">Outline</Button>\n      <Button variant=\"ghost\">Ghost</Button>\n      <Button variant=\"destructive\">Delete</Button>\n      <Button variant=\"secondary\">\n        <SparklesIcon data-icon=\"inline-start\" />\n        Generate\n      </Button>\n      <Button size=\"icon\" variant=\"secondary\" aria-label=\"Settings\">\n        <SettingsIcon />\n      </Button>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/button-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "button",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

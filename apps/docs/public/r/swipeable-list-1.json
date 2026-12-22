@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "swipeable-list-1",
+  "title": "Swipeable List 1",
+  "description": "Default variant of Swipeable List.",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/swipeable-list.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/swipeable-list-demo.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { BookmarkIcon, CheckIcon, FlagIcon, MailIcon, TrashIcon } from \"lucide-react\"\nimport { SwipeableList, type SwipeableListItem } from \"@/registry/web/blocks/swipeable-list/swipeable-list\"\n\nconst avatar = (initials: string, hue: number) => (\n  <span\n    className=\"flex size-9 items-center justify-center rounded-full text-xs font-semibold text-white shadow-raised\"\n    style={{ background: `linear-gradient(135deg, oklch(0.68 0.14 ${hue}), oklch(0.55 0.16 ${hue + 30}))` }}\n  >\n    {initials}\n  </span>\n)\n\nconst seed = [\n  { id: \"1\", from: \"Mei Lin\", initials: \"ML\", hue: 250, subject: \"Pricing page copy, final pass\", time: \"09:41\" },\n  { id: \"2\", from: \"Stripe\", initials: \"S\", hue: 280, subject: \"Your payout of $1,240 is on its way\", time: \"08:15\" },\n  { id: \"3\", from: \"Kenji Sato\", initials: \"KS\", hue: 160, subject: \"Dinner Friday? Found a place in Shibuya\", time: \"Mon\" },\n  { id: \"4\", from: \"GitHub\", initials: \"GH\", hue: 20, subject: \"[PaneUI] PR #212 approved\", time: \"Sun\" },\n]\n\nexport default function SwipeableListDemo() {\n  const [mail, setMail] = React.useState(seed)\n  const [read, setRead] = React.useState<Set<string>>(new Set())\n  const remove = (id: string) => setMail((list) => list.filter((m) => m.id !== id))\n\n  const items: SwipeableListItem[] = mail.map((m) => ({\n    id: m.id,\n    leading: avatar(m.initials, m.hue),\n    title: <span className={read.has(m.id) ? \"font-normal text-muted-foreground\" : undefined}>{m.from}</span>,\n    description: m.subject,\n    meta: m.time,\n    leftActions: [\n      {\n        id: \"read\",\n        label: read.has(m.id) ? \"Unread\" : \"Read\",\n        icon: read.has(m.id) ? <MailIcon /> : <CheckIcon />,\n        tone: \"primary\",\n        onAction: () =>\n          setRead((s) => {\n            const next = new Set(s)\n            if (next.has(m.id)) next.delete(m.id)\n            else next.add(m.id)\n            return next\n          }),\n      },\n    ],\n    rightActions: [\n      { id: \"flag\", label: \"Flag\", icon: <FlagIcon />, tone: \"warning\" },\n      { id: \"save\", label: \"Save\", icon: <BookmarkIcon />, tone: \"neutral\" },\n      { id: \"delete\", label: \"Delete\", icon: <TrashIcon />, tone: \"destructive\", onAction: () => remove(m.id) },\n    ],\n  }))\n\n  return (\n    <div className=\"w-full max-w-sm\">\n      <SwipeableList items={items} aria-label=\"Inbox\" />\n      {mail.length === 0 && (\n        <button\n          type=\"button\"\n          onClick={() => setMail(seed)}\n          className=\"mx-auto mt-2 block cursor-pointer text-sm text-primary-text hover:underline\"\n        >\n          Restore inbox\n        </button>\n      )}\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/swipeable-list-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Interactive",
+    "hidden": true,
+    "variantOf": "swipeable-list",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "action-swap-roll-1",
+  "title": "Action Swap Roll 1",
+  "description": "Default variant of Action Swap Roll.",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/action-swap-roll.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/action-swap-roll-demo.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { BellIcon, CheckIcon, PauseIcon, PlayIcon, PlusIcon } from \"lucide-react\"\nimport { ActionSwapRollButton } from \"@/registry/web/ui/action-swap-roll\"\n\nexport default function ActionSwapRollDemo() {\n  const [following, setFollowing] = React.useState(\"follow\")\n  return (\n    <div className=\"flex flex-wrap items-center gap-3\">\n      <ActionSwapRollButton\n        variant={following === \"follow\" ? \"default\" : \"secondary\"}\n        value={following}\n        onValueChange={setFollowing}\n        items={[\n          { value: \"follow\", label: \"Follow\", icon: <PlusIcon /> },\n          { value: \"following\", label: \"Following\", icon: <CheckIcon /> },\n        ]}\n      />\n      <ActionSwapRollButton\n        variant=\"secondary\"\n        items={[\n          { value: \"play\", label: \"Play\", icon: <PlayIcon /> },\n          { value: \"pause\", label: \"Pause\", icon: <PauseIcon /> },\n        ]}\n      />\n      <ActionSwapRollButton\n        variant=\"ghost\"\n        size=\"icon\"\n        items={[\n          { value: \"off\", label: \"Turn on alerts\", icon: <BellIcon /> },\n          { value: \"on\", label: \"Alerts on\", icon: <CheckIcon className=\"text-success-text\" /> },\n        ]}\n      />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/action-swap-roll-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "action-swap-roll",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

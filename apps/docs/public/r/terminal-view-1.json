@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "terminal-view-1",
+  "title": "Terminal View 1",
+  "description": "Default variant of Terminal View.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://paneui.dev/r/terminal-view.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/terminal-view-demo.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { Terminal, TerminalInput, TerminalOutput, TerminalStatusLine } from \"@/registry/web/ui/terminal-view\"\n\nconst E = \"\\u001b[\"\nconst START = `${E}2m$ pnpm vitest run${E}0m\n ${E}32m✓${E}0m src/split-pane.test.ts ${E}2m(12 tests)${E}0m\n ${E}32m✓${E}0m src/chat-surface.test.ts ${E}2m(34 tests)${E}0m\n ${E}31m✗${E}0m src/drag-preview.test.ts ${E}2m(1 failed)${E}0m\n\n ${E}1mTest Files${E}0m  ${E}31m1 failed${E}0m | ${E}32m2 passed${E}0m\n`\n\nexport default function TerminalViewDemo() {\n  const [text, setText] = React.useState(START)\n  return (\n    <div className=\"h-80 w-full max-w-xl overflow-hidden rounded-compact bg-background shadow-raised\">\n      <Terminal className=\"h-full\">\n        <TerminalOutput text={text} />\n        <TerminalInput\n          placeholder=\"Try: echo hello\"\n          onSubmit={(cmd) => setText((t) => `${t}${E}2m❯${E}22m ${cmd}\\n${cmd.startsWith(\"echo \") ? cmd.slice(5) : `${E}33mdemo:${E}0m ${cmd.split(\" \")[0]}: not available here`}\\n`)}\n        />\n        <TerminalStatusLine text={`${E}34mmain${E}0m  ${E}32m✓ 46${E}0m  ${E}31m✗ 1${E}0m  ${E}2mnode 22${E}0m`} />\n      </Terminal>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/terminal-view-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Editors & Terminal",
+    "hidden": true,
+    "variantOf": "terminal-view",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

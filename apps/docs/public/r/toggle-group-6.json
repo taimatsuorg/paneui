@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toggle-group-6",
+  "title": "Toggle Group 6",
+  "description": "RTL variant of Toggle Group.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/toggle-group.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/toggle-group/rtl.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\nimport { DirectionProvider } from \"@base-ui/react/direction-provider\"\nimport { AlignLeftIcon, AlignRightIcon, BoldIcon, ItalicIcon, UnderlineIcon, AlignCenterIcon } from \"lucide-react\"\nimport { ToggleGroup, ToggleGroupItem } from \"@/registry/web/ui/toggle-group\"\n\nexport default function ToggleGroupRtl() {\n  const [marks, setMarks] = React.useState<string[]>([\"bold\"])\n  const [align, setAlign] = React.useState<string[]>([\"right\"])\n  return (\n    <DirectionProvider direction=\"rtl\">\n      <div dir=\"rtl\" className=\"flex items-center gap-3\">\n        <ToggleGroup multiple value={marks} onValueChange={setMarks} aria-label=\"نمط النص\">\n          <ToggleGroupItem value=\"bold\" aria-label=\"غامق\">\n            <BoldIcon />\n          </ToggleGroupItem>\n          <ToggleGroupItem value=\"italic\" aria-label=\"مائل\">\n            <ItalicIcon />\n          </ToggleGroupItem>\n          <ToggleGroupItem value=\"underline\" aria-label=\"تسطير\">\n            <UnderlineIcon />\n          </ToggleGroupItem>\n        </ToggleGroup>\n        <div className=\"h-5 w-px bg-border\" />\n        <ToggleGroup value={align} onValueChange={(v) => v.length && setAlign(v)} aria-label=\"المحاذاة\">\n          <ToggleGroupItem value=\"right\" aria-label=\"محاذاة لليمين\">\n            <AlignRightIcon />\n          </ToggleGroupItem>\n          <ToggleGroupItem value=\"center\" aria-label=\"توسيط\">\n            <AlignCenterIcon />\n          </ToggleGroupItem>\n          <ToggleGroupItem value=\"left\" aria-label=\"محاذاة لليسار\">\n            <AlignLeftIcon />\n          </ToggleGroupItem>\n        </ToggleGroup>\n      </div>\n    </DirectionProvider>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/toggle-group-6.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "toggle-group",
+    "variant": 6
+  },
+  "type": "registry:block"
+}

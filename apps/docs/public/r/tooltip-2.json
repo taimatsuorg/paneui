@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tooltip-2",
+  "title": "Tooltip 2",
+  "description": "Sides variant of Tooltip.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/tooltip.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/tooltip/sides.tsx",
+      "content": "import { Button } from \"@/registry/web/ui/button\"\nimport { Tooltip, TooltipContent, TooltipTrigger } from \"@/registry/web/ui/tooltip\"\n\nconst sides = [\"top\", \"right\", \"bottom\", \"left\"] as const\n\nexport default function TooltipSides() {\n  return (\n    <div className=\"flex flex-wrap justify-center gap-2\">\n      {sides.map((side) => (\n        <Tooltip key={side}>\n          <TooltipTrigger render={<Button variant=\"secondary\" />}>{side}</TooltipTrigger>\n          <TooltipContent side={side}>Opens on the {side}</TooltipContent>\n        </Tooltip>\n      ))}\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/tooltip-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Overlays",
+    "hidden": true,
+    "variantOf": "tooltip",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

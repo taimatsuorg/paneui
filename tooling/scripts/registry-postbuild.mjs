@@ -28,7 +28,7 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
-const registry = JSON.parse(fs.readFileSync(path.join(root, "packages/registry/registry.json"), "utf8"))
+const registry = JSON.parse(fs.readFileSync(path.join(root, "packages/registry/registry.generated.json"), "utf8"))
 const ns = `@${registry.name}/`
 const base = (process.env.SITE_URL || registry.homepage).replace(/\/$/, "")
 const dir = path.join(root, "apps/docs/public/r")
@@ -50,7 +50,10 @@ for (const file of fs.readdirSync(dir)) {
     if (Array.isArray(entry.registryDependencies)) entry.registryDependencies = entry.registryDependencies.map(rewrite)
     for (const f of entry.files ?? []) {
       f.path = publishPath(f.path)
-      if (typeof f.content === "string") f.content = stableDirective(stripOwnRules(publishSource(f.content)))
+      if (typeof f.content === "string") {
+        f.content = stableDirective(stripOwnRules(publishSource(f.content)))
+        if (item.meta?.variantOf) f.content = f.content.replaceAll("@/lib/site-locale", "@/lib/variant-locale")
+      }
     }
   }
   if (JSON.stringify(item) !== before) {

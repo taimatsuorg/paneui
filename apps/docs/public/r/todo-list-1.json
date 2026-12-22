@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "todo-list-1",
+  "title": "Todo List 1",
+  "description": "Default variant of Todo List.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/todo-list.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/todo-list-demo.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { Button } from \"@/registry/web/ui/button\"\nimport { TodoList, type TodoItem, type TodoStatus } from \"@/registry/web/ui/todo-list\"\n\nconst STEPS = [\n  { id: \"1\", title: \"Find free weekends in November\", meta: \"3 found\" },\n  { id: \"2\", title: \"Compare flights TPE → KIX\", meta: \"14 fares\" },\n  { id: \"3\", title: \"Check ryokan availability near Gion\", meta: \"Sold out\" },\n  { id: \"4\", title: \"Draft a two-day itinerary\", meta: \"0.8s\" },\n]\n\nfunction statusAt(i: number, tick: number): TodoStatus {\n  if (tick > i) return i === 2 ? \"failed\" : \"done\"\n  if (tick === i) return \"in-progress\"\n  return \"pending\"\n}\n\nexport default function TodoListDemo() {\n  const [tick, setTick] = React.useState(0)\n\n  React.useEffect(() => {\n    if (tick > STEPS.length) return\n    const id = window.setTimeout(() => setTick((t) => t + 1), 1300)\n    return () => window.clearTimeout(id)\n  }, [tick])\n\n  const items: TodoItem[] = STEPS.map((s, i) => {\n    const status = statusAt(i, tick)\n    return { ...s, status, meta: status === \"done\" || status === \"failed\" ? s.meta : undefined }\n  })\n\n  return (\n    <div className=\"flex w-full max-w-sm flex-col items-start gap-3\">\n      <TodoList items={items} title=\"Kyoto weekend plan\" />\n      <Button variant=\"ghost\" size=\"sm\" onClick={() => setTick(0)}>\n        Replay\n      </Button>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/todo-list-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Agents",
+    "hidden": true,
+    "variantOf": "todo-list",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

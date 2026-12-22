@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "timeline-1",
+  "title": "Timeline 1",
+  "description": "Default variant of Timeline.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/timeline.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/timeline-demo.tsx",
+      "content": "\"use client\";\n\nimport { TrashIcon } from \"lucide-react\"\nimport { Button } from \"@/registry/web/ui/button\"\nimport { Timeline, TimelineDescription, TimelineItem, TimelineTitle } from \"@/registry/web/ui/timeline\"\n\nconst TASKS = [\n  { time: \"08:00\", title: \"Morning brief\", description: \"Weather, calendar and headlines\" },\n  { time: \"12:30\", title: \"Inbox digest\", description: \"Unread mail since the morning\", tone: \"primary\" as const },\n  { time: \"18:00\", title: \"Price check\", description: \"Flights to Tokyo under ¥3,000\" },\n  { time: \"22:00\", title: \"Daily log\", description: \"What got done today\" },\n]\n\nexport default function TimelineDemo() {\n  return (\n    <Timeline className=\"w-full max-w-md\">\n      {TASKS.map((t) => (\n        <TimelineItem\n          key={t.time}\n          time={t.time}\n          tone={t.tone}\n          action={\n            <Button variant=\"ghost\" size=\"icon-xs\" aria-label={`Delete ${t.title}`}>\n              <TrashIcon />\n            </Button>\n          }\n        >\n          <TimelineTitle>{t.title}</TimelineTitle>\n          <TimelineDescription>{t.description}</TimelineDescription>\n        </TimelineItem>\n      ))}\n    </Timeline>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/timeline-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Display",
+    "hidden": true,
+    "variantOf": "timeline",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dialog-6",
+  "title": "Dialog 6",
+  "description": "RTL variant of Dialog.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/dialog.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/dialog/rtl.tsx",
+      "content": "import { DirectionProvider } from \"@base-ui/react/direction-provider\"\nimport { Button } from \"@/registry/web/ui/button\"\nimport {\n  Dialog,\n  DialogClose,\n  DialogContent,\n  DialogDescription,\n  DialogFooter,\n  DialogHeader,\n  DialogTitle,\n  DialogTrigger,\n} from \"@/registry/web/ui/dialog\"\n\nexport default function DialogRtl() {\n  return (\n    <DirectionProvider direction=\"rtl\">\n      <div dir=\"rtl\">\n        <Dialog>\n          <DialogTrigger render={<Button variant=\"secondary\" />}>إيقاف المهام التلقائية</DialogTrigger>\n          <DialogContent>\n            <DialogHeader>\n              <DialogTitle>إيقاف كل المهام التلقائية؟</DialogTitle>\n              <DialogDescription>تنتهي المهام الجارية، ولا تبدأ مهام جديدة حتى تستأنفها.</DialogDescription>\n            </DialogHeader>\n            <DialogFooter>\n              <DialogClose render={<Button variant=\"secondary\" />}>إلغاء</DialogClose>\n              <DialogClose render={<Button />}>إيقاف</DialogClose>\n            </DialogFooter>\n          </DialogContent>\n        </Dialog>\n      </div>\n    </DirectionProvider>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/dialog-6.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Overlays",
+    "hidden": true,
+    "variantOf": "dialog",
+    "variant": 6
+  },
+  "type": "registry:block"
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "settings-section-1",
+  "title": "Settings Section 1",
+  "description": "Default variant of Settings Section.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/settings-section.json",
+    "https://paneui.dev/r/button.json",
+    "https://paneui.dev/r/switch.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/settings-section-demo.tsx",
+      "content": "import { Button } from \"@/registry/web/ui/button\"\nimport {\n  SettingsGroup,\n  SettingsGroupFooter,\n  SettingsRow,\n  SettingsRowDescription,\n  SettingsRowText,\n  SettingsRowTitle,\n  SettingsSection,\n  SettingsSectionDescription,\n  SettingsSectionHeader,\n  SettingsSectionTitle,\n} from \"@/registry/web/ui/settings-section\"\nimport { Switch } from \"@/registry/web/ui/switch\"\n\nexport default function SettingsSectionDemo() {\n  return (\n    <SettingsSection className=\"w-full max-w-xl\">\n      <SettingsSectionHeader>\n        <SettingsSectionTitle>Notifications</SettingsSectionTitle>\n        <SettingsSectionDescription>Choose what reaches your inbox.</SettingsSectionDescription>\n      </SettingsSectionHeader>\n      <SettingsGroup>\n        <SettingsRow render={<label />}>\n          <SettingsRowText>\n            <SettingsRowTitle>Approval requests</SettingsRowTitle>\n            <SettingsRowDescription>When an agent waits for you to allow an action.</SettingsRowDescription>\n          </SettingsRowText>\n          <Switch defaultChecked />\n        </SettingsRow>\n        <SettingsRow render={<label />}>\n          <SettingsRowText>\n            <SettingsRowTitle>Weekly digest</SettingsRowTitle>\n            <SettingsRowDescription>A Monday summary of runs and spend.</SettingsRowDescription>\n          </SettingsRowText>\n          <Switch />\n        </SettingsRow>\n        <SettingsGroupFooter>\n          <Button size=\"sm\">Save</Button>\n        </SettingsGroupFooter>\n      </SettingsGroup>\n    </SettingsSection>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/settings-section-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Display",
+    "hidden": true,
+    "variantOf": "settings-section",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

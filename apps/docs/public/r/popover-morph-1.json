@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "popover-morph-1",
+  "title": "Popover Morph 1",
+  "description": "Default variant of Popover Morph.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/popover-morph.json",
+    "https://paneui.dev/r/button.json",
+    "https://paneui.dev/r/switch.json",
+    "https://paneui.dev/r/label.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/popover-morph-demo.tsx",
+      "content": "import { BellIcon } from \"lucide-react\"\nimport { Button } from \"@/registry/web/ui/button\"\nimport {\n  MorphPopover,\n  MorphPopoverClose,\n  MorphPopoverCloseButton,\n  MorphPopoverContent,\n  MorphPopoverDescription,\n  MorphPopoverFooter,\n  MorphPopoverHeader,\n  MorphPopoverTitle,\n  MorphPopoverTrigger,\n} from \"@/registry/web/ui/popover-morph\"\nimport { Switch } from \"@/registry/web/ui/switch\"\nimport { Label } from \"@/registry/web/ui/label\"\n\nexport default function PopoverMorphDemo() {\n  return (\n    <MorphPopover>\n      <MorphPopoverTrigger>\n        <BellIcon />\n        Alerts\n      </MorphPopoverTrigger>\n      <MorphPopoverContent>\n        <MorphPopoverCloseButton />\n        <MorphPopoverHeader>\n          <MorphPopoverTitle>Deploy alerts</MorphPopoverTitle>\n          <MorphPopoverDescription>Choose what pings you when a build ships.</MorphPopoverDescription>\n        </MorphPopoverHeader>\n        <div className=\"flex flex-col gap-2.5\">\n          <Label className=\"justify-between\">\n            Failed builds\n            <Switch defaultChecked />\n          </Label>\n          <Label className=\"justify-between\">\n            Production deploys\n            <Switch defaultChecked />\n          </Label>\n          <Label className=\"justify-between\">\n            Preview links\n            <Switch />\n          </Label>\n        </div>\n        <MorphPopoverFooter>\n          <MorphPopoverClose render={<Button size=\"sm\" />}>Done</MorphPopoverClose>\n        </MorphPopoverFooter>\n      </MorphPopoverContent>\n    </MorphPopover>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/popover-morph-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Overlays",
+    "hidden": true,
+    "variantOf": "popover-morph",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

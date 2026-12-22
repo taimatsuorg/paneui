@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "checkbox-2",
+  "title": "Checkbox 2",
+  "description": "With Description variant of Checkbox.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/checkbox.json",
+    "https://paneui.dev/r/label.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/checkbox/with-description.tsx",
+      "content": "import { Checkbox } from \"@/registry/web/ui/checkbox\"\nimport { Label } from \"@/registry/web/ui/label\"\n\nexport default function CheckboxWithDescription() {\n  return (\n    <Label className=\"max-w-xs items-start gap-3\">\n      <Checkbox defaultChecked />\n      <span className=\"flex flex-col gap-1.5\">\n        Auto-approve small purchases\n        <span className=\"text-xs leading-relaxed font-normal text-muted-foreground\">\n          Orders under $50 go through without asking. You still get a receipt.\n        </span>\n      </span>\n    </Label>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/checkbox-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "checkbox",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

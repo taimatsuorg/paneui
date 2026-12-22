@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "agent-activity-5",
+  "title": "Agent Activity 5",
+  "description": "Errors variant of Agent Activity.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/agent-activity.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/agent-activity/errors.tsx",
+      "content": "import { AgentActivity, type AgentActivityItem } from \"@/registry/web/ui/agent-activity\"\n\nconst ITEMS: AgentActivityItem[] = [\n  { id: \"t1\", type: \"tool\", action: \"run\", target: \"pnpm test\", detail: \"2 failing tests in invoice.test.ts\", status: \"error\" },\n  { id: \"t2\", type: \"tool\", action: \"edit\", target: \"src/invoice.ts\", additions: 3, deletions: 2, status: \"complete\" },\n  { id: \"t3\", type: \"tool\", action: \"run\", target: \"pnpm test\", detail: \"All 69 tests passed\", status: \"complete\" },\n]\n\nexport default function AgentActivityErrors() {\n  return <AgentActivity items={ITEMS} status=\"complete\" duration={47} defaultOpen collapseOnComplete={false} className=\"max-w-md\" />\n}\n",
+      "type": "registry:component",
+      "target": "components/agent-activity-5.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Agents",
+    "hidden": true,
+    "variantOf": "agent-activity",
+    "variant": 5
+  },
+  "type": "registry:block"
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "breadcrumb-1",
+  "title": "Breadcrumb 1",
+  "description": "Default variant of Breadcrumb.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/breadcrumb.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/breadcrumb-demo.tsx",
+      "content": "\"use client\";\n\nimport { FolderIcon, HomeIcon } from \"lucide-react\"\nimport {\n  Breadcrumb,\n  BreadcrumbEllipsis,\n  BreadcrumbItem,\n  BreadcrumbLink,\n  BreadcrumbList,\n  BreadcrumbPage,\n  BreadcrumbSeparator,\n  BreadcrumbTrail,\n} from \"@/registry/web/ui/breadcrumb\"\n\nexport default function BreadcrumbDemo() {\n  return (\n    <div className=\"flex flex-col gap-4\">\n      <Breadcrumb>\n        <BreadcrumbList>\n          <BreadcrumbItem>\n            <BreadcrumbLink href=\"#\">\n              <HomeIcon />\n              Home\n            </BreadcrumbLink>\n          </BreadcrumbItem>\n          <BreadcrumbSeparator />\n          <BreadcrumbItem>\n            <BreadcrumbEllipsis\n              items={[\n                { label: \"Projects\", href: \"#\", icon: <FolderIcon /> },\n                { label: \"PaneUI\", href: \"#\", icon: <FolderIcon /> },\n              ]}\n            />\n          </BreadcrumbItem>\n          <BreadcrumbSeparator />\n          <BreadcrumbItem>\n            <BreadcrumbLink href=\"#\">Components</BreadcrumbLink>\n          </BreadcrumbItem>\n          <BreadcrumbSeparator />\n          <BreadcrumbItem>\n            <BreadcrumbPage>Breadcrumb</BreadcrumbPage>\n          </BreadcrumbItem>\n        </BreadcrumbList>\n      </Breadcrumb>\n\n      <BreadcrumbTrail\n        maxItems={3}\n        items={[\n          { label: \"Drive\", href: \"#\" },\n          { label: \"Taxes\", href: \"#\" },\n          { label: \"2026\", href: \"#\" },\n          { label: \"Receipts\", href: \"#\" },\n          { label: \"October.pdf\" },\n        ]}\n      />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/breadcrumb-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Layout & Navigation",
+    "hidden": true,
+    "variantOf": "breadcrumb",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

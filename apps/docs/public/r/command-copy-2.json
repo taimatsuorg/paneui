@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "command-copy-2",
+  "title": "Command Copy 2",
+  "description": "Tabs variant of Command Copy.",
+  "dependencies": [
+    "class-variance-authority",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/command-copy.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/command-copy/group.tsx",
+      "content": "import { CommandGroup } from \"@/registry/web/ui/command-copy\"\n\nconst items = [\n  { value: \"pnpm\", command: \"pnpm dlx shadcn@latest add @paneui/theme @paneui/button\" },\n  { value: \"npm\", command: \"npx shadcn@latest add @paneui/theme @paneui/button\" },\n  { value: \"yarn\", command: \"yarn dlx shadcn@latest add @paneui/theme @paneui/button\" },\n  { value: \"bun\", command: \"bunx --bun shadcn@latest add @paneui/theme @paneui/button\" },\n]\n\nexport default function CommandCopyGroup() {\n  return (\n    <div className=\"flex w-full max-w-xl flex-col gap-4\">\n      <CommandGroup items={items} storageKey=\"demo-package-manager\" />\n      <p className=\"text-ui text-muted-foreground\">\n        The tabs are the bar&apos;s top line, so a package-manager switch and the command it runs read as one control.\n      </p>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/command-copy-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Text & Motion",
+    "hidden": true,
+    "variantOf": "command-copy",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

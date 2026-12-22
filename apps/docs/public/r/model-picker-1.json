@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "model-picker-1",
+  "title": "Model Picker 1",
+  "description": "Default variant of Model Picker.",
+  "dependencies": [
+    "@base-ui/react",
+    "@ridemountainpig/svgl-react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/model-picker.json",
+    "https://paneui.dev/r/brand-icon.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/model-picker-demo.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\nimport { ClaudeAI, Gemini, OpenAIDark, OpenAILight } from \"@ridemountainpig/svgl-react\"\n\nimport { BrandIcon } from \"@/registry/web/ui/brand-icon\"\nimport { ThinkingModelPicker, type ModelOption } from \"@/registry/web/ui/model-picker\"\n\nconst MODELS: ModelOption[] = [\n  { id: \"gpt-6.1-sol\", name: \"GPT-6.1 Sol\", provider: \"OpenAI\", icon: <BrandIcon icon={{ light: OpenAILight, dark: OpenAIDark }} color=\"brand\" /> },\n  { id: \"gpt-6.1-mini\", name: \"GPT-6.1 Mini\", provider: \"OpenAI\", tag: \"fast\", reasoning: false, icon: <BrandIcon icon={{ light: OpenAILight, dark: OpenAIDark }} color=\"brand\" /> },\n  { id: \"sonnet-5.5\", name: \"Sonnet 5.5\", provider: \"Anthropic\", icon: <BrandIcon icon={ClaudeAI} color=\"brand\" /> },\n  { id: \"gemini-4-pro\", name: \"Gemini 4 Pro\", provider: \"Google\", icon: <BrandIcon icon={Gemini} color=\"brand\" /> },\n]\n\nconst LEVELS = [\n  { value: \"off\", label: \"Off\" },\n  { value: \"low\", label: \"Low\" },\n  { value: \"medium\", label: \"Medium\" },\n  { value: \"high\", label: \"High\" },\n  { value: \"xhigh\", label: \"Extra high\" },\n  { value: \"max\", label: \"Max\" },\n]\n\nexport default function ModelPickerDemo() {\n  const [model, setModel] = React.useState(\"gpt-6.1-sol\")\n  const [effort, setEffort] = React.useState(\"medium\")\n  return (\n    <div className=\"flex w-full max-w-sm flex-col items-start gap-3\">\n      <ThinkingModelPicker\n        size=\"lg\"\n        models={MODELS}\n        value={model}\n        onValueChange={setModel}\n        levels={LEVELS}\n        effort={effort}\n        onEffortChange={setEffort}\n        side=\"bottom\"\n      />\n      <ThinkingModelPicker\n        size=\"md\"\n        models={MODELS}\n        value={model}\n        onValueChange={setModel}\n        levels={LEVELS}\n        effort={effort}\n        onEffortChange={setEffort}\n        side=\"bottom\"\n      />\n      <ThinkingModelPicker\n        size=\"sm\"\n        models={MODELS}\n        value={model}\n        onValueChange={setModel}\n        levels={LEVELS}\n        effort={effort}\n        onEffortChange={setEffort}\n        side=\"bottom\"\n      />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/model-picker-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Agents",
+    "hidden": true,
+    "variantOf": "model-picker",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "model-picker-2",
+  "title": "Model Picker 2",
+  "description": "Searchable variant of Model Picker.",
+  "dependencies": [
+    "@base-ui/react",
+    "@ridemountainpig/svgl-react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/model-picker.json",
+    "https://paneui.dev/r/brand-icon.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/model-picker/searchable.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\nimport {\n  ClaudeAI,\n  DeepSeek,\n  Gemini,\n  Meta,\n  MistralAI,\n  OpenAIDark,\n  OpenAILight,\n  QwenDark,\n  QwenLight,\n  XAIDark,\n  XAILight,\n} from \"@ridemountainpig/svgl-react\"\n\nimport { BrandIcon, type BrandIconSource } from \"@/registry/web/ui/brand-icon\"\nimport { ModelPicker, type ModelOption } from \"@/registry/web/ui/model-picker\"\n\nconst PROVIDERS: [string, BrandIconSource][] = [\n  [\"Anthropic\", ClaudeAI],\n  [\"DeepSeek\", DeepSeek],\n  [\"Google\", Gemini],\n  [\"Meta\", Meta],\n  [\"Mistral\", MistralAI],\n  [\"OpenAI\", { light: OpenAILight, dark: OpenAIDark }],\n  [\"Qwen\", { light: QwenLight, dark: QwenDark }],\n  [\"xAI\", { light: XAILight, dark: XAIDark }],\n]\nconst SIZES = [\"Mini\", \"Small\", \"Medium\", \"Large\", \"Max\", \"Turbo\", \"Vision\", \"Coder\"]\n\n// A long catalogue, the shape a model router returns.\nconst MODELS: ModelOption[] = PROVIDERS.flatMap(([provider, mark]) =>\n  SIZES.map((size, i) => ({\n    id: `${provider.toLowerCase()}/${size.toLowerCase()}-${i + 2}`,\n    name: `${provider} ${size} ${i + 2}`,\n    provider,\n    icon: <BrandIcon icon={mark} color=\"brand\" />,\n  }))\n)\n\nexport default function ModelPickerSearchable() {\n  const [model, setModel] = React.useState(\"openai/large-5\")\n  return <ModelPicker models={MODELS} value={model} onValueChange={setModel} side=\"bottom\" searchPlaceholder=\"Search models\" />\n}\n",
+      "type": "registry:component",
+      "target": "components/model-picker-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Agents",
+    "hidden": true,
+    "variantOf": "model-picker",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

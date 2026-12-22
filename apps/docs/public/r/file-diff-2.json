@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "file-diff-2",
+  "title": "File Diff 2",
+  "description": "Split View variant of File Diff.",
+  "dependencies": [
+    "@base-ui/react",
+    "@pierre/diffs",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/file-diff.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/file-diff/split.tsx",
+      "content": "import { FileDiff } from \"@/registry/web/ui/file-diff\"\n\nconst DIFF = `@@ -1,9 +1,10 @@\n export function formatPrice(cents: number, currency = \"USD\") {\n-  const amount = cents / 100\n-  return \"$\" + amount.toFixed(2)\n+  return new Intl.NumberFormat(\"en-US\", {\n+    style: \"currency\",\n+    currency,\n+  }).format(cents / 100)\n }\n \n export function formatNights(n: number) {\n-  return n + \" nights\"\n+  return n === 1 ? \"1 night\" : \\`\\${n} nights\\`\n }\n`\n\nexport default function FileDiffSplit() {\n  return (\n    <FileDiff\n      filename=\"lib/format.ts\"\n      diff={DIFF}\n      defaultDiffStyle=\"split\"\n      diffStyleToggle\n      inlineChanges=\"word\"\n      className=\"w-full max-w-3xl\"\n    />\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/file-diff-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Agents",
+    "hidden": true,
+    "variantOf": "file-diff",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

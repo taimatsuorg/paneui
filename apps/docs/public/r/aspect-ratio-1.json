@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "aspect-ratio-1",
+  "title": "Aspect Ratio 1",
+  "description": "Default variant of Aspect Ratio.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/aspect-ratio.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/aspect-ratio-demo.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { AspectRatio } from \"@/registry/web/ui/aspect-ratio\"\n\nconst ratios = [\n  { label: \"16:9\", value: 16 / 9 },\n  { label: \"4:3\", value: 4 / 3 },\n  { label: \"1:1\", value: 1 },\n  { label: \"3:4\", value: 3 / 4 },\n]\n\nexport default function AspectRatioDemo() {\n  const [ratio, setRatio] = React.useState(ratios[0])\n\n  return (\n    <div className=\"flex w-full max-w-72 flex-col items-center gap-4\">\n      <div className=\"flex h-72 w-full items-center justify-center\">\n        <div className=\"w-full\" style={{ maxWidth: `min(100%, ${18 * ratio.value}rem)` }}>\n          <AspectRatio ratio={ratio.value} aria-label={`Preview at ${ratio.label}`}>\n            <div className=\"absolute inset-0 bg-linear-to-br from-primary/70 via-primary/30 to-success/40\" />\n          </AspectRatio>\n        </div>\n      </div>\n      <div role=\"radiogroup\" aria-label=\"Aspect ratio\" className=\"flex gap-1 rounded-full bg-muted p-1 shadow-well\">\n        {ratios.map((r) => (\n          <button\n            key={r.label}\n            type=\"button\"\n            role=\"radio\"\n            aria-checked={r.label === ratio.label}\n            onClick={() => setRatio(r)}\n            className=\"h-7 cursor-pointer rounded-full px-3 text-xs font-medium text-muted-foreground transition-[background-color,box-shadow,color] outline-none focus-visible:ring-2 focus-visible:ring-ring aria-checked:bg-secondary aria-checked:text-foreground aria-checked:shadow-raised\"\n          >\n            {r.label}\n          </button>\n        ))}\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/aspect-ratio-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Display",
+    "hidden": true,
+    "variantOf": "aspect-ratio",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

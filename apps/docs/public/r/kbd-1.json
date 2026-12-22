@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "kbd-1",
+  "title": "Kbd 1",
+  "description": "Default variant of Kbd.",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/kbd.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/kbd-demo.tsx",
+      "content": "import { Kbd, KbdGroup } from \"@/registry/web/ui/kbd\"\n\nexport default function KbdDemo() {\n  return (\n    <div className=\"flex flex-col items-center gap-4 text-ui text-muted-foreground\">\n      <KbdGroup>\n        <Kbd>⌘</Kbd>\n        <Kbd>⇧</Kbd>\n        <Kbd>P</Kbd>\n      </KbdGroup>\n      <p>\n        Press{\" \"}\n        <KbdGroup>\n          <Kbd>Ctrl</Kbd>\n          <span>+</span>\n          <Kbd>K</Kbd>\n        </KbdGroup>{\" \"}\n        to search\n      </p>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/kbd-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Display",
+    "hidden": true,
+    "variantOf": "kbd",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

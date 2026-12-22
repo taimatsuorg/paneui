@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sortable-stack-2",
+  "title": "Sortable Stack 2",
+  "description": "Controlled variant of Sortable Stack.",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/sortable-stack.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/sortable-stack/controlled.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport {\n  SortableStack,\n  SortableStackContent,\n  SortableStackHandle,\n  SortableStackItem,\n} from \"@/registry/web/ui/sortable-stack\"\n\nconst initial = [\n  { id: \"email\", label: \"Email\" },\n  { id: \"push\", label: \"Push notification\" },\n  { id: \"sms\", label: \"SMS\" },\n  { id: \"slack\", label: \"Slack\" },\n]\n\nexport default function SortableStackControlled() {\n  const [channels, setChannels] = React.useState(initial)\n\n  return (\n    <div className=\"flex w-full max-w-sm flex-col gap-3\">\n      <SortableStack\n        label=\"Notification fallback order\"\n        items={channels}\n        onItemsChange={setChannels}\n        getItemLabel={(c) => c.label}\n      >\n        {(items) =>\n          items.map((c) => (\n            <SortableStackItem key={c.id} id={c.id}>\n              <SortableStackHandle />\n              <SortableStackContent>\n                <span className=\"font-medium\">{c.label}</span>\n              </SortableStackContent>\n            </SortableStackItem>\n          ))\n        }\n      </SortableStack>\n      <p className=\"text-xs text-pretty text-muted-foreground\">Tries {channels.map((c) => c.label).join(\" → \")}</p>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/sortable-stack-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Text & Motion",
+    "hidden": true,
+    "variantOf": "sortable-stack",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

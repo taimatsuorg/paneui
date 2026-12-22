@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "select-2",
+  "title": "Select 2",
+  "description": "Placeholder variant of Select.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/select.json",
+    "https://paneui.dev/r/label.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/select/placeholder.tsx",
+      "content": "import { Label } from \"@/registry/web/ui/label\"\nimport { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from \"@/registry/web/ui/select\"\n\nconst timezones = [\n  { value: null, label: \"Select a timezone\" },\n  { value: \"asia-taipei\", label: \"Taipei (GMT+8)\" },\n  { value: \"asia-tokyo\", label: \"Tokyo (GMT+9)\" },\n  { value: \"europe-london\", label: \"London (GMT+1)\" },\n  { value: \"america-new-york\", label: \"New York (GMT−4)\" },\n]\n\nexport default function SelectPlaceholder() {\n  return (\n    <div className=\"flex w-full max-w-64 flex-col gap-2\">\n      <Label>Timezone</Label>\n      <Select items={timezones}>\n        <SelectTrigger>\n          <SelectValue />\n        </SelectTrigger>\n        <SelectContent>\n          {timezones.slice(1).map((tz) => (\n            <SelectItem key={tz.value} value={tz.value}>\n              {tz.label}\n            </SelectItem>\n          ))}\n        </SelectContent>\n      </Select>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/select-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "select",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

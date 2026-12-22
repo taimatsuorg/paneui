@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "select-morph-1",
+  "title": "Select Morph 1",
+  "description": "Default variant of Select Morph.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/select-morph.json",
+    "https://paneui.dev/r/label.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/select-morph-demo.tsx",
+      "content": "import { Label } from \"@/registry/web/ui/label\"\nimport {\n  MorphSelect,\n  MorphSelectContent,\n  MorphSelectGroup,\n  MorphSelectItem,\n  MorphSelectLabel,\n  MorphSelectSeparator,\n  MorphSelectTrigger,\n  MorphSelectValue,\n} from \"@/registry/web/ui/select-morph\"\n\nconst regions = [\n  { value: null, label: \"Pick a region\" },\n  { value: \"tpe\", label: \"Taipei\" },\n  { value: \"tyo\", label: \"Tokyo\" },\n  { value: \"sin\", label: \"Singapore\" },\n  { value: \"fra\", label: \"Frankfurt\" },\n  { value: \"iad\", label: \"Virginia\" },\n]\n\nexport default function SelectMorphDemo() {\n  return (\n    <div className=\"flex w-full max-w-56 flex-col gap-2\">\n      <Label>Deploy region</Label>\n      <MorphSelect items={regions} defaultValue=\"tpe\">\n        <MorphSelectTrigger>\n          <MorphSelectValue />\n        </MorphSelectTrigger>\n        <MorphSelectContent>\n          <MorphSelectGroup>\n            <MorphSelectLabel>Asia Pacific</MorphSelectLabel>\n            {regions.slice(1, 4).map((r) => (\n              <MorphSelectItem key={r.value} value={r.value}>\n                {r.label}\n              </MorphSelectItem>\n            ))}\n          </MorphSelectGroup>\n          <MorphSelectSeparator />\n          <MorphSelectGroup>\n            <MorphSelectLabel>Europe &amp; US</MorphSelectLabel>\n            {regions.slice(4).map((r) => (\n              <MorphSelectItem key={r.value} value={r.value}>\n                {r.label}\n              </MorphSelectItem>\n            ))}\n          </MorphSelectGroup>\n        </MorphSelectContent>\n      </MorphSelect>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/select-morph-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "select-morph",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

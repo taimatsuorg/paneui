@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "marquee-3",
+  "title": "Marquee 3",
+  "description": "Vertical variant of Marquee.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://paneui.dev/r/marquee.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/marquee/vertical.tsx",
+      "content": "import { Marquee } from \"@/registry/web/ui/marquee\"\n\nconst QUOTES = [\n  { name: \"Mei\", text: \"It booked the dentist before I remembered to.\" },\n  { name: \"Daniel\", text: \"Our team offsite planned in one afternoon.\" },\n  { name: \"Aiko\", text: \"I finally cancelled three subscriptions I forgot about.\" },\n  { name: \"Lucas\", text: \"Flight delayed? It had a new connection waiting.\" },\n]\n\nexport default function MarqueeVertical() {\n  return (\n    <div className=\"grid h-72 w-full max-w-lg grid-cols-2 gap-3\">\n      {([\"up\", \"down\"] as const).map((direction) => (\n        <Marquee key={direction} direction={direction} duration={22} gap=\"0.75rem\">\n          {QUOTES.map((q) => (\n            <figure key={q.name} className=\"flex flex-col gap-2 rounded-compact bg-card p-4 text-sm shadow-raised\">\n              <blockquote className=\"text-pretty\">“{q.text}”</blockquote>\n              <figcaption className=\"text-xs text-muted-foreground\">{q.name}</figcaption>\n            </figure>\n          ))}\n        </Marquee>\n      ))}\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/marquee-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Text & Motion",
+    "hidden": true,
+    "variantOf": "marquee",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

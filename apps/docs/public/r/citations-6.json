@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "citations-6",
+  "title": "Citations 6",
+  "description": "No Remote Favicons variant of Citations.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/citations.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/citations/no-remote-favicons.tsx",
+      "content": "import { Citation, CitationGroup, Citations, type CitationSource } from \"@/registry/web/ui/citations\"\n\nconst SOURCES: CitationSource[] = [\n  {\n    id: \"hko\",\n    title: \"Tropical cyclone warning signals\",\n    url: \"https://www.hko.gov.hk/en/wservice/tsheet/pms/tcws.htm\",\n    snippet: \"Signal No. 8 is issued when gale or storm force winds are expected.\",\n  },\n  {\n    id: \"mtr\",\n    title: \"Train service during typhoons\",\n    url: \"https://www.mtr.com.hk/en/customer/main/index.html\",\n    snippet: \"Open-air sections may be suspended under Signal No. 8 or above.\",\n  },\n]\n\nexport default function CitationsNoRemoteFavicons() {\n  return (\n    <CitationGroup sources={SOURCES} favicon={false} defaultOpen>\n      <div className=\"flex w-full max-w-lg flex-col gap-3\">\n        <p className=\"text-base leading-relaxed text-pretty\">\n          Under Signal No. 8 offices close\n          <Citation sourceId=\"hko\" />, and open-air rail lines may stop running\n          <Citation sourceId=\"mtr\" />.\n        </p>\n        <Citations />\n      </div>\n    </CitationGroup>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/citations-6.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Agents",
+    "hidden": true,
+    "variantOf": "citations",
+    "variant": 6
+  },
+  "type": "registry:block"
+}

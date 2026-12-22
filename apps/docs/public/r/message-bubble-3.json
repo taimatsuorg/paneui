@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "message-bubble-3",
+  "title": "Message Bubble 3",
+  "description": "Sizes variant of Message Bubble.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/message-bubble.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/message-bubble/sizes.tsx",
+      "content": "import { MessageBubble } from \"@/registry/web/ui/message-bubble\"\n\nexport default function MessageBubbleSizes() {\n  return (\n    <div className=\"flex w-full max-w-md flex-col gap-3\">\n      <MessageBubble>Lunch is booked for noon at Sora.</MessageBubble>\n      <MessageBubble size=\"sm\">Lunch is booked for noon at Sora.</MessageBubble>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/message-bubble-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Chat & Messaging",
+    "hidden": true,
+    "variantOf": "message-bubble",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

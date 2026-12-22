@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "brand-icon-1",
+  "title": "Brand Icon 1",
+  "description": "Default variant of Brand Icon.",
+  "dependencies": [
+    "@ridemountainpig/svgl-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/brand-icon.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/brand-icon-demo.tsx",
+      "content": "import {\n  AmazonWebServicesDark,\n  AmazonWebServicesLight,\n  AnthropicDark,\n  AnthropicLight,\n  AppleDark,\n  AppleLight,\n  Asana,\n  Atlassian,\n  ClaudeAI,\n  Cloudflare,\n  DeepSeek,\n  Discord,\n  Docker,\n  Dropbox,\n  Figma,\n  Firebase,\n  Gemini,\n  GitHubDark,\n  GitHubLight,\n  GitLab,\n  Gmail,\n  Google,\n  GoogleDrive,\n  HuggingFace,\n  Linear,\n  Loom,\n  Meta,\n  Microsoft,\n  MistralAI,\n  MongoDBDark,\n  MongoDBLight,\n  Netlify,\n  Notion,\n  OllamaDark,\n  OllamaLight,\n  OpenAIDark,\n  OpenAILight,\n  PayPal,\n  PostgreSQL,\n  QwenDark,\n  QwenLight,\n  RailwayDark,\n  RailwayLight,\n  ResendDark,\n  ResendLight,\n  Sentry,\n  Shopify,\n  Slack,\n  Supabase,\n  Stripe,\n  Trello,\n  TypeScript,\n  VercelDark,\n  VercelLight,\n  VisualStudioCode,\n  XAIDark,\n  XAILight,\n  XDark,\n  XLight,\n  YouTube,\n  Zoom,\n} from \"@ridemountainpig/svgl-react\"\n\nimport { BrandIcon, type BrandIconSource } from \"@/registry/web/ui/brand-icon\"\n\nconst LOGOS: ReadonlyArray<{ name: string; icon: BrandIconSource }> = [\n  { name: \"GitHub\", icon: { light: GitHubLight, dark: GitHubDark } },\n  { name: \"Vercel\", icon: { light: VercelLight, dark: VercelDark } },\n  { name: \"OpenAI\", icon: { light: OpenAILight, dark: OpenAIDark } },\n  { name: \"Anthropic\", icon: { light: AnthropicLight, dark: AnthropicDark } },\n  { name: \"Claude\", icon: ClaudeAI },\n  { name: \"Gemini\", icon: Gemini },\n  { name: \"DeepSeek\", icon: DeepSeek },\n  { name: \"Meta\", icon: Meta },\n  { name: \"Mistral\", icon: MistralAI },\n  { name: \"Qwen\", icon: { light: QwenLight, dark: QwenDark } },\n  { name: \"xAI\", icon: { light: XAILight, dark: XAIDark } },\n  { name: \"Hugging Face\", icon: HuggingFace },\n  { name: \"Ollama\", icon: { light: OllamaLight, dark: OllamaDark } },\n  { name: \"Google\", icon: Google },\n  { name: \"Apple\", icon: { light: AppleLight, dark: AppleDark } },\n  { name: \"Microsoft\", icon: Microsoft },\n  { name: \"AWS\", icon: { light: AmazonWebServicesLight, dark: AmazonWebServicesDark } },\n  { name: \"GitLab\", icon: GitLab },\n  { name: \"Linear\", icon: Linear },\n  { name: \"Notion\", icon: Notion },\n  { name: \"Figma\", icon: Figma },\n  { name: \"Slack\", icon: Slack },\n  { name: \"Discord\", icon: Discord },\n  { name: \"Zoom\", icon: Zoom },\n  { name: \"Loom\", icon: Loom },\n  { name: \"Stripe\", icon: Stripe },\n  { name: \"PayPal\", icon: PayPal },\n  { name: \"Shopify\", icon: Shopify },\n  { name: \"Cloudflare\", icon: Cloudflare },\n  { name: \"Netlify\", icon: Netlify },\n  { name: \"Railway\", icon: { light: RailwayLight, dark: RailwayDark } },\n  { name: \"Supabase\", icon: Supabase },\n  { name: \"Firebase\", icon: Firebase },\n  { name: \"PostgreSQL\", icon: PostgreSQL },\n  { name: \"MongoDB\", icon: { light: MongoDBLight, dark: MongoDBDark } },\n  { name: \"Docker\", icon: Docker },\n  { name: \"Sentry\", icon: Sentry },\n  { name: \"Resend\", icon: { light: ResendLight, dark: ResendDark } },\n  { name: \"Atlassian\", icon: Atlassian },\n  { name: \"Asana\", icon: Asana },\n  { name: \"Trello\", icon: Trello },\n  { name: \"Dropbox\", icon: Dropbox },\n  { name: \"Gmail\", icon: Gmail },\n  { name: \"Google Drive\", icon: GoogleDrive },\n  { name: \"X\", icon: { light: XLight, dark: XDark } },\n  { name: \"YouTube\", icon: YouTube },\n  { name: \"VS Code\", icon: VisualStudioCode },\n  { name: \"TypeScript\", icon: TypeScript },\n]\n\nexport default function BrandIconDemo() {\n  return (\n    <div className=\"grid w-full max-w-2xl grid-cols-3 gap-2 sm:grid-cols-6\">\n      {LOGOS.map((item) => (\n        <div\n          key={item.name}\n          className=\"flex flex-col items-center justify-center gap-2 rounded-control border bg-card px-2 py-3\"\n        >\n          <BrandIcon icon={item.icon} name={item.name} size={20} />\n          <span className=\"truncate text-ui-xs text-muted-foreground\">{item.name}</span>\n        </div>\n      ))}\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/brand-icon-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Foundations",
+    "hidden": true,
+    "variantOf": "brand-icon",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

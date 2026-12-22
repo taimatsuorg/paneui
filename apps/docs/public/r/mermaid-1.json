@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "mermaid-1",
+  "title": "Mermaid 1",
+  "description": "Default variant of Mermaid.",
+  "dependencies": [
+    "beautiful-mermaid@^1.1.3"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/mermaid.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/mermaid-demo.tsx",
+      "content": "import { Mermaid } from \"@/registry/web/ui/mermaid\"\n\nconst chart = `graph LR\n  A[Request] --> B{Cached?}\n  B -->|Hit| C[Edge]\n  B -->|Miss| D[Origin API]\n  D --> E[(Database)]\n  E --> D`\n\nexport default function MermaidDemo() {\n  return <Mermaid chart={chart} caption=\"Click to open full-screen pan and zoom.\" className=\"w-full max-w-xl\" />\n}\n",
+      "type": "registry:component",
+      "target": "components/mermaid-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Display",
+    "hidden": true,
+    "variantOf": "mermaid",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

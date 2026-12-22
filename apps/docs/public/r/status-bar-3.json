@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "status-bar-3",
+  "title": "Status Bar 3",
+  "description": "Hourly variant of Status Bar.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/status-bar.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/status-bar/hourly.tsx",
+      "content": "\"use client\";\n\nimport { StatusBar, type StatusBarDatum } from \"@/registry/web/ui/status-bar\"\n\nconst incidents: Record<number, { status: string; description: string }> = {\n  3: { status: \"maintenance\", description: \"Certificate rotation\" },\n  14: { status: \"degraded\", description: \"Queue backlog, jobs delayed up to 6 min\" },\n  15: { status: \"outage\", description: \"Webhook delivery failed for 22 min\" },\n  16: { status: \"degraded\", description: \"Retrying failed deliveries\" },\n}\n\nconst data: StatusBarDatum[] = Array.from({ length: 24 }, (_, hour) => ({\n  id: `h${hour}`,\n  label: `${String(hour).padStart(2, \"0\")}:00–${String(hour + 1).padStart(2, \"0\")}:00`,\n  status: incidents[hour]?.status ?? \"operational\",\n  description: incidents[hour]?.description ?? \"All checks passing\",\n}))\n\nexport default function StatusBarHourly() {\n  return (\n    <div className=\"w-full max-w-xl\">\n      <StatusBar\n        title=\"Webhooks\"\n        label=\"Webhooks status, last 24 hours\"\n        data={data}\n        height={48}\n        gap={6}\n        startLabel=\"00:00\"\n        endLabel=\"Now\"\n      />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/status-bar-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Charts",
+    "group": "Distribution",
+    "hidden": true,
+    "variantOf": "status-bar",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

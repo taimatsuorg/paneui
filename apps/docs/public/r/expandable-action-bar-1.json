@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "expandable-action-bar-1",
+  "title": "Expandable Action Bar 1",
+  "description": "Default variant of Expandable Action Bar.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/expandable-action-bar.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/expandable-action-bar-demo.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { BookmarkIcon, MessageCircleIcon, HeartIcon, LinkIcon, SendIcon } from \"lucide-react\"\nimport {\n  ExpandableActionBar,\n  type ExpandableActionBarItem,\n} from \"@/registry/web/blocks/expandable-action-bar/expandable-action-bar\"\n\nconst items: ExpandableActionBarItem[] = [\n  { id: \"like\", label: \"Like\", icon: <HeartIcon />, shortcut: \"L\" },\n  { id: \"reply\", label: \"Reply\", icon: <MessageCircleIcon />, badge: 3, shortcut: \"R\" },\n  { id: \"save\", label: \"Save\", icon: <BookmarkIcon /> },\n  { id: \"share\", label: \"Share\", icon: <SendIcon className=\"rtl:-scale-x-100\" /> },\n  { id: \"copy\", label: \"Copy link\", icon: <LinkIcon /> },\n]\n\nexport default function ExpandableActionBarDemo() {\n  const [active, setActive] = React.useState(\"reply\")\n  return (\n    <div className=\"flex flex-col items-center gap-4\">\n      <ExpandableActionBar\n        aria-label=\"Post actions\"\n        items={items}\n        activeId={active}\n        onAction={(item) => setActive(item.id)}\n      />\n      <p className=\"text-xs text-muted-foreground\">Hover or tab into the bar to reveal labels.</p>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/expandable-action-bar-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Interactive",
+    "hidden": true,
+    "variantOf": "expandable-action-bar",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

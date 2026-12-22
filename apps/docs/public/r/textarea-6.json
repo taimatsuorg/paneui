@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "textarea-6",
+  "title": "Textarea 6",
+  "description": "Sizes variant of Textarea.",
+  "dependencies": [
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/textarea.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/textarea/sizes.tsx",
+      "content": "import { Textarea } from \"@/registry/web/ui/textarea\"\n\nexport default function TextareaSizes() {\n  return (\n    <div className=\"flex w-full max-w-sm flex-col gap-3\">\n      <Textarea size=\"sm\" placeholder=\"Small\" aria-label=\"Small\" />\n      <Textarea placeholder=\"Default\" aria-label=\"Default\" />\n      <Textarea size=\"lg\" placeholder=\"Large\" aria-label=\"Large\" />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/textarea-6.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "textarea",
+    "variant": 6
+  },
+  "type": "registry:block"
+}

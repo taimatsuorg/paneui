@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "meadow-hero-1",
+  "title": "Meadow Hero 1",
+  "description": "Default variant of Meadow Hero.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/meadow-hero.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/meadow-hero-demo.tsx",
+      "content": "\"use client\";\n\nimport { MeadowHero } from \"@/registry/web/blocks/meadow-hero/meadow-hero\"\n\nexport default function MeadowHeroDemo() {\n  return (\n    <div className=\"overflow-hidden rounded-panel\">\n      <MeadowHero className=\"min-h-156\" />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/meadow-hero-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Layout & Navigation",
+    "hidden": true,
+    "variantOf": "meadow-hero",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

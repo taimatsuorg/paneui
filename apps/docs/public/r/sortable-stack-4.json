@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sortable-stack-4",
+  "title": "Sortable Stack 4",
+  "description": "Custom Undo variant of Sortable Stack.",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/sortable-stack.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/sortable-stack/custom-undo.tsx",
+      "content": "\"use client\";\n\nimport { UndoIcon } from \"lucide-react\"\nimport { Button } from \"@/registry/web/ui/button\"\nimport {\n  SortableStack,\n  SortableStackContent,\n  SortableStackHandle,\n  SortableStackItem,\n  useSortableStack,\n} from \"@/registry/web/ui/sortable-stack\"\n\nconst steps = [\n  { id: \"lint\", label: \"Lint\" },\n  { id: \"test\", label: \"Unit tests\" },\n  { id: \"build\", label: \"Build\" },\n  { id: \"deploy\", label: \"Deploy preview\" },\n]\n\nfunction Footer() {\n  const { canUndo, undo, ids } = useSortableStack()\n  return (\n    <div className=\"flex items-center justify-between gap-3\">\n      <span className=\"text-xs text-muted-foreground tabular-nums\">{ids.length} steps</span>\n      <Button variant=\"ghost\" size=\"sm\" disabled={!canUndo} onClick={undo}>\n        <UndoIcon className=\"rtl:-scale-x-100\" data-icon=\"inline-start\" />\n        Revert order\n      </Button>\n    </div>\n  )\n}\n\nexport default function SortableStackCustomUndo() {\n  return (\n    <SortableStack\n      label=\"Pipeline steps\"\n      defaultItems={steps}\n      getItemLabel={(s) => s.label}\n      showUndo={false}\n      footer={<Footer />}\n      className=\"max-w-sm\"\n    >\n      {(items) =>\n        items.map((s, i) => (\n          <SortableStackItem key={s.id} id={s.id}>\n            <SortableStackHandle />\n            <SortableStackContent>\n              <span className=\"font-mono text-xs text-muted-foreground tabular-nums\">{String(i + 1).padStart(2, \"0\")}</span>\n              <span className=\"font-medium\">{s.label}</span>\n            </SortableStackContent>\n          </SortableStackItem>\n        ))\n      }\n    </SortableStack>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/sortable-stack-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Text & Motion",
+    "hidden": true,
+    "variantOf": "sortable-stack",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "message-bubble-4",
+  "title": "Message Bubble 4",
+  "description": "Alignment and Tail variant of Message Bubble.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/message-bubble.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/message-bubble/align-and-tail.tsx",
+      "content": "import { MessageBubble } from \"@/registry/web/ui/message-bubble\"\n\nexport default function MessageBubbleAlignAndTail() {\n  return (\n    <div className=\"flex w-full max-w-md flex-col gap-3\">\n      <MessageBubble tone=\"primary\" align=\"end\">\n        With tail\n      </MessageBubble>\n      <MessageBubble tone=\"primary\" align=\"end\" tail={false}>\n        Without tail\n      </MessageBubble>\n      <MessageBubble>With tail</MessageBubble>\n      <MessageBubble tail={false}>Without tail</MessageBubble>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/message-bubble-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Chat & Messaging",
+    "hidden": true,
+    "variantOf": "message-bubble",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

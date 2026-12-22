@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "edited-files-card-3",
+  "title": "Edited Files Card 3",
+  "description": "Collapsed variant of Edited Files Card.",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/edited-files-card.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/edited-files-card/collapsed.tsx",
+      "content": "import { EditedFilesCard } from \"@/registry/web/ui/edited-files-card\"\n\nexport default function EditedFilesCardCollapsed() {\n  return (\n    <div className=\"w-full max-w-lg\">\n      <EditedFilesCard\n        defaultOpen={false}\n        onReview={() => undefined}\n        files={[\n          { path: \"app/page.tsx\", additions: 42, deletions: 7 },\n          { path: \"app/layout.tsx\", additions: 3, deletions: 1 },\n        ]}\n      />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/edited-files-card-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Agents",
+    "hidden": true,
+    "variantOf": "edited-files-card",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

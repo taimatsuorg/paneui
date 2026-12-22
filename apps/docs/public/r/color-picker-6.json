@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "color-picker-6",
+  "title": "Color Picker 6",
+  "description": "Disabled variant of Color Picker.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/color-picker.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/color-picker/disabled.tsx",
+      "content": "import { ColorPicker, ColorPickerContent, ColorPickerArea, ColorPickerTrigger } from \"@/registry/web/ui/color-picker\"\n\nexport default function ColorPickerDisabled() {\n  return (\n    <div className=\"flex items-center gap-3\">\n      <span className=\"text-sm text-muted-foreground\">Locked by theme</span>\n      <ColorPicker defaultValue=\"#475569\" disabled>\n        <ColorPickerTrigger />\n        <ColorPickerContent>\n          <ColorPickerArea />\n        </ColorPickerContent>\n      </ColorPicker>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/color-picker-6.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "color-picker",
+    "variant": 6
+  },
+  "type": "registry:block"
+}

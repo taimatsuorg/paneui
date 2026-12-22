@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tabs-10",
+  "title": "Tabs 10",
+  "description": "RTL variant of Tabs.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/tabs.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/tabs/rtl.tsx",
+      "content": "import { DirectionProvider } from \"@base-ui/react/direction-provider\"\nimport { ChartBarIcon, MessageCircleIcon, ListIcon } from \"lucide-react\"\nimport { Tabs, TabsList, TabsPanel, TabsTab } from \"@/registry/web/ui/tabs\"\n\nexport default function TabsRtl() {\n  return (\n    <DirectionProvider direction=\"rtl\">\n      <div dir=\"rtl\">\n        <Tabs defaultValue=\"chat\" className=\"items-center\">\n          <TabsList>\n            <TabsTab value=\"chat\">\n              <MessageCircleIcon />\n              المحادثة\n            </TabsTab>\n            <TabsTab value=\"tasks\">\n              <ListIcon />\n              المهام\n            </TabsTab>\n            <TabsTab value=\"stats\">\n              <ChartBarIcon />\n              الإحصاءات\n            </TabsTab>\n          </TabsList>\n          <TabsPanel value=\"chat\" className=\"text-sm text-muted-foreground\">محادثاتك مع المساعد.</TabsPanel>\n          <TabsPanel value=\"tasks\" className=\"text-sm text-muted-foreground\">كل ما يعمل في الخلفية.</TabsPanel>\n          <TabsPanel value=\"stats\" className=\"text-sm text-muted-foreground\">الاستخدام هذا الأسبوع.</TabsPanel>\n        </Tabs>\n      </div>\n    </DirectionProvider>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/tabs-10.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Layout & Navigation",
+    "hidden": true,
+    "variantOf": "tabs",
+    "variant": 10
+  },
+  "type": "registry:block"
+}

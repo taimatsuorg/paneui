@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button-group-2",
+  "title": "Button Group 2",
+  "description": "Vertical variant of Button Group.",
+  "dependencies": [
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/button-group.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/button-group/vertical.tsx",
+      "content": "import { MinusIcon, PlusIcon } from \"lucide-react\"\nimport { Button } from \"@/registry/web/ui/button\"\nimport { ButtonGroup } from \"@/registry/web/ui/button-group\"\n\nexport default function ButtonGroupVertical() {\n  return (\n    <ButtonGroup orientation=\"vertical\" aria-label=\"Zoom\">\n      <Button variant=\"outline\" size=\"icon\" aria-label=\"Zoom in\">\n        <PlusIcon />\n      </Button>\n      <Button variant=\"outline\" size=\"icon\" aria-label=\"Zoom out\">\n        <MinusIcon />\n      </Button>\n    </ButtonGroup>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/button-group-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "button-group",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

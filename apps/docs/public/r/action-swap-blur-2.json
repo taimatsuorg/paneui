@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "action-swap-blur-2",
+  "title": "Action Swap Blur 2",
+  "description": "Cycle variant of Action Swap Blur.",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/action-swap-blur.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/action-swap-blur/cycle.tsx",
+      "content": "\"use client\";\n\nimport { CloudIcon, MoonIcon, SunIcon } from \"lucide-react\"\nimport { ActionSwapBlurButton } from \"@/registry/web/ui/action-swap-blur\"\n\nexport default function ActionSwapBlurCycle() {\n  return (\n    <ActionSwapBlurButton\n      variant=\"secondary\"\n      items={[\n        { value: \"light\", label: \"Light\", icon: <SunIcon /> },\n        { value: \"dark\", label: \"Dark\", icon: <MoonIcon /> },\n        { value: \"system\", label: \"Match system\", icon: <CloudIcon /> },\n      ]}\n    />\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/action-swap-blur-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "action-swap-blur",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

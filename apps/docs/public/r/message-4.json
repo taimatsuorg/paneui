@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "message-4",
+  "title": "Message 4",
+  "description": "Hover Actions variant of Message.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/message.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/message/hover-actions.tsx",
+      "content": "import { CopyIcon, SquarePenIcon, RotateCwIcon } from \"lucide-react\"\nimport { Message, MessageAction, MessageActions, MessageBubble, MessageContent, MessageList } from \"@/registry/web/ui/message\"\n\nexport default function MessageHoverActions() {\n  return (\n    <MessageList className=\"max-w-lg\">\n      <Message from=\"user\">\n        <MessageContent>\n          <MessageBubble tone=\"primary\">Translate “see you Friday” into Japanese.</MessageBubble>\n          <MessageActions>\n            <MessageAction label=\"Edit\">\n              <SquarePenIcon />\n            </MessageAction>\n          </MessageActions>\n        </MessageContent>\n      </Message>\n      <Message from=\"assistant\">\n        <MessageContent>\n          <MessageBubble>金曜日に会いましょう (Kin’yōbi ni aimashō).</MessageBubble>\n          <MessageActions>\n            <MessageAction label=\"Copy\">\n              <CopyIcon />\n            </MessageAction>\n            <MessageAction label=\"Regenerate\">\n              <RotateCwIcon />\n            </MessageAction>\n          </MessageActions>\n        </MessageContent>\n      </Message>\n    </MessageList>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/message-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Chat & Messaging",
+    "hidden": true,
+    "variantOf": "message",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

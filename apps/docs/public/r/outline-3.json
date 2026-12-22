@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "outline-3",
+  "title": "Outline 3",
+  "description": "Popover variant of Outline.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/outline.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/outline/popover.tsx",
+      "content": "import { OutlinePopover, type OutlineItem } from \"@/registry/web/ui/outline\"\n\nconst items: OutlineItem[] = [\n  { id: \"outline-popover-install\", title: \"Installation\", depth: 2 },\n  { id: \"outline-popover-usage\", title: \"Usage\", depth: 2 },\n  { id: \"outline-popover-props\", title: \"Props\", depth: 3 },\n  { id: \"outline-popover-a11y\", title: \"Accessibility\", depth: 2 },\n]\n\nexport default function OutlinePopoverExample() {\n  return <OutlinePopover items={items} className=\"w-full max-w-sm\" />\n}\n",
+      "type": "registry:component",
+      "target": "components/outline-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Layout & Navigation",
+    "hidden": true,
+    "variantOf": "outline",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

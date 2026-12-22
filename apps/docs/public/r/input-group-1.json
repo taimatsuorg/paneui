@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input-group-1",
+  "title": "Input Group 1",
+  "description": "Default variant of Input Group.",
+  "dependencies": [
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/input-group.json",
+    "https://paneui.dev/r/kbd.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/input-group-demo.tsx",
+      "content": "import { ArrowUpIcon, SearchIcon } from \"lucide-react\"\nimport { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput, InputGroupText } from \"@/registry/web/ui/input-group\"\nimport { Kbd } from \"@/registry/web/ui/kbd\"\n\nexport default function InputGroupDemo() {\n  return (\n    <div className=\"flex w-full max-w-xs flex-col gap-3\">\n      <InputGroup>\n        <InputGroupAddon>\n          <SearchIcon />\n        </InputGroupAddon>\n        <InputGroupInput placeholder=\"Search issues\" aria-label=\"Search issues\" />\n        <InputGroupAddon align=\"inline-end\">\n          <Kbd>⌘K</Kbd>\n        </InputGroupAddon>\n      </InputGroup>\n      <InputGroup>\n        <InputGroupAddon>\n          <InputGroupText>https://</InputGroupText>\n        </InputGroupAddon>\n        <InputGroupInput placeholder=\"acme.dev\" aria-label=\"Domain\" />\n        <InputGroupAddon align=\"inline-end\">\n          <InputGroupButton variant=\"secondary\">Verify</InputGroupButton>\n        </InputGroupAddon>\n      </InputGroup>\n      <InputGroup>\n        <InputGroupInput placeholder=\"Ask anything\" aria-label=\"Message\" />\n        <InputGroupAddon align=\"inline-end\">\n          <InputGroupButton variant=\"default\" size=\"icon-xs\" aria-label=\"Send\">\n            <ArrowUpIcon />\n          </InputGroupButton>\n        </InputGroupAddon>\n      </InputGroup>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/input-group-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "input-group",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

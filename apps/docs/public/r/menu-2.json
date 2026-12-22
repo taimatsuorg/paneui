@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "menu-2",
+  "title": "Menu 2",
+  "description": "Checkbox Items variant of Menu.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/menu.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/menu/checkbox-items.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { FilterIcon } from \"lucide-react\"\nimport { Button } from \"@/registry/web/ui/button\"\nimport { Menu, MenuCheckboxItem, MenuContent, MenuGroup, MenuLabel, MenuTrigger } from \"@/registry/web/ui/menu\"\n\nconst columns = [\"Status\", \"Assignee\", \"Due date\", \"Priority\", \"Estimate\"]\n\nexport default function MenuCheckboxItems() {\n  const [visible, setVisible] = React.useState<string[]>([\"Status\", \"Assignee\", \"Due date\"])\n  return (\n    <Menu>\n      <MenuTrigger render={<Button variant=\"secondary\" />}>\n        <FilterIcon data-icon=\"inline-start\" />\n        Columns ({visible.length})\n      </MenuTrigger>\n      <MenuContent>\n        <MenuGroup>\n          <MenuLabel>Show columns</MenuLabel>\n          {columns.map((column) => (\n            <MenuCheckboxItem\n              key={column}\n              checked={visible.includes(column)}\n              onCheckedChange={(checked) =>\n                setVisible((prev) => (checked ? [...prev, column] : prev.filter((c) => c !== column)))\n              }\n            >\n              {column}\n            </MenuCheckboxItem>\n          ))}\n        </MenuGroup>\n      </MenuContent>\n    </Menu>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/menu-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Overlays",
+    "hidden": true,
+    "variantOf": "menu",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

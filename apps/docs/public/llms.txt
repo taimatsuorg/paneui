@@ -157,6 +157,7 @@ Every docs page has a Markdown twin at the same path with `.md` (`/docs/button.m
 - [File Diff](https://paneui.dev/docs/file-diff.md): Shows one file's changes as a diff, even while streaming. JSON: https://paneui.dev/r/file-diff.json
 - [File Upload](https://paneui.dev/docs/file-upload.md): Upload queue for dropping files and tracking each one. JSON: https://paneui.dev/r/file-upload.json
 - [Image Generation](https://paneui.dev/docs/image-generation.md): Shows image generation progress and results. JSON: https://paneui.dev/r/image-generation.json
+- [Meadow Hero](https://paneui.dev/docs/meadow-hero.md): Animated meadow hero with butterflies, moonlight and fireflies. JSON: https://paneui.dev/r/meadow-hero.json
 - [Message](https://paneui.dev/docs/message.md): Lays out chat conversation rows by sender. JSON: https://paneui.dev/r/message.json
 - [Message Bubble](https://paneui.dev/docs/message-bubble.md): Holds one chat message in a speech bubble. JSON: https://paneui.dev/r/message-bubble.json
 - [Message Scroller](https://paneui.dev/docs/message-scroller.md): Follows new messages until the reader scrolls up. JSON: https://paneui.dev/r/message-scroller.json

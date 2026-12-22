@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "image-generation-5",
+  "title": "Image Generation 5",
+  "description": "Error and Retry variant of Image Generation.",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/image-generation.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/image-generation/error-retry.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { ImageGeneration, type ImageGenerationStatus } from \"@/registry/web/ui/image-generation\"\n\nexport default function ImageGenerationErrorRetry() {\n  const [status, setStatus] = React.useState<ImageGenerationStatus>(\"error\")\n  const [downloads, setDownloads] = React.useState(0)\n  const timer = React.useRef<number | undefined>(undefined)\n  React.useEffect(() => () => window.clearTimeout(timer.current), [])\n\n  const retry = () => {\n    setStatus(\"generating\")\n    timer.current = window.setTimeout(() => setStatus(\"complete\"), 1600)\n  }\n\n  return (\n    <div className=\"flex w-full max-w-xs flex-col gap-2\">\n      <ImageGeneration\n        status={status}\n        prompt=\"Paper-cut fox in an autumn forest\"\n        meta=\"1024 × 1024\"\n        alt=\"Paper-cut fox among orange trees\"\n        errorText=\"The model timed out. Your prompt is saved.\"\n        onRetry={retry}\n        onDownload={() => setDownloads((d) => d + 1)}\n      >\n        <div className=\"bg-linear-to-br from-warning/80 via-destructive/50 to-primary/40\" />\n      </ImageGeneration>\n      <p className=\"text-xs text-muted-foreground tabular-nums\">Downloads: {downloads}</p>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/image-generation-5.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Agents",
+    "hidden": true,
+    "variantOf": "image-generation",
+    "variant": 5
+  },
+  "type": "registry:block"
+}

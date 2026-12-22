@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme-toggle-2",
+  "title": "Theme Toggle 2",
+  "description": "Segmented Switch variant of Theme Toggle.",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/theme-toggle.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/theme-toggle/switch.tsx",
+      "content": "import { ThemeSwitch } from \"@/registry/web/ui/theme-toggle\"\n\nexport default function ThemeToggleSwitch() {\n  return (\n    <div className=\"flex items-center gap-4\">\n      <ThemeSwitch />\n      <ThemeSwitch modes=\"tri\" />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/theme-toggle-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Display",
+    "hidden": true,
+    "variantOf": "theme-toggle",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "status-bar-4",
+  "title": "Status Bar 4",
+  "description": "Compact variant of Status Bar.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/status-bar.json",
+    "https://paneui.dev/r/chart-utils.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/status-bar/compact.tsx",
+      "content": "\"use client\";\n\nimport { seededRandom } from \"@/registry/web/ui/chart-utils\"\nimport { StatusBar, type StatusBarDatum } from \"@/registry/web/ui/status-bar\"\n\nfunction history(seed: number): StatusBarDatum[] {\n  const r = seededRandom(seed)\n  return Array.from({ length: 90 }, (_, i) => {\n    const x = r()\n    return { id: `d${i}`, label: `${90 - i} days ago`, status: x > 0.97 ? \"outage\" : x > 0.92 ? \"degraded\" : \"operational\" }\n  })\n}\n\nconst services = [\n  { name: \"Auth\", data: history(2) },\n  { name: \"Storage\", data: history(5) },\n  { name: \"Search\", data: history(8) },\n]\n\nexport default function StatusBarCompact() {\n  return (\n    <div className=\"flex w-full max-w-xl flex-col gap-4\">\n      {services.map((s) => (\n        <div key={s.name} className=\"flex flex-col gap-1.5\">\n          <span className=\"text-sm font-medium\">{s.name}</span>\n          <StatusBar\n            label={`${s.name} status, last 90 days`}\n            data={s.data}\n            showHeader={false}\n            showLegend={false}\n            height={24}\n            gap={2}\n            startLabel=\"90 days ago\"\n          />\n        </div>\n      ))}\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/status-bar-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Charts",
+    "group": "Distribution",
+    "hidden": true,
+    "variantOf": "status-bar",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

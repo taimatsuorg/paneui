@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "feedback-widget-1",
+  "title": "Feedback Widget 1",
+  "description": "Default variant of Feedback Widget.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/feedback-widget.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/feedback-widget-demo.tsx",
+      "content": "\"use client\";\n\nimport { FeedbackWidget } from \"@/registry/web/blocks/feedback-widget/feedback-widget\"\n\nconst wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))\n\nexport default function FeedbackWidgetDemo() {\n  return (\n    <div className=\"relative h-96 w-full max-w-md overflow-hidden rounded-panel bg-muted/50 shadow-well\">\n      <div className=\"flex flex-col gap-2.5 p-5\" aria-hidden>\n        <div className=\"h-3 w-24 rounded-full bg-foreground/10\" />\n        <div className=\"h-5 w-48 rounded-full bg-foreground/15\" />\n        <div className=\"mt-3 h-24 rounded-compact bg-card shadow-raised\" />\n        <div className=\"h-3 w-full rounded-full bg-foreground/8\" />\n        <div className=\"h-3 w-4/5 rounded-full bg-foreground/8\" />\n      </div>\n      <p className=\"absolute bottom-5 left-5 max-w-40 text-xs text-muted-foreground\">\n        Tip: include the word &ldquo;fail&rdquo; to see the retry state.\n      </p>\n      <FeedbackWidget\n        onSubmit={async ({ message }) => {\n          await wait(1200)\n          if (/fail/i.test(message)) throw new Error(\"Network error\")\n        }}\n      />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/feedback-widget-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Interactive",
+    "hidden": true,
+    "variantOf": "feedback-widget",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

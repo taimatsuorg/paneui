@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tool-result-5",
+  "title": "Tool Result 5",
+  "description": "Custom Icon variant of Tool Result.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/tool-result.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/tool-result/custom-icon.tsx",
+      "content": "import { CalendarDaysIcon, DatabaseIcon } from \"lucide-react\"\nimport { ToolResult, ToolResultOutput } from \"@/registry/web/ui/tool-result\"\n\nexport default function ToolResultCustomIcon() {\n  return (\n    <div className=\"flex w-full max-w-lg flex-col gap-3\">\n      <ToolResult tool=\"calendar.find_free\" title=\"Find a free hour\" status=\"success\" duration={0.9} icon={<CalendarDaysIcon />} defaultOpen={false}>\n        <ToolResultOutput language=\"text\">{\"Thu 16 Oct, 15:00–16:00\\nFri 17 Oct, 10:00–11:00\"}</ToolResultOutput>\n      </ToolResult>\n      <ToolResult tool=\"sql.query\" title=\"Count active users\" status=\"success\" duration={0.12} icon={<DatabaseIcon />} meta=\"1 row\" defaultOpen={false}>\n        <ToolResultOutput language=\"text\">{\"active_users\\n4,812\"}</ToolResultOutput>\n      </ToolResult>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/tool-result-5.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Agents",
+    "hidden": true,
+    "variantOf": "tool-result",
+    "variant": 5
+  },
+  "type": "registry:block"
+}

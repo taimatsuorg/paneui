@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "combobox-6",
+  "title": "Combobox 6",
+  "description": "Disabled variant of Combobox.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/combobox.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/combobox/disabled.tsx",
+      "content": "\"use client\";\n\nimport {\n  Combobox,\n  ComboboxContent,\n  ComboboxInput,\n  ComboboxItem,\n  ComboboxList,\n} from \"@/registry/web/ui/combobox\"\n\nconst plans = [\n  { value: \"free\", label: \"Free\" },\n  { value: \"pro\", label: \"Pro\" },\n  { value: \"team\", label: \"Team\" },\n  { value: \"enterprise\", label: \"Enterprise (contact sales)\", disabled: true },\n]\n\ntype Plan = (typeof plans)[number]\n\nexport default function ComboboxDisabled() {\n  return (\n    <div className=\"flex w-64 flex-col gap-3\">\n      <Combobox items={plans}>\n        <ComboboxInput placeholder=\"Choose a plan\" aria-label=\"Plan\" />\n        <ComboboxContent>\n          <ComboboxList>\n            {(plan: Plan) => (\n              <ComboboxItem key={plan.value} value={plan} disabled={plan.disabled}>\n                {plan.label}\n              </ComboboxItem>\n            )}\n          </ComboboxList>\n        </ComboboxContent>\n      </Combobox>\n      <Combobox items={plans} disabled>\n        <ComboboxInput placeholder=\"Plan locked by admin\" aria-label=\"Locked plan\" />\n      </Combobox>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/combobox-6.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "combobox",
+    "variant": 6
+  },
+  "type": "registry:block"
+}

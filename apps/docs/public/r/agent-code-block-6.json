@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "agent-code-block-6",
+  "title": "Agent Code Block 6",
+  "description": "Not Copyable variant of Agent Code Block.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/agent-code-block.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/agent-code-block/not-copyable.tsx",
+      "content": "import { AgentCodeBlock } from \"@/registry/web/ui/agent-code-block\"\n\nconst CODE = `✓ 128 tests passed\n✓ Coverage 91.4%\nDone in 6.2s`\n\nexport default function AgentCodeBlockNotCopyable() {\n  return <AgentCodeBlock filename=\"vitest output\" code={CODE} copyable={false} showLineNumbers={false} className=\"w-full max-w-xl\" />\n}\n",
+      "type": "registry:component",
+      "target": "components/agent-code-block-6.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Agents",
+    "hidden": true,
+    "variantOf": "agent-code-block",
+    "variant": 6
+  },
+  "type": "registry:block"
+}

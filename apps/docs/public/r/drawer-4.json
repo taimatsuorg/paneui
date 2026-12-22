@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "drawer-4",
+  "title": "Drawer 4",
+  "description": "Without Close Button variant of Drawer.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/drawer.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/drawer/no-close-button.tsx",
+      "content": "import { Button } from \"@/registry/web/ui/button\"\nimport {\n  Drawer,\n  DrawerBody,\n  DrawerClose,\n  DrawerContent,\n  DrawerDescription,\n  DrawerFooter,\n  DrawerHeader,\n  DrawerTitle,\n  DrawerTrigger,\n} from \"@/registry/web/ui/drawer\"\n\nexport default function DrawerNoCloseButton() {\n  return (\n    <Drawer>\n      <DrawerTrigger render={<Button variant=\"secondary\" />}>Show receipt</DrawerTrigger>\n      <DrawerContent showClose={false}>\n        <DrawerHeader className=\"pr-6\">\n          <DrawerTitle>Order #4821</DrawerTitle>\n          <DrawerDescription>Paid Oct 12 with card ending 4242.</DrawerDescription>\n        </DrawerHeader>\n        <DrawerBody>\n          <dl className=\"flex flex-col gap-2 tabular-nums\">\n            <div className=\"flex justify-between\">\n              <dt className=\"text-muted-foreground\">Noise-cancelling headphones</dt>\n              <dd>$249.00</dd>\n            </div>\n            <div className=\"flex justify-between\">\n              <dt className=\"text-muted-foreground\">Shipping</dt>\n              <dd>$0.00</dd>\n            </div>\n            <div className=\"flex justify-between font-medium\">\n              <dt>Total</dt>\n              <dd>$249.00</dd>\n            </div>\n          </dl>\n        </DrawerBody>\n        <DrawerFooter>\n          <DrawerClose render={<Button className=\"w-full\" />}>Done</DrawerClose>\n        </DrawerFooter>\n      </DrawerContent>\n    </Drawer>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/drawer-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Overlays",
+    "hidden": true,
+    "variantOf": "drawer",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

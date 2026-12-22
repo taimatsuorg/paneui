@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "shared-layout-bg-3",
+  "title": "Shared Layout Background 3",
+  "description": "Pill Style variant of Shared Layout Background.",
+  "dependencies": [
+    "@base-ui/react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/shared-layout-bg.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/shared-layout-bg/pill-style.tsx",
+      "content": "import { SharedLayoutBg, SharedLayoutBgItem } from \"@/registry/web/ui/shared-layout-bg\"\n\nconst people = [\n  { name: \"Mei Lin\", role: \"Design lead\" },\n  { name: \"Kenji Sato\", role: \"Frontend\" },\n  { name: \"Ana Ruiz\", role: \"Product\" },\n  { name: \"Omar Haddad\", role: \"Infrastructure\" },\n]\n\nexport default function SharedLayoutBgPillStyle() {\n  return (\n    <SharedLayoutBg pillClassName=\"rounded-control bg-primary/10 shadow-none\" inset={8} className=\"w-full max-w-xs px-2\">\n      {people.map((p) => (\n        <SharedLayoutBgItem\n          key={p.name}\n          render={<button type=\"button\" />}\n          className=\"h-11 justify-between gap-3 text-start text-sm outline-none\"\n        >\n          <span className=\"font-medium\">{p.name}</span>\n          <span className=\"text-muted-foreground\">{p.role}</span>\n        </SharedLayoutBgItem>\n      ))}\n    </SharedLayoutBg>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/shared-layout-bg-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Layout & Navigation",
+    "hidden": true,
+    "variantOf": "shared-layout-bg",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

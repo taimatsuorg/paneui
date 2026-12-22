@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "menu-list-1",
+  "title": "Menu List 1",
+  "description": "Default variant of Menu List.",
+  "dependencies": [
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/menu-list.json",
+    "https://paneui.dev/r/input.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/menu-list-demo.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { Heading1Icon, ImageIcon, ListTodoIcon, QuoteIcon, TableIcon, TypeIcon } from \"lucide-react\"\nimport { Input } from \"@/registry/web/ui/input\"\nimport {\n  MenuList,\n  MenuListEmpty,\n  MenuListGroup,\n  MenuListItem,\n  MenuListItemText,\n  MenuListLabel,\n  MenuListShortcut,\n  type MenuListHandle,\n} from \"@/registry/web/ui/menu-list\"\n\nconst blocks = [\n  { id: \"text\", title: \"Text\", description: \"Plain paragraph\", Icon: TypeIcon },\n  { id: \"h1\", title: \"Heading 1\", description: \"Big section heading\", Icon: Heading1Icon, hint: \"#\" },\n  { id: \"todo\", title: \"To-do list\", description: \"Track tasks\", Icon: ListTodoIcon, hint: \"[]\" },\n  { id: \"quote\", title: \"Quote\", description: \"Capture a quote\", Icon: QuoteIcon, hint: \">\" },\n  { id: \"image\", title: \"Image\", description: \"Upload or embed\", Icon: ImageIcon },\n  { id: \"table\", title: \"Table\", description: \"Rows and columns\", Icon: TableIcon },\n]\n\nexport default function MenuListDemo() {\n  const list = React.useRef<MenuListHandle>(null)\n  const [query, setQuery] = React.useState(\"\")\n  const [picked, setPicked] = React.useState<string | null>(null)\n  const items = blocks.filter((b) => b.title.toLowerCase().includes(query.toLowerCase()))\n  return (\n    <div className=\"flex w-72 flex-col gap-2\">\n      <Input\n        value={query}\n        onChange={(e) => setQuery(e.target.value)}\n        onKeyDown={(e) => list.current?.onKeyDown(e) && e.preventDefault()}\n        placeholder=\"Filter blocks, then ↑ ↓ ↵\"\n        aria-label=\"Filter blocks\"\n      />\n      <MenuList ref={list} aria-label=\"Blocks\">\n        <MenuListGroup>\n          <MenuListLabel>Blocks</MenuListLabel>\n          {items.map(({ id, title, description, Icon, hint }) => (\n            <MenuListItem key={id} value={id} onSelect={() => setPicked(title)}>\n              <Icon />\n              <MenuListItemText title={title} description={description} />\n              {hint && <MenuListShortcut>{hint}</MenuListShortcut>}\n            </MenuListItem>\n          ))}\n        </MenuListGroup>\n        {items.length === 0 && <MenuListEmpty>No blocks</MenuListEmpty>}\n      </MenuList>\n      <p className=\"text-xs text-muted-foreground\">{picked ? `Picked: ${picked}` : \"Focus stays in the input.\"}</p>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/menu-list-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Overlays",
+    "hidden": true,
+    "variantOf": "menu-list",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

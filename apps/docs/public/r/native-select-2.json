@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "native-select-2",
+  "title": "Native Select 2",
+  "description": "Sizes variant of Native Select.",
+  "dependencies": [
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/native-select.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/native-select/sizes.tsx",
+      "content": "import { NativeSelect, NativeSelectOption } from \"@/registry/web/ui/native-select\"\n\nexport default function NativeSelectSizes() {\n  return (\n    <div className=\"flex w-48 flex-col gap-3\">\n      {([\"xs\", \"sm\", \"default\", \"lg\"] as const).map((size) => (\n        <NativeSelect key={size} size={size} aria-label={`Sort (${size})`} defaultValue=\"recent\">\n          <NativeSelectOption value=\"recent\">Most recent</NativeSelectOption>\n          <NativeSelectOption value=\"name\">Name</NativeSelectOption>\n          <NativeSelectOption value=\"size\">Size</NativeSelectOption>\n        </NativeSelect>\n      ))}\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/native-select-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "native-select",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

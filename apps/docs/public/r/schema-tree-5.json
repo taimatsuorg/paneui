@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "schema-tree-5",
+  "title": "Schema Tree 5",
+  "description": "Custom Descriptions variant of Schema Tree.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/schema-tree.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/schema-tree/render.tsx",
+      "content": "import { SchemaTree, type SchemaNode } from \"@/registry/web/ui/schema-tree\"\n\nconst webhook: SchemaNode = {\n  type: \"object\",\n  required: [\"url\", \"events\"],\n  properties: {\n    url: { type: \"string\", format: \"uri\", description: \"Receives a `POST` for each event.\" },\n    events: { type: \"array\", items: { type: \"string\", enum: [\"pet.created\", \"pet.deleted\"] } },\n    secret: { type: \"string\", description: \"Signs each delivery with `HMAC-SHA256`.\" },\n  },\n}\n\n/* Turns `code` spans in plain-text descriptions into code elements. */\nfunction inlineCode(text: string) {\n  return text.split(/(`[^`]+`)/g).map((part, i) => (part.startsWith(\"`\") ? <code key={i}>{part.slice(1, -1)}</code> : part))\n}\n\nexport default function SchemaTreeRender() {\n  return (\n    <SchemaTree\n      schema={webhook}\n      className=\"max-w-3xl\"\n      renderDescription={({ schema }) => (typeof schema.description === \"string\" ? inlineCode(schema.description) : schema.description)}\n    />\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/schema-tree-5.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Data",
+    "hidden": true,
+    "variantOf": "schema-tree",
+    "variant": 5
+  },
+  "type": "registry:block"
+}

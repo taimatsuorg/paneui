@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "table-2",
+  "title": "Table 2",
+  "description": "Basic variant of Table.",
+  "dependencies": [
+    "@base-ui/react",
+    "@tanstack/react-virtual",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/table.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/table/basic.tsx",
+      "content": "\"use client\";\n\nimport { Table, type TableColumn } from \"@/registry/web/ui/table\"\n\ntype Invoice = { id: string; client: string; issued: string; total: number; paid: boolean }\n\nconst invoices: Invoice[] = [\n  { id: \"INV-2041\", client: \"Northwind Studio\", issued: \"Oct 1\", total: 4200, paid: true },\n  { id: \"INV-2042\", client: \"Lumen Health\", issued: \"Oct 3\", total: 1850, paid: false },\n  { id: \"INV-2043\", client: \"Harbor & Pine\", issued: \"Oct 6\", total: 920, paid: true },\n  { id: \"INV-2044\", client: \"Atlas Robotics\", issued: \"Oct 9\", total: 12600, paid: false },\n  { id: \"INV-2045\", client: \"Copperleaf Café\", issued: \"Oct 12\", total: 340, paid: true },\n]\n\nconst usd = new Intl.NumberFormat(\"en-US\", { style: \"currency\", currency: \"USD\", maximumFractionDigits: 0 })\n\nconst columns: TableColumn<Invoice>[] = [\n  { key: \"id\", header: \"Invoice\", width: 120 },\n  { key: \"client\", header: \"Client\", width: 200, grow: true },\n  { key: \"issued\", header: \"Issued\", width: 100 },\n  { key: \"status\", header: \"Status\", width: 100, accessor: (r) => (r.paid ? \"Paid\" : \"Open\") },\n  { key: \"total\", header: \"Total\", width: 110, align: \"right\", cell: (r) => <span className=\"tabular-nums\">{usd.format(r.total)}</span> },\n]\n\nexport default function TableBasic() {\n  return (\n    <div className=\"w-full max-w-2xl\">\n      <Table aria-label=\"Invoices\" data={invoices} columns={columns} getRowId={(r) => r.id} height={264} />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/table-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Data",
+    "hidden": true,
+    "variantOf": "table",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

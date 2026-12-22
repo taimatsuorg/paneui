@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "consent-banner-1",
+  "title": "Consent Banner 1",
+  "description": "Default variant of Consent Banner.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://paneui.dev/r/consent-banner.json",
+    "https://paneui.dev/r/bottom-stack.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/consent-banner-demo.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { BottomStack } from \"@/registry/web/ui/bottom-stack\"\nimport { Button } from \"@/registry/web/ui/button\"\nimport { ConsentBanner } from \"@/registry/web/ui/consent-banner\"\n\nexport default function ConsentBannerDemo() {\n  const [round, setRound] = React.useState(0)\n  const [answer, setAnswer] = React.useState<string | null>(null)\n\n  return (\n    <div className=\"flex w-full max-w-xl flex-col items-center gap-3\">\n      <div className=\"relative h-80 w-full overflow-hidden rounded-panel bg-background shadow-raised\">\n        <div className=\"flex flex-col gap-2.5 p-5\" aria-hidden>\n          <div className=\"h-5 w-48 rounded-full bg-foreground/15\" />\n          <div className=\"h-3 w-full rounded-full bg-foreground/8\" />\n          <div className=\"h-3 w-4/5 rounded-full bg-foreground/8\" />\n        </div>\n        <BottomStack className=\"absolute\">\n          <ConsentBanner\n            key={round}\n            policyHref=\"#consent-banner\"\n            onAccept={() => setAnswer(\"Allowed\")}\n            onDecline={() => setAnswer(\"Declined\")}\n          />\n        </BottomStack>\n      </div>\n      {answer && (\n        <Button\n          variant=\"outline\"\n          size=\"sm\"\n          onClick={() => {\n            setAnswer(null)\n            setRound((n) => n + 1)\n          }}\n        >\n          {answer}. Ask again\n        </Button>\n      )}\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/consent-banner-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Overlays",
+    "hidden": true,
+    "variantOf": "consent-banner",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

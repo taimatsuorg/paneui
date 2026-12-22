@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "navigation-menu-1",
+  "title": "Navigation Menu 1",
+  "description": "Default variant of Navigation Menu.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/navigation-menu.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/navigation-menu-demo.tsx",
+      "content": "import {\n  NavigationMenu,\n  NavigationMenuContent,\n  NavigationMenuItem,\n  NavigationMenuLink,\n  NavigationMenuList,\n  NavigationMenuTrigger,\n} from \"@/registry/web/ui/navigation-menu\"\n\nconst product = [\n  { title: \"Analytics\", text: \"Dashboards your team checks every day.\" },\n  { title: \"Automations\", text: \"Run work on a schedule or a trigger.\" },\n  { title: \"Integrations\", text: \"Connect the tools you already use.\" },\n  { title: \"Security\", text: \"SSO, audit logs and data residency.\" },\n]\n\nconst resources = [\n  { title: \"Docs\", text: \"Guides and API reference.\" },\n  { title: \"Changelog\", text: \"What shipped this week.\" },\n  { title: \"Community\", text: \"Questions, answers and showcases.\" },\n]\n\nexport default function NavigationMenuDemo() {\n  return (\n    <NavigationMenu>\n      <NavigationMenuList>\n        <NavigationMenuItem>\n          <NavigationMenuTrigger>Product</NavigationMenuTrigger>\n          <NavigationMenuContent>\n            <ul className=\"grid gap-0.5 sm:w-md sm:grid-cols-2\">\n              {product.map((p) => (\n                <li key={p.title}>\n                  <NavigationMenuLink href=\"#\">\n                    <span>{p.title}</span>\n                    <span>{p.text}</span>\n                  </NavigationMenuLink>\n                </li>\n              ))}\n            </ul>\n          </NavigationMenuContent>\n        </NavigationMenuItem>\n        <NavigationMenuItem>\n          <NavigationMenuTrigger>Resources</NavigationMenuTrigger>\n          <NavigationMenuContent>\n            <ul className=\"grid gap-0.5 sm:w-64\">\n              {resources.map((p) => (\n                <li key={p.title}>\n                  <NavigationMenuLink href=\"#\">\n                    <span>{p.title}</span>\n                    <span>{p.text}</span>\n                  </NavigationMenuLink>\n                </li>\n              ))}\n            </ul>\n          </NavigationMenuContent>\n        </NavigationMenuItem>\n        <NavigationMenuItem>\n          <NavigationMenuLink variant=\"trigger\" href=\"#\">\n            Pricing\n          </NavigationMenuLink>\n        </NavigationMenuItem>\n      </NavigationMenuList>\n    </NavigationMenu>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/navigation-menu-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Layout & Navigation",
+    "hidden": true,
+    "variantOf": "navigation-menu",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

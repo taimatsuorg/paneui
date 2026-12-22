@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "shared-layout-bg-2",
+  "title": "Shared Layout Background 2",
+  "description": "Horizontal variant of Shared Layout Background.",
+  "dependencies": [
+    "@base-ui/react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/shared-layout-bg.json",
+    "https://paneui.dev/r/scroll-area.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/shared-layout-bg/horizontal.tsx",
+      "content": "import { SharedLayoutBg, SharedLayoutBgItem } from \"@/registry/web/ui/shared-layout-bg\"\nimport { ScrollArea } from \"@/registry/web/ui/scroll-area\"\n\nconst tabs = [\"Overview\", \"Deployments\", \"Analytics\", \"Logs\", \"Settings\"]\n\nexport default function SharedLayoutBgHorizontal() {\n  return (\n    <ScrollArea orientation=\"horizontal\" className=\"max-w-full\" viewportProps={{ \"aria-label\": \"Project\" }}>\n    <nav aria-label=\"Project\" className=\"w-max\">\n      <SharedLayoutBg orientation=\"horizontal\" className=\"gap-1\">\n        {tabs.map((tab) => (\n          <SharedLayoutBgItem\n            key={tab}\n            render={<a href=\"#\" />}\n            className=\"h-8 rounded-control px-3 text-sm font-medium text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:text-foreground\"\n          >\n            {tab}\n          </SharedLayoutBgItem>\n        ))}\n      </SharedLayoutBg>\n    </nav>\n    </ScrollArea>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/shared-layout-bg-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Layout & Navigation",
+    "hidden": true,
+    "variantOf": "shared-layout-bg",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

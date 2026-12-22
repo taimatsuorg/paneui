@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "agent-context-3",
+  "title": "Agent Context 3",
+  "description": "Custom Breakdown & Action Footer variant of Agent Context.",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/agent-context.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/agent-context/custom-rows.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport {\n  AgentContext,\n  AgentContextBody,\n  AgentContextContent,\n  AgentContextFooter,\n  AgentContextHeader,\n  AgentContextRow,\n  AgentContextTrigger,\n} from \"@/registry/web/ui/agent-context\"\nimport { Button } from \"@/registry/web/ui/button\"\n\nexport default function AgentContextCustomRows() {\n  const [compacted, setCompacted] = React.useState(false)\n  const usedTokens = compacted ? 34_200 : 158_400\n\n  return (\n    <AgentContext usedTokens={usedTokens} maxTokens={200_000}>\n      <AgentContextTrigger variant=\"outline\" />\n      <AgentContextContent>\n        <AgentContextHeader label=\"Session context\" />\n        <AgentContextBody>\n          <AgentContextRow\n            label=\"System prompt\"\n            tokens={4_200}\n            indicator={<span className=\"size-2 shrink-0 rounded-full bg-chart-1\" aria-hidden=\"true\" />}\n          />\n          <AgentContextRow\n            label=\"Attached files\"\n            tokens={compacted ? 12_000 : 68_500}\n            indicator={<span className=\"size-2 shrink-0 rounded-full bg-chart-2\" aria-hidden=\"true\" />}\n          />\n          <AgentContextRow\n            label=\"Tool outputs\"\n            tokens={compacted ? 6_400 : 49_200}\n            indicator={<span className=\"size-2 shrink-0 rounded-full bg-chart-3\" aria-hidden=\"true\" />}\n          />\n          <AgentContextRow\n            label=\"Conversation\"\n            tokens={compacted ? 11_600 : 36_500}\n            indicator={<span className=\"size-2 shrink-0 rounded-full bg-chart-4\" aria-hidden=\"true\" />}\n          />\n        </AgentContextBody>\n        <AgentContextFooter>\n          <span className=\"text-muted-foreground\">\n            {compacted ? \"History compacted\" : \"Near 80% threshold\"}\n          </span>\n          <Button\n            variant=\"secondary\"\n            size=\"xs\"\n            onClick={() => setCompacted((prev) => !prev)}\n          >\n            {compacted ? \"Restore\" : \"Compact\"}\n          </Button>\n        </AgentContextFooter>\n      </AgentContextContent>\n    </AgentContext>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/agent-context-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Agents",
+    "hidden": true,
+    "variantOf": "agent-context",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "radio-3",
+  "title": "Radio 3",
+  "description": "Controlled variant of Radio.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/radio.json",
+    "https://paneui.dev/r/label.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/radio/controlled.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { Label } from \"@/registry/web/ui/label\"\nimport { Radio, RadioGroup } from \"@/registry/web/ui/radio\"\n\nconst speeds = [\n  { value: \"standard\", label: \"Standard\", eta: \"Arrives Thursday\" },\n  { value: \"express\", label: \"Express\", eta: \"Arrives tomorrow\" },\n  { value: \"pickup\", label: \"Store pickup\", eta: \"Ready in 2 hours\" },\n]\n\nexport default function RadioControlled() {\n  const [speed, setSpeed] = React.useState(\"standard\")\n  const chosen = speeds.find((s) => s.value === speed)\n\n  return (\n    <div className=\"flex flex-col gap-4\">\n      <RadioGroup value={speed} onValueChange={(value) => setSpeed(value as string)} aria-label=\"Delivery speed\">\n        {speeds.map((s) => (\n          <Label key={s.value} className=\"gap-3 font-normal\">\n            <Radio value={s.value} />\n            {s.label}\n          </Label>\n        ))}\n      </RadioGroup>\n      <p className=\"text-xs text-muted-foreground\">{chosen?.eta}</p>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/radio-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "radio",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

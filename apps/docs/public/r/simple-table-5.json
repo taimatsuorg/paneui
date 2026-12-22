@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "simple-table-5",
+  "title": "Simple Table 5",
+  "description": "Comparisons variant of Simple Table.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://paneui.dev/r/simple-table.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/simple-table/comparison.tsx",
+      "content": "import {\n  SimpleTable,\n  SimpleTableBody,\n  SimpleTableCell,\n  SimpleTableHead,\n  SimpleTableHeader,\n  SimpleTableRow,\n} from \"@/registry/web/ui/simple-table\"\n\nconst plans = [\n  { name: \"Free\", price: \"$0\", seats: \"1\", storage: \"5 GB\", sites: \"3\", support: \"Community\" },\n  { name: \"Plus\", price: \"$11 USD / mo\", seats: \"5\", storage: \"100 GB\", sites: \"Unlimited\", support: \"Email\" },\n  { name: \"Team\", price: \"$29 USD / mo\", seats: \"20\", storage: \"1 TB\", sites: \"Unlimited\", support: \"Priority\" },\n]\n\nexport default function SimpleTableComparison() {\n  return (\n    <SimpleTable containerClassName=\"w-full max-w-2xl\">\n      <SimpleTableHeader>\n        <SimpleTableRow>\n          <SimpleTableHead>Plan</SimpleTableHead>\n          <SimpleTableHead>Price</SimpleTableHead>\n          <SimpleTableHead align=\"right\">Seats</SimpleTableHead>\n          <SimpleTableHead>Storage</SimpleTableHead>\n          <SimpleTableHead>Sites</SimpleTableHead>\n          <SimpleTableHead>Support</SimpleTableHead>\n        </SimpleTableRow>\n      </SimpleTableHeader>\n      <SimpleTableBody>\n        {plans.map((p) => (\n          <SimpleTableRow key={p.name}>\n            <SimpleTableCell>{p.name}</SimpleTableCell>\n            <SimpleTableCell>{p.price}</SimpleTableCell>\n            <SimpleTableCell variant=\"numeric\" align=\"right\">\n              {p.seats}\n            </SimpleTableCell>\n            <SimpleTableCell>{p.storage}</SimpleTableCell>\n            <SimpleTableCell>{p.sites}</SimpleTableCell>\n            <SimpleTableCell>{p.support}</SimpleTableCell>\n          </SimpleTableRow>\n        ))}\n      </SimpleTableBody>\n    </SimpleTable>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/simple-table-5.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Data",
+    "hidden": true,
+    "variantOf": "simple-table",
+    "variant": 5
+  },
+  "type": "registry:block"
+}

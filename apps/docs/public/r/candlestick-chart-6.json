@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "candlestick-chart-6",
+  "title": "Candlestick Chart 6",
+  "description": "Volume Ratio variant of Candlestick Chart.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/candlestick-chart.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/candlestick-chart/volume-ratio.tsx",
+      "content": "\"use client\";\n\nimport { CandlestickChart, generateCandles } from \"@/registry/web/ui/candlestick-chart\"\n\nconst CANDLES = generateCandles(90, { seed: 33, start: 54.1, volatility: 0.009 })\n\nexport default function CandlestickChartVolumeRatio() {\n  return <CandlestickChart candles={CANDLES} label=\"Ninety one-minute candles\" volumeRatio={0.35} height={320} className=\"max-w-2xl\" />\n}\n",
+      "type": "registry:component",
+      "target": "components/candlestick-chart-6.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Charts",
+    "group": "Trends",
+    "hidden": true,
+    "variantOf": "candlestick-chart",
+    "variant": 6
+  },
+  "type": "registry:block"
+}

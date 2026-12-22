@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "drawer-3",
+  "title": "Drawer 3",
+  "description": "Controlled variant of Drawer.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/drawer.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/drawer/controlled.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { Button } from \"@/registry/web/ui/button\"\nimport {\n  Drawer,\n  DrawerBody,\n  DrawerContent,\n  DrawerDescription,\n  DrawerFooter,\n  DrawerHeader,\n  DrawerTitle,\n} from \"@/registry/web/ui/drawer\"\n\nexport default function DrawerControlled() {\n  const [open, setOpen] = React.useState(false)\n  const [archived, setArchived] = React.useState(0)\n\n  return (\n    <div className=\"flex flex-col items-center gap-2\">\n      <Button variant=\"secondary\" onClick={() => setOpen(true)}>\n        Review 3 old threads\n      </Button>\n      <p className=\"text-xs text-muted-foreground tabular-nums\">{archived} archived</p>\n      <Drawer open={open} onOpenChange={setOpen}>\n        <DrawerContent>\n          <DrawerHeader>\n            <DrawerTitle>Archive old threads?</DrawerTitle>\n            <DrawerDescription>3 threads have had no replies for 30 days.</DrawerDescription>\n          </DrawerHeader>\n          <DrawerBody className=\"text-muted-foreground\">\n            Archived threads stay searchable and come back when someone replies.\n          </DrawerBody>\n          <DrawerFooter>\n            <Button variant=\"ghost\" onClick={() => setOpen(false)}>\n              Not now\n            </Button>\n            <Button\n              onClick={() => {\n                setArchived((n) => n + 3)\n                setOpen(false)\n              }}\n            >\n              Archive\n            </Button>\n          </DrawerFooter>\n        </DrawerContent>\n      </Drawer>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/drawer-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Overlays",
+    "hidden": true,
+    "variantOf": "drawer",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sidebar-nav-5",
+  "title": "Sidebar Nav 5",
+  "description": "Badges variant of Sidebar Nav.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/sidebar-nav.json",
+    "https://paneui.dev/r/badge.json",
+    "https://paneui.dev/r/locale-provider.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/sidebar-nav/badges.tsx",
+      "content": "\"use client\";\n\nimport { useT } from \"@/lib/variant-locale\"\nimport { CloudIcon, HomeIcon, PaletteIcon, PlugIcon, SettingsIcon } from \"lucide-react\"\nimport { Badge } from \"@/registry/web/ui/badge\"\nimport { SidebarNav, SidebarNavContent, SidebarNavLink, SidebarNavList, SidebarNavSection } from \"@/registry/web/ui/sidebar-nav\"\n\nexport default function SidebarNavBadges() {\n  const t = useT()\n  const fresh = (\n    <Badge variant=\"primary\" size=\"sm\">\n      {t({ en: \"New\", zh: \"新\" })}\n    </Badge>\n  )\n  return (\n    <div className=\"flex h-96 w-60 flex-col overflow-hidden rounded-compact bg-background shadow-raised\">\n      <SidebarNav>\n        <SidebarNavContent aria-label={t({ en: \"Guide\", zh: \"指南\" })} className=\"pt-3\">\n          <SidebarNavList>\n            <SidebarNavLink href=\"#\" icon={<HomeIcon />}>\n              {t({ en: \"Introduction\", zh: \"介绍\" })}\n            </SidebarNavLink>\n          </SidebarNavList>\n          <SidebarNavSection label={t({ en: \"Guide\", zh: \"指南\" })} badge={fresh}>\n            <SidebarNavSection level=\"label\" label={t({ en: \"Write\", zh: \"写作\" })}>\n              <SidebarNavList>\n                <SidebarNavLink href=\"#\" icon={<PaletteIcon />} active>\n                  {t({ en: \"Theming\", zh: \"主题\" })}\n                </SidebarNavLink>\n                <SidebarNavLink href=\"#\" icon={<PlugIcon />} badge={fresh}>\n                  {t({ en: \"Plugins\", zh: \"插件\" })}\n                </SidebarNavLink>\n              </SidebarNavList>\n            </SidebarNavSection>\n            <SidebarNavSection level=\"label\" label={t({ en: \"Ship\", zh: \"发布\" })} badge={fresh}>\n              <SidebarNavList>\n                <SidebarNavLink href=\"#\" icon={<SettingsIcon />}>\n                  {t({ en: \"Configuration\", zh: \"配置\" })}\n                </SidebarNavLink>\n                <SidebarNavLink href=\"#\" icon={<CloudIcon />}>\n                  {t({ en: \"Deploying\", zh: \"部署\" })}\n                </SidebarNavLink>\n              </SidebarNavList>\n            </SidebarNavSection>\n            <SidebarNavSection level=\"group\" label={t({ en: \"Recipes\", zh: \"示例\" })} badge={fresh}>\n              <SidebarNavList>\n                <SidebarNavLink href=\"#\">{t({ en: \"Search\", zh: \"搜索\" })}</SidebarNavLink>\n                <SidebarNavLink href=\"#\">{t({ en: \"Math\", zh: \"公式\" })}</SidebarNavLink>\n              </SidebarNavList>\n            </SidebarNavSection>\n          </SidebarNavSection>\n        </SidebarNavContent>\n      </SidebarNav>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/sidebar-nav-5.tsx"
+    },
+    {
+      "path": "registry/web/variant-locale.tsx",
+      "content": "\"use client\";\n\nimport type * as React from \"react\"\nimport { useLocale } from \"@/registry/web/ui/locale-provider\"\n\ntype Localized = { en: React.ReactNode; zh: React.ReactNode }\n\n/** Minimal docs-locale adapter shipped only with variants that need it. */\nexport function useT() {\n  const { locale } = useLocale()\n  return (text: Localized) => (locale === \"zh-CN\" ? text.zh : text.en)\n}\n\nexport function T({ en, zh }: { en: React.ReactNode; zh: React.ReactNode }) {\n  return <>{useT()({ en, zh })}</>\n}\n",
+      "type": "registry:component",
+      "target": "lib/variant-locale.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Layout & Navigation",
+    "hidden": true,
+    "variantOf": "sidebar-nav",
+    "variant": 5
+  },
+  "type": "registry:block"
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "scroll-area-2",
+  "title": "Scroll Area 2",
+  "description": "Both Axes variant of Scroll Area.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/scroll-area.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/scroll-area/both.tsx",
+      "content": "import { ScrollArea } from \"@/registry/web/ui/scroll-area\"\n\nconst HOURS = Array.from({ length: 24 }, (_, h) => `${String(h).padStart(2, \"0\")}:00`)\nconst ROOMS = [\"Atlas\", \"Birch\", \"Cedar\", \"Delta\", \"Elm\", \"Fjord\", \"Grove\", \"Harbor\"]\n\nexport default function ScrollAreaBoth() {\n  return (\n    <ScrollArea orientation=\"both\" className=\"h-72 w-full max-w-md rounded-compact bg-card shadow-raised\">\n      <div className=\"grid w-max grid-cols-[4rem_repeat(8,8rem)] text-sm\">\n        <div />\n        {ROOMS.map((room) => (\n          <div key={room} className=\"px-3 py-2 font-medium text-foreground\">\n            {room}\n          </div>\n        ))}\n        {HOURS.map((hour, h) => (\n          <div key={hour} className=\"contents\">\n            <div className=\"px-3 py-2 text-xs text-muted-foreground tabular-nums\">{hour}</div>\n            {ROOMS.map((room, r) => (\n              <div key={room} className=\"px-3 py-2 text-muted-foreground\">\n                {(h + r) % 5 === 0 ? \"Booked\" : \"Free\"}\n              </div>\n            ))}\n          </div>\n        ))}\n      </div>\n    </ScrollArea>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/scroll-area-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Layout & Navigation",
+    "hidden": true,
+    "variantOf": "scroll-area",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

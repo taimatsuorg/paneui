@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "command-copy-3",
+  "title": "Command Copy 3",
+  "description": "Floating variant of Command Copy.",
+  "dependencies": [
+    "class-variance-authority",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/command-copy.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/command-copy/floating.tsx",
+      "content": "import { CommandCopy } from \"@/registry/web/ui/command-copy\"\n\nexport default function CommandCopyFloating() {\n  return (\n    <div className=\"flex w-full max-w-xl justify-center rounded-panel bg-primary/12 px-6 py-10\">\n      <CommandCopy command=\"npx @taimatsu/paneui@latest init\" variant=\"floating\" />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/command-copy-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Text & Motion",
+    "hidden": true,
+    "variantOf": "command-copy",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "media-bar-4",
+  "title": "Media Bar 4",
+  "description": "Block Being Read variant of Media Bar.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/media-bar.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/media-bar/speaking.tsx",
+      "content": "\"use client\";\n\nexport default function MediaBarSpeaking() {\n  return (\n    <div className=\"flex max-w-md flex-col gap-3 text-sm\">\n      <p>Blocks before and after stay as they are.</p>\n      <p data-speaking=\"\">The block being read takes the accent fill and a soft ring.</p>\n      <p>Set the attribute yourself or call markSpeaking with the element.</p>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/media-bar-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Overlays",
+    "hidden": true,
+    "variantOf": "media-bar",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

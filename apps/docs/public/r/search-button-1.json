@@ -1,0 +1,38 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "search-button-1",
+  "title": "Search Button 1",
+  "description": "Default variant of Search Button.",
+  "dependencies": [
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/search-button.json",
+    "https://paneui.dev/r/dialog.json",
+    "https://paneui.dev/r/input.json",
+    "https://paneui.dev/r/locale-provider.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/search-button-demo.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\nimport { SearchButton } from \"@/registry/web/ui/search-button\"\nimport { Dialog, DialogContent, DialogHeader, DialogTitle } from \"@/registry/web/ui/dialog\"\nimport { Input } from \"@/registry/web/ui/input\"\nimport { useT } from \"@/lib/variant-locale\"\n\nexport default function SearchButtonDemo() {\n  const [open, setOpen] = React.useState(false)\n  const t = useT()\n  const label = t({ en: \"Search documentation\", zh: \"搜索文档\" })\n  return <>\n    <SearchButton label={label} onClick={() => setOpen(true)} />\n    <Dialog open={open} onOpenChange={setOpen}>\n      <DialogContent><DialogHeader><DialogTitle>{label}</DialogTitle></DialogHeader><Input aria-label={label} placeholder={label} /></DialogContent>\n    </Dialog>\n  </>\n}\n",
+      "type": "registry:component",
+      "target": "components/search-button-1.tsx"
+    },
+    {
+      "path": "registry/web/variant-locale.tsx",
+      "content": "\"use client\";\n\nimport type * as React from \"react\"\nimport { useLocale } from \"@/registry/web/ui/locale-provider\"\n\ntype Localized = { en: React.ReactNode; zh: React.ReactNode }\n\n/** Minimal docs-locale adapter shipped only with variants that need it. */\nexport function useT() {\n  const { locale } = useLocale()\n  return (text: Localized) => (locale === \"zh-CN\" ? text.zh : text.en)\n}\n\nexport function T({ en, zh }: { en: React.ReactNode; zh: React.ReactNode }) {\n  return <>{useT()({ en, zh })}</>\n}\n",
+      "type": "registry:component",
+      "target": "lib/variant-locale.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Layout & Navigation",
+    "hidden": true,
+    "variantOf": "search-button",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

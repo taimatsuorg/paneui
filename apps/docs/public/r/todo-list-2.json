@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "todo-list-2",
+  "title": "Todo List 2",
+  "description": "Statuses variant of Todo List.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/todo-list.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/todo-list/statuses.tsx",
+      "content": "import { TodoList, type TodoItem } from \"@/registry/web/ui/todo-list\"\n\nconst ITEMS: TodoItem[] = [\n  { id: \"1\", title: \"Export last month’s receipts\", status: \"done\", meta: \"42 files\" },\n  { id: \"2\", title: \"Match receipts to card charges\", status: \"failed\", meta: \"3 unmatched\", detail: \"Two Grab rides and one Apple charge\" },\n  { id: \"3\", title: \"Fill in the expense report\", status: \"in-progress\", detail: \"Page 2 of 3\" },\n  { id: \"4\", title: \"Send to finance for approval\", status: \"pending\" },\n]\n\nexport default function TodoListStatuses() {\n  return <TodoList items={ITEMS} title=\"October expenses\" className=\"max-w-sm\" />\n}\n",
+      "type": "registry:component",
+      "target": "components/todo-list-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Agents",
+    "hidden": true,
+    "variantOf": "todo-list",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

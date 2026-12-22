@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "bottom-sheet-3",
+  "title": "Bottom Sheet 3",
+  "description": "Controlled Snap variant of Bottom Sheet.",
+  "dependencies": [
+    "@base-ui/react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/bottom-sheet.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/bottom-sheet/controlled-snap.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { Button } from \"@/registry/web/ui/button\"\nimport {\n  BottomSheet,\n  BottomSheetBody,\n  BottomSheetContent,\n  BottomSheetHeader,\n  BottomSheetTitle,\n  BottomSheetTrigger,\n} from \"@/registry/web/ui/bottom-sheet\"\n\nconst SNAPS = [0.3, 0.6, 0.9]\nconst names = [\"Peek\", \"Half\", \"Full\"]\n\nexport default function BottomSheetControlledSnap() {\n  const [snap, setSnap] = React.useState(0)\n\n  return (\n    <BottomSheet snapPoints={SNAPS} snap={snap} onSnapChange={setSnap}>\n      <BottomSheetTrigger render={<Button variant=\"secondary\" />}>Nearby stations</BottomSheetTrigger>\n      <BottomSheetContent>\n        <BottomSheetHeader>\n          <BottomSheetTitle>3 stations within 500 m</BottomSheetTitle>\n        </BottomSheetHeader>\n        <BottomSheetBody className=\"flex flex-col gap-4\">\n          <div className=\"flex gap-2\">\n            {names.map((name, i) => (\n              <Button key={name} size=\"sm\" variant={snap === i ? \"default\" : \"secondary\"} onClick={() => setSnap(i)}>\n                {name}\n              </Button>\n            ))}\n          </div>\n          <p className=\"text-muted-foreground\">\n            Drag the handle or press a button; both update the same snap index.\n          </p>\n        </BottomSheetBody>\n      </BottomSheetContent>\n    </BottomSheet>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/bottom-sheet-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Overlays",
+    "hidden": true,
+    "variantOf": "bottom-sheet",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

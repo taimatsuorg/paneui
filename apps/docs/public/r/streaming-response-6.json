@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "streaming-response-6",
+  "title": "Streaming Response 6",
+  "description": "Sources Open, No Actions variant of Streaming Response.",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/streaming-response.json",
+    "https://paneui.dev/r/citations.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/streaming-response/sources-open.tsx",
+      "content": "import type { CitationSource } from \"@/registry/web/ui/citations\"\nimport { StreamingResponse } from \"@/registry/web/ui/streaming-response\"\n\nconst SOURCES: CitationSource[] = [\n  { id: \"hko\", title: \"9-day weather forecast\", domain: \"hko.gov.hk\" },\n  { id: \"afcd\", title: \"Dragon’s Back trail guide\", domain: \"afcd.gov.hk\" },\n]\n\nexport default function StreamingResponseSourcesOpen() {\n  return (\n    <StreamingResponse\n      text=\"Saturday looks dry with a high of 26°C [1], so Dragon’s Back is a good pick: about 8.5 km and three hours [2].\"\n      status=\"complete\"\n      sources={SOURCES}\n      defaultSourcesOpen\n      showActions={false}\n      className=\"max-w-lg\"\n    />\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/streaming-response-6.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Chat & Messaging",
+    "hidden": true,
+    "variantOf": "streaming-response",
+    "variant": 6
+  },
+  "type": "registry:block"
+}

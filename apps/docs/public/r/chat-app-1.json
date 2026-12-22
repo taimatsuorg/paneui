@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chat-app-1",
+  "title": "Chat App 1",
+  "description": "Default variant of Chat App.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/chat-app.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/chat-app-demo.tsx",
+      "content": "import { ChatApp } from \"@/registry/web/blocks/chat-app/chat-app\"\n\nexport default function ChatAppDemo() {\n  return (\n    <div className=\"h-160 w-full\">\n      <ChatApp searchHotkey={null} autoPlayPrompt=\"Plan a Kyoto trip in November\" />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/chat-app-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Chat & Messaging",
+    "hidden": true,
+    "variantOf": "chat-app",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

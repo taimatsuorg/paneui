@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "outline-5",
+  "title": "Outline 5",
+  "description": "RTL variant of Outline.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/outline.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/outline/rtl.tsx",
+      "content": "import { DirectionProvider } from \"@base-ui/react/direction-provider\"\n\nimport { Outline, type OutlineItem } from \"@/registry/web/ui/outline\"\n\nconst items: OutlineItem[] = [\n  { id: \"outline-rtl-install\", title: \"التثبيت\", depth: 2 },\n  { id: \"outline-rtl-usage\", title: \"الاستخدام\", depth: 2 },\n  { id: \"outline-rtl-props\", title: \"الخصائص\", depth: 3 },\n  { id: \"outline-rtl-a11y\", title: \"إمكانية الوصول\", depth: 2 },\n]\n\nexport default function OutlineRtl() {\n  return (\n    <DirectionProvider direction=\"rtl\">\n      <div dir=\"rtl\">\n        <Outline items={items} title=\"في هذه الصفحة\" backToTop={false} maxHeight=\"16rem\" className=\"w-56\" />\n      </div>\n    </DirectionProvider>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/outline-5.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Layout & Navigation",
+    "hidden": true,
+    "variantOf": "outline",
+    "variant": 5
+  },
+  "type": "registry:block"
+}

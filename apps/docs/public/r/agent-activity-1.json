@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "agent-activity-1",
+  "title": "Agent Activity 1",
+  "description": "Default variant of Agent Activity.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/agent-activity.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/agent-activity-demo.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { AgentActivity, type AgentActivityItem } from \"@/registry/web/ui/agent-activity\"\nimport { Button } from \"@/registry/web/ui/button\"\n\nconst FINAL: AgentActivityItem[] = [\n  {\n    id: \"r1\",\n    type: \"reasoning\",\n    duration: 3,\n    text: \"The user wants Q3 churn by plan. I should check the warehouse schema first, then confirm how cancellations are recorded.\",\n  },\n  {\n    id: \"s1\",\n    type: \"search\",\n    query: \"stripe subscription cancel_at_period_end churn definition\",\n    results: [\n      { id: \"s1a\", title: \"Subscriptions\", url: \"https://docs.stripe.com/billing/subscriptions/cancel\", domain: \"docs.stripe.com\" },\n      { id: \"s1b\", title: \"Measuring churn\", url: \"https://www.chartmogul.com/blog/churn\", domain: \"chartmogul.com\" },\n    ],\n  },\n  {\n    id: \"s2\",\n    type: \"search\",\n    query: \"dbt incremental model late-arriving events\",\n    results: [{ id: \"s2a\", title: \"Incremental models\", url: \"https://docs.getdbt.com/docs/build/incremental-models\", domain: \"docs.getdbt.com\" }],\n  },\n  { id: \"t1\", type: \"tool\", action: \"read\", target: \"models/marts/fct_subscriptions.sql\" },\n  { id: \"t2\", type: \"tool\", action: \"run\", target: \"dbt run --select fct_churn\", detail: \"Built 1 model in 4.2s\" },\n  { id: \"t3\", type: \"tool\", action: \"edit\", target: \"models/marts/fct_churn.sql\", additions: 18, deletions: 4 },\n  { id: \"p1\", type: \"step\", label: \"Compute churn by plan\" },\n  { id: \"p2\", type: \"step\", label: \"Draft summary for the team\" },\n]\n\nexport default function AgentActivityDemo() {\n  const [count, setCount] = React.useState(1)\n  const [run, setRun] = React.useState(0)\n  const done = count > FINAL.length\n\n  React.useEffect(() => {\n    setCount(1)\n    let n = 1\n    const id = window.setInterval(() => {\n      n += 1\n      setCount(n)\n      if (n > FINAL.length) window.clearInterval(id)\n    }, 1100)\n    return () => window.clearInterval(id)\n  }, [run])\n\n  // Visible items: earlier ones are complete, the newest is live.\n  const items = FINAL.slice(0, Math.min(count, FINAL.length)).map((item, i, arr): AgentActivityItem => {\n    const live = !done && i === arr.length - 1\n    if (item.type === \"search\" && live) return { ...item, status: \"active\", results: [] }\n    if (item.type === \"reasoning\") return live ? { ...item, status: \"active\" } : item\n    return { ...item, status: live ? \"active\" : \"complete\" }\n  })\n\n  return (\n    <div className=\"flex w-full max-w-md flex-col gap-3\">\n      <AgentActivity items={items} status={done ? \"complete\" : \"working\"} />\n      {done ? (\n        <Button size=\"sm\" variant=\"secondary\" className=\"self-start\" onClick={() => setRun((r) => r + 1)}>\n          Replay run\n        </Button>\n      ) : null}\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/agent-activity-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Agents",
+    "hidden": true,
+    "variantOf": "agent-activity",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

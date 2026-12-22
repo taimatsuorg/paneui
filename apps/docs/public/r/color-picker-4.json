@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "color-picker-4",
+  "title": "Color Picker 4",
+  "description": "Change vs Commit variant of Color Picker.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/color-picker.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/color-picker/commit.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport {\n  ColorPicker,\n  ColorPickerArea,\n  ColorPickerContent,\n  ColorPickerHue,\n  ColorPickerTrigger,\n} from \"@/registry/web/ui/color-picker\"\n\nexport default function ColorPickerCommit() {\n  const [live, setLive] = React.useState(\"#16a34a\")\n  const [saved, setSaved] = React.useState(\"#16a34a\")\n  const [saves, setSaves] = React.useState(0)\n\n  return (\n    <div className=\"flex flex-col items-center gap-3\">\n      <ColorPicker\n        defaultValue={saved}\n        onValueChange={setLive}\n        onValueCommit={(hex) => {\n          setSaved(hex)\n          setSaves((n) => n + 1)\n        }}\n      >\n        <ColorPickerTrigger />\n        <ColorPickerContent>\n          <ColorPickerArea />\n          <ColorPickerHue />\n        </ColorPickerContent>\n      </ColorPicker>\n      <dl className=\"grid grid-cols-2 gap-x-4 gap-y-1 font-mono text-xs tabular-nums\">\n        <dt className=\"text-muted-foreground\">onValueChange</dt>\n        <dd className=\"uppercase\">{live}</dd>\n        <dt className=\"text-muted-foreground\">onValueCommit</dt>\n        <dd className=\"uppercase\">\n          {saved} · {saves} saves\n        </dd>\n      </dl>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/color-picker-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "color-picker",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

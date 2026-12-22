@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "alert-7",
+  "title": "Alert 7",
+  "description": "Small variant of Alert.",
+  "dependencies": [
+    "class-variance-authority",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/alert.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/alert/small.tsx",
+      "content": "import { Alert, AlertContent, AlertDescription, AlertIcon, AlertTitle } from \"@/registry/web/ui/alert\"\n\nexport default function AlertSmall() {\n  return (\n    <div className=\"flex w-full max-w-md flex-col gap-2\">\n      <Alert size=\"sm\" variant=\"info\">\n        <AlertIcon />\n        <AlertContent>\n          <AlertTitle>Sync paused</AlertTitle>\n          <AlertDescription>Resumes when you are back online.</AlertDescription>\n        </AlertContent>\n      </Alert>\n      <Alert size=\"sm\" variant=\"warning\">\n        <AlertIcon />\n        <AlertContent>\n          <AlertTitle>Card expires in 5 days</AlertTitle>\n        </AlertContent>\n      </Alert>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/alert-7.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Display",
+    "hidden": true,
+    "variantOf": "alert",
+    "variant": 7
+  },
+  "type": "registry:block"
+}

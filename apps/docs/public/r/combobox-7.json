@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "combobox-7",
+  "title": "Combobox 7",
+  "description": "RTL variant of Combobox.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/combobox.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/combobox/rtl.tsx",
+      "content": "\"use client\";\n\nimport { DirectionProvider } from \"@base-ui/react/direction-provider\"\nimport {\n  Combobox,\n  ComboboxContent,\n  ComboboxEmpty,\n  ComboboxInput,\n  ComboboxItem,\n  ComboboxList,\n} from \"@/registry/web/ui/combobox\"\n\nconst cities = [\"القاهرة\", \"دبي\", \"الرياض\", \"عمّان\", \"بيروت\", \"الدار البيضاء\", \"تونس\"]\n\nexport default function ComboboxRtl() {\n  return (\n    <DirectionProvider direction=\"rtl\">\n      <div dir=\"rtl\" className=\"w-64\">\n        <Combobox items={cities}>\n          <ComboboxInput placeholder=\"ابحث عن مدينة\" aria-label=\"المدينة\" />\n          <ComboboxContent>\n            <ComboboxEmpty>لا توجد نتائج.</ComboboxEmpty>\n            <ComboboxList>\n              {(city: string) => (\n                <ComboboxItem key={city} value={city}>\n                  {city}\n                </ComboboxItem>\n              )}\n            </ComboboxList>\n          </ComboboxContent>\n        </Combobox>\n      </div>\n    </DirectionProvider>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/combobox-7.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "combobox",
+    "variant": 7
+  },
+  "type": "registry:block"
+}

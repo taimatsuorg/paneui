@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "funnel-chart-3",
+  "title": "Funnel Chart 3",
+  "description": "Horizontal variant of Funnel Chart.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/funnel-chart.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/funnel-chart/horizontal.tsx",
+      "content": "\"use client\";\n\nimport { FunnelChart } from \"@/registry/web/ui/funnel-chart\"\n\nconst stages = [\n  { id: \"cart\", label: \"Added to cart\", value: 9820 },\n  { id: \"checkout\", label: \"Checkout\", value: 5140 },\n  { id: \"shipping\", label: \"Shipping\", value: 4320 },\n  { id: \"payment\", label: \"Payment\", value: 3610 },\n  { id: \"complete\", label: \"Order placed\", value: 3290 },\n]\n\nexport default function FunnelChartHorizontal() {\n  return (\n    <div className=\"w-full max-w-2xl\">\n      <FunnelChart stages={stages} direction=\"horizontal\" size={160} gap={6} unit=\"sessions\" label=\"Checkout funnel\" />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/funnel-chart-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Charts",
+    "group": "Distribution",
+    "hidden": true,
+    "variantOf": "funnel-chart",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

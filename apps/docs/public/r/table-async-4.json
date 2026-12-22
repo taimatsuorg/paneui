@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "table-async-4",
+  "title": "Table Async 4",
+  "description": "useAsyncPages variant of Table Async.",
+  "dependencies": [
+    "@base-ui/react",
+    "@tanstack/react-virtual",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/table-async.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/table-async/use-async-pages.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { Button } from \"@/registry/web/ui/button\"\nimport { type AsyncPage, useAsyncPages } from \"@/registry/web/ui/table-async\"\n\nconst NAMES = [\"Ava\", \"Kenji\", \"Lena\", \"Mateo\", \"Priya\", \"Noah\", \"Yuki\", \"Omar\", \"Chloe\", \"Ravi\", \"Sofia\", \"Wei\"]\n\nasync function loadPage(page: number): Promise<AsyncPage<string>> {\n  await new Promise((r) => setTimeout(r, 500))\n  return { rows: NAMES.slice(page * 4, page * 4 + 4), hasMore: page < 2 }\n}\n\nexport default function TableAsyncUseAsyncPages() {\n  const { rows, status, pages, loadMore, reload } = useAsyncPages(loadPage)\n  return (\n    <div className=\"flex w-full max-w-xs flex-col gap-3 rounded-compact bg-card p-4 shadow-raised\">\n      <ul className=\"flex flex-col gap-1 text-sm\">\n        {rows.map((name) => (\n          <li key={name}>{name}</li>\n        ))}\n      </ul>\n      <p className=\"text-xs text-muted-foreground tabular-nums\">\n        {pages} pages · {status}\n      </p>\n      <div className=\"flex gap-2\">\n        <Button size=\"sm\" variant=\"secondary\" onClick={loadMore} disabled={status !== \"idle\"}>\n          {status === \"loading\" ? \"Loading…\" : \"Load more\"}\n        </Button>\n        <Button size=\"sm\" variant=\"ghost\" onClick={reload}>\n          Reload\n        </Button>\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/table-async-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Data",
+    "hidden": true,
+    "variantOf": "table-async",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

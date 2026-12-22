@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "candlestick-chart-5",
+  "title": "Candlestick Chart 5",
+  "description": "Last Price variant of Candlestick Chart.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/candlestick-chart.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/candlestick-chart/last-price.tsx",
+      "content": "\"use client\";\n\nimport { CandlestickChart, generateCandles } from \"@/registry/web/ui/candlestick-chart\"\n\nconst CANDLES = generateCandles(32, { seed: 15, start: 228.4 })\nconst AFTER_HOURS = CANDLES[CANDLES.length - 1].close * 0.988\n\nexport default function CandlestickChartLastPrice() {\n  return (\n    <div className=\"flex w-full max-w-2xl flex-col gap-2\">\n      <CandlestickChart candles={CANDLES} label=\"AAPL with after-hours quote\" lastPrice={AFTER_HOURS} height={280} />\n      <p className=\"text-xs text-muted-foreground tabular-nums\">After hours: {AFTER_HOURS.toFixed(2)}</p>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/candlestick-chart-5.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Charts",
+    "group": "Trends",
+    "hidden": true,
+    "variantOf": "candlestick-chart",
+    "variant": 5
+  },
+  "type": "registry:block"
+}

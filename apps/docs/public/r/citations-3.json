@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "citations-3",
+  "title": "Citations 3",
+  "description": "File Sources variant of Citations.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/citations.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/citations/file-sources.tsx",
+      "content": "import { CalendarDaysIcon, FileIcon, InboxIcon } from \"lucide-react\"\nimport { Citation, CitationGroup, Citations, type CitationSource } from \"@/registry/web/ui/citations\"\n\nconst SOURCES: CitationSource[] = [\n  { id: \"lease\", title: \"Lease agreement 2025.pdf\", icon: <FileIcon />, snippet: \"Either party may terminate with 60 days’ written notice.\", meta: \"Page 4\" },\n  { id: \"email\", title: \"Re: Renewal terms\", icon: <InboxIcon />, snippet: \"Happy to renew at the current rate if you sign by November 30.\", meta: \"From the landlord · Oct 2\" },\n  { id: \"calendar\", title: \"Lease ends\", icon: <CalendarDaysIcon />, snippet: \"All-day event · Jan 31, 2027\" },\n]\n\nexport default function CitationsFileSources() {\n  return (\n    <CitationGroup sources={SOURCES}>\n      <div className=\"flex w-full max-w-lg flex-col gap-3\">\n        <p className=\"text-base leading-relaxed text-pretty\">\n          You need to give 60 days’ notice\n          <Citation sourceId=\"lease\" />, and the landlord will hold the current rent if you sign by November 30\n          <Citation sourceId=\"email\" />. The lease ends on January 31\n          <Citation sourceId=\"calendar\" />.\n        </p>\n        <Citations />\n      </div>\n    </CitationGroup>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/citations-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Agents",
+    "hidden": true,
+    "variantOf": "citations",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

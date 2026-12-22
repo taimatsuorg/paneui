@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "attachment-upload-1",
+  "title": "Attachment Upload 1",
+  "description": "Default variant of Attachment Upload.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/attachment-upload.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/attachment-upload-demo.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport {\n  AttachmentUpload,\n  type AttachmentItem,\n  type AttachmentUploadHandler,\n} from \"@/registry/web/blocks/attachment-upload/attachment-upload\"\n\nconst seed: AttachmentItem[] = [\n  { id: \"s-1\", kind: \"image\", name: \"patio-golden-hour.jpg\", size: 3_400_000, status: \"success\" },\n  { id: \"s-2\", kind: \"file\", name: \"lease-renewal-2027.pdf\", size: 1_250_000, status: \"uploading\" },\n  { id: \"s-3\", kind: \"image\", name: \"new-signage-mockup.png\", size: 2_100_000, status: \"uploading\" },\n  { id: \"s-4\", kind: \"link\", name: \"Permit application portal\", href: \"https://example.com/permits\" },\n  { id: \"s-5\", kind: \"file\", name: \"floorplan-v4.dwg\", size: 22_800_000, status: \"error\", error: \"Network lost at 61%\" },\n]\n\nexport default function AttachmentUploadDemo() {\n  const added = React.useRef(0)\n  const upload = React.useCallback<AttachmentUploadHandler>((item, { onProgress, signal }) => {\n    // Simulated: every third freshly added file fails once, so retry is easy to try.\n    const fresh = !item.id.startsWith(\"s-\") && item.progress === 0 && item.status !== \"error\"\n    if (fresh) added.current += 1\n    const fail = fresh && added.current % 3 === 0\n    const duration = Math.min(4000, 1400 + (item.size ?? 0) / 5000)\n    return new Promise<void>((resolve, reject) => {\n      const t0 = performance.now()\n      const id = window.setInterval(() => {\n        const t = (performance.now() - t0) / duration\n        if (fail && t > 0.5) {\n          window.clearInterval(id)\n          reject(new Error(\"Server rejected the chunk\"))\n        } else if (t >= 1) {\n          window.clearInterval(id)\n          resolve()\n        } else onProgress(100 * (1 - Math.pow(1 - t, 2.2)))\n      }, 80)\n      signal.addEventListener(\"abort\", () => window.clearInterval(id))\n    })\n  }, [])\n\n  return (\n    <AttachmentUpload\n      className=\"w-full max-w-md\"\n      defaultValue={seed}\n      upload={upload}\n      maxFiles={10}\n      maxFileSize={100 * 1024 * 1024}\n      label=\"Renovation files\"\n    />\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/attachment-upload-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Workspace & Files",
+    "hidden": true,
+    "variantOf": "attachment-upload",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

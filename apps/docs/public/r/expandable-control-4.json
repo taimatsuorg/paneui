@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "expandable-control-4",
+  "title": "Expandable Control 4",
+  "description": "Prevent Toggle variant of Expandable Control.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/expandable-control.json",
+    "https://paneui.dev/r/switch.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/expandable-control/prevent-toggle.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { BellIcon } from \"lucide-react\"\nimport { ExpandableButton } from \"@/registry/web/ui/expandable-control\"\nimport { Switch } from \"@/registry/web/ui/switch\"\n\nexport default function ExpandableControlPreventToggle() {\n  const [allowed, setAllowed] = React.useState(false)\n  return (\n    <div className=\"flex flex-col items-center gap-4\">\n      <ExpandableButton\n        icon={<BellIcon />}\n        label=\"Alerts paused\"\n        onClick={(event) => {\n          if (!allowed) event.preventDefault()\n        }}\n      />\n      <label className=\"flex items-center gap-2 text-sm\">\n        <Switch checked={allowed} onCheckedChange={setAllowed} />\n        Allow pausing alerts\n      </label>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/expandable-control-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "expandable-control",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

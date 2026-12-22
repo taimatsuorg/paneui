@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "empty-state-1",
+  "title": "Empty State 1",
+  "description": "Default variant of Empty State.",
+  "dependencies": [
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/empty-state.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/empty-state-demo.tsx",
+      "content": "import { InboxIcon, PlusIcon } from \"lucide-react\"\nimport { Button } from \"@/registry/web/ui/button\"\nimport {\n  EmptyState,\n  EmptyStateActions,\n  EmptyStateDescription,\n  EmptyStateIcon,\n  EmptyStateTitle,\n} from \"@/registry/web/ui/empty-state\"\n\nexport default function EmptyStateDemo() {\n  return (\n    <EmptyState variant=\"outline\" className=\"max-w-md\">\n      <EmptyStateIcon>\n        <InboxIcon />\n      </EmptyStateIcon>\n      <EmptyStateTitle>No invoices yet</EmptyStateTitle>\n      <EmptyStateDescription>Invoices appear here after the first successful charge.</EmptyStateDescription>\n      <EmptyStateActions>\n        <Button size=\"sm\">\n          <PlusIcon data-icon=\"inline-start\" />\n          Create invoice\n        </Button>\n        <Button size=\"sm\" variant=\"ghost\">\n          Learn more\n        </Button>\n      </EmptyStateActions>\n    </EmptyState>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/empty-state-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Display",
+    "hidden": true,
+    "variantOf": "empty-state",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

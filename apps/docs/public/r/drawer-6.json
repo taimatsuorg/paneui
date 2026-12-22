@@ -1,0 +1,33 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "drawer-6",
+  "title": "Drawer 6",
+  "description": "RTL variant of Drawer.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/drawer.json",
+    "https://paneui.dev/r/button.json",
+    "https://paneui.dev/r/label.json",
+    "https://paneui.dev/r/switch.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/drawer/rtl.tsx",
+      "content": "\"use client\";\n\nimport { DirectionProvider } from \"@base-ui/react/direction-provider\"\nimport { Button } from \"@/registry/web/ui/button\"\nimport {\n  Drawer,\n  DrawerBody,\n  DrawerClose,\n  DrawerContent,\n  DrawerDescription,\n  DrawerFooter,\n  DrawerHeader,\n  DrawerTitle,\n  DrawerTrigger,\n} from \"@/registry/web/ui/drawer\"\nimport { Label } from \"@/registry/web/ui/label\"\nimport { Switch } from \"@/registry/web/ui/switch\"\n\nconst settings = [\n  { label: \"الموافقة التلقائية تحت ٥٠ دولارًا\", on: true },\n  { label: \"ملخص يومي الساعة ٨:٠٠\", on: true },\n  { label: \"تنبيهات حالة الرحلات\", on: false },\n]\n\nexport default function DrawerRtl() {\n  return (\n    <DirectionProvider direction=\"rtl\">\n      <div dir=\"rtl\">\n        {/* In right-to-left the start edge is on the right. */}\n        <Drawer side=\"right\">\n          <DrawerTrigger render={<Button variant=\"secondary\" />}>فتح الإعدادات</DrawerTrigger>\n          <DrawerContent>\n            <DrawerHeader>\n              <DrawerTitle>إعدادات المساعد</DrawerTitle>\n              <DrawerDescription>اختر ما يمكن تنفيذه دون الرجوع إليك.</DrawerDescription>\n            </DrawerHeader>\n            <DrawerBody className=\"flex flex-col gap-4\">\n              {settings.map((s) => (\n                <Label key={s.label} className=\"justify-between gap-3\">\n                  {s.label}\n                  <Switch defaultChecked={s.on} />\n                </Label>\n              ))}\n            </DrawerBody>\n            <DrawerFooter>\n              <DrawerClose render={<Button variant=\"ghost\" />}>إلغاء</DrawerClose>\n              <DrawerClose render={<Button />}>حفظ</DrawerClose>\n            </DrawerFooter>\n          </DrawerContent>\n        </Drawer>\n      </div>\n    </DirectionProvider>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/drawer-6.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Overlays",
+    "hidden": true,
+    "variantOf": "drawer",
+    "variant": 6
+  },
+  "type": "registry:block"
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "message-bubble-2",
+  "title": "Message Bubble 2",
+  "description": "Tones variant of Message Bubble.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/message-bubble.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/message-bubble/tones.tsx",
+      "content": "import { MessageBubble } from \"@/registry/web/ui/message-bubble\"\n\nexport default function MessageBubbleTones() {\n  return (\n    <div className=\"flex w-full max-w-md flex-col gap-3\">\n      <MessageBubble tone=\"primary\" align=\"end\">\n        Book the 7:40 train to Kyoto\n      </MessageBubble>\n      <MessageBubble>Booked. Car 6, seat 12A, arriving 9:58.</MessageBubble>\n      <MessageBubble tone=\"muted\">Your ticket was added to Wallet.</MessageBubble>\n      <MessageBubble tone=\"outline\">Reminder set for 7:00.</MessageBubble>\n      <MessageBubble tone=\"destructive\">The card on file was declined.</MessageBubble>\n      <MessageBubble tone=\"ghost\">Anything else for the trip?</MessageBubble>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/message-bubble-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Chat & Messaging",
+    "hidden": true,
+    "variantOf": "message-bubble",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

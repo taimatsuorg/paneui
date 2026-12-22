@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "command-palette-1",
+  "title": "Command Palette 1",
+  "description": "Default variant of Command Palette.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/command-palette.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/command-palette-demo.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport {\n  CalendarIcon,\n  MessageCircleIcon,\n  CreditCardIcon,\n  HomeIcon,\n  MailIcon,\n  MoonIcon,\n  PlusIcon,\n  SearchIcon,\n  SettingsIcon,\n  SparklesIcon,\n  TrashIcon,\n  UserIcon,\n} from \"lucide-react\"\nimport { CommandPalette, type CommandPaletteItem } from \"@/registry/web/blocks/command-palette/command-palette\"\nimport { Button } from \"@/registry/web/ui/button\"\n\nexport default function CommandPaletteDemo() {\n  const [open, setOpen] = React.useState(false)\n  const [last, setLast] = React.useState<string | null>(null)\n\n  const items: CommandPaletteItem[] = [\n    { id: \"new-chat\", label: \"New chat\", group: \"Actions\", icon: PlusIcon, shortcut: [\"⌘\", \"N\"] },\n    { id: \"ask\", label: \"Ask Hark to plan a trip\", group: \"Actions\", icon: SparklesIcon, keywords: [\"travel\", \"flight\"] },\n    { id: \"compose\", label: \"Draft an email\", group: \"Actions\", icon: MailIcon, shortcut: [\"⌘\", \"E\"] },\n    { id: \"theme\", label: \"Toggle dark mode\", group: \"Actions\", icon: MoonIcon, keywords: [\"theme\", \"light\"], shortcut: [\"⌘\", \"J\"] },\n    { id: \"home\", label: \"Home\", group: \"Go to\", icon: HomeIcon, shortcut: [\"G\", \"H\"] },\n    { id: \"calendar\", label: \"Calendar\", group: \"Go to\", icon: CalendarIcon, description: \"3 events today\", shortcut: [\"G\", \"C\"] },\n    { id: \"chats\", label: \"Recent chats\", group: \"Go to\", icon: MessageCircleIcon },\n    { id: \"profile\", label: \"Profile\", group: \"Settings\", icon: UserIcon },\n    { id: \"billing\", label: \"Billing and cards\", group: \"Settings\", icon: CreditCardIcon, keywords: [\"payment\", \"plan\"] },\n    { id: \"prefs\", label: \"Preferences\", group: \"Settings\", icon: SettingsIcon, shortcut: [\"⌘\", \",\"] },\n    { id: \"clear\", label: \"Clear chat history\", group: \"Settings\", icon: TrashIcon, disabled: true },\n  ]\n\n  return (\n    <div className=\"flex flex-col items-center gap-3\">\n      <div className=\"w-64\">\n        <Button variant=\"secondary\" onClick={() => setOpen(true)} className=\"w-full justify-start text-muted-foreground\">\n          <SearchIcon data-icon=\"inline-start\" />\n          Search or jump to…\n        </Button>\n      </div>\n      <p className=\"text-xs text-muted-foreground\">{last ? `Ran “${last}”` : \"Pick a command to run it\"}</p>\n      <CommandPalette items={items} hotkey={false} open={open} onOpenChange={setOpen} onSelect={(item) => setLast(item.label)} />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/command-palette-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Workspace & Files",
+    "hidden": true,
+    "variantOf": "command-palette",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

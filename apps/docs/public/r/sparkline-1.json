@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sparkline-1",
+  "title": "Sparkline 1",
+  "description": "Default variant of Sparkline.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/sparkline.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/sparkline-demo.tsx",
+      "content": "import { Sparkline } from \"@/registry/web/ui/sparkline\"\n\nconst revenue = [12, 14, 13, 17, 16, 19, 22, 21, 24, 27, 26, 31]\nconst errors = [9, 7, 8, 6, 7, 5, 6, 4, 5, 3, 4, 3]\n\nexport default function SparklineDemo() {\n  return (\n    <div className=\"grid w-full max-w-md grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-4 gap-y-3 text-sm\">\n      <span className=\"text-muted-foreground\">Revenue</span>\n      <div className=\"text-success-text\"><Sparkline values={revenue} label=\"Revenue, up 158% over 12 months\" className=\"h-8\" /></div>\n      <span className=\"font-medium tabular-nums\">$31k</span>\n      <span className=\"text-muted-foreground\">Errors</span>\n      <div className=\"text-chart-1\"><Sparkline values={errors} variant=\"line\" label=\"Errors, down 67%\" className=\"h-8\" /></div>\n      <span className=\"font-medium tabular-nums\">3</span>\n      <span className=\"text-muted-foreground\">Deploys</span>\n      <div className=\"text-chart-3\"><Sparkline values={[3, 5, 2, 6, 4, 7, 5, 8, 6, 9, 4, 7]} variant=\"bar\" label=\"Deploys per day\" className=\"h-8\" /></div>\n      <span className=\"font-medium tabular-nums\">7</span>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/sparkline-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Charts",
+    "group": "Trends",
+    "hidden": true,
+    "variantOf": "sparkline",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

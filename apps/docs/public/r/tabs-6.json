@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tabs-6",
+  "title": "Tabs 6",
+  "description": "Icon Only variant of Tabs.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/tabs.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/tabs/icon-only.tsx",
+      "content": "import { GridIcon, ListIcon } from \"lucide-react\"\nimport { Tabs, TabsList, TabsPanel, TabsTab } from \"@/registry/web/ui/tabs\"\n\nexport default function TabsIconOnly() {\n  return (\n    <Tabs defaultValue=\"grid\" className=\"items-center\">\n      <TabsList>\n        <TabsTab value=\"grid\" aria-label=\"Grid view\">\n          <GridIcon />\n        </TabsTab>\n        <TabsTab value=\"list\" aria-label=\"List view\">\n          <ListIcon />\n        </TabsTab>\n      </TabsList>\n      <TabsPanel value=\"grid\" className=\"text-sm text-muted-foreground\">\n        12 photos shown as tiles.\n      </TabsPanel>\n      <TabsPanel value=\"list\" className=\"text-sm text-muted-foreground\">\n        12 photos shown with names and sizes.\n      </TabsPanel>\n    </Tabs>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/tabs-6.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Layout & Navigation",
+    "hidden": true,
+    "variantOf": "tabs",
+    "variant": 6
+  },
+  "type": "registry:block"
+}

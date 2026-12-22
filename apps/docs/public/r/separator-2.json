@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "separator-2",
+  "title": "Separator 2",
+  "description": "List variant of Separator.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/separator.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/separator/list.tsx",
+      "content": "import { Separator } from \"@/registry/web/ui/separator\"\n\nconst rows = [\n  [\"Plan\", \"Team\"],\n  [\"Seats\", \"8 of 10\"],\n  [\"Renews\", \"Nov 1, 2026\"],\n]\n\nexport default function SeparatorList() {\n  return (\n    <div className=\"flex w-full max-w-xs flex-col gap-2.5 text-ui\">\n      {rows.map(([k, v], i) => (\n        <div key={k} className=\"flex flex-col gap-2.5\">\n          {i > 0 && <Separator />}\n          <div className=\"flex justify-between\">\n            <span className=\"text-muted-foreground\">{k}</span>\n            <span className=\"tabular-nums\">{v}</span>\n          </div>\n        </div>\n      ))}\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/separator-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Display",
+    "hidden": true,
+    "variantOf": "separator",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button-stateful-5",
+  "title": "Button Stateful 5",
+  "description": "Sizes variant of Button Stateful.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/button-stateful.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/button-stateful/sizes.tsx",
+      "content": "import { StatefulButton } from \"@/registry/web/ui/button-stateful\"\n\nexport default function ButtonStatefulSizes() {\n  return (\n    <div className=\"flex flex-wrap items-center justify-center gap-3\">\n      <StatefulButton size=\"xs\" state=\"loading\" loadingText=\"Saving\">\n        Save\n      </StatefulButton>\n      <StatefulButton size=\"sm\" state=\"loading\" loadingText=\"Saving\">\n        Save\n      </StatefulButton>\n      <StatefulButton state=\"loading\" loadingText=\"Saving\">\n        Save\n      </StatefulButton>\n      <StatefulButton size=\"lg\" state=\"loading\" loadingText=\"Saving\">\n        Save\n      </StatefulButton>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/button-stateful-5.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "button-stateful",
+    "variant": 5
+  },
+  "type": "registry:block"
+}

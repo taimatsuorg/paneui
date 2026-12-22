@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "card-5",
+  "title": "Card 5",
+  "description": "Inset With Media variant of Card.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/card.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/card/inset-media.tsx",
+      "content": "import { ImageIcon } from \"lucide-react\"\nimport { Button } from \"@/registry/web/ui/button\"\nimport { Card, CardContent, CardDescription, CardFooter, CardHeader, CardPanel, CardTitle } from \"@/registry/web/ui/card\"\n\nexport default function CardInsetMedia() {\n  return (\n    <Card variant=\"inset\" className=\"w-full max-w-sm\">\n      <CardPanel className=\"pt-0\">\n        <div className=\"flex aspect-video items-center justify-center bg-linear-to-br from-primary/25 to-primary/5 text-primary-text\">\n          <ImageIcon className=\"size-6\" />\n        </div>\n        <CardHeader>\n          <CardTitle>Kyoto, autumn</CardTitle>\n          <CardDescription>48 photos from Nov 12–18.</CardDescription>\n        </CardHeader>\n        <CardContent className=\"text-muted-foreground\">Shared with 3 people.</CardContent>\n      </CardPanel>\n      <CardFooter className=\"justify-end py-3\">\n        <Button variant=\"secondary\" size=\"sm\">\n          Open album\n        </Button>\n      </CardFooter>\n    </Card>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/card-5.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Display",
+    "hidden": true,
+    "variantOf": "card",
+    "variant": 5
+  },
+  "type": "registry:block"
+}

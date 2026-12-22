@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "aspect-ratio-3",
+  "title": "Aspect Ratio 3",
+  "description": "With Image variant of Aspect Ratio.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/aspect-ratio.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/aspect-ratio/with-image.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { AspectRatio, AspectRatioImage } from \"@/registry/web/ui/aspect-ratio\"\nimport { Button } from \"@/registry/web/ui/button\"\n\n// A self-contained 1600×900 landscape so the docs work offline.\nconst LANDSCAPE = `data:image/svg+xml;utf8,${encodeURIComponent(\n  `<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1600 900\">\n    <defs><linearGradient id=\"sky\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"oklch(0.62 0.12 258)\"/><stop offset=\"1\" stop-color=\"oklch(0.86 0.06 60)\"/></linearGradient></defs>\n    <rect width=\"1600\" height=\"900\" fill=\"url(#sky)\"/>\n    <circle cx=\"1120\" cy=\"380\" r=\"110\" fill=\"oklch(0.95 0.05 80)\"/>\n    <path d=\"M0 640 L360 420 L620 600 L900 360 L1240 620 L1600 460 L1600 900 L0 900 Z\" fill=\"oklch(0.42 0.06 258)\"/>\n    <path d=\"M0 760 L420 600 L820 740 L1200 620 L1600 760 L1600 900 L0 900 Z\" fill=\"oklch(0.3 0.04 258)\"/>\n  </svg>`\n)}`\n\nconst ratios = [\n  { label: \"16:9\", value: 16 / 9 },\n  { label: \"1:1\", value: 1 },\n  { label: \"4:5\", value: 4 / 5 },\n]\n\nexport default function AspectRatioWithImage() {\n  const [ratio, setRatio] = React.useState(ratios[0])\n\n  return (\n    <div className=\"flex w-full max-w-72 flex-col items-center gap-4\">\n      <div className=\"flex h-80 w-full items-center justify-center\">\n        <div className=\"w-full max-w-(--frame-w)\" style={{ \"--frame-w\": `min(100%, ${18 * ratio.value}rem)` } as React.CSSProperties}>\n          <AspectRatio ratio={ratio.value}>\n            <AspectRatioImage src={LANDSCAPE} width={1600} height={900} alt=\"Mountains at sunset\" />\n          </AspectRatio>\n        </div>\n      </div>\n      <div className=\"flex gap-2\">\n        {ratios.map((r) => (\n          <Button\n            key={r.label}\n            size=\"sm\"\n            variant={r.label === ratio.label ? \"default\" : \"secondary\"}\n            aria-pressed={r.label === ratio.label}\n            onClick={() => setRatio(r)}\n          >\n            {r.label}\n          </Button>\n        ))}\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/aspect-ratio-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Display",
+    "hidden": true,
+    "variantOf": "aspect-ratio",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

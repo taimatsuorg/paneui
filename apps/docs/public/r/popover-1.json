@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "popover-1",
+  "title": "Popover 1",
+  "description": "Default variant of Popover.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/popover.json",
+    "https://paneui.dev/r/button.json",
+    "https://paneui.dev/r/input.json",
+    "https://paneui.dev/r/label.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/popover-demo.tsx",
+      "content": "import { BellIcon } from \"lucide-react\"\nimport { Button } from \"@/registry/web/ui/button\"\nimport { Input } from \"@/registry/web/ui/input\"\nimport { Label } from \"@/registry/web/ui/label\"\nimport {\n  Popover,\n  PopoverClose,\n  PopoverCloseButton,\n  PopoverContent,\n  PopoverDescription,\n  PopoverFooter,\n  PopoverHeader,\n  PopoverTitle,\n  PopoverTrigger,\n} from \"@/registry/web/ui/popover\"\n\nexport default function PopoverDemo() {\n  return (\n    <div className=\"flex items-center gap-3\">\n      <Popover>\n        <PopoverTrigger render={<Button variant=\"secondary\" />}>Set a budget</PopoverTrigger>\n        <PopoverContent align=\"start\">\n          <PopoverCloseButton />\n          <PopoverHeader className=\"pr-8\">\n            <PopoverTitle>Monthly limit</PopoverTitle>\n            <PopoverDescription>Hark asks before any purchase that would go over it.</PopoverDescription>\n          </PopoverHeader>\n          <div className=\"flex flex-col gap-1.5\">\n            <Label htmlFor=\"budget\">Amount (USD)</Label>\n            <Input id=\"budget\" defaultValue=\"250\" inputMode=\"decimal\" />\n          </div>\n          <PopoverFooter>\n            <PopoverClose render={<Button variant=\"ghost\" size=\"sm\" />}>Cancel</PopoverClose>\n            <PopoverClose render={<Button size=\"sm\" />}>Save</PopoverClose>\n          </PopoverFooter>\n        </PopoverContent>\n      </Popover>\n\n      <Popover>\n        <PopoverTrigger render={<Button variant=\"ghost\" size=\"icon\" aria-label=\"Notifications\" />}>\n          <BellIcon />\n        </PopoverTrigger>\n        <PopoverContent side=\"bottom\" align=\"end\" className=\"w-64\">\n          <PopoverTitle>All caught up</PopoverTitle>\n          <PopoverDescription>No new approvals. Your flight check-in opens tomorrow at 9:00.</PopoverDescription>\n        </PopoverContent>\n      </Popover>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/popover-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Overlays",
+    "hidden": true,
+    "variantOf": "popover",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

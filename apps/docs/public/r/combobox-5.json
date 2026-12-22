@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "combobox-5",
+  "title": "Combobox 5",
+  "description": "Controlled variant of Combobox.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/combobox.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/combobox/controlled.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport {\n  Combobox,\n  ComboboxContent,\n  ComboboxEmpty,\n  ComboboxInput,\n  ComboboxItem,\n  ComboboxList,\n} from \"@/registry/web/ui/combobox\"\n\nconst assignees = [\"Aiko Tanaka\", \"Daniel Ortiz\", \"Mei Chen\", \"Lucas Ferreira\", \"Priya Nair\"]\n\nexport default function ComboboxControlled() {\n  const [value, setValue] = React.useState<string | null>(\"Mei Chen\")\n  return (\n    <div className=\"flex w-64 flex-col gap-2\">\n      <Combobox items={assignees} value={value} onValueChange={setValue}>\n        <ComboboxInput placeholder=\"Assign to…\" aria-label=\"Assignee\" />\n        <ComboboxContent>\n          <ComboboxEmpty>Nobody by that name.</ComboboxEmpty>\n          <ComboboxList>\n            {(person: string) => (\n              <ComboboxItem key={person} value={person}>\n                {person}\n              </ComboboxItem>\n            )}\n          </ComboboxList>\n        </ComboboxContent>\n      </Combobox>\n      <p className=\"text-xs text-muted-foreground\">{value ? `Assigned to ${value}` : \"Unassigned\"}</p>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/combobox-5.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "combobox",
+    "variant": 5
+  },
+  "type": "registry:block"
+}

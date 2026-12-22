@@ -86,6 +86,12 @@ export default function InstallationPage({ site, data }: { site: SiteProps; data
             zh="CLI 还会安装每个条目所依赖的组件和 npm 包。所有内容都以源码形式进入你的项目，可按需修改。"
           />
         </p>
+        <p className="text-muted-foreground">
+          <T
+            en="Every example also has a numbered install command: the default preview is `-1`, followed by `-2`, `-3` and so on in page order. For example, `button-2` installs the Button variants demo."
+            zh="每个示例也提供带数字后缀的安装命令：默认示例为 `-1`，其余按页面顺序为 `-2`、`-3` 等。例如，`button-2` 安装 Button 样式示例。"
+          />
+        </p>
       </GuideStep>
 
       <GuideStep as="h2" n={4} id="use-them" title="Use them">

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "card-2",
+  "title": "Card 2",
+  "description": "Variants variant of Card.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/card.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/card/variants.tsx",
+      "content": "import { Card, CardContent, CardDescription, CardHeader, CardPanel, CardTitle } from \"@/registry/web/ui/card\"\n\nconst variants = [\"default\", \"outline\", \"ghost\"] as const\n\nexport default function CardVariants() {\n  return (\n    <div className=\"grid w-full max-w-2xl grid-cols-2 items-start gap-3\">\n      {variants.map((variant) => (\n        <Card key={variant} variant={variant}>\n          <CardHeader>\n            <CardTitle className=\"capitalize\">{variant}</CardTitle>\n            <CardDescription>Weekly active users</CardDescription>\n          </CardHeader>\n          <CardContent className=\"text-2xl font-semibold tabular-nums\">1,284</CardContent>\n        </Card>\n      ))}\n      <Card variant=\"inset\">\n        <CardPanel>\n          <CardHeader>\n            <CardTitle>Inset</CardTitle>\n            <CardDescription>Weekly active users</CardDescription>\n          </CardHeader>\n          <CardContent className=\"text-2xl font-semibold tabular-nums\">1,284</CardContent>\n        </CardPanel>\n      </Card>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/card-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Display",
+    "hidden": true,
+    "variantOf": "card",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toggle-group-5",
+  "title": "Toggle Group 5",
+  "description": "Tile variant of Toggle Group.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/toggle-group.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/toggle-group/tile.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { MessageCircleIcon, PanelRightIcon, TableIcon, TypeIcon } from \"lucide-react\"\nimport { ToggleGroup, ToggleGroupItem, ToggleGroupItemIcon } from \"@/registry/web/ui/toggle-group\"\n\nconst KINDS = [\n  { value: \"forms\", label: \"Forms\", icon: <TypeIcon /> },\n  { value: \"data\", label: \"Data\", icon: <TableIcon /> },\n  { value: \"agent\", label: \"Agent\", icon: <MessageCircleIcon /> },\n  { value: \"overlays\", label: \"Overlays\", icon: <PanelRightIcon /> },\n]\n\nexport default function ToggleGroupTile() {\n  const [value, setValue] = React.useState([\"agent\"])\n  return (\n    <div className=\"flex flex-col items-center gap-4\">\n      <ToggleGroup variant=\"tile\" value={value} onValueChange={(next) => next.length && setValue(next)} aria-label=\"Kind of UI\" className=\"gap-2\">\n        {KINDS.map((k) => (\n          <ToggleGroupItem key={k.value} value={k.value} className=\"w-20\">\n            <ToggleGroupItemIcon>{k.icon}</ToggleGroupItemIcon>\n            {k.label}\n          </ToggleGroupItem>\n        ))}\n      </ToggleGroup>\n      <p className=\"text-ui text-muted-foreground\">Showing {KINDS.find((k) => k.value === value[0])?.label}</p>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/toggle-group-5.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "toggle-group",
+    "variant": 5
+  },
+  "type": "registry:block"
+}

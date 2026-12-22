@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "agent-code-block-7",
+  "title": "Agent Code Block 7",
+  "description": "Copy Button variant of Agent Code Block.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/agent-code-block.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/agent-code-block/copy-button.tsx",
+      "content": "import { CodeCopyButton } from \"@/registry/web/ui/agent-code-block\"\n\nexport default function AgentCodeBlockCopyButton() {\n  return (\n    <div className=\"flex w-full max-w-sm items-center justify-between gap-3 frame-2xl frame-inset-1.5 bg-muted py-1.5 pr-1.5 pl-3 shadow-well [&>[data-slot=code-copy-button]]:rounded-inner\">\n      <code className=\"truncate font-mono text-sm\">sk-live-7f3a…c91e</code>\n      <CodeCopyButton value=\"sk-live-7f3a2b8d4e6f0c91e\" label=\"Copy API key\" />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/agent-code-block-7.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Agents",
+    "hidden": true,
+    "variantOf": "agent-code-block",
+    "variant": 7
+  },
+  "type": "registry:block"
+}

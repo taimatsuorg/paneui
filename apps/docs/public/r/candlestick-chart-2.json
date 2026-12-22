@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "candlestick-chart-2",
+  "title": "Candlestick Chart 2",
+  "description": "Daily Candles variant of Candlestick Chart.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/candlestick-chart.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/candlestick-chart/daily.tsx",
+      "content": "\"use client\";\n\nimport { CandlestickChart, generateCandles } from \"@/registry/web/ui/candlestick-chart\"\n\nconst DAY = 86_400_000\nconst CANDLES = generateCandles(30, { seed: 4, start: 412.5, startTime: Date.UTC(2026, 8, 1), interval: DAY, volatility: 0.018 })\n\nconst hkd = (p: number) => `HK$${p.toFixed(2)}`\nconst date = (t: number) => new Date(t).toLocaleDateString(\"en-GB\", { day: \"numeric\", month: \"short\", timeZone: \"UTC\" })\n\nexport default function CandlestickChartDaily() {\n  return <CandlestickChart candles={CANDLES} label=\"Tencent daily candles, September\" formatPrice={hkd} formatTime={date} height={280} className=\"max-w-2xl\" />\n}\n",
+      "type": "registry:component",
+      "target": "components/candlestick-chart-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Charts",
+    "group": "Trends",
+    "hidden": true,
+    "variantOf": "candlestick-chart",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

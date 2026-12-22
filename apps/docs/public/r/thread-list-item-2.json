@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "thread-list-item-2",
+  "title": "Thread List Item 2",
+  "description": "Pull Request States variant of Thread List Item.",
+  "dependencies": [
+    "@ridemountainpig/svgl-react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/thread-list-item.json",
+    "https://paneui.dev/r/brand-icon.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/thread-list-item/pr-states.tsx",
+      "content": "import { OpenAIDark, OpenAILight } from \"@ridemountainpig/svgl-react\"\nimport { BrandIcon } from \"@/registry/web/ui/brand-icon\"\nimport { ThreadList, ThreadListItem } from \"@/registry/web/ui/thread-list-item\"\n\nconst STATES = [\"open\", \"draft\", \"merged\", \"closed\"] as const\n\nexport default function ThreadListItemPrStates() {\n  return (\n    <div className=\"w-72 frame-3xl frame-p-2 bg-shell\">\n      <ThreadList className=\"gap-px\">\n        {STATES.map((status, i) => (\n          <ThreadListItem key={status} title={`Pull request ${status}`} icon={<BrandIcon icon={{ light: OpenAILight, dark: OpenAIDark }} color=\"current\" />} repo=\"acme\" pr={{ number: 400 + i, status }} branch={`feat/${status}`} />\n        ))}\n      </ThreadList>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/thread-list-item-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Chat & Messaging",
+    "hidden": true,
+    "variantOf": "thread-list-item",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

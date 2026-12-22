@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "select-7",
+  "title": "Select 7",
+  "description": "RTL variant of Select.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/select.json",
+    "https://paneui.dev/r/label.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/select/rtl.tsx",
+      "content": "import { DirectionProvider } from \"@base-ui/react/direction-provider\"\nimport { Label } from \"@/registry/web/ui/label\"\nimport { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from \"@/registry/web/ui/select\"\n\nconst fruits = [\n  { value: \"apple\", label: \"تفاح\" },\n  { value: \"banana\", label: \"موز\" },\n  { value: \"orange\", label: \"برتقال\" },\n  { value: \"grape\", label: \"عنب\" },\n]\n\nexport default function SelectRtl() {\n  return (\n    <DirectionProvider direction=\"rtl\">\n      <div dir=\"rtl\" className=\"flex w-full max-w-56 flex-col gap-2\">\n        <Label>الفاكهة</Label>\n        <Select items={fruits} defaultValue=\"banana\">\n          <SelectTrigger>\n            <SelectValue />\n          </SelectTrigger>\n          <SelectContent>\n            {fruits.map((f) => (\n              <SelectItem key={f.value} value={f.value}>\n                {f.label}\n              </SelectItem>\n            ))}\n          </SelectContent>\n        </Select>\n      </div>\n    </DirectionProvider>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/select-7.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "select",
+    "variant": 7
+  },
+  "type": "registry:block"
+}

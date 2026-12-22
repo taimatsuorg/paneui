@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "schema-tree-3",
+  "title": "Schema Tree 3",
+  "description": "Narrow Column variant of Schema Tree.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/schema-tree.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/schema-tree/stacked.tsx",
+      "content": "import { SchemaTree, type SchemaNode } from \"@/registry/web/ui/schema-tree\"\n\nconst order: SchemaNode = {\n  type: \"object\",\n  required: [\"petId\", \"quantity\"],\n  properties: {\n    petId: { type: \"string\", description: \"The pet to order.\" },\n    quantity: { type: \"integer\", default: 1 },\n    status: { type: \"string\", enum: [\"placed\", \"approved\", \"delivered\"], readOnly: true },\n    shipping: {\n      type: \"object\",\n      properties: {\n        address: { type: \"string\" },\n        notes: { type: \"string\", description: \"Shown to the courier.\" },\n      },\n    },\n  },\n}\n\nexport default function SchemaTreeStacked() {\n  return (\n    <div className=\"w-full max-w-sm\">\n      <SchemaTree schema={order} />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/schema-tree-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Data",
+    "hidden": true,
+    "variantOf": "schema-tree",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

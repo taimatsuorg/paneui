@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "card-4",
+  "title": "Card 4",
+  "description": "With Form variant of Card.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/card.json",
+    "https://paneui.dev/r/button.json",
+    "https://paneui.dev/r/input.json",
+    "https://paneui.dev/r/label.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/card/with-form.tsx",
+      "content": "import { Button } from \"@/registry/web/ui/button\"\nimport { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from \"@/registry/web/ui/card\"\nimport { Input } from \"@/registry/web/ui/input\"\nimport { Label } from \"@/registry/web/ui/label\"\n\nexport default function CardWithForm() {\n  return (\n    <Card className=\"w-full max-w-sm\">\n      <CardHeader>\n        <CardTitle>Invite a teammate</CardTitle>\n        <CardDescription>They get access to every shared project.</CardDescription>\n      </CardHeader>\n      <CardContent className=\"flex flex-col gap-4\">\n        <div className=\"flex flex-col gap-2\">\n          <Label htmlFor=\"invite-name\">Name</Label>\n          <Input id=\"invite-name\" placeholder=\"Dana Reyes\" />\n        </div>\n        <div className=\"flex flex-col gap-2\">\n          <Label htmlFor=\"invite-email\">Email</Label>\n          <Input id=\"invite-email\" type=\"email\" placeholder=\"dana@example.com\" />\n        </div>\n      </CardContent>\n      <CardFooter className=\"justify-end\">\n        <Button variant=\"ghost\" size=\"sm\">\n          Cancel\n        </Button>\n        <Button size=\"sm\">Send invite</Button>\n      </CardFooter>\n    </Card>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/card-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Display",
+    "hidden": true,
+    "variantOf": "card",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

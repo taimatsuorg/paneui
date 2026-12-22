@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "alert-5",
+  "title": "Alert 5",
+  "description": "Actions variant of Alert.",
+  "dependencies": [
+    "class-variance-authority",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/alert.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/alert/actions.tsx",
+      "content": "import { Alert, AlertAction, AlertContent, AlertDescription, AlertIcon, AlertTitle } from \"@/registry/web/ui/alert\"\nimport { Button } from \"@/registry/web/ui/button\"\n\nexport default function AlertActions() {\n  return (\n    <Alert variant=\"info\" className=\"w-full max-w-md\">\n      <AlertIcon />\n      <AlertContent>\n        <AlertTitle>Price dropped</AlertTitle>\n        <AlertDescription>Your Tokyo flight is now $86 cheaper.</AlertDescription>\n      </AlertContent>\n      <AlertAction>\n        <Button size=\"xs\" variant=\"ghost\">\n          Ignore\n        </Button>\n        <Button size=\"xs\">Rebook</Button>\n      </AlertAction>\n    </Alert>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/alert-5.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Display",
+    "hidden": true,
+    "variantOf": "alert",
+    "variant": 5
+  },
+  "type": "registry:block"
+}

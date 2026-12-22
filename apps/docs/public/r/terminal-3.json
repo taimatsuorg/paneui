@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "terminal-3",
+  "title": "Terminal 3",
+  "description": "Shared files variant of Terminal.",
+  "dependencies": [
+    "@xterm/addon-fit",
+    "@xterm/addon-web-links",
+    "@xterm/xterm",
+    "ws"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/terminal.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/terminal/shared-files.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { Terminal, createLocalShell, createMemoryFs } from \"@/registry/web/ui/terminal\"\n\nfunction listFiles(fs: ReturnType<typeof createMemoryFs>, dir = \"/\"): string[] {\n  return fs.readdir(dir).flatMap((e) => {\n    const path = `${dir === \"/\" ? \"\" : dir}/${e.name}`\n    return e.dir ? listFiles(fs, path) : [path]\n  })\n}\n\nexport default function TerminalSharedFiles() {\n  const [fs] = React.useState(() => createMemoryFs({ \"src/app.ts\": \"export {}\\n\", \"notes.md\": \"- try `touch src/new.ts`\\n\" }))\n  const [shell] = React.useState(() => createLocalShell({ fs, user: \"you\", host: \"web\" }))\n  const files = React.useSyncExternalStore(\n    React.useCallback((cb: () => void) => fs.subscribe?.(cb) ?? (() => {}), [fs]),\n    React.useCallback(() => listFiles(fs).join(\"\\n\"), [fs]),\n    () => \"\"\n  )\n  return (\n    <div className=\"flex h-64 w-full max-w-2xl gap-1 frame-2xl frame-p-1 overflow-hidden bg-surface-sunken shadow-border\">\n      <ul className=\"w-44 shrink-0 overflow-auto rounded-inner bg-card p-2 font-mono text-ui-xs text-muted-foreground shadow-raised\">\n        {files.split(\"\\n\").filter(Boolean).map((f) => (\n          <li key={f} className=\"truncate rounded-control-sm px-1.5 py-0.5\">\n            {f.slice(1)}\n          </li>\n        ))}\n      </ul>\n      <Terminal transport={shell} className=\"min-w-0 flex-1\" />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/terminal-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Editors & Terminal",
+    "hidden": true,
+    "variantOf": "terminal",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

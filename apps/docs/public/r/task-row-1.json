@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "task-row-1",
+  "title": "Task Row 1",
+  "description": "Default variant of Task Row.",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/task-row.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/task-row-demo.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { TaskList, TaskRow, type TaskStatus } from \"@/registry/web/blocks/task-row/task-row\"\n\nconst next: Record<TaskStatus, TaskStatus> = { queued: \"running\", running: \"done\", done: \"queued\", failed: \"running\" }\n\nexport default function TaskRowDemo() {\n  const [tasks, setTasks] = React.useState<{ title: string; detail: string; status: TaskStatus }[]>([\n    { title: \"Pull last week's sales\", detail: \"Square · 3 locations\", status: \"done\" },\n    { title: \"Forecast cone usage\", detail: \"Based on 8 weeks\", status: \"running\" },\n    { title: \"Draft restock order\", detail: \"Cone King\", status: \"queued\" },\n    { title: \"Sync to accounting\", detail: \"Token expired\", status: \"failed\" },\n  ])\n  return (\n    <TaskList className=\"w-full max-w-xl\">\n      {tasks.map((t, i) => (\n        <TaskRow\n          key={t.title}\n          {...t}\n          onClick={() => setTasks((all) => all.map((x, j) => (j === i ? { ...x, status: next[x.status] } : x)))}\n        />\n      ))}\n    </TaskList>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/task-row-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Interactive",
+    "hidden": true,
+    "variantOf": "task-row",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

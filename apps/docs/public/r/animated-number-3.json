@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "animated-number-3",
+  "title": "Animated Number 3",
+  "description": "Start Value variant of Animated Number.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/animated-number.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/animated-number/from.tsx",
+      "content": "import { AnimatedNumber } from \"@/registry/web/ui/animated-number\"\n\nexport default function AnimatedNumberFrom() {\n  return (\n    <div className=\"flex gap-8\">\n      <div className=\"flex flex-col gap-1\">\n        <AnimatedNumber value={0} from={86} className=\"text-3xl font-semibold tracking-tight\" />\n        <span className=\"text-xs text-muted-foreground\">Unread emails</span>\n      </div>\n      <div className=\"flex flex-col gap-1\">\n        <AnimatedNumber value={2026} from={1999} className=\"text-3xl font-semibold tracking-tight\" />\n        <span className=\"text-xs text-muted-foreground\">Years of history</span>\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/animated-number-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Text & Motion",
+    "hidden": true,
+    "variantOf": "animated-number",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

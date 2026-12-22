@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "work-summary-3",
+  "title": "Work Summary 3",
+  "description": "With Output variant of Work Summary.",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/work-summary.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/work-summary/with-output.tsx",
+      "content": "import { WorkSummary, WorkSummaryStep } from \"@/registry/web/ui/work-summary\"\n\nexport default function WorkSummaryWithOutput() {\n  return (\n    <div className=\"w-full max-w-md\">\n      <WorkSummary duration={394} defaultOpen>\n        <WorkSummaryStep kind=\"think\" title=\"Make both panes follow the pointer and persist once\" />\n        <WorkSummaryStep kind=\"execute\" title=\"Run bun lint\" status=\"failed\">\n          <pre className=\"rounded-control bg-code px-2.5 py-1.5 font-mono text-ui-xs text-muted-foreground shadow-well\">src/a.ts:12 unused import</pre>\n        </WorkSummaryStep>\n        <WorkSummaryStep kind=\"fetch\" title=\"Fetch the API reference\" detail=\"docs.example.com\" />\n      </WorkSummary>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/work-summary-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Agents",
+    "hidden": true,
+    "variantOf": "work-summary",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

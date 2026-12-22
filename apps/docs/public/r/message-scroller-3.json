@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "message-scroller-3",
+  "title": "Message Scroller 3",
+  "description": "Custom Jump Control variant of Message Scroller.",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/message-scroller.json",
+    "https://paneui.dev/r/button.json",
+    "https://paneui.dev/r/message.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/message-scroller/custom-jump.tsx",
+      "content": "\"use client\";\n\nimport { ArrowDownIcon } from \"lucide-react\"\nimport { Button } from \"@/registry/web/ui/button\"\nimport { Message, MessageBubble, MessageContent } from \"@/registry/web/ui/message\"\nimport { MessageScroller, useMessageScroller } from \"@/registry/web/ui/message-scroller\"\n\nconst THREAD = [\n  { id: 1, from: \"user\", text: \"What did the landlord say about the lease?\" },\n  { id: 2, from: \"assistant\", text: \"She's happy to renew for another year.\" },\n  { id: 3, from: \"assistant\", text: \"Rent goes up 3%, from ¥120,000 to ¥123,600.\" },\n  { id: 4, from: \"user\", text: \"Can we ask for a 2-year term at the old rate?\" },\n  { id: 5, from: \"assistant\", text: \"I can draft that. Want it polite or firm?\" },\n  { id: 6, from: \"user\", text: \"Polite, but mention we've never paid late.\" },\n  { id: 7, from: \"assistant\", text: \"Draft is ready in your inbox for review.\" },\n  { id: 8, from: \"user\", text: \"Great, send it after lunch.\" },\n] as const\n\nfunction JumpBar() {\n  const { atLiveEdge, hasNew, scrollToLatest } = useMessageScroller()\n  return (\n    <div className=\"flex items-center justify-between gap-3 border-t border-border py-2 pr-2 pl-4 [&>[data-slot=button]]:rounded-inner-or-lg\">\n      <span className=\"text-xs text-muted-foreground\">\n        {atLiveEdge ? \"Following the conversation\" : hasNew ? \"New messages below\" : \"Reading earlier messages\"}\n      </span>\n      <Button size=\"sm\" variant=\"secondary\" disabled={atLiveEdge} onClick={() => scrollToLatest()}>\n        <ArrowDownIcon data-icon=\"inline-start\" />\n        Latest\n      </Button>\n    </div>\n  )\n}\n\nexport default function MessageScrollerCustomJump() {\n  return (\n    // The card's frame: the Latest button sits 8px into its bottom corner.\n    <div className=\"frame-2xl frame-inset-2 w-full max-w-md\">\n      <MessageScroller\n        showJumpButton={false}\n        footer={<JumpBar />}\n        className=\"h-80 w-full rounded-panel bg-card shadow-surface\"\n        contentClassName=\"gap-3\"\n      >\n        {THREAD.map((m) => (\n          <Message key={m.id} from={m.from}>\n            <MessageContent>\n              <MessageBubble tone={m.from === \"user\" ? \"primary\" : \"default\"}>{m.text}</MessageBubble>\n            </MessageContent>\n          </Message>\n        ))}\n      </MessageScroller>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/message-scroller-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Chat & Messaging",
+    "hidden": true,
+    "variantOf": "message-scroller",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

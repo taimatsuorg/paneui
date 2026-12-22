@@ -1,0 +1,33 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "table-async-3",
+  "title": "Table Async 3",
+  "description": "Reset Key and End Message variant of Table Async.",
+  "dependencies": [
+    "@base-ui/react",
+    "@tanstack/react-virtual",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/table-async.json",
+    "https://paneui.dev/r/button.json",
+    "https://paneui.dev/r/table.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/table-async/reset-key.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { Button } from \"@/registry/web/ui/button\"\nimport type { TableColumn } from \"@/registry/web/ui/table\"\nimport { AsyncTable, type AsyncPage } from \"@/registry/web/ui/table-async\"\n\ntype Listing = { id: string; title: string; city: string; price: number }\n\nconst CITIES = [\"All\", \"Lisbon\", \"Kyoto\", \"Oslo\"] as const\nconst TITLES = [\"Sunny studio\", \"Loft by the river\", \"Quiet garden flat\", \"Top-floor one-bed\", \"Townhouse room\"]\nconst usd = new Intl.NumberFormat(\"en-US\", { style: \"currency\", currency: \"USD\", maximumFractionDigits: 0 })\n\nconst columns: TableColumn<Listing>[] = [\n  { key: \"title\", header: \"Listing\", width: 220, grow: true },\n  { key: \"city\", header: \"City\", width: 110 },\n  { key: \"price\", header: \"Per night\", width: 110, align: \"right\", sortable: true, cell: (r) => <span className=\"tabular-nums\">{usd.format(r.price)}</span> },\n]\n\nexport default function TableAsyncResetKey() {\n  const [city, setCity] = React.useState<(typeof CITIES)[number]>(\"All\")\n\n  const loadPage = React.useCallback(\n    async (page: number, signal: AbortSignal): Promise<AsyncPage<Listing>> => {\n      await new Promise<void>((resolve, reject) => {\n        const t = setTimeout(resolve, 600)\n        signal.addEventListener(\"abort\", () => {\n          clearTimeout(t)\n          reject(new DOMException(\"Aborted\", \"AbortError\"))\n        })\n      })\n      const pool = city === \"All\" ? CITIES.slice(1) : [city]\n      return {\n        rows: Array.from({ length: 20 }, (_, i) => {\n          const n = page * 20 + i\n          return { id: `${city}-${n}`, title: TITLES[n % TITLES.length], city: pool[n % pool.length], price: 60 + ((n * 37) % 180) }\n        }),\n        hasMore: page < 2,\n      }\n    },\n    [city]\n  )\n\n  return (\n    <div className=\"flex w-full max-w-2xl flex-col gap-3\">\n      <div className=\"flex gap-1\">\n        {CITIES.map((c) => (\n          <Button key={c} size=\"xs\" variant={c === city ? \"secondary\" : \"ghost\"} onClick={() => setCity(c)}>\n            {c}\n          </Button>\n        ))}\n      </div>\n      <AsyncTable\n        aria-label=\"Listings\"\n        columns={columns}\n        loadPage={loadPage}\n        resetKey={city}\n        getRowId={(r) => r.id}\n        endMessage={(count) => (\n          <div className=\"flex h-full items-center justify-center text-xs text-muted-foreground tabular-nums\">\n            {count} stays in {city === \"All\" ? \"all cities\" : city}\n          </div>\n        )}\n        height={300}\n      />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/table-async-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Data",
+    "hidden": true,
+    "variantOf": "table-async",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "command-copy-5",
+  "title": "Command Copy 5",
+  "description": "Multi-line text variant of Command Copy.",
+  "dependencies": [
+    "class-variance-authority",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/command-copy.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/command-copy/prompt.tsx",
+      "content": "import { PromptCopy } from \"@/registry/web/ui/command-copy\"\n\nconst text = `Add the theme and the button to this project, then replace the submit button on the sign-up page with it.\n\nKeep the existing click handler and run the type check when you are done.`\n\nexport default function CommandCopyPrompt() {\n  return (\n    <div className=\"w-full max-w-xl\">\n      <PromptCopy title=\"Prompt\" text={text} />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/command-copy-5.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Text & Motion",
+    "hidden": true,
+    "variantOf": "command-copy",
+    "variant": 5
+  },
+  "type": "registry:block"
+}

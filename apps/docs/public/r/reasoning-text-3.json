@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "reasoning-text-3",
+  "title": "Reasoning Text 3",
+  "description": "Controlled Index variant of Reasoning Text.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/reasoning-text.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/reasoning-text/controlled.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { Button } from \"@/registry/web/ui/button\"\nimport { ReasoningText } from \"@/registry/web/ui/reasoning-text\"\n\nconst STEPS = [\"Opening the spreadsheet\", \"Summing Q3 revenue\", \"Comparing with Q2\", \"Writing the summary\"]\n\nexport default function ReasoningTextControlled() {\n  const [step, setStep] = React.useState(0)\n  return (\n    <div className=\"flex flex-col items-start gap-4\">\n      <ReasoningText phrases={STEPS} index={step} />\n      <Button variant=\"secondary\" size=\"sm\" onClick={() => setStep((s) => (s + 1) % STEPS.length)}>\n        Next step\n      </Button>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/reasoning-text-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Agents",
+    "hidden": true,
+    "variantOf": "reasoning-text",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

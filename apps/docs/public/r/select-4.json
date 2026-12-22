@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "select-4",
+  "title": "Select 4",
+  "description": "With Icons variant of Select.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/select.json",
+    "https://paneui.dev/r/label.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/select/with-icons.tsx",
+      "content": "import { GlobeIcon, LockIcon, UsersIcon } from \"lucide-react\"\nimport { Label } from \"@/registry/web/ui/label\"\nimport { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from \"@/registry/web/ui/select\"\n\nconst access = [\n  { value: \"private\", label: \"Only me\", icon: LockIcon },\n  { value: \"team\", label: \"My team\", icon: UsersIcon },\n  { value: \"public\", label: \"Anyone with the link\", icon: GlobeIcon },\n]\n\nexport default function SelectWithIcons() {\n  return (\n    <div className=\"flex w-full max-w-64 flex-col gap-2\">\n      <Label>Who can view</Label>\n      <Select defaultValue=\"team\">\n        <SelectTrigger>\n          <SelectValue>\n            {(value: string) => {\n              const item = access.find((a) => a.value === value)\n              if (!item) return null\n              const Icon = item.icon\n              return (\n                <span className=\"flex items-center gap-2\">\n                  <Icon className=\"text-muted-foreground\" />\n                  {item.label}\n                </span>\n              )\n            }}\n          </SelectValue>\n        </SelectTrigger>\n        <SelectContent>\n          {access.map(({ value, label, icon: Icon }) => (\n            <SelectItem key={value} value={value}>\n              <Icon className=\"text-muted-foreground\" />\n              {label}\n            </SelectItem>\n          ))}\n        </SelectContent>\n      </Select>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/select-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "select",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

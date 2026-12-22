@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "todo-list-5",
+  "title": "Todo List 5",
+  "description": "Max Height variant of Todo List.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/todo-list.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/todo-list/max-height.tsx",
+      "content": "import { TodoList, type TodoItem } from \"@/registry/web/ui/todo-list\"\n\nconst TITLES = [\n  \"Measure the living room\",\n  \"Shortlist three sofas\",\n  \"Book the movers\",\n  \"Cancel the old internet plan\",\n  \"Set up the new internet plan\",\n  \"Forward mail to the new address\",\n  \"Update the address with the bank\",\n  \"Return the old keys\",\n]\n\nconst ITEMS: TodoItem[] = TITLES.map((title, i) => ({\n  id: String(i),\n  title,\n  status: i < 3 ? \"done\" : i === 3 ? \"in-progress\" : \"pending\",\n}))\n\nexport default function TodoListMaxHeight() {\n  return <TodoList items={ITEMS} title=\"Moving checklist\" maxHeight={176} className=\"max-w-sm\" />\n}\n",
+      "type": "registry:component",
+      "target": "components/todo-list-5.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Agents",
+    "hidden": true,
+    "variantOf": "todo-list",
+    "variant": 5
+  },
+  "type": "registry:block"
+}

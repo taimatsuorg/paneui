@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "morphing-modal-4",
+  "title": "Morphing Modal 4",
+  "description": "Without Close Button variant of Morphing Modal.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/morphing-modal.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/morphing-modal/no-close-button.tsx",
+      "content": "import { Button } from \"@/registry/web/ui/button\"\nimport {\n  MorphingModal,\n  MorphingModalClose,\n  MorphingModalContent,\n  MorphingModalDescription,\n  MorphingModalFooter,\n  MorphingModalHeader,\n  MorphingModalLink,\n  MorphingModalTitle,\n  MorphingModalTrigger,\n  MorphingModalView,\n} from \"@/registry/web/ui/morphing-modal\"\n\nexport default function MorphingModalNoCloseButton() {\n  return (\n    <MorphingModal>\n      <MorphingModalTrigger render={<Button variant=\"destructive\" />}>Delete project</MorphingModalTrigger>\n      <MorphingModalContent showCloseButton={false}>\n        <MorphingModalView name=\"main\">\n          <MorphingModalHeader>\n            <MorphingModalTitle>Delete “Launch site”?</MorphingModalTitle>\n            <MorphingModalDescription>All 14 deployments and their logs are removed.</MorphingModalDescription>\n          </MorphingModalHeader>\n          <MorphingModalLink to=\"details\">\n            <span className=\"text-muted-foreground\">What else gets deleted?</span>\n          </MorphingModalLink>\n          <MorphingModalFooter>\n            <MorphingModalClose render={<Button variant=\"ghost\" />}>Cancel</MorphingModalClose>\n            <MorphingModalClose render={<Button variant=\"destructive\" />}>Delete</MorphingModalClose>\n          </MorphingModalFooter>\n        </MorphingModalView>\n        <MorphingModalView name=\"details\">\n          <MorphingModalHeader>\n            <MorphingModalTitle>What gets deleted</MorphingModalTitle>\n            <MorphingModalDescription>\n              Deployments, build logs, environment variables and the project&apos;s domains. Your team and billing stay as they are.\n            </MorphingModalDescription>\n          </MorphingModalHeader>\n          <MorphingModalFooter>\n            <MorphingModalClose render={<Button variant=\"ghost\" />}>Cancel</MorphingModalClose>\n            <MorphingModalClose render={<Button variant=\"destructive\" />}>Delete</MorphingModalClose>\n          </MorphingModalFooter>\n        </MorphingModalView>\n      </MorphingModalContent>\n    </MorphingModal>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/morphing-modal-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Overlays",
+    "hidden": true,
+    "variantOf": "morphing-modal",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

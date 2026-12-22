@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "file-tree-2",
+  "title": "File Tree 2",
+  "description": "Explicit Values variant of File Tree.",
+  "dependencies": [
+    "class-variance-authority",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/file-tree.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/file-tree/explicit-values.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { FileTree, FileTreeFile, FileTreeFolder } from \"@/registry/web/ui/file-tree\"\n\nexport default function FileTreeExplicitValues() {\n  const [value, setValue] = React.useState<string | null>(\"doc-42\")\n  return (\n    <div className=\"flex w-72 flex-col gap-2\">\n      <div>\n        <FileTree label=\"Documents\" value={value} onValueChange={setValue} defaultExpanded={[\"folder-7\"]}>\n          <FileTreeFolder value=\"folder-7\" name=\"Guides\">\n            <FileTreeFile value=\"doc-41\" name=\"install.md\" />\n            <FileTreeFile value=\"doc-42\" name=\"theming.md\" />\n          </FileTreeFolder>\n          <FileTreeFile value=\"doc-9\" name=\"changelog.md\" />\n        </FileTree>\n      </div>\n      <p className=\"px-2 text-xs text-muted-foreground\">\n        Selected id: <span className=\"font-mono text-foreground\">{value ?? \"none\"}</span>\n      </p>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/file-tree-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Layout & Navigation",
+    "hidden": true,
+    "variantOf": "file-tree",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "comparison-table-2",
+  "title": "Comparison Table 2",
+  "description": "Recommended Plan variant of Comparison Table.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/comparison-table.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/comparison-table/highlighted.tsx",
+      "content": "import { ComparisonTable } from \"@/registry/web/ui/comparison-table\"\n\nconst plans = [\n  { id: \"free\", name: \"Free\", detail: \"$0\" },\n  { id: \"plus\", name: \"Plus\", detail: \"$11 USD / mo\", badge: \"Popular\", highlighted: true },\n  { id: \"team\", name: \"Team\", detail: \"$29 USD / mo\" },\n]\n\nconst features = [\n  { label: \"Projects\", values: { free: \"3\", plus: \"Unlimited\", team: \"Unlimited\" } },\n  { label: \"Storage\", values: { free: \"5 GB\", plus: \"100 GB\", team: \"1 TB\" } },\n  { label: \"Custom domains\", values: { free: false, plus: true, team: true } },\n  { label: \"Audit log\", values: { free: false, plus: false, team: true } },\n]\n\nexport default function ComparisonTableHighlighted() {\n  return <ComparisonTable plans={plans} features={features} containerClassName=\"w-full max-w-xl\" />\n}\n",
+      "type": "registry:component",
+      "target": "components/comparison-table-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Data",
+    "hidden": true,
+    "variantOf": "comparison-table",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

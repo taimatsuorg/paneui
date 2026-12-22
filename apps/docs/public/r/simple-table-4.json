@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "simple-table-4",
+  "title": "Simple Table 4",
+  "description": "Numbers variant of Simple Table.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://paneui.dev/r/simple-table.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/simple-table/numbers.tsx",
+      "content": "import {\n  SimpleTable,\n  SimpleTableBody,\n  SimpleTableCell,\n  SimpleTableHead,\n  SimpleTableHeader,\n  SimpleTableRow,\n} from \"@/registry/web/ui/simple-table\"\n\nconst sizes = [\n  { cls: \"text-ui-xs\", px: \"11px\", use: \"Meta text and counts\" },\n  { cls: \"text-ui-sm\", px: \"12px\", use: \"Captions and badges\" },\n  { cls: \"text-ui\", px: \"13px\", use: \"Controls and menus\" },\n  { cls: \"text-ui-lg\", px: \"14px\", use: \"Card titles\" },\n]\n\nexport default function SimpleTableNumbers() {\n  return (\n    <SimpleTable>\n      <SimpleTableHeader>\n        <SimpleTableRow>\n          <SimpleTableHead>Class</SimpleTableHead>\n          <SimpleTableHead>Size</SimpleTableHead>\n          <SimpleTableHead>Use for</SimpleTableHead>\n        </SimpleTableRow>\n      </SimpleTableHeader>\n      <SimpleTableBody>\n        {sizes.map((s) => (\n          <SimpleTableRow key={s.cls}>\n            <SimpleTableCell variant=\"code\">{s.cls}</SimpleTableCell>\n            <SimpleTableCell variant=\"numeric\">{s.px}</SimpleTableCell>\n            <SimpleTableCell>{s.use}</SimpleTableCell>\n          </SimpleTableRow>\n        ))}\n      </SimpleTableBody>\n    </SimpleTable>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/simple-table-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Data",
+    "hidden": true,
+    "variantOf": "simple-table",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

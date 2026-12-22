@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "approval-card-1",
+  "title": "Approval Card 1",
+  "description": "Default variant of Approval Card.",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/approval-card.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/approval-card-demo.tsx",
+      "content": "import { ApprovalCard } from \"@/registry/web/blocks/approval-card/approval-card\"\n\nexport default function ApprovalCardDemo() {\n  return <ApprovalCard />\n}\n",
+      "type": "registry:component",
+      "target": "components/approval-card-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Agents",
+    "hidden": true,
+    "variantOf": "approval-card",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

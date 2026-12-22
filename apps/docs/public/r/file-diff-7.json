@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "file-diff-7",
+  "title": "File Diff 7",
+  "description": "Without Line Numbers or Copy variant of File Diff.",
+  "dependencies": [
+    "@base-ui/react",
+    "@pierre/diffs",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/file-diff.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/file-diff/plain.tsx",
+      "content": "import { FileDiff } from \"@/registry/web/ui/file-diff\"\n\nconst DIFF = `@@ -1,6 +1,6 @@\n # Packing list\n - Passport\n-- One adapter\n+- Two adapters\n - Rain jacket\n - Walking shoes\n - Camera charger\n`\n\nexport default function FileDiffPlain() {\n  return <FileDiff filename=\"notes/packing.md\" diff={DIFF} showLineNumbers={false} copyable={false} maxHeight={160} className=\"w-full max-w-xl\" />\n}\n",
+      "type": "registry:component",
+      "target": "components/file-diff-7.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Agents",
+    "hidden": true,
+    "variantOf": "file-diff",
+    "variant": 7
+  },
+  "type": "registry:block"
+}

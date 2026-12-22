@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "table-editable-4",
+  "title": "Table Editable 4",
+  "description": "Custom New Rows variant of Table Editable.",
+  "dependencies": [
+    "@base-ui/react",
+    "@tanstack/react-virtual",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/table-editable.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/table-editable/create-row.tsx",
+      "content": "\"use client\";\n\nimport { EditableTable, type EditableColumn, type EditableRow } from \"@/registry/web/ui/table-editable\"\n\nconst columns: EditableColumn[] = [\n  { key: \"habit\", header: \"Habit\", width: 200, grow: true, placeholder: \"New habit\" },\n  { key: \"target\", header: \"Per week\", width: 110, type: \"number\" },\n  { key: \"status\", header: \"Status\", width: 120 },\n]\n\nconst rows: EditableRow[] = [\n  { id: \"h1\", habit: \"Run\", target: 3, status: \"Active\" },\n  { id: \"h2\", habit: \"Read before bed\", target: 5, status: \"Active\" },\n]\n\nlet nextId = 3\n\nexport default function TableEditableCreateRow() {\n  return (\n    <div className=\"w-full max-w-2xl\">\n      <EditableTable\n        aria-label=\"Habits\"\n        defaultRows={rows}\n        defaultColumns={columns}\n        createRow={() => ({ id: `h${nextId++}`, habit: \"\", target: 1, status: \"Active\" })}\n        createColumn={(cols) => ({ key: `note${cols.length}`, header: \"Notes\", width: 160, placeholder: \"—\" })}\n        selectable\n        reorderable={false}\n        height={260}\n      />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/table-editable-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Data",
+    "hidden": true,
+    "variantOf": "table-editable",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

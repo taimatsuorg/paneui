@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "bottom-stack-1",
+  "title": "Bottom Stack 1",
+  "description": "Default variant of Bottom Stack.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://paneui.dev/r/bottom-stack.json",
+    "https://paneui.dev/r/button.json",
+    "https://paneui.dev/r/consent-banner.json",
+    "https://paneui.dev/r/media-bar.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/bottom-stack-demo.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { BottomStack } from \"@/registry/web/ui/bottom-stack\"\nimport { Button } from \"@/registry/web/ui/button\"\nimport { ConsentBanner } from \"@/registry/web/ui/consent-banner\"\nimport { MediaBar } from \"@/registry/web/ui/media-bar\"\n\nexport default function BottomStackDemo() {\n  const [round, setRound] = React.useState(0)\n  const [playing, setPlaying] = React.useState(true)\n  const [listening, setListening] = React.useState(true)\n\n  return (\n    <div className=\"flex w-full max-w-xl flex-col items-center gap-3\">\n      <div className=\"relative h-96 w-full overflow-hidden rounded-panel bg-background shadow-raised\">\n        <div className=\"flex flex-col gap-2.5 p-5\" aria-hidden>\n          <div className=\"h-5 w-48 rounded-full bg-foreground/15\" />\n          <div className=\"h-3 w-full rounded-full bg-foreground/8\" />\n          <div className=\"h-3 w-4/5 rounded-full bg-foreground/8\" />\n          <div className=\"h-3 w-full rounded-full bg-foreground/8\" />\n        </div>\n        <BottomStack className=\"absolute\">\n          {listening && (\n            <MediaBar playing={playing} onPlayingChange={setPlaying} onStop={() => setListening(false)} />\n          )}\n          <ConsentBanner key={round} policyHref=\"#consent-banner\" />\n        </BottomStack>\n      </div>\n      <Button\n        variant=\"outline\"\n        size=\"sm\"\n        onClick={() => {\n          setRound((n) => n + 1)\n          setListening(true)\n        }}\n      >\n        Show both again\n      </Button>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/bottom-stack-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Overlays",
+    "hidden": true,
+    "variantOf": "bottom-stack",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

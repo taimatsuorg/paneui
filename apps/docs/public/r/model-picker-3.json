@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "model-picker-3",
+  "title": "Model Picker 3",
+  "description": "Model and Effort variant of Model Picker.",
+  "dependencies": [
+    "@base-ui/react",
+    "@ridemountainpig/svgl-react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/model-picker.json",
+    "https://paneui.dev/r/brand-icon.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/model-picker/thinking-model.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\nimport { ClaudeAI, DeepSeek, Gemini, OpenAIDark, OpenAILight } from \"@ridemountainpig/svgl-react\"\n\nimport { BrandIcon } from \"@/registry/web/ui/brand-icon\"\nimport { ThinkingModelPicker, type ModelOption } from \"@/registry/web/ui/model-picker\"\n\nconst MODELS: ModelOption[] = [\n  { id: \"openai/large-5\", name: \"OpenAI Large 5\", provider: \"OpenAI\", icon: <BrandIcon icon={{ light: OpenAILight, dark: OpenAIDark }} color=\"brand\" /> },\n  { id: \"openai/mini-5\", name: \"OpenAI Mini 5\", provider: \"OpenAI\", icon: <BrandIcon icon={{ light: OpenAILight, dark: OpenAIDark }} color=\"brand\" />, reasoning: false },\n  { id: \"anthropic/large-4\", name: \"Anthropic Large 4\", provider: \"Anthropic\", icon: <BrandIcon icon={ClaudeAI} color=\"brand\" /> },\n  { id: \"google/pro-3\", name: \"Google Pro 3\", provider: \"Google\", icon: <BrandIcon icon={Gemini} color=\"brand\" /> },\n  { id: \"deepseek/coder-4\", name: \"DeepSeek Coder 4\", provider: \"DeepSeek\", icon: <BrandIcon icon={DeepSeek} color=\"brand\" /> },\n]\n\nconst LEVELS = [\n  { value: \"off\", label: \"Off\" },\n  { value: \"low\", label: \"Low\" },\n  { value: \"medium\", label: \"Medium\" },\n  { value: \"high\", label: \"High\" },\n  { value: \"max\", label: \"Max\" },\n]\n\nexport default function ModelPickerThinkingModel() {\n  const [model, setModel] = React.useState(\"openai/large-5\")\n  const [effort, setEffort] = React.useState(\"medium\")\n  return (\n    <ThinkingModelPicker\n      models={MODELS}\n      value={model}\n      onValueChange={setModel}\n      levels={LEVELS}\n      effort={effort}\n      onEffortChange={setEffort}\n      side=\"bottom\"\n      searchPlaceholder=\"Search models\"\n    />\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/model-picker-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Agents",
+    "hidden": true,
+    "variantOf": "model-picker",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

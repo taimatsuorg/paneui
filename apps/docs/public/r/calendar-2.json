@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "calendar-2",
+  "title": "Calendar 2",
+  "description": "Range variant of Calendar.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/calendar.json",
+    "https://paneui.dev/r/card.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/calendar/range.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { Calendar, type DateRange } from \"@/registry/web/ui/calendar\"\nimport { Card } from \"@/registry/web/ui/card\"\n\nexport default function CalendarRange() {\n  const [range, setRange] = React.useState<DateRange>(() => {\n    const from = new Date()\n    return { from, to: new Date(from.getFullYear(), from.getMonth(), from.getDate() + 5) }\n  })\n  return (\n    <Card className=\"w-fit p-3\">\n      <Calendar mode=\"range\" numberOfMonths={2} value={range} onValueChange={setRange} />\n    </Card>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/calendar-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "calendar",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

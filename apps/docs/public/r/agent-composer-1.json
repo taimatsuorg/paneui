@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "agent-composer-1",
+  "title": "Agent Composer 1",
+  "description": "Default variant of Agent Composer.",
+  "dependencies": [
+    "@ridemountainpig/svgl-react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/agent-composer.json",
+    "https://paneui.dev/r/brand-icon.json",
+    "https://paneui.dev/r/model-picker.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/agent-composer-demo.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { ClaudeAI, OpenAIDark, OpenAILight } from \"@ridemountainpig/svgl-react\"\n\nimport { GitPullRequestIcon } from \"lucide-react\"\nimport { AgentComposer, AgentComposerBanner } from \"@/registry/web/blocks/agent-composer/agent-composer\"\nimport { BrandIcon } from \"@/registry/web/ui/brand-icon\"\nimport { EffortPicker, ModelPicker, ModePicker } from \"@/registry/web/ui/model-picker\"\n\nexport default function AgentComposerDemo() {\n  const [busy, setBusy] = React.useState(false)\n  const [banner, setBanner] = React.useState(true)\n  const [sent, setSent] = React.useState<string | null>(null)\n  const [mode, setMode] = React.useState(\"full\")\n  const [model, setModel] = React.useState(\"sol\")\n  const [effort, setEffort] = React.useState(\"high\")\n  return (\n    <div className=\"flex w-full max-w-2xl flex-col gap-3 pt-48\">\n      {sent && <p className=\"self-end rounded-panel bg-secondary px-3.5 py-2 text-ui-lg\">{sent}</p>}\n      <AgentComposer\n        busy={busy}\n        onSubmit={(text) => {\n          setSent(text)\n          setBusy(true)\n          window.setTimeout(() => setBusy(false), 2500)\n        }}\n        onStop={() => setBusy(false)}\n        onAttach={() => undefined}\n        onVoice={() => undefined}\n        mentions={[\"app/page.tsx\", \"app/layout.tsx\", \"components/split-pane.tsx\", \"packages/ui/src/lib/utils.ts\"].map((value) => ({ value }))}\n        commands={[\n          { name: \"review\", description: \"Review the current diff\" },\n          { name: \"plan\", description: \"Outline steps first\", hint: \"goal\" },\n          { name: \"test\", description: \"Run the tests and fix failures\" },\n        ]}\n        header={\n          banner ? (\n            <AgentComposerBanner icon={<GitPullRequestIcon />} title=\"Want to turn on auto-fix for this PR?\" actionLabel=\"Turn on\" onAction={() => setBanner(false)} onDismiss={() => setBanner(false)} />\n          ) : undefined\n        }\n        toolbarStart={\n          <ModePicker\n            label=\"Access\"\n            value={mode}\n            onValueChange={setMode}\n            modes={[\n              { id: \"ask\", name: \"Ask first\" },\n              { id: \"full\", name: \"Full access\", tone: \"warning\" },\n            ]}\n          />\n        }\n        toolbarEnd={\n          <>\n            <ModelPicker value={model} onValueChange={setModel} align=\"end\" models={[\n                { id: \"sol\", name: \"GPT-6.1 Sol\", icon: <BrandIcon icon={{ light: OpenAILight, dark: OpenAIDark }} color=\"brand\" /> },\n                { id: \"sonnet\", name: \"Sonnet 5.5\", icon: <BrandIcon icon={ClaudeAI} color=\"brand\" /> },\n              ]} />\n            <EffortPicker value={effort} onValueChange={setEffort} align=\"end\" />\n          </>\n        }\n      />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/agent-composer-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Agents",
+    "hidden": true,
+    "variantOf": "agent-composer",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

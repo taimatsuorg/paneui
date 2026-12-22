@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme-toggle-4",
+  "title": "Theme Toggle 4",
+  "description": "useTheme variant of Theme Toggle.",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/theme-toggle.json",
+    "https://paneui.dev/r/segmented-control.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/theme-toggle/use-theme.tsx",
+      "content": "\"use client\";\n\nimport { MonitorIcon, MoonIcon, SunIcon } from \"lucide-react\"\nimport { SegmentedControl, SegmentedControlItem } from \"@/registry/web/ui/segmented-control\"\nimport { useTheme, type ThemeMode } from \"@/registry/web/ui/theme-toggle\"\n\nconst modes = [\n  { value: \"light\", label: \"Light\", icon: SunIcon },\n  { value: \"dark\", label: \"Dark\", icon: MoonIcon },\n  { value: \"system\", label: \"System\", icon: MonitorIcon },\n] as const\n\nexport default function ThemeToggleUseTheme() {\n  const { theme, resolvedTheme, setTheme } = useTheme()\n  return (\n    <div className=\"flex flex-col items-center gap-3\">\n      <SegmentedControl value={theme ?? \"system\"} onValueChange={(v) => setTheme(v as ThemeMode)} aria-label=\"Theme\">\n        {modes.map(({ value, label, icon: Icon }) => (\n          <SegmentedControlItem key={value} value={value}>\n            <Icon />\n            {label}\n          </SegmentedControlItem>\n        ))}\n      </SegmentedControl>\n      <p className=\"text-sm text-muted-foreground\">Showing {resolvedTheme ?? \"…\"}</p>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/theme-toggle-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Display",
+    "hidden": true,
+    "variantOf": "theme-toggle",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

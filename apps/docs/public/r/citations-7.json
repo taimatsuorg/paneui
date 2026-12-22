@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "citations-7",
+  "title": "Citations 7",
+  "description": "List, Stack and Count variant of Citations.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/citations.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/citations/list-and-count.tsx",
+      "content": "import { CitationCount, CitationList, CitationStack, type CitationSource } from \"@/registry/web/ui/citations\"\n\nconst SOURCES: CitationSource[] = [\n  { id: \"nhk\", title: \"Typhoon No. 14 heads north\", domain: \"nhk.or.jp\" },\n  { id: \"jma\", title: \"Storm warnings for Kyushu\", domain: \"jma.go.jp\" },\n  { id: \"ana\", title: \"Flight status updates\", domain: \"ana.co.jp\" },\n  { id: \"jr\", title: \"Shinkansen service suspensions\", domain: \"jr-central.co.jp\" },\n]\n\nexport default function CitationsListAndCount() {\n  return (\n    <div className=\"flex w-full max-w-sm flex-col gap-3 rounded-panel bg-card p-4 shadow-raised\">\n      <div className=\"flex items-center justify-between gap-3\">\n        <CitationStack sources={SOURCES} limit={4} />\n        <CitationCount count={SOURCES.length} />\n      </div>\n      <CitationList sources={SOURCES} />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/citations-7.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Agents",
+    "hidden": true,
+    "variantOf": "citations",
+    "variant": 7
+  },
+  "type": "registry:block"
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tool-result-2",
+  "title": "Tool Result 2",
+  "description": "Statuses variant of Tool Result.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/tool-result.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/tool-result/statuses.tsx",
+      "content": "import { ToolResult, ToolResultOutput } from \"@/registry/web/ui/tool-result\"\n\nexport default function ToolResultStatuses() {\n  return (\n    <div className=\"flex w-full max-w-lg flex-col gap-3\">\n      <ToolResult kind=\"terminal\" tool=\"bash\" title=\"Installing dependencies\" status=\"running\" defaultOpen={false}>\n        <ToolResultOutput>{\"$ pnpm install\"}</ToolResultOutput>\n      </ToolResult>\n      <ToolResult kind=\"terminal\" tool=\"bash\" title=\"Type check\" status=\"success\" duration={3.2} defaultOpen={false}>\n        <ToolResultOutput>{\"$ tsc --noEmit\\nNo errors.\"}</ToolResultOutput>\n      </ToolResult>\n      <ToolResult kind=\"terminal\" tool=\"bash\" title=\"Lint\" status=\"error\" duration={1.4} defaultOpen={false}>\n        <ToolResultOutput>{\"$ eslint .\\n2 errors\"}</ToolResultOutput>\n      </ToolResult>\n      <ToolResult kind=\"terminal\" tool=\"bash\" title=\"Deploy preview\" status=\"cancelled\" duration={12} defaultOpen={false}>\n        <ToolResultOutput>{\"$ pnpm deploy\\nCancelled by user.\"}</ToolResultOutput>\n      </ToolResult>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/tool-result-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Agents",
+    "hidden": true,
+    "variantOf": "tool-result",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

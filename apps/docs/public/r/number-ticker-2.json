@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "number-ticker-2",
+  "title": "Number Ticker 2",
+  "description": "Formats variant of Number Ticker.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/number-ticker.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/number-ticker/formats.tsx",
+      "content": "import { NumberTicker } from \"@/registry/web/ui/number-ticker\"\n\nexport default function NumberTickerFormats() {\n  return (\n    <div className=\"grid grid-cols-3 gap-6\">\n      <div className=\"flex flex-col gap-1\">\n        <NumberTicker\n          value={4280}\n          locale=\"en-US\"\n          format={{ style: \"currency\", currency: \"EUR\", maximumFractionDigits: 0 }}\n          className=\"text-2xl font-semibold tracking-tight\"\n        />\n        <span className=\"text-xs text-muted-foreground\">Trip budget</span>\n      </div>\n      <div className=\"flex flex-col gap-1\">\n        <NumberTicker\n          value={0.72}\n          locale=\"en-US\"\n          format={{ style: \"percent\" }}\n          className=\"text-2xl font-semibold tracking-tight\"\n        />\n        <span className=\"text-xs text-muted-foreground\">Inbox cleared</span>\n      </div>\n      <div className=\"flex flex-col gap-1\">\n        <NumberTicker\n          value={128400}\n          locale=\"en-US\"\n          format={{ notation: \"compact\", maximumFractionDigits: 1 }}\n          className=\"text-2xl font-semibold tracking-tight\"\n        />\n        <span className=\"text-xs text-muted-foreground\">Monthly visitors</span>\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/number-ticker-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Text & Motion",
+    "hidden": true,
+    "variantOf": "number-ticker",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

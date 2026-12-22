@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "color-picker-5",
+  "title": "Color Picker 5",
+  "description": "Swatch Trigger variant of Color Picker.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/color-picker.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/color-picker/swatch-trigger.tsx",
+      "content": "import {\n  ColorPicker,\n  ColorPickerArea,\n  ColorPickerContent,\n  ColorPickerHue,\n  ColorPickerPreset,\n  ColorPickerPresets,\n  ColorPickerTrigger,\n} from \"@/registry/web/ui/color-picker\"\n\nconst labels = [\n  { name: \"Bug\", color: \"#dc2626\" },\n  { name: \"Feature\", color: \"#2563eb\" },\n  { name: \"Docs\", color: \"#16a34a\" },\n]\n\nconst presets = [\"#dc2626\", \"#ea580c\", \"#ca8a04\", \"#16a34a\", \"#2563eb\", \"#7c3aed\"]\n\nexport default function ColorPickerSwatchTrigger() {\n  return (\n    <ul className=\"flex w-56 flex-col gap-2\">\n      {labels.map((l) => (\n        <li key={l.name} className=\"flex items-center justify-between gap-3\">\n          <span className=\"text-sm font-medium\">{l.name}</span>\n          <ColorPicker defaultValue={l.color}>\n            <ColorPickerTrigger showHex={false} aria-label={`${l.name} label colour`} />\n            <ColorPickerContent align=\"end\">\n              <ColorPickerArea />\n              <ColorPickerHue />\n              <ColorPickerPresets>\n                {presets.map((p) => (\n                  <ColorPickerPreset key={p} value={p} />\n                ))}\n              </ColorPickerPresets>\n            </ColorPickerContent>\n          </ColorPicker>\n        </li>\n      ))}\n    </ul>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/color-picker-5.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "color-picker",
+    "variant": 5
+  },
+  "type": "registry:block"
+}

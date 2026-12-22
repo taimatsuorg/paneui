@@ -1,0 +1,33 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tab-strip-1",
+  "title": "Tab Strip 1",
+  "description": "Default variant of Tab Strip.",
+  "dependencies": [
+    "@base-ui/react",
+    "@ridemountainpig/svgl-react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/tab-strip.json",
+    "https://paneui.dev/r/brand-icon.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/tab-strip-demo.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { ClaudeAI, OpenAIDark, OpenAILight } from \"@ridemountainpig/svgl-react\"\n\nimport { PlusIcon } from \"lucide-react\"\nimport { BrandIcon } from \"@/registry/web/ui/brand-icon\"\nimport { Button } from \"@/registry/web/ui/button\"\nimport { TabStrip, TabStripItem } from \"@/registry/web/ui/tab-strip\"\n\nconst INITIAL = [\n  { id: \"a\", title: \"Fix broken chat dragging\", provider: \"codex\" },\n  { id: \"b\", title: \"Redesign split chats so both panes keep their scroll\", provider: \"codex\" },\n  { id: \"c\", title: \"Hide empty threads\", provider: \"claude\" },\n]\n\nexport default function TabStripDemo() {\n  const [tabs, setTabs] = React.useState(INITIAL)\n  const [active, setActive] = React.useState(\"a\")\n  const close = (id: string) => {\n    const rest = tabs.filter((t) => t.id !== id)\n    setTabs(rest)\n    if (active === id && rest[0]) setActive(rest[0].id)\n  }\n  return (\n    <div className=\"w-full max-w-xl frame-3xl frame-inset-1.75 bg-shell p-1.5\">\n      <TabStrip\n        value={active}\n        onValueChange={setActive}\n        order={tabs.map((t) => t.id)}\n        onReorder={(order) => setTabs(order.map((id) => tabs.find((t) => t.id === id)!))}\n        onClose={close}\n        aria-label=\"Open threads\"\n        actions={\n          <Button\n            variant=\"ghost\"\n            size=\"icon-sm\"\n            aria-label=\"New tab\"\n            onClick={() => {\n              const id = `t${Date.now()}`\n              setTabs([...tabs, { id, title: \"New thread\", provider: \"claude\" }])\n              setActive(id)\n            }}\n          >\n            <PlusIcon />\n          </Button>\n        }\n      >\n        {tabs.map((t) => (\n          <TabStripItem key={t.id} value={t.id} icon={<BrandIcon icon={t.provider === \"codex\" ? { light: OpenAILight, dark: OpenAIDark } : ClaudeAI} color=\"current\" />} className=\"w-40\">\n            {t.title}\n          </TabStripItem>\n        ))}\n      </TabStrip>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/tab-strip-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Layout & Navigation",
+    "hidden": true,
+    "variantOf": "tab-strip",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

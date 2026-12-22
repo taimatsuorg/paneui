@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "settings-section-2",
+  "title": "Settings Section 2",
+  "description": "Danger Zone variant of Settings Section.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/settings-section.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/settings-section/danger-zone.tsx",
+      "content": "import { Button } from \"@/registry/web/ui/button\"\nimport {\n  SettingsGroup,\n  SettingsRow,\n  SettingsRowDescription,\n  SettingsRowText,\n  SettingsRowTitle,\n  SettingsSection,\n  SettingsSectionHeader,\n  SettingsSectionTitle,\n} from \"@/registry/web/ui/settings-section\"\n\nexport default function SettingsDangerZone() {\n  return (\n    <SettingsSection className=\"w-full max-w-xl\">\n      <SettingsSectionHeader>\n        <SettingsSectionTitle>Danger zone</SettingsSectionTitle>\n      </SettingsSectionHeader>\n      <SettingsGroup tone=\"destructive\">\n        <SettingsRow>\n          <SettingsRowText>\n            <SettingsRowTitle>Delete workspace</SettingsRowTitle>\n            <SettingsRowDescription>Removes every session, repo link and invoice. This can&apos;t be undone.</SettingsRowDescription>\n          </SettingsRowText>\n          <Button variant=\"destructive\" size=\"sm\">\n            Delete\n          </Button>\n        </SettingsRow>\n      </SettingsGroup>\n    </SettingsSection>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/settings-section-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Display",
+    "hidden": true,
+    "variantOf": "settings-section",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

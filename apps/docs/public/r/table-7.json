@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "table-7",
+  "title": "Table 7",
+  "description": "Scroll to Row variant of Table.",
+  "dependencies": [
+    "@base-ui/react",
+    "@tanstack/react-virtual",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/table.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/table/scroll-to-index.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { Button } from \"@/registry/web/ui/button\"\nimport { Table, type TableColumn, type TableHandle } from \"@/registry/web/ui/table\"\n\ntype Reading = { id: string; minute: number; temp: number }\n\nconst readings: Reading[] = Array.from({ length: 1440 }, (_, i) => ({\n  id: `r${i}`,\n  minute: i,\n  temp: Math.round((19 + 3 * Math.sin((i / 1440) * Math.PI * 2 - 1.8)) * 10) / 10,\n}))\n\nconst time = (m: number) => `${String(Math.floor(m / 60)).padStart(2, \"0\")}:${String(m % 60).padStart(2, \"0\")}`\n\nconst columns: TableColumn<Reading>[] = [\n  { key: \"minute\", header: \"Time\", width: 120, cell: (r) => <span className=\"font-mono text-xs\">{time(r.minute)}</span> },\n  { key: \"temp\", header: \"Temperature\", width: 160, grow: true, align: \"right\", cell: (r) => <span className=\"tabular-nums\">{r.temp.toFixed(1)} °C</span> },\n]\n\nexport default function TableScrollToIndex() {\n  const table = React.useRef<TableHandle>(null)\n  return (\n    <div className=\"flex w-full max-w-md flex-col gap-3\">\n      <div className=\"flex flex-wrap gap-2\">\n        <Button size=\"xs\" variant=\"secondary\" onClick={() => table.current?.scrollToIndex(720, { align: \"center\", behavior: \"smooth\" })}>\n          Jump to noon\n        </Button>\n        <Button size=\"xs\" variant=\"secondary\" onClick={() => table.current?.scrollToIndex(1439, { align: \"end\" })}>\n          Last reading\n        </Button>\n        <Button size=\"xs\" variant=\"ghost\" onClick={() => table.current?.scrollToTop(\"smooth\")}>\n          Top\n        </Button>\n      </div>\n      <Table ref={table} aria-label=\"Thermostat log\" data={readings} columns={columns} getRowId={(r) => r.id} rowHeight={36} height={280} />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/table-7.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Data",
+    "hidden": true,
+    "variantOf": "table",
+    "variant": 7
+  },
+  "type": "registry:block"
+}

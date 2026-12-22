@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "separator-1",
+  "title": "Separator 1",
+  "description": "Default variant of Separator.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/separator.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/separator-demo.tsx",
+      "content": "import { Separator } from \"@/registry/web/ui/separator\"\n\nexport default function SeparatorDemo() {\n  return (\n    <div className=\"flex w-full max-w-xs flex-col gap-3 text-ui\">\n      <div className=\"flex flex-col gap-1\">\n        <p className=\"font-medium\">PaneUI</p>\n        <p className=\"text-muted-foreground\">Components for desktop-density apps.</p>\n      </div>\n      <Separator />\n      <div className=\"flex h-4 items-center gap-3 text-muted-foreground\">\n        <span>Docs</span>\n        <Separator orientation=\"vertical\" />\n        <span>Components</span>\n        <Separator orientation=\"vertical\" />\n        <span>Templates</span>\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/separator-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Display",
+    "hidden": true,
+    "variantOf": "separator",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

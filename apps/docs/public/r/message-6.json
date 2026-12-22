@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "message-6",
+  "title": "Message 6",
+  "description": "Compact Spacing variant of Message.",
+  "dependencies": [
+    "@base-ui/react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/message.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/message/compact.tsx",
+      "content": "import { Message, MessageBubble, MessageContent, MessageList } from \"@/registry/web/ui/message\"\n\nconst TURNS = [\n  { from: \"user\", text: \"Coffee at 9?\" },\n  { from: \"assistant\", text: \"Booked for two at Fuglen.\" },\n  { from: \"user\", text: \"Perfect\" },\n  { from: \"assistant\", text: \"I'll send Sam the address.\" },\n] as const\n\nexport default function MessageCompact() {\n  return (\n    <MessageList spacing=\"compact\" className=\"max-w-lg\">\n      {TURNS.map((t) => (\n        <Message key={t.text} from={t.from}>\n          <MessageContent>\n            <MessageBubble size=\"sm\" tone={t.from === \"user\" ? \"primary\" : \"default\"}>\n              {t.text}\n            </MessageBubble>\n          </MessageContent>\n        </Message>\n      ))}\n    </MessageList>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/message-6.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Chat & Messaging",
+    "hidden": true,
+    "variantOf": "message",
+    "variant": 6
+  },
+  "type": "registry:block"
+}

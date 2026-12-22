@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tool-approval-1",
+  "title": "Tool Approval 1",
+  "description": "Default variant of Tool Approval.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/tool-approval.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/tool-approval-demo.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { GitPullRequestIcon, SquareTerminalIcon } from \"lucide-react\"\nimport { ToolApproval, type ToolApprovalDecision, type ToolApprovalStatus } from \"@/registry/web/ui/tool-approval\"\n\n/** Approving starts the call; it finishes a moment later. */\nfunction useRun(decision: ToolApprovalDecision | null, ms: number) {\n  const [status, setStatus] = React.useState<ToolApprovalStatus | undefined>()\n  React.useEffect(() => {\n    if (decision !== \"once\" && decision !== \"always\") return\n    const start = window.setTimeout(() => setStatus(\"running\"), 500)\n    const end = window.setTimeout(() => setStatus(\"done\"), 500 + ms)\n    return () => {\n      window.clearTimeout(start)\n      window.clearTimeout(end)\n      setStatus(undefined)\n    }\n  }, [decision, ms])\n  return status\n}\n\nexport default function ToolApprovalDemo() {\n  const [command, setCommand] = React.useState<ToolApprovalDecision | null>(null)\n  const [pr, setPr] = React.useState<ToolApprovalDecision | null>(null)\n  const commandStatus = useRun(command, 1400)\n  const prStatus = useRun(pr, 1800)\n\n  return (\n    <div className=\"flex w-full max-w-md flex-col gap-2\">\n      <ToolApproval\n        tool=\"shell.exec\"\n        icon={<SquareTerminalIcon />}\n        risk=\"low\"\n        title={\n          <>\n            Run <code>rm -rf dist</code>?\n          </>\n        }\n        resultTitle={<code>rm -rf dist</code>}\n        description=\"The command runs in this project.\"\n        decision={command}\n        onDecisionChange={setCommand}\n        status={commandStatus}\n      />\n      <ToolApproval\n        tool=\"github.create_pull_request\"\n        icon={<GitPullRequestIcon />}\n        title=\"Open a pull request?\"\n        description=\"fix/invoice-rounding into main\"\n        args={{ repo: \"acme/billing\", head: \"fix/invoice-rounding\", base: \"main\", draft: false }}\n        decision={pr}\n        onDecisionChange={setPr}\n        status={prStatus}\n      />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/tool-approval-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Agents",
+    "hidden": true,
+    "variantOf": "tool-approval",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

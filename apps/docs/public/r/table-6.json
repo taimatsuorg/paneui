@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "table-6",
+  "title": "Table 6",
+  "description": "Plain Header variant of Table.",
+  "dependencies": [
+    "@base-ui/react",
+    "@tanstack/react-virtual",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/table.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/table/plain.tsx",
+      "content": "\"use client\";\n\nimport { Table, type TableColumn } from \"@/registry/web/ui/table\"\n\ntype Run = { id: string; branch: string; duration: string; status: string }\n\nconst runs: Run[] = [\n  { id: \"1042\", branch: \"main\", duration: \"2m 14s\", status: \"Passed\" },\n  { id: \"1041\", branch: \"fix/radius\", duration: \"1m 58s\", status: \"Passed\" },\n  { id: \"1040\", branch: \"feat/tabs\", duration: \"3m 02s\", status: \"Failed\" },\n  { id: \"1039\", branch: \"main\", duration: \"2m 09s\", status: \"Passed\" },\n]\n\nconst columns: TableColumn<Run>[] = [\n  { key: \"id\", header: \"Run\", width: 90, sortable: true },\n  { key: \"branch\", header: \"Branch\", width: 180, grow: true, sortable: true },\n  { key: \"duration\", header: \"Duration\", width: 110, align: \"right\" },\n  { key: \"status\", header: \"Status\", width: 100 },\n]\n\nexport default function TablePlain() {\n  return (\n    <div className=\"w-full max-w-2xl\">\n      <Table variant=\"plain\" aria-label=\"Runs\" data={runs} columns={columns} getRowId={(r) => r.id} height={40 + runs.length * 44} />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/table-6.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Data",
+    "hidden": true,
+    "variantOf": "table",
+    "variant": 6
+  },
+  "type": "registry:block"
+}

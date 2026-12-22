@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sidebar-nav-6",
+  "title": "Sidebar Nav 6",
+  "description": "Icons and Groups variant of Sidebar Nav.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/sidebar-nav.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/sidebar-nav/icon-groups.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { BracesIcon, FileIcon, TerminalIcon } from \"lucide-react\"\nimport { SidebarNav, SidebarNavContent, SidebarNavLink, SidebarNavList, SidebarNavSection } from \"@/registry/web/ui/sidebar-nav\"\n\n/** Rows and group labels without an icon start where the icon rows' text starts. */\nexport default function SidebarNavIconGroups() {\n  const [current, setCurrent] = React.useState(\"#api-client\")\n  const go = (href: string) => (e: React.MouseEvent) => {\n    e.preventDefault()\n    setCurrent(href)\n  }\n  const link = (href: string, label: string, icon?: React.ReactNode) => (\n    <SidebarNavLink href={href} icon={icon} onClick={go(href)} active={current === href}>\n      {label}\n    </SidebarNavLink>\n  )\n  return (\n    <div className=\"flex h-80 w-60 flex-col overflow-hidden rounded-compact bg-background shadow-raised\">\n      <SidebarNav>\n        <SidebarNavContent aria-label=\"Reference\" className=\"pt-3\">\n          <SidebarNavSection label=\"Reference\">\n            <SidebarNavList>{link(\"#cli\", \"CLI\", <TerminalIcon />)}</SidebarNavList>\n            <SidebarNavSection\n              level=\"group\"\n              label=\"API\"\n              icon={<BracesIcon />}\n              labelRender={<a href=\"#api\" onClick={go(\"#api\")} />}\n              active={current === \"#api\"}\n            >\n              <SidebarNavList>\n                {link(\"#api-client\", \"Client\")}\n                {link(\"#api-server\", \"Server\")}\n              </SidebarNavList>\n            </SidebarNavSection>\n            <SidebarNavSection level=\"group\" label=\"Guides\" labelRender={<a href=\"#guides\" onClick={go(\"#guides\")} />} active={current === \"#guides\"}>\n              <SidebarNavList>\n                {link(\"#guides-deploy\", \"Deploy\")}\n                {link(\"#guides-domains\", \"Domains\")}\n              </SidebarNavList>\n            </SidebarNavSection>\n            <SidebarNavList>{link(\"#output\", \"Output\", <FileIcon />)}</SidebarNavList>\n          </SidebarNavSection>\n        </SidebarNavContent>\n      </SidebarNav>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/sidebar-nav-6.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Layout & Navigation",
+    "hidden": true,
+    "variantOf": "sidebar-nav",
+    "variant": 6
+  },
+  "type": "registry:block"
+}

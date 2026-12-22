@@ -1,0 +1,33 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "morphing-modal-3",
+  "title": "Morphing Modal 3",
+  "description": "Nested Settings variant of Morphing Modal.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/morphing-modal.json",
+    "https://paneui.dev/r/button.json",
+    "https://paneui.dev/r/switch.json",
+    "https://paneui.dev/r/label.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/morphing-modal/view-change.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { BellIcon, ChevronRightIcon, LockIcon, UserIcon } from \"lucide-react\"\nimport { Button } from \"@/registry/web/ui/button\"\nimport { Switch } from \"@/registry/web/ui/switch\"\nimport { Label } from \"@/registry/web/ui/label\"\nimport {\n  MorphingModal,\n  MorphingModalContent,\n  MorphingModalDescription,\n  MorphingModalHeader,\n  MorphingModalLink,\n  MorphingModalTitle,\n  MorphingModalTrigger,\n  MorphingModalView,\n} from \"@/registry/web/ui/morphing-modal\"\n\nexport default function MorphingModalViewChange() {\n  const [view, setView] = React.useState(\"main\")\n\n  return (\n    <div className=\"flex flex-col items-center gap-3\">\n      <MorphingModal onViewChange={setView}>\n        <MorphingModalTrigger render={<Button variant=\"secondary\" />}>Settings</MorphingModalTrigger>\n        <MorphingModalContent>\n          <MorphingModalView name=\"main\">\n            <MorphingModalHeader>\n              <MorphingModalTitle>Settings</MorphingModalTitle>\n            </MorphingModalHeader>\n            <div className=\"-mx-2 flex flex-col\">\n              <MorphingModalLink to=\"profile\">\n                <UserIcon className=\"text-muted-foreground\" />\n                <span className=\"flex-1\">Profile</span>\n                <ChevronRightIcon className=\"text-muted-foreground rtl:-scale-x-100\" />\n              </MorphingModalLink>\n              <MorphingModalLink to=\"notifications\">\n                <BellIcon className=\"text-muted-foreground\" />\n                <span className=\"flex-1\">Notifications</span>\n                <ChevronRightIcon className=\"text-muted-foreground rtl:-scale-x-100\" />\n              </MorphingModalLink>\n              <MorphingModalLink to=\"security\">\n                <LockIcon className=\"text-muted-foreground\" />\n                <span className=\"flex-1\">Security</span>\n                <ChevronRightIcon className=\"text-muted-foreground rtl:-scale-x-100\" />\n              </MorphingModalLink>\n            </div>\n          </MorphingModalView>\n          <MorphingModalView name=\"profile\">\n            <MorphingModalHeader>\n              <MorphingModalTitle>Profile</MorphingModalTitle>\n              <MorphingModalDescription>Mei Lin · mei@acme.design</MorphingModalDescription>\n            </MorphingModalHeader>\n          </MorphingModalView>\n          <MorphingModalView name=\"notifications\">\n            <MorphingModalHeader>\n              <MorphingModalTitle>Notifications</MorphingModalTitle>\n            </MorphingModalHeader>\n            <Label className=\"justify-between\">\n              Weekly digest\n              <Switch defaultChecked />\n            </Label>\n            <Label className=\"justify-between\">\n              Mentions\n              <Switch defaultChecked />\n            </Label>\n          </MorphingModalView>\n          <MorphingModalView name=\"security\">\n            <MorphingModalHeader>\n              <MorphingModalTitle>Security</MorphingModalTitle>\n              <MorphingModalDescription>Two-factor authentication is on. Last sign-in from Taipei, 2 hours ago.</MorphingModalDescription>\n            </MorphingModalHeader>\n          </MorphingModalView>\n        </MorphingModalContent>\n      </MorphingModal>\n      <p className=\"text-xs text-muted-foreground\">\n        Last view: <span className=\"font-medium text-foreground\">{view}</span>\n      </p>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/morphing-modal-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Overlays",
+    "hidden": true,
+    "variantOf": "morphing-modal",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

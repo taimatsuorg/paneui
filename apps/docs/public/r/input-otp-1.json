@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input-otp-1",
+  "title": "Input OTP 1",
+  "description": "Default variant of Input OTP.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/input-otp.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/input-otp-demo.tsx",
+      "content": "import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from \"@/registry/web/ui/input-otp\"\n\nexport default function InputOTPDemo() {\n  return (\n    <InputOTP length={6} aria-label=\"Verification code\">\n      <InputOTPGroup>\n        <InputOTPSlot />\n        <InputOTPSlot aria-label=\"Character 2 of 6\" />\n        <InputOTPSlot aria-label=\"Character 3 of 6\" />\n      </InputOTPGroup>\n      <InputOTPSeparator />\n      <InputOTPGroup>\n        <InputOTPSlot aria-label=\"Character 4 of 6\" />\n        <InputOTPSlot aria-label=\"Character 5 of 6\" />\n        <InputOTPSlot aria-label=\"Character 6 of 6\" />\n      </InputOTPGroup>\n    </InputOTP>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/input-otp-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "input-otp",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "simple-table-6",
+  "title": "Simple Table 6",
+  "description": "Markdown Tables variant of Simple Table.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://paneui.dev/r/simple-table.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/simple-table/markdown.tsx",
+      "content": "import * as React from \"react\"\n\nimport {\n  SimpleTable,\n  SimpleTableBody,\n  SimpleTableCell,\n  SimpleTableHead,\n  SimpleTableHeader,\n  SimpleTableRow,\n} from \"@/registry/web/ui/simple-table\"\n\n/** Pass this to your MDX provider (or `components` on an MDX page). GFM tables then render as SimpleTable. */\nconst mdxTableComponents = {\n  table: SimpleTable,\n  thead: SimpleTableHeader,\n  tbody: SimpleTableBody,\n  tr: SimpleTableRow,\n  th: SimpleTableHead,\n  td: SimpleTableCell,\n} satisfies Record<string, React.ElementType>\n\n/*\n * What MDX writes for this table:\n *\n *   | Option        | Default |                                          Values |\n *   | :------------ | :-----: | :---------------------------------------------- |\n *   | `description` |         | Meta description and home lede                  |\n *   | `accent`      | `blue`  | `blue`, `neutral`, `green`, `orange`, `rose` or `violet` |\n *   | `editLink`    |         | Adds \"Edit this page\"                           |\n */\nconst accents = [\"blue\", \"neutral\", \"green\", \"orange\", \"rose\"]\n\nexport default function SimpleTableMarkdown() {\n  const { table: Table, thead: Thead, tbody: Tbody, tr: Tr, th: Th, td: Td } = mdxTableComponents\n  return (\n    <Table>\n      <Thead>\n        <Tr>\n          <Th align=\"left\">Option</Th>\n          <Th align=\"center\">Default</Th>\n          <Th align=\"left\">Values</Th>\n        </Tr>\n      </Thead>\n      <Tbody>\n        <Tr>\n          <Td align=\"left\">\n            <code>description</code>\n          </Td>\n          <Td align=\"center\" />\n          <Td align=\"left\">Meta description and home lede</Td>\n        </Tr>\n        <Tr>\n          <Td align=\"left\">\n            <code>accent</code>\n          </Td>\n          <Td align=\"center\">\n            <code>blue</code>\n          </Td>\n          <Td align=\"left\">\n            {accents.map((a, i) => (\n              <React.Fragment key={a}>\n                {i > 0 && \", \"}\n                <code>{a}</code>\n              </React.Fragment>\n            ))}{\" \"}\n            or <code>violet</code>\n          </Td>\n        </Tr>\n        <Tr>\n          <Td align=\"left\">\n            <code>editLink</code>\n          </Td>\n          <Td align=\"center\" />\n          <Td align=\"left\">Adds &quot;Edit this page&quot;</Td>\n        </Tr>\n      </Tbody>\n    </Table>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/simple-table-6.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Data",
+    "hidden": true,
+    "variantOf": "simple-table",
+    "variant": 6
+  },
+  "type": "registry:block"
+}

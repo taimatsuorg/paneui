@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "table-editable-2",
+  "title": "Table Editable 2",
+  "description": "Read Only variant of Table Editable.",
+  "dependencies": [
+    "@base-ui/react",
+    "@tanstack/react-virtual",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/table-editable.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/table-editable/read-only.tsx",
+      "content": "import { EditableTable, type EditableColumn, type EditableRow } from \"@/registry/web/ui/table-editable\"\n\nconst columns: EditableColumn[] = [\n  { key: \"item\", header: \"Item\", width: 200, grow: true },\n  { key: \"category\", header: \"Category\", width: 130 },\n  { key: \"amount\", header: \"Amount\", width: 110, type: \"number\" },\n]\n\nconst rows: EditableRow[] = [\n  { id: \"e1\", item: \"Flight to Tokyo\", category: \"Travel\", amount: 842 },\n  { id: \"e2\", item: \"Hotel, 3 nights\", category: \"Travel\", amount: 510 },\n  { id: \"e3\", item: \"Team dinner\", category: \"Meals\", amount: 236.5 },\n  { id: \"e4\", item: \"Conference pass\", category: \"Events\", amount: 399 },\n]\n\nexport default function TableEditableReadOnly() {\n  return (\n    <div className=\"w-full max-w-2xl\">\n      <EditableTable aria-label=\"Submitted expenses\" defaultRows={rows} defaultColumns={columns} readOnly height={240} />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/table-editable-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Data",
+    "hidden": true,
+    "variantOf": "table-editable",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

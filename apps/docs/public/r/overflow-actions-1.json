@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "overflow-actions-1",
+  "title": "Overflow Actions 1",
+  "description": "Default variant of Overflow Actions.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/overflow-actions.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/overflow-actions-demo.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { CopyIcon, DownloadIcon, SquarePenIcon, FlagIcon, PinIcon, SendIcon, TrashIcon } from \"lucide-react\"\nimport { OverflowActions } from \"@/registry/web/blocks/overflow-actions/overflow-actions\"\n\nexport default function OverflowActionsDemo() {\n  const [last, setLast] = React.useState<string | null>(null)\n  return (\n    <div className=\"flex flex-col items-center gap-4\">\n      <OverflowActions\n        aria-label=\"Document actions\"\n        primaryActions={[\n          { id: \"edit\", label: \"Edit\", icon: <SquarePenIcon /> },\n          { id: \"share\", label: \"Share\", icon: <SendIcon className=\"rtl:-scale-x-100\" /> },\n        ]}\n        overflowActions={[\n          { id: \"copy\", label: \"Duplicate\", icon: <CopyIcon />, iconOnly: true, ariaLabel: \"Duplicate\" },\n          { id: \"pin\", label: \"Pin\", icon: <PinIcon />, iconOnly: true, ariaLabel: \"Pin\" },\n          { id: \"export\", label: \"Export\", icon: <DownloadIcon />, iconOnly: true, ariaLabel: \"Export\" },\n          { id: \"report\", label: \"Report\", icon: <FlagIcon />, iconOnly: true, ariaLabel: \"Report\" },\n          { id: \"delete\", label: \"Delete\", icon: <TrashIcon />, iconOnly: true, ariaLabel: \"Delete\", destructive: true },\n        ]}\n        onAction={(item) => setLast(item.ariaLabel ?? String(item.label))}\n      />\n      <p className=\"h-4 text-xs text-muted-foreground\" aria-live=\"polite\">\n        {last ? `${last} clicked` : \"Open the rail for more\"}\n      </p>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/overflow-actions-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Interactive",
+    "hidden": true,
+    "variantOf": "overflow-actions",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "image-generation-3",
+  "title": "Image Generation 3",
+  "description": "Controlled Progress variant of Image Generation.",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/image-generation.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/image-generation/progress.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { ImageGeneration } from \"@/registry/web/ui/image-generation\"\n\nexport default function ImageGenerationProgress() {\n  const [progress, setProgress] = React.useState(0.4)\n  const status = progress >= 1 ? \"complete\" : progress < 0.5 ? \"generating\" : \"refining\"\n  return (\n    <div className=\"flex w-full max-w-xs flex-col gap-4\">\n      <ImageGeneration status={status} progress={progress} prompt=\"Rainy Hong Kong street, neon reflections\" alt=\"Neon-lit street in the rain\">\n        <div className=\"bg-linear-to-b from-primary/80 via-warning/50 to-destructive/60\" />\n      </ImageGeneration>\n      <label className=\"flex flex-col gap-1.5 text-sm text-muted-foreground\">\n        <span className=\"tabular-nums\">Progress {Math.round(progress * 100)}%</span>\n        <input\n          type=\"range\"\n          min={0}\n          max={1}\n          step={0.01}\n          value={progress}\n          onChange={(e) => setProgress(Number(e.currentTarget.value))}\n          className=\"w-full accent-primary\"\n        />\n      </label>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/image-generation-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Agents",
+    "hidden": true,
+    "variantOf": "image-generation",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toolbar-1",
+  "title": "Toolbar 1",
+  "description": "Default variant of Toolbar.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/toolbar.json",
+    "https://paneui.dev/r/menu.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/toolbar-demo.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { BoldIcon, ChevronDownIcon, CodeIcon, ItalicIcon, LinkIcon, StrikethroughIcon, UnderlineIcon } from \"lucide-react\"\nimport { Menu, MenuContent, MenuItem, MenuTrigger } from \"@/registry/web/ui/menu\"\nimport { Toolbar, ToolbarButton, ToolbarSeparator, ToolbarToggle } from \"@/registry/web/ui/toolbar\"\n\nconst marks = [\n  { id: \"bold\", label: \"Bold\", Icon: BoldIcon },\n  { id: \"italic\", label: \"Italic\", Icon: ItalicIcon },\n  { id: \"underline\", label: \"Underline\", Icon: UnderlineIcon },\n  { id: \"strike\", label: \"Strikethrough\", Icon: StrikethroughIcon },\n  { id: \"code\", label: \"Code\", Icon: CodeIcon },\n]\n\nexport default function ToolbarDemo() {\n  const [active, setActive] = React.useState<string[]>([\"bold\"])\n  const [block, setBlock] = React.useState(\"Text\")\n  return (\n    <Toolbar variant=\"floating\" aria-label=\"Format\">\n      <Menu>\n        <MenuTrigger render={<ToolbarButton size=\"label\" />}>\n          {block}\n          <ChevronDownIcon className=\"size-3 opacity-60\" />\n        </MenuTrigger>\n        <MenuContent className=\"w-40\">\n          {[\"Text\", \"Heading 1\", \"Heading 2\", \"Quote\"].map((b) => (\n            <MenuItem key={b} onClick={() => setBlock(b)}>\n              {b}\n            </MenuItem>\n          ))}\n        </MenuContent>\n      </Menu>\n      <ToolbarSeparator />\n      {marks.map(({ id, label, Icon }) => (\n        <ToolbarToggle\n          key={id}\n          aria-label={label}\n          pressed={active.includes(id)}\n          onPressedChange={(on) => setActive((a) => (on ? [...a, id] : a.filter((x) => x !== id)))}\n        >\n          <Icon />\n        </ToolbarToggle>\n      ))}\n      <ToolbarSeparator />\n      <ToolbarButton aria-label=\"Link\">\n        <LinkIcon />\n      </ToolbarButton>\n    </Toolbar>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/toolbar-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Layout & Navigation",
+    "hidden": true,
+    "variantOf": "toolbar",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

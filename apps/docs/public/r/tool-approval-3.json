@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tool-approval-3",
+  "title": "Tool Approval 3",
+  "description": "Controlled variant of Tool Approval.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/tool-approval.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/tool-approval/controlled.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { Button } from \"@/registry/web/ui/button\"\nimport { ToolApproval, type ToolApprovalDecision } from \"@/registry/web/ui/tool-approval\"\n\nexport default function ToolApprovalControlled() {\n  const [decision, setDecision] = React.useState<ToolApprovalDecision | null>(null)\n  return (\n    <div className=\"flex w-full max-w-md flex-col gap-2\">\n      <ToolApproval\n        tool=\"slack.post_message\"\n        title=\"Post to #design?\"\n        description=\"Review moved to Thursday 3 pm.\"\n        args={{ channel: \"#design\", text: \"Review moved to Thursday 3 pm.\" }}\n        decision={decision}\n        onDecisionChange={setDecision}\n      />\n      <div className=\"flex items-center justify-between gap-3\">\n        <span className=\"text-xs text-muted-foreground\">Decision: {decision ?? \"pending\"}</span>\n        <Button size=\"sm\" variant=\"ghost\" onClick={() => setDecision(null)} disabled={decision === null}>\n          Ask again\n        </Button>\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/tool-approval-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Agents",
+    "hidden": true,
+    "variantOf": "tool-approval",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

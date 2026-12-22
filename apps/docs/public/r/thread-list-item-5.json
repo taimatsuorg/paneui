@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "thread-list-item-5",
+  "title": "Thread List Item 5",
+  "description": "Compact variant of Thread List Item.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/thread-list-item.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/thread-list-item/compact.tsx",
+      "content": "import { ChevronDownIcon, FolderIcon } from \"lucide-react\"\nimport { ThreadList, ThreadListGroup, ThreadListItem } from \"@/registry/web/ui/thread-list-item\"\n\nconst folders = [\n  { name: \"web-app\", threads: [\"Fix the drag handle\", \"Hide empty panes\", \"Split view close\"] },\n  { name: \"docs\", threads: [] },\n]\n\nexport default function ThreadListItemCompact() {\n  return (\n    <div className=\"w-64 frame-3xl frame-p-2 bg-card shadow-raised\">\n      <ThreadList>\n        <ThreadListGroup label=\"Projects\">\n          {folders.map((f) => (\n            <div key={f.name} className=\"flex flex-col gap-px\">\n              <ThreadListItem size=\"sm\" title={f.name} icon={<FolderIcon />} trailing={<ChevronDownIcon className=\"size-3.5 text-muted-foreground\" />} />\n              {f.threads.length > 0 && (\n                <div className=\"flex flex-col gap-px ps-4\">\n                  {f.threads.map((t, i) => (\n                    <ThreadListItem key={t} size=\"sm\" title={t} meta={`${i + 2}h`} active={i === 0} />\n                  ))}\n                </div>\n              )}\n            </div>\n          ))}\n        </ThreadListGroup>\n      </ThreadList>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/thread-list-item-5.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Chat & Messaging",
+    "hidden": true,
+    "variantOf": "thread-list-item",
+    "variant": 5
+  },
+  "type": "registry:block"
+}

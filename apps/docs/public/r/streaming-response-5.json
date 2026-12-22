@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "streaming-response-5",
+  "title": "Streaming Response 5",
+  "description": "Controlled Feedback variant of Streaming Response.",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/streaming-response.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/streaming-response/feedback.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { StreamingResponse, type StreamingResponseFeedback } from \"@/registry/web/ui/streaming-response\"\n\nexport default function StreamingResponseFeedbackExample() {\n  const [feedback, setFeedback] = React.useState<StreamingResponseFeedback>(null)\n  return (\n    <div className=\"flex w-full max-w-lg flex-col gap-2\">\n      <StreamingResponse\n        text=\"The 18:05 ferry to Lamma Island leaves from Central Pier 4 and takes about 30 minutes.\"\n        status=\"complete\"\n        feedback={feedback}\n        onFeedbackChange={setFeedback}\n      />\n      <p className=\"text-xs text-muted-foreground\">\n        Feedback: <span className=\"font-medium text-foreground\">{feedback ?? \"none\"}</span>\n      </p>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/streaming-response-5.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Chat & Messaging",
+    "hidden": true,
+    "variantOf": "streaming-response",
+    "variant": 5
+  },
+  "type": "registry:block"
+}

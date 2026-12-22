@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "action-swap-blur-3",
+  "title": "Action Swap Blur 3",
+  "description": "Text Only variant of Action Swap Blur.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/action-swap-blur.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/action-swap-blur/text-only.tsx",
+      "content": "\"use client\";\n\nimport { ActionSwapBlurButton } from \"@/registry/web/ui/action-swap-blur\"\n\nexport default function ActionSwapBlurTextOnly() {\n  return (\n    <div className=\"flex flex-wrap items-center justify-center gap-3\">\n      <ActionSwapBlurButton\n        items={[\n          { value: \"subscribe\", label: \"Subscribe\" },\n          { value: \"subscribed\", label: \"Subscribed\" },\n        ]}\n      />\n      <ActionSwapBlurButton\n        variant=\"outline\"\n        size=\"sm\"\n        items={[\n          { value: \"monthly\", label: \"Billed monthly\" },\n          { value: \"yearly\", label: \"Billed yearly · save 20%\" },\n        ]}\n      />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/action-swap-blur-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "action-swap-blur",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stat-card-1",
+  "title": "Stat Card 1",
+  "description": "Default variant of Stat Card.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/stat-card.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/stat-card-demo.tsx",
+      "content": "import {\n  StatCard,\n  StatCardDelta,\n  StatCardFooter,\n  StatCardHeader,\n  StatCardHint,\n  StatCardLabel,\n  StatCardSparkline,\n  StatCardValue,\n} from \"@/registry/web/ui/stat-card\"\n\nexport default function StatCardDemo() {\n  return (\n    <div className=\"grid w-full max-w-xl grid-cols-1 gap-4 sm:grid-cols-2\">\n      <StatCard>\n        <StatCardHeader>\n          <StatCardLabel>Recurring revenue</StatCardLabel>\n          <StatCardDelta value={12.4} />\n        </StatCardHeader>\n        <StatCardValue>$48,210</StatCardValue>\n        <StatCardFooter>\n          <StatCardHint>vs. last month</StatCardHint>\n          <StatCardSparkline values={[30, 32, 31, 35, 38, 37, 41, 44, 43, 48]} label=\"Revenue trend\" />\n        </StatCardFooter>\n      </StatCard>\n      <StatCard>\n        <StatCardHeader>\n          <StatCardLabel>Churn rate</StatCardLabel>\n          <StatCardDelta value={0.4} unit=\" pts\" invert />\n        </StatCardHeader>\n        <StatCardValue>2.4%</StatCardValue>\n        <StatCardFooter>\n          <StatCardHint>Trailing 90 days</StatCardHint>\n          <StatCardSparkline values={[2.0, 2.1, 2.0, 2.2, 2.1, 2.3, 2.2, 2.4]} label=\"Churn trend\" />\n        </StatCardFooter>\n      </StatCard>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/stat-card-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Display",
+    "hidden": true,
+    "variantOf": "stat-card",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

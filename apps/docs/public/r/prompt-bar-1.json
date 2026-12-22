@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "prompt-bar-1",
+  "title": "Prompt Bar 1",
+  "description": "Default variant of Prompt Bar.",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/prompt-bar.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/prompt-bar-demo.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { PromptBar } from \"@/registry/web/blocks/prompt-bar/prompt-bar\"\n\nexport default function PromptBarDemo() {\n  const [busy, setBusy] = React.useState(false)\n  return (\n    <PromptBar\n      className=\"max-w-xl\"\n      busy={busy}\n      onStop={() => setBusy(false)}\n      onSubmit={() => {\n        setBusy(true)\n        setTimeout(() => setBusy(false), 2000)\n      }}\n    />\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/prompt-bar-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Agents",
+    "hidden": true,
+    "variantOf": "prompt-bar",
+    "variant": 1
+  },
+  "type": "registry:block"
+}
