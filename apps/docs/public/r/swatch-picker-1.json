@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "swatch-picker-1",
+  "title": "Swatch Picker 1",
+  "description": "Default variant of Swatch Picker.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/swatch-picker.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/swatch-picker-demo.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { SwatchPicker, type Swatch } from \"@/registry/web/ui/swatch-picker\"\n\nconst colors: Swatch[] = [\n  { value: \"none\", label: \"None\" },\n  { value: \"blue\", label: \"Blue\", color: \"var(--chart-1)\" },\n  { value: \"orange\", label: \"Orange\", color: \"var(--chart-2)\" },\n  { value: \"violet\", label: \"Violet\", color: \"var(--chart-3)\" },\n  { value: \"green\", label: \"Green\", color: \"var(--chart-4)\" },\n  { value: \"pink\", label: \"Pink\", color: \"var(--chart-5)\" },\n  { value: \"amber\", label: \"Amber\", color: \"var(--chart-6)\" },\n  { value: \"cyan\", label: \"Cyan\", color: \"var(--chart-7)\" },\n]\n\nexport default function SwatchPickerDemo() {\n  const [value, setValue] = React.useState(\"sky\")\n  return (\n    <div className=\"flex flex-col gap-3\">\n      <SwatchPicker label=\"Tag colour\" swatches={colors} value={value} onValueChange={(v) => setValue(String(v))} />\n      <p className=\"text-sm text-muted-foreground\">Selected: {colors.find((c) => c.value === value)?.label}</p>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/swatch-picker-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "swatch-picker",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

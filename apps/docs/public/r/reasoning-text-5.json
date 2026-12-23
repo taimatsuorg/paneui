@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "reasoning-text-5",
+  "title": "Reasoning Text 5",
+  "description": "Without Ellipsis variant of Reasoning Text.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/reasoning-text.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/reasoning-text/no-ellipsis.tsx",
+      "content": "import { ReasoningText } from \"@/registry/web/ui/reasoning-text\"\n\nexport default function ReasoningTextNoEllipsis() {\n  return (\n    <ReasoningText\n      ellipsis={false}\n      interval={1600}\n      shimmerDuration={1.2}\n      phrases={[\"Step 1 of 3: fetch issues\", \"Step 2 of 3: group by label\", \"Step 3 of 3: draft the changelog\"]}\n    />\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/reasoning-text-5.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Agents",
+    "hidden": true,
+    "variantOf": "reasoning-text",
+    "variant": 5
+  },
+  "type": "registry:block"
+}

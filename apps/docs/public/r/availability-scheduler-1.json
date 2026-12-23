@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "availability-scheduler-1",
+  "title": "Availability Scheduler 1",
+  "description": "Default variant of Availability Scheduler.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/availability-scheduler.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/availability-scheduler-demo.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport {\n  AvailabilityScheduler,\n  type WeekAvailability,\n} from \"@/registry/web/blocks/availability-scheduler/availability-scheduler\"\n\nconst initial: WeekAvailability = {\n  mon: { enabled: true, ranges: [{ id: \"mon-1\", start: \"09:00\", end: \"12:00\" }, { id: \"mon-2\", start: \"13:00\", end: \"17:30\" }] },\n  tue: { enabled: true, ranges: [{ id: \"tue-1\", start: \"09:00\", end: \"17:00\" }] },\n  wed: { enabled: true, ranges: [{ id: \"wed-1\", start: \"10:00\", end: \"16:00\" }] },\n  thu: { enabled: true, ranges: [{ id: \"thu-1\", start: \"09:00\", end: \"17:00\" }] },\n  fri: { enabled: true, ranges: [{ id: \"fri-1\", start: \"09:00\", end: \"13:00\" }] },\n  sat: { enabled: false, ranges: [] },\n  sun: { enabled: false, ranges: [] },\n}\n\nexport default function AvailabilitySchedulerDemo() {\n  const [week, setWeek] = React.useState(initial)\n  const hours = Object.values(week).reduce(\n    (sum, d) =>\n      sum +\n      (d.enabled\n        ? d.ranges.reduce((s, r) => {\n            const [sh, sm] = r.start.split(\":\").map(Number)\n            const [eh, em] = r.end.split(\":\").map(Number)\n            return s + (eh * 60 + em - sh * 60 - sm) / 60\n          }, 0)\n        : 0),\n    0\n  )\n  return (\n    <div className=\"flex w-full max-w-xl flex-col gap-3\">\n      <div className=\"flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 px-1\">\n        <p className=\"text-sm font-medium\">Office hours</p>\n        <p className=\"text-xs text-muted-foreground tabular-nums\">{hours.toFixed(1)} h / week · Asia/Taipei</p>\n      </div>\n      <AvailabilityScheduler value={week} onValueChange={setWeek} />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/availability-scheduler-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Interactive",
+    "hidden": true,
+    "variantOf": "availability-scheduler",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "reasoning-effort-1",
+  "title": "Reasoning Effort 1",
+  "description": "Default variant of Reasoning Effort.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/reasoning-effort.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/reasoning-effort-demo.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { ReasoningEffort } from \"@/registry/web/ui/reasoning-effort\"\n\nexport default function ReasoningEffortDemo() {\n  const [effort, setEffort] = React.useState(\"medium\")\n  return <ReasoningEffort value={effort} onValueChange={setEffort} />\n}\n",
+      "type": "registry:component",
+      "target": "components/reasoning-effort-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Agents",
+    "hidden": true,
+    "variantOf": "reasoning-effort",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

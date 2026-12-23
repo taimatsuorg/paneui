@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "message-scroller-1",
+  "title": "Message Scroller 1",
+  "description": "Default variant of Message Scroller.",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/message-scroller.json",
+    "https://paneui.dev/r/button.json",
+    "https://paneui.dev/r/message.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/message-scroller-demo.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { Button } from \"@/registry/web/ui/button\"\nimport { Message, MessageBubble, MessageContent } from \"@/registry/web/ui/message\"\nimport { MessageScroller } from \"@/registry/web/ui/message-scroller\"\n\ntype Turn = { id: number; from: \"user\" | \"assistant\"; text: string }\n\nconst REPLY =\n  \"Here's the plan for Saturday. Leave at 8:30 to beat the bridge traffic and you'll reach the trailhead by 9:45. \" +\n  \"The loop is 11 km with about 600 m of climbing, so budget four hours with a lunch stop at the ridge. \" +\n  \"Rain is unlikely before 3 pm, but pack a shell — the forecast drops to 9°C at the summit. \" +\n  \"Parking fills by 10 on weekends, so the overflow lot on Miller Road is your backup. \" +\n  \"I've added the drive to your calendar and shared the route with Sam.\"\n\nconst SEED: Turn[] = [\n  { id: 1, from: \"user\", text: \"Can you plan a hike for this weekend?\" },\n  { id: 2, from: \"assistant\", text: \"Sure — any distance in mind, and who's coming?\" },\n  { id: 3, from: \"user\", text: \"Around 10 km, just me and Sam.\" },\n  { id: 4, from: \"assistant\", text: \"Got it. Saturday looks dry; I'll pull a couple of loops near the coast.\" },\n  { id: 5, from: \"user\", text: \"Saturday works. What's the plan?\" },\n]\n\nexport default function MessageScrollerDemo() {\n  const [turns, setTurns] = React.useState<Turn[]>(SEED)\n  const [streaming, setStreaming] = React.useState(false)\n  const timer = React.useRef<number | undefined>(undefined)\n\n  React.useEffect(() => () => window.clearInterval(timer.current), [])\n\n  const stream = () => {\n    if (streaming) return\n    const id = Date.now()\n    const words = REPLY.split(\" \")\n    let i = 0\n    setStreaming(true)\n    setTurns((t) => [...t, { id, from: \"assistant\", text: \"\" }])\n    timer.current = window.setInterval(() => {\n      i += 1\n      setTurns((t) => t.map((m) => (m.id === id ? { ...m, text: words.slice(0, i).join(\" \") } : m)))\n      if (i >= words.length) {\n        window.clearInterval(timer.current)\n        setStreaming(false)\n      }\n    }, 70)\n  }\n\n  return (\n    <div className=\"flex w-full max-w-md flex-col gap-3\">\n      <MessageScroller className=\"h-80 rounded-panel bg-card shadow-surface\" contentClassName=\"gap-3\">\n        {turns.map((m) => (\n          <Message key={m.id} from={m.from} animateIn={m.id > 5}>\n            <MessageContent>\n              <MessageBubble tone={m.from === \"user\" ? \"primary\" : \"default\"}>{m.text || \"…\"}</MessageBubble>\n            </MessageContent>\n          </Message>\n        ))}\n      </MessageScroller>\n      <div className=\"flex items-center justify-between gap-3\">\n        <p className=\"text-xs text-muted-foreground\">Scroll up mid-stream to release, then jump back.</p>\n        <Button size=\"sm\" onClick={stream} disabled={streaming}>\n          {streaming ? \"Streaming…\" : \"Stream a reply\"}\n        </Button>\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/message-scroller-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Chat & Messaging",
+    "hidden": true,
+    "variantOf": "message-scroller",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

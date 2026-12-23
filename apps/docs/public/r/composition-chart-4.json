@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "composition-chart-4",
+  "title": "Composition Chart 4",
+  "description": "Controlled variant of Composition Chart.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/composition-chart.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/composition-chart/controlled.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { Button } from \"@/registry/web/ui/button\"\nimport { CompositionChart } from \"@/registry/web/ui/composition-chart\"\n\nconst series = [\n  { id: \"new\", label: \"New\", color: \"var(--chart-1)\" },\n  { id: \"returning\", label: \"Returning\", color: \"var(--chart-4)\" },\n  { id: \"reactivated\", label: \"Reactivated\", color: \"var(--chart-2)\" },\n]\n\nconst months = [\"May\", \"Jun\", \"Jul\", \"Aug\", \"Sep\", \"Oct\"]\nconst data = months.map((label, i) => ({\n  label,\n  values: { new: 820 + i * 60, returning: 2400 + i * 140, reactivated: 310 - i * 20 },\n}))\n\nexport default function CompositionChartControlled() {\n  const [hidden, setHidden] = React.useState<string[]>([\"reactivated\"])\n  return (\n    <div className=\"flex w-full max-w-2xl flex-col gap-3\">\n      <div className=\"flex items-center justify-between gap-3\">\n        <span className=\"text-sm text-muted-foreground\">\n          {hidden.length ? `Hiding ${hidden.length} of ${series.length} series` : \"Showing all customers\"}\n        </span>\n        <Button variant=\"ghost\" size=\"sm\" disabled={!hidden.length} onClick={() => setHidden([])}>\n          Show all\n        </Button>\n      </div>\n      <CompositionChart\n        series={series}\n        data={data}\n        hidden={hidden}\n        onHiddenChange={setHidden}\n        label=\"Active customers by type\"\n      />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/composition-chart-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Charts",
+    "group": "Distribution",
+    "hidden": true,
+    "variantOf": "composition-chart",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

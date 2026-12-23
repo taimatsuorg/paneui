@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "diagram-3",
+  "title": "Diagram 3",
+  "description": "Error variant of Diagram.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/diagram.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/diagram/error.tsx",
+      "content": "import { Diagram } from \"@/registry/web/ui/diagram\"\n\nconst source = `<mxfile host=\"app.diagrams.net\">\n  <diagram id=\"broken\" name=\"Broken\">\n    <mxGraphModel>\n      <root>\n        <mxCell id=\"0\" />`\n\nexport default function DiagramError() {\n  return <Diagram source={source} className=\"w-full max-w-lg\" />\n}\n",
+      "type": "registry:component",
+      "target": "components/diagram-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Display",
+    "hidden": true,
+    "variantOf": "diagram",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

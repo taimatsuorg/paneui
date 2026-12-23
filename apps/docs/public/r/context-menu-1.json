@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "context-menu-1",
+  "title": "Context Menu 1",
+  "description": "Default variant of Context Menu.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/context-menu.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/context-menu-demo.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { CopyIcon, SquarePenIcon, FolderIcon, LinkIcon, PinIcon, TrashIcon } from \"lucide-react\"\nimport {\n  ContextMenu,\n  ContextMenuCheckboxItem,\n  ContextMenuContent,\n  ContextMenuItem,\n  ContextMenuLabel,\n  ContextMenuGroup,\n  ContextMenuRadioGroup,\n  ContextMenuRadioItem,\n  ContextMenuSeparator,\n  ContextMenuShortcut,\n  ContextMenuSub,\n  ContextMenuSubContent,\n  ContextMenuSubTrigger,\n  ContextMenuTrigger,\n} from \"@/registry/web/ui/context-menu\"\n\nexport default function ContextMenuDemo() {\n  const [pinned, setPinned] = React.useState(false)\n  const [sort, setSort] = React.useState(\"recent\")\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger className=\"flex h-40 w-full max-w-sm flex-col items-center justify-center gap-1 rounded-panel bg-muted/50 text-sm text-muted-foreground shadow-well\">\n        <FolderIcon className=\"size-5\" />\n        Right-click (or long-press) the trip folder\n      </ContextMenuTrigger>\n      <ContextMenuContent className=\"w-56\">\n        <ContextMenuGroup>\n          <ContextMenuLabel>Lisbon, May 2027</ContextMenuLabel>\n          <ContextMenuItem>\n            <SquarePenIcon />\n            Rename\n            <ContextMenuShortcut>F2</ContextMenuShortcut>\n          </ContextMenuItem>\n          <ContextMenuItem>\n            <CopyIcon />\n            Duplicate\n            <ContextMenuShortcut>⌘D</ContextMenuShortcut>\n          </ContextMenuItem>\n          <ContextMenuItem>\n            <LinkIcon />\n            Copy share link\n          </ContextMenuItem>\n        </ContextMenuGroup>\n        <ContextMenuSeparator />\n        <ContextMenuCheckboxItem checked={pinned} onCheckedChange={setPinned}>\n          Pin to Home\n        </ContextMenuCheckboxItem>\n        <ContextMenuSub>\n          <ContextMenuSubTrigger>\n            <PinIcon />\n            Sort files by\n          </ContextMenuSubTrigger>\n          <ContextMenuSubContent>\n            <ContextMenuRadioGroup value={sort} onValueChange={setSort}>\n              <ContextMenuRadioItem value=\"recent\">Recently edited</ContextMenuRadioItem>\n              <ContextMenuRadioItem value=\"name\">Name</ContextMenuRadioItem>\n              <ContextMenuRadioItem value=\"date\">Trip date</ContextMenuRadioItem>\n            </ContextMenuRadioGroup>\n          </ContextMenuSubContent>\n        </ContextMenuSub>\n        <ContextMenuSeparator />\n        <ContextMenuItem variant=\"destructive\">\n          <TrashIcon />\n          Move to trash\n        </ContextMenuItem>\n      </ContextMenuContent>\n    </ContextMenu>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/context-menu-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Overlays",
+    "hidden": true,
+    "variantOf": "context-menu",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

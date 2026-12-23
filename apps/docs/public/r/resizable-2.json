@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "resizable-2",
+  "title": "Resizable 2",
+  "description": "Collapsible variant of Resizable.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/resizable.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/resizable/collapsible.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { SidebarIcon } from \"lucide-react\"\nimport { Button } from \"@/registry/web/ui/button\"\nimport {\n  ResizableHandle,\n  ResizablePanel,\n  ResizablePanelGroup,\n  type ResizablePanelGroupHandle,\n} from \"@/registry/web/ui/resizable\"\n\nexport default function ResizableCollapsible() {\n  const group = React.useRef<ResizablePanelGroupHandle>(null)\n  const [open, setOpen] = React.useState(true)\n  return (\n    <div className=\"flex w-full max-w-2xl flex-col gap-2\">\n      <Button variant=\"secondary\" size=\"sm\" className=\"self-start\" onClick={() => group.current?.toggle(\"sidebar\")}>\n        <SidebarIcon data-icon=\"inline-start\" />\n        {open ? \"Hide\" : \"Show\"} sidebar\n      </Button>\n      <div className=\"h-56 overflow-hidden rounded-compact bg-card shadow-raised\">\n        <ResizablePanelGroup handleRef={group}>\n          <ResizablePanel id=\"sidebar\" defaultSize=\"200px\" minSize=\"160px\" maxSize=\"320px\" collapsible onCollapsedChange={(c) => setOpen(!c)}>\n            <div className=\"h-full bg-shell p-3 text-ui text-muted-foreground\">Sidebar</div>\n          </ResizablePanel>\n          <ResizableHandle variant=\"hidden\" />\n          <ResizablePanel id=\"main\">\n            <div className=\"flex h-full items-center justify-center p-3 text-center text-ui text-pretty text-muted-foreground\">\n              Drag the edge past the minimum to collapse it, or press Enter on the focused divider.\n            </div>\n          </ResizablePanel>\n        </ResizablePanelGroup>\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/resizable-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Layout & Navigation",
+    "hidden": true,
+    "variantOf": "resizable",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

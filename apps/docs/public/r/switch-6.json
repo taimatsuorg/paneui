@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "switch-6",
+  "title": "Switch 6",
+  "description": "Disabled variant of Switch.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/switch.json",
+    "https://paneui.dev/r/label.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/switch/disabled.tsx",
+      "content": "import { Label } from \"@/registry/web/ui/label\"\nimport { Switch } from \"@/registry/web/ui/switch\"\n\nexport default function SwitchDisabled() {\n  return (\n    <div className=\"flex flex-col gap-3\">\n      <Label className=\"gap-3\">\n        <Switch disabled defaultChecked />\n        Two-factor sign-in (required by your admin)\n      </Label>\n      <Label className=\"gap-3\">\n        <Switch disabled />\n        Beta features (not available on this plan)\n      </Label>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/switch-6.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "switch",
+    "variant": 6
+  },
+  "type": "registry:block"
+}

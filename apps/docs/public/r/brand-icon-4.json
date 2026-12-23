@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "brand-icon-4",
+  "title": "Brand Icon 4",
+  "description": "Sign-in providers variant of Brand Icon.",
+  "dependencies": [
+    "@ridemountainpig/svgl-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/brand-icon.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/brand-icon/sign-in.tsx",
+      "content": "import { AppleDark, AppleLight, GitHubDark, GitHubLight, Google } from \"@ridemountainpig/svgl-react\"\n\nimport { BrandIcon } from \"@/registry/web/ui/brand-icon\"\nimport { Button } from \"@/registry/web/ui/button\"\n\nexport default function BrandIconSignInExample() {\n  return (\n    <div className=\"flex w-64 flex-col gap-2\">\n      <Button variant=\"outline\" className=\"w-full\">\n        <BrandIcon icon={Google} data-icon=\"inline-start\" />\n        Continue with Google\n      </Button>\n      <Button variant=\"outline\" className=\"w-full\">\n        <BrandIcon\n          icon={{ light: GitHubLight, dark: GitHubDark }}\n          color=\"current\"\n          data-icon=\"inline-start\"\n        />\n        Continue with GitHub\n      </Button>\n      <Button variant=\"outline\" className=\"w-full\">\n        <BrandIcon\n          icon={{ light: AppleLight, dark: AppleDark }}\n          color=\"current\"\n          data-icon=\"inline-start\"\n        />\n        Continue with Apple\n      </Button>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/brand-icon-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Foundations",
+    "hidden": true,
+    "variantOf": "brand-icon",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

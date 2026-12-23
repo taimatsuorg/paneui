@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "window-frame-1",
+  "title": "Window Frame 1",
+  "description": "Default variant of Window Frame.",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/window-frame.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/window-frame-demo.tsx",
+      "content": "import { Button } from \"@/registry/web/ui/button\"\nimport { WindowFrame, WindowFrameActions, WindowFrameBar, WindowFrameBody, WindowFrameTitle } from \"@/registry/web/ui/window-frame\"\n\nexport default function WindowFrameDemo() {\n  return (\n    <WindowFrame className=\"w-full max-w-md\">\n      <WindowFrameBar>\n        <WindowFrameTitle>Northwind</WindowFrameTitle>\n        <WindowFrameActions>\n          <Button size=\"xs\" variant=\"secondary\">\n            Share\n          </Button>\n        </WindowFrameActions>\n      </WindowFrameBar>\n      <WindowFrameBody className=\"flex h-40 flex-col gap-2 p-4\">\n        <p className=\"text-ui font-medium\">Weekly report</p>\n        <p className=\"text-ui text-muted-foreground\">Signups are up 12% on last week.</p>\n      </WindowFrameBody>\n    </WindowFrame>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/window-frame-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Layout & Navigation",
+    "hidden": true,
+    "variantOf": "window-frame",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

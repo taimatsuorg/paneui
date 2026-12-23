@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "comparison-table-4",
+  "title": "Comparison Table 4",
+  "description": "Sticky Header and Column variant of Comparison Table.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/comparison-table.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/comparison-table/sticky.tsx",
+      "content": "import { ComparisonTable } from \"@/registry/web/ui/comparison-table\"\n\nconst plans = [\"Hobby\", \"Starter\", \"Pro\", \"Business\", \"Enterprise\"].map((name) => ({ id: name.toLowerCase(), name }))\n\nconst rows: [string, number][] = [\n  [\"Deploys per day\", 0],\n  [\"Preview links\", 0],\n  [\"Custom domains\", 1],\n  [\"Team roles\", 2],\n  [\"Usage alerts\", 2],\n  [\"Spend limits\", 3],\n  [\"Audit log\", 3],\n  [\"Single sign-on\", 4],\n  [\"Dedicated support\", 4],\n  [\"Uptime agreement\", 4],\n]\n\n// Each row is included from the plan at its index upward.\nconst features = rows.map(([label, from]) => ({\n  label,\n  values: Object.fromEntries(plans.map((p, i) => [p.id, i >= from])),\n}))\n\nexport default function ComparisonTableSticky() {\n  return (\n    <ComparisonTable\n      plans={plans}\n      features={features}\n      stickyHeader\n      stickyFeatureColumn\n      maxHeight={260}\n      containerClassName=\"w-full max-w-lg\"\n      className=\"min-w-2xl\"\n    />\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/comparison-table-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Data",
+    "hidden": true,
+    "variantOf": "comparison-table",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

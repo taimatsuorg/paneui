@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "funnel-chart-4",
+  "title": "Funnel Chart 4",
+  "description": "Descriptions variant of Funnel Chart.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/funnel-chart.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/funnel-chart/descriptions.tsx",
+      "content": "\"use client\";\n\nimport { FunnelChart } from \"@/registry/web/ui/funnel-chart\"\n\nconst stages = [\n  { id: \"sent\", label: \"Emails sent\", value: 48000, description: \"October newsletter, one send.\" },\n  { id: \"opened\", label: \"Opened\", value: 19700, description: \"Apple Mail privacy opens excluded.\" },\n  { id: \"clicked\", label: \"Clicked\", value: 3150, description: \"Most clicks went to the pricing link.\" },\n  { id: \"converted\", label: \"Bought\", value: 212, description: \"Within 7 days of the click.\" },\n]\n\nexport default function FunnelChartDescriptions() {\n  return (\n    <div className=\"w-full max-w-xl\">\n      <FunnelChart\n        stages={stages}\n        defaultActiveId=\"clicked\"\n        minRatio={0.12}\n        size={64}\n        label=\"Newsletter funnel\"\n        formatValue={(v) => Math.round(v).toLocaleString(\"en-US\")}\n      />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/funnel-chart-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Charts",
+    "group": "Distribution",
+    "hidden": true,
+    "variantOf": "funnel-chart",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

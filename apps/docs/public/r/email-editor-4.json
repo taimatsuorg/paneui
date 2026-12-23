@@ -1,0 +1,43 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "email-editor-4",
+  "title": "Email Editor 4",
+  "description": "Render HTML variant of Email Editor.",
+  "dependencies": [
+    "@base-ui/react",
+    "@floating-ui/dom",
+    "@react-email/components",
+    "@react-email/render",
+    "@tiptap/core",
+    "@tiptap/extension-highlight",
+    "@tiptap/extension-mention",
+    "@tiptap/extension-text-align",
+    "@tiptap/extension-text-style",
+    "@tiptap/extensions",
+    "@tiptap/pm",
+    "@tiptap/react",
+    "@tiptap/starter-kit",
+    "@tiptap/suggestion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/email-editor.json",
+    "https://paneui.dev/r/switch.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/email-editor/render-html.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { renderEmailHtml } from \"@/registry/web/blocks/email-editor/render\"\nimport { sampleEmailValues, welcomeEmail } from \"@/registry/web/blocks/email-editor/templates\"\nimport { Switch } from \"@/registry/web/ui/switch\"\n\nexport default function EmailEditorRenderHtml() {\n  const [filled, setFilled] = React.useState(false)\n  const [html, setHtml] = React.useState(\"\")\n  React.useEffect(() => {\n    void renderEmailHtml(welcomeEmail, { variables: filled ? sampleEmailValues : undefined }).then(setHtml)\n  }, [filled])\n  return (\n    <div className=\"flex w-full max-w-3xl flex-col gap-3\">\n      <label className=\"flex items-center gap-2 text-sm text-muted-foreground\">\n        <Switch checked={filled} onCheckedChange={setFilled} />\n        Fill variables with sample values\n      </label>\n      <pre className=\"h-80 overflow-auto rounded-compact bg-code p-4 font-mono text-xs leading-relaxed whitespace-pre-wrap shadow-raised\">\n        {html.slice(0, 6000)}\n        {html.length > 6000 ? \"\\n…\" : \"\"}\n      </pre>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/email-editor-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Editors & Terminal",
+    "hidden": true,
+    "variantOf": "email-editor",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "trend-chart-2",
+  "title": "Trend Chart 2",
+  "description": "Single Series variant of Trend Chart.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/trend-chart.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/trend-chart/single-series.tsx",
+      "content": "\"use client\";\n\nimport { TrendChart } from \"@/registry/web/ui/trend-chart\"\n\nconst data = Array.from({ length: 30 }, (_, i) => ({ label: `Oct ${i + 1}`, values: { signups: 30 + ((i * 17) % 23) + Math.round(i / 2) } }))\n\nexport default function TrendChartSingle() {\n  return (\n    <div className=\"w-full max-w-2xl\">\n      <TrendChart series={[{ id: \"signups\", label: \"Sign-ups\" }]} data={data} variant=\"bar\" height={200} label=\"Daily sign-ups\" />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/trend-chart-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Charts",
+    "group": "Trends",
+    "hidden": true,
+    "variantOf": "trend-chart",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

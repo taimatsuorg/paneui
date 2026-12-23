@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "citations-4",
+  "title": "Citations 4",
+  "description": "Open by Default variant of Citations.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/citations.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/citations/open-list.tsx",
+      "content": "import { Citation, CitationGroup, Citations, type CitationSource } from \"@/registry/web/ui/citations\"\n\nconst SOURCES: CitationSource[] = [\n  { id: \"a\", title: \"Tokyo to Osaka by Shinkansen\", domain: \"japan-guide.com\", snippet: \"The Nozomi takes about 2 hours 15 minutes.\" },\n  { id: \"b\", title: \"JR Pass prices from October 2023\", domain: \"jrpass.com\", snippet: \"A 7-day ordinary pass costs ¥50,000.\" },\n]\n\nexport default function CitationsOpenList() {\n  return (\n    <CitationGroup sources={SOURCES} defaultOpen>\n      <div className=\"flex w-full max-w-lg flex-col gap-3\">\n        <p className=\"text-base leading-relaxed text-pretty\">\n          The fastest train takes about 2 hours 15 minutes\n          <Citation sourceId=\"a\" />, and a 7-day rail pass now costs ¥50,000\n          <Citation sourceId=\"b\" />.\n        </p>\n        <Citations title=\"References\" />\n      </div>\n    </CitationGroup>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/citations-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Agents",
+    "hidden": true,
+    "variantOf": "citations",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

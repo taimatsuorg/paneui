@@ -1,0 +1,33 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "drawer-1",
+  "title": "Drawer 1",
+  "description": "Default variant of Drawer.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/drawer.json",
+    "https://paneui.dev/r/button.json",
+    "https://paneui.dev/r/label.json",
+    "https://paneui.dev/r/switch.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/drawer-demo.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { Button } from \"@/registry/web/ui/button\"\nimport {\n  Drawer,\n  DrawerBody,\n  DrawerClose,\n  DrawerContent,\n  DrawerDescription,\n  DrawerFooter,\n  DrawerHeader,\n  DrawerTitle,\n  DrawerTrigger,\n  type DrawerSide,\n} from \"@/registry/web/ui/drawer\"\nimport { Label } from \"@/registry/web/ui/label\"\nimport { Switch } from \"@/registry/web/ui/switch\"\n\nconst settings = [\n  { label: \"Auto-approve under $50\", on: true },\n  { label: \"Daily digest at 8:00\", on: true },\n  { label: \"Flight status alerts\", on: true },\n  { label: \"Price-drop watch\", on: false },\n]\n\nfunction SideDrawer({ side }: { side: DrawerSide }) {\n  return (\n    <Drawer side={side}>\n      <DrawerTrigger render={<Button variant=\"secondary\" />}>Open {side}</DrawerTrigger>\n      <DrawerContent>\n        <DrawerHeader>\n          <DrawerTitle>Agent settings</DrawerTitle>\n          <DrawerDescription>Choose what Hark can do without checking with you first.</DrawerDescription>\n        </DrawerHeader>\n        <DrawerBody className=\"flex flex-col gap-4\">\n          {settings.map((s) => (\n            <Label key={s.label} className=\"justify-between gap-3\">\n              {s.label}\n              <Switch defaultChecked={s.on} />\n            </Label>\n          ))}\n        </DrawerBody>\n        <DrawerFooter>\n          <DrawerClose render={<Button variant=\"ghost\" />}>Cancel</DrawerClose>\n          <DrawerClose render={<Button />}>Save changes</DrawerClose>\n        </DrawerFooter>\n      </DrawerContent>\n    </Drawer>\n  )\n}\n\nexport default function DrawerDemo() {\n  return (\n    <div className=\"flex items-center gap-3\">\n      <SideDrawer side=\"left\" />\n      <SideDrawer side=\"right\" />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/drawer-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Overlays",
+    "hidden": true,
+    "variantOf": "drawer",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

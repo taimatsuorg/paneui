@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "composition-chart-1",
+  "title": "Composition Chart 1",
+  "description": "Default variant of Composition Chart.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/composition-chart.json",
+    "https://paneui.dev/r/chart-utils.json",
+    "https://paneui.dev/r/tabs.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/composition-chart-demo.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { seededRandom } from \"@/registry/web/ui/chart-utils\"\nimport { CompositionChart } from \"@/registry/web/ui/composition-chart\"\nimport { Tabs, TabsList, TabsTab } from \"@/registry/web/ui/tabs\"\n\nconst series = [\n  { id: \"organic\", label: \"Organic\" },\n  { id: \"paid\", label: \"Paid\" },\n  { id: \"referral\", label: \"Referral\" },\n  { id: \"social\", label: \"Social\" },\n  { id: \"email\", label: \"Email\" },\n]\n\nconst months = [\"Jan\", \"Feb\", \"Mar\", \"Apr\", \"May\", \"Jun\", \"Jul\", \"Aug\", \"Sep\", \"Oct\", \"Nov\", \"Dec\"]\n\nconst data = (() => {\n  const r = seededRandom(27)\n  return months.map((label, i) => ({\n    label,\n    values: {\n      organic: Math.round(4200 + i * 180 + r() * 900),\n      paid: Math.round(3100 - i * 90 + r() * 800),\n      referral: Math.round(1200 + r() * 600),\n      social: Math.round(700 + i * 120 + r() * 500),\n      email: Math.round(600 + r() * 400),\n    },\n  }))\n})()\n\nexport default function CompositionChartDemo() {\n  const [mode, setMode] = React.useState<\"bar\" | \"area\">(\"bar\")\n  return (\n    <div className=\"w-full max-w-2xl space-y-3\">\n      <div className=\"flex items-center justify-between gap-3\">\n        <div>\n          <div className=\"text-sm font-medium\">Traffic mix</div>\n          <div className=\"text-xs text-muted-foreground\">Share of sessions by channel · 2026</div>\n        </div>\n        <Tabs value={mode} onValueChange={(v) => setMode(v as \"bar\" | \"area\")}>\n          <TabsList>\n            <TabsTab value=\"bar\">Bars</TabsTab>\n            <TabsTab value=\"area\">Area</TabsTab>\n          </TabsList>\n        </Tabs>\n      </div>\n      <CompositionChart series={series} data={data} mode={mode} label=\"Traffic mix by channel\" />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/composition-chart-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Charts",
+    "group": "Distribution",
+    "hidden": true,
+    "variantOf": "composition-chart",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

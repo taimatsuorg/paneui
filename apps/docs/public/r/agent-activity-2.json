@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "agent-activity-2",
+  "title": "Agent Activity 2",
+  "description": "Item Types variant of Agent Activity.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/agent-activity.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/agent-activity/item-types.tsx",
+      "content": "import { AgentActivity, type AgentActivityItem } from \"@/registry/web/ui/agent-activity\"\n\nconst ITEMS: AgentActivityItem[] = [\n  { id: \"r1\", type: \"reasoning\", duration: 2.4, text: \"You asked for a quiet dinner near the office. I’ll check reviews first, then availability.\" },\n  {\n    id: \"s1\",\n    type: \"search\",\n    query: \"quiet japanese restaurant central hong kong\",\n    results: [\n      { id: \"a\", title: \"Best kaiseki in Central\", url: \"https://www.timeout.com/hong-kong/restaurants/best-kaiseki\", domain: \"timeout.com\" },\n      { id: \"b\", title: \"Kaiseki Mori\", url: \"https://www.openrice.com/en/hongkong/restaurant/kaiseki-mori\", domain: \"openrice.com\" },\n    ],\n  },\n  { id: \"t1\", type: \"tool\", action: \"run\", target: \"tables.availability\", detail: \"Found 3 slots tonight\", status: \"complete\" },\n  { id: \"t2\", type: \"tool\", action: \"edit\", target: \"notes/dinner-plans.md\", additions: 6, deletions: 1, status: \"complete\" },\n  { id: \"p1\", type: \"step\", label: \"Pick the 8:15 pm table\", status: \"complete\" },\n  { id: \"p2\", type: \"step\", label: \"Send the booking for approval\" },\n]\n\nexport default function AgentActivityItemTypes() {\n  return <AgentActivity items={ITEMS} status=\"complete\" duration={14} defaultOpen collapseOnComplete={false} className=\"max-w-md\" />\n}\n",
+      "type": "registry:component",
+      "target": "components/agent-activity-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Agents",
+    "hidden": true,
+    "variantOf": "agent-activity",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

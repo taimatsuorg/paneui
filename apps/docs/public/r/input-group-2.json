@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input-group-2",
+  "title": "Input Group 2",
+  "description": "Textarea variant of Input Group.",
+  "dependencies": [
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/input-group.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/input-group/textarea.tsx",
+      "content": "import { ArrowUpIcon, PaperclipIcon } from \"lucide-react\"\nimport { InputGroup, InputGroupAddon, InputGroupButton, InputGroupText, InputGroupTextarea } from \"@/registry/web/ui/input-group\"\n\nexport default function InputGroupTextareaExample() {\n  return (\n    <InputGroup className=\"max-w-sm\">\n      <InputGroupTextarea placeholder=\"Reply to the thread…\" aria-label=\"Reply\" />\n      <InputGroupAddon align=\"block-end\">\n        <InputGroupButton size=\"icon-xs\" aria-label=\"Attach a file\">\n          <PaperclipIcon />\n        </InputGroupButton>\n        <InputGroupText className=\"ms-auto\">Markdown</InputGroupText>\n        <InputGroupButton variant=\"default\" size=\"icon-xs\" aria-label=\"Send\">\n          <ArrowUpIcon />\n        </InputGroupButton>\n      </InputGroupAddon>\n    </InputGroup>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/input-group-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "input-group",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

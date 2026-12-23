@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "locale-switcher-4",
+  "title": "Locale Switcher 4",
+  "description": "Client Routing variant of Locale Switcher.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/locale-switcher.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/locale-switcher/client-routing.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { LocaleSwitcher } from \"@/registry/web/ui/locale-switcher\"\n\nconst locales = [\n  { code: \"en\", label: \"English\", href: \"/docs\" },\n  { code: \"fr\", label: \"Français\", href: \"/fr/docs\" },\n  { code: \"ko\", label: \"한국어\", href: \"/ko/docs\" },\n]\n\nexport default function LocaleSwitcherClientRouting() {\n  const [value, setValue] = React.useState(\"en\")\n  const current = locales.find((l) => l.code === value)\n  return (\n    <div className=\"flex flex-col items-center gap-3\">\n      <LocaleSwitcher\n        locales={locales}\n        value={value}\n        onSelect={(locale, event) => {\n          event.preventDefault()\n          setValue(locale.code)\n        }}\n      />\n      <span className=\"font-mono text-ui-sm text-muted-foreground\">{current?.href}</span>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/locale-switcher-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Layout & Navigation",
+    "hidden": true,
+    "variantOf": "locale-switcher",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "data-table-2",
+  "title": "Data Table 2",
+  "description": "Pinned Columns variant of Data Table.",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/data-table.json",
+    "https://paneui.dev/r/badge.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/data-table/pinned.tsx",
+      "content": "\"use client\";\n\nimport { Badge } from \"@/registry/web/ui/badge\"\nimport { DataTable, type DataTableColumn } from \"@/registry/web/ui/data-table\"\n\ntype PaymentRecord = {\n  id: string\n  email: string\n  status: \"Paid\" | \"Pending\" | \"Failed\"\n  method: string\n  country: string\n  amount: number\n  date: string\n}\n\nconst records: PaymentRecord[] = [\n  { id: \"pm-1\", email: \"olivia.1@example.com\", status: \"Paid\", method: \"Card\", country: \"United States\", amount: 240, date: \"2026-10-01\" },\n  { id: \"pm-2\", email: \"jackson.1@example.com\", status: \"Pending\", method: \"Bank\", country: \"Japan\", amount: 860, date: \"2026-10-02\" },\n  { id: \"pm-3\", email: \"isabella.1@example.com\", status: \"Failed\", method: \"Wallet\", country: \"Germany\", amount: 145, date: \"2026-10-03\" },\n  { id: \"pm-4\", email: \"william.1@example.com\", status: \"Paid\", method: \"Card\", country: \"Brazil\", amount: 520, date: \"2026-10-04\" },\n  { id: \"pm-5\", email: \"sofia.1@example.com\", status: \"Pending\", method: \"Bank\", country: \"India\", amount: 390, date: \"2026-10-05\" },\n  { id: \"pm-6\", email: \"liam.1@example.com\", status: \"Paid\", method: \"Card\", country: \"Canada\", amount: 710, date: \"2026-10-06\" },\n]\n\nconst money = new Intl.NumberFormat(\"en-US\", { style: \"currency\", currency: \"USD\", maximumFractionDigits: 0 })\nconst tone = { Paid: \"success\", Pending: \"warning\", Failed: \"destructive\" } as const\n\nconst columns: DataTableColumn<PaymentRecord>[] = [\n  { key: \"email\", header: \"Email\", width: 200, sortable: true, hideable: false },\n  {\n    key: \"status\",\n    header: \"Status\",\n    width: 120,\n    sortable: true,\n    cell: (r) => (\n      <Badge size=\"sm\" variant={tone[r.status]}>\n        {r.status}\n      </Badge>\n    ),\n  },\n  { key: \"method\", header: \"Method\", width: 120, sortable: true },\n  { key: \"country\", header: \"Country\", width: 150, sortable: true },\n  { key: \"amount\", header: \"Amount\", width: 120, align: \"right\", sortable: true, cell: (r) => <span className=\"tabular-nums\">{money.format(r.amount)}</span> },\n  { key: \"date\", header: \"Date\", width: 130, align: \"right\", sortable: true },\n]\n\nexport default function DataTablePinned() {\n  return (\n    <div className=\"w-full max-w-xl\">\n      <DataTable\n        aria-label=\"Payments\"\n        data={records}\n        columns={columns}\n        getRowId={(r) => r.id}\n        selectable\n        pinStart\n        searchPlaceholder=\"Search payments…\"\n        defaultPageSize={5}\n        pageSizeOptions={[5, 10]}\n        noun=\"payments\"\n      />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/data-table-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Data",
+    "hidden": true,
+    "variantOf": "data-table",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

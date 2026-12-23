@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "usage-meter-2",
+  "title": "Usage Meter 2",
+  "description": "Percent and Thresholds variant of Usage Meter.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/usage-meter.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/usage-meter/percent.tsx",
+      "content": "import { UsageMeter } from \"@/registry/web/ui/usage-meter\"\n\nexport default function UsageMeterPercent() {\n  return (\n    <div className=\"flex w-full max-w-sm flex-col gap-5\">\n      <UsageMeter label=\"API quota\" value={6200} max={10000} readout=\"percent\" />\n      <UsageMeter label=\"Build minutes\" value={410} max={500} readout=\"percent\" warnAt={0.6} dangerAt={0.95} />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/usage-meter-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Display",
+    "hidden": true,
+    "variantOf": "usage-meter",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

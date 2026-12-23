@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "code-block-5",
+  "title": "Code Block 5",
+  "description": "Without Title variant of Code Block.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/code-block.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/code-block/without-title.tsx",
+      "content": "import { CodeBlock } from \"@/registry/web/ui/code-block\"\n\nconst html = \"<pre class=\\\"code-syntax\\\"><code><span class=\\\"line\\\"><span style=\\\"color:color-mix(in oklab, var(--chart-3) 65%, var(--foreground))\\\">mkdir </span>docs &amp;&amp; <span style=\\\"color:color-mix(in oklab, var(--chart-3) 65%, var(--foreground))\\\">cd </span>docs</span>\\n<span class=\\\"line\\\"><span style=\\\"color:color-mix(in oklab, var(--chart-3) 65%, var(--foreground))\\\">npx </span>shadcn@latest init</span></code></pre>\"\n\nexport default function CodeBlockWithoutTitle() {\n  return <CodeBlock html={html} className=\"w-full max-w-lg\" />\n}\n",
+      "type": "registry:component",
+      "target": "components/code-block-5.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Text & Motion",
+    "hidden": true,
+    "variantOf": "code-block",
+    "variant": 5
+  },
+  "type": "registry:block"
+}

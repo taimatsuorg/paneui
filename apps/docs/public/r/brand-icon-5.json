@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "brand-icon-5",
+  "title": "Brand Icon 5",
+  "description": "Integrations list variant of Brand Icon.",
+  "dependencies": [
+    "@ridemountainpig/svgl-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/brand-icon.json",
+    "https://paneui.dev/r/switch.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/brand-icon/integrations.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\nimport { GitHubDark, GitHubLight, Linear, Notion, Slack } from \"@ridemountainpig/svgl-react\"\n\nimport { BrandIcon, type BrandIconSource } from \"@/registry/web/ui/brand-icon\"\nimport { Switch } from \"@/registry/web/ui/switch\"\n\nconst INTEGRATIONS: ReadonlyArray<{\n  id: string\n  name: string\n  detail: string\n  icon: BrandIconSource\n  defaultEnabled: boolean\n}> = [\n  {\n    id: \"github\",\n    name: \"GitHub\",\n    detail: \"Pull requests and commit checks\",\n    icon: { light: GitHubLight, dark: GitHubDark },\n    defaultEnabled: true,\n  },\n  {\n    id: \"linear\",\n    name: \"Linear\",\n    detail: \"Link commits to active issues\",\n    icon: Linear,\n    defaultEnabled: true,\n  },\n  {\n    id: \"slack\",\n    name: \"Slack\",\n    detail: \"Post deploy status to channels\",\n    icon: Slack,\n    defaultEnabled: false,\n  },\n  {\n    id: \"notion\",\n    name: \"Notion\",\n    detail: \"Sync project notes and specs\",\n    icon: Notion,\n    defaultEnabled: false,\n  },\n]\n\nexport default function BrandIconIntegrationsExample() {\n  const [enabled, setEnabled] = React.useState<Record<string, boolean>>(() =>\n    Object.fromEntries(INTEGRATIONS.map((item) => [item.id, item.defaultEnabled]))\n  )\n\n  return (\n    <div className=\"flex w-full max-w-md flex-col divide-y rounded-control border bg-card\">\n      {INTEGRATIONS.map((item) => (\n        <div key={item.id} className=\"flex items-center justify-between gap-3 px-3.5 py-2.5\">\n          <div className=\"flex items-center gap-3\">\n            <div className=\"flex size-8 shrink-0 items-center justify-center rounded-control-md border bg-background\">\n              <BrandIcon icon={item.icon} name={item.name} size={18} />\n            </div>\n            <div className=\"flex flex-col\">\n              <span className=\"text-ui font-medium\">{item.name}</span>\n              <span className=\"text-ui-xs text-muted-foreground\">{item.detail}</span>\n            </div>\n          </div>\n          <Switch\n            checked={enabled[item.id]}\n            aria-label={`Toggle ${item.name}`}\n            onCheckedChange={(next) =>\n              setEnabled((prev) => ({\n                ...prev,\n                [item.id]: next,\n              }))\n            }\n          />\n        </div>\n      ))}\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/brand-icon-5.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Foundations",
+    "hidden": true,
+    "variantOf": "brand-icon",
+    "variant": 5
+  },
+  "type": "registry:block"
+}

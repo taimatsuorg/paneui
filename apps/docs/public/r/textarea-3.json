@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "textarea-3",
+  "title": "Textarea 3",
+  "description": "Invalid variant of Textarea.",
+  "dependencies": [
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/textarea.json",
+    "https://paneui.dev/r/label.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/textarea/invalid.tsx",
+      "content": "import { Label } from \"@/registry/web/ui/label\"\nimport { Textarea } from \"@/registry/web/ui/textarea\"\n\nexport default function TextareaInvalid() {\n  return (\n    <div className=\"flex w-full max-w-sm flex-col gap-2\">\n      <Label htmlFor=\"textarea-invalid\">Reason for refund</Label>\n      <Textarea id=\"textarea-invalid\" aria-invalid aria-describedby=\"textarea-invalid-error\" />\n      <p id=\"textarea-invalid-error\" className=\"text-xs text-destructive-text\">\n        Tell us what went wrong so we can route your request.\n      </p>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/textarea-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "textarea",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

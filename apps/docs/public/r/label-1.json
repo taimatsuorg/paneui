@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "label-1",
+  "title": "Label 1",
+  "description": "Default variant of Label.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://paneui.dev/r/label.json",
+    "https://paneui.dev/r/switch.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/label-demo.tsx",
+      "content": "import { Label } from \"@/registry/web/ui/label\"\nimport { Switch } from \"@/registry/web/ui/switch\"\n\nexport default function LabelDemo() {\n  return (\n    <Label className=\"gap-3\">\n      <Switch defaultChecked />\n      Notify me when tasks finish\n    </Label>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/label-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "label",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

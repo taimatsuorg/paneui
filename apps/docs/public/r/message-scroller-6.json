@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "message-scroller-6",
+  "title": "Message Scroller 6",
+  "description": "No Follow variant of Message Scroller.",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/message-scroller.json",
+    "https://paneui.dev/r/button.json",
+    "https://paneui.dev/r/message.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/message-scroller/no-follow.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { Button } from \"@/registry/web/ui/button\"\nimport { Message, MessageBubble, MessageContent } from \"@/registry/web/ui/message\"\nimport { MessageScroller } from \"@/registry/web/ui/message-scroller\"\n\nconst THREAD = [\n  { id: 1, from: \"user\", text: \"What did the landlord say about the lease?\" },\n  { id: 2, from: \"assistant\", text: \"She's happy to renew for another year.\" },\n  { id: 3, from: \"assistant\", text: \"Rent goes up 3%, from ¥120,000 to ¥123,600.\" },\n  { id: 4, from: \"user\", text: \"Can we ask for a 2-year term at the old rate?\" },\n  { id: 5, from: \"assistant\", text: \"I can draft that. Want it polite or firm?\" },\n  { id: 6, from: \"user\", text: \"Polite, but mention we've never paid late.\" },\n  { id: 7, from: \"assistant\", text: \"Draft is ready in your inbox for review.\" },\n  { id: 8, from: \"user\", text: \"Great, send it after lunch.\" },\n] as const\n\nexport default function MessageScrollerNoFollow() {\n  const [extra, setExtra] = React.useState(0)\n  return (\n    <div className=\"flex w-full max-w-md flex-col gap-3\">\n      <MessageScroller follow={false} className=\"h-72 rounded-panel bg-card shadow-surface\" contentClassName=\"gap-3\">\n        {THREAD.map((m) => (\n          <Message key={m.id} from={m.from}>\n            <MessageContent>\n              <MessageBubble tone={m.from === \"user\" ? \"primary\" : \"default\"}>{m.text}</MessageBubble>\n            </MessageContent>\n          </Message>\n        ))}\n        {Array.from({ length: extra }, (_, i) => (\n          <Message key={i} from=\"assistant\" animateIn>\n            <MessageContent>\n              <MessageBubble>Update {i + 1}: the landlord opened your email.</MessageBubble>\n            </MessageContent>\n          </Message>\n        ))}\n      </MessageScroller>\n      <Button size=\"sm\" variant=\"secondary\" className=\"self-end\" onClick={() => setExtra((n) => n + 1)}>\n        Add update\n      </Button>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/message-scroller-6.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Chat & Messaging",
+    "hidden": true,
+    "variantOf": "message-scroller",
+    "variant": 6
+  },
+  "type": "registry:block"
+}

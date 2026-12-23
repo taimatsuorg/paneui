@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "date-picker-2",
+  "title": "Date Picker 2",
+  "description": "Sizes variant of Date Picker.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/date-picker.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/date-picker/sizes.tsx",
+      "content": "import { DatePicker } from \"@/registry/web/ui/date-picker\"\n\nexport default function DatePickerSizes() {\n  return (\n    <div className=\"flex flex-col items-start gap-3\">\n      <DatePicker size=\"sm\" aria-label=\"Start date\" />\n      <DatePicker aria-label=\"Due date\" />\n      <DatePicker size=\"lg\" aria-label=\"Launch date\" formatOptions={{ dateStyle: \"full\" }} />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/date-picker-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "date-picker",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

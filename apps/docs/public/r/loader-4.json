@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "loader-4",
+  "title": "Loader 4",
+  "description": "In Context variant of Loader.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://paneui.dev/r/loader.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/loader/in-context.tsx",
+      "content": "import { Button } from \"@/registry/web/ui/button\"\nimport { Loader } from \"@/registry/web/ui/loader\"\n\nexport default function LoaderInContext() {\n  return (\n    <div className=\"flex w-full max-w-sm flex-col gap-4\">\n      <Button disabled>\n        <Loader variant=\"ring\" size=\"sm\" label=\"Saving\" />\n        Saving changes\n      </Button>\n      <div className=\"flex items-center gap-3 rounded-compact bg-card px-4 py-3 text-sm shadow-raised\">\n        <span className=\"flex text-muted-foreground\">\n          <Loader variant=\"spinner\" size=\"sm\" label=\"Syncing calendar\" />\n        </span>\n        <span>Syncing your calendar…</span>\n      </div>\n      <div className=\"flex items-center gap-2 text-sm text-muted-foreground\">\n        <Loader variant=\"typing\" size=\"sm\" label=\"Assistant is typing\" />\n        <span>Assistant is typing</span>\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/loader-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Display",
+    "hidden": true,
+    "variantOf": "loader",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

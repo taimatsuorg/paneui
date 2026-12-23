@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "loader-1",
+  "title": "Loader 1",
+  "description": "Default variant of Loader.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://paneui.dev/r/loader.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/loader-demo.tsx",
+      "content": "import { Loader, type LoaderVariant } from \"@/registry/web/ui/loader\"\n\nconst variants: LoaderVariant[] = [\"spinner\", \"ring\", \"dots\", \"bars\", \"pulse\", \"ripple\", \"orbit\", \"typing\"]\n\nexport default function LoaderDemo() {\n  return (\n    <div className=\"flex flex-col gap-6\">\n      <div className=\"grid grid-cols-4 gap-x-6 gap-y-5\">\n        {variants.map((variant) => (\n          <div key={variant} className=\"flex flex-col items-center gap-2\">\n            <div className=\"flex h-10 items-center\">\n              <Loader variant={variant} label={`Loading (${variant})`} />\n            </div>\n            <span className=\"text-xs text-muted-foreground\">{variant}</span>\n          </div>\n        ))}\n      </div>\n      <div className=\"flex items-center justify-center gap-5 text-primary-text\">\n        <Loader variant=\"ring\" size=\"sm\" />\n        <Loader variant=\"ring\" size=\"md\" />\n        <Loader variant=\"ring\" size=\"lg\" />\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/loader-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Display",
+    "hidden": true,
+    "variantOf": "loader",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

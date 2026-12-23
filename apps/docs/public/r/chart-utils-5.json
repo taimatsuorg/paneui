@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chart-utils-5",
+  "title": "Chart Utils 5",
+  "description": "Scales and Ticks variant of Chart Utils.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/chart-utils.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/chart-utils/scales.tsx",
+      "content": "import type * as React from \"react\"\n\nimport { formatCompact, niceDomain, scaleLinear } from \"@/registry/web/ui/chart-utils\"\n\nconst RAW: [number, number] = [1830, 47260]\n\nexport default function ChartUtilsScales() {\n  const domain = niceDomain(RAW)\n  const scale = scaleLinear(domain, [0, 100])\n  const ticks = scale.ticks(5)\n  return (\n    <div className=\"flex w-full max-w-md flex-col gap-3\">\n      <p className=\"text-xs text-muted-foreground tabular-nums\">\n        Data {formatCompact(RAW[0])}–{formatCompact(RAW[1])} → nice domain {formatCompact(domain[0])}–{formatCompact(domain[1])}\n      </p>\n      <div className=\"relative h-8 border-t border-border\">\n        {ticks.map((t) => (\n          <span\n            key={t}\n            className=\"absolute top-0 left-(--x) flex -translate-x-1/2 flex-col items-center gap-1 text-xs text-muted-foreground tabular-nums\"\n            style={{ \"--x\": `${scale(t)}%` } as React.CSSProperties}\n          >\n            <span className=\"h-1.5 w-px bg-border\" />\n            {formatCompact(t)}\n          </span>\n        ))}\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/chart-utils-5.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Charts",
+    "group": "Utilities",
+    "hidden": true,
+    "variantOf": "chart-utils",
+    "variant": 5
+  },
+  "type": "registry:block"
+}

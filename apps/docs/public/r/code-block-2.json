@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "code-block-2",
+  "title": "Code Block 2",
+  "description": "Code Group variant of Code Block.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/code-block.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/code-block/code-group.tsx",
+      "content": "import { CodeBlock, CodeGroup } from \"@/registry/web/ui/code-block\"\n\nconst page = \"<pre class=\\\"code-syntax\\\"><code><span class=\\\"line\\\"><span style=\\\"color:color-mix(in oklab, var(--chart-5) 65%, var(--foreground))\\\">import </span>{ <span style=\\\"color:color-mix(in oklab, var(--chart-3) 65%, var(--foreground))\\\">Button </span>} <span style=\\\"color:color-mix(in oklab, var(--chart-5) 65%, var(--foreground))\\\">from </span><span style=\\\"color:color-mix(in oklab, var(--success) 65%, var(--foreground))\\\">&quot;@/components/ui/button&quot;</span></span>\\n<span class=\\\"line\\\"></span>\\n<span class=\\\"line\\\"><span style=\\\"color:color-mix(in oklab, var(--chart-5) 65%, var(--foreground))\\\">export default function </span><span style=\\\"color:color-mix(in oklab, var(--chart-3) 65%, var(--foreground))\\\">Page</span>() {</span>\\n<span class=\\\"line\\\">  <span style=\\\"color:color-mix(in oklab, var(--chart-5) 65%, var(--foreground))\\\">return </span>&lt;<span style=\\\"color:color-mix(in oklab, var(--success) 65%, var(--foreground))\\\">Button</span>&gt;Deploy&lt;/<span style=\\\"color:color-mix(in oklab, var(--success) 65%, var(--foreground))\\\">Button</span>&gt;</span>\\n<span class=\\\"line\\\">}</span></code></pre>\"\nconst layout = \"<pre class=\\\"code-syntax\\\"><code><span class=\\\"line\\\"><span style=\\\"color:color-mix(in oklab, var(--chart-5) 65%, var(--foreground))\\\">import </span><span style=\\\"color:color-mix(in oklab, var(--success) 65%, var(--foreground))\\\">&quot;./globals.css&quot;</span></span>\\n<span class=\\\"line\\\"></span>\\n<span class=\\\"line\\\"><span style=\\\"color:color-mix(in oklab, var(--chart-5) 65%, var(--foreground))\\\">export default function </span><span style=\\\"color:color-mix(in oklab, var(--chart-3) 65%, var(--foreground))\\\">RootLayout</span>({ children }: { <span style=\\\"color:color-mix(in oklab, var(--chart-1) 65%, var(--foreground))\\\">children</span>: <span style=\\\"color:color-mix(in oklab, var(--chart-3) 65%, var(--foreground))\\\">React</span>.<span style=\\\"color:color-mix(in oklab, var(--chart-1) 65%, var(--foreground))\\\">ReactNode </span>}) {</span>\\n<span class=\\\"line\\\">  <span style=\\\"color:color-mix(in oklab, var(--chart-5) 65%, var(--foreground))\\\">return </span>(</span>\\n<span class=\\\"line highlighted\\\">    &lt;<span style=\\\"color:color-mix(in oklab, var(--success) 65%, var(--foreground))\\\">html </span><span style=\\\"color:color-mix(in oklab, var(--chart-1) 65%, var(--foreground))\\\">lang</span>=<span style=\\\"color:color-mix(in oklab, var(--success) 65%, var(--foreground))\\\">&quot;en&quot;</span>&gt;</span>\\n<span class=\\\"line\\\">      &lt;<span style=\\\"color:color-mix(in oklab, var(--success) 65%, var(--foreground))\\\">body</span>&gt;{children}&lt;/<span style=\\\"color:color-mix(in oklab, var(--success) 65%, var(--foreground))\\\">body</span>&gt;</span>\\n<span class=\\\"line\\\">    &lt;/<span style=\\\"color:color-mix(in oklab, var(--success) 65%, var(--foreground))\\\">html</span>&gt;</span>\\n<span class=\\\"line\\\">  )</span>\\n<span class=\\\"line\\\">}</span></code></pre>\"\nconst css = \"<pre class=\\\"code-syntax\\\"><code><span class=\\\"line\\\"><span style=\\\"color:color-mix(in oklab, var(--chart-5) 65%, var(--foreground))\\\">@import </span><span style=\\\"color:color-mix(in oklab, var(--success) 65%, var(--foreground))\\\">&quot;tailwindcss&quot;</span>;</span>\\n<span class=\\\"line\\\"><span style=\\\"color:color-mix(in oklab, var(--chart-5) 65%, var(--foreground))\\\">@import </span><span style=\\\"color:color-mix(in oklab, var(--success) 65%, var(--foreground))\\\">&quot;./typeset.css&quot;</span>;</span>\\n<span class=\\\"line\\\"></span>\\n<span class=\\\"line\\\"><span style=\\\"color:color-mix(in oklab, var(--chart-3) 65%, var(--foreground))\\\">:root </span>{</span>\\n<span class=\\\"line\\\">  --radius: <span style=\\\"color:color-mix(in oklab, var(--chart-1) 65%, var(--foreground))\\\">0.625rem</span>;</span>\\n<span class=\\\"line\\\">}</span></code></pre>\"\n\nexport default function CodeBlockCodeGroup() {\n  return (\n    <CodeGroup className=\"w-full max-w-lg\">\n      <CodeBlock title=\"app/page.tsx\" html={page} />\n      <CodeBlock title=\"app/layout.tsx\" html={layout} lineNumbers />\n      <CodeBlock title=\"packages/tokens/styles/globals.css\" html={css} />\n    </CodeGroup>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/code-block-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Text & Motion",
+    "hidden": true,
+    "variantOf": "code-block",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

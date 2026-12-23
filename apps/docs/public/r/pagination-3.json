@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pagination-3",
+  "title": "Pagination 3",
+  "description": "Compact variant of Pagination.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/pagination.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/pagination/compact.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { Pagination } from \"@/registry/web/ui/pagination\"\n\nexport default function PaginationCompact() {\n  const [page, setPage] = React.useState(2)\n  return <Pagination compact page={page} pageCount={9} onPageChange={setPage} />\n}\n",
+      "type": "registry:component",
+      "target": "components/pagination-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Layout & Navigation",
+    "hidden": true,
+    "variantOf": "pagination",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

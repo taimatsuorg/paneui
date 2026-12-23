@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "carousel-1",
+  "title": "Carousel 1",
+  "description": "Default variant of Carousel.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/carousel.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/carousel-demo.tsx",
+      "content": "import { Carousel, CarouselContent, CarouselDots, CarouselItem, CarouselNext, CarouselPrevious } from \"@/registry/web/ui/carousel\"\n\nconst slides = [\n  { title: \"Plan\", tone: \"bg-chart-1/20\" },\n  { title: \"Build\", tone: \"bg-chart-4/20\" },\n  { title: \"Ship\", tone: \"bg-chart-5/20\" },\n  { title: \"Measure\", tone: \"bg-chart-3/20\" },\n]\n\nexport default function CarouselDemo() {\n  return (\n    <Carousel aria-label=\"Release stages\" className=\"w-full max-w-xs\">\n      <div className=\"flex flex-col gap-3\">\n      <CarouselContent>\n        {slides.map((s, i) => (\n          <CarouselItem key={s.title} aria-label={`${i + 1} of ${slides.length}`}>\n            <div className={`flex aspect-video items-center justify-center rounded-compact text-xl font-semibold ${s.tone}`}>{s.title}</div>\n          </CarouselItem>\n        ))}\n      </CarouselContent>\n      <div className=\"flex items-center justify-between\">\n        <CarouselPrevious />\n        <CarouselDots />\n        <CarouselNext />\n      </div>\n      </div>\n    </Carousel>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/carousel-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Display",
+    "hidden": true,
+    "variantOf": "carousel",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

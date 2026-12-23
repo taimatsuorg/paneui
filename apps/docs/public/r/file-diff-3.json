@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "file-diff-3",
+  "title": "File Diff 3",
+  "description": "Two Files variant of File Diff.",
+  "dependencies": [
+    "@base-ui/react",
+    "@pierre/diffs",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/file-diff.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/file-diff/two-files.tsx",
+      "content": "import { FileDiff } from \"@/registry/web/ui/file-diff\"\n\nconst BEFORE = `import { z } from \"zod\"\n\nexport const tripSchema = z.object({\n  id: z.string(),\n  city: z.string(),\n  country: z.string(),\n  startDate: z.string(),\n  endDate: z.string(),\n  travellers: z.number().int().min(1),\n  budget: z.number().optional(),\n  notes: z.string().optional(),\n  tags: z.array(z.string()).default([]),\n  createdAt: z.string(),\n  updatedAt: z.string(),\n})\n\nexport type Trip = z.infer<typeof tripSchema>\n\nexport function nights(trip: Pick<Trip, \"startDate\" | \"endDate\">) {\n  const ms = new Date(trip.endDate).getTime() - new Date(trip.startDate).getTime()\n  return Math.round(ms / 86_400_000)\n}\n\nexport function isUpcoming(trip: Trip, now = new Date()) {\n  return new Date(trip.startDate) > now\n}\n\nexport function byStartDate(a: Trip, b: Trip) {\n  return new Date(a.startDate).getTime() - new Date(b.startDate).getTime()\n}\n\nexport const emptyTrip = { travellers: 1, tags: [] }\n`\n\nconst AFTER = `import { z } from \"zod\"\n\nexport const tripSchema = z.object({\n  id: z.string().uuid(),\n  city: z.string(),\n  country: z.string().length(2),\n  startDate: z.coerce.date(),\n  endDate: z.coerce.date(),\n  travellers: z.number().int().min(1),\n  budget: z.number().optional(),\n  notes: z.string().optional(),\n  tags: z.array(z.string()).default([]),\n  createdAt: z.string(),\n  updatedAt: z.string(),\n  archived: z.boolean().default(false),\n})\n\nexport type Trip = z.infer<typeof tripSchema>\n\nexport function nights(trip: Pick<Trip, \"startDate\" | \"endDate\">) {\n  const ms = new Date(trip.endDate).getTime() - new Date(trip.startDate).getTime()\n  return Math.round(ms / 86_400_000)\n}\n\nexport function isUpcoming(trip: Trip, now = new Date()) {\n  return new Date(trip.startDate) > now\n}\n\nexport function byStartDate(a: Trip, b: Trip) {\n  return new Date(a.startDate).getTime() - new Date(b.startDate).getTime()\n}\n\nexport const emptyTrip = { travellers: 1, tags: [], archived: false }\n`\n\nexport default function FileDiffTwoFiles() {\n  return <FileDiff filename=\"lib/schema/trip.ts\" oldFile={BEFORE} newFile={AFTER} maxHeight={420} className=\"w-full max-w-xl\" />\n}\n",
+      "type": "registry:component",
+      "target": "components/file-diff-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Agents",
+    "hidden": true,
+    "variantOf": "file-diff",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

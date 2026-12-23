@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "calendar-4",
+  "title": "Calendar 4",
+  "description": "RTL variant of Calendar.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/calendar.json",
+    "https://paneui.dev/r/card.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/calendar/rtl.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\nimport { DirectionProvider } from \"@base-ui/react/direction-provider\"\nimport { Calendar } from \"@/registry/web/ui/calendar\"\nimport { Card } from \"@/registry/web/ui/card\"\n\nexport default function CalendarRtl() {\n  const [date, setDate] = React.useState<Date | null>(() => new Date())\n  return (\n    <DirectionProvider direction=\"rtl\">\n      <div dir=\"rtl\">\n        <Card className=\"w-fit p-3\">\n          <Calendar value={date} onValueChange={setDate} locale=\"ar\" />\n        </Card>\n      </div>\n    </DirectionProvider>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/calendar-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "calendar",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

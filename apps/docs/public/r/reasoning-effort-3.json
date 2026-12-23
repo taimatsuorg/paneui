@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "reasoning-effort-3",
+  "title": "Reasoning Effort 3",
+  "description": "Small variant of Reasoning Effort.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/reasoning-effort.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/reasoning-effort/small.tsx",
+      "content": "import { ReasoningEffort } from \"@/registry/web/ui/reasoning-effort\"\n\nexport default function ReasoningEffortSmall() {\n  return <ReasoningEffort size=\"sm\" defaultValue=\"low\" className=\"w-44\" />\n}\n",
+      "type": "registry:component",
+      "target": "components/reasoning-effort-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Agents",
+    "hidden": true,
+    "variantOf": "reasoning-effort",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

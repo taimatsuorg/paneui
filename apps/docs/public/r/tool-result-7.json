@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tool-result-7",
+  "title": "Tool Result 7",
+  "description": "Controlled variant of Tool Result.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/tool-result.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/tool-result/controlled.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { Button } from \"@/registry/web/ui/button\"\nimport { ToolResult, ToolResultOutput } from \"@/registry/web/ui/tool-result\"\n\nexport default function ToolResultControlled() {\n  const [open, setOpen] = React.useState(false)\n  return (\n    <div className=\"flex w-full max-w-lg flex-col gap-3\">\n      <ToolResult\n        kind=\"terminal\"\n        tool=\"bash\"\n        title=\"Disk usage\"\n        status=\"success\"\n        duration={0.31}\n        open={open}\n        onOpenChange={setOpen}\n      >\n        <ToolResultOutput>{\"$ du -sh *\\n412M  node_modules\\n 18M  .next\\n2.1M  public\"}</ToolResultOutput>\n      </ToolResult>\n      <Button size=\"sm\" variant=\"secondary\" className=\"self-end\" onClick={() => setOpen((o) => !o)}>\n        {open ? \"Hide output\" : \"Show output\"}\n      </Button>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/tool-result-7.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Agents",
+    "hidden": true,
+    "variantOf": "tool-result",
+    "variant": 7
+  },
+  "type": "registry:block"
+}

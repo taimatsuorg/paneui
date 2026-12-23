@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "menu-1",
+  "title": "Menu 1",
+  "description": "Default variant of Menu.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/menu.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/menu-demo.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { CopyIcon, SquarePenIcon, LogOutIcon, MoreHorizontalIcon, SettingsIcon, TrashIcon, UserIcon } from \"lucide-react\"\nimport { Button } from \"@/registry/web/ui/button\"\nimport {\n  Menu,\n  MenuCheckboxItem,\n  MenuContent,\n  MenuGroup,\n  MenuItem,\n  MenuLabel,\n  MenuRadioGroup,\n  MenuRadioItem,\n  MenuSeparator,\n  MenuShortcut,\n  MenuSub,\n  MenuSubContent,\n  MenuSubTrigger,\n  MenuTrigger,\n} from \"@/registry/web/ui/menu\"\n\nexport default function MenuDemo() {\n  const [notify, setNotify] = React.useState(true)\n  const [density, setDensity] = React.useState(\"comfortable\")\n  return (\n    <div className=\"flex items-center gap-3\">\n      <Menu>\n        <MenuTrigger render={<Button variant=\"secondary\" />}>\n          <UserIcon data-icon=\"inline-start\" />\n          Account\n        </MenuTrigger>\n        <MenuContent className=\"w-56\">\n          <MenuGroup>\n            <MenuLabel>qinyang@example.com</MenuLabel>\n            <MenuItem>\n              <UserIcon />\n              Profile\n              <MenuShortcut>⌘P</MenuShortcut>\n            </MenuItem>\n            <MenuItem>\n              <SettingsIcon />\n              Settings\n              <MenuShortcut>⌘,</MenuShortcut>\n            </MenuItem>\n          </MenuGroup>\n          <MenuSeparator />\n          <MenuCheckboxItem checked={notify} onCheckedChange={setNotify}>\n            Notifications\n          </MenuCheckboxItem>\n          <MenuSub>\n            <MenuSubTrigger>Density</MenuSubTrigger>\n            <MenuSubContent>\n              <MenuRadioGroup value={density} onValueChange={setDensity}>\n                <MenuRadioItem value=\"compact\">Compact</MenuRadioItem>\n                <MenuRadioItem value=\"comfortable\">Comfortable</MenuRadioItem>\n                <MenuRadioItem value=\"spacious\">Spacious</MenuRadioItem>\n              </MenuRadioGroup>\n            </MenuSubContent>\n          </MenuSub>\n          <MenuSeparator />\n          <MenuItem>\n            <LogOutIcon className=\"rtl:-scale-x-100\" />\n            Sign out\n          </MenuItem>\n        </MenuContent>\n      </Menu>\n\n      <Menu>\n        <MenuTrigger render={<Button variant=\"ghost\" size=\"icon\" aria-label=\"More\" />}>\n          <MoreHorizontalIcon />\n        </MenuTrigger>\n        <MenuContent align=\"end\">\n          <MenuItem>\n            <SquarePenIcon />\n            Rename\n          </MenuItem>\n          <MenuItem>\n            <CopyIcon />\n            Duplicate\n          </MenuItem>\n          <MenuSeparator />\n          <MenuItem variant=\"destructive\">\n            <TrashIcon />\n            Delete\n          </MenuItem>\n        </MenuContent>\n      </Menu>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/menu-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Overlays",
+    "hidden": true,
+    "variantOf": "menu",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

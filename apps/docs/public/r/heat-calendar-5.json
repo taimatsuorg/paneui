@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "heat-calendar-5",
+  "title": "Heat Calendar 5",
+  "description": "Default Selection variant of Heat Calendar.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/heat-calendar.json",
+    "https://paneui.dev/r/chart-utils.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/heat-calendar/default-selection.tsx",
+      "content": "\"use client\";\n\nimport { seededRandom } from \"@/registry/web/ui/chart-utils\"\nimport { generateHeatCalendarData, HeatCalendar } from \"@/registry/web/ui/heat-calendar\"\n\nconst data = generateHeatCalendarData(seededRandom(5), { endDate: \"2026-10-13\", days: 180, intensity: 6 })\n\nexport default function HeatCalendarDefaultSelection() {\n  return (\n    <div className=\"w-full max-w-2xl\">\n      <HeatCalendar\n        data={data}\n        endDate=\"2026-10-13\"\n        weeks={20}\n        unit=\"deploys\"\n        defaultSelection={{ start: \"2026-08-03\", end: \"2026-08-16\" }}\n        label=\"Deploys, last 20 weeks\"\n      />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/heat-calendar-5.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Charts",
+    "group": "Trends",
+    "hidden": true,
+    "variantOf": "heat-calendar",
+    "variant": 5
+  },
+  "type": "registry:block"
+}

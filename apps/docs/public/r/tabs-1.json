@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tabs-1",
+  "title": "Tabs 1",
+  "description": "Default variant of Tabs.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/tabs.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/tabs-demo.tsx",
+      "content": "import { ChartBarIcon, MessageCircleIcon, ListIcon } from \"lucide-react\"\nimport { Tabs, TabsList, TabsPanel, TabsTab } from \"@/registry/web/ui/tabs\"\n\nexport default function TabsDemo() {\n  return (\n    <Tabs defaultValue=\"chat\" className=\"items-center\">\n      <TabsList>\n        <TabsTab value=\"chat\">\n          <MessageCircleIcon />\n          Chat\n        </TabsTab>\n        <TabsTab value=\"tasks\">\n          <ListIcon />\n          Tasks\n        </TabsTab>\n        <TabsTab value=\"stats\">\n          <ChartBarIcon />\n          Stats\n        </TabsTab>\n      </TabsList>\n      <TabsPanel value=\"chat\" className=\"text-sm text-muted-foreground\">Conversations with your agent.</TabsPanel>\n      <TabsPanel value=\"tasks\" className=\"text-sm text-muted-foreground\">Everything running in the background.</TabsPanel>\n      <TabsPanel value=\"stats\" className=\"text-sm text-muted-foreground\">Usage this week.</TabsPanel>\n    </Tabs>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/tabs-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Layout & Navigation",
+    "hidden": true,
+    "variantOf": "tabs",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

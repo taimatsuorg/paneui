@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button-stateful-2",
+  "title": "Button Stateful 2",
+  "description": "States variant of Button Stateful.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/button-stateful.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/button-stateful/states.tsx",
+      "content": "import { DownloadIcon } from \"lucide-react\"\nimport { StatefulButton, type ButtonState } from \"@/registry/web/ui/button-stateful\"\n\nconst STATES: ButtonState[] = [\"idle\", \"loading\", \"success\", \"error\"]\n\nexport default function ButtonStatefulStates() {\n  return (\n    <div className=\"flex flex-wrap items-center justify-center gap-3\">\n      {STATES.map((state) => (\n        <StatefulButton\n          key={state}\n          state={state}\n          loadingText=\"Exporting\"\n          successText=\"Exported\"\n          errorText=\"Export failed\"\n          icon={<DownloadIcon />}\n        >\n          Export CSV\n        </StatefulButton>\n      ))}\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/button-stateful-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "button-stateful",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

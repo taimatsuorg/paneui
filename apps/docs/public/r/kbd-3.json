@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "kbd-3",
+  "title": "Kbd 3",
+  "description": "In a Button variant of Kbd.",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/kbd.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/kbd/in-button.tsx",
+      "content": "import { Button } from \"@/registry/web/ui/button\"\nimport { Kbd } from \"@/registry/web/ui/kbd\"\n\nexport default function KbdInButton() {\n  return (\n    <div className=\"flex items-center gap-2\">\n      <Button variant=\"secondary\">\n        Save draft\n        <Kbd>⌘S</Kbd>\n      </Button>\n      <Button variant=\"outline\">\n        Search\n        <Kbd>/</Kbd>\n      </Button>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/kbd-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Display",
+    "hidden": true,
+    "variantOf": "kbd",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

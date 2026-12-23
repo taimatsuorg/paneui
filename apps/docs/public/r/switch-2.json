@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "switch-2",
+  "title": "Switch 2",
+  "description": "Saving variant of Switch.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/switch.json",
+    "https://paneui.dev/r/label.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/switch/async.tsx",
+      "content": "\"use client\";\n\nimport { Label } from \"@/registry/web/ui/label\"\nimport { Switch } from \"@/registry/web/ui/switch\"\n\nfunction save(succeed: boolean) {\n  return new Promise<void>((resolve, reject) =>\n    setTimeout(() => (succeed ? resolve() : reject(new Error(\"Offline\"))), 1000)\n  )\n}\n\nexport default function SwitchAsync() {\n  return (\n    <div className=\"flex flex-col gap-4\">\n      <Label className=\"gap-3\">\n        <Switch onCheckedChange={() => save(true)} />\n        Sync to cloud (saves)\n      </Label>\n      <Label className=\"gap-3\">\n        <Switch defaultChecked onCheckedChange={() => save(false)} />\n        Public profile (fails and flips back)\n      </Label>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/switch-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "switch",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

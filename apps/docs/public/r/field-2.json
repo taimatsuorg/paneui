@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "field-2",
+  "title": "Field 2",
+  "description": "Sizes variant of Field.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/field.json",
+    "https://paneui.dev/r/input.json",
+    "https://paneui.dev/r/select.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/field/sizes.tsx",
+      "content": "import { Field, FieldLabel } from \"@/registry/web/ui/field\"\nimport { Input } from \"@/registry/web/ui/input\"\nimport { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from \"@/registry/web/ui/select\"\n\nconst regions = [\n  { value: \"hkg\", label: \"Hong Kong\" },\n  { value: \"sin\", label: \"Singapore\" },\n  { value: \"nrt\", label: \"Tokyo\" },\n]\n\nexport default function FieldSizes() {\n  return (\n    <div className=\"flex w-full max-w-md flex-col gap-5\">\n      {([\"sm\", \"default\", \"lg\"] as const).map((size) => (\n        <div key={size} className=\"grid grid-cols-2 gap-3\">\n          <Field size={size}>\n            <FieldLabel>Project</FieldLabel>\n            <Input defaultValue=\"Atlas\" />\n          </Field>\n          <Field size={size}>\n            <FieldLabel>Region</FieldLabel>\n            <Select items={regions} defaultValue=\"hkg\">\n              <SelectTrigger className=\"min-w-0\">\n                <SelectValue />\n              </SelectTrigger>\n              <SelectContent>\n                {regions.map((r) => (\n                  <SelectItem key={r.value} value={r.value}>\n                    {r.label}\n                  </SelectItem>\n                ))}\n              </SelectContent>\n            </Select>\n          </Field>\n        </div>\n      ))}\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/field-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "field",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

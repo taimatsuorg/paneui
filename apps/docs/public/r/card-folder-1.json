@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "card-folder-1",
+  "title": "Card Folder 1",
+  "description": "Default variant of Card Folder.",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/card-folder.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/card-folder-demo.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { CardFolder } from \"@/registry/web/blocks/card-folder/card-folder\"\n\nexport default function CardFolderDemo() {\n  const [note, setNote] = React.useState(\"Tap the pocket to pull the card out\")\n  return (\n    <div className=\"flex flex-col items-center gap-3\">\n      <CardFolder\n        title=\"Studio expenses\"\n        brand=\"Mercury\"\n        holder=\"PaneUI LLC\"\n        cardNumber=\"5412 7534 9821 4821\"\n        expiry=\"08/29\"\n        cvv=\"317\"\n        onOpenChange={(open) => setNote(open ? \"Card out — reveal details with the eye\" : \"Card tucked away\")}\n        onCopy={() => setNote(\"Card number copied\")}\n        onAction={() => setNote(\"More options\")}\n      />\n      <p className=\"text-xs text-muted-foreground\" aria-live=\"polite\">\n        {note}\n      </p>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/card-folder-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Workspace & Files",
+    "hidden": true,
+    "variantOf": "card-folder",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

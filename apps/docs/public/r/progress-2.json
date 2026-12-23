@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "progress-2",
+  "title": "Progress 2",
+  "description": "Tones variant of Progress.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/progress.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/progress/tones.tsx",
+      "content": "import { Progress, ProgressLabel, ProgressValue } from \"@/registry/web/ui/progress\"\n\nexport default function ProgressTones() {\n  return (\n    <div className=\"flex w-full max-w-xs flex-col gap-5\">\n      <Progress value={100} tone=\"success\" size=\"sm\">\n        <ProgressLabel>Backup</ProgressLabel>\n        <ProgressValue />\n      </Progress>\n      <Progress value={82} tone=\"warning\">\n        <ProgressLabel>Storage</ProgressLabel>\n        <ProgressValue />\n      </Progress>\n      <Progress value={97} tone=\"destructive\" size=\"lg\">\n        <ProgressLabel>API quota</ProgressLabel>\n        <ProgressValue />\n      </Progress>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/progress-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Display",
+    "hidden": true,
+    "variantOf": "progress",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

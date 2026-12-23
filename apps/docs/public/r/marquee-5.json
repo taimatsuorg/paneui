@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "marquee-5",
+  "title": "Marquee 5",
+  "description": "Repeat variant of Marquee.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://paneui.dev/r/marquee.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/marquee/repeat.tsx",
+      "content": "import { Marquee } from \"@/registry/web/ui/marquee\"\n\nconst TAGS = [\"Flights\", \"Hotels\", \"Dinner\"]\n\nexport default function MarqueeRepeat() {\n  return (\n    <div className=\"flex w-full max-w-xl flex-col gap-3\">\n      <div className=\"flex flex-col gap-1\">\n        <span className=\"text-xs text-muted-foreground\">repeat 2 (default): gaps appear</span>\n        <Marquee duration={12} gap=\"0.5rem\">\n          {TAGS.map((t) => (\n            <span key={t} className=\"rounded-control-sm bg-secondary px-3 py-1 text-sm shadow-raised\">\n              {t}\n            </span>\n          ))}\n        </Marquee>\n      </div>\n      <div className=\"flex flex-col gap-1\">\n        <span className=\"text-xs text-muted-foreground\">repeat 6: the track stays full</span>\n        <Marquee duration={12} gap=\"0.5rem\" repeat={6}>\n          {TAGS.map((t) => (\n            <span key={t} className=\"rounded-control-sm bg-secondary px-3 py-1 text-sm shadow-raised\">\n              {t}\n            </span>\n          ))}\n        </Marquee>\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/marquee-5.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Text & Motion",
+    "hidden": true,
+    "variantOf": "marquee",
+    "variant": 5
+  },
+  "type": "registry:block"
+}

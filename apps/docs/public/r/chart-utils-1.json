@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chart-utils-1",
+  "title": "Chart Utils 1",
+  "description": "Default variant of Chart Utils.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/chart-utils.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/chart-utils-demo.tsx",
+      "content": "\"use client\";\n\nimport { chartColor, formatCompact, formatPercent } from \"@/registry/web/ui/chart-utils\"\n\nconst SERIES = [\"Bookings\", \"Orders\", \"Bills\", \"Refunds\", \"Other\"]\n\nexport default function ChartUtilsDemo() {\n  return (\n    <div className=\"flex flex-col gap-4\">\n      <div className=\"flex gap-2\">\n        {SERIES.map((name, i) => (\n          <div key={name} className=\"flex flex-col items-center gap-1.5\">\n            <span className=\"size-10 rounded-compact shadow-raised\" style={{ background: chartColor(i) }} />\n            <span className=\"text-xs text-muted-foreground\">{name}</span>\n          </div>\n        ))}\n      </div>\n      <div className=\"text-center text-sm text-muted-foreground tabular-nums\">\n        {formatCompact(1284000)} · {formatPercent(0.4213)}\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/chart-utils-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Charts",
+    "group": "Utilities",
+    "hidden": true,
+    "variantOf": "chart-utils",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

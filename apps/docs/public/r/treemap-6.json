@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "treemap-6",
+  "title": "Treemap 6",
+  "description": "Compact variant of Treemap.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/treemap.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/treemap/compact.tsx",
+      "content": "\"use client\";\n\nimport { Treemap, type TreemapNode } from \"@/registry/web/ui/treemap\"\n\nconst DATA: TreemapNode[] = [\n  { id: \"ts\", label: \"TypeScript\", value: 62 },\n  { id: \"css\", label: \"CSS\", value: 18 },\n  { id: \"md\", label: \"Markdown\", value: 11 },\n  { id: \"json\", label: \"JSON\", value: 6 },\n  { id: \"sh\", label: \"Shell\", value: 2 },\n  { id: \"other\", label: \"Other\", value: 1 },\n]\n\nexport default function TreemapCompact() {\n  return (\n    <div className=\"flex w-full max-w-xs flex-col gap-3 rounded-panel bg-card p-4 shadow-raised\">\n      <div className=\"text-sm font-medium\">Languages</div>\n      <Treemap data={DATA} label=\"Repository languages\" formatValue={(v) => `${v}%`} height={140} gap={2} radius={6} showLegend={false} />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/treemap-6.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Charts",
+    "group": "Distribution",
+    "hidden": true,
+    "variantOf": "treemap",
+    "variant": 6
+  },
+  "type": "registry:block"
+}

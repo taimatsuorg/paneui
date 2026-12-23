@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "page-header-1",
+  "title": "Page Header 1",
+  "description": "Default variant of Page Header.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/page-header.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/page-header-demo.tsx",
+      "content": "import { DownloadIcon, PlusIcon } from \"lucide-react\"\nimport { Button } from \"@/registry/web/ui/button\"\nimport {\n  PageHeader,\n  PageHeaderActions,\n  PageHeaderContent,\n  PageHeaderDescription,\n  PageHeaderEyebrow,\n  PageHeaderTitle,\n} from \"@/registry/web/ui/page-header\"\n\nexport default function PageHeaderDemo() {\n  return (\n    <PageHeader className=\"w-full max-w-3xl\">\n      <PageHeaderContent>\n        <PageHeaderEyebrow>Workspace · Northwind</PageHeaderEyebrow>\n        <PageHeaderTitle>Customers</PageHeaderTitle>\n        <PageHeaderDescription>Every workspace owner, their plan and what they pay.</PageHeaderDescription>\n      </PageHeaderContent>\n      <PageHeaderActions>\n        <Button variant=\"secondary\" size=\"sm\">\n          <DownloadIcon data-icon=\"inline-start\" />\n          Export\n        </Button>\n        <Button size=\"sm\">\n          <PlusIcon data-icon=\"inline-start\" />\n          Add customer\n        </Button>\n      </PageHeaderActions>\n    </PageHeader>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/page-header-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Display",
+    "hidden": true,
+    "variantOf": "page-header",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "avatar-generator-4",
+  "title": "Avatar Generator 4",
+  "description": "Options variant of Avatar Generator.",
+  "dependencies": [
+    "@base-ui/react",
+    "blobatar@^2.7.0",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/avatar-generator.json",
+    "https://paneui.dev/r/generated-avatar.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/avatar-generator/options.tsx",
+      "content": "import { GeneratedAvatar } from \"@/registry/web/ui/generated-avatar\"\n\nconst variants = [\n  { label: \"Default\", props: {} },\n  { label: \"Squircle\", props: { background: \"squircle\" } },\n  { label: \"Circle\", props: { background: \"circle\" } },\n  { label: \"Square\", props: { background: \"square\" } },\n  { label: \"Sun\", props: { silhouette: \"sun\" as const } },\n  { label: \"Cloud\", props: { silhouette: \"cloud\" as const } },\n  { label: \"Happy\", props: { expression: \"happy\" as const } },\n  { label: \"Ink tone\", props: { tone: \"ink\" as const } },\n  { label: \"Hue 220°\", props: { hue: 220 } },\n  { label: \"Custom colours\", props: { background: \"square\", colors: { background: \"#EAF2FB\" } } },\n]\n\nexport default function AvatarGeneratorOptions() {\n  return (\n    <div className=\"@container w-full max-w-lg\">\n      <div className=\"grid grid-cols-3 gap-4 @md:grid-cols-5\">\n        {variants.map((variant) => (\n          <figure key={variant.label} className=\"flex flex-col items-center gap-2\">\n            <GeneratedAvatar seed=\"hana\" size={64} shape=\"rounded\" {...variant.props} />\n            <figcaption className=\"text-center text-xs text-balance text-muted-foreground\">{variant.label}</figcaption>\n          </figure>\n        ))}\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/avatar-generator-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Display",
+    "hidden": true,
+    "variantOf": "avatar-generator",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

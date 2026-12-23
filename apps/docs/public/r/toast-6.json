@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toast-6",
+  "title": "Toast 6",
+  "description": "RTL variant of Toast.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/toast.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/toast/rtl.tsx",
+      "content": "\"use client\";\n\nimport { DirectionProvider } from \"@base-ui/react/direction-provider\"\nimport { Button } from \"@/registry/web/ui/button\"\nimport { ToastProvider, useToast } from \"@/registry/web/ui/toast\"\n\nfunction Trigger() {\n  const toast = useToast()\n  return (\n    <Button\n      variant=\"secondary\"\n      onClick={() => toast.add({ title: \"تم تقديم الطلب\", description: \"تصل ٢٠٠ قطعة يوم الخميس.\", type: \"success\" })}\n    >\n      إظهار إشعار\n    </Button>\n  )\n}\n\nexport default function ToastRtl() {\n  return (\n    <DirectionProvider direction=\"rtl\">\n      {/* A provider inside the direction provider puts its toasts at the bottom left. */}\n      <ToastProvider>\n        <div dir=\"rtl\">\n          <Trigger />\n        </div>\n      </ToastProvider>\n    </DirectionProvider>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/toast-6.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Overlays",
+    "hidden": true,
+    "variantOf": "toast",
+    "variant": 6
+  },
+  "type": "registry:block"
+}

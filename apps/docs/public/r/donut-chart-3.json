@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "donut-chart-3",
+  "title": "Donut Chart 3",
+  "description": "Custom Colors variant of Donut Chart.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/donut-chart.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/donut-chart/custom-colors.tsx",
+      "content": "\"use client\";\n\nimport { DonutChart } from \"@/registry/web/ui/donut-chart\"\n\nconst segments = [\n  { id: \"passed\", label: \"Passed\", value: 412, color: \"var(--success)\" },\n  { id: \"flaky\", label: \"Flaky\", value: 23, color: \"var(--warning)\" },\n  { id: \"failed\", label: \"Failed\", value: 9, color: \"var(--destructive)\" },\n  { id: \"skipped\", label: \"Skipped\", value: 31, color: \"var(--muted-foreground)\" },\n]\n\nexport default function DonutChartCustomColors() {\n  return (\n    <div className=\"w-full max-w-xl\">\n      <DonutChart segments={segments} totalLabel=\"Tests\" label=\"Test results for the last run\" />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/donut-chart-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Charts",
+    "group": "Distribution",
+    "hidden": true,
+    "variantOf": "donut-chart",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

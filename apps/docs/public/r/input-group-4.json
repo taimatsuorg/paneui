@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input-group-4",
+  "title": "Input Group 4",
+  "description": "RTL variant of Input Group.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/input-group.json",
+    "https://paneui.dev/r/kbd.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/input-group/rtl.tsx",
+      "content": "import { DirectionProvider } from \"@base-ui/react/direction-provider\"\nimport { ArrowUpIcon, SearchIcon } from \"lucide-react\"\nimport { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from \"@/registry/web/ui/input-group\"\nimport { Kbd } from \"@/registry/web/ui/kbd\"\n\nexport default function InputGroupRtl() {\n  return (\n    <DirectionProvider direction=\"rtl\">\n      <div dir=\"rtl\" className=\"flex w-full max-w-xs flex-col gap-3\">\n        <InputGroup>\n          <InputGroupAddon>\n            <SearchIcon />\n          </InputGroupAddon>\n          <InputGroupInput placeholder=\"ابحث في المهام\" aria-label=\"ابحث في المهام\" />\n          <InputGroupAddon align=\"inline-end\">\n            <Kbd>⌘K</Kbd>\n          </InputGroupAddon>\n        </InputGroup>\n        <InputGroup>\n          <InputGroupInput placeholder=\"اسأل أي شيء\" aria-label=\"الرسالة\" />\n          <InputGroupAddon align=\"inline-end\">\n            <InputGroupButton variant=\"default\" size=\"icon-xs\" aria-label=\"إرسال\">\n              <ArrowUpIcon />\n            </InputGroupButton>\n          </InputGroupAddon>\n        </InputGroup>\n      </div>\n    </DirectionProvider>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/input-group-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "input-group",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

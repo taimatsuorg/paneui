@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "agent-code-block-5",
+  "title": "Agent Code Block 5",
+  "description": "Wrap variant of Agent Code Block.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/agent-code-block.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/agent-code-block/wrap.tsx",
+      "content": "import { AgentCodeBlock } from \"@/registry/web/ui/agent-code-block\"\n\nconst CODE = `{\n  \"summary\": \"Moved the Thursday design review to 3 pm, notified all six attendees, and attached the updated agenda with the two new items from Dana about the onboarding flow.\",\n  \"attendees\": [\"dana@example.com\", \"sam@example.com\", \"lee@example.com\", \"kai@example.com\", \"mo@example.com\", \"ren@example.com\"],\n  \"status\": \"confirmed\"\n}`\n\nexport default function AgentCodeBlockWrap() {\n  return <AgentCodeBlock filename=\"response.json\" code={CODE} wrap maxHeight={200} className=\"w-full max-w-xl\" />\n}\n",
+      "type": "registry:component",
+      "target": "components/agent-code-block-5.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Agents",
+    "hidden": true,
+    "variantOf": "agent-code-block",
+    "variant": 5
+  },
+  "type": "registry:block"
+}

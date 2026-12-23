@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "feedback-widget-2",
+  "title": "Feedback Widget 2",
+  "description": "Inline variant of Feedback Widget.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/feedback-widget.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/feedback-widget/inline.tsx",
+      "content": "\"use client\";\n\nimport { FeedbackWidget } from \"@/registry/web/blocks/feedback-widget/feedback-widget\"\n\nconst wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))\n\nexport default function FeedbackWidgetInline() {\n  return (\n    <article className=\"flex w-full max-w-lg flex-col gap-6\">\n      <div className=\"flex flex-col gap-2\">\n        <h3 className=\"text-ui-lg font-semibold text-balance\">Deploy a preview</h3>\n        <p className=\"text-ui text-muted-foreground\">\n          Every pull request gets its own address. Share it with reviewers before you merge.\n        </p>\n      </div>\n      <FeedbackWidget\n        placement=\"inline\"\n        onSubmit={async ({ message }) => {\n          await wait(1000)\n          if (/fail/i.test(message)) throw new Error(\"Network error\")\n        }}\n      />\n    </article>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/feedback-widget-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Interactive",
+    "hidden": true,
+    "variantOf": "feedback-widget",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

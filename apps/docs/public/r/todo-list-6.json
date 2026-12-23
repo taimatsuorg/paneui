@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "todo-list-6",
+  "title": "Todo List 6",
+  "description": "Status Mark variant of Todo List.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/todo-list.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/todo-list/status-mark.tsx",
+      "content": "import { TodoStatusMark, type TodoStatus } from \"@/registry/web/ui/todo-list\"\n\nconst STATUSES: { status: TodoStatus; label: string }[] = [\n  { status: \"pending\", label: \"Pending\" },\n  { status: \"in-progress\", label: \"In progress\" },\n  { status: \"done\", label: \"Done\" },\n  { status: \"failed\", label: \"Failed\" },\n]\n\nexport default function TodoListStatusMark() {\n  return (\n    <div className=\"flex flex-wrap items-center gap-6\">\n      {STATUSES.map((s) => (\n        <span key={s.status} className=\"inline-flex items-center gap-2 text-sm text-muted-foreground\">\n          <TodoStatusMark status={s.status} />\n          {s.label}\n        </span>\n      ))}\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/todo-list-6.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Agents",
+    "hidden": true,
+    "variantOf": "todo-list",
+    "variant": 6
+  },
+  "type": "registry:block"
+}

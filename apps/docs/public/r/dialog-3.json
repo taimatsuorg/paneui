@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dialog-3",
+  "title": "Dialog 3",
+  "description": "With Form variant of Dialog.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/dialog.json",
+    "https://paneui.dev/r/button.json",
+    "https://paneui.dev/r/input.json",
+    "https://paneui.dev/r/label.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/dialog/with-form.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { Button } from \"@/registry/web/ui/button\"\nimport {\n  Dialog,\n  DialogClose,\n  DialogContent,\n  DialogDescription,\n  DialogFooter,\n  DialogHeader,\n  DialogTitle,\n  DialogTrigger,\n} from \"@/registry/web/ui/dialog\"\nimport { Input } from \"@/registry/web/ui/input\"\nimport { Label } from \"@/registry/web/ui/label\"\n\nexport default function DialogWithForm() {\n  const [open, setOpen] = React.useState(false)\n  const [name, setName] = React.useState(\"Qinyang\")\n  return (\n    <div className=\"flex flex-col items-center gap-2\">\n      <Dialog open={open} onOpenChange={setOpen}>\n        <DialogTrigger render={<Button variant=\"secondary\" />}>Edit profile</DialogTrigger>\n        <DialogContent>\n          <form\n            className=\"flex flex-col gap-4\"\n            onSubmit={(event) => {\n              event.preventDefault()\n              const data = new FormData(event.currentTarget)\n              setName(String(data.get(\"name\") || name))\n              setOpen(false)\n            }}\n          >\n            <DialogHeader>\n              <DialogTitle>Edit profile</DialogTitle>\n              <DialogDescription>This is how teammates see you in comments and mentions.</DialogDescription>\n            </DialogHeader>\n            <div className=\"flex flex-col gap-2\">\n              <Label htmlFor=\"profile-name\">Display name</Label>\n              <Input id=\"profile-name\" name=\"name\" defaultValue={name} />\n            </div>\n            <DialogFooter>\n              <DialogClose render={<Button type=\"button\" variant=\"secondary\" />}>Cancel</DialogClose>\n              <Button type=\"submit\">Save</Button>\n            </DialogFooter>\n          </form>\n        </DialogContent>\n      </Dialog>\n      <p className=\"text-sm text-muted-foreground\">Signed in as {name}</p>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/dialog-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Overlays",
+    "hidden": true,
+    "variantOf": "dialog",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

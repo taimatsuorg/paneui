@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "context-menu-3",
+  "title": "Context Menu 3",
+  "description": "Checkboxes variant of Context Menu.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/context-menu.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/context-menu/checkboxes.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport {\n  ContextMenu,\n  ContextMenuCheckboxItem,\n  ContextMenuContent,\n  ContextMenuGroup,\n  ContextMenuLabel,\n  ContextMenuTrigger,\n} from \"@/registry/web/ui/context-menu\"\n\nexport default function ContextMenuCheckboxes() {\n  const [columns, setColumns] = React.useState({ owner: true, size: true, modified: false })\n\n  const toggle = (key: keyof typeof columns) => (checked: boolean) =>\n    setColumns((prev) => ({ ...prev, [key]: checked }))\n\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger className=\"flex h-32 w-full max-w-xs items-center justify-center rounded-panel bg-muted/50 text-sm text-muted-foreground shadow-well\">\n        Right-click the table header\n      </ContextMenuTrigger>\n      <ContextMenuContent>\n        <ContextMenuGroup>\n          <ContextMenuLabel inset>Columns</ContextMenuLabel>\n          <ContextMenuCheckboxItem checked={columns.owner} onCheckedChange={toggle(\"owner\")}>\n            Owner\n          </ContextMenuCheckboxItem>\n          <ContextMenuCheckboxItem checked={columns.size} onCheckedChange={toggle(\"size\")}>\n            Size\n          </ContextMenuCheckboxItem>\n          <ContextMenuCheckboxItem checked={columns.modified} onCheckedChange={toggle(\"modified\")}>\n            Last modified\n          </ContextMenuCheckboxItem>\n        </ContextMenuGroup>\n      </ContextMenuContent>\n    </ContextMenu>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/context-menu-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Overlays",
+    "hidden": true,
+    "variantOf": "context-menu",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stepper-3",
+  "title": "Stepper 3",
+  "description": "With Unit variant of Stepper.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/stepper.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/stepper/with-unit.tsx",
+      "content": "import { Stepper } from \"@/registry/web/ui/stepper\"\n\nexport default function StepperWithUnit() {\n  return (\n    <div className=\"flex flex-col gap-3\">\n      <Stepper aria-label=\"Nights\" unit=\"nights\" defaultValue={3} min={1} max={30} />\n      <Stepper aria-label=\"Rooms\" unit=\"rooms\" size=\"sm\" defaultValue={1} min={1} max={4} />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/stepper-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "stepper",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

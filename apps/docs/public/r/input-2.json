@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input-2",
+  "title": "Input 2",
+  "description": "Types variant of Input.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/input.json",
+    "https://paneui.dev/r/label.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/input/types.tsx",
+      "content": "import { Input } from \"@/registry/web/ui/input\"\nimport { Label } from \"@/registry/web/ui/label\"\n\nexport default function InputTypes() {\n  return (\n    <div className=\"flex w-full max-w-xs flex-col gap-4\">\n      <div className=\"flex flex-col gap-2\">\n        <Label htmlFor=\"input-password\">Password</Label>\n        <Input id=\"input-password\" type=\"password\" defaultValue=\"correct-horse\" />\n      </div>\n      <div className=\"flex flex-col gap-2\">\n        <Label htmlFor=\"input-number\">Guests</Label>\n        <Input id=\"input-number\" type=\"number\" min={1} max={8} defaultValue={2} />\n      </div>\n      <div className=\"flex flex-col gap-2\">\n        <Label htmlFor=\"input-date\">Check-in</Label>\n        <Input id=\"input-date\" type=\"date\" defaultValue=\"2026-11-12\" />\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/input-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "input",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

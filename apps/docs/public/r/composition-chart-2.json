@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "composition-chart-2",
+  "title": "Composition Chart 2",
+  "description": "Area variant of Composition Chart.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/composition-chart.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/composition-chart/area.tsx",
+      "content": "\"use client\";\n\nimport { CompositionChart } from \"@/registry/web/ui/composition-chart\"\n\nconst series = [\n  { id: \"mobile\", label: \"Mobile\" },\n  { id: \"desktop\", label: \"Desktop\" },\n  { id: \"tablet\", label: \"Tablet\" },\n]\n\nconst weeks = [\"W1\", \"W2\", \"W3\", \"W4\", \"W5\", \"W6\", \"W7\", \"W8\"]\nconst mobile = [52, 54, 55, 58, 57, 60, 62, 63]\nconst tablet = [9, 9, 8, 8, 7, 7, 7, 6]\n\nconst data = weeks.map((label, i) => ({\n  label,\n  values: { mobile: mobile[i] * 120, desktop: (100 - mobile[i] - tablet[i]) * 120, tablet: tablet[i] * 120 },\n}))\n\nexport default function CompositionChartArea() {\n  return (\n    <div className=\"w-full max-w-2xl\">\n      <CompositionChart series={series} data={data} mode=\"area\" height={220} label=\"Orders by device, last 8 weeks\" />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/composition-chart-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Charts",
+    "group": "Distribution",
+    "hidden": true,
+    "variantOf": "composition-chart",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

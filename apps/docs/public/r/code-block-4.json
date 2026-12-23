@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "code-block-4",
+  "title": "Code Block 4",
+  "description": "Highlighted Lines variant of Code Block.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/code-block.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/code-block/highlighted-lines.tsx",
+      "content": "import { CodeBlock } from \"@/registry/web/ui/code-block\"\n\n// Line 5 carries the `highlighted` class from a highlighter transformer.\nconst html = \"<pre class=\\\"code-syntax\\\"><code><span class=\\\"line\\\"><span style=\\\"color:color-mix(in oklab, var(--chart-5) 65%, var(--foreground))\\\">import </span><span style=\\\"color:color-mix(in oklab, var(--success) 65%, var(--foreground))\\\">&quot;./globals.css&quot;</span></span>\\n<span class=\\\"line\\\"></span>\\n<span class=\\\"line\\\"><span style=\\\"color:color-mix(in oklab, var(--chart-5) 65%, var(--foreground))\\\">export default function </span><span style=\\\"color:color-mix(in oklab, var(--chart-3) 65%, var(--foreground))\\\">RootLayout</span>({ children }: { <span style=\\\"color:color-mix(in oklab, var(--chart-1) 65%, var(--foreground))\\\">children</span>: <span style=\\\"color:color-mix(in oklab, var(--chart-3) 65%, var(--foreground))\\\">React</span>.<span style=\\\"color:color-mix(in oklab, var(--chart-1) 65%, var(--foreground))\\\">ReactNode </span>}) {</span>\\n<span class=\\\"line\\\">  <span style=\\\"color:color-mix(in oklab, var(--chart-5) 65%, var(--foreground))\\\">return </span>(</span>\\n<span class=\\\"line highlighted\\\">    &lt;<span style=\\\"color:color-mix(in oklab, var(--success) 65%, var(--foreground))\\\">html </span><span style=\\\"color:color-mix(in oklab, var(--chart-1) 65%, var(--foreground))\\\">lang</span>=<span style=\\\"color:color-mix(in oklab, var(--success) 65%, var(--foreground))\\\">&quot;en&quot;</span>&gt;</span>\\n<span class=\\\"line\\\">      &lt;<span style=\\\"color:color-mix(in oklab, var(--success) 65%, var(--foreground))\\\">body</span>&gt;{children}&lt;/<span style=\\\"color:color-mix(in oklab, var(--success) 65%, var(--foreground))\\\">body</span>&gt;</span>\\n<span class=\\\"line\\\">    &lt;/<span style=\\\"color:color-mix(in oklab, var(--success) 65%, var(--foreground))\\\">html</span>&gt;</span>\\n<span class=\\\"line\\\">  )</span>\\n<span class=\\\"line\\\">}</span></code></pre>\"\n\nexport default function CodeBlockHighlightedLines() {\n  return <CodeBlock title=\"app/layout.tsx\" html={html} lineNumbers className=\"w-full max-w-lg\" />\n}\n",
+      "type": "registry:component",
+      "target": "components/code-block-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Text & Motion",
+    "hidden": true,
+    "variantOf": "code-block",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

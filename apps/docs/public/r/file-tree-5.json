@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "file-tree-5",
+  "title": "File Tree 5",
+  "description": "Open File and Icons variant of File Tree.",
+  "dependencies": [
+    "class-variance-authority",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/file-tree.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/file-tree/open-file.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { LockIcon } from \"lucide-react\"\nimport { FileTree, FileTreeFile, FileTreeFolder } from \"@/registry/web/ui/file-tree\"\n\nexport default function FileTreeOpenFile() {\n  const [opened, setOpened] = React.useState<string | null>(null)\n  return (\n    <div className=\"flex w-72 flex-col gap-2\">\n      <div>\n        <FileTree label=\"Site\" defaultExpanded={[\"public\", \"pages\"]} onOpenFile={(node) => setOpened(node.name)}>\n          <FileTreeFolder value=\"pages\" name=\"pages\">\n            <FileTreeFile value=\"index.html\" name=\"index.html\" />\n            <FileTreeFile value=\"about.html\" name=\"about.html\" />\n          </FileTreeFolder>\n          <FileTreeFolder value=\"public\" name=\"public\">\n            <FileTreeFile value=\"hero.png\" name=\"hero.png\" />\n            <FileTreeFile value=\"logo.svg\" name=\"logo.svg\" />\n          </FileTreeFolder>\n          <FileTreeFile value=\"secrets\" name=\"secrets.env\" icon={<LockIcon />} disabled />\n        </FileTree>\n      </div>\n      <p className=\"px-2 text-xs text-muted-foreground\">\n        {opened ? (\n          <>\n            Opened <span className=\"font-medium text-foreground\">{opened}</span>\n          </>\n        ) : (\n          \"Click a file, or focus it and press Enter, to open it.\"\n        )}\n      </p>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/file-tree-5.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Layout & Navigation",
+    "hidden": true,
+    "variantOf": "file-tree",
+    "variant": 5
+  },
+  "type": "registry:block"
+}

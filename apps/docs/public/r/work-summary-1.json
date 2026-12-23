@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "work-summary-1",
+  "title": "Work Summary 1",
+  "description": "Default variant of Work Summary.",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/work-summary.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/work-summary-demo.tsx",
+      "content": "import { WorkSummary, WorkSummaryStep } from \"@/registry/web/ui/work-summary\"\n\nexport default function WorkSummaryDemo() {\n  return (\n    <div className=\"flex w-full max-w-md flex-col gap-4\">\n      <WorkSummary duration={25} defaultOpen>\n        <WorkSummaryStep kind=\"read\" title=\"Read SidebarThreadRow.tsx\" />\n        <WorkSummaryStep kind=\"search\" title=\"Search\" detail=\"setDragImage · 2 matches\" />\n        <WorkSummaryStep kind=\"edit\" title=\"Edit SplitPaneLayout.tsx\" detail=\"+190\" />\n        <WorkSummaryStep kind=\"execute\" title=\"Run tests\" detail=\"bun run test src/components/chat\" />\n      </WorkSummary>\n      <p className=\"text-ui-lg text-pretty\">The sidebar uses native drag events, while horizontal tabs use a separate reorder handler.</p>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/work-summary-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Agents",
+    "hidden": true,
+    "variantOf": "work-summary",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

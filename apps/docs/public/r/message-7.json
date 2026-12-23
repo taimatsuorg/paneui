@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "message-7",
+  "title": "Message 7",
+  "description": "Animate In variant of Message.",
+  "dependencies": [
+    "@base-ui/react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/message.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/message/animate-in.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { Button } from \"@/registry/web/ui/button\"\nimport { Message, MessageBubble, MessageContent, MessageList } from \"@/registry/web/ui/message\"\n\nconst LINES = [\"Running late, 10 minutes\", \"Grab us a table?\", \"Thanks!\"]\n\nexport default function MessageAnimateIn() {\n  const [count, setCount] = React.useState(0)\n  return (\n    <div className=\"flex w-full max-w-lg flex-col gap-4\">\n      <MessageList spacing=\"compact\">\n        <Message from=\"assistant\">\n          <MessageContent>\n            <MessageBubble>Sam is already at the café.</MessageBubble>\n          </MessageContent>\n        </Message>\n        {LINES.slice(0, count).map((line) => (\n          <Message key={line} from=\"user\" animateIn>\n            <MessageContent>\n              <MessageBubble tone=\"primary\">{line}</MessageBubble>\n            </MessageContent>\n          </Message>\n        ))}\n      </MessageList>\n      <Button size=\"sm\" variant=\"secondary\" className=\"self-start\" onClick={() => setCount((c) => (c >= LINES.length ? 0 : c + 1))}>\n        {count >= LINES.length ? \"Reset\" : \"Send next\"}\n      </Button>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/message-7.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Chat & Messaging",
+    "hidden": true,
+    "variantOf": "message",
+    "variant": 7
+  },
+  "type": "registry:block"
+}

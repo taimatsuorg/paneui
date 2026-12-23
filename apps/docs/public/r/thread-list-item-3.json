@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "thread-list-item-3",
+  "title": "Thread List Item 3",
+  "description": "Description and Actions variant of Thread List Item.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/thread-list-item.json",
+    "https://paneui.dev/r/button.json",
+    "https://paneui.dev/r/menu.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/thread-list-item/actions.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { MessageCircleIcon, FolderIcon, MoreHorizontalIcon } from \"lucide-react\"\nimport { Button } from \"@/registry/web/ui/button\"\nimport { Menu, MenuContent, MenuItem, MenuTrigger } from \"@/registry/web/ui/menu\"\nimport { ThreadList, ThreadListGroup, ThreadListItem } from \"@/registry/web/ui/thread-list-item\"\n\nconst THREADS = [\n  { id: \"1\", title: \"Direct messages\", description: \"Every platform's private chats\", meta: \"2m\", icon: <MessageCircleIcon /> },\n  { id: \"2\", title: \"Launch plan\", description: \"Ship the beta to the first hundred users\", meta: \"3h\", icon: <FolderIcon /> },\n  { id: \"3\", title: \"Weekly review\", description: \"Notes from Friday\", meta: \"Mon\", icon: <FolderIcon /> },\n]\n\nexport default function ThreadListItemActions() {\n  const [active, setActive] = React.useState(\"1\")\n  return (\n    <div className=\"w-72 frame-3xl frame-p-2 bg-shell\">\n      <ThreadList>\n        <ThreadListGroup label=\"Chats\">\n          {THREADS.map((t) => (\n            <ThreadListItem\n              key={t.id}\n              data-thread={t.id}\n              title={t.title}\n              description={t.description}\n              meta={t.meta}\n              icon={t.icon}\n              active={active === t.id}\n              onClick={() => setActive(t.id)}\n              actions={\n                <Menu>\n                  <MenuTrigger render={<Button variant=\"ghost\" size=\"icon-xs\" aria-label={`More for ${t.title}`} />}>\n                    <MoreHorizontalIcon />\n                  </MenuTrigger>\n                  <MenuContent align=\"end\">\n                    <MenuItem>Rename</MenuItem>\n                    <MenuItem>Pin</MenuItem>\n                    <MenuItem variant=\"destructive\">Delete</MenuItem>\n                  </MenuContent>\n                </Menu>\n              }\n            />\n          ))}\n        </ThreadListGroup>\n      </ThreadList>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/thread-list-item-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Chat & Messaging",
+    "hidden": true,
+    "variantOf": "thread-list-item",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "expandable-control-3",
+  "title": "Expandable Control 3",
+  "description": "Chip Actions variant of Expandable Control.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/expandable-control.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/expandable-control/chip-actions.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { CopyIcon, SquarePenIcon } from \"lucide-react\"\nimport { ExpandableChip } from \"@/registry/web/ui/expandable-control\"\n\nexport default function ExpandableControlChipActions() {\n  const [copied, setCopied] = React.useState(false)\n  return (\n    <div className=\"flex flex-col items-center gap-3\">\n      <div className=\"flex flex-wrap items-center justify-center gap-2\">\n        <ExpandableChip\n          label=\"INV-2048\"\n          actionIcon={<CopyIcon />}\n          actionLabel=\"Copy invoice number\"\n          onAction={() => setCopied(true)}\n        />\n        <ExpandableChip\n          label=\"Due Oct 31\"\n          actionIcon={<SquarePenIcon />}\n          actionLabel=\"Edit due date\"\n          collapseOnAction={false}\n          defaultExpanded\n        />\n        <ExpandableChip label=\"Archived\" actionIcon={<SquarePenIcon />} actionLabel=\"Edit status\" disabled />\n      </div>\n      <p className=\"text-xs text-muted-foreground\">{copied ? \"Invoice number copied.\" : \"Click a chip to reveal its action.\"}</p>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/expandable-control-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "expandable-control",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "slider-2",
+  "title": "Slider 2",
+  "description": "Controlled variant of Slider.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/slider.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/slider/controlled.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { Slider } from \"@/registry/web/ui/slider\"\n\nexport default function SliderControlled() {\n  const [volume, setVolume] = React.useState(60)\n\n  return (\n    <div className=\"flex w-full max-w-xs flex-col gap-3\">\n      <Slider label=\"Volume\" value={volume} onValueChange={(value) => setVolume(value as number)} format={(value) => `${value}%`} />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/slider-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "slider",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

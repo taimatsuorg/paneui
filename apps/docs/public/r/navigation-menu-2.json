@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "navigation-menu-2",
+  "title": "Navigation Menu 2",
+  "description": "Links Only variant of Navigation Menu.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/navigation-menu.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/navigation-menu/links-only.tsx",
+      "content": "import { NavigationMenu, NavigationMenuItem, NavigationMenuLink, NavigationMenuList } from \"@/registry/web/ui/navigation-menu\"\n\nexport default function NavigationMenuLinksOnly() {\n  return (\n    <NavigationMenu>\n      <NavigationMenuList>\n        {[\"Overview\", \"Customers\", \"Pricing\", \"Blog\"].map((l, i) => (\n          <NavigationMenuItem key={l}>\n            <NavigationMenuLink variant=\"trigger\" href=\"#\" active={i === 0}>\n              {l}\n            </NavigationMenuLink>\n          </NavigationMenuItem>\n        ))}\n      </NavigationMenuList>\n    </NavigationMenu>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/navigation-menu-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Layout & Navigation",
+    "hidden": true,
+    "variantOf": "navigation-menu",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

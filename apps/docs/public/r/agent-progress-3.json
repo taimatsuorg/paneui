@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "agent-progress-3",
+  "title": "Agent Progress 3",
+  "description": "Controlled Elapsed variant of Agent Progress.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/agent-progress.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/agent-progress/controlled.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { AgentProgress } from \"@/registry/web/ui/agent-progress\"\nimport { Button } from \"@/registry/web/ui/button\"\n\nexport default function AgentProgressControlled() {\n  const [elapsed, setElapsed] = React.useState(42)\n  return (\n    <div className=\"flex flex-col items-start gap-4\">\n      <AgentProgress label=\"Deploying\" elapsed={elapsed} />\n      <div className=\"flex gap-2\">\n        <Button variant=\"secondary\" size=\"sm\" onClick={() => setElapsed((s) => s + 10)}>\n          Add 10s\n        </Button>\n        <Button variant=\"ghost\" size=\"sm\" onClick={() => setElapsed(0)}>\n          Reset\n        </Button>\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/agent-progress-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Agents",
+    "hidden": true,
+    "variantOf": "agent-progress",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

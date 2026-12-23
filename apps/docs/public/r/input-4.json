@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input-4",
+  "title": "Input 4",
+  "description": "Disabled variant of Input.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/input.json",
+    "https://paneui.dev/r/label.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/input/disabled.tsx",
+      "content": "import { Input } from \"@/registry/web/ui/input\"\nimport { Label } from \"@/registry/web/ui/label\"\n\nexport default function InputDisabled() {\n  return (\n    <div className=\"flex w-full max-w-xs flex-col gap-2\">\n      <Label htmlFor=\"input-workspace\">Workspace URL</Label>\n      <Input id=\"input-workspace\" disabled defaultValue=\"qinyang.hark.app\" />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/input-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "input",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

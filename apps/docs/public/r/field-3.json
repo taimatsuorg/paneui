@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "field-3",
+  "title": "Field 3",
+  "description": "Any Control variant of Field.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/field.json",
+    "https://paneui.dev/r/textarea.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/field/textarea.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { Field, FieldControl, FieldDescription, FieldLabel } from \"@/registry/web/ui/field\"\nimport { Textarea } from \"@/registry/web/ui/textarea\"\n\nexport default function FieldTextarea() {\n  const [bio, setBio] = React.useState(\"Platform lead.\")\n  return (\n    <Field className=\"w-full max-w-sm\">\n      <FieldLabel>Bio</FieldLabel>\n      <FieldControl render={<Textarea rows={3} maxLength={160} />} value={bio} onValueChange={(v) => setBio(String(v))} />\n      <FieldDescription>{160 - bio.length} characters left.</FieldDescription>\n    </Field>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/field-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "field",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

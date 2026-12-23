@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "treemap-2",
+  "title": "Treemap 2",
+  "description": "Flat variant of Treemap.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/treemap.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/treemap/flat.tsx",
+      "content": "\"use client\";\n\nimport { Treemap, type TreemapNode } from \"@/registry/web/ui/treemap\"\n\nconst DATA: TreemapNode[] = [\n  { id: \"rent\", label: \"Rent\", value: 18000 },\n  { id: \"groceries\", label: \"Groceries\", value: 4200 },\n  { id: \"dining\", label: \"Dining out\", value: 3100 },\n  { id: \"transport\", label: \"Transport\", value: 1400 },\n  { id: \"utilities\", label: \"Utilities\", value: 1100 },\n  { id: \"fun\", label: \"Fun\", value: 900 },\n]\n\nconst hkd = (v: number) => `HK$${v.toLocaleString(\"en-US\")}`\n\nexport default function TreemapFlat() {\n  return <Treemap data={DATA} label=\"October spending\" formatValue={hkd} height={260} className=\"max-w-xl\" />\n}\n",
+      "type": "registry:component",
+      "target": "components/treemap-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Charts",
+    "group": "Distribution",
+    "hidden": true,
+    "variantOf": "treemap",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

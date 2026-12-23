@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "shared-layout-bg-4",
+  "title": "Shared Layout Background 4",
+  "description": "Disabled variant of Shared Layout Background.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/shared-layout-bg.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/shared-layout-bg/disabled.tsx",
+      "content": "import { CopyIcon, SquarePenIcon, LinkIcon, TrashIcon } from \"lucide-react\"\nimport { SharedLayoutBg, SharedLayoutBgItem } from \"@/registry/web/ui/shared-layout-bg\"\n\nconst actions = [\n  { label: \"Rename\", icon: SquarePenIcon },\n  { label: \"Duplicate\", icon: CopyIcon },\n  { label: \"Copy link\", icon: LinkIcon, disabled: true },\n  { label: \"Delete\", icon: TrashIcon },\n]\n\nexport default function SharedLayoutBgDisabled() {\n  return (\n    <div role=\"menu\" aria-label=\"File actions\" className=\"w-full max-w-52 frame-xl frame-p-1 bg-popover shadow-surface\">\n      <SharedLayoutBg pillClassName=\"rounded-inner\">\n        {actions.map(({ label, icon: Icon, disabled }) => (\n          <SharedLayoutBgItem\n            key={label}\n            role=\"menuitem\"\n            tabIndex={disabled ? -1 : 0}\n            disabled={disabled}\n            className=\"h-8 gap-2 px-2.5 text-sm outline-none\"\n          >\n            <Icon size={16} className=\"text-muted-foreground\" />\n            {label}\n          </SharedLayoutBgItem>\n        ))}\n      </SharedLayoutBg>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/shared-layout-bg-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Layout & Navigation",
+    "hidden": true,
+    "variantOf": "shared-layout-bg",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

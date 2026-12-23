@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tool-approval-4",
+  "title": "Tool Approval 4",
+  "description": "Outcomes variant of Tool Approval.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/tool-approval.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/tool-approval/resolved.tsx",
+      "content": "import { ToolApproval } from \"@/registry/web/ui/tool-approval\"\n\nexport default function ToolApprovalResolved() {\n  return (\n    <div className=\"flex w-full max-w-md flex-col gap-2\">\n      <ToolApproval tool=\"maps.directions\" title=\"Get directions?\" defaultDecision=\"once\" />\n      <ToolApproval tool=\"contacts.read\" title=\"Read your contacts?\" risk=\"low\" defaultDecision=\"always\" />\n      <ToolApproval tool=\"shell.exec\" title=\"Run the test suite?\" defaultDecision=\"once\" status=\"running\" />\n      <ToolApproval tool=\"shell.exec\" title=\"Build the site?\" defaultDecision=\"once\" status=\"done\" />\n      <ToolApproval tool=\"deploy.preview\" title=\"Deploy a preview?\" defaultDecision=\"once\" status=\"failed\" />\n      <ToolApproval tool=\"payments.send\" title=\"Send a payment?\" risk=\"high\" defaultDecision=\"deny\" revocable={false} />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/tool-approval-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Agents",
+    "hidden": true,
+    "variantOf": "tool-approval",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

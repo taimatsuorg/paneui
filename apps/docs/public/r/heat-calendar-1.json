@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "heat-calendar-1",
+  "title": "Heat Calendar 1",
+  "description": "Default variant of Heat Calendar.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/heat-calendar.json",
+    "https://paneui.dev/r/chart-utils.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/heat-calendar-demo.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { seededRandom } from \"@/registry/web/ui/chart-utils\"\nimport {\n  generateHeatCalendarData,\n  HeatCalendar,\n  type HeatCalendarSelection,\n} from \"@/registry/web/ui/heat-calendar\"\n\nconst data = generateHeatCalendarData(seededRandom(2026), { endDate: \"2026-10-13\", days: 371 })\n\nexport default function HeatCalendarDemo() {\n  const [selection, setSelection] = React.useState<HeatCalendarSelection | null>({\n    start: \"2026-09-14\",\n    end: \"2026-09-27\",\n  })\n  return (\n    <div className=\"w-full max-w-2xl space-y-3\">\n      <div>\n        <div className=\"text-sm font-medium\">Commit activity</div>\n        <div className=\"text-xs text-muted-foreground\">Drag across days, or use arrows + Enter, to total a range</div>\n      </div>\n      <HeatCalendar\n        data={data}\n        endDate=\"2026-10-13\"\n        weeks={30}\n        unit=\"commits\"\n        label=\"Commit activity, last 30 weeks\"\n        selection={selection}\n        onSelectionChange={setSelection}\n      />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/heat-calendar-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Charts",
+    "group": "Trends",
+    "hidden": true,
+    "variantOf": "heat-calendar",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

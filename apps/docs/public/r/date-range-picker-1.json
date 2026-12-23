@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "date-range-picker-1",
+  "title": "Date Range Picker 1",
+  "description": "Default variant of Date Range Picker.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/date-range-picker.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/date-range-picker-demo.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport {\n  addDays,\n  DateRangePicker,\n  DateRangePickerCalendar,\n  DateRangePickerClear,\n  DateRangePickerContent,\n  DateRangePickerFooter,\n  DateRangePickerPreset,\n  DateRangePickerPresets,\n  DateRangePickerSummary,\n  DateRangePickerTrigger,\n  startOfDay,\n  type DateRange,\n} from \"@/registry/web/ui/date-range-picker\"\n\nfunction nextWeekend() {\n  const today = startOfDay(new Date())\n  const friday = addDays(today, (5 - today.getDay() + 7) % 7 || 7)\n  return { from: friday, to: addDays(friday, 2) }\n}\n\nexport default function DateRangePickerDemo() {\n  const [range, setRange] = React.useState<DateRange>({})\n  const today = startOfDay(new Date())\n\n  return (\n    <DateRangePicker value={range} onValueChange={setRange} numberOfMonths={2} min={today}>\n      <DateRangePickerTrigger placeholder=\"Check-in – Check-out\" />\n      <DateRangePickerContent>\n        <div className=\"flex gap-3\">\n          <div className=\"hidden border-r border-border pr-3 sm:block\">\n            <DateRangePickerPresets>\n              <DateRangePickerPreset range={nextWeekend}>This weekend</DateRangePickerPreset>\n              <DateRangePickerPreset range={() => ({ from: today, to: addDays(today, 7) })}>Next 7 nights</DateRangePickerPreset>\n              <DateRangePickerPreset range={() => ({ from: addDays(today, 14), to: addDays(today, 28) })}>\n                Two weeks, later\n              </DateRangePickerPreset>\n            </DateRangePickerPresets>\n          </div>\n          <DateRangePickerCalendar />\n        </div>\n        <DateRangePickerFooter>\n          <DateRangePickerSummary />\n          <DateRangePickerClear />\n        </DateRangePickerFooter>\n      </DateRangePickerContent>\n    </DateRangePicker>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/date-range-picker-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "date-range-picker",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

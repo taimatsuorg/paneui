@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "action-swap-roll-5",
+  "title": "Action Swap Roll 5",
+  "description": "Custom Slots variant of Action Swap Roll.",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/action-swap-roll.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/action-swap-roll/custom-slots.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { ArrowDownIcon, ArrowUpIcon } from \"lucide-react\"\nimport { Button } from \"@/registry/web/ui/button\"\nimport { ActionSwapRollIcon, ActionSwapRollText } from \"@/registry/web/ui/action-swap-roll\"\n\nexport default function ActionSwapRollCustomSlots() {\n  const [asc, setAsc] = React.useState(true)\n  const value = asc ? \"asc\" : \"desc\"\n  return (\n    <Button variant=\"ghost\" onClick={() => setAsc((v) => !v)}>\n      <ActionSwapRollText value={value}>{asc ? \"Oldest first\" : \"Newest first\"}</ActionSwapRollText>\n      <ActionSwapRollIcon value={value}>{asc ? <ArrowUpIcon data-icon=\"inline-end\" /> : <ArrowDownIcon data-icon=\"inline-end\" />}</ActionSwapRollIcon>\n    </Button>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/action-swap-roll-5.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "action-swap-roll",
+    "variant": 5
+  },
+  "type": "registry:block"
+}

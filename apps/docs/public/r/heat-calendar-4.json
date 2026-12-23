@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "heat-calendar-4",
+  "title": "Heat Calendar 4",
+  "description": "Custom Composition variant of Heat Calendar.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/heat-calendar.json",
+    "https://paneui.dev/r/chart-utils.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/heat-calendar/custom-composition.tsx",
+      "content": "\"use client\";\n\nimport { seededRandom } from \"@/registry/web/ui/chart-utils\"\nimport {\n  generateHeatCalendarData,\n  HeatCalendar,\n  HeatCalendarGrid,\n  HeatCalendarLegend,\n  HeatCalendarSummary,\n  HeatCalendarTooltip,\n} from \"@/registry/web/ui/heat-calendar\"\n\nconst data = generateHeatCalendarData(seededRandom(88), { endDate: \"2026-10-13\", days: 200, intensity: 40 })\n\nconst longDate = new Intl.DateTimeFormat(\"en-US\", { timeZone: \"UTC\", weekday: \"long\", month: \"long\", day: \"numeric\" })\n\nexport default function HeatCalendarCustomComposition() {\n  return (\n    <div className=\"w-full max-w-2xl\">\n      <HeatCalendar\n        data={data}\n        endDate=\"2026-10-13\"\n        weeks={26}\n        color=\"var(--chart-2)\"\n        unit=\"minutes\"\n        label=\"Reading time, last 26 weeks\"\n      >\n        <div className=\"flex items-center justify-between gap-3\">\n          <span className=\"text-sm font-medium\">Reading time</span>\n          <HeatCalendarLegend />\n        </div>\n        <HeatCalendarGrid>\n          <HeatCalendarTooltip>\n            {(day) => (\n              <div className=\"flex flex-col gap-0.5\">\n                <span className=\"font-medium\">{longDate.format(day.time)}</span>\n                <span className=\"text-muted-foreground\">\n                  {day.count ? `${day.count} minutes read` : \"No reading logged\"}\n                </span>\n              </div>\n            )}\n          </HeatCalendarTooltip>\n        </HeatCalendarGrid>\n        <HeatCalendarSummary />\n      </HeatCalendar>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/heat-calendar-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Charts",
+    "group": "Trends",
+    "hidden": true,
+    "variantOf": "heat-calendar",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

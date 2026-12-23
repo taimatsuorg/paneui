@@ -1,0 +1,33 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "table-3",
+  "title": "Table 3",
+  "description": "Pinned Columns and Compact Density variant of Table.",
+  "dependencies": [
+    "@base-ui/react",
+    "@tanstack/react-virtual",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/table.json",
+    "https://paneui.dev/r/badge.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/table/pinned.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { Badge } from \"@/registry/web/ui/badge\"\nimport { Button } from \"@/registry/web/ui/button\"\nimport { Table, type TableColumn } from \"@/registry/web/ui/table\"\n\ntype Settlement = {\n  id: string\n  merchant: string\n  method: string\n  country: string\n  currency: string\n  amount: number\n  status: \"Settled\" | \"Pending\" | \"Failed\"\n  settledAt: string\n}\n\nconst settlements: Settlement[] = [\n  { id: \"STL-901\", merchant: \"Northwind Studio\", method: \"Card\", country: \"United States\", currency: \"USD\", amount: 2450, status: \"Settled\", settledAt: \"2026-10-12\" },\n  { id: \"STL-902\", merchant: \"Paperplane Labs\", method: \"Bank\", country: \"Japan\", currency: \"JPY\", amount: 1840, status: \"Pending\", settledAt: \"2026-10-12\" },\n  { id: \"STL-903\", merchant: \"Harbor & Pine\", method: \"Card\", country: \"Germany\", currency: \"EUR\", amount: 980, status: \"Settled\", settledAt: \"2026-10-11\" },\n  { id: \"STL-904\", merchant: \"Quill Systems\", method: \"Wallet\", country: \"Brazil\", currency: \"BRL\", amount: 3120, status: \"Failed\", settledAt: \"2026-10-10\" },\n  { id: \"STL-905\", merchant: \"Fathom Audio\", method: \"Bank\", country: \"India\", currency: \"INR\", amount: 1590, status: \"Settled\", settledAt: \"2026-10-09\" },\n]\n\nconst money = new Intl.NumberFormat(\"en-US\", { style: \"currency\", currency: \"USD\", maximumFractionDigits: 0 })\nconst statusTone = { Settled: \"success\", Pending: \"warning\", Failed: \"destructive\" } as const\n\nconst columns: TableColumn<Settlement>[] = [\n  { key: \"merchant\", header: \"Merchant\", width: 170, pinned: \"start\", sortable: true, cell: (r) => <span className=\"font-medium\">{r.merchant}</span> },\n  { key: \"id\", header: \"Batch\", width: 110, cell: (r) => <span className=\"font-mono text-xs text-muted-foreground\">{r.id}</span> },\n  {\n    key: \"status\",\n    header: \"Status\",\n    width: 120,\n    sortable: true,\n    cell: (r) => (\n      <Badge size=\"sm\" variant={statusTone[r.status]}>\n        {r.status}\n      </Badge>\n    ),\n  },\n  { key: \"method\", header: \"Method\", width: 110 },\n  { key: \"country\", header: \"Country\", width: 150 },\n  { key: \"currency\", header: \"Currency\", width: 100 },\n  { key: \"amount\", header: \"Amount\", width: 120, align: \"right\", sortable: true, cell: (r) => money.format(r.amount) },\n  { key: \"settledAt\", header: \"Date\", width: 130, align: \"right\", sortable: true },\n]\n\nexport default function TablePinned() {\n  const [compact, setCompact] = React.useState(false)\n\n  return (\n    <div className=\"flex w-full max-w-xl flex-col gap-3\">\n      <div className=\"flex items-center justify-between gap-2 px-1\">\n        <span className=\"text-xs text-muted-foreground\">Scroll sideways to test pinned selection and merchant columns.</span>\n        <Button size=\"xs\" variant=\"outline\" onClick={() => setCompact((v) => !v)}>\n          {compact ? \"Default density\" : \"Compact\"}\n        </Button>\n      </div>\n      <Table\n        aria-label=\"Settlements\"\n        data={settlements}\n        columns={columns}\n        getRowId={(r) => r.id}\n        size={compact ? \"sm\" : \"default\"}\n        selectable\n        height={280}\n      />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/table-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Data",
+    "hidden": true,
+    "variantOf": "table",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

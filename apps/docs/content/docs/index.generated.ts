@@ -76,6 +76,7 @@ import d_loader from "./loader"
 import d_locale_provider from "./locale-provider"
 import d_locale_switcher from "./locale-switcher"
 import d_marquee from "./marquee"
+import d_meadow_hero from "./meadow-hero"
 import d_media_bar from "./media-bar"
 import d_menu from "./menu"
 import d_menu_list from "./menu-list"
@@ -234,6 +235,7 @@ export const docsContent: Record<string, ComponentDoc> = {
   "locale-provider": d_locale_provider,
   "locale-switcher": d_locale_switcher,
   "marquee": d_marquee,
+  "meadow-hero": d_meadow_hero,
   "media-bar": d_media_bar,
   "menu": d_menu,
   "menu-list": d_menu_list,

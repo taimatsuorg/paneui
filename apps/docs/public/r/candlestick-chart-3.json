@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "candlestick-chart-3",
+  "title": "Candlestick Chart 3",
+  "description": "Without Volume variant of Candlestick Chart.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/candlestick-chart.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/candlestick-chart/without-volume.tsx",
+      "content": "\"use client\";\n\nimport { CandlestickChart, generateCandles } from \"@/registry/web/ui/candlestick-chart\"\n\nconst CANDLES = generateCandles(36, { seed: 21, start: 1.0842, volatility: 0.0012 })\n\nexport default function CandlestickChartWithoutVolume() {\n  return (\n    <CandlestickChart\n      candles={CANDLES}\n      label=\"EUR/USD one-minute candles\"\n      formatPrice={(p) => p.toFixed(4)}\n      showVolume={false}\n      height={260}\n      className=\"max-w-2xl\"\n    />\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/candlestick-chart-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Charts",
+    "group": "Trends",
+    "hidden": true,
+    "variantOf": "candlestick-chart",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "donut-chart-6",
+  "title": "Donut Chart 6",
+  "description": "Controlled variant of Donut Chart.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/donut-chart.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/donut-chart/controlled.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { DonutChart } from \"@/registry/web/ui/donut-chart\"\n\nconst usd = (v: number) => v.toLocaleString(\"en-US\", { style: \"currency\", currency: \"USD\", maximumFractionDigits: 0 })\n\nconst segments = [\n  { id: \"rent\", label: \"Rent\", value: 1850 },\n  { id: \"groceries\", label: \"Groceries\", value: 640 },\n  { id: \"transport\", label: \"Transport\", value: 210 },\n  { id: \"dining\", label: \"Dining out\", value: 380 },\n  { id: \"subscriptions\", label: \"Subscriptions\", value: 95 },\n]\n\nexport default function DonutChartControlled() {\n  const [active, setActive] = React.useState<string | null>(\"groceries\")\n  const current = segments.find((s) => s.id === active)\n  return (\n    <div className=\"flex w-full max-w-xl flex-col gap-4\">\n      <DonutChart\n        segments={segments}\n        formatValue={usd}\n        totalLabel=\"Spending\"\n        label=\"October spending\"\n        activeId={active}\n        onActiveChange={(id) => setActive(id ?? \"groceries\")}\n      />\n      <p className=\"text-center text-sm text-muted-foreground\">\n        Highlighted: <span className=\"font-medium text-foreground\">{current?.label}</span>\n      </p>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/donut-chart-6.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Charts",
+    "group": "Distribution",
+    "hidden": true,
+    "variantOf": "donut-chart",
+    "variant": 6
+  },
+  "type": "registry:block"
+}

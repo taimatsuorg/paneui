@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "alert-1",
+  "title": "Alert 1",
+  "description": "Default variant of Alert.",
+  "dependencies": [
+    "class-variance-authority",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/alert.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/alert-demo.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { RotateCwIcon } from \"lucide-react\"\nimport {\n  Alert,\n  AlertAction,\n  AlertClose,\n  AlertContent,\n  AlertDescription,\n  AlertIcon,\n  AlertTitle,\n} from \"@/registry/web/ui/alert\"\nimport { Button } from \"@/registry/web/ui/button\"\n\nexport default function AlertDemo() {\n  const [synced, setSynced] = React.useState(true)\n\n  return (\n    <div className=\"flex w-full max-w-md flex-col gap-2\">\n      <Alert variant=\"info\">\n        <AlertIcon />\n        <AlertContent>\n          <AlertTitle>Calendar connected</AlertTitle>\n          <AlertDescription>New events will show up on Home within a minute.</AlertDescription>\n        </AlertContent>\n        <AlertClose />\n      </Alert>\n\n      <Alert variant=\"success\" open={synced} onOpenChange={setSynced}>\n        <AlertIcon />\n        <AlertContent>\n          <AlertTitle>Order placed</AlertTitle>\n          <AlertDescription>Arrives Thursday. Receipt sent to your inbox.</AlertDescription>\n        </AlertContent>\n        <AlertClose />\n      </Alert>\n\n      <Alert variant=\"warning\">\n        <AlertIcon />\n        <AlertContent>\n          <AlertTitle>Card expires soon</AlertTitle>\n          <AlertDescription>Update it before Nov 1 to keep renewals running.</AlertDescription>\n        </AlertContent>\n        <AlertAction>\n          <Button size=\"xs\" variant=\"secondary\">\n            Update\n          </Button>\n        </AlertAction>\n      </Alert>\n\n      <Alert variant=\"destructive\">\n        <AlertIcon />\n        <AlertContent>\n          <AlertTitle>Sync failed</AlertTitle>\n          <AlertDescription>We couldn&apos;t reach your bank. Try again in a moment.</AlertDescription>\n        </AlertContent>\n        <AlertAction>\n          <Button size=\"xs\" variant=\"secondary\">\n            <RotateCwIcon data-icon=\"inline-start\" />\n            Retry\n          </Button>\n        </AlertAction>\n      </Alert>\n\n      {!synced && (\n        <Button size=\"sm\" variant=\"ghost\" className=\"self-start\" onClick={() => setSynced(true)}>\n          Show the dismissed alert again\n        </Button>\n      )}\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/alert-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Display",
+    "hidden": true,
+    "variantOf": "alert",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "context-menu-4",
+  "title": "Context Menu 4",
+  "description": "Radio Group variant of Context Menu.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/context-menu.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/context-menu/radio-group.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport {\n  ContextMenu,\n  ContextMenuContent,\n  ContextMenuGroup,\n  ContextMenuLabel,\n  ContextMenuRadioGroup,\n  ContextMenuRadioItem,\n  ContextMenuTrigger,\n} from \"@/registry/web/ui/context-menu\"\n\nexport default function ContextMenuRadioGroupExample() {\n  const [density, setDensity] = React.useState(\"comfortable\")\n\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger className=\"flex h-32 w-full max-w-xs flex-col items-center justify-center gap-1 rounded-panel bg-muted/50 text-sm text-muted-foreground shadow-well\">\n        Right-click the inbox\n        <span className=\"text-xs capitalize\">{density}</span>\n      </ContextMenuTrigger>\n      <ContextMenuContent>\n        <ContextMenuGroup>\n          <ContextMenuLabel inset>Density</ContextMenuLabel>\n          <ContextMenuRadioGroup value={density} onValueChange={setDensity}>\n            <ContextMenuRadioItem value=\"compact\">Compact</ContextMenuRadioItem>\n            <ContextMenuRadioItem value=\"comfortable\">Comfortable</ContextMenuRadioItem>\n            <ContextMenuRadioItem value=\"spacious\">Spacious</ContextMenuRadioItem>\n          </ContextMenuRadioGroup>\n        </ContextMenuGroup>\n      </ContextMenuContent>\n    </ContextMenu>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/context-menu-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Overlays",
+    "hidden": true,
+    "variantOf": "context-menu",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

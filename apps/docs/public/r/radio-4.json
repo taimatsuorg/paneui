@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "radio-4",
+  "title": "Radio 4",
+  "description": "Choice Cards variant of Radio.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/radio.json",
+    "https://paneui.dev/r/label.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/radio/choice-cards.tsx",
+      "content": "import { Label } from \"@/registry/web/ui/label\"\nimport { Radio, RadioGroup } from \"@/registry/web/ui/radio\"\n\nconst seats = [\n  { value: \"window\", label: \"Window\", hint: \"32A · views of the coast\" },\n  { value: \"aisle\", label: \"Aisle\", hint: \"32C · easy to stretch\" },\n]\n\nexport default function RadioChoiceCards() {\n  return (\n    <RadioGroup defaultValue=\"window\" aria-label=\"Seat\" className=\"w-full max-w-xs gap-2\">\n      {seats.map((seat) => (\n        <div\n          key={seat.value}\n          className=\"rounded-compact bg-card shadow-raised transition-shadow duration-200 has-data-checked:ring-2 has-data-checked:ring-primary\"\n        >\n          <Label className=\"w-full gap-3 p-3\">\n            <Radio value={seat.value} />\n            <span className=\"flex flex-col gap-1\">\n              {seat.label}\n              <span className=\"text-xs font-normal text-muted-foreground\">{seat.hint}</span>\n            </span>\n          </Label>\n        </div>\n      ))}\n    </RadioGroup>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/radio-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "radio",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

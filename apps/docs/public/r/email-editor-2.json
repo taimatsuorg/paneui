@@ -1,0 +1,42 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "email-editor-2",
+  "title": "Email Editor 2",
+  "description": "Blank variant of Email Editor.",
+  "dependencies": [
+    "@base-ui/react",
+    "@floating-ui/dom",
+    "@react-email/components",
+    "@react-email/render",
+    "@tiptap/core",
+    "@tiptap/extension-highlight",
+    "@tiptap/extension-mention",
+    "@tiptap/extension-text-align",
+    "@tiptap/extension-text-style",
+    "@tiptap/extensions",
+    "@tiptap/pm",
+    "@tiptap/react",
+    "@tiptap/starter-kit",
+    "@tiptap/suggestion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/email-editor.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/email-editor/blank.tsx",
+      "content": "\"use client\";\n\nimport { EmailEditor } from \"@/registry/web/blocks/email-editor/email-editor\"\nimport { defaultEmailVariables } from \"@/registry/web/blocks/email-editor/templates\"\n\nexport default function EmailEditorBlank() {\n  return <EmailEditor variables={defaultEmailVariables} className=\"h-140 w-full max-w-3xl\" />\n}\n",
+      "type": "registry:component",
+      "target": "components/email-editor-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Editors & Terminal",
+    "hidden": true,
+    "variantOf": "email-editor",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

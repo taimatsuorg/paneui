@@ -1,0 +1,39 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "segmented-control-1",
+  "title": "Segmented Control 1",
+  "description": "Default variant of Segmented Control.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/segmented-control.json",
+    "https://paneui.dev/r/badge.json",
+    "https://paneui.dev/r/locale-provider.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/segmented-control-demo.tsx",
+      "content": "\"use client\";\n\nimport { useT } from \"@/lib/variant-locale\"\n\nimport * as React from \"react\"\n\nimport { Badge } from \"@/registry/web/ui/badge\"\nimport { SegmentedControl, SegmentedControlItem } from \"@/registry/web/ui/segmented-control\"\n\nexport default function SegmentedControlDemo() {\n  const t = useT()\n  const [cycle, setCycle] = React.useState(\"yearly\")\n  return (\n    <div className=\"flex flex-col items-center gap-4\">\n      <div className=\"flex items-center gap-3\">\n        <SegmentedControl value={cycle} onValueChange={setCycle} aria-label={t({ en: \"Billing cycle\", zh: \"计费周期\" })}>\n          <SegmentedControlItem value=\"monthly\">{t({ en: \"Monthly\", zh: \"月付\" })}</SegmentedControlItem>\n          <SegmentedControlItem value=\"yearly\">{t({ en: \"Yearly\", zh: \"年付\" })}</SegmentedControlItem>\n        </SegmentedControl>\n        <Badge size=\"sm\" variant=\"success\">\n          {t({ en: \"Save 17%\", zh: \"节省 17%\" })}\n        </Badge>\n      </div>\n      <p className=\"text-sm text-muted-foreground tabular-nums\">{cycle === \"yearly\" ? \"$24\" : \"$29\"} {t({ en: \"per seat / month\", zh: \"每席位 / 月\" })}</p>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/segmented-control-1.tsx"
+    },
+    {
+      "path": "registry/web/variant-locale.tsx",
+      "content": "\"use client\";\n\nimport type * as React from \"react\"\nimport { useLocale } from \"@/registry/web/ui/locale-provider\"\n\ntype Localized = { en: React.ReactNode; zh: React.ReactNode }\n\n/** Minimal docs-locale adapter shipped only with variants that need it. */\nexport function useT() {\n  const { locale } = useLocale()\n  return (text: Localized) => (locale === \"zh-CN\" ? text.zh : text.en)\n}\n\nexport function T({ en, zh }: { en: React.ReactNode; zh: React.ReactNode }) {\n  return <>{useT()({ en, zh })}</>\n}\n",
+      "type": "registry:component",
+      "target": "lib/variant-locale.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "segmented-control",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

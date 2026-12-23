@@ -3803,6 +3803,33 @@
       }
     },
     {
+      "name": "meadow-hero",
+      "type": "registry:block",
+      "title": "Meadow Hero",
+      "description": "Animated meadow hero with butterflies, moonlight and fireflies.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@paneui/theme",
+        "@paneui/button"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/blocks/meadow-hero/meadow-hero.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "packages/ui/src/blocks/meadow-hero/meadow.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "category": "Blocks",
+        "group": "Layout & Navigation"
+      }
+    },
+    {
       "name": "signup-form",
       "type": "registry:block",
       "title": "Sign-up Form",

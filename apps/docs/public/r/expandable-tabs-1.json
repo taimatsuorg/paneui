@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "expandable-tabs-1",
+  "title": "Expandable Tabs 1",
+  "description": "Default variant of Expandable Tabs.",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/expandable-tabs.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/expandable-tabs-demo.tsx",
+      "content": "import { BellIcon, CalendarDaysIcon, HomeIcon, SettingsIcon } from \"lucide-react\"\nimport { ExpandableTabs } from \"@/registry/web/blocks/expandable-tabs/expandable-tabs\"\n\nfunction Row({ title, meta }: { title: string; meta: string }) {\n  return (\n    <div className=\"flex items-center justify-between gap-3 py-1.5 text-sm\">\n      <span className=\"truncate\">{title}</span>\n      <span className=\"shrink-0 text-xs text-muted-foreground tabular-nums\">{meta}</span>\n    </div>\n  )\n}\n\nconst items = [\n  {\n    id: \"home\",\n    label: \"Home\",\n    icon: <HomeIcon />,\n    content: (\n      <div>\n        <p className=\"text-sm font-medium\">Good afternoon</p>\n        <p className=\"mt-1 text-sm text-muted-foreground\">Three tasks are waiting for review and your inbox is clear.</p>\n      </div>\n    ),\n  },\n  {\n    id: \"calendar\",\n    label: \"Calendar\",\n    icon: <CalendarDaysIcon />,\n    content: (\n      <div className=\"divide-y divide-border/60\">\n        <Row title=\"Design review\" meta=\"14:00\" />\n        <Row title=\"1:1 with Mei\" meta=\"15:30\" />\n        <Row title=\"Ship notes due\" meta=\"17:00\" />\n      </div>\n    ),\n  },\n  {\n    id: \"alerts\",\n    label: \"Alerts\",\n    icon: <BellIcon />,\n    content: (\n      <div className=\"divide-y divide-border/60\">\n        <Row title=\"Deploy finished on prod\" meta=\"2m\" />\n        <Row title=\"New comment on Pricing v3\" meta=\"18m\" />\n      </div>\n    ),\n  },\n  {\n    id: \"settings\",\n    label: \"Settings\",\n    icon: <SettingsIcon />,\n    content: <p className=\"text-sm text-muted-foreground\">Notifications, appearance and connected accounts.</p>,\n  },\n]\n\nexport default function ExpandableTabsDemo() {\n  return (\n    <div className=\"flex min-h-72 w-full items-end justify-center\">\n      <ExpandableTabs items={items} defaultValue=\"calendar\" aria-label=\"App sections\" />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/expandable-tabs-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Interactive",
+    "hidden": true,
+    "variantOf": "expandable-tabs",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

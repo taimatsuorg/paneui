@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "aspect-ratio-4",
+  "title": "Aspect Ratio 4",
+  "description": "Radius variant of Aspect Ratio.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/aspect-ratio.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/aspect-ratio/radius.tsx",
+      "content": "import { AspectRatio } from \"@/registry/web/ui/aspect-ratio\"\n\nexport default function AspectRatioRadius() {\n  return (\n    <div className=\"grid w-full max-w-lg grid-cols-3 gap-4\">\n      {[0, 12, 32].map((radius) => (\n        <AspectRatio key={radius} ratio={1} radius={radius} contentClassName=\"flex items-center justify-center\">\n          <span className=\"text-sm font-medium text-muted-foreground tabular-nums\">{radius}px</span>\n        </AspectRatio>\n      ))}\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/aspect-ratio-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Display",
+    "hidden": true,
+    "variantOf": "aspect-ratio",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

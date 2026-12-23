@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "data-table-4",
+  "title": "Data Table 4",
+  "description": "Empty State variant of Data Table.",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/data-table.json",
+    "https://paneui.dev/r/button.json",
+    "https://paneui.dev/r/empty-state.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/data-table/empty.tsx",
+      "content": "\"use client\";\n\nimport { PlusIcon, UsersIcon } from \"lucide-react\"\nimport { Button } from \"@/registry/web/ui/button\"\nimport { DataTable } from \"@/registry/web/ui/data-table\"\nimport { EmptyState, EmptyStateActions, EmptyStateDescription, EmptyStateIcon, EmptyStateTitle } from \"@/registry/web/ui/empty-state\"\n\ntype Member = { id: string; name: string; role: string }\n\nexport default function DataTableEmpty() {\n  return (\n    <div className=\"w-full\">\n      <DataTable<Member>\n        aria-label=\"Members\"\n        data={[]}\n        columns={[\n          { key: \"name\", header: \"Name\", grow: true },\n          { key: \"role\", header: \"Role\", width: 140 },\n        ]}\n        getRowId={(r) => r.id}\n        noun=\"members\"\n        emptyState={\n          <EmptyState size=\"sm\">\n            <EmptyStateIcon>\n              <UsersIcon />\n            </EmptyStateIcon>\n            <EmptyStateTitle>No members yet</EmptyStateTitle>\n            <EmptyStateDescription>Invite your team to start sharing sessions.</EmptyStateDescription>\n            <EmptyStateActions>\n              <Button size=\"sm\">\n                <PlusIcon data-icon=\"inline-start\" />\n                Invite\n              </Button>\n            </EmptyStateActions>\n          </EmptyState>\n        }\n      />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/data-table-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Data",
+    "hidden": true,
+    "variantOf": "data-table",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

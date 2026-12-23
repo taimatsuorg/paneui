@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "textarea-5",
+  "title": "Textarea 5",
+  "description": "With Button variant of Textarea.",
+  "dependencies": [
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/textarea.json",
+    "https://paneui.dev/r/button.json",
+    "https://paneui.dev/r/label.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/textarea/with-button.tsx",
+      "content": "import { Button } from \"@/registry/web/ui/button\"\nimport { Label } from \"@/registry/web/ui/label\"\nimport { Textarea } from \"@/registry/web/ui/textarea\"\n\nexport default function TextareaWithButton() {\n  return (\n    <form className=\"flex w-full max-w-sm flex-col gap-2\">\n      <Label htmlFor=\"textarea-feedback\">Feedback</Label>\n      <Textarea id=\"textarea-feedback\" placeholder=\"What should we improve?\" />\n      <Button type=\"submit\" size=\"sm\" className=\"self-end\">\n        Send feedback\n      </Button>\n    </form>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/textarea-5.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "textarea",
+    "variant": 5
+  },
+  "type": "registry:block"
+}

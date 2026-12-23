@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "select-1",
+  "title": "Select 1",
+  "description": "Default variant of Select.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/select.json",
+    "https://paneui.dev/r/label.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/select-demo.tsx",
+      "content": "import { Label } from \"@/registry/web/ui/label\"\nimport {\n  Select,\n  SelectContent,\n  SelectGroup,\n  SelectItem,\n  SelectLabel,\n  SelectSeparator,\n  SelectTrigger,\n  SelectValue,\n} from \"@/registry/web/ui/select\"\n\nconst models = [\n  { value: null, label: \"Choose a model\" },\n  { value: \"fast\", label: \"Fast\" },\n  { value: \"balanced\", label: \"Balanced\" },\n  { value: \"deep\", label: \"Deep reasoning\" },\n  { value: \"local\", label: \"On-device\" },\n]\n\nexport default function SelectDemo() {\n  return (\n    <div className=\"flex w-full max-w-56 flex-col gap-2\">\n      <Label>Model</Label>\n      <Select items={models} defaultValue=\"balanced\">\n        <SelectTrigger>\n          <SelectValue />\n        </SelectTrigger>\n        <SelectContent>\n          <SelectGroup>\n            <SelectLabel>Cloud</SelectLabel>\n            {models.slice(1, 4).map((m) => (\n              <SelectItem key={m.value} value={m.value}>\n                {m.label}\n              </SelectItem>\n            ))}\n          </SelectGroup>\n          <SelectSeparator />\n          <SelectItem value=\"local\">On-device</SelectItem>\n        </SelectContent>\n      </Select>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/select-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "select",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

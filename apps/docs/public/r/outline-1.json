@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "outline-1",
+  "title": "Outline 1",
+  "description": "Default variant of Outline.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/outline.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/outline-demo.tsx",
+      "content": "import { Outline, type OutlineItem } from \"@/registry/web/ui/outline\"\n\nconst items: OutlineItem[] = [\n  { id: \"outline-demo-install\", title: \"Installation\", depth: 2 },\n  { id: \"outline-demo-usage\", title: \"Usage\", depth: 2 },\n  { id: \"outline-demo-props\", title: \"Props\", depth: 3 },\n  { id: \"outline-demo-events\", title: \"Events\", depth: 3 },\n  { id: \"outline-demo-a11y\", title: \"Accessibility\", depth: 2 },\n]\n\nexport default function OutlineDemo() {\n  return (\n    <div className=\"flex w-full max-w-xl gap-8\">\n      <div className=\"flex min-w-0 flex-1 flex-col gap-3 text-ui text-muted-foreground\">\n        {items.map((i) => (\n          <section key={i.id} className=\"flex flex-col gap-1\">\n            <h3 id={i.id} className=\"font-semibold text-foreground\">\n              {i.title}\n            </h3>\n            <p>Scroll the page and the line beside the outline follows the section you are reading.</p>\n          </section>\n        ))}\n      </div>\n      <Outline items={items} backToTop={false} maxHeight=\"20rem\" className=\"w-48 shrink-0\" />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/outline-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Layout & Navigation",
+    "hidden": true,
+    "variantOf": "outline",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

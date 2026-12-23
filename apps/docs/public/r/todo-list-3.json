@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "todo-list-3",
+  "title": "Todo List 3",
+  "description": "Collapsed variant of Todo List.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/todo-list.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/todo-list/collapsed.tsx",
+      "content": "import { TodoList, type TodoItem } from \"@/registry/web/ui/todo-list\"\n\nconst ITEMS: TodoItem[] = [\n  { id: \"1\", title: \"Pull the failing CI log\", status: \"done\" },\n  { id: \"2\", title: \"Reproduce the timezone bug locally\", status: \"in-progress\" },\n  { id: \"3\", title: \"Write a regression test\", status: \"pending\" },\n  { id: \"4\", title: \"Open a pull request\", status: \"pending\" },\n]\n\nexport default function TodoListCollapsed() {\n  return <TodoList items={ITEMS} title=\"Fix formatDate\" defaultOpen={false} className=\"max-w-sm\" />\n}\n",
+      "type": "registry:component",
+      "target": "components/todo-list-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Agents",
+    "hidden": true,
+    "variantOf": "todo-list",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

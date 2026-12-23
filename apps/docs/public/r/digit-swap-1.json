@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "digit-swap-1",
+  "title": "Digit Swap 1",
+  "description": "Default variant of Digit Swap.",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/digit-swap.json",
+    "https://paneui.dev/r/action-swap-blur.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/digit-swap-demo.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { EyeIcon, EyeOffIcon, MinusIcon, PlusIcon } from \"lucide-react\"\nimport { ActionSwapBlurIcon } from \"@/registry/web/ui/action-swap-blur\"\nimport { Button } from \"@/registry/web/ui/button\"\nimport { DigitSwap } from \"@/registry/web/ui/digit-swap\"\n\nexport default function DigitSwapDemo() {\n  const [seats, setSeats] = React.useState(12)\n  const [shown, setShown] = React.useState(false)\n  const price = (seats * 8).toLocaleString(\"en-US\")\n\n  return (\n    <div className=\"flex flex-col items-start gap-5\">\n      <div className=\"flex items-center gap-3\">\n        <Button variant=\"secondary\" size=\"icon-sm\" aria-label=\"Remove seat\" onClick={() => setSeats((n) => Math.max(1, n - 1))}>\n          <MinusIcon />\n        </Button>\n        <div className=\"text-center\">\n          <DigitSwap value={`$${price}/mo`} suffixLength={3} staggerFrom=\"end\" className=\"text-3xl font-semibold tracking-tight\" suffixClassName=\"text-base font-medium text-muted-foreground\" />\n          <p className=\"text-xs text-muted-foreground\">\n            <DigitSwap value={seats} /> seats\n          </p>\n        </div>\n        <Button variant=\"secondary\" size=\"icon-sm\" aria-label=\"Add seat\" onClick={() => setSeats((n) => n + 1)}>\n          <PlusIcon />\n        </Button>\n      </div>\n      <div className=\"flex items-center gap-2 rounded-panel bg-muted py-1.5 pr-1.5 pl-4 font-mono text-sm shadow-well\">\n        <DigitSwap value={shown ? \"4111 2045 7731 4242\" : \"•••• •••• •••• 4242\"} stagger={0.015} />\n        <Button variant=\"ghost\" size=\"icon-sm\" aria-label={shown ? \"Hide card number\" : \"Show card number\"} onClick={() => setShown((s) => !s)}>\n          <ActionSwapBlurIcon value={shown ? \"hide\" : \"show\"}>\n            {shown ? <EyeOffIcon /> : <EyeIcon />}\n          </ActionSwapBlurIcon>\n        </Button>\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/digit-swap-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Text & Motion",
+    "hidden": true,
+    "variantOf": "digit-swap",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

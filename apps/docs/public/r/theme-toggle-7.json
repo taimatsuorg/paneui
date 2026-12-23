@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme-toggle-7",
+  "title": "Theme Toggle 7",
+  "description": "useThemeToggle variant of Theme Toggle.",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/theme-toggle.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/theme-toggle/use-theme-toggle.tsx",
+      "content": "\"use client\";\n\nimport { MonitorIcon, MoonIcon, SunIcon } from \"lucide-react\"\nimport { Button } from \"@/registry/web/ui/button\"\nimport { useThemeToggle } from \"@/registry/web/ui/theme-toggle\"\n\nexport default function ThemeToggleUseThemeToggle() {\n  const { theme, setTheme } = useThemeToggle()\n  return (\n    <div className=\"flex flex-col items-center gap-3\">\n      <div className=\"flex gap-2\">\n        <Button\n          variant={theme === \"light\" ? \"default\" : \"secondary\"}\n          onClick={(event) => setTheme(\"light\", { origin: { x: event.clientX, y: event.clientY } })}\n        >\n          <SunIcon data-icon=\"inline-start\" />\n          Light\n        </Button>\n        <Button\n          variant={theme === \"dark\" ? \"default\" : \"secondary\"}\n          onClick={(event) => setTheme(\"dark\", { origin: { x: event.clientX, y: event.clientY } })}\n        >\n          <MoonIcon data-icon=\"inline-start\" />\n          Dark\n        </Button>\n      </div>\n      <p className=\"flex items-center gap-1.5 text-sm text-muted-foreground\">\n        <MonitorIcon size={14} />\n        Current theme: {theme ?? \"…\"}\n      </p>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/theme-toggle-7.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Display",
+    "hidden": true,
+    "variantOf": "theme-toggle",
+    "variant": 7
+  },
+  "type": "registry:block"
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "color-picker-1",
+  "title": "Color Picker 1",
+  "description": "Default variant of Color Picker.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/color-picker.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/color-picker-demo.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport {\n  ColorPicker,\n  ColorPickerArea,\n  ColorPickerContent,\n  ColorPickerHexInput,\n  ColorPickerHue,\n  ColorPickerPreset,\n  ColorPickerPresets,\n  ColorPickerSwatch,\n  ColorPickerTrigger,\n} from \"@/registry/web/ui/color-picker\"\n\nconst presets = [\n  { value: \"#3b82f6\", label: \"Blue\" },\n  { value: \"#8b5cf6\", label: \"Violet\" },\n  { value: \"#ec4899\", label: \"Pink\" },\n  { value: \"#ef4444\", label: \"Red\" },\n  { value: \"#f59e0b\", label: \"Amber\" },\n  { value: \"#10b981\", label: \"Emerald\" },\n  { value: \"#14b8a6\", label: \"Teal\" },\n  { value: \"#64748b\", label: \"Slate\" },\n]\n\nexport default function ColorPickerDemo() {\n  const [color, setColor] = React.useState(\"#3b82f6\")\n\n  return (\n    <div className=\"flex items-center gap-3\">\n      <span className=\"text-sm text-muted-foreground\">Brand accent</span>\n      <ColorPicker value={color} onValueChange={setColor}>\n        <ColorPickerTrigger />\n        <ColorPickerContent>\n          <ColorPickerArea />\n          <ColorPickerHue />\n          <div className=\"flex items-center gap-2\">\n            <ColorPickerSwatch />\n            <ColorPickerHexInput />\n          </div>\n          <ColorPickerPresets>\n            {presets.map((p) => (\n              <ColorPickerPreset key={p.value} value={p.value} label={p.label} />\n            ))}\n          </ColorPickerPresets>\n        </ColorPickerContent>\n      </ColorPicker>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/color-picker-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "color-picker",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

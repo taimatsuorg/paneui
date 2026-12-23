@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "avatar-7",
+  "title": "Avatar 7",
+  "description": "Ghost variant of Avatar.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/avatar.json",
+    "https://paneui.dev/r/generated-avatar.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/avatar/ghost.tsx",
+      "content": "import { Avatar, AvatarFallback } from \"@/registry/web/ui/avatar\"\nimport { GeneratedAvatar } from \"@/registry/web/ui/generated-avatar\"\nimport { UserIcon } from \"lucide-react\"\n\nexport default function AvatarGhost() {\n  return (\n    <div className=\"flex flex-wrap items-center gap-4\">\n      <GeneratedAvatar variant=\"ghost\" seed=\"aiko\" size=\"lg\" title=\"Aiko\" />\n      <GeneratedAvatar variant=\"ghost\" seed=\"ben\" expression=\"happy\" size=\"lg\" title=\"Ben\" />\n      <Avatar variant=\"ghost\" size=\"lg\">\n        <AvatarFallback>\n          <UserIcon />\n        </AvatarFallback>\n      </Avatar>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/avatar-7.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Display",
+    "hidden": true,
+    "variantOf": "avatar",
+    "variant": 7
+  },
+  "type": "registry:block"
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "overflow-hint-1",
+  "title": "Overflow Hint 1",
+  "description": "Default variant of Overflow Hint.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/overflow-hint.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/overflow-hint-demo.tsx",
+      "content": "import { OverflowHintText } from \"@/registry/web/ui/overflow-hint\"\n\nconst threads = [\n  \"Fix broken chat dragging\",\n  \"Redesign split chats so both panes keep their own scroll position\",\n  \"Hide empty threads\",\n  \"Move the model picker into the composer toolbar and remember the last choice per project\",\n]\n\nexport default function OverflowHintDemo() {\n  return (\n    <ul className=\"flex w-60 flex-col frame-xl frame-p-1 bg-card text-ui shadow-raised\">\n      {threads.map((title) => (\n        <li key={title} className=\"flex h-7 items-center rounded-inner px-2 hover:bg-secondary\">\n          <OverflowHintText>{title}</OverflowHintText>\n        </li>\n      ))}\n    </ul>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/overflow-hint-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Overlays",
+    "hidden": true,
+    "variantOf": "overflow-hint",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

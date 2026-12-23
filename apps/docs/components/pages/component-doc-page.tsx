@@ -294,6 +294,7 @@ export default function ComponentDocPage({ site, data }: { site: SiteProps; data
           codeHtml={data.demo.html}
           loadCodeHtml={data.demo.html ? undefined : () => getBundle().then((b) => b?.demo ?? "")}
           templateHref={isTemplate ? `${BASE_PATH}/templates/${name}/` : undefined}
+          installItem={!isTemplate && Demo ? `${name}-1` : undefined}
         />
 
         {data.examples.map((ex, idx) => {
@@ -322,6 +323,7 @@ export default function ComponentDocPage({ site, data }: { site: SiteProps; data
                 codeHtml={ex.html}
                 loadCodeHtml={ex.html ? undefined : () => getBundle().then((b) => b?.examples[ex.id] ?? "")}
                 templateHref={tplRoute ? `${BASE_PATH}${tplRoute}` : undefined}
+                installItem={!isTemplate ? `${name}-${idx + (Demo ? 2 : 1)}` : undefined}
               />
             </section>
           )
@@ -347,9 +349,10 @@ export default function ComponentDocPage({ site, data }: { site: SiteProps; data
                 preview={VDemo ? <VDemo /> : null}
                 codeHtml={v.demo.html}
                 loadCodeHtml={v.demo.html ? undefined : () => getBundle().then((b) => b?.variants[v.item.name]?.demo ?? "")}
+                installItem={VDemo ? `${v.item.name}-1` : undefined}
               />
 
-              {v.examples.map((ex) => {
+              {v.examples.map((ex, idx) => {
                 const VExDemo = getExample(`${v.item.name}/${ex.id}`)
                 return (
                   <div key={ex.id} className="flex flex-col gap-3 pt-2">
@@ -364,6 +367,7 @@ export default function ComponentDocPage({ site, data }: { site: SiteProps; data
                     <PreviewCodeCard
                       lazy
                       preview={VExDemo ? <VExDemo /> : null}
+                      installItem={`${v.item.name}-${idx + (VDemo ? 2 : 1)}`}
                       codeHtml={ex.html}
                       loadCodeHtml={
                         ex.html ? undefined : () => getBundle().then((b) => b?.variants[v.item.name]?.examples[ex.id] ?? "")

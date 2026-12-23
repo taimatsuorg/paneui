@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toast-1",
+  "title": "Toast 1",
+  "description": "Default variant of Toast.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/toast.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/toast-demo.tsx",
+      "content": "\"use client\";\n\nimport { Button } from \"@/registry/web/ui/button\"\nimport { useToast } from \"@/registry/web/ui/toast\"\n\nexport default function ToastDemo() {\n  const toast = useToast()\n  return (\n    <div className=\"flex flex-wrap justify-center gap-2\">\n      <Button\n        variant=\"secondary\"\n        onClick={() => toast.add({ title: \"Order placed\", description: \"200 waffle cones arrive Thursday.\", type: \"success\" })}\n      >\n        Success\n      </Button>\n      <Button\n        variant=\"secondary\"\n        onClick={() =>\n          toast.add({\n            title: \"Sync failed\",\n            description: \"The accounting token expired.\",\n            type: \"error\",\n            actionProps: { children: \"Reconnect\" },\n          })\n        }\n      >\n        Error\n      </Button>\n      <Button\n        variant=\"secondary\"\n        onClick={() => {\n          const id = toast.add({ title: \"Forecasting…\", description: \"Reading 8 weeks of sales.\", type: \"loading\", timeout: 0 })\n          setTimeout(() => toast.update(id, { title: \"Forecast ready\", description: \"About 4 days of stock left.\", type: \"success\", timeout: 4000 }), 1800)\n        }}\n      >\n        Loading → done\n      </Button>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/toast-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Overlays",
+    "hidden": true,
+    "variantOf": "toast",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

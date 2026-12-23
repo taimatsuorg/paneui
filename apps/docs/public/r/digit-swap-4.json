@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "digit-swap-4",
+  "title": "Digit Swap 4",
+  "description": "Fixed Direction variant of Digit Swap.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/digit-swap.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/digit-swap/fixed-direction.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { DigitSwap } from \"@/registry/web/ui/digit-swap\"\n\nfunction format(seconds: number) {\n  const m = Math.floor(seconds / 60)\n  const s = seconds % 60\n  return `${String(m).padStart(2, \"0\")}:${String(s).padStart(2, \"0\")}`\n}\n\nexport default function DigitSwapFixedDirection() {\n  const [left, setLeft] = React.useState(5 * 60)\n\n  React.useEffect(() => {\n    const id = window.setInterval(() => setLeft((s) => (s <= 0 ? 5 * 60 : s - 1)), 1000)\n    return () => window.clearInterval(id)\n  }, [])\n\n  return (\n    <div className=\"flex flex-col items-center gap-1\">\n      <DigitSwap value={format(left)} direction=\"down\" className=\"font-mono text-3xl font-semibold\" />\n      <span className=\"text-xs text-muted-foreground\">until your code expires</span>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/digit-swap-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Text & Motion",
+    "hidden": true,
+    "variantOf": "digit-swap",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "animated-number-1",
+  "title": "Animated Number 1",
+  "description": "Default variant of Animated Number.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/animated-number.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/animated-number-demo.tsx",
+      "content": "import { AnimatedNumber } from \"@/registry/web/ui/animated-number\"\n\nconst STATS = [\n  { label: \"Tasks done\", value: 1842, format: {} },\n  { label: \"Hours saved\", value: 312.5, format: { maximumFractionDigits: 1 } },\n  { label: \"On time\", value: 0.986, format: { style: \"percent\", maximumFractionDigits: 1 } },\n] satisfies { label: string; value: number; format: Intl.NumberFormatOptions }[]\n\nexport default function AnimatedNumberDemo() {\n  return (\n    <div className=\"grid grid-cols-3 gap-3\">\n      {STATS.map((s) => (\n        <div\n          key={s.label}\n          className=\"flex flex-col gap-1 rounded-panel bg-card px-4 py-3 shadow-raised\"\n        >\n          <AnimatedNumber\n            value={s.value}\n            locale=\"en-US\"\n            format={s.format}\n            className=\"text-2xl font-semibold tracking-tight\"\n          />\n          <span className=\"text-xs text-muted-foreground\">{s.label}</span>\n        </div>\n      ))}\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/animated-number-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Text & Motion",
+    "hidden": true,
+    "variantOf": "animated-number",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

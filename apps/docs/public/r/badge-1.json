@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "badge-1",
+  "title": "Badge 1",
+  "description": "Default variant of Badge.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/badge.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/badge-demo.tsx",
+      "content": "import { ZapIcon } from \"lucide-react\"\nimport { Badge, BadgeAvatar } from \"@/registry/web/ui/badge\"\n\nexport default function BadgeDemo() {\n  return (\n    <div className=\"flex flex-wrap items-center justify-center gap-2\">\n      <Badge>\n        <BadgeAvatar>C</BadgeAvatar>\n        Cone King\n      </Badge>\n      <Badge variant=\"success\">7 days</Badge>\n      <Badge variant=\"primary\">\n        <ZapIcon />\n        Fast\n      </Badge>\n      <Badge variant=\"warning\">Needs review</Badge>\n      <Badge variant=\"destructive\">No signal</Badge>\n      <Badge variant=\"outline\">Draft</Badge>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/badge-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Display",
+    "hidden": true,
+    "variantOf": "badge",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "donut-chart-5",
+  "title": "Donut Chart 5",
+  "description": "Descriptions variant of Donut Chart.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/donut-chart.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/donut-chart/descriptions.tsx",
+      "content": "\"use client\";\n\nimport { DonutChart } from \"@/registry/web/ui/donut-chart\"\n\nconst usd = (v: number) => v.toLocaleString(\"en-US\", { style: \"currency\", currency: \"USD\", maximumFractionDigits: 0 })\n\nconst segments = [\n  { id: \"housing\", label: \"Housing\", value: 1850, description: \"Rent and renters insurance\" },\n  { id: \"food\", label: \"Food\", value: 640, description: \"Groceries and eating out\" },\n  { id: \"transport\", label: \"Transport\", value: 210, description: \"Transit pass and rideshare\" },\n  { id: \"savings\", label: \"Savings\", value: 900, description: \"Auto-transfer on the 1st\" },\n]\n\nexport default function DonutChartDescriptions() {\n  return (\n    <div className=\"w-full max-w-xl\">\n      <DonutChart segments={segments} formatValue={usd} totalLabel=\"Spent\" label=\"Monthly budget, October\" />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/donut-chart-5.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Charts",
+    "group": "Distribution",
+    "hidden": true,
+    "variantOf": "donut-chart",
+    "variant": 5
+  },
+  "type": "registry:block"
+}

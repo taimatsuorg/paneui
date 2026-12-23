@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "outline-2",
+  "title": "Outline 2",
+  "description": "Variants variant of Outline.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/outline.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/outline/variants.tsx",
+      "content": "import { Outline, type OutlineItem } from \"@/registry/web/ui/outline\"\n\nconst items: OutlineItem[] = [\n  { id: \"outline-variants-install\", title: \"Installation\", depth: 2 },\n  { id: \"outline-variants-usage\", title: \"Usage\", depth: 2 },\n  { id: \"outline-variants-props\", title: \"Props\", depth: 3 },\n  { id: \"outline-variants-events\", title: \"Events\", depth: 3 },\n  { id: \"outline-variants-a11y\", title: \"Accessibility\", depth: 2 },\n]\n\nconst VARIANTS = [\n  { variant: \"section\", label: \"section\" },\n  { variant: \"range\", label: \"range\" },\n  { variant: \"progress\", label: \"progress\" },\n] as const\n\nexport default function OutlineVariants() {\n  return (\n    <div className=\"flex w-full flex-col gap-8\">\n      <div className=\"flex flex-wrap gap-6\">\n        {VARIANTS.map(({ variant, label }) => (\n          <div key={variant} className=\"flex flex-col gap-1\">\n            <p className=\"text-ui-sm text-muted-foreground\">{label}</p>\n            <Outline items={items} title=\"On this page\" variant={variant} backToTop={false} maxHeight=\"12rem\" className=\"w-44\" />\n          </div>\n        ))}\n      </div>\n      <div className=\"flex flex-col gap-3 text-ui text-muted-foreground\">\n        {items.map((i) => (\n          <section key={i.id} className=\"flex flex-col gap-1\">\n            <h3 id={i.id} className=\"font-semibold text-foreground\">\n              {i.title}\n            </h3>\n            <p>Scroll the page: the three outlines show the same position in three different ways.</p>\n          </section>\n        ))}\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/outline-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Layout & Navigation",
+    "hidden": true,
+    "variantOf": "outline",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

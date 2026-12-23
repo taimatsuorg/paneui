@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "terminal-view-3",
+  "title": "Terminal View 3",
+  "description": "Embedded variant of Terminal View.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://paneui.dev/r/terminal-view.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/terminal-view/embedded.tsx",
+      "content": "import { Terminal, TerminalOutput } from \"@/registry/web/ui/terminal-view\"\n\nconst E = \"\\u001b[\"\n\nexport default function TerminalViewEmbedded() {\n  return (\n    <div className=\"flex w-full max-w-md flex-col gap-1.5\">\n      <span className=\"text-ui text-muted-foreground\">Run bun run lint</span>\n      <Terminal variant=\"embedded\">\n        <TerminalOutput text={`Checked 1,284 files in 2.1s\\n${E}32m✓${E}0m No lint errors\\n${E}33m!${E}0m 2 warnings (unused imports)\\n`} className=\"max-h-32\" />\n      </Terminal>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/terminal-view-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Editors & Terminal",
+    "hidden": true,
+    "variantOf": "terminal-view",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

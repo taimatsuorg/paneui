@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "number-ticker-4",
+  "title": "Number Ticker 4",
+  "description": "Live Counter variant of Number Ticker.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/number-ticker.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/number-ticker/live.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { NumberTicker } from \"@/registry/web/ui/number-ticker\"\n\nexport default function NumberTickerLive() {\n  const [count, setCount] = React.useState(1207)\n  React.useEffect(() => {\n    const id = setInterval(() => setCount((c) => c + 1 + Math.floor(Math.random() * 3)), 1600)\n    return () => clearInterval(id)\n  }, [])\n  return (\n    <div className=\"flex items-center gap-3 rounded-compact bg-card px-4 py-3 shadow-raised\">\n      <span className=\"size-2 rounded-full bg-success\" />\n      <NumberTicker\n        value={count}\n        locale=\"en-US\"\n        startOnView={false}\n        className=\"text-xl font-semibold\"\n        digitClassName=\"text-primary-text\"\n      />\n      <span className=\"text-sm text-muted-foreground\">people online</span>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/number-ticker-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Text & Motion",
+    "hidden": true,
+    "variantOf": "number-ticker",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

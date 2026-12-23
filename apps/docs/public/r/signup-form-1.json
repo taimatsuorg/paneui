@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "signup-form-1",
+  "title": "Sign-up Form 1",
+  "description": "Default variant of Sign-up Form.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/signup-form.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/signup-form-demo.tsx",
+      "content": "\"use client\";\n\nimport { SignupForm } from \"@/registry/web/blocks/signup-form/signup-form\"\n\nconst wait = (ms: number) => new Promise((r) => setTimeout(r, ms))\n\nexport default function SignupFormDemo() {\n  return (\n    <SignupForm\n      description=\"Start free for 14 days. Try taken@example.com to see a server error.\"\n      onSubmit={async (values) => {\n        await wait(1400)\n        if (values.email.trim().toLowerCase() === \"taken@example.com\") {\n          return { email: \"An account with this email already exists.\" }\n        }\n      }}\n      footer={\n        <>\n          Already have an account?{\" \"}\n          <a href=\"#\" className=\"font-medium text-foreground underline-offset-4 hover:underline\">\n            Sign in\n          </a>\n        </>\n      }\n    />\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/signup-form-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Interactive",
+    "hidden": true,
+    "variantOf": "signup-form",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

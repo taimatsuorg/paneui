@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "reasoning-text-6",
+  "title": "Reasoning Text 6",
+  "description": "ASCII Spinner variant of Reasoning Text.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/reasoning-text.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/reasoning-text/ascii-spinner.tsx",
+      "content": "import { AsciiSpinner } from \"@/registry/web/ui/reasoning-text\"\n\nexport default function ReasoningTextAsciiSpinner() {\n  return (\n    <div className=\"flex flex-col gap-2 font-mono text-sm text-muted-foreground\">\n      <span className=\"inline-flex items-center gap-2\">\n        <AsciiSpinner kind=\"dots\" /> pnpm install\n      </span>\n      <span className=\"inline-flex items-center gap-2\">\n        <AsciiSpinner kind=\"line\" interval={120} /> next build\n      </span>\n      <span className=\"inline-flex items-center gap-2\">\n        <AsciiSpinner kind=\"star\" interval={160} /> vitest run\n      </span>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/reasoning-text-6.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Agents",
+    "hidden": true,
+    "variantOf": "reasoning-text",
+    "variant": 6
+  },
+  "type": "registry:block"
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "citations-5",
+  "title": "Citations 5",
+  "description": "Streaming Sources variant of Citations.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/citations.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/citations/streaming.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { Button } from \"@/registry/web/ui/button\"\nimport { CitationGroup, Citations, type CitationSource } from \"@/registry/web/ui/citations\"\n\nconst ALL: CitationSource[] = [\n  { id: \"1\", title: \"Best ramen in Fukuoka\", domain: \"timeout.com\" },\n  { id: \"2\", title: \"Ichiran Tenjin opening hours\", domain: \"ichiran.com\" },\n  { id: \"3\", title: \"Hakata tonkotsu, explained\", domain: \"seriouseats.com\" },\n  { id: \"4\", title: \"Fukuoka food stalls (yatai) guide\", domain: \"yokanavi.com\" },\n]\n\nexport default function CitationsStreaming() {\n  const [count, setCount] = React.useState(1)\n  const sources = ALL.slice(0, count)\n  return (\n    <div className=\"flex w-full max-w-lg flex-col gap-3\">\n      <CitationGroup sources={sources} defaultOpen>\n        <Citations />\n      </CitationGroup>\n      <Button size=\"sm\" variant=\"secondary\" className=\"self-start\" onClick={() => setCount((c) => (c >= ALL.length ? 1 : c + 1))}>\n        {count >= ALL.length ? \"Reset\" : \"Read another source\"}\n      </Button>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/citations-5.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Agents",
+    "hidden": true,
+    "variantOf": "citations",
+    "variant": 5
+  },
+  "type": "registry:block"
+}

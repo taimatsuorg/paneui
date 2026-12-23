@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "number-ticker-3",
+  "title": "Number Ticker 3",
+  "description": "Stagger and Transition variant of Number Ticker.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/number-ticker.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/number-ticker/stagger.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { Button } from \"@/registry/web/ui/button\"\nimport { NumberTicker } from \"@/registry/web/ui/number-ticker\"\n\nexport default function NumberTickerStagger() {\n  const [value, setValue] = React.useState(48213)\n  return (\n    <div className=\"flex flex-col items-start gap-4\">\n      <div className=\"flex flex-col gap-2\">\n        <div className=\"flex items-baseline gap-3\">\n          <span className=\"w-24 text-xs text-muted-foreground\">stagger 0</span>\n          <NumberTicker value={value} locale=\"en-US\" stagger={0} className=\"text-2xl font-semibold\" />\n        </div>\n        <div className=\"flex items-baseline gap-3\">\n          <span className=\"w-24 text-xs text-muted-foreground\">stagger 0.12</span>\n          <NumberTicker\n            value={value}\n            locale=\"en-US\"\n            stagger={0.12}\n            transition={{ type: \"spring\", stiffness: 420, damping: 38, mass: 0.6 }}\n            className=\"text-2xl font-semibold\"\n          />\n        </div>\n      </div>\n      <Button size=\"sm\" variant=\"secondary\" onClick={() => setValue((v) => (v * 7 + 1931) % 99999)}>\n        Shuffle\n      </Button>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/number-ticker-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Text & Motion",
+    "hidden": true,
+    "variantOf": "number-ticker",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

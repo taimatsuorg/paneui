@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "banner-4",
+  "title": "Banner 4",
+  "description": "Remember Dismissal variant of Banner.",
+  "dependencies": [
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/banner.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/banner/persistent.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { Banner, clearBannerDismissal } from \"@/registry/web/ui/banner\"\nimport { Button } from \"@/registry/web/ui/button\"\n\nconst KEY = \"docs-banner:survey-2026\"\n\nexport default function BannerPersistent() {\n  const [round, setRound] = React.useState(0)\n\n  return (\n    <div className=\"flex w-full max-w-xl flex-col items-center gap-3\">\n      <div className=\"w-full\">\n        <Banner key={round} storageKey={KEY} tone=\"neutral\">\n          Tell us how you use the library in a two-minute <a href=\"#banner\">survey</a>.\n        </Banner>\n      </div>\n      <Button\n        variant=\"outline\"\n        size=\"sm\"\n        onClick={() => {\n          clearBannerDismissal(KEY)\n          setRound((n) => n + 1)\n        }}\n      >\n        Forget dismissal\n      </Button>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/banner-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Display",
+    "hidden": true,
+    "variantOf": "banner",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

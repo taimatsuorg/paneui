@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "slider-4",
+  "title": "Slider 4",
+  "description": "Range variant of Slider.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/slider.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/slider/range.tsx",
+      "content": "import { Slider } from \"@/registry/web/ui/slider\"\n\nconst usd = (value: number) =>\n  new Intl.NumberFormat(\"en-US\", { style: \"currency\", currency: \"USD\", maximumFractionDigits: 0 }).format(value)\n\nexport default function SliderRange() {\n  return (\n    <div className=\"flex w-full max-w-xs flex-col gap-3\">\n      <Slider\n        label=\"Price range\"\n        defaultValue={[120, 480]}\n        min={0}\n        max={600}\n        step={10}\n        thumbLabels={[\"Minimum price\", \"Maximum price\"]}\n        format={usd}\n      />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/slider-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "slider",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toolbar-2",
+  "title": "Toolbar 2",
+  "description": "Document Bar variant of Toolbar.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/toolbar.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/toolbar/document-bar.tsx",
+      "content": "\"use client\";\n\nimport { DownloadIcon, UndoIcon, UploadIcon } from \"lucide-react\"\nimport { Toolbar, ToolbarButton, ToolbarGroup, ToolbarSeparator } from \"@/registry/web/ui/toolbar\"\n\nexport default function ToolbarDocumentBar() {\n  return (\n    <div className=\"frame-xl frame-inset-2 w-full max-w-lg bg-card px-2 shadow-raised\">\n      <Toolbar aria-label=\"Document\" className=\"h-11\">\n        <ToolbarGroup>\n          <ToolbarButton aria-label=\"Undo\">\n            <UndoIcon className=\"rtl:-scale-x-100\" />\n          </ToolbarButton>\n          <ToolbarButton aria-label=\"Redo\" disabled>\n            <UndoIcon className=\"-scale-x-100 rtl:scale-x-100\" />\n          </ToolbarButton>\n        </ToolbarGroup>\n        <span className=\"ml-auto px-2 text-xs text-muted-foreground tabular-nums\">128 words</span>\n        <ToolbarSeparator />\n        <ToolbarButton size=\"label\">\n          <UploadIcon />\n          Import\n        </ToolbarButton>\n        <ToolbarButton size=\"label\">\n          <DownloadIcon />\n          Export\n        </ToolbarButton>\n      </Toolbar>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/toolbar-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Layout & Navigation",
+    "hidden": true,
+    "variantOf": "toolbar",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme-toggle-5",
+  "title": "Theme Toggle 5",
+  "description": "Sizes variant of Theme Toggle.",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/theme-toggle.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/theme-toggle/sizes.tsx",
+      "content": "import { ThemeToggle } from \"@/registry/web/ui/theme-toggle\"\n\nexport default function ThemeToggleSizes() {\n  return (\n    <div className=\"flex items-center gap-3\">\n      <ThemeToggle iconSize={14} className=\"size-8\" />\n      <ThemeToggle />\n      <ThemeToggle iconSize={20} className=\"size-11\" />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/theme-toggle-5.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Display",
+    "hidden": true,
+    "variantOf": "theme-toggle",
+    "variant": 5
+  },
+  "type": "registry:block"
+}

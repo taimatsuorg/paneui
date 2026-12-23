@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sidebar-nav-7",
+  "title": "Sidebar Nav 7",
+  "description": "Linked Groups variant of Sidebar Nav.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/sidebar-nav.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/sidebar-nav/linked-groups.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { SidebarNav, SidebarNavContent, SidebarNavLink, SidebarNavList, SidebarNavSection } from \"@/registry/web/ui/sidebar-nav\"\n\nconst groups = [\n  { label: \"Forms\", href: \"#forms\", pages: [\"Button\", \"Input\", \"Select\"] },\n  { label: \"Overlays\", href: \"#overlays\", pages: [\"Dialog\", \"Menu\", \"Popover\"] },\n]\n\n/** Group labels open their own overview page; the chevron beside them still folds the rows. */\nexport default function SidebarNavLinkedGroups() {\n  const [current, setCurrent] = React.useState(\"#forms\")\n  const go = (href: string) => (e: React.MouseEvent) => {\n    e.preventDefault()\n    setCurrent(href)\n  }\n  return (\n    <div className=\"flex h-80 w-60 flex-col overflow-hidden rounded-compact bg-background shadow-raised\">\n      <SidebarNav>\n        <SidebarNavContent aria-label=\"Components\" className=\"pt-3\">\n          <SidebarNavSection label=\"Components\" labelRender={<a href=\"#components\" onClick={go(\"#components\")} />} active={current === \"#components\"}>\n            {groups.map((g) => (\n              <SidebarNavSection\n                key={g.href}\n                level=\"group\"\n                label={g.label}\n                labelRender={<a href={g.href} onClick={go(g.href)} />}\n                active={current === g.href}\n              >\n                <SidebarNavList>\n                  {g.pages.map((p) => {\n                    const href = `${g.href}-${p.toLowerCase()}`\n                    return (\n                      <SidebarNavLink key={p} href={href} onClick={go(href)} active={current === href}>\n                        {p}\n                      </SidebarNavLink>\n                    )\n                  })}\n                </SidebarNavList>\n              </SidebarNavSection>\n            ))}\n          </SidebarNavSection>\n        </SidebarNavContent>\n      </SidebarNav>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/sidebar-nav-7.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Layout & Navigation",
+    "hidden": true,
+    "variantOf": "sidebar-nav",
+    "variant": 7
+  },
+  "type": "registry:block"
+}

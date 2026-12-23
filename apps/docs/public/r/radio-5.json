@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "radio-5",
+  "title": "Radio 5",
+  "description": "Disabled variant of Radio.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/radio.json",
+    "https://paneui.dev/r/label.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/radio/disabled.tsx",
+      "content": "import { Label } from \"@/registry/web/ui/label\"\nimport { Radio, RadioGroup } from \"@/registry/web/ui/radio\"\n\nexport default function RadioDisabled() {\n  return (\n    <RadioGroup defaultValue=\"card\" disabled aria-label=\"Payment method\">\n      <Label className=\"gap-3 font-normal\">\n        <Radio value=\"card\" />\n        Card ending 4242\n      </Label>\n      <Label className=\"gap-3 font-normal\">\n        <Radio value=\"invoice\" />\n        Invoice\n      </Label>\n    </RadioGroup>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/radio-5.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "radio",
+    "variant": 5
+  },
+  "type": "registry:block"
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dialog-5",
+  "title": "Dialog 5",
+  "description": "Long Content variant of Dialog.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/dialog.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/dialog/long-content.tsx",
+      "content": "import { Button } from \"@/registry/web/ui/button\"\nimport {\n  Dialog,\n  DialogClose,\n  DialogContent,\n  DialogDescription,\n  DialogFooter,\n  DialogHeader,\n  DialogTitle,\n  DialogTrigger,\n} from \"@/registry/web/ui/dialog\"\n\nconst sections = [\n  [\"Your content\", \"You keep ownership of everything you upload. We only process it to run the service you asked for.\"],\n  [\"Acceptable use\", \"Don’t use the workspace to send spam, scrape other services or host malware. We may suspend accounts that do.\"],\n  [\"Billing\", \"Plans renew monthly. You can cancel any time from Settings → Billing; access continues until the period ends.\"],\n  [\"Data retention\", \"Deleted projects stay in the trash for 30 days, then they’re removed from our servers and backups.\"],\n  [\"Third-party services\", \"Integrations you connect follow their own terms. Disconnecting one stops any further data sharing.\"],\n  [\"Changes to these terms\", \"We’ll email you at least 14 days before a change takes effect, with a summary of what’s different.\"],\n  [\"Contact\", \"Questions about these terms go to legal@example.com. We answer within two business days.\"],\n]\n\nexport default function DialogLongContent() {\n  return (\n    <Dialog>\n      <DialogTrigger render={<Button variant=\"secondary\" />}>Review terms</DialogTrigger>\n      <DialogContent>\n        <DialogHeader>\n          <DialogTitle>Terms of service</DialogTitle>\n          <DialogDescription>Updated October 2026. Scroll to read every section before you accept.</DialogDescription>\n        </DialogHeader>\n        <div className=\"flex flex-col gap-4 text-sm\">\n          {sections.map(([title, body]) => (\n            <section key={title} className=\"flex flex-col gap-1\">\n              <h3 className=\"font-medium\">{title}</h3>\n              <p className=\"text-pretty text-muted-foreground\">{body}</p>\n            </section>\n          ))}\n        </div>\n        <DialogFooter>\n          <DialogClose render={<Button variant=\"secondary\" />}>Decline</DialogClose>\n          <DialogClose render={<Button />}>Accept</DialogClose>\n        </DialogFooter>\n      </DialogContent>\n    </Dialog>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/dialog-5.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Overlays",
+    "hidden": true,
+    "variantOf": "dialog",
+    "variant": 5
+  },
+  "type": "registry:block"
+}

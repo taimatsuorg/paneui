@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "banner-2",
+  "title": "Banner 2",
+  "description": "Tones variant of Banner.",
+  "dependencies": [
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/banner.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/banner/tones.tsx",
+      "content": "import { Banner } from \"@/registry/web/ui/banner\"\n\nexport default function BannerTones() {\n  return (\n    <div className=\"flex w-full max-w-xl flex-col gap-3\">\n      <Banner tone=\"primary\">New templates for docs and blogs are ready.</Banner>\n      <Banner tone=\"neutral\">\n        These docs are for version 1. <a href=\"#banner\">See the latest</a>.\n      </Banner>\n      <Banner tone=\"warning\">Scheduled maintenance on Sunday from 02:00 to 03:00 UTC.</Banner>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/banner-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Display",
+    "hidden": true,
+    "variantOf": "banner",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "alert-2",
+  "title": "Alert 2",
+  "description": "Variants variant of Alert.",
+  "dependencies": [
+    "class-variance-authority",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/alert.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/alert/variants.tsx",
+      "content": "import { Alert, AlertContent, AlertDescription, AlertIcon, AlertTitle } from \"@/registry/web/ui/alert\"\n\nconst variants = [\n  { variant: \"default\", title: \"New sign-in\", body: \"Chrome on macOS, Hong Kong.\" },\n  { variant: \"info\", title: \"Maintenance tonight\", body: \"Search is read-only from 02:00 to 02:30.\" },\n  { variant: \"success\", title: \"Export ready\", body: \"248 rows saved to your downloads.\" },\n  { variant: \"warning\", title: \"Storage at 90%\", body: \"Old builds are removed after 30 days.\" },\n  { variant: \"destructive\", title: \"Payment failed\", body: \"Update your card to keep the Pro plan.\" },\n] as const\n\nexport default function AlertVariants() {\n  return (\n    <div className=\"flex w-full max-w-md flex-col gap-2\">\n      {variants.map(({ variant, title, body }) => (\n        <Alert key={variant} variant={variant}>\n          <AlertIcon />\n          <AlertContent>\n            <AlertTitle>{title}</AlertTitle>\n            <AlertDescription>{body}</AlertDescription>\n          </AlertContent>\n        </Alert>\n      ))}\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/alert-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Display",
+    "hidden": true,
+    "variantOf": "alert",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

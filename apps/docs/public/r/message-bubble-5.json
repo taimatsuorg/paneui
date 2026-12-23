@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "message-bubble-5",
+  "title": "Message Bubble 5",
+  "description": "Grouped variant of Message Bubble.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/message-bubble.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/message-bubble/grouped.tsx",
+      "content": "import { MessageBubble, MessageBubbleGroup } from \"@/registry/web/ui/message-bubble\"\n\nexport default function MessageBubbleGrouped() {\n  return (\n    <div className=\"flex w-full max-w-md flex-col gap-4\">\n      <MessageBubbleGroup>\n        <MessageBubble>I found three flats near the station.</MessageBubble>\n        <MessageBubble>The cheapest is ¥92,000 a month.</MessageBubble>\n        <MessageBubble>Want me to book viewings?</MessageBubble>\n      </MessageBubbleGroup>\n      <MessageBubbleGroup align=\"end\">\n        <MessageBubble tone=\"primary\">Yes please</MessageBubble>\n        <MessageBubble tone=\"primary\">Saturday morning if possible</MessageBubble>\n      </MessageBubbleGroup>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/message-bubble-5.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Chat & Messaging",
+    "hidden": true,
+    "variantOf": "message-bubble",
+    "variant": 5
+  },
+  "type": "registry:block"
+}

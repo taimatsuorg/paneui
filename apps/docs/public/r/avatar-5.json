@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "avatar-5",
+  "title": "Avatar 5",
+  "description": "Status variant of Avatar.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/avatar.json",
+    "https://paneui.dev/r/generated-avatar.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/avatar/status.tsx",
+      "content": "import { Avatar, AvatarFallback, AvatarStatus } from \"@/registry/web/ui/avatar\"\nimport { GeneratedAvatar } from \"@/registry/web/ui/generated-avatar\"\n\nconst people = [\n  { seed: \"noa\", status: \"online\", label: \"Online\" },\n  { seed: \"ren\", status: \"away\", label: \"Away\" },\n  { seed: \"ivy\", status: \"busy\", label: \"Do not disturb\" },\n] as const\n\nexport default function AvatarStatusExample() {\n  return (\n    <div className=\"flex flex-col items-center gap-4\">\n      <div className=\"flex items-center gap-4\">\n        {people.map((person) => (\n          <GeneratedAvatar key={person.seed} seed={person.seed} size=\"lg\">\n            <AvatarStatus status={person.status} label={person.label} />\n          </GeneratedAvatar>\n        ))}\n        <Avatar size=\"lg\" shape=\"rounded\">\n          <AvatarFallback>JD</AvatarFallback>\n          <AvatarStatus status=\"offline\" label=\"Offline\" />\n        </Avatar>\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/avatar-5.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Display",
+    "hidden": true,
+    "variantOf": "avatar",
+    "variant": 5
+  },
+  "type": "registry:block"
+}

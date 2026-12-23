@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme-toggle-3",
+  "title": "Theme Toggle 3",
+  "description": "Light, Dark and System variant of Theme Toggle.",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/theme-toggle.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/theme-toggle/tri-state.tsx",
+      "content": "import { ThemeToggle } from \"@/registry/web/ui/theme-toggle\"\n\nexport default function ThemeToggleTriState() {\n  return (\n    <div className=\"flex items-center gap-3\">\n      <ThemeToggle modes=\"tri\" />\n      <ThemeToggle modes=\"tri\" variant=\"ghost\" />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/theme-toggle-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Display",
+    "hidden": true,
+    "variantOf": "theme-toggle",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

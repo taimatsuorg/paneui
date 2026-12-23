@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "text-reveal-3",
+  "title": "Text Reveal 3",
+  "description": "Multiple Lines variant of Text Reveal.",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/text-reveal.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/text-reveal/lines.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { RotateCwIcon } from \"lucide-react\"\nimport { Button } from \"@/registry/web/ui/button\"\nimport { TextReveal } from \"@/registry/web/ui/text-reveal\"\n\nexport default function TextRevealLines() {\n  const [run, setRun] = React.useState(0)\n\n  return (\n    <div className=\"flex flex-col items-start gap-4\">\n      <TextReveal\n        key={run}\n        as=\"blockquote\"\n        text={[\"Less time on the screen,\", \"more time with the people you love.\"]}\n        className=\"text-xl font-medium tracking-tight text-balance\"\n      />\n      <Button variant=\"secondary\" size=\"sm\" onClick={() => setRun((r) => r + 1)}>\n        <RotateCwIcon data-icon=\"inline-start\" />\n        Replay\n      </Button>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/text-reveal-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Text & Motion",
+    "hidden": true,
+    "variantOf": "text-reveal",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

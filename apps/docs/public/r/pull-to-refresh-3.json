@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pull-to-refresh-3",
+  "title": "Pull to Refresh 3",
+  "description": "External Refreshing variant of Pull to Refresh.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/pull-to-refresh.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/pull-to-refresh/external-refreshing.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { Button } from \"@/registry/web/ui/button\"\nimport { PullToRefresh } from \"@/registry/web/ui/pull-to-refresh\"\n\nconst FILES = [\"Q3 report.pdf\", \"Brand guide.fig\", \"Offsite photos.zip\", \"Contract — signed.pdf\", \"Roadmap.key\"]\n\nexport default function PullToRefreshExternalRefreshing() {\n  const [syncing, setSyncing] = React.useState(false)\n\n  // Fire-and-forget: the pull and the button both just start the sync, and\n  // `refreshing` alone holds the spinner until it ends.\n  const sync = () => {\n    setSyncing(true)\n    setTimeout(() => setSyncing(false), 1600)\n  }\n\n  return (\n    <div className=\"flex w-full max-w-sm flex-col gap-3\">\n      <Button variant=\"secondary\" onClick={sync} disabled={syncing} className=\"self-start\">\n        {syncing ? \"Syncing…\" : \"Sync now\"}\n      </Button>\n      <PullToRefresh\n        onRefresh={sync}\n        refreshing={syncing}\n        refreshingLabel=\"Syncing files…\"\n        className=\"h-64 rounded-panel bg-card shadow-surface\"\n      >\n        <ul className=\"divide-y divide-border\">\n          {FILES.map((f) => (\n            <li key={f} className=\"px-4 py-3 text-sm text-foreground\">\n              {f}\n            </li>\n          ))}\n        </ul>\n      </PullToRefresh>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/pull-to-refresh-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Text & Motion",
+    "hidden": true,
+    "variantOf": "pull-to-refresh",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

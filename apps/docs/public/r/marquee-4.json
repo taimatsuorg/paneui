@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "marquee-4",
+  "title": "Marquee 4",
+  "description": "Without Fade variant of Marquee.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://paneui.dev/r/marquee.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/marquee/no-fade.tsx",
+      "content": "import { Marquee } from \"@/registry/web/ui/marquee\"\n\nconst TICKERS = [\n  { symbol: \"AAPL\", change: \"+1.24%\", up: true },\n  { symbol: \"MSFT\", change: \"+0.58%\", up: true },\n  { symbol: \"TSLA\", change: \"−2.10%\", up: false },\n  { symbol: \"NVDA\", change: \"+3.02%\", up: true },\n  { symbol: \"AMZN\", change: \"−0.34%\", up: false },\n]\n\nexport default function MarqueeNoFade() {\n  return (\n    <div className=\"w-full max-w-xl overflow-hidden rounded-control bg-muted py-2 shadow-well\">\n      <Marquee fade={false} pauseOnHover={false} duration={18} gap=\"2rem\">\n        {TICKERS.map((t) => (\n          <span key={t.symbol} className=\"flex items-center gap-2 font-mono text-sm whitespace-nowrap tabular-nums\">\n            <span className=\"font-medium\">{t.symbol}</span>\n            <span className={t.up ? \"text-success-text\" : \"text-destructive-text\"}>{t.change}</span>\n          </span>\n        ))}\n      </Marquee>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/marquee-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Text & Motion",
+    "hidden": true,
+    "variantOf": "marquee",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

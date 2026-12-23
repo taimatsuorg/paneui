@@ -270,6 +270,10 @@ function blocks(node, out = []) {
       // An install command: the shell prompt glyph is aria-hidden, the command is the <code>.
       const code = find(n, (x) => x.tag === "code")
       if (code) out.push(fence(textOf(code).trim(), "bash"))
+    } else if (slot === "prompt-copy") {
+      // PromptCopy uses a div with whitespace-pre-wrap rather than a <pre>; preserve its line breaks.
+      const prompt = find(n, (x) => x.attrs["data-slot"] === "prompt-copy-text")
+      if (prompt) out.push(fence(textOf(prompt).replace(/\n$/, ""), "text"))
     } else if (slot === "code-block") {
       // The title pill is the file name; data-language gives the fence language.
       const header = find(n, (x) => x.attrs["data-slot"] === "code-block-header")

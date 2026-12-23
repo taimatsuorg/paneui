@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "code-block-3",
+  "title": "Code Block 3",
+  "description": "Remember the Tab variant of Code Block.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/code-block.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/code-block/remember-tab.tsx",
+      "content": "import { CodeBlock, CodeGroup } from \"@/registry/web/ui/code-block\"\n\nconst ts = \"<pre class=\\\"code-syntax\\\"><code><span class=\\\"line\\\"><span style=\\\"color:color-mix(in oklab, var(--chart-5) 65%, var(--foreground))\\\">import </span>{ <span style=\\\"color:color-mix(in oklab, var(--chart-3) 65%, var(--foreground))\\\">Button </span>} <span style=\\\"color:color-mix(in oklab, var(--chart-5) 65%, var(--foreground))\\\">from </span><span style=\\\"color:color-mix(in oklab, var(--success) 65%, var(--foreground))\\\">&quot;@/components/ui/button&quot;</span></span>\\n<span class=\\\"line\\\"></span>\\n<span class=\\\"line\\\"><span style=\\\"color:color-mix(in oklab, var(--chart-5) 65%, var(--foreground))\\\">export default function </span><span style=\\\"color:color-mix(in oklab, var(--chart-3) 65%, var(--foreground))\\\">Page</span>() {</span>\\n<span class=\\\"line\\\">  <span style=\\\"color:color-mix(in oklab, var(--chart-5) 65%, var(--foreground))\\\">return </span>&lt;<span style=\\\"color:color-mix(in oklab, var(--success) 65%, var(--foreground))\\\">Button</span>&gt;Deploy&lt;/<span style=\\\"color:color-mix(in oklab, var(--success) 65%, var(--foreground))\\\">Button</span>&gt;</span>\\n<span class=\\\"line\\\">}</span></code></pre>\"\nconst css = \"<pre class=\\\"code-syntax\\\"><code><span class=\\\"line\\\"><span style=\\\"color:color-mix(in oklab, var(--chart-5) 65%, var(--foreground))\\\">@import </span><span style=\\\"color:color-mix(in oklab, var(--success) 65%, var(--foreground))\\\">&quot;tailwindcss&quot;</span>;</span>\\n<span class=\\\"line\\\"><span style=\\\"color:color-mix(in oklab, var(--chart-5) 65%, var(--foreground))\\\">@import </span><span style=\\\"color:color-mix(in oklab, var(--success) 65%, var(--foreground))\\\">&quot;./typeset.css&quot;</span>;</span>\\n<span class=\\\"line\\\"></span>\\n<span class=\\\"line\\\"><span style=\\\"color:color-mix(in oklab, var(--chart-3) 65%, var(--foreground))\\\">:root </span>{</span>\\n<span class=\\\"line\\\">  --radius: <span style=\\\"color:color-mix(in oklab, var(--chart-1) 65%, var(--foreground))\\\">0.625rem</span>;</span>\\n<span class=\\\"line\\\">}</span></code></pre>\"\n\nexport default function CodeBlockRememberTab() {\n  return (\n    <div className=\"flex w-full max-w-lg flex-col gap-3\">\n      <CodeGroup storageKey=\"example-code-group\">\n        <CodeBlock title=\"TypeScript\" language=\"tsx\" html={ts} />\n        <CodeBlock title=\"CSS\" language=\"css\" html={css} />\n      </CodeGroup>\n      <CodeGroup storageKey=\"example-code-group\">\n        <CodeBlock title=\"TypeScript\" language=\"tsx\" html={ts} />\n        <CodeBlock title=\"CSS\" language=\"css\" html={css} />\n      </CodeGroup>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/code-block-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Text & Motion",
+    "hidden": true,
+    "variantOf": "code-block",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

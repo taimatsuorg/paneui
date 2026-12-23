@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "page-header-3",
+  "title": "Page Header 3",
+  "description": "Reading Page variant of Page Header.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/page-header.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/page-header/reading.tsx",
+      "content": "import { CopyIcon } from \"lucide-react\"\nimport { Button } from \"@/registry/web/ui/button\"\nimport {\n  PageHeader,\n  PageHeaderActions,\n  PageHeaderContent,\n  PageHeaderDescription,\n  PageHeaderEyebrow,\n  PageHeaderTitle,\n} from \"@/registry/web/ui/page-header\"\n\nexport default function PageHeaderReading() {\n  return (\n    <PageHeader size=\"lg\" className=\"w-full max-w-2xl\">\n      <PageHeaderEyebrow>Getting started</PageHeaderEyebrow>\n      <PageHeaderContent>\n        <PageHeaderTitle>Installation</PageHeaderTitle>\n      </PageHeaderContent>\n      <PageHeaderActions>\n        <Button variant=\"secondary\" size=\"sm\">\n          <CopyIcon data-icon=\"inline-start\" />\n          Copy page\n        </Button>\n      </PageHeaderActions>\n      <PageHeaderDescription>Add the registry to your project, then install the theme and a first component.</PageHeaderDescription>\n    </PageHeader>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/page-header-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Display",
+    "hidden": true,
+    "variantOf": "page-header",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "kbd-2",
+  "title": "Kbd 2",
+  "description": "Sizes variant of Kbd.",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/kbd.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/kbd/sizes.tsx",
+      "content": "import { Kbd } from \"@/registry/web/ui/kbd\"\n\nexport default function KbdSizes() {\n  return (\n    <div className=\"flex items-center gap-3\">\n      <Kbd size=\"sm\">esc</Kbd>\n      <Kbd>⌘K</Kbd>\n      <Kbd size=\"lg\">Enter</Kbd>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/kbd-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Display",
+    "hidden": true,
+    "variantOf": "kbd",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

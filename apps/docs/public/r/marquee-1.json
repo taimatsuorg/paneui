@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "marquee-1",
+  "title": "Marquee 1",
+  "description": "Default variant of Marquee.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/marquee.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/marquee-demo.tsx",
+      "content": "import { CalendarIcon, ShoppingCartIcon, GlobeIcon, HeartIcon, MailIcon, StarIcon } from \"lucide-react\"\nimport { Marquee } from \"@/registry/web/ui/marquee\"\n\nconst ITEMS = [\n  { icon: CalendarIcon, label: \"Dinner booked for Friday\" },\n  { icon: MailIcon, label: \"Replied to the landlord\" },\n  { icon: ShoppingCartIcon, label: \"Groceries arrive at 6pm\" },\n  { icon: GlobeIcon, label: \"Flight to Tokyo held\" },\n  { icon: HeartIcon, label: \"Flowers sent to Mum\" },\n  { icon: StarIcon, label: \"Renewal cancelled\" },\n]\n\nexport default function MarqueeDemo() {\n  return (\n    <div className=\"flex w-full max-w-xl flex-col gap-3\">\n      {([\"left\", \"right\"] as const).map((direction) => (\n        <Marquee key={direction} direction={direction} duration={28} gap=\"0.75rem\">\n          {ITEMS.map(({ icon: Icon, label }) => (\n            <div\n              key={label}\n              className=\"flex items-center gap-2 rounded-full bg-secondary px-3.5 py-1.5 text-sm whitespace-nowrap shadow-raised\"\n            >\n              <Icon className=\"size-4 text-muted-foreground\" />\n              {label}\n            </div>\n          ))}\n        </Marquee>\n      ))}\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/marquee-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Text & Motion",
+    "hidden": true,
+    "variantOf": "marquee",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

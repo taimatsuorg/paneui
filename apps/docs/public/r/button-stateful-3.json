@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button-stateful-3",
+  "title": "Button Stateful 3",
+  "description": "Variants variant of Button Stateful.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/button-stateful.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/button-stateful/variants.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { StatefulButton, type ButtonState } from \"@/registry/web/ui/button-stateful\"\n\nconst VARIANTS = [\"default\", \"secondary\", \"outline\", \"ghost\"] as const\n\nexport default function ButtonStatefulVariants() {\n  const [state, setState] = React.useState<ButtonState>(\"idle\")\n  const timers = React.useRef<number[]>([])\n  React.useEffect(() => () => timers.current.forEach(clearTimeout), [])\n  const run = () => {\n    if (state !== \"idle\") return\n    setState(\"loading\")\n    timers.current.push(\n      window.setTimeout(() => setState(\"success\"), 1200),\n      window.setTimeout(() => setState(\"idle\"), 2800)\n    )\n  }\n  return (\n    <div className=\"flex flex-wrap items-center justify-center gap-3\">\n      {VARIANTS.map((variant) => (\n        <StatefulButton key={variant} variant={variant} state={state} onClick={run} successText=\"Saved\">\n          Save draft\n        </StatefulButton>\n      ))}\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/button-stateful-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "button-stateful",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

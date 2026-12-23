@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "schema-tree-1",
+  "title": "Schema Tree 1",
+  "description": "Default variant of Schema Tree.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/schema-tree.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/schema-tree-demo.tsx",
+      "content": "import { SchemaTree, type SchemaNode } from \"@/registry/web/ui/schema-tree\"\n\nconst petPage: SchemaNode = {\n  type: \"object\",\n  required: [\"data\"],\n  properties: {\n    data: {\n      type: \"array\",\n      items: {\n        type: \"object\",\n        title: \"Pet\",\n        required: [\"id\", \"name\", \"kind\", \"createdAt\"],\n        properties: {\n          id: { type: \"string\", readOnly: true, description: \"Assigned when the pet is created.\" },\n          name: { type: \"string\", description: \"The pet's name.\" },\n          kind: { type: \"string\", enum: [\"cat\", \"dog\", \"bird\"] },\n          tags: { type: \"array\", items: { type: \"string\" }, default: [] },\n          owner: {\n            type: \"object\",\n            title: \"Owner\",\n            properties: {\n              name: { type: \"string\" },\n              email: { type: \"string\", format: \"email\" },\n            },\n          },\n          createdAt: { type: \"string\", format: \"date-time\", readOnly: true },\n          legacyId: {\n            type: \"integer\",\n            deprecated: true,\n            description: (\n              <>\n                Use <code>id</code> instead.\n              </>\n            ),\n          },\n        },\n      },\n    },\n    next: { type: [\"string\", \"null\"], description: \"Cursor for the next page, when there is one.\" },\n  },\n}\n\nexport default function SchemaTreeDemo() {\n  return <SchemaTree schema={petPage} defaultExpandDepth={1} className=\"max-w-3xl\" />\n}\n",
+      "type": "registry:component",
+      "target": "components/schema-tree-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Data",
+    "hidden": true,
+    "variantOf": "schema-tree",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "combobox-1",
+  "title": "Combobox 1",
+  "description": "Default variant of Combobox.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/combobox.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/combobox-demo.tsx",
+      "content": "\"use client\";\n\nimport {\n  Combobox,\n  ComboboxCollection,\n  ComboboxContent,\n  ComboboxEmpty,\n  ComboboxGroup,\n  ComboboxInput,\n  ComboboxItem,\n  ComboboxLabel,\n  ComboboxList,\n} from \"@/registry/web/ui/combobox\"\n\ntype Zone = { value: string; label: string }\n\nconst zones: { value: string; items: Zone[] }[] = [\n  {\n    value: \"Asia\",\n    items: [\n      { value: \"Asia/Tokyo\", label: \"Tokyo\" },\n      { value: \"Asia/Taipei\", label: \"Taipei\" },\n      { value: \"Asia/Hong_Kong\", label: \"Hong Kong\" },\n      { value: \"Asia/Singapore\", label: \"Singapore\" },\n    ],\n  },\n  {\n    value: \"Europe\",\n    items: [\n      { value: \"Europe/London\", label: \"London\" },\n      { value: \"Europe/Berlin\", label: \"Berlin\" },\n      { value: \"Europe/Lisbon\", label: \"Lisbon\" },\n    ],\n  },\n  {\n    value: \"Americas\",\n    items: [\n      { value: \"America/New_York\", label: \"New York\" },\n      { value: \"America/Los_Angeles\", label: \"Los Angeles\" },\n      { value: \"America/Sao_Paulo\", label: \"São Paulo\" },\n    ],\n  },\n]\n\nexport default function ComboboxDemo() {\n  return (\n    <div className=\"w-64\">\n      <Combobox items={zones}>\n        <ComboboxInput placeholder=\"Search time zones\" aria-label=\"Time zone\" />\n        <ComboboxContent>\n          <ComboboxEmpty>No time zone matches that.</ComboboxEmpty>\n          <ComboboxList>\n            {(group: { value: string; items: Zone[] }) => (\n              <ComboboxGroup key={group.value} items={group.items}>\n                <ComboboxLabel>{group.value}</ComboboxLabel>\n                <ComboboxCollection>\n                  {(zone: Zone) => (\n                    <ComboboxItem key={zone.value} value={zone}>\n                      {zone.label}\n                    </ComboboxItem>\n                  )}\n                </ComboboxCollection>\n              </ComboboxGroup>\n            )}\n          </ComboboxList>\n        </ComboboxContent>\n      </Combobox>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/combobox-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "combobox",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

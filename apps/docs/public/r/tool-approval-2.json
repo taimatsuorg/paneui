@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tool-approval-2",
+  "title": "Tool Approval 2",
+  "description": "Risk Levels variant of Tool Approval.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/tool-approval.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/tool-approval/risks.tsx",
+      "content": "import { ToolApproval } from \"@/registry/web/ui/tool-approval\"\n\nexport default function ToolApprovalRisks() {\n  return (\n    <div className=\"flex w-full max-w-md flex-col gap-2\">\n      <ToolApproval tool=\"gmail.search\" title=\"Search your inbox?\" risk=\"low\" description=\"Looks for last week’s hotel confirmation.\" />\n      <ToolApproval tool=\"calendar.create_event\" title=\"Add an event?\" risk=\"medium\" description=\"“Flight CX 520” on Friday at 09:15.\" />\n      <ToolApproval tool=\"drive.delete_folder\" title=\"Delete a folder?\" risk=\"high\" description=\"Moves “Old invoices” and 214 files to the trash.\" />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/tool-approval-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Agents",
+    "hidden": true,
+    "variantOf": "tool-approval",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

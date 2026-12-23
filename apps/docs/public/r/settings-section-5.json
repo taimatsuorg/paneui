@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "settings-section-5",
+  "title": "Settings Section 5",
+  "description": "Settings Nav variant of Settings Section.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/settings-section.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/settings-section/nav.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { BellIcon, CreditCardIcon, PaletteIcon, UserIcon } from \"lucide-react\"\nimport { SettingsNav, SettingsNavItem } from \"@/registry/web/ui/settings-section\"\n\nconst pages = [\n  { id: \"profile\", label: \"Profile\", icon: <UserIcon /> },\n  { id: \"billing\", label: \"Billing\", icon: <CreditCardIcon /> },\n  { id: \"notifications\", label: \"Notifications\", icon: <BellIcon /> },\n  { id: \"appearance\", label: \"Appearance\", icon: <PaletteIcon /> },\n]\n\nexport default function SettingsNavExample() {\n  const [active, setActive] = React.useState(\"billing\")\n  return (\n    <SettingsNav aria-label=\"Settings\" className=\"w-48\">\n      {pages.map((p) => (\n        <SettingsNavItem\n          key={p.id}\n          icon={p.icon}\n          isActive={active === p.id}\n          href={`#${p.id}`}\n          onClick={(e: React.MouseEvent) => {\n            e.preventDefault()\n            setActive(p.id)\n          }}\n        >\n          {p.label}\n        </SettingsNavItem>\n      ))}\n    </SettingsNav>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/settings-section-5.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Display",
+    "hidden": true,
+    "variantOf": "settings-section",
+    "variant": 5
+  },
+  "type": "registry:block"
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "popover-morph-2",
+  "title": "Popover Morph 2",
+  "description": "Placement variant of Popover Morph.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/popover-morph.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/popover-morph/placement.tsx",
+      "content": "import { InfoIcon } from \"lucide-react\"\nimport {\n  MorphPopover,\n  MorphPopoverContent,\n  MorphPopoverDescription,\n  MorphPopoverHeader,\n  MorphPopoverTitle,\n  MorphPopoverTrigger,\n} from \"@/registry/web/ui/popover-morph\"\n\nconst placements = [\n  { label: \"Bottom start\", side: \"bottom\", align: \"start\" },\n  { label: \"Bottom end\", side: \"bottom\", align: \"end\" },\n  { label: \"Top center\", side: \"top\", align: \"center\" },\n] as const\n\nexport default function PopoverMorphPlacement() {\n  return (\n    <div className=\"flex flex-wrap items-center justify-center gap-3\">\n      {placements.map((p) => (\n        <MorphPopover key={p.label}>\n          <MorphPopoverTrigger>\n            <InfoIcon />\n            {p.label}\n          </MorphPopoverTrigger>\n          <MorphPopoverContent side={p.side} align={p.align}>\n            <MorphPopoverHeader>\n              <MorphPopoverTitle>Grows from the trigger</MorphPopoverTitle>\n              <MorphPopoverDescription>\n                The panel stays pinned to the trigger&apos;s {p.align} edge and opens toward the {p.side}.\n              </MorphPopoverDescription>\n            </MorphPopoverHeader>\n          </MorphPopoverContent>\n        </MorphPopover>\n      ))}\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/popover-morph-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Overlays",
+    "hidden": true,
+    "variantOf": "popover-morph",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

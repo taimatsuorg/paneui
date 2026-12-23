@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "window-frame-2",
+  "title": "Window Frame 2",
+  "description": "Glass variant of Window Frame.",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/window-frame.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/window-frame/glass.tsx",
+      "content": "import { WindowFrame, WindowFrameBar, WindowFrameBody, WindowFrameTitle } from \"@/registry/web/ui/window-frame\"\n\nexport default function WindowFrameGlass() {\n  return (\n    <div className=\"flex w-full max-w-xl justify-center rounded-panel bg-primary/12 p-8\">\n      <WindowFrame variant=\"glass\" size=\"sm\" className=\"w-full\">\n        <WindowFrameBar>\n          <WindowFrameTitle>app.example.com</WindowFrameTitle>\n        </WindowFrameBar>\n        <WindowFrameBody className=\"h-36 p-4\">\n          <p className=\"text-ui text-muted-foreground\">Your app goes here.</p>\n        </WindowFrameBody>\n      </WindowFrame>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/window-frame-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Layout & Navigation",
+    "hidden": true,
+    "variantOf": "window-frame",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

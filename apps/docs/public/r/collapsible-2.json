@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "collapsible-2",
+  "title": "Collapsible 2",
+  "description": "Default Open variant of Collapsible.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/collapsible.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/collapsible/default-open.tsx",
+      "content": "import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from \"@/registry/web/ui/collapsible\"\n\nexport default function CollapsibleDefaultOpen() {\n  return (\n    <Collapsible defaultOpen className=\"w-full max-w-sm\">\n      <CollapsibleTrigger className=\"w-full\">Shipping details</CollapsibleTrigger>\n      <CollapsiblePanel>\n        <dl className=\"grid grid-cols-2 gap-2 px-3 pt-2 text-sm\">\n          <dt className=\"text-muted-foreground\">Carrier</dt>\n          <dd>SF Express</dd>\n          <dt className=\"text-muted-foreground\">Tracking</dt>\n          <dd className=\"font-mono text-xs\">SF1402387765</dd>\n          <dt className=\"text-muted-foreground\">Arrives</dt>\n          <dd>Thursday, Oct 16</dd>\n        </dl>\n      </CollapsiblePanel>\n    </Collapsible>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/collapsible-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Display",
+    "hidden": true,
+    "variantOf": "collapsible",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

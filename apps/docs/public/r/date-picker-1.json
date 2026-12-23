@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "date-picker-1",
+  "title": "Date Picker 1",
+  "description": "Default variant of Date Picker.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/date-picker.json",
+    "https://paneui.dev/r/field.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/date-picker-demo.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { DatePicker } from \"@/registry/web/ui/date-picker\"\nimport { Field, FieldLabel } from \"@/registry/web/ui/field\"\n\nexport default function DatePickerDemo() {\n  const [date, setDate] = React.useState<Date | null>(null)\n  return (\n    <Field className=\"w-56\">\n      <FieldLabel>Due date</FieldLabel>\n      <DatePicker value={date} onValueChange={setDate} min={new Date()} aria-label=\"Due date\" />\n    </Field>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/date-picker-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "date-picker",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

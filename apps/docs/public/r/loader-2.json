@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "loader-2",
+  "title": "Loader 2",
+  "description": "Speed variant of Loader.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://paneui.dev/r/loader.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/loader/speed.tsx",
+      "content": "import { Loader } from \"@/registry/web/ui/loader\"\n\nconst SPEEDS = [0.5, 1, 2]\n\nexport default function LoaderSpeed() {\n  return (\n    <div className=\"flex gap-10\">\n      {SPEEDS.map((speed) => (\n        <div key={speed} className=\"flex flex-col items-center gap-3\">\n          <div className=\"flex items-center gap-4\">\n            <Loader variant=\"dots\" speed={speed} label={`Loading at ${speed}× speed`} />\n            <Loader variant=\"orbit\" speed={speed} label={`Loading at ${speed}× speed`} />\n          </div>\n          <span className=\"text-xs text-muted-foreground tabular-nums\">speed {speed}</span>\n        </div>\n      ))}\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/loader-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Display",
+    "hidden": true,
+    "variantOf": "loader",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

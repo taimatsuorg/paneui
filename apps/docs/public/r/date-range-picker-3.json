@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "date-range-picker-3",
+  "title": "Date Range Picker 3",
+  "description": "Unavailable Dates variant of Date Range Picker.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/date-range-picker.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/date-range-picker/unavailable-dates.tsx",
+      "content": "\"use client\";\n\nimport {\n  addDays,\n  DateRangePicker,\n  DateRangePickerCalendar,\n  DateRangePickerContent,\n  DateRangePickerFooter,\n  DateRangePickerSummary,\n  DateRangePickerTrigger,\n  startOfDay,\n} from \"@/registry/web/ui/date-range-picker\"\n\nconst today = startOfDay(new Date())\n// Pretend these nights are already booked.\nconst booked = new Set([3, 4, 10, 17, 18].map((n) => addDays(today, n).toDateString()))\n\nexport default function DateRangePickerUnavailableDates() {\n  return (\n    <DateRangePicker min={today} isDateDisabled={(d) => booked.has(d.toDateString())} closeOnComplete>\n      <DateRangePickerTrigger placeholder=\"Choose your stay\" />\n      <DateRangePickerContent>\n        <DateRangePickerCalendar />\n        <DateRangePickerFooter>\n          <DateRangePickerSummary />\n        </DateRangePickerFooter>\n      </DateRangePickerContent>\n    </DateRangePicker>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/date-range-picker-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "date-range-picker",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

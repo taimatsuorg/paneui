@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "textarea-2",
+  "title": "Textarea 2",
+  "description": "Disabled variant of Textarea.",
+  "dependencies": [
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/textarea.json",
+    "https://paneui.dev/r/label.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/textarea/disabled.tsx",
+      "content": "import { Label } from \"@/registry/web/ui/label\"\nimport { Textarea } from \"@/registry/web/ui/textarea\"\n\nexport default function TextareaDisabled() {\n  return (\n    <div className=\"flex w-full max-w-sm flex-col gap-2\">\n      <Label htmlFor=\"textarea-disabled\">Agent instructions</Label>\n      <Textarea id=\"textarea-disabled\" disabled defaultValue=\"Managed by your workspace admin.\" />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/textarea-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "textarea",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

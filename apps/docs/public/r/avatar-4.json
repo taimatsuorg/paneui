@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "avatar-4",
+  "title": "Avatar 4",
+  "description": "Fallback variant of Avatar.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/avatar.json",
+    "https://paneui.dev/r/generated-avatar.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/avatar/fallback.tsx",
+      "content": "import { UserIcon } from \"lucide-react\"\nimport { Avatar, AvatarFallback, AvatarImage } from \"@/registry/web/ui/avatar\"\nimport { GeneratedAvatarImage } from \"@/registry/web/ui/generated-avatar\"\n\nexport default function AvatarFallbackExample() {\n  return (\n    <div className=\"flex items-center gap-3\">\n      <Avatar size=\"lg\">\n        <AvatarImage src=\"/missing-photo.png\" alt=\"Ada Lovelace\" />\n        <AvatarFallback delay={300}>AL</AvatarFallback>\n      </Avatar>\n      <Avatar size=\"lg\">\n        <AvatarFallback>\n          <UserIcon />\n        </AvatarFallback>\n      </Avatar>\n      <Avatar size=\"lg\">\n        <AvatarImage src=\"/missing-photo.png\" alt=\"Grace Hopper\" />\n        <AvatarFallback>\n          <GeneratedAvatarImage seed=\"grace@example.com\" />\n        </AvatarFallback>\n      </Avatar>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/avatar-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Display",
+    "hidden": true,
+    "variantOf": "avatar",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tabs-9",
+  "title": "Tabs 9",
+  "description": "Ghost variant of Tabs.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/tabs.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/tabs/ghost.tsx",
+      "content": "import { Tabs, TabsList, TabsPanel, TabsTab } from \"@/registry/web/ui/tabs\"\n\nexport default function TabsGhost() {\n  return (\n    <Tabs defaultValue=\"overview\" className=\"w-full max-w-md\">\n      <TabsList variant=\"ghost\">\n        <TabsTab value=\"overview\">Overview</TabsTab>\n        <TabsTab value=\"activity\">Activity</TabsTab>\n        <TabsTab value=\"settings\">Settings</TabsTab>\n      </TabsList>\n      <TabsPanel value=\"overview\" className=\"text-sm text-muted-foreground\">\n        Three deploys and one open incident this week.\n      </TabsPanel>\n      <TabsPanel value=\"activity\" className=\"text-sm text-muted-foreground\">\n        Mia merged two pull requests an hour ago.\n      </TabsPanel>\n      <TabsPanel value=\"settings\" className=\"text-sm text-muted-foreground\">\n        Notifications go to the team channel.\n      </TabsPanel>\n    </Tabs>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/tabs-9.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Layout & Navigation",
+    "hidden": true,
+    "variantOf": "tabs",
+    "variant": 9
+  },
+  "type": "registry:block"
+}

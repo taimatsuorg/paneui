@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pull-to-refresh-5",
+  "title": "Pull to Refresh 5",
+  "description": "Disabled variant of Pull to Refresh.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/pull-to-refresh.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/pull-to-refresh/disabled.tsx",
+      "content": "import { PullToRefresh } from \"@/registry/web/ui/pull-to-refresh\"\n\nconst ITEMS = [\"Archived — March\", \"Archived — February\", \"Archived — January\", \"Archived — December\", \"Archived — November\"]\n\nexport default function PullToRefreshDisabled() {\n  return (\n    <PullToRefresh\n      onRefresh={() => undefined}\n      disabled\n      className=\"h-56 w-full max-w-sm rounded-panel bg-card shadow-surface\"\n    >\n      <p className=\"px-4 pt-3 text-xs text-muted-foreground\">Archives don’t change, so pulling just scrolls.</p>\n      <ul className=\"divide-y divide-border\">\n        {ITEMS.map((t) => (\n          <li key={t} className=\"px-4 py-3 text-sm text-foreground\">\n            {t}\n          </li>\n        ))}\n      </ul>\n    </PullToRefresh>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/pull-to-refresh-5.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Text & Motion",
+    "hidden": true,
+    "variantOf": "pull-to-refresh",
+    "variant": 5
+  },
+  "type": "registry:block"
+}

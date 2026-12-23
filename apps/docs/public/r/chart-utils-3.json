@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chart-utils-3",
+  "title": "Chart Utils 3",
+  "description": "Tooltip variant of Chart Utils.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/chart-utils.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/chart-utils/tooltip.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport {\n  ChartTooltip,\n  ChartTooltipRow,\n  ChartTooltipTitle,\n  chartColor,\n  formatNumber,\n  niceDomain,\n  scaleBand,\n  scaleLinear,\n  useChartSize,\n} from \"@/registry/web/ui/chart-utils\"\n\nconst WEEK = [\n  { day: \"Mon\", steps: 8420 },\n  { day: \"Tue\", steps: 10230 },\n  { day: \"Wed\", steps: 6120 },\n  { day: \"Thu\", steps: 12890 },\n  { day: \"Fri\", steps: 9310 },\n  { day: \"Sat\", steps: 15400 },\n  { day: \"Sun\", steps: 4870 },\n]\n\nexport default function ChartUtilsTooltip() {\n  const [ref, size] = useChartSize()\n  const [active, setActive] = React.useState<number | null>(null)\n  const x = scaleBand(WEEK.length, [0, size.width], 0.3)\n  const [, top] = niceDomain([0, Math.max(...WEEK.map((d) => d.steps))])\n  const y = scaleLinear([0, top], [size.height, 0])\n  const color = chartColor(0)\n  const point = active === null ? null : WEEK[active]\n\n  return (\n    <div className=\"w-full max-w-md rounded-compact bg-card p-4 shadow-raised\">\n      <p className=\"mb-3 text-sm font-medium\">Steps this week</p>\n      <div\n        ref={ref}\n        className=\"relative h-40\"\n        onPointerMove={(e) => setActive(x.indexAt(e.clientX - e.currentTarget.getBoundingClientRect().left))}\n        onPointerLeave={() => setActive(null)}\n      >\n        <svg\n          width={size.width}\n          height={size.height}\n          style={{ \"--bar\": color } as React.CSSProperties}\n          className=\"absolute inset-0 fill-(--bar)\"\n          aria-hidden\n        >\n          {WEEK.map((d, i) => (\n            <rect\n              key={d.day}\n              x={x(i)}\n              y={y(d.steps)}\n              width={x.bandwidth}\n              height={Math.max(0, size.height - y(d.steps))}\n              rx={4}\n              opacity={active === null || active === i ? 1 : 0.4}\n            />\n          ))}\n        </svg>\n        <ChartTooltip\n          open={point !== null}\n          bounds={size}\n          x={active === null ? 0 : x(active) + x.bandwidth / 2}\n          y={point ? y(point.steps) : 0}\n        >\n          {point && (\n            <>\n              <ChartTooltipTitle>{point.day}</ChartTooltipTitle>\n              <ChartTooltipRow color={color} label=\"Steps\" value={formatNumber(point.steps)} />\n            </>\n          )}\n        </ChartTooltip>\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/chart-utils-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Charts",
+    "group": "Utilities",
+    "hidden": true,
+    "variantOf": "chart-utils",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

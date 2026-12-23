@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "action-swap-blur-4",
+  "title": "Action Swap Blur 4",
+  "description": "Controlled variant of Action Swap Blur.",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/action-swap-blur.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/action-swap-blur/controlled.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { CheckIcon, LoaderIcon, UploadIcon } from \"lucide-react\"\nimport { ActionSwapBlurButton } from \"@/registry/web/ui/action-swap-blur\"\n\nexport default function ActionSwapBlurControlled() {\n  const [status, setStatus] = React.useState(\"idle\")\n  const timers = React.useRef<number[]>([])\n  React.useEffect(() => () => timers.current.forEach(clearTimeout), [])\n  return (\n    <ActionSwapBlurButton\n      cycle={false}\n      value={status}\n      disabled={status === \"uploading\"}\n      onClick={() => {\n        if (status !== \"idle\") return\n        setStatus(\"uploading\")\n        timers.current.push(\n          window.setTimeout(() => setStatus(\"done\"), 1500),\n          window.setTimeout(() => setStatus(\"idle\"), 3200)\n        )\n      }}\n      items={[\n        { value: \"idle\", label: \"Upload photos\", icon: <UploadIcon /> },\n        { value: \"uploading\", label: \"Uploading\", icon: <LoaderIcon className=\"animate-spin motion-reduce:animate-none\" /> },\n        { value: \"done\", label: \"12 photos uploaded\", icon: <CheckIcon /> },\n      ]}\n    />\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/action-swap-blur-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "action-swap-blur",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

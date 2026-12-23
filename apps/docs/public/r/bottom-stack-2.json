@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "bottom-stack-2",
+  "title": "Bottom Stack 2",
+  "description": "Your Own Bar variant of Bottom Stack.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://paneui.dev/r/bottom-stack.json",
+    "https://paneui.dev/r/button.json",
+    "https://paneui.dev/r/media-bar.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/bottom-stack/own-item.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { BottomStack, BottomStackItem } from \"@/registry/web/ui/bottom-stack\"\nimport { Button } from \"@/registry/web/ui/button\"\nimport { MediaBar } from \"@/registry/web/ui/media-bar\"\n\nexport default function BottomStackOwnItem() {\n  const [saved, setSaved] = React.useState(false)\n  const [playing, setPlaying] = React.useState(false)\n\n  return (\n    <div className=\"flex w-full max-w-xl flex-col items-center gap-3\">\n      <div className=\"relative h-72 w-full overflow-hidden rounded-panel bg-background shadow-raised\">\n        <div className=\"flex flex-col gap-2.5 p-5\" aria-hidden>\n          <div className=\"h-5 w-40 rounded-full bg-foreground/15\" />\n          <div className=\"h-3 w-full rounded-full bg-foreground/8\" />\n          <div className=\"h-3 w-3/5 rounded-full bg-foreground/8\" />\n        </div>\n        <BottomStack className=\"absolute\">\n          <MediaBar playing={playing} onPlayingChange={setPlaying} activity=\"playing\" />\n          {!saved && (\n            <BottomStackItem order={10} className=\"self-stretch\">\n              <div className=\"flex w-full items-center justify-between gap-3 rounded-panel bg-popover p-3 ps-4 text-ui shadow-surface\">\n                <span className=\"text-muted-foreground\">You have unsaved changes.</span>\n                <Button size=\"sm\" onClick={() => setSaved(true)}>\n                  Save\n                </Button>\n              </div>\n            </BottomStackItem>\n          )}\n        </BottomStack>\n      </div>\n      {saved && (\n        <Button variant=\"outline\" size=\"sm\" onClick={() => setSaved(false)}>\n          Edit again\n        </Button>\n      )}\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/bottom-stack-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Overlays",
+    "hidden": true,
+    "variantOf": "bottom-stack",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

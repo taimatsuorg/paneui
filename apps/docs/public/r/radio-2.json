@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "radio-2",
+  "title": "Radio 2",
+  "description": "Horizontal variant of Radio.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/radio.json",
+    "https://paneui.dev/r/label.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/radio/horizontal.tsx",
+      "content": "import { Label } from \"@/registry/web/ui/label\"\nimport { Radio, RadioGroup } from \"@/registry/web/ui/radio\"\n\nexport default function RadioHorizontal() {\n  return (\n    <RadioGroup defaultValue=\"monthly\" aria-label=\"Billing period\" className=\"flex-row gap-6\">\n      <Label className=\"gap-2 font-normal\">\n        <Radio value=\"monthly\" />\n        Monthly\n      </Label>\n      <Label className=\"gap-2 font-normal\">\n        <Radio value=\"yearly\" />\n        Yearly\n      </Label>\n    </RadioGroup>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/radio-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "radio",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

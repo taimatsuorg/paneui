@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "loader-5",
+  "title": "Loader 5",
+  "description": "Sizes variant of Loader.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://paneui.dev/r/loader.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/loader/sizes.tsx",
+      "content": "import { Loader } from \"@/registry/web/ui/loader\"\n\nexport default function LoaderSizes() {\n  return (\n    <div className=\"flex items-center gap-6 text-muted-foreground\">\n      {([\"xs\", \"sm\", \"md\", \"lg\"] as const).map((size) => (\n        <Loader key={size} size={size} />\n      ))}\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/loader-5.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Display",
+    "hidden": true,
+    "variantOf": "loader",
+    "variant": 5
+  },
+  "type": "registry:block"
+}

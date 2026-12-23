@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "file-diff-4",
+  "title": "File Diff 4",
+  "description": "Accept or Reject Changes variant of File Diff.",
+  "dependencies": [
+    "@base-ui/react",
+    "@pierre/diffs",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/file-diff.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/file-diff/accept-reject.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\nimport { diffAcceptRejectHunk, parseDiffFromFile, type DiffLineAnnotation, type FileDiffMetadata } from \"@pierre/diffs\"\n\nimport { Button } from \"@/registry/web/ui/button\"\nimport { FileDiff } from \"@/registry/web/ui/file-diff\"\n\nconst BEFORE = `export const limits = {\n  maxGuests: 8,\n  holdSeconds: 120,\n  currency: \"USD\",\n}\n\nexport function canBook(guests: number) {\n  return guests <= limits.maxGuests\n}\n`\n\nconst AFTER = `export const limits = {\n  maxGuests: 10,\n  holdSeconds: 300,\n  currency: \"USD\",\n}\n\nexport function canBook(guests: number, waitlist = false) {\n  return waitlist || guests <= limits.maxGuests\n}\n`\n\ntype ChangeNote = { hunk: number; change: number }\n\n/** One annotation under the last line of every unresolved change block. */\nfunction changeAnnotations(diff: FileDiffMetadata): DiffLineAnnotation<ChangeNote>[] {\n  const notes: DiffLineAnnotation<ChangeNote>[] = []\n  diff.hunks.forEach((h, hunk) => {\n    h.hunkContent.forEach((c, change) => {\n      if (c.type !== \"change\") return\n      if (c.additions > 0) {\n        const lineNumber = h.additionStart + (c.additionLineIndex - h.additionLineIndex) + c.additions - 1\n        notes.push({ side: \"additions\", lineNumber, metadata: { hunk, change } })\n      } else {\n        const lineNumber = h.deletionStart + (c.deletionLineIndex - h.deletionLineIndex) + c.deletions - 1\n        notes.push({ side: \"deletions\", lineNumber, metadata: { hunk, change } })\n      }\n    })\n  })\n  return notes\n}\n\nexport default function FileDiffAcceptReject() {\n  const initial = React.useMemo(\n    () => parseDiffFromFile({ name: \"lib/limits.ts\", contents: BEFORE }, { name: \"lib/limits.ts\", contents: AFTER }),\n    []\n  )\n  const [diff, setDiff] = React.useState(initial)\n  const annotations = React.useMemo(() => changeAnnotations(diff), [diff])\n\n  return (\n    <div className=\"flex w-full max-w-xl flex-col gap-3\">\n      <FileDiff\n        filename=\"lib/limits.ts\"\n        fileDiff={diff}\n        lineAnnotations={annotations}\n        renderAnnotation={(a) => (\n          <div className=\"flex justify-end gap-1.5 px-2 py-1.5 font-sans\">\n            <Button size=\"xs\" variant=\"ghost\" onClick={() => setDiff((d) => diffAcceptRejectHunk(d, a.metadata.hunk, { type: \"reject\", changeIndex: a.metadata.change }))}>\n              Reject\n            </Button>\n            <Button size=\"xs\" onClick={() => setDiff((d) => diffAcceptRejectHunk(d, a.metadata.hunk, { type: \"accept\", changeIndex: a.metadata.change }))}>\n              Accept\n            </Button>\n          </div>\n        )}\n      />\n      <Button size=\"sm\" variant=\"secondary\" className=\"self-end\" onClick={() => setDiff(initial)} disabled={diff === initial}>\n        Reset\n      </Button>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/file-diff-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Agents",
+    "hidden": true,
+    "variantOf": "file-diff",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

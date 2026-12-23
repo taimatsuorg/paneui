@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "comparison-table-3",
+  "title": "Comparison Table 3",
+  "description": "Sections variant of Comparison Table.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/comparison-table.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/comparison-table/sections.tsx",
+      "content": "import { ComparisonTable } from \"@/registry/web/ui/comparison-table\"\n\nconst plans = [\n  { id: \"starter\", name: \"Starter\" },\n  { id: \"growth\", name: \"Growth\" },\n  { id: \"scale\", name: \"Scale\" },\n]\n\nconst sections = [\n  {\n    label: \"Workspace\",\n    features: [\n      { label: \"Members\", values: { starter: \"3\", growth: \"25\", scale: \"Unlimited\" } },\n      { label: \"Guests\", hint: \"Read-only access to shared pages\", values: { starter: false, growth: true, scale: true } },\n    ],\n  },\n  {\n    label: \"Security\",\n    features: [\n      { label: \"Single sign-on\", values: { starter: false, growth: false, scale: true } },\n      { label: \"Two-step sign-in\", values: { starter: true, growth: true, scale: true } },\n    ],\n  },\n]\n\nexport default function ComparisonTableSections() {\n  return <ComparisonTable plans={plans} sections={sections} containerClassName=\"w-full max-w-xl\" />\n}\n",
+      "type": "registry:component",
+      "target": "components/comparison-table-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Data",
+    "hidden": true,
+    "variantOf": "comparison-table",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

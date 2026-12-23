@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "select-6",
+  "title": "Select 6",
+  "description": "Controlled variant of Select.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/select.json",
+    "https://paneui.dev/r/label.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/select/controlled.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { Label } from \"@/registry/web/ui/label\"\nimport { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from \"@/registry/web/ui/select\"\n\nconst frequencies = [\n  { value: \"daily\", label: \"Every day\", note: \"A short recap at 8:00 each morning.\" },\n  { value: \"weekly\", label: \"Every Monday\", note: \"One summary of the week before.\" },\n  { value: \"never\", label: \"Never\", note: \"You’ll only get alerts that need action.\" },\n]\n\nexport default function SelectControlled() {\n  const [frequency, setFrequency] = React.useState<string | null>(\"weekly\")\n  const current = frequencies.find((f) => f.value === frequency)\n  return (\n    <div className=\"flex w-full max-w-64 flex-col gap-2\">\n      <Label>Email digest</Label>\n      <Select items={frequencies} value={frequency} onValueChange={setFrequency}>\n        <SelectTrigger>\n          <SelectValue />\n        </SelectTrigger>\n        <SelectContent>\n          {frequencies.map((f) => (\n            <SelectItem key={f.value} value={f.value}>\n              {f.label}\n            </SelectItem>\n          ))}\n        </SelectContent>\n      </Select>\n      <p className=\"text-sm text-pretty text-muted-foreground\">{current?.note}</p>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/select-6.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "select",
+    "variant": 6
+  },
+  "type": "registry:block"
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "combobox-3",
+  "title": "Combobox 3",
+  "description": "Sizes variant of Combobox.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/combobox.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/combobox/sizes.tsx",
+      "content": "\"use client\";\n\nimport {\n  Combobox,\n  ComboboxContent,\n  ComboboxEmpty,\n  ComboboxInput,\n  ComboboxItem,\n  ComboboxList,\n} from \"@/registry/web/ui/combobox\"\n\nconst airports = [\"HKG · Hong Kong\", \"TPE · Taipei\", \"NRT · Tokyo Narita\", \"SIN · Singapore\", \"LHR · London Heathrow\"]\n\nconst sizes = [\n  { size: \"xs\", label: \"Extra small\" },\n  { size: \"sm\", label: \"Small\" },\n  { size: \"default\", label: \"Default\" },\n  { size: \"lg\", label: \"Large\" },\n] as const\n\nexport default function ComboboxSizes() {\n  return (\n    <div className=\"flex w-64 flex-col gap-3\">\n      {sizes.map(({ size, label }) => (\n        <Combobox key={size} size={size} items={airports}>\n          <ComboboxInput placeholder={label} aria-label={`Airport (${label})`} />\n          <ComboboxContent>\n            <ComboboxEmpty>No airport found.</ComboboxEmpty>\n            <ComboboxList>\n              {(airport: string) => (\n                <ComboboxItem key={airport} value={airport}>\n                  {airport}\n                </ComboboxItem>\n              )}\n            </ComboboxList>\n          </ComboboxContent>\n        </Combobox>\n      ))}\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/combobox-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "combobox",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

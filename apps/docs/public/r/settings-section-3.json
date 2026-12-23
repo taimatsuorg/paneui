@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "settings-section-3",
+  "title": "Settings Section 3",
+  "description": "Interactive Rows variant of Settings Section.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/settings-section.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/settings-section/interactive-rows.tsx",
+      "content": "\"use client\";\n\nimport { SettingsGroup, SettingsRow, SettingsRowDescription, SettingsRowLink, SettingsRowText, SettingsRowTitle } from \"@/registry/web/ui/settings-section\"\n\nexport default function SettingsSectionInteractiveRows() {\n  return (\n    <SettingsGroup className=\"w-full max-w-md\">\n      <SettingsRow interactive detail=\"English\">\n        <SettingsRowText>\n          <SettingsRowTitle>Language</SettingsRowTitle>\n        </SettingsRowText>\n      </SettingsRow>\n      <SettingsRow interactive detail=\"3 connected\">\n        <SettingsRowText>\n          <SettingsRowTitle>Chat apps</SettingsRowTitle>\n          <SettingsRowDescription>Where the agent answers you.</SettingsRowDescription>\n        </SettingsRowText>\n      </SettingsRow>\n      <SettingsRowLink href=\"#source\">\n        <SettingsRowText>\n          <SettingsRowTitle>Source code</SettingsRowTitle>\n        </SettingsRowText>\n      </SettingsRowLink>\n      <SettingsRowLink href=\"https://github.com/taimatsuorg/paneui\" target=\"_blank\" external>\n        <SettingsRowText>\n          <SettingsRowTitle>Report an issue</SettingsRowTitle>\n        </SettingsRowText>\n      </SettingsRowLink>\n    </SettingsGroup>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/settings-section-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Display",
+    "hidden": true,
+    "variantOf": "settings-section",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

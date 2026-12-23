@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "radio-1",
+  "title": "Radio 1",
+  "description": "Default variant of Radio.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/radio.json",
+    "https://paneui.dev/r/label.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/radio-demo.tsx",
+      "content": "import { Label } from \"@/registry/web/ui/label\"\nimport { Radio, RadioGroup } from \"@/registry/web/ui/radio\"\n\nconst plans = [\n  { value: \"starter\", label: \"Starter\", hint: \"1 agent · 500 runs\" },\n  { value: \"pro\", label: \"Pro\", hint: \"5 agents · 10k runs\" },\n  { value: \"team\", label: \"Team\", hint: \"Unlimited agents\" },\n]\n\nexport default function RadioDemo() {\n  return (\n    <RadioGroup defaultValue=\"pro\" aria-label=\"Plan\">\n      {plans.map((plan) => (\n        <Label key={plan.value} className=\"gap-3\">\n          <Radio value={plan.value} />\n          <span className=\"flex flex-col gap-1\">\n            {plan.label}\n            <span className=\"text-xs font-normal text-muted-foreground\">{plan.hint}</span>\n          </span>\n        </Label>\n      ))}\n      <Label className=\"gap-3\">\n        <Radio value=\"enterprise\" disabled />\n        Enterprise (contact sales)\n      </Label>\n    </RadioGroup>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/radio-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "radio",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

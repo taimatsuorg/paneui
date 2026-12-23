@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "agent-progress-4",
+  "title": "Agent Progress 4",
+  "description": "Stopped variant of Agent Progress.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/agent-progress.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/agent-progress/stopped.tsx",
+      "content": "import { AgentProgress } from \"@/registry/web/ui/agent-progress\"\n\nexport default function AgentProgressStopped() {\n  return (\n    <div className=\"flex flex-col items-start gap-3\">\n      <AgentProgress label=\"Indexing\" />\n      <AgentProgress label=\"Indexed\" running={false} initialElapsed={27.3} meta=\"318 files\" />\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/agent-progress-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Blocks",
+    "group": "Agents",
+    "hidden": true,
+    "variantOf": "agent-progress",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

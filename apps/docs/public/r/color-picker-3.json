@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "color-picker-3",
+  "title": "Color Picker 3",
+  "description": "Inline variant of Color Picker.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/color-picker.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/color-picker/inline.tsx",
+      "content": "\"use client\";\n\nimport {\n  ColorPicker,\n  ColorPickerArea,\n  ColorPickerHexInput,\n  ColorPickerHue,\n  ColorPickerSwatch,\n  hsvaToRgba,\n  useColorPicker,\n} from \"@/registry/web/ui/color-picker\"\n\nfunction RgbReadout() {\n  const { hsva } = useColorPicker()\n  const { r, g, b } = hsvaToRgba(hsva)\n  return (\n    <p className=\"font-mono text-xs text-muted-foreground tabular-nums\">\n      rgb({r} {g} {b})\n    </p>\n  )\n}\n\nexport default function ColorPickerInline() {\n  return (\n    <div className=\"flex w-64 flex-col gap-3 frame-2xl frame-p-3 bg-card shadow-raised\">\n      <ColorPicker defaultValue=\"#e11d48\">\n        <ColorPickerArea />\n        <ColorPickerHue />\n        <div className=\"flex items-center gap-2\">\n          <ColorPickerSwatch />\n          <ColorPickerHexInput />\n        </div>\n        <RgbReadout />\n      </ColorPicker>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/color-picker-3.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "color-picker",
+    "variant": 3
+  },
+  "type": "registry:block"
+}

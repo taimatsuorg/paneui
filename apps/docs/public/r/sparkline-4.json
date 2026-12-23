@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sparkline-4",
+  "title": "Sparkline 4",
+  "description": "Gaps variant of Sparkline.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/sparkline.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/sparkline/gaps.tsx",
+      "content": "import { Sparkline } from \"@/registry/web/ui/sparkline\"\n\n// A sensor that dropped two readings, and a new metric with no data yet.\nconst latency = [42, 40, 44, null, null, 47, 45, 49, null, 52, 50, 54]\n\nexport default function SparklineGaps() {\n  return (\n    <div className=\"grid w-full max-w-md grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-3 text-sm\">\n      {([\"bridge\", \"break\", \"zero\"] as const).map((gap) => (\n        <div key={gap} className=\"contents\">\n          <span className=\"font-mono text-ui-sm text-muted-foreground\">{gap}</span>\n          <div className=\"text-chart-1\">\n            <Sparkline values={latency} gap={gap} variant=\"line\" label={`Latency, gap ${gap}`} className=\"h-8\" />\n          </div>\n        </div>\n      ))}\n      <span className=\"font-mono text-ui-sm text-muted-foreground\">bars</span>\n      <div className=\"text-chart-3\">\n        <Sparkline values={latency} variant=\"bar\" label=\"Latency per hour\" className=\"h-8\" />\n      </div>\n      <span className=\"font-mono text-ui-sm text-muted-foreground\">empty</span>\n      <div className=\"text-muted-foreground\">\n        <Sparkline values={[]} label=\"No data yet\" className=\"h-8\" />\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/sparkline-4.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Charts",
+    "group": "Trends",
+    "hidden": true,
+    "variantOf": "sparkline",
+    "variant": 4
+  },
+  "type": "registry:block"
+}

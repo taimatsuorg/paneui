@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "accordion-9",
+  "title": "Accordion 9",
+  "description": "Borderless, with icons variant of Accordion.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/accordion.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/accordion/ghost-with-icons.tsx",
+      "content": "import { BellIcon, SettingsIcon, ShieldIcon, UserIcon } from \"lucide-react\"\nimport { Accordion, AccordionItem, AccordionPanel, AccordionTrigger } from \"@/registry/web/ui/accordion\"\n\nexport default function AccordionGhostWithIcons() {\n  return (\n    <Accordion variant=\"ghost\" defaultValue={[\"security\"]} className=\"max-w-md\">\n      <AccordionItem value=\"profile\">\n        <AccordionTrigger icon={<UserIcon />}>Profile</AccordionTrigger>\n        <AccordionPanel>Your name, photo and the email we use for receipts.</AccordionPanel>\n      </AccordionItem>\n      <AccordionItem value=\"security\">\n        <AccordionTrigger icon={<ShieldIcon />}>Security</AccordionTrigger>\n        <AccordionPanel>Two-factor sign-in, active sessions and recovery codes.</AccordionPanel>\n      </AccordionItem>\n      <AccordionItem value=\"notifications\">\n        <AccordionTrigger icon={<BellIcon />}>Notifications</AccordionTrigger>\n        <AccordionPanel>Choose which events reach you by email, push or Slack.</AccordionPanel>\n      </AccordionItem>\n      <AccordionItem value=\"preferences\">\n        <AccordionTrigger icon={<SettingsIcon />}>Preferences</AccordionTrigger>\n        <AccordionPanel>Theme, language and keyboard shortcuts.</AccordionPanel>\n      </AccordionItem>\n    </Accordion>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/accordion-9.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Display",
+    "hidden": true,
+    "variantOf": "accordion",
+    "variant": 9
+  },
+  "type": "registry:block"
+}

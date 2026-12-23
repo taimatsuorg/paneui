@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "multi-select-1",
+  "title": "Multi Select 1",
+  "description": "Default variant of Multi Select.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/multi-select.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/multi-select-demo.tsx",
+      "content": "\"use client\";\n\nimport {\n  MultiSelect,\n  MultiSelectContent,\n  MultiSelectEmpty,\n  MultiSelectItem,\n  MultiSelectList,\n  MultiSelectTrigger,\n} from \"@/registry/web/ui/multi-select\"\n\nconst labels = [\"Bug\", \"Design\", \"Docs\", \"Performance\", \"Accessibility\", \"Refactor\", \"Needs review\", \"Good first issue\"]\n\nexport default function MultiSelectDemo() {\n  return (\n    <div className=\"w-80\">\n      <MultiSelect items={labels} defaultValue={[\"Design\", \"Accessibility\"]}>\n        <MultiSelectTrigger placeholder=\"Add labels\" aria-label=\"Labels\" />\n        <MultiSelectContent>\n          <MultiSelectEmpty>No labels found.</MultiSelectEmpty>\n          <MultiSelectList>\n            {(label: string) => (\n              <MultiSelectItem key={label} value={label}>\n                {label}\n              </MultiSelectItem>\n            )}\n          </MultiSelectList>\n        </MultiSelectContent>\n      </MultiSelect>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/multi-select-1.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Forms",
+    "hidden": true,
+    "variantOf": "multi-select",
+    "variant": 1
+  },
+  "type": "registry:block"
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "menu-5",
+  "title": "Menu 5",
+  "description": "Inset variant of Menu.",
+  "dependencies": [
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/menu.json",
+    "https://paneui.dev/r/button.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/menu/inset.tsx",
+      "content": "import { CheckIcon } from \"lucide-react\"\nimport { Button } from \"@/registry/web/ui/button\"\nimport { Menu, MenuContent, MenuGroup, MenuItem, MenuLabel, MenuSeparator, MenuTrigger } from \"@/registry/web/ui/menu\"\n\nexport default function MenuInset() {\n  return (\n    <Menu>\n      <MenuTrigger render={<Button variant=\"secondary\" />}>Workspace</MenuTrigger>\n      <MenuContent>\n        <MenuGroup>\n          <MenuLabel inset>Switch workspace</MenuLabel>\n          <MenuItem>\n            <CheckIcon />\n            PaneUI\n          </MenuItem>\n          <MenuItem inset>Novon</MenuItem>\n          <MenuItem inset>Personal</MenuItem>\n        </MenuGroup>\n        <MenuSeparator />\n        <MenuItem inset>Create workspace…</MenuItem>\n      </MenuContent>\n    </Menu>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/menu-5.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Overlays",
+    "hidden": true,
+    "variantOf": "menu",
+    "variant": 5
+  },
+  "type": "registry:block"
+}

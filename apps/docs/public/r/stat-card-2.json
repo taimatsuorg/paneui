@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stat-card-2",
+  "title": "Stat Card 2",
+  "description": "With Number Ticker variant of Stat Card.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/stat-card.json",
+    "https://paneui.dev/r/button.json",
+    "https://paneui.dev/r/number-ticker.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/stat-card/with-ticker.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\"\n\nimport { Button } from \"@/registry/web/ui/button\"\nimport { NumberTicker } from \"@/registry/web/ui/number-ticker\"\nimport { StatCard, StatCardDelta, StatCardHeader, StatCardHint, StatCardLabel, StatCardValue } from \"@/registry/web/ui/stat-card\"\n\nexport default function StatCardWithTicker() {\n  const [runs, setRuns] = React.useState(92318)\n  return (\n    <div className=\"flex w-full max-w-xs flex-col gap-3\">\n      <StatCard>\n        <StatCardHeader>\n          <StatCardLabel>Agent runs</StatCardLabel>\n          <StatCardDelta value={18.9} />\n        </StatCardHeader>\n        <StatCardValue>\n          <NumberTicker value={runs} locale=\"en-US\" />\n        </StatCardValue>\n        <StatCardHint>This month</StatCardHint>\n      </StatCard>\n      <Button variant=\"secondary\" size=\"sm\" onClick={() => setRuns((r) => r + 1280)}>\n        Add a batch\n      </Button>\n    </div>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/stat-card-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Display",
+    "hidden": true,
+    "variantOf": "stat-card",
+    "variant": 2
+  },
+  "type": "registry:block"
+}

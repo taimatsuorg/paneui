@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "schema-tree-2",
+  "title": "Schema Tree 2",
+  "description": "One Of variant of Schema Tree.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://paneui.dev/r/schema-tree.json"
+  ],
+  "files": [
+    {
+      "path": "registry/web/examples/schema-tree/options.tsx",
+      "content": "import { SchemaTree, type SchemaNode } from \"@/registry/web/ui/schema-tree\"\n\nconst payment: SchemaNode = {\n  type: \"object\",\n  required: [\"amount\", \"method\"],\n  properties: {\n    amount: { type: \"integer\", description: \"In the smallest currency unit.\" },\n    currency: { type: \"string\", default: \"usd\" },\n    method: {\n      description: \"How the customer pays.\",\n      oneOf: [\n        {\n          type: \"object\",\n          title: \"Card\",\n          required: [\"number\"],\n          properties: {\n            number: { type: \"string\", description: \"Card number without spaces.\" },\n            expiry: { type: \"string\", format: \"MM/YY\" },\n          },\n        },\n        {\n          type: \"object\",\n          title: \"BankAccount\",\n          required: [\"iban\"],\n          properties: {\n            iban: { type: \"string\" },\n            holder: { type: \"string\" },\n          },\n        },\n        { type: \"string\", title: \"Token\", description: \"A saved payment method.\" },\n      ],\n    },\n  },\n}\n\nexport default function SchemaTreeOptions() {\n  return <SchemaTree schema={payment} defaultExpandDepth={1} className=\"max-w-3xl\" />\n}\n",
+      "type": "registry:component",
+      "target": "components/schema-tree-2.tsx"
+    }
+  ],
+  "meta": {
+    "category": "Components",
+    "group": "Data",
+    "hidden": true,
+    "variantOf": "schema-tree",
+    "variant": 2
+  },
+  "type": "registry:block"
+}
